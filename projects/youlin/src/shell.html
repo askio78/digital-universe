@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061522">
+<meta name="description" content="在光影中转动一尾机械锦鲤，分离鳞甲，探看机芯，或在水面轻点投喂。">
+<title>游鳞 · 机械锦鲤</title>
+<style>/*STYLES*/</style>
+</head>
+<body data-mode="observe">
+<main id="stage" aria-label="游鳞 3D 交互展示">
+  <canvas id="scene" tabindex="0" aria-label="机械锦鲤。拖动旋转，滚轮或双指缩放，轻点部件查看特写。"></canvas>
+  <div class="shade"></div>
+  <section id="markers" aria-label="部件标注" hidden><svg id="leaders" aria-hidden="true"></svg></section>
+  <section id="grips" aria-label="鱼鳍控制点" hidden></section>
+  <header>
+    <div class="wordmark">
+      <svg viewBox="0 0 54 54" class="brandIcon" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path stroke-width="1.35" d="M40 7A23.5 23.5 0 1 0 48 17M8 30C5 13 24 6 36 13M44 29C40 46 22 48 14 38"/>
+          <path fill="currentColor" stroke-width=".5" fill-rule="evenodd" d="M12.3 35.9C10.5 23.9 18 15.4 29.2 17.5C36 18.8 37 13.9 37 9Q38.9 13.8 43.8 16Q38 15.8 33 19C25 23 26.5 31.1 12.3 35.9ZM16.6 30.3a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0Z"/>
+          <path stroke-width="1.4" d="M40.3 18.8C43.2 29.5 34.5 37.4 26 36.3C20 35.6 18.1 37.3 17.5 41.4M39.3 19Q31 21.9 28 29Q24 37 14 37.5M25.5 23.4Q28 27.7 26.5 30"/>
+          <circle cx="36.7" cy="24.1" r=".83" fill="currentColor"/>
+          <circle cx="47.25" cy="9.9" r="2.25" fill="currentColor" stroke="none"/>
+        </g>
+      </svg>
+      <h1>游鳞</h1><span class="divider"></span><span class="descriptor">机械锦鲤</span>
+    </div>
+    <nav class="modes glass" aria-label="场景模式">
+      <button data-mode="observe" aria-pressed="true"><i data-icon="eye"></i><span>观赏</span></button>
+      <button data-mode="explode" aria-pressed="false"><i data-icon="layers"></i><span>拆解</span></button>
+      <button data-mode="pond" aria-pressed="false"><i data-icon="waves"></i><span>投喂</span></button>
+      <button data-mode="shape" aria-pressed="false"><i data-icon="shape"></i><span>塑形</span></button>
+    </nav>
+    <div class="utilities">
+      <button id="demo" class="glass round" aria-label="播放自动演示" title="播放 24 秒自动演示"><i data-icon="tour"></i><span>演示</span></button>
+      <button id="sound" class="glass round" data-icon="muted" aria-label="开启声音" aria-pressed="false"></button>
+      <button id="capture" class="glass round" data-icon="photo" aria-label="保存高清图片"></button>
+      <button id="fullscreen" class="glass round" data-icon="expand" aria-label="全屏"></button>
+      <button id="guide" class="glass round" data-icon="help" aria-label="操作指南"></button>
+    </div>
+  </header>
+  <section id="splitPanel" hidden class="floating glass">
+    <label for="spread">拆解程度</label>
+    <input id="spread" aria-label="拆解程度" type="range" min="0" max="100" step="1" value="88">
+    <output for="spread" id="spreadValue">88%</output>
+    <span class="divider"></span>
+    <button id="shell" aria-pressed="false">隐藏鳞甲</button>
+  </section>
+  <section id="pondPanel" hidden class="floating glass">
+    <span class="glint" aria-hidden="true"></span><span>已投喂</span><output id="fed" aria-live="polite">0</output><span>颗</span>
+    <span class="divider"></span>
+    <button id="clear">清空水面</button>
+  </section>
+  <aside id="shapePanel" class="glass" aria-label="调整鱼鳍形状" hidden>
+    <div class="shapeHead">
+      <h2>鱼鳍塑形</h2>
+      <button id="topology" title="显示或隐藏网格 (W)" aria-pressed="false"><i data-icon="grid"></i>网格</button>
+    </div>
+    <div class="presets" role="group" aria-label="造型预设">
+      <button data-profile="compact" aria-pressed="false">短鳍</button>
+      <button data-profile="natural" aria-pressed="true" title="恢复原始形状">原型</button>
+      <button data-profile="butterfly" aria-pressed="false">蝶尾</button>
+    </div>
+    <div class="shapeParts">
+      <div class="partControl"><label for="finLength">尾鳍长度</label><output id="finLengthValue" for="finLength">100%</output>
+      <input type="range" id="finLength" data-part="length" min="55" max="155" value="100"></div>
+      <div class="partControl"><label for="finFan">尾鳍开幅</label><output id="finFanValue" for="finFan">100%</output>
+      <input type="range" id="finFan" data-part="fan" min="60" max="145" value="100"></div>
+      <div class="partControl"><label for="finDorsal">背鳍高度</label><output id="finDorsalValue" for="finDorsal">100%</output>
+      <input type="range" id="finDorsal" data-part="dorsal" min="45" max="165" value="100"></div>
+      <div class="partControl"><label for="finWings">胸鳍大小</label><output id="finWingsValue" for="finWings">100%</output>
+      <input type="range" id="finWings" data-part="wings" min="58" max="145" value="100"></div>
+    </div>
+    <button id="export"><i data-icon="save"></i>导出 GLB</button>
+  </aside>
+  <aside id="story" class="glass" hidden>
+    <div class="story-top">
+      <span id="pageNo">01　/　06</span>
+      <button id="closeStory" data-icon="close" aria-label="返回全景"></button>
+    </div>
+    <h2 id="storyTitle"></h2>
+    <p id="storyText"></p>
+    <div class="story-bottom">
+      <button id="prev"><i data-icon="left"></i>上一个</button>
+      <button id="next">下一个<i data-icon="right"></i></button>
+    </div>
+  </aside>
+  <footer>
+    <div class="samples">
+      <div class="finishLabel">釉色<span></span><strong id="tone">朱砂</strong></div>
+      <div class="swatches" role="group" aria-label="切换釉色">
+        <button data-palette="0" aria-pressed="true" aria-label="朱砂"><span></span></button>
+        <button data-palette="1" aria-pressed="false" aria-label="青瓷"><span></span></button>
+        <button data-palette="2" aria-pressed="false" aria-label="曜金"><span></span></button>
+      </div>
+    </div>
+    <div class="centerTools">
+      <div id="tip"></div>
+      <div class="dock glass">
+        <button id="play" data-icon="pause" aria-label="暂停动画"></button>
+        <button id="speed" aria-haspopup="true" aria-expanded="false" aria-label="播放速度">1×</button>
+        <div class="speedOptions glass" hidden>
+          <button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1" aria-pressed="true">1×</button><button data-speed="1.5">1.5×</button><button data-speed="2">2×</button>
+        </div>
+        <span class="divider"></span>
+        <button id="orbit" aria-pressed="false"><i data-icon="orbit"></i><span>环绕</span></button>
+        <button id="labels" aria-pressed="false"><i data-icon="pin"></i><span>标注</span></button>
+        <button id="drop" hidden><i data-icon="spark"></i><span>撒鱼食</span></button>
+        <span class="divider"></span>
+        <button id="home" aria-label="视角复位" data-icon="home"></button>
+      </div>
+    </div>
+    <div class="zoom glass">
+      <button id="minus" data-icon="minus" aria-label="缩小"></button>
+      <button id="zoomLevel" aria-label="恢复默认缩放">100%</button>
+      <button id="plus" data-icon="plus" aria-label="放大"></button>
+    </div>
+  </footer>
+  <div class="tourBar glass" hidden>
+    <button id="tourPlay" data-icon="pause" aria-label="暂停演示"></button>
+    <button id="tourSound" data-icon="muted" aria-label="开启声音" aria-pressed="false"></button>
+    <span id="chapter">游鳞</span>
+    <div class="timeline" aria-hidden="true"><span id="elapsed"></span></div>
+    <span id="countdown">24 s</span>
+    <span class="divider"></span>
+    <button id="tourClose" aria-label="退出演示">退出<i data-icon="close"></i></button>
+  </div>
+  <div id="notice" class="glass" role="status" aria-live="polite"></div>
+  <div id="flash"></div>
+  <div class="splash" id="splash"><span class="loader"></span><span>游鳞</span></div>
+  <div id="noWebGL" hidden>
+    <img id="poster" alt="机械锦鲤的朱砂釉色">
+    <div class="glass"><h2>游鳞 · 机械锦鲤</h2><p>当前浏览器无法启动 WebGL 2。请开启硬件加速后重新加载，或使用新版 Chrome、Edge 或 Safari。</p><button id="retry">重新加载</button></div>
+  </div>
+  <dialog id="help" class="glass" aria-label="操作指南">
+    <div><h2>操作指南</h2><button id="closeHelp" data-icon="close" aria-label="关闭指南"></button></div>
+    <dl>
+      <dt><i data-icon="eye"></i>观赏</dt><dd>拖动旋转，滚轮或双指缩放。轻点鱼身看特写，右键拖动或双指同向移动可以平移。</dd>
+      <dt><i data-icon="layers"></i>拆解</dt><dd>拖动滑杆分开鳞甲与机芯，点击标注查看结构。隐藏鳞甲后，将滑杆拉回左端，就能看到脊柱如何运动。</dd>
+      <dt><i data-icon="waves"></i>投喂</dt><dd>点水面放下一颗鱼食，沿水面划过可以撒下一串。锦鲤会转身追逐发光的鱼食。</dd>
+      <dt><i data-icon="shape"></i>塑形</dt><dd>拖动鱼鳍上的金色圆点，或用滑杆调整比例。造型会保留到其他模式。选「原型」可复原，导出的 GLB 含两段动画。</dd>
+    </dl>
+    <p class="shortcuts"><kbd>空格</kbd> 暂停或继续　 <kbd>R</kbd> 复位　 <kbd>Esc</kbd> 返回</p>
+    <div class="quality">
+      <label for="quality">渲染画质</label>
+      <select id="quality">
+        <option value="auto">自动适配</option>
+        <option value="full">精细</option>
+        <option value="lite">流畅</option>
+      </select>
+    </div>
+    <p class="credit">游鳞 · 程序化三维作品　<span>154 片鳞甲　10 枚齿轮</span></p>
+  </dialog>
+  <dialog id="exportBox" class="glass" aria-label="导出三维模型">
+    <div><h2 id="modelName"></h2><button id="closeExport" data-icon="close" aria-label="关闭导出"></button></div>
+    <p id="exportInfo" role="status"></p>
+    <a id="saveModel" download hidden>保存 GLB</a>
+  </dialog>
+  <dialog id="photobox" class="glass" aria-label="保存图片">
+    <div><h2>留影</h2><button id="closePhoto" data-icon="close" aria-label="关闭留影"></button></div>
+    <img id="photo" alt="当前视角的高清截图">
+    <a id="save" download="Youlin.png">保存 PNG 图片</a>
+  </dialog>
+</main>
+<script>/*APP*/</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "youlin",
+  "private": true,
+  "description": "游鳞 · An articulated clockwork koi, drawn and animated in three dimensions.",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "start": "node tools/server.mjs",
+    "test": "npm run build && node tests/check.mjs && node tests/framing.mjs && npm run model",
+    "model": "node tools/model.mjs",
+    "test:browser": "npm run build && node tests/layout.mjs && node tests/input.mjs && node tests/mobile.mjs && node tests/tour.mjs && node tests/shape.mjs && node tests/grips.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "playwright": "1.62.1",
+    "prettier": "3.7.4"
+  }
+}
