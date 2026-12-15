@@ -16,4 +16,8 @@
 
 解压后打开 [index.html](index.html)。GitHub Pages 可选 main 分支根目录。另附 [游鳞高清动画](assets/youlin/Youlin.mp4) 和 [原声 WAV](assets/youlin/Youlin.wav)。星渊号的模型定义见 [model.js](projects/astra/model.js)。
 
+## 使用许可
+
+原创源码采用 [MIT](LICENSE)，原创模型、图像、动画和音乐采用 [CC BY 4.0](LICENSE-ASSETS.md)。
+
 第三方代码按各自许可使用，见 [Three.js](projects/youlin/licenses/Three-LICENSE.txt) 和 [fflate](projects/youlin/licenses/fflate-LICENSE.txt)。
