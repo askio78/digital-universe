@@ -1,5 +1,7 @@
 # Digital Universe · 三维资产库
 
+[《数字宇宙 · 世界观与工程档案》第一卷 · 奥林匹斯计划](docs/olympus/README.md)
+
 [星渊号 V2.0 · 龙骨改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [组件与存档说明](projects/astra/workbench/README.md)
 | 作品 | 可编辑源码 | 离线网页 | 预览 |
 | --- | --- | --- | --- |
