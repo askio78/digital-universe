@@ -5,12 +5,13 @@
 [星渊号 V2.0 · 龙骨改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [组件与存档说明](projects/astra/workbench/README.md)
 | 作品 | 可编辑源码 | 离线网页 | 预览 |
 | --- | --- | --- | --- |
+| 奥林匹斯号 V0.1 | [舰体与总装台](projects/astra/olympus) | [离线网页](assets/olympus/index.html) | [在线总装](https://askio78.github.io/digital-universe/assets/olympus/) · [GLB](assets/olympus/Olympus-01.glb) |
 | 游鳞 | [模型与动画生成器](projects/youlin) | [Youlin.html](assets/youlin/Youlin.html) | [配乐短片](assets/youlin/Youlin-Preview.mp4) |
 | 星渊号 | [苏醒 V1.1 · 飞船与分层交互](projects/astra) | [Astra.html](assets/astra/Astra.html) | [拆解演示](assets/astra/Astra-mobile.mp4) |
 
 下载 HTML 后用支持 WebGL 2 的浏览器打开。游鳞另有 [GLB](assets/youlin/Youlin.glb) 和 [Blender 工程](assets/youlin/Youlin-Studio.blend)。星渊号由代码实时生成。
 
-在对应项目目录使用 Node.js 24 运行 npm ci 和 npm run build。星渊号输出到 assets/astra，游鳞输出到项目内的 dist。更多说明见[游鳞指南](projects/youlin/README.md)。两份网页均包含第三方库的许可文本。
+在对应项目目录使用 Node.js 24 运行 npm ci 和 npm run build。星渊号输出到 assets/astra，游鳞输出到项目内的 dist。更多说明见[游鳞指南](projects/youlin/README.md)。奥林匹斯号在 projects/astra 下安装依赖后用 `node build-olympus.mjs` 构建，输出到 assets/olympus。网页均包含第三方库的许可文本。
 
 ![星渊号](assets/astra/Astra-preview.jpg)
 ![游鳞](assets/youlin/Youlin-Studio.png)

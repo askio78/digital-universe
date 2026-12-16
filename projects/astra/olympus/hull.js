@@ -1,0 +1,152 @@
+import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {ship,rings,ports,library,jets} from '../workbench/ship.js'
+export {ship,rings,ports,library}
+const P=Math.PI,V=(...a)=>new T.Vector3(...a),sides=[-1,1]
+const steel=0x818d99,graphite=0x303b49,ink=0x111b26,silver=0xc1beb3,rust=0xdb5822,copper=0xba7952,lit=0xffcc89
+const mats=new Map()
+function metal(color){
+ if(!mats.has(color))mats.set(color,new T.MeshStandardMaterial({color,metalness:.32,roughness:.52,emissive:color===lit?0xe3994b:0}))
+ return mats.get(color)
+}
+// Keep the proven rotating assemblies, lattice, drives and K1 installation planes.
+for(const child of [...ship.children])if(child.isMesh||child.name==='指挥舰首')ship.remove(child)
+let group
+function section(name,parent=ship){group=new T.Group;group.name=name;parent.add(group)}
+function put(g,c,x,y,z){
+ const m=new T.Mesh(g,metal(c));m.position.set(x,y,z);group.add(m);return m
+}
+function box(c,x,y,z,l,h,w,a=0){const m=put(new T.BoxGeometry(l,h,w),c,x,y,z);m.rotation.x=a;return m}
+function tube(c,x,r,l,y=0,z=0,r2=r){
+ const m=put(new T.CylinderGeometry(r2,r,l,48),c,x,y,z);m.rotation.z=-P/2;return m
+}
+function strut(c,start,end,r){
+ const v=V(...end).sub(V(...start)),m=put(new T.CylinderGeometry(r,r,v.length(),10),c,...start)
+ m.position.addScaledVector(v,.5);m.quaternion.setFromUnitVectors(V(0,1,0),v.normalize())
+}
+function bake(){
+ const pool=new Map()
+ for(const m of group.children){
+  m.updateMatrix()
+  const g=m.geometry.index?m.geometry.toNonIndexed():m.geometry
+  g.deleteAttribute('uv');g.applyMatrix4(m.matrix)
+  if(!pool.has(m.material))pool.set(m.material,[])
+  pool.get(m.material).push(g)
+ }
+ group.clear()
+ for(const [mat,gs] of pool)group.add(new T.Mesh(mergeGeometries(gs),mat))
+}
+// Eight-sided pressure sections with independent tapered armor bands.
+function shell(x,end,h,h2,w,w2,c,y=0){
+ const points=[],idx=[]
+ for(const [u,a,b] of [[x,h,w],[end,h2,w2]])
+  for(const [i,j] of [[1,.55],[.5,1],[-.5,1],[-1,.55],[-1,-.55],[-.5,-1],[.5,-1],[1,-.55]])points.push(u,y+i*a,j*b)
+ for(let i=0;i<8;i++){let j=(i+1)%8;idx.push(i,j,i+8,j,j+8,i+8)}
+ for(let i=1;i<7;i++)idx.push(0,i+1,i,8,i+8,i+9)
+ const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setIndex(idx)
+ const flat=g.toNonIndexed();flat.computeVertexNormals();put(flat,c,0,0,0)
+}
+section('01 · 舰首 / 指挥与导航')
+shell(15,79,4,24,6,31,graphite)
+for(const [x,b,c] of [[17,35,steel],[36,59,silver],[60,78,steel]]){
+ const r=t=>5+(t-15)*.335
+ shell(x,b,r(x),r(b),r(x)*1.29,r(b)*1.29,c)
+}
+shell(76,173,24,24,30,30,ink)
+for(const [x,b,c] of [[79,127,silver],[128,135,rust],[136,155,steel],[156,169,graphite]]){
+ shell(x,b,25,25,32,32,c)
+ for(const s of sides){
+  box(ink,(x+b)/2,-3,32*s,b-x,5,.55)
+  for(let k=x+2;k<b-1;k+=3.1)box(lit,k,-3,32.35*s,1.25,1.85,.35)
+  for(let k of [x+1,b-1])for(let h of [11,-11])box(graphite,k,h,32.25*s,.7,.7,.45)
+  box(graphite,(x+b)/2,25.2,s*14,b-x-3,.55,2.7)
+ }
+}
+shell(75,119,3,4,11,17,graphite,26)
+shell(79,114,2,2,11,15,ink,30)
+shell(78,115,1,1,12,16,steel,33)
+tube(graphite,12,1.7,22);tube(rust,1,1,2)
+for(const s of sides){
+ tube(steel,22,1,38,0,9*s);tube(rust,4,1.25,2,0,9*s)
+ strut(steel,[111,32,9*s],[119,48,9*s],.85)
+ box(rust,119,48,9*s,3,1,2)
+ for(let i=0;i<9;i++)box(lit,81+i*3.65,30,(11.5+i*.42)*s,2.4,1,.8)
+ for(let i=0;i<6;i++)box(ink,139+2.5*i,6,s*32,1.2,7,.8)
+ for(let i=0;i<2;i++)tube(copper,134,1,70,-15-i*3,(30-i*3)*s)
+ for(let i=0;i<3;i++)box(steel,91+i*13,-15,s*30,11,4,.75,-s*.84)
+}
+for(let k=0;k<8;k++)box(ink,139+k*3,25.3,0,1.7,1,18)
+bake()
+const fore=group
+const decal=document.createElement('canvas');decal.width=1024;decal.height=200
+const ctx=decal.getContext('2d');ctx.fillStyle='#14202c';ctx.font='900 155px sans-serif';ctx.fillText('OLYMPUS-01',6,158,1012)
+for(let s of sides){
+ const plate=new T.Mesh(new T.PlaneGeometry(42,9),new T.MeshBasicMaterial({map:new T.CanvasTexture(decal),transparent:true}))
+ plate.position.set(103,6,s*32.45);plate.rotation.y=s<0?P:0;fore.add(plate)
+}
+section('02 · ATLAS / 轴向通道与承力节点')
+tube(steel,316,6.2,302)
+for(let x of [175,227,405,457]){
+ tube(graphite,x,19,12);tube(steel,x,20,6);tube(rust,x,20.1,1)
+}
+for(let x=232;x<402;x+=12){
+ tube(graphite,x,7.6,2)
+ for(let s of sides){
+  box(graphite,x,0,s*13,2.2,25,1.2)
+  box(rust,x,0,s*14,2,3,1)
+ }
+}
+for(const s of sides)for(const j of sides){
+ tube(steel,316,1.3,180,12*j,12*s)
+ tube(copper,316,.85,180,9*j,13*s)
+}
+bake()
+const core=group
+for(const [i,x] of [201,431].entries()){
+ section('环舱承力结构',rings[i])
+ for(let j=0;j<8;j++){
+  let a=j*P/4
+  const rad=(r,t)=>[x,r*Math.cos(a)-t*Math.sin(a),r*Math.sin(a)+t*Math.cos(a)]
+  for(const s of sides){
+   strut(graphite,rad(62,s*3),rad(93,18*s),1.6)
+   const [,y,z]=rad(86,s*5)
+   box(steel,x,y,z,14,8,2,a)
+  }
+  for(let r of [37,55,75]){let [,y,z]=rad(r,0);box(graphite,x,y,z,13,2,11,a)}
+ }
+ for(const s of sides)for(let r of [92,104]){
+  const m=put(new T.TorusGeometry(r,.78,6,128),graphite,x+10*s,0,0);m.rotation.y=P/2
+ }
+ bake()
+}
+section('05 · PROMETHEUS / 装甲与散热阵列')
+for(let s of sides){
+ box(graphite,551,27,s*35,89,3,15)
+ box(steel,554,30,s*35,84,3,13)
+ box(graphite,549,-20,s*39,96,12,12)
+ for(let i=0;i<4;i++){
+  box(i===3?rust:steel,515+i*23,-20,s*45,22,11,2)
+  for(let j of [-8,8])box(ink,515+i*23+j,-23,46*s,.9,.9,.6)
+ }
+ for(let i=0;i<3;i++){
+  box(graphite,466+i*13,0,32*s,11,18,6)
+  box(i===1?rust:steel,466+i*13,0,35*s,10,16,2)
+ }
+}
+for(const {y,z} of [0,1,2].map(i=>({y:26*Math.cos(i*2*P/3),z:26*Math.sin(i*2*P/3)}))){
+ for(const [x,r,l,c] of [[622,22.2,3,steel],[640,22.4,2,ink],[650,20.5,2,copper],[659,18,1,steel],[675,20,1,copper]])tube(c,x,r,l,y,z)
+ for(let j=0;j<16;j++){
+  const a=j*P/8
+  box(graphite,647,y+20*Math.cos(a),z+20*Math.sin(a),8,1,3,a)
+ }
+}
+bake()
+const stern=group
+export const stages=[
+ [ship.getObjectByName('中央龙骨'),core,...ports.map(p=>ship.getObjectByName(p.id))],
+ [fore],[...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
+]
+export const mounts=ports.map(p=>{
+ const m=new T.Group;m.position.copy(p.at);m.rotation.x=p.s<0?P:0;m.name='K1 '+p.id;ship.add(m);return m
+})
+stages.push(mounts)
