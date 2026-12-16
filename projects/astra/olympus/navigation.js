@@ -1,5 +1,5 @@
 import {TOP,X,Z,furniture} from './lift.js'
-import {PORT,INNER,OUTER} from './eva.js'
+import {nameOf,PORT,INNER,OUTER} from './eva.js'
 import {stops} from './interior.js'
 
 const canvas=document.querySelector('#radar'),ctx=canvas.getContext('2d')
@@ -21,7 +21,29 @@ export function chart(p,yaw,air,seated){
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
- text(bridge?'02   指挥甲板':rising?'L01   升降井':port?'P01   左舷支路':'01   轴向通道',13,20,white,13,'left')
+ if(air.flight){
+  text('舱外俯视图',13,20,white,13,'left')
+  text('高度 '+air.height.toFixed(1)+' 米',307,20,cyan,11,'right')
+  const px=a=>160+(a-340)*.238,py=b=>97+b*.12
+  for(let i=0;i<15;i++)line(20+i*20,32,1,132,'#1b3246')
+  for(let i=0;i<7;i++)line(15,38+i*20,290,1,'#1b3246')
+  line(px(0),94,162,6,'#5d809c')
+  line(px(50),92,28,10,'#8baec2')
+  line(px(460),91,52,12,'#8baec2')
+  for(const center of [201,431])line(px(center)-3,84,6,26,cyan)
+  for(const d of [-1,1]){
+   line(px(PORT)-2,py(d*OUTER)-2,4,4,d===air.target?orange:cyan)
+   text(d>0?'P01':'S01',px(PORT)-12,py(d*OUTER)+d*12+3,d===air.target?orange:muted)
+  }
+  text('舰首',73,101,muted,10,'right');text('舰尾',247,101,muted,10,'left')
+  ctx.setLineDash([3,4]);ctx.strokeStyle=orange
+  ctx.beginPath();ctx.moveTo(px(x),py(z));ctx.lineTo(px(PORT),py(air.target*OUTER));ctx.stroke();ctx.setLineDash([])
+  marker(px(x),py(z),Math.atan2(.12*Math.sin(yaw),.238*Math.cos(yaw)))
+  text('目标  '+nameOf(air.target),13,182,orange,12,'left')
+  text('轴向 '+x.toFixed(0)+' 米',307,182,muted,11,'right')
+  return
+ }
+ text(bridge?'02   指挥甲板':rising?'L01   升降井':port?nameOf(air.side)+' 支路':'01   轴向通道',13,20,white,13,'left')
  text('距舰首 '+x.toFixed(1)+' 米',307,20,cyan,11,'right')
  ctx.save();ctx.beginPath();ctx.rect(8,29,304,106);ctx.clip()
  for(let i=0;i<20;i++)line(10+16*i,30,1,104,'#21374a')
@@ -41,7 +63,16 @@ export function chart(p,yaw,air,seated){
   text('指挥甲板',142,46,cyan,12,'right');text('轴向通道',142,124,cyan,12,'right')
   marker(160,121-80*y/TOP,p.target?-Math.PI/2:Math.PI/2)
   text(y.toFixed(1)+' 米',190,86,white,12,'left')
+ }else if(port&&Math.abs(z)<=1.2){
+  line(12,78,296,9,'#35596c')
+  for(const d of [-1,1]){
+   line(155,82+(d<0?-46:0),10,46,d>0?'#b07440':'#267d77')
+   text(nameOf(d),176,86+35*d,d>0?orange:cyan,11,'left')
+  }
+  text('舰首',32,70,muted);text('舰尾',286,70,muted)
+  marker(160+(x-PORT)*5,82+z*4,yaw)
  }else if(port){
+  const dSide=air.side
   line(20,35,280,10,'#35596c')
   line(154,40,12,89,'#406b80')
   line(154,105,12,22,'#337f90')
@@ -50,7 +81,7 @@ export function chart(p,yaw,air,seated){
    text(t+(o===1?' 已开':' 关闭'),183,44+d*2.5,white,11,'left')
   }
   text('轴向通道',30,62,muted,11,'left');text('气闸室',130,119,cyan,11,'right')
-  marker(160+(x-PORT)*2.5,40+2.5*z,yaw)
+  marker(160+(x-PORT)*2.5*dSide,40+2.5*z*dSide,yaw+(dSide<0?Math.PI:0))
  }else{
   const start=Math.max(92,Math.min(442,x-45)),px=t=>13+(t-start)*3.2
   line(px(96),74,432*3.2,12,'#35596c')
@@ -59,7 +90,7 @@ export function chart(p,yaw,air,seated){
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'P01':'待开放',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':'待开放',Math.max(33,Math.min(287,b)),113,muted)
   }
   marker(px(x),80+z*3.2,yaw)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')

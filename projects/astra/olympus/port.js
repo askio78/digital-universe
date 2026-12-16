@@ -1,9 +1,9 @@
 import * as T from 'three'
 import {PORT,INNER,OUTER} from './eva.js'
-export function port(scene){
+export function port(scene,side=1){
  const group=new T.Group()
- group.position.x=PORT;scene.add(group)
- const grey=0x607580,dark=0x192839,ink=0x0a1621,orange=0xff802a,ice=0x9ddfff
+ group.rotation.y=side<0?Math.PI:0;group.position.x=PORT;scene.add(group)
+ const grey=0x607580,dark=0x192839,ink=0x0a1621,orange=side>0?0xff802a:0x38ccb9,ice=0x9ddfff
  const cube=new T.BoxGeometry(),cache=new Map()
  function box(c,x,y,z,w,h,l){
   if(!cache.has(c))cache.set(c,c===orange||c===ice?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c}))
@@ -20,7 +20,7 @@ export function port(scene){
  box(dark,0,-1.79,18.35,4,.18,32.7)
  box(ink,0,1.76,18.35,4,.2,32.7)
  box(dark,0,1.36,1.96,4,.74,.56)
- sign('P01   左舷气闸',1.26,1.65,2.42)
+ sign(side>0?'P01   左舷气闸':'S01   右舷气闸',1.26,1.65,2.42)
  sign('轴向通道',1.31,2.26,2.6,true)
  for(const d of [-1,1]){
   box(grey,d*1.9,0,18.35,.23,3.68,32.5)
@@ -37,7 +37,7 @@ export function port(scene){
  const gates=[INNER,OUTER].map((z,i)=>{
   box(ink,0,1.15,z,3.72,1.1,.5)
   sign(i?'02   外门':'01   内门',1.02,z-.27,2.08)
-  sign(i?'P01   左舷入口':'01   返回舰内',1.12,z+(i?.43:.29),i?1.91:2.08,true)
+  sign(i?(side>0?'P01   左舷入口':'S01   右舷入口'):'01   返回舰内',1.12,z+(i?.43:.29),i?1.91:2.08,true)
   return [-1,1].map(d=>{
    box(ink,d*1.32,-.55,z,1.04,2.3,.5)
    box(orange,d*.84,-.55,z,.07,2.3,.55)

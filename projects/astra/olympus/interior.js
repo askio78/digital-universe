@@ -52,7 +52,7 @@ export function corridor(){
  }
  for(const s of [-1,1]){
   box(dark,312,1.84*s,0,432,.12,4.6)
-  for(const [a,b] of s<0?[[96,528]]:[[96,98],[102,159],[163,528]]){
+  for(const [a,b] of s<0?[[96,159],[163,528]]:[[96,98],[102,159],[163,528]]){
    box(dark,(a+b)/2,0,2.26*s,b-a,3.7,.12)
    box(edge,(a+b)/2,0,2.15*s,b-a,.055,.07)
   }
@@ -63,15 +63,15 @@ export function corridor(){
   box(edge,x,-1.75,0,3.96,.1,2.8)
   box(dark,x,1.7,0,3.95,.17,1.6)
   for(const s of [-1,1]){
-   if(s===1&&(x===158||x===162)){
-    if(x===158)box(grey,157.5,0,2.22,3,3.56,.13)
-    else box(grey,163.5,0,2.22,1,3.56,.13)
-    box(white,x,1.72,1.04,3.92,.15,.92)
+   if(x===158||x===162){
+    if(x===158)box(grey,157.5,0,2.22*s,3,3.56,.13)
+    else box(grey,163.5,0,2.22*s,1,3.56,.13)
+    box(white,x,1.72,1.04*s,3.92,.15,.92)
     continue
    }
    if(s===1&&Math.abs(x-X)<3){
     box(grey,x+Math.sign(x-X),0,2.22,1.98,3.5,.13)
-    box(white,x,1.72,1.04,3.92,.15,.92)
+    box(white,x,1.72,1.04*s,3.92,.15,.92)
     box(light,x,1.62,.66,3.31,.07,.18)
     continue
    }

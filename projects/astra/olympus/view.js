@@ -1,7 +1,7 @@
 import {chart} from './navigation.js'
 import {planner} from './capacity.js'
 import {survey} from './scale.js'
-import {airlock,PORT,INNER,OUTER} from './eva.js'
+import {airlock,sites,nameOf,PORT,INNER,OUTER} from './eva.js'
 import {port} from './port.js'
 import {bridge,sky} from './bridge.js'
 import {liftState,onBridge,TOP,X} from './lift.js'
@@ -22,7 +22,7 @@ const measure=survey(scene)
 planner($('crew'))
 $('plan').onclick=()=>$('crew').showModal()
 sky(scene)
-const command=bridge(scene),passage=port(scene)
+const command=bridge(scene),passage=port(scene),starboard=port(scene,-1)
 let tick=0,timer
 function say(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',3000)}
 const canvas=$('view')
@@ -88,7 +88,7 @@ for(const n of names){
  $('steps').append(btn)
 }
 function build(n){
- passage.group.visible=command.room.visible=n>=1
+ starboard.group.visible=passage.group.visible=command.room.visible=n>=1
  stage=n
  for(let i=0;i<stages.length;i++){
   for(const g of stages[i])g.visible=i<=n
@@ -125,7 +125,7 @@ $('save').onclick=async()=>{
 const lift=liftState(),person=lift.s
 const lock=airlock(person),air=lock.s
 let vertical=0
-const inPassage=()=>lock.near()&&person.z>1.2
+const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
 scene.children.filter(m=>m.isLight).forEach(m=>m.layers.enable(1))
 let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
@@ -143,21 +143,25 @@ stops.forEach(([,name],i)=>{
 let showMap=true
 $('toggleMap').onclick=()=>{showMap=!showMap;$('mapBox').classList.remove('big');wake()}
 $('mapBox').onclick=()=>$('mapBox').classList.toggle('big')
-function visit(){
+function visit(side){
  if(!person.y&&!person.target&&!inPassage()){
-  person.x=PORT;person.z=-1.12;yaw=Math.PI/2;pitch=.14;wake()
+  air.side=air.target=side;person.x=PORT;person.z=-1.12*side;yaw=side*Math.PI/2;pitch=.14;wake()
  }
 }
-const shortcut=document.createElement('button');shortcut.textContent='左舷气闸';shortcut.onclick=visit
-$('stations').append(shortcut)
-$('eva').onclick=()=>{$('enter').click();visit()}
+for(const d of [1,-1]){
+ const shortcut=document.createElement('button')
+ shortcut.textContent=d>0?'左舷气闸':'右舷气闸'
+ shortcut.onclick=()=>visit(d)
+ $('stations').append(shortcut)
+ $(d>0?'eva':'starboard').onclick=()=>{$('enter').click();visit(d)}
+}
 $('enter').onclick=()=>{
  $('toast').textContent=''
  const first=!deck
  if(first){deck=corridor();scene.add(deck.scene)}
  scene.fog=new T.FogExp2(0x0a1422,.036)
  for(const groups of stages)for(const g of groups)g.visible=true
- passage.group.visible=true;well.visible=true;command.room.visible=true;deck.cam.far=5100
+ starboard.group.visible=passage.group.visible=true;well.visible=true;command.room.visible=true;deck.cam.far=5100
  inside=true;orbit.enabled=false;document.body.classList.add('inside')
  if(first)jump(0);else wake()
 }
@@ -172,10 +176,18 @@ $('exit').onclick=()=>{
 $('cycle').onclick=()=>{lock.action();wake()}
 $('home').onclick=()=>{
  if(!lock.outside())return
- air.auto=!air.auto
- if(air.auto){yaw=-Math.PI/2;pitch=0}
+ if(air.auto){
+  if(air.leg!=='对准入口'||Math.hypot(person.z,air.height)>=36)lock.stop()
+ }else air.auto=true
  wake()
 }
+$('tour').onclick=()=>{
+ if(!lock.outside())return
+ if(air.auto)lock.stop()
+ else {air.tour=true;air.auto=true}
+ wake()
+}
+$('destination').onclick=()=>{lock.select();wake()}
 $('look').onclick=()=>{yaw=Math.atan2(-person.z,300-person.x);pitch=-Math.atan2(air.height,Math.hypot(person.z,300-person.x));wake()}
 for(const [id,d] of [['up',1],['down',-1]]){
  $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);vertical=d;wake()}
@@ -212,6 +224,7 @@ window.addEventListener('keydown',e=>{
  else if(e.code==='KeyF'&&!e.repeat)$('seat').click()
  else if(e.code==='KeyG'&&!e.repeat)$('control').click()
  else if(e.code==='KeyE'&&!e.repeat)$('door').click()
+ else if(e.code==='KeyT'&&!e.repeat&&lock.outside())$('destination').click()
  else if(e.code==='KeyR'&&!e.repeat)$(lock.outside()?'home':'ride').click()
  else {keys.add(e.code);wake()}
 })
@@ -228,22 +241,27 @@ canvas.onpointermove=e=>{
  drag=[e.clientX,e.clientY];wake()
 }
 function updatePort(){
- const {z}=person,out=lock.outside(),near=lock.near(),inLock=z>INNER+.5&&z<OUTER-.5
+ const d=air.side,side=nameOf(d),z=person.z*d,out=lock.outside(),near=lock.near(),inLock=z>INNER+.5&&z<OUTER-.5
  const admit=z>=INNER-3&&z<INNER-.5&&air.mode==='ready'
- const outbound=Math.sin(yaw)>0
+ const outbound=d*Math.sin(yaw)>0
  const vacuumHint=outbound?'外门已开 · 向前出舱，按 E 复压回舰':'按 E 关闭外门并复压，或继续舱外活动'
  const entryHint=outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
- const canCycle=!air.auto&&inLock&&['entry','vacuum'].includes(air.mode)
- $('cycle').hidden=!near||!(admit||canCycle)
+ const canCycle=!out&&!air.auto&&inLock&&['entry','vacuum'].includes(air.mode)
+ $('cycle').hidden=!near||out||!(admit||canCycle)
  $('cycle').textContent=admit?'开启内门 E':air.mode==='entry'?'泄压出舱 E':'复压回舰 E'
  for(const id of ['look','home','up','down'])$(id).hidden=!out
+ $('tour').hidden=!out||(air.auto&&!air.tour)
+ $('tour').textContent=air.tour?'取消巡航':'巡航至'+sites[air.site][0]
+ $('home').hidden=!out||air.tour
+ $('destination').hidden=!out||air.auto
+ $('destination').textContent='目标 '+nameOf(air.target)+' · T 切换'
  if(!near)return
  $('stations').hidden=inPassage()
  $('ride').hidden=true
- $('deckName').textContent='奥林匹斯号　 /　左舷 P01'
- $('readout').textContent='左舷气闸　·　'+Math.round(air.pressure)+' kPa'
+ $('deckName').textContent='奥林匹斯号　 /　'+side
+ $('readout').textContent=side+'　·　'+Math.round(air.pressure)+' kPa'
  const modes={shut:'内门关闭中',admit:'正在开启内门',sealIn:'内门关闭中',pump:'正在泄压，等待外门解锁',release:'外门开启中',sealOut:'外门关闭中',fill:'正在复压，等待内门解锁'}
- let hint='沿橙色引导线前往内门 · 距离 '+Math.round(INNER-z)+' 米'
+ let hint=(d>0?'沿橙色':'沿青色')+'引导线前往内门 · 距离 '+Math.round(INNER-z)+' 米'
  if(!outbound&&air.mode==='entry')hint=entryHint
  if(z>=INNER-.5)hint=air.mode==='vacuum'?'外门已开，向外移动至失重区':'请走离门槛再操作'
  if(admit)hint='按 E 开启内门，走入气闸'
@@ -252,10 +270,13 @@ function updatePort(){
  $('info').textContent=modes[air.mode]||hint
  $('guide').textContent='WASD 移动　Shift 加速　E 操作气闸　·　通行时两道门互锁'
  if(out){
-  $('readout').textContent='舱外活动　·　距气闸 '+Math.hypot(person.x-PORT,z-OUTER,air.height).toFixed(1)+' 米'
+  const target=nameOf(air.target)
+  $('deckName').textContent='奥林匹斯号　 /　舱外导航'
+  $('readout').textContent='距'+target+'　'+Math.hypot(person.x-PORT,person.z-air.target*OUTER,air.height).toFixed(1)+' 米'
   $('home').textContent=air.auto?'取消返舱 R':'辅助返舱 R'
-  $('info').textContent=air.auto?'正在对准左舷气闸，抵达后按 E 复压':'左舷试航区 · 点击「回望母舰」观察双环'
-  $('guide').textContent='WASD 平移　空格上升　Q 下降　Shift 加速　R 辅助返舱'
+  $('home').disabled=air.auto&&air.leg==='对准入口'&&Math.hypot(person.z,air.height)<36
+  $('info').textContent=air.tour?'检修巡航 · '+air.leg:air.auto?'辅助返舱 · '+air.leg:air.blocked?'接近舰体 · 请向外移动后再绕行':'按 T 切换返舱目标 · 按 R 自动绕行至入口'
+  $('guide').textContent='WASD 平移　空格上升　Q 下降　Shift 加速　M 地图'
  }
 }
 function walk(dt){
@@ -273,11 +294,19 @@ function walk(dt){
  lock.cycle(dt)
  const dx=f*Math.cos(yaw)-r*Math.sin(yaw),dz=f*Math.sin(yaw)+r*Math.cos(yaw)
  if(lock.outside()||air.auto){
+  const guiding=air.auto,focus=air.tour?Math.min(680,sites[air.site][1]):PORT
   lock.fly(dt,[dx,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')),dz],keys.has('ShiftLeft')||keys.has('ShiftRight'))
+  if(guiding){
+   const bearing=Math.atan2(-person.z,focus-person.x)
+   const gap=bearing-yaw
+   yaw+=Math.atan2(Math.sin(gap),Math.cos(gap))*Math.min(1,dt*4)
+   pitch+=(-Math.atan2(air.height,Math.hypot(focus-person.x,person.z))-pitch)*Math.min(1,dt*4)
+  }
  }else if(lock.near())lock.walk(dist*dx,dist*dz)
  else lift.step(dt,dist*dx,dist*dz)
- passage.update(air)
- if(inPassage()&&air.outer>0)cam.layers.enable(0)
+ passage.update(lock.chambers[1])
+ starboard.update(lock.chambers[-1])
+ if(lock.outside()||(inPassage()&&air.outer>0))cam.layers.enable(0)
  else cam.layers.disable(0)
  deck.sync(person)
  const {x,y,z,open,want,target}=person
@@ -315,8 +344,8 @@ function walk(dt){
   if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　双环'+(turn?'运行中':'已暂停')
  }
  updatePort()
- $('mapBox').hidden=!showMap||lock.outside()
- $('toggleMap').hidden=lock.outside()
+ $('mapBox').hidden=!showMap
+ $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
  if(!$('mapBox').hidden)chart(person,yaw,air,seated)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
