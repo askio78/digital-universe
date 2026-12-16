@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>星渊号 · ASTRA 07</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>星渊号 · 苏醒 / V1.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#040912;color:#edf6ff;font:14px system-ui,"Microsoft YaHei",sans-serif;--o:#ff844e;--b:#94acbe;--line:#bbdeff30;--g:clamp(18px,3vw,54px);overflow:hidden;user-select:none}
 button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button{background:none;border:none;display:flex;justify-content:center;align-items:center;gap:8px;padding:0 12px;height:38px;border-radius:8px;white-space:nowrap}button:hover{background:#9bcfff1c;color:white}button:disabled{opacity:.35;cursor:default}button.on{color:#ff9869;background:#ef713619}svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}#sky,#view{position:absolute;width:100%;height:100%;inset:0}#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
@@ -11,18 +11,39 @@ footer{bottom:var(--g);align-items:flex-end}#dock{position:absolute;left:50%;bot
 body{--g:15px}header{align-items:flex-start}.mark{width:34px;height:36px}.brand{gap:5px}.brand strong{font-size:18px}.brand small{font-size:9px;letter-spacing:1px}.glass{padding:4px;gap:1px}header button,#full,#help{width:32px;padding:0;height:34px}header button span,#layerBtn span{display:none}.divider{margin:0 2px}#dock{left:50%;bottom:57px;gap:9px}.bar button{font-size:12px;gap:4px;padding:0 7px}.bar .icon{width:31px;padding:0}input{width:clamp(64px,24vw,142px);margin:0 5px}output{font-size:11px;width:31px}#hint{font-size:11px;letter-spacing:0}#info{display:block;font-size:12px}#info small{font-size:9px}footer{justify-content:space-between}#layers{top:75px;transform:none;width:calc(100vw - 30px);padding:7px 11px;display:grid;grid-template-columns:1fr 1fr;gap:2px}#layers .row{grid-column:1/-1}#layers section{margin:0}#layers button{font-size:12px;height:30px}#layers .icon{width:29px}#layers span{margin:0}#card{width:calc(100vw - 30px);top:76px;transform:none;padding:10px 14px}#card p{margin:2px 0}#back{height:27px}#card .icon{height:26px}#card strong{font-size:15px}}
 @media(max-height:500px){body{--g:10px}.brand strong{font-size:17px}.mark{width:34px;height:35px}button,#full,#help{height:30px;font-size:12px}.bar{padding:4px}#hint,#info,#layerBtn span{display:none}footer{justify-content:flex-end}#dock{left:40%}#layers,#card{width:180px;padding:9px;max-height:68vh;overflow:auto}#layers section{margin:0}input{width:16vw}.icon{width:31px}#card p{font-size:11px}}
 @media(max-width:600px) and (max-height:500px){header button span,.bar button span{display:none}.bar button{padding:0 6px}#full,#help{width:30px}}
+
+#power{background:#89f6dc;color:#04221f;font-weight:650;width:auto;padding:0 12px}
+#power span{display:inline}
+#power.on{background:#75f4db14}
+#dock{gap:7px}
+#engine{width:100%;padding:4px 8px;gap:8px;font-size:13px}
+#stage{color:#9cf5e5;width:6em;text-align:center;white-space:nowrap}
+#engine label{color:#c6ddeb;white-space:nowrap}
+#lever{flex:1;min-width:42px;width:0;background-image:linear-gradient(to right,#72dcff var(--n),#415065 var(--n))}
+#lever::-webkit-slider-thumb{background:#87e6ff;box-shadow:0 0 0 5px #55dfff22}
+#demand,#aft{color:#8ee4ff}
+#aft{font-size:12px;height:30px;padding:0 8px;background:#61caff12}
+#hint{order:-1}
+#info i{box-shadow:none}
+@media(max-width:950px),(max-height:650px){#hint{display:none}}
+@media(max-width:720px){#engine{font-size:12px;gap:4px}#engine output{width:29px}#aft{padding:0 5px}#power{padding:0 8px;gap:4px}}
+@media(max-width:360px){body{--g:8px}.brand small{font-size:8px}#dock .bar button{padding:0 4px}#dock .icon{width:27px}#engine{gap:2px;padding:3px 5px}header button,#help,#full{width:29px}}
+@media(max-height:500px){#dock{gap:3px}header{top:5px}#layers,#card{max-height:55vh;top:45%}}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas>
-<header><div class="brand"><svg class="mark" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M3 40 24 3 45 40 24 28 15 33 24 16 34 33 24 25 9 42Z"/><path d="M3 30 14 11M34 11 45 30M18 40h12"/></svg><div><strong>星渊号</strong><small>ASTRA / 07</small></div></div>
-<div class="glass"><button id="power" data-i="power" title="全舰电源"><span>电源</span></button><button id="drive" data-i="jet" title="主推进器"><span>推进器</span></button><div class="divider"></div><button id="full" title="全屏" data-i="full"></button><button id="help" title="操作说明" data-i="help"></button></div></header>
+<header><div class="brand"><svg class="mark" viewBox="0 0 48 48"><path fill="currentColor" stroke="none" d="M3 40 24 3 45 40 24 28 15 33 24 16 34 33 24 25 9 42Z"/><path d="M3 30 14 11M34 11 45 30M18 40h12"/></svg><div><strong>星渊号</strong><small>ASTRA 07 · V1.1</small></div></div>
+<div class="glass"><button id="power" data-i="power" title="全舰电源"><span>启动</span></button><button id="drive" data-i="jet" title="主推进器"><span>推进器</span></button><div class="divider"></div><button id="full" title="全屏" data-i="full"></button><button id="help" title="操作说明" data-i="help"></button></div></header>
 <div id="layers" hidden><div class="row"><b>结构分层</b><button id="all">全部显示</button></div></div>
 <div id="card" hidden><div class="row"><small id="code"></small><button id="close" class="icon" data-i="x" title="关闭特写"></button></div><strong id="part"></strong><p id="desc"></p><div class="row"><button id="back">← 返回全舰</button><button id="remove" style="font-size:12px;padding:0">隐藏部件</button></div></div>
-<footer><div id="info"><i></i><span id="state">巡航中</span><small>DEEP SPACE EXPLORER</small></div>
-<div id="dock"><div id="hint">拖动旋转　·　滚轮缩放　·　点选部件查看特写</div><div class="glass bar">
+<footer><div id="info"><i></i><span id="state">休眠</span><small>苏醒 / AWAKENING</small></div>
+<div id="dock">
+<div class="glass" id="engine"><span id="stage" role="status"></span><div class="divider"></div>
+<label for="lever">推力</label><input type="range" id="lever" min="0" max="100" value="70"><output id="demand" for="lever">70%</output>
+<button id="aft" title="切换至舰尾视角">舰尾 ↗</button></div><div id="hint">拖动旋转　·　滚轮缩放　·　点选部件查看特写</div><div class="glass bar">
 <button class="accent" id="explode" data-i="split" title="一键拆解"><span>拆解</span></button>
 <input type="range" id="range" value="0" min="0" max="100" aria-label="拆解程度"><output id="level">0%</output><div class="divider"></div>
 <button id="layerBtn" data-i="layers" title="结构分层"><span>分层</span></button>
 <button id="orbit" data-i="orbit" title="自动环绕" class="icon"></button><button id="home" data-i="reset" class="icon" title="恢复初始状态"></button></div></div>
 <div class="glass"><button class="icon" id="minus" title="缩小">−</button><button id="zoom" class="mono" title="重置缩放">100%</button><button class="icon" id="plus" title="放大">＋</button></div></footer>
-<dialog id="guide" class="glass"><div class="row"><h2>星渊号 · 深空探索舰</h2><button class="icon" id="dismiss" data-i="x" title="关闭"></button></div><p>拖动旋转，滚轮或双指缩放。点选舰体查看特写，点空白处返回。双击空白处复位。</p><p>拖动拆解滑杆，观察外甲分离、舱段展开、管线移出和核心升起。打开「分层」，点眼睛隐藏一层，点名称查看对应结构。「全部显示」也会找回单独隐藏的部件。</p><p>电源控制舷窗、重力环和核心。通电后可单独启停推进器。</p><p>空格暂停运动，R 复位，Esc 返回。</p></dialog>
+<dialog id="guide" class="glass"><div class="row"><h2>星渊号 · 深空探索舰</h2><button class="icon" id="dismiss" data-i="x" title="关闭"></button></div><p>拖动旋转，滚轮或双指缩放。点选舰体查看特写，点空白处返回。双击空白处复位。</p><p>拖动拆解滑杆，观察外甲分离、舱段展开、管线移出和核心升起。打开「分层」，点眼睛隐藏一层，点名称查看对应结构。「全部显示」也会找回单独隐藏的部件。</p><p>点「启动」唤醒核心，约 6 秒后点火。可提前设定推力，点「舰尾」观察尾焰。右上角的推进器开关能单独切断推进，保留推力设定。拆解时蓝色脉冲标出供能路径。</p><p>空格暂停运动，R 复位，Esc 返回。</p></dialog>
 <script>/*JS*/</script></body></html>

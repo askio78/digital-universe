@@ -1,12 +1,12 @@
 import * as T from 'three'
 const pi=Math.PI,tau=pi*2,V=(...a)=>new T.Vector3(...a),X=V(1,0,0),Z=V(0,0,1),cos=Math.cos,sin=Math.sin
 const w=0xd1d9df,s=0x91a3b0,g=0x53647a,b=0x263449,d=0x101826,k=0x050b13,o=0xef5520,c=0x52e5ff,l=0xc6f6ff,a=0xffad53
-const shader=new T.ShaderMaterial({uniforms:{energy:{value:1},thrust:{value:1},t:{value:0}},side:T.DoubleSide,vertexShader:`
+const shader=new T.ShaderMaterial({uniforms:{boot:{value:0},phase:{value:0},energy:{value:1},thrust:{value:1},t:{value:0}},side:T.DoubleSide,vertexShader:`
 attribute vec4 paint;
-varying vec4 ink;varying vec3 N,P;
-void main(){ink=paint;vec4 p=modelMatrix*vec4(position,1.);P=p.xyz;N=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`
-varying vec4 ink;varying vec3 N,P;
-uniform float energy,thrust,t;
+varying float axis;varying vec4 ink;varying vec3 N,P;
+void main(){axis=position.x;ink=paint;vec4 p=modelMatrix*vec4(position,1.);P=p.xyz;N=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*viewMatrix*p;}`,fragmentShader:`
+varying float axis;varying vec4 ink;varying vec3 N,P;
+uniform float energy,thrust,t,boot,phase;
 void main(){
 vec3 n=normalize(N),v=normalize(cameraPosition-P);
 if(dot(n,v)<0.)n=-n;
@@ -24,8 +24,12 @@ float grain=fract(sin(dot(floor(P*231.),vec3(15.81,51.72,9.16)))*2671.);
 col*=.957+.08*grain;
 col+=f*vec3(.13,.27,.45)+energy*vec3(.0,.16,.26)*exp(-abs(P.x-.4)*1.45)*max(.0,-dot(n.yz,P.yz));
 if(ink.a>.5){
- float r=energy;
- if(ink.a>2.5)r=thrust;else if(ink.a>1.5)r*=.58+.55*pow(.5+.5*cos(4.*P.x-t*3.5),4.);
+ float r=smoothstep(3.0,3.65,boot-abs(axis)*.105);
+ if(ink.a>2.5)r=thrust;else if(ink.a>1.5){
+   float dist=abs(axis-.25);
+   float pulse=pow(.5+.5*cos(3.6*dist-phase),6.);
+   r=smoothstep(.95,1.48,boot-dist*.275)*(.21+1.52*pulse);
+ }
  col=base*(.024+r*1.65)+vec3(.0,.08,.11)*r;
  if(ink.a>3.5){
  float u=sin(P.y*13.+3.*sin(7.*P.x+t)+3.*P.z+t*2.)+sin(P.z*14.+P.x*13.+t*1.6);
@@ -214,7 +218,7 @@ for(let side of [-1,1]){
  for(let j=0;j<2;j++){let z=side*(.64+j*.095)
  tube(g,-6.76,.13,z,.077,1.37);tube(w,-7.59,.13,z,.038,.65+j*.37)}
 }
-group(1,'主推进器阵列','五座离子推进器共用一套供能系统。点右上角的推进器开关，观察喷口亮度和尾流的变化。',[2.67,0,0],.2,.57,[6.43,0,0],5.4)
+group(1,'主推进器阵列','五座离子推进器共用一套供能系统。调整推力，观察喷口亮度和尾焰长度的变化。',[2.67,0,0],.2,.57,[6.43,0,0],5.4)
 tube(g,5.71,0,0,1.16,.94,1.43)
 for(let i=0;i<5;i++)tube(i===3?o:b,5.42+i*.145,0,0,1.26+i*.049,.068)
 for(let j=0;j<5;j++){
@@ -227,15 +231,73 @@ for(let j=0;j<5;j++){
  tube(s,ex,y,z,r*1.022,.062);tube(k,ex+.044,y,z,r*.91,.04)
  tube(c,ex+.08,y,z,r*.8,.05,undefined,3);tube(l,ex+.11,y,z,r*.53,.05,undefined,3)
  glare(ex+.35,y,z,r*5,true);glare(ex+.82,y,z,r*3.8,true);glare(ex+1.37,y,z,r*3.7,true)
- const plume=new T.Mesh(new T.CylinderGeometry(.018,r*.78,1,24,12,true),new T.ShaderMaterial({uniforms:shader.uniforms,transparent:true,side:T.DoubleSide,blending:T.AdditiveBlending,depthWrite:false,vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float t,thrust;void main(){float x=u.y;gl_FragColor=vec4(mix(vec3(.8,1.,1.),vec3(.04,.43,1.),smoothstep(.0,.34,x)),thrust*pow(1.-x,2.)*(.31+.055*sin(47.*x-12.*t)));}'}))
+ const plume=new T.Mesh(new T.CylinderGeometry(.012,r*.83,1,24,18,true),new T.ShaderMaterial({
+  uniforms:shader.uniforms,transparent:true,side:T.DoubleSide,blending:T.AdditiveBlending,depthWrite:false,
+  vertexShader:`
+   varying vec2 u;
+   uniform float t;
+   void main(){
+    u=uv;
+    vec3 p=position;
+    p.xz*=.93+.07*cos(36.*uv.y-4.*t)+.04*sin(75.*uv.y-16.*t);
+    gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+   }`,
+  fragmentShader:`
+   varying vec2 u;
+   uniform float t,thrust;
+   void main(){
+    float x=u.y;
+    float wave=pow(.5+.5*cos(36.*x-4.*t),3.);
+    float streak=.5+.5*sin(62.832*u.x+sin(51.*x-17.*t));
+    vec3 flame=mix(vec3(.86,1.,1.),vec3(.035,.53,1.),smoothstep(0.,.32,x));
+    flame=mix(flame,vec3(.27,.19,1.),smoothstep(.36,.95,x));
+    gl_FragColor=vec4(flame,sqrt(thrust)*pow(max(0.,1.-x),1.24)*(.42+.24*wave+.12*streak));
+   }`}))
  plume.rotation.z=-pi/2;root.add(plume);jets.push({plume,ex,y,z,r})
 }
 end()
-return {parts,update(dt,power,thrust,time){
+// Connect the moving terminals in ship coordinates, outside the picking meshes.
+const core=parts.find(p=>p.userData.layer===3),engine=root
+const links=[]
+const linkMat=new T.ShaderMaterial({
+ uniforms:shader.uniforms,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+ vertexShader:`varying float along;
+ void main(){along=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying float along;uniform float phase,boot;
+ void main(){
+  float pulse=pow(.5+.5*cos(12.566*along-phase),5.);
+  gl_FragColor=vec4(.15, .86,1.,(.18+.82*pulse)*smoothstep(.85,1.5,boot-along*.4));
+ }`
+})
+const pipe=new T.CylinderGeometry(.025,.025,1,8,1,true),up=V(0,1,0)
+parts.filter(p=>p.userData.layer===2).forEach(rail=>{
+ const radial=rail.userData.offset.clone().normalize()
+ for(const inlet of [true,false]){
+  const mesh=new T.Mesh(pipe,linkMat)
+  scene.add(mesh)
+  const terminal=radial.clone().multiplyScalar(.695)
+  terminal.x=inlet?.25:6.28
+  const socket=radial.clone().multiplyScalar(inlet?.48:1.05)
+  socket.x=inlet?.25:5.45
+  links.push({mesh,rail,terminal,socket,from:inlet?core:engine,inlet})
+ }
+})
+const start=V(),endPoint=V(),delta=V()
+return {parts,update(dt,power,thrust,time,boot,phase,open){
+ for(const {mesh,rail,terminal,socket,from,inlet} of links){
+  mesh.visible=rail.visible&&from.visible&&open>(inlet?.69:.32)&&boot>(inlet?.85:2.95)
+  if(!mesh.visible)continue
+  start.copy(from.position).add(socket);endPoint.copy(rail.position).add(terminal)
+  mesh.position.lerpVectors(start,endPoint,.5)
+  delta.subVectors(endPoint,start)
+  mesh.scale.y=delta.length()
+  mesh.quaternion.setFromUnitVectors(up,delta.normalize().multiplyScalar(inlet?1:-1))
+ }
+ shader.uniforms.boot.value=boot;shader.uniforms.phase.value=phase
  let u=shader.uniforms;u.energy.value=power;u.thrust.value=thrust;u.t.value=time
- for(const item of spins)item.rotation.x+=item.userData.spin*dt*power
- for(const f of flares)f.sprite.material.opacity=(f.jet?thrust:power)*(.78+.13*sin(time*3.6))
+ for(const item of spins)item.rotation.x+=item.userData.spin*dt*(item===core?power:T.MathUtils.smoothstep(boot,3,4.5))
+ for(const f of flares)f.sprite.material.opacity=(f.jet?thrust:f.sprite.parent===core?power:T.MathUtils.smoothstep(boot,3.15,4.5))*(.78+.13*sin(time*3.6))
  for(const {plume,ex,y,z,r} of jets){
- let len=r*thrust*(5.1+.21*sin(24*time+y));plume.visible=len>.01;plume.scale.y=len;plume.position.set(ex+.12+len*.5,y,z)}
+ let len=r*Math.sqrt(thrust)*(7.4+.21*sin(24*time+y));plume.visible=len>.01;plume.scale.y=len;plume.position.set(ex+.12+len*.5,y,z)}
 }}
 }

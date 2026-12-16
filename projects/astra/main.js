@@ -42,14 +42,23 @@ const controls=new OrbitControls(camera,cv)
 controls.enableDamping=true;controls.dampingFactor=.103;controls.enablePan=false;controls.maxDistance=190;controls.minDistance=2.8;controls.autoRotateSpeed=1.46
 const dir=new T.Vector3(-.64,.34,1).normalize(),zero=new T.Vector3()
 camera.position.copy(dir).multiplyScalar(21)
-let time=0,last=0,first=true,on=true,running=true,energy=1,thrust=1,open=0,want=0,selected=null,auto=false,paused=false,zoom=1,previousDistance=21,base=21,dragging=false
+let time=0,last=0,first=true,on=false,running=true,boot=0,thrust=0,phase=0,open=0,want=0,selected=null,auto=false,paused=false,zoom=1,previousDistance=21,base=21,dragging=false
 const removed=new Set()
 const layers=['外部装甲','舱室模块','能源网络','动力核心','主体骨架'],hidden=new Set(),ray=new T.Raycaster(),mouse=new T.Vector2()
 const names=['分段式外装甲','前环 · 居住舱','能源母线','聚变能源核心','中央承力桁架']
 function active(id,v){$(id).classList.toggle('on',v);$(id).setAttribute('aria-pressed',v)}
+function status(){
+ const stage=paused?'已暂停':!on?(boot>0?'停机中':'等待启动'):boot<1.4?'核心升温':boot<3.3?'母线供能':boot<4.5?'环舱通电':!running||!+$('lever').value?'推进待机':boot<6?'引擎点火':'巡航中'
+ if($('stage').textContent!==stage)$('stage').textContent=stage
+ const readout='输出 '+Math.round(thrust*100)+'%'
+ if($('state').textContent!==readout)$('state').textContent=readout
+}
 function sync(){
  active('power',on);active('drive',running&&on);$('drive').disabled=!on;active('orbit',auto);active('layerBtn',!$('layers').hidden)
- $('state').textContent=paused?'运动暂停':!on?'全舰断电':running?'巡航中':'推进待机'
+ $('power').lastChild.textContent=on?'关机':'启动'
+ $('demand').textContent=$('lever').value+'%'
+ $('lever').style.setProperty('--n',$('demand').textContent)
+ status()
  $('info').querySelector('i').style.background=on?'#75f4db':'#8c97a4'
  $('zoom').textContent=Math.round(zoom*100)+'%'
  $('range').value=want*100;$('range').style.setProperty('--n',want*100+'%');$('level').textContent=Math.round(want*100)+'%'
@@ -61,6 +70,7 @@ function sync(){
  })
 }
 function focus(obj){
+ if(obj)aft=false
  selected=obj;zoom=1;$('card').hidden=!obj
  if(obj){let info=obj.userData
  $('layers').hidden=true;auto=false
@@ -79,7 +89,7 @@ layers.forEach((name,i)=>{
  sec.lastChild.onclick=()=>{if(hidden.has(i))hidden.delete(i);else if(hidden.size<4)hidden.add(i);else hidden.clear();for(const x of removed)if(x.userData.layer===i)removed.delete(x);sync()}
 })
 function setOpen(v){want=v;focus(null)}
-function reset(){hidden.clear();removed.clear();camera.position.copy(dir).multiplyScalar(base);controls.target.copy(zero);previousDistance=base;auto=false;on=running=true;paused=false;$('layers').hidden=true;setOpen(0)}
+function reset(){aft=false;hidden.clear();removed.clear();camera.position.copy(dir).multiplyScalar(base);controls.target.copy(zero);previousDistance=base;auto=false;on=false;running=true;boot=thrust=phase=0;$('lever').value=70;paused=false;$('layers').hidden=true;setOpen(0)}
 $('home').onclick=reset
 $('all').onclick=()=>{hidden.clear();removed.clear();sync()}
 $('remove').onclick=()=>{if(selected)removed.add(selected);focus(null);$('layers').hidden=false;sync()}
@@ -87,7 +97,14 @@ $('layerBtn').onclick=()=>{$('layers').hidden=!$('layers').hidden;focus(null)}
 $('range').oninput=e=>setOpen(e.target.value/100)
 $('explode').onclick=()=>setOpen(want>.5?0:1)
 $('back').onclick=$('close').onclick=()=>focus(null)
-$('power').onclick=()=>{on=!on;paused=false;sync()}
+$('power').onclick=()=>{on=!on;if(on)running=true;paused=false;sync()}
+$('lever').oninput=()=>{running=true;paused=false;sync()}
+$('aft').onclick=()=>{
+ $('layers').hidden=true;focus(null);auto=false
+ aft=!aft
+ const rear=aft?new T.Vector3(1.66,.38,1).normalize():dir
+ camera.position.copy(controls.target).addScaledVector(rear,previousDistance);sync()
+}
 $('drive').onclick=()=>{running=!running;paused=false;sync()}
 $('orbit').onclick=()=>{auto=!auto;paused=false;sync()}
 $('help').onclick=()=>$('guide').showModal()
@@ -104,7 +121,7 @@ function size(){
  $('hint').textContent=w<=720?'单指旋转　·　双指缩放　·　轻点部件':'拖动旋转　·　滚轮缩放　·　点选部件查看特写'
 }
 addEventListener('resize',size);size();sync()
-let start=null
+let aft=false,start=null
 controls.addEventListener('start',()=>{auto=false;active('orbit',false);dragging=true})
 controls.addEventListener('end',()=>dragging=false)
 function pick(e){
@@ -126,25 +143,36 @@ dust.setAttribute('position',new T.Float32BufferAttribute(pts,3));scene.add(new 
 const ease=(a,b,v)=>{let t=clamp((v-a)/(b-a));return t*t*(3-2*t)}
 function loop(now){
  requestAnimationFrame(loop)
- const dt=Math.min(.12,(now-last)/1000);last=now
+ const dt=Math.min(.25,(now-last)/1000);last=now
  if($('guide').open||document.hidden)return
  const f=1-Math.exp(-dt*7)
  open+=(want-open)*(1-Math.exp(-dt*4.25))
- energy+=((on?1:0)-energy)*(1-Math.exp(-dt*2.3))
- thrust+=((on&&running?1:0)-thrust)*f
- if(!paused)time+=dt
- ship.update(paused?0:dt,energy,thrust,time)
+ if(!paused){
+  time+=dt
+  boot=clamp(boot+dt*(on?1:-4),0,6)
+  const demand=on&&running?Number($('lever').value)/100:0
+  thrust+=(demand*ease(4.5,5.95,boot)-thrust)*f
+  if(thrust<.0001&&!demand)thrust=0
+  phase+=dt*(3.7+thrust*6.4)
+ }
+ status()
  for(const p of ship.parts){let u=p.userData;p.position.copy(u.offset).multiplyScalar(ease(u.delay,u.delay+u.span,open))}
+ ship.update(paused?0:dt,ease(0,1.4,boot),thrust,time,boot,phase,open)
  const portrait=innerWidth<=720&&innerHeight>500
  let bank=portrait?clamp((1-camera.aspect)*1.95,0,1.12):0
  scene.quaternion.setFromAxisAngle(dir,bank)
  let target=zero.clone(),span=Math.max(9.4+open*5.74,(19.25+open*9.68)/camera.aspect)
  if(portrait)span=Math.max((17.8+open*7.3), (18.75+open*9.1)*(.982-.32*bank)/camera.aspect)
+ if(aft){
+  target.set(1.75,0,0).applyQuaternion(scene.quaternion)
+  span=Math.max(14+open*6,(16.2+open*8)*(portrait?1.07:1)/camera.aspect)
+ }
+ if(innerHeight<=500)span=Math.max(span,15+open*7)
  if(selected){let m=selected.userData
  target.copy(m.center).applyQuaternion(selected.quaternion).add(selected.position).applyQuaternion(scene.quaternion)
  span=m.size*Math.max(1,1.16/camera.aspect)
  }
- const panel=!$('layers').hidden,dy=portrait?(panel||selected?-.04:.045):0
+ const panel=!$('layers').hidden,dy=portrait?(panel||selected?-.025:.065):innerHeight<=500?.055:.025
  if(panel&&!portrait)span*=1.35
  const dist=span/(2*Math.tan(31*pi/360))
  const pos=camera.position.clone().sub(controls.target)
@@ -153,6 +181,10 @@ function loop(now){
  base+=(dist-base)*(first?1:f)
  controls.target.lerp(target,f)
  camera.position.copy(controls.target).addScaledVector(pos.normalize(),T.MathUtils.lerp(cur,clamp(base/zoom,2.8,188),first?1:f));first=false
+ if($('aft').textContent!==(aft?'全舰 ↙':'舰尾 ↗')){
+ $('aft').lastChild.nodeValue=aft?'全舰 ↙':'舰尾 ↗'
+ $('aft').title=aft?'返回全舰视角':'切换至舰尾视角'
+ }
  controls.autoRotate=auto&&!paused&&!dragging;controls.update(dt)
  previousDistance=controls.getDistance()
  const du=portrait?0:panel?.095:selected?-.11:-.029
