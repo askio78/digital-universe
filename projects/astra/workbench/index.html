@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>星渊号 · 龙骨 | ASTRA 07</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f18;color:#ebf2fa;font:14px system-ui,sans-serif;--mut:#91a6ba;--line:#263646;--a:#ff8951;--c:#81e5e3;height:100dvh;display:grid;grid-template:64px 1fr / 294px 1fr;overflow:hidden}
+header,.row,button,nav{display:flex;align-items:center;gap:9px}header{grid-column:1/-1;padding:0 20px;border-bottom:1px solid var(--line);background:#0e1722}header svg{width:34px}strong{font-size:19px;letter-spacing:2px}small,.code,output{font:12px monospace;letter-spacing:1px;color:var(--mut)}.push{margin-left:auto}
+button,select{font:inherit;color:inherit;background:#162332;border:1px solid #304052;border-radius:7px;padding:0 12px;min-height:36px;cursor:pointer;justify-content:center;white-space:nowrap}button:hover{border-color:var(--c)}button:disabled{opacity:.43;cursor:default}.primary{background:var(--a);color:#181a20;font-weight:bold;border-color:transparent}
+aside{background:#0f1925;padding:20px 17px;overflow:auto;z-index:2;border-right:1px solid var(--line)}
+h2{font-size:16px;letter-spacing:1px;margin:0}#library,#ports{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 20px}#ports button{padding:0 8px;justify-content:start;font-size:12px;height:40px}#ports b{color:var(--c);font: bold 13px monospace}#library button{flex-direction:column;position:relative;gap:1px;padding:4px 0 8px;font-size:13px}#library img{width:100%;height:76px;object-fit:contain;pointer-events:none}
+button.sel{background:#30241e;border-color:var(--a);color:#ffad7d}#ports .sel b{color:var(--a)}
+#detail{border-top:1px solid var(--line);padding-top:16px}#desc{color:#aec1d2;line-height:1.65;font-size:13px;min-height:43px;margin:10px 0}#apply{flex:1}#clear{margin-top:10px;width:100%;background:none;color:#b7c7d5}
+main{position:relative;overflow:hidden;min-width:0;min-height:0}#sky,#view,#links{position:absolute;width:100%;height:100%;inset:0}#sky{opacity:.63}#links,.hud{pointer-events:none}#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}.hud{position:absolute;left:24px;top:22px}h1{font-size:21px;font-weight:500;margin:0 0 7px}.hud small{color:var(--c)}nav{position:absolute;bottom:19px;left:50%;transform:translateX(-50%);background:#0b1421ed;border:1px solid #33465a;padding:5px;border-radius:11px;gap:3px}nav button{background:none;border-color:transparent;font-size:13px}.pin{position:absolute;transform:translate(-50%,-50%);border:1px solid #69bebf;background:#0d202de8;color:var(--c);font:bold 13px monospace;padding:0 10px;min-height:31px;border-radius:20px}
+#msg{position:absolute;top:18px;right:18px;color:#ffad7d;background:#1a202bde;border-radius:7px;padding:9px 12px;pointer-events:none}#msg:empty{display:none}
+#hint{position:absolute;bottom:85px;text-align:center;width:100%;pointer-events:none;color:#9baec0;font-size:12px}
+dialog{background:#111e2c;color:white;border:1px solid #405269;border-radius:14px;padding:22px;width:min(400px,94vw)}dialog::backdrop{background:#030810bc}dialog p{color:#b2c6d6;line-height:1.8}dialog .row{margin:10px 0}dialog button{font-size:13px}[hidden]{display:none!important}
+@media(max-height:750px){aside{padding:10px 14px}#library img{height:54px}#library,#ports{margin:6px 0 12px}#detail{padding-top:8px}}
+@media(max-width:830px){body{grid-template:52px 1fr min(322px,45dvh) / 100%}header{padding:0 9px;gap:6px}header small,#hint,#desc,aside h2,.wide{display:none}header button{font-size:12px;padding:0 8px}strong{font-size:15px}header svg{width:25px}aside{grid-row:3;border-top:1px solid var(--line);padding:10px}#library,#ports{grid-template-columns:repeat(4,1fr);margin:0 0 8px;gap:5px}#ports button{flex-direction:column;gap:2px;height:46px}#library img{height:46px}#library button{font-size:12px}#detail{padding-top:7px}#detail .row{margin-bottom:6px}#clear{margin:0}nav{bottom:7px;padding:2px;gap:0}nav button{font-size:12px;padding:0 7px;min-height:31px}.hud{top:10px;left:12px}h1{font-size:15px;margin-bottom:3px}.hud small{font-size:10px}#msg{top:53px;right:10px;font-size:12px}.pin{min-height:26px;font-size:11px;padding:0 6px}}
+</style>
+<header><svg viewBox="0 0 48 48" fill="#ff8951"><path d="M3 40 24 3 45 40 24 28 15 33 24 16 34 33 24 25 9 42Z"/></svg><strong>星渊号</strong><small>ASTRA–07　 /　 V2.0　龙骨</small><span class="push"></span><button id="undo" title="撤销">↶</button><button id="redo" title="重做">↷</button><button id="files">方案库</button><button id="save" class="primary">保存<span class="wide">方案</span></button></header>
+<aside>
+<h2 class="row">安装位 <small class="push">K1 / 通用接口</small></h2><div id="ports"></div>
+<h2 class="row">组件库 <small class="push">04</small></h2><div id="library"></div>
+<section id="detail"><div class="row"><b id="title"></b><output class="push" id="weight"></output></div><p id="desc"></p>
+<div class="row"><button id="solo">单独查看</button><button id="apply" class="primary"></button></div>
+<button id="clear"></button></section>
+</aside>
+<main><canvas id="sky"></canvas><canvas id="view"></canvas><svg id="links"></svg><div id="pins"></div>
+<div class="hud"><h1 id="name">远征型 · 改装工作台</h1><small id="stat"></small></div>
+<div id="msg" role="status"></div>
+<div id="hint">拖动旋转　·　滚轮缩放　·　右键平移　·　点选接口试装</div>
+<nav><button id="home">全舰</button><button id="zoom">龙骨</button><button id="rear">舰尾</button><button id="markers">接口</button><button id="power">启动</button><button id="orbit">环绕</button></nav></main>
+<dialog id="dialog"><div class="row"><h2>方案库</h2><button class="push" id="close">关闭</button></div><p>保存在此浏览器。导出配置可在另一台设备导入。试装中的组件需先安装才会保存。</p><div id="slots"></div><hr><div class="row"><button id="export">导出配置</button><button id="import">导入配置</button><input id="input" hidden type="file" accept=".json"></div></dialog>
+<script>/*JS*/</script></html>

@@ -1,5 +1,6 @@
 # Digital Universe · 三维资产库
 
+[星渊号 V2.0 · 龙骨改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [组件与存档说明](projects/astra/workbench/README.md)
 | 作品 | 可编辑源码 | 离线网页 | 预览 |
 | --- | --- | --- | --- |
 | 游鳞 | [模型与动画生成器](projects/youlin) | [Youlin.html](assets/youlin/Youlin.html) | [配乐短片](assets/youlin/Youlin-Preview.mp4) |
