@@ -3,6 +3,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
 import {ship,stages,rings,ports,library,mounts} from './hull.js'
 import '../workbench/space.js'
+import {corridor,stops} from './interior.js'
 const $=id=>document.getElementById(id),v=(...a)=>new T.Vector3(...a)
 const scene=new T.Scene
 function sun(x,y,z,color,intensity){
@@ -53,10 +54,10 @@ for(let id of Object.keys(shots))$(id).onclick=()=>{
 }
 function size(){
  renderer.setPixelRatio(Math.min(2,devicePixelRatio,Math.sqrt(3200000/innerWidth/innerHeight)))
- renderer.setSize(innerWidth,innerHeight,false);frame(mode)
+ renderer.setSize(innerWidth,innerHeight,false);if(!inside)frame(mode);else wake()
 }
 const names=['龙骨','舰首','双环','动力','舾装']
-const notes=['中央通道与桁架 · 四个 K1 安装位','低矮舰桥 · 前向传感器阵列','环径 210 m · 环心距 230 m','三联推进器 · 分区散热护甲','']
+const notes=['中央通道与桁架 · 四个 K1 安装位','前向观测台 · 双侧对接口','固定轴承座 · 四向转接通道','三联推进器 · 散热总管与推力架','']
 const catalog=new Map(library.map(m=>[m.id,m]))
 function load(slots){
  for(const [i,id] of slots.entries()){
@@ -105,11 +106,70 @@ $('save').onclick=async()=>{
   setTimeout(()=>URL.revokeObjectURL(url),10000);say('已导出当前总装阶段')
  }catch{say('导出失败，请重新打开页面再试')}finally{button.disabled=false}
 }
+let inside=false,deck,x,z,yaw,pitch,drag,held=0
+const keys=new Set(),clamp=T.MathUtils.clamp
+function jump(i){
+ x=stops[i][0]-2.7;z=0;yaw=.34;pitch=.025;wake()
+}
+stops.forEach(([,name],i)=>{
+ const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
+ $('stations').append(btn)
+})
+$('enter').onclick=()=>{
+ $('toast').textContent=''
+ deck??=corridor()
+ inside=true;orbit.enabled=false;document.body.classList.add('inside')
+ jump(mode==='aft'?5:mode==='mid'?2:0)
+}
+function release(){keys.clear();held=0;drag=null}
+$('exit').onclick=()=>{
+ inside=false;release();document.body.classList.remove('inside')
+ orbit.enabled=mode!=='side'
+ if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
+ wake()
+}
+$('reverse').onclick=()=>{yaw+=Math.PI;pitch=0;wake()}
+for(const [id,d] of [['back',-1],['forward',1]]){
+ $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=d;wake()}
+ $(id).onlostpointercapture=()=>held=0
+}
+window.addEventListener('blur',release)
+window.addEventListener('keydown',e=>{
+ if(!inside)return
+ if(e.key==='Escape')$('exit').click()
+ else {keys.add(e.code);wake()}
+})
+window.addEventListener('keyup',e=>keys.delete(e.code))
+canvas.onpointerdown=e=>{
+ if(inside){canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onpointermove=e=>{
+ if(!drag)return
+ yaw-=(e.clientX-drag[0])*.005
+ pitch=clamp(pitch+(e.clientY-drag[1])*.005,-1.35,1.35)
+ drag=[e.clientX,e.clientY];wake()
+}
+function walk(dt){
+ const {cam,scene}=deck
+ const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
+ const dist=dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?12:2.6)/Math.max(1,Math.hypot(f,r))
+ x=clamp(x+dist*(f*Math.cos(yaw)-r*Math.sin(yaw)),96.6,527.4)
+ z=clamp(z+dist*(f*Math.sin(yaw)+r*Math.cos(yaw)),-1.2,1.2)
+ cam.position.set(x,0,z);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+ cam.lookAt(x+Math.cos(yaw),Math.tan(pitch),z+Math.sin(yaw))
+ const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
+ $('readout').textContent=(i<0?'中央通道':stops[i][1])+'　·　'+x.toFixed(1)+' m'
+ $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':stops[i][3]
+ Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
+ renderer.render(scene,cam)
+}
 window.addEventListener('resize',size)
 build(4);size()
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
+ if(inside){if(!document.hidden&&(held||keys.size||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
  if(turn&&stage>=2){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
  if(orbit.enabled)orbit.update(dt)

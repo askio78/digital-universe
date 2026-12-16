@@ -75,6 +75,23 @@ for(const s of sides){
  for(let i=0;i<2;i++)tube(copper,134,1,70,-15-i*3,(30-i*3)*s)
  for(let i=0;i<3;i++)box(steel,91+i*13,-15,s*30,11,4,.75,-s*.84)
 }
+// Recessed forward observation deck and paired lateral docking collars.
+shell(69,82,1.3,3,7,10,graphite,26)
+shell(72,80,1,1,7,9,ink,28)
+for(let k=-3;k<=3;k++)box(lit,71.9,28,k*1.7,.25,1,1.24)
+for(const s of sides){
+ strut(graphite,[102,32,9*s],[119,47,9*s],.65)
+ box(steel,119,46,9*s,7,1.3,3)
+ tube(ink,116,1.25,3,46,s*9)
+ tube(lit,114.4,.7,.3,46,s*9)
+ for(const [z,r,h,c] of [[32,6,2,graphite],[33.6,5.3,1.4,silver],[34.4,4.5,.6,ink],[34.8,3.2,.4,steel]]){
+  put(new T.CylinderGeometry(r,r,h,24),c,161,0,z*s).rotation.x=P/2
+ }
+ for(let j=0;j<4;j++){
+  const a=j*P/2
+  box(rust,161+5*Math.cos(a),5*Math.sin(a),34.5*s,1.5,1.5,.5)
+ }
+}
 for(let k=0;k<8;k++)box(ink,139+k*3,25.3,0,1.7,1,18)
 bake()
 const fore=group
@@ -102,11 +119,45 @@ for(const s of sides)for(const j of sides){
 }
 bake()
 const core=group
+// Track the same local seating plane as the K1 library, including empty bays.
+for(const p of ports){
+ section('K1 / '+p.id+' · 锁座与横梁',ship.getObjectByName(p.id))
+ for(const k of sides){
+  const x=p.x+k*17
+  box(graphite,x,14*p.s,0,6,3,33)
+  for(const j of sides){
+   strut(steel,[x,5*p.s,j*5],[x,13*p.s,j*14],1.4)
+   box(steel,x,15*p.s,j*15.5,5,4,3)
+   box(rust,x,15*p.s,j*17,3,2,.5)
+  }
+ }
+ bake()
+}
+section('固定轴承座 / 前后转接舱')
+for(const x of [201,431])for(const s of sides){
+ tube(graphite,x+s*21,25,4)
+ tube(steel,x+s*23.5,24,1)
+ tube(copper,x+s*24.2,21,.6)
+ for(let j=0;j<8;j++){
+  const a=j*P/4
+  box(steel,x+s*21,25*Math.cos(a),25*Math.sin(a),6,3,5,a)
+ }
+}
+bake()
+const stators=group
 for(const [i,x] of [201,431].entries()){
  section('环舱承力结构',rings[i])
  for(let j=0;j<8;j++){
   let a=j*P/4
   const rad=(r,t)=>[x,r*Math.cos(a)-t*Math.sin(a),r*Math.sin(a)+t*Math.cos(a)]
+  if(j%2===0){
+   const [,y,z]=rad(59,5)
+   box(graphite,x,y,z,7,70,5,a)
+   for(const sign of sides){
+    const [,u,w]=rad(59,6)
+    box(steel,x+sign*3.5,u,w,1,68,2,a)
+   }
+  }
   for(const s of sides){
    strut(graphite,rad(62,s*3),rad(93,18*s),1.6)
    const [,y,z]=rad(86,s*5)
@@ -121,6 +172,17 @@ for(const [i,x] of [201,431].entries()){
 }
 section('05 · PROMETHEUS / 装甲与散热阵列')
 for(let s of sides){
+ // Route the radiator headers back to the thrust frame.
+ for(const y of [-2,-8]){
+  strut(copper,[604,y,41*s],[619,y-5,35*s],1.75)
+  strut(graphite,[619,y-5,35*s],[632,y-5,35*s],2.2)
+ }
+ for(const x of [514,597]){
+  box(graphite,x,9,41*s,5,40,5)
+  box(steel,x,10,44*s,4,33,1)
+ }
+ strut(steel,[595,30,35*s],[624,33,19*s],2.7)
+ strut(steel,[595,-21,39*s],[625,-26,34*s],2.5)
  box(graphite,551,27,s*35,89,3,15)
  box(steel,554,30,s*35,84,3,13)
  box(graphite,549,-20,s*39,96,12,12)
@@ -144,7 +206,7 @@ bake()
 const stern=group
 export const stages=[
  [ship.getObjectByName('中央龙骨'),core,...ports.map(p=>ship.getObjectByName(p.id))],
- [fore],[...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
+ [fore],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
 ]
 export const mounts=ports.map(p=>{
  const m=new T.Group;m.position.copy(p.at);m.rotation.x=p.s<0?P:0;m.name='K1 '+p.id;ship.add(m);return m
