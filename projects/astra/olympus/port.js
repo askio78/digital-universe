@@ -1,0 +1,59 @@
+import * as T from 'three'
+import {PORT,INNER,OUTER} from './eva.js'
+export function port(scene){
+ const group=new T.Group()
+ group.position.x=PORT;scene.add(group)
+ const grey=0x607580,dark=0x192839,ink=0x0a1621,orange=0xff802a,ice=0x9ddfff
+ const cube=new T.BoxGeometry(),cache=new Map()
+ function box(c,x,y,z,w,h,l){
+  if(!cache.has(c))cache.set(c,c===orange||c===ice?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c}))
+  const m=new T.Mesh(cube,cache.get(c));m.position.set(x,y,z);m.scale.set(w,h,l);group.add(m);return m
+ }
+ function sign(text,y,z,w,front=false){
+  const c=document.createElement('canvas');c.width=1024;c.height=160
+  const g=c.getContext('2d');g.fillStyle='#0a1928';g.fillRect(0,0,1024,160)
+  g.font='bold 104px sans-serif';g.fillStyle='#e0f5ff';g.textAlign='center';g.fillText(text,512,117,985)
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace
+  const m=new T.Mesh(new T.PlaneGeometry(w,w/6.4),new T.MeshBasicMaterial({map}))
+  m.position.set(0,y,z);m.rotation.y=front?0:Math.PI;group.add(m)
+ }
+ box(dark,0,-1.79,18.55,4,.18,33.1)
+ box(ink,0,1.76,18.55,4,.2,33.1)
+ box(dark,0,1.36,1.96,4,.74,.56)
+ sign('P01   左舷气闸',1.32,1.65,3.15)
+ sign('轴向通道',1.31,2.26,2.6,true)
+ for(const d of [-1,1]){
+  box(grey,d*1.9,0,18.6,.23,3.68,33)
+  box(orange,d*1.14,-1.68,18.6,.08,.018,32.8)
+  box(orange,d*1.62,-.64,18.6,.07,.07,32.5)
+  box(ice,d*.88,1.64,18.6,.21,.045,32.4)
+  for(let z=3;z<35;z+=3){
+   box(dark,d*1.78,0,z,.16,3.5,.26)
+   box(ink,d*1.78,.15,z+1.35,.06,1.08,2.25)
+   box(z>25?orange:ice,d*1.71,.38,z+1.35,.03,.07,1.71)
+   box(grey,d*.79,-1.695,z,.3,.02,.09)
+  }
+ }
+ const gates=[INNER,OUTER].map((z,i)=>{
+  box(ink,0,1.36,z,3.72,.68,.5)
+  sign(i?'02   外门':'01   内门',1.31,z-.27,2.68)
+  sign(i?'P01   左舷入口':'01   返回舰内',1.31,z+.29,2.64,true)
+  return [-1,1].map(d=>{
+   box(ink,d*1.6,-.33,z,.55,2.76,.5)
+   box(orange,d*1.39,-.31,z,.08,2.62,.55)
+   const door=new T.Group();group.add(door)
+   for(const m of [box(grey,0,-.34,z,1.33,2.73,.16),box(dark,0,-.36,z,1.13,2.22,.19),
+    box(orange,0,-.32,z,1.11,.16,.22),box(ice,-d*.59,-.33,z,.04,2.53,.2)])door.add(m)
+   return door
+  })
+ })
+ const lamps=Array.from({length:10},(_,i)=>box(ice,0,1.56,26.9+i*.73,1.25,.08,.17))
+ group.traverse(o=>o.layers.enable(1))
+ return {group,update(s){
+  gates.forEach((pair,i)=>pair.forEach((m,k)=>{
+   m.position.x=(k?1:-1)*(.665+(i?s.outer:s.inner)*1.34)
+   m.visible=Math.abs(m.position.x)<1.99
+  }))
+  lamps.forEach((m,i)=>m.material=cache.get(s.pressure>i*10.1?ice:orange))
+ }}
+}

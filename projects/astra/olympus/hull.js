@@ -43,6 +43,17 @@ function shell(x,end,h,h2,w,w2,c,y=0){
  for(const [u,a,b] of [[x,h,w],[end,h2,w2]])
   for(const [i,j] of [[1,.55],[.5,1],[-.5,1],[-1,.55],[-1,-.55],[-.5,-1],[.5,-1],[1,-.55]])points.push(u,y+i*a,j*b)
  for(let i=0;i<8;i++){let j=(i+1)%8
+  // Clear the port tunnel through both the pressure hull and the armour.
+  if(i===1&&x<159&&end>163&&w>=30&&w===w2){
+   for(const [a,b] of [[x,159],[159,163],[163,end]]){
+    for(const [hi,lo] of a===159?[[h/2,2],[-2,-h/2]]:[[h/2,-h/2]]){
+     const k=points.length/3
+     points.push(a,hi,w,a,lo,w,b,hi,w,b,lo,w)
+     idx.push(k,k+1,k+2,k+1,k+3,k+2)
+    }
+   }
+   continue
+  }
   // Split the deck faces around the same well on every overlapping shell.
   if(x<X-2&&end>X+2&&(i===7||(i===3&&y>0))){
    const sign=i===7?1:-1
@@ -93,6 +104,7 @@ shell(76,173,24,24,30,30,ink)
 for(const [x,b,c] of [[79,127,silver],[128,135,rust],[136,155,steel],[156,169,graphite]]){
  shell(x,b,25,25,32,32,c)
  for(const s of sides){
+  if(s>0&&x===156)continue
   box(ink,(x+b)/2,-3,32*s,b-x,5,.55)
   for(let k=x+2;k<b-1;k+=3.1)box(lit,k,-3,32.35*s,1.25,1.85,.35)
   for(let k of [x+1,b-1])for(let h of [11,-11])box(graphite,k,h,32.25*s,.7,.7,.45)
@@ -127,7 +139,21 @@ for(const s of sides){
  box(steel,119,46,9*s,7,1.3,3)
  tube(ink,116,1.25,3,46,s*9)
  tube(lit,114.4,.7,.3,46,s*9)
- for(const [z,r,h,c] of [[32,6,2,graphite],[33.6,5.3,1.4,silver],[34.4,4.5,.6,ink],[34.8,3.2,.4,steel]]){
+ if(s>0){
+  for(const [z,r,h,c] of [[32,6,2,graphite],[33.6,5.3,1.4,silver],[34.4,4.5,.6,ink],[34.8,3.2,.4,steel]]){
+   const shape=new T.Shape()
+   shape.absarc(0,0,r,0,2*P,false)
+   const hole=new T.Path()
+   hole.moveTo(-2,-2);hole.lineTo(-2,2);hole.lineTo(2,2);hole.lineTo(2,-2);hole.closePath()
+   shape.holes.push(hole)
+   put(new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}),c,161,0,z-h/2)
+  }
+  for(const d of sides){
+   box(rust,161+d*2.25,0,35.14,.14,3.4,.14)
+   for(const k of sides)box(steel,161+d*2.25,k*1.6,34.96,.16,.18,.52)
+   box(lit,161,2.5*d,35.05,2,.18,.14)
+  }
+ }else for(const [z,r,h,c] of [[32,6,2,graphite],[33.6,5.3,1.4,silver],[34.4,4.5,.6,ink],[34.8,3.2,.4,steel]]){
   put(new T.CylinderGeometry(r,r,h,24),c,161,0,z*s).rotation.x=P/2
  }
  for(let j=0;j<4;j++){

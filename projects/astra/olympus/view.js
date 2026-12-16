@@ -1,3 +1,5 @@
+import {airlock,PORT,INNER,OUTER} from './eva.js'
+import {port} from './port.js'
 import {bridge,sky} from './bridge.js'
 import {liftState,onBridge,TOP,X} from './lift.js'
 import * as T from 'three'
@@ -14,7 +16,7 @@ function sun(x,y,z,color,intensity){
 scene.add(ship,new T.HemisphereLight(0xe0eaff,0x8696b8,1.12))
 sun(-3,5,1.5,0xffdfb7,3.1);sun(1,2,-4,0xb5d8ff,4.1);sun(3,-2,2,0x9cb9ea,.85)
 sky(scene)
-const command=bridge(scene)
+const command=bridge(scene),passage=port(scene)
 let tick=0,timer
 function say(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',3000)}
 const canvas=$('view')
@@ -77,7 +79,7 @@ for(const n of names){
  $('steps').append(btn)
 }
 function build(n){
- command.room.visible=n>=1
+ passage.group.visible=command.room.visible=n>=1
  stage=n
  for(let i=0;i<stages.length;i++){
   for(const g of stages[i])g.visible=i<=n
@@ -112,11 +114,15 @@ $('save').onclick=async()=>{
  }catch{say('导出失败，请重新打开页面再试')}finally{button.disabled=false}
 }
 const lift=liftState(),person=lift.s
+const lock=airlock(person),air=lock.s
+let vertical=0
+const inPassage=()=>lock.near()&&person.z>1.2
 scene.children.filter(m=>m.isLight).forEach(m=>m.layers.enable(1))
 let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
 function jump(i){
+ if(inPassage()){say('请先复压并走回轴向通道');return}
  if(person.y||person.target){say('请先返回通道层');return}
  person.x=i?stops[i][0]-2.7:X;person.z=i?0:-1.18
  yaw=i?.34:Math.PI/2;pitch=i?.025:.085;wake()
@@ -125,25 +131,46 @@ stops.forEach(([,name],i)=>{
  const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
  $('stations').append(btn)
 })
+function visit(){
+ if(!person.y&&!person.target&&!inPassage()){
+  person.x=PORT;person.z=-.8;yaw=Math.PI/2;pitch=0;wake()
+ }
+}
+const shortcut=document.createElement('button');shortcut.textContent='左舷气闸';shortcut.onclick=visit
+$('stations').append(shortcut)
+$('eva').onclick=()=>{$('enter').click();visit()}
 $('enter').onclick=()=>{
  $('toast').textContent=''
  const first=!deck
  if(first){deck=corridor();scene.add(deck.scene)}
  scene.fog=new T.FogExp2(0x0a1422,.036)
- well.visible=true;command.room.visible=true;deck.cam.far=5100
+ for(const groups of stages)for(const g of groups)g.visible=true
+ passage.group.visible=true;well.visible=true;command.room.visible=true;deck.cam.far=5100
  inside=true;orbit.enabled=false;document.body.classList.add('inside')
  if(first)jump(0);else wake()
 }
-function release(){keys.clear();held=0;drag=null}
+function release(){vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
- scene.fog=null;well.visible=command.room.visible=stage>=1
+ scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside')
  orbit.enabled=mode!=='side'
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
  wake()
 }
-$('door').onclick=()=>{lift.door();wake()}
-$('ride').onclick=()=>{lift.ride();wake()}
+$('cycle').onclick=()=>{lock.action();wake()}
+$('home').onclick=()=>{
+ if(!lock.outside())return
+ air.auto=!air.auto
+ if(air.auto){yaw=-Math.PI/2;pitch=0}
+ wake()
+}
+$('look').onclick=()=>{yaw=Math.atan2(-person.z,300-person.x);pitch=-Math.atan2(air.height,Math.hypot(person.z,300-person.x));wake()}
+for(const [id,d] of [['up',1],['down',-1]]){
+ $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);vertical=d;wake()}
+ $(id).onlostpointercapture=()=>vertical=0
+}
+$('door').onclick=()=>{if(lock.near())lock.action();else lift.door();wake()}
+$('ride').onclick=()=>{if(!lock.near())lift.ride();wake()}
 $('locate').onclick=()=>{yaw=Math.atan2(1.6-person.z,X-person.x);pitch=0;wake()}
 $('face').onclick=()=>{yaw=Math.PI;pitch=0;wake()}
 $('control').onclick=()=>{if(onBridge(person))$('spin').click()}
@@ -161,11 +188,12 @@ for(const [id,d] of [['back',-1],['forward',1]]){
 window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
  if(!inside)return
+ if(e.code==='Space')e.preventDefault()
  if(e.key==='Escape')$('exit').click()
  else if(e.code==='KeyF'&&!e.repeat)$('seat').click()
  else if(e.code==='KeyG'&&!e.repeat)$('control').click()
  else if(e.code==='KeyE'&&!e.repeat)$('door').click()
- else if(e.code==='KeyR'&&!e.repeat)$('ride').click()
+ else if(e.code==='KeyR'&&!e.repeat)$(lock.outside()?'home':'ride').click()
  else {keys.add(e.code);wake()}
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
@@ -179,18 +207,57 @@ canvas.onpointermove=e=>{
  pitch=clamp(pitch+(e.clientY-drag[1])*.005,-1.35,1.35)
  drag=[e.clientX,e.clientY];wake()
 }
+function updatePort(){
+ const {z}=person,out=lock.outside(),near=lock.near(),inLock=z>INNER+.5&&z<OUTER-.5
+ const admit=z>=INNER-3&&z<INNER-.5&&air.mode==='ready'
+ const outbound=Math.sin(yaw)>0
+ const vacuumHint=outbound?'外门已开 · 向前出舱，按 E 复压回舰':'按 E 关闭外门并复压，或继续舱外活动'
+ const entryHint=outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
+ const canCycle=!air.auto&&inLock&&['entry','vacuum'].includes(air.mode)
+ $('cycle').hidden=!near||!(admit||canCycle)
+ $('cycle').textContent=admit?'开启内门 E':air.mode==='entry'?'泄压出舱 E':'复压回舰 E'
+ for(const id of ['look','home','up','down'])$(id).hidden=!out
+ if(!near)return
+ $('stations').hidden=inPassage()
+ $('ride').hidden=true
+ $('deckName').textContent='奥林匹斯号　 /　左舷 P01'
+ $('readout').textContent='左舷气闸　·　'+Math.round(air.pressure)+' kPa'
+ const modes={shut:'内门关闭中',admit:'正在开启内门',sealIn:'内门关闭中',pump:'正在泄压，等待外门解锁',release:'外门开启中',sealOut:'外门关闭中',fill:'正在复压，等待内门解锁'}
+ let hint='沿橙色引导线前往内门 · 距离 '+Math.round(INNER-z)+' 米'
+ if(!outbound&&air.mode==='entry')hint=entryHint
+ if(z>=INNER-.5)hint=air.mode==='vacuum'?'外门已开，向外移动至失重区':'请走离门槛再操作'
+ if(admit)hint='按 E 开启内门，走入气闸'
+ if(canCycle)hint=air.mode==='entry'?entryHint:vacuumHint
+ if(air.auto)hint='正在通过外门'
+ $('info').textContent=modes[air.mode]||hint
+ $('guide').textContent='WASD 移动　Shift 加速　E 操作气闸　·　通行时两道门互锁'
+ if(out){
+  $('readout').textContent='舱外活动　·　距气闸 '+Math.hypot(person.x-PORT,z-OUTER,air.height).toFixed(1)+' 米'
+  $('home').textContent=air.auto?'取消返舱 R':'辅助返舱 R'
+  $('info').textContent=air.auto?'正在对准左舷气闸，抵达后按 E 复压':'左舷试航区 · 点击「回望母舰」观察双环'
+  $('guide').textContent='WASD 平移　空格上升　Q 下降　Shift 加速　R 辅助返舱'
+ }
+}
 function walk(dt){
  const {cam}=deck
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
  const dist=seated?0:dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?12:2.6)/Math.max(1,Math.hypot(f,r))
- lift.step(dt,dist*(f*Math.cos(yaw)-r*Math.sin(yaw)),dist*(f*Math.sin(yaw)+r*Math.cos(yaw)))
+ lock.cycle(dt)
+ const dx=f*Math.cos(yaw)-r*Math.sin(yaw),dz=f*Math.sin(yaw)+r*Math.cos(yaw)
+ if(lock.outside()||air.auto){
+  lock.fly(dt,[dx,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')),dz],keys.has('ShiftLeft')||keys.has('ShiftRight'))
+ }else if(lock.near())lock.walk(dist*dx,dist*dz)
+ else lift.step(dt,dist*dx,dist*dz)
+ passage.update(air)
+ if(inPassage()&&air.outer>0)cam.layers.enable(0)
+ else cam.layers.disable(0)
  deck.sync(person)
  const {x,y,z,open,want,target}=person
  const upper=y===TOP,aboard=onBridge(person)
  command.update(person,turn,rings)
- scene.fog.density=upper?.006:.036
+ scene.fog.density=inPassage()?.00045:upper?.006:.036
  if(seated)cam.position.set(90.92,TOP-.24,0)
- else cam.position.set(x,y,z)
+ else cam.position.set(x,y+air.height,z)
  cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
  cam.lookAt(cam.position.x+Math.cos(yaw),cam.position.y+Math.tan(pitch),cam.position.z+Math.sin(yaw))
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
@@ -218,6 +285,7 @@ function walk(dt){
   if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
   if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　双环'+(turn?'运行中':'已暂停')
  }
+ updatePort()
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  renderer.render(scene,cam)
 }
@@ -227,7 +295,7 @@ function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
  if(turn&&(inside||stage>=2)&&!document.hidden){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
- if(inside){if(!document.hidden&&((turn&&person.y===TOP)||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
+ if(inside){if(!document.hidden&&((turn&&(person.y===TOP||inPassage()))||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings)
  if(orbit.enabled)orbit.update(dt)
