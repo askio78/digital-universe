@@ -176,8 +176,8 @@ export function corridor(){
  scene.traverse(o=>o.layers.set(1))
  function sync({y,open,target}){
   cab.position.y=y
-  doors.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.585+open*1.17))
-  gates.forEach((m,i)=>m.position.x=doors[i].position.x)
+  doors.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.585+(y===0?open:0)*1.17))
+  gates.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.585+open*1.17))
   for(const {bar,i} of meters)bar.material.color.setHex(i<=10*y/TOP?blue:edge)
   for(const arrow of arrows)arrow.rotation.z=Math.sign(arrow.position.x-X)*(target===TOP&&y<TOP||!target&&!y?-.52:.52)
  }

@@ -77,7 +77,8 @@ for(const d of sides){
  }
 }
 box(graphite,X,16,Z+1.9,4,36,.12)
-box(graphite,X,17.5,Z-1.9,4,33,.12)
+box(graphite,X,14.6,Z-1.9,4,27.2,.12)
+box(graphite,X,32.45,Z-1.9,4,3.1,.12)
 for(const d of sides)box(rust,X+d*1.55,34.4,Z,.26,.1,3)
 bake()
 export const well=group
@@ -98,15 +99,21 @@ for(const [x,b,c] of [[79,127,silver],[128,135,rust],[136,155,steel],[156,169,gr
   box(graphite,(x+b)/2,25.2,s*14,b-x-3,.55,2.7)
  }
 }
-shell(75,119,3,4,11,17,graphite,26)
-shell(79,114,2,2,11,15,ink,30)
+shell(75,119,2,2,11,17,graphite,26)
+shell(102.5,114,2,2,14,15,ink,30)
+for(const d of sides){
+ box(graphite,90.7,30,d*9.25,24,4,.55)
+ box(steel,90.7,28.44,d*10,24,.88,2)
+}
+for(const z of [-9,-6,-3,3,6,9])box(graphite,79,30,z,.44,4,.24)
+for(const y of [28.55,31.65])box(graphite,79,y,0,.62,.8,18)
 shell(78,115,1,1,12,16,steel,33)
 tube(graphite,12,1.7,22);tube(rust,1,1,2)
 for(const s of sides){
  tube(steel,22,1,38,0,9*s);tube(rust,4,1.25,2,0,9*s)
  strut(steel,[111,32,9*s],[119,48,9*s],.85)
  box(rust,119,48,9*s,3,1,2)
- for(let i=0;i<9;i++)box(lit,81+i*3.65,30,(11.5+i*.42)*s,2.4,1,.8)
+ for(let i=6;i<9;i++)box(lit,81+i*3.65,30,(11.5+i*.42)*s,2.4,1,.8)
  for(let i=0;i<6;i++)box(ink,139+2.5*i,6,s*32,1.2,7,.8)
  for(let i=0;i<2;i++)tube(copper,134,1,70,-15-i*3,(30-i*3)*s)
  for(let i=0;i<3;i++)box(steel,91+i*13,-15,s*30,11,4,.75,-s*.84)

@@ -14,14 +14,14 @@ small,output{font:12px ui-monospace,monospace;letter-spacing:1.6px;color:var(--m
 #top{top:var(--g)}#route{bottom:var(--g)}#route nav{flex-wrap:wrap;border:none;padding:0}#readout{font-size:18px;margin:4px 0}#walk button{touch-action:none;user-select:none}
 @media(max-width:800px){header .row{gap:4px}header button{padding:0 6px;font-size:12px}#deck>div{padding:8px;gap:5px}#route nav button{height:27px;font-size:11px;padding:0 5px}#route small{display:none}#readout{font-size:14px}#info{font-size:11px}}
 #walk{flex-wrap:wrap;gap:5px}#toast{z-index:2}
-</style>
+[hidden]{display:none!important}</style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.3</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.4</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button id="enter">进入舰内</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin">双环启动</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾</button><button id="side">正侧</button><button id="auto">环绕</button></nav></footer>
 <aside id="deck">
-<div id="top"><section><small>奥林匹斯号　 /　轴向通道</small><div id="readout"></div><span id="info"></span></section><button id="exit">总装视图</button></div>
-<div id="route"><nav id="stations"></nav><div class="row" id="walk"><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small>拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，其他侧门施工中</small></div>
+<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><div id="readout"></div><span id="info"></span></section><button id="exit">总装视图</button></div>
+<div id="route"><nav id="stations"></nav><div class="row" id="walk"><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，其他侧门施工中</small></div>
 </aside>
 <div id="toast" role="status"></div><script>/*JS*/</script></body></html>

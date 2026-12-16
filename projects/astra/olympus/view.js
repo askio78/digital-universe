@@ -1,4 +1,5 @@
-import {liftState,TOP,X} from './lift.js'
+import {bridge,sky} from './bridge.js'
+import {liftState,onBridge,TOP,X} from './lift.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -12,6 +13,8 @@ function sun(x,y,z,color,intensity){
 }
 scene.add(ship,new T.HemisphereLight(0xe0eaff,0x8696b8,1.12))
 sun(-3,5,1.5,0xffdfb7,3.1);sun(1,2,-4,0xb5d8ff,4.1);sun(3,-2,2,0x9cb9ea,.85)
+sky(scene)
+const command=bridge(scene)
 let tick=0,timer
 function say(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',3000)}
 const canvas=$('view')
@@ -74,6 +77,7 @@ for(const n of names){
  $('steps').append(btn)
 }
 function build(n){
+ command.room.visible=n>=1
  stage=n
  for(let i=0;i<stages.length;i++){
   for(const g of stages[i])g.visible=i<=n
@@ -109,6 +113,7 @@ $('save').onclick=async()=>{
 }
 const lift=liftState(),person=lift.s
 scene.children.filter(m=>m.isLight).forEach(m=>m.layers.enable(1))
+let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
 function jump(i){
@@ -125,13 +130,13 @@ $('enter').onclick=()=>{
  const first=!deck
  if(first){deck=corridor();scene.add(deck.scene)}
  scene.fog=new T.FogExp2(0x0a1422,.036)
- well.visible=true
+ well.visible=true;command.room.visible=true;deck.cam.far=5100
  inside=true;orbit.enabled=false;document.body.classList.add('inside')
  if(first)jump(0);else wake()
 }
 function release(){keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
- scene.fog=null;well.visible=stage>=1
+ scene.fog=null;well.visible=command.room.visible=stage>=1
  inside=false;release();document.body.classList.remove('inside')
  orbit.enabled=mode!=='side'
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
@@ -139,6 +144,15 @@ $('exit').onclick=()=>{
 }
 $('door').onclick=()=>{lift.door();wake()}
 $('ride').onclick=()=>{lift.ride();wake()}
+$('locate').onclick=()=>{yaw=Math.atan2(1.6-person.z,X-person.x);pitch=0;wake()}
+$('face').onclick=()=>{yaw=Math.PI;pitch=0;wake()}
+$('control').onclick=()=>{if(onBridge(person))$('spin').click()}
+$('seat').onclick=()=>{
+ if(!onBridge(person)||Math.hypot(person.x-91,person.z)>2.45)return
+ seated=!seated
+ if(seated){yaw=Math.PI;pitch=-.03}
+ wake()
+}
 $('reverse').onclick=()=>{yaw+=Math.PI;pitch=0;wake()}
 for(const [id,d] of [['back',-1],['forward',1]]){
  $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=d;wake()}
@@ -148,6 +162,8 @@ window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
  if(!inside)return
  if(e.key==='Escape')$('exit').click()
+ else if(e.code==='KeyF'&&!e.repeat)$('seat').click()
+ else if(e.code==='KeyG'&&!e.repeat)$('control').click()
  else if(e.code==='KeyE'&&!e.repeat)$('door').click()
  else if(e.code==='KeyR'&&!e.repeat)$('ride').click()
  else {keys.add(e.code);wake()}
@@ -166,22 +182,42 @@ canvas.onpointermove=e=>{
 function walk(dt){
  const {cam}=deck
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
- const dist=dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?12:2.6)/Math.max(1,Math.hypot(f,r))
+ const dist=seated?0:dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?12:2.6)/Math.max(1,Math.hypot(f,r))
  lift.step(dt,dist*(f*Math.cos(yaw)-r*Math.sin(yaw)),dist*(f*Math.sin(yaw)+r*Math.cos(yaw)))
  deck.sync(person)
  const {x,y,z,open,want,target}=person
- cam.position.set(x,y,z);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
- cam.lookAt(x+Math.cos(yaw),y+Math.tan(pitch),z+Math.sin(yaw))
+ const upper=y===TOP,aboard=onBridge(person)
+ command.update(person,turn,rings)
+ scene.fog.density=upper?.006:.036
+ if(seated)cam.position.set(90.92,TOP-.24,0)
+ else cam.position.set(x,y,z)
+ cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+ cam.lookAt(cam.position.x+Math.cos(yaw),cam.position.y+Math.tan(pitch),cam.position.z+Math.sin(yaw))
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
  const moving=y!==target
- $('door').hidden=!lift.near()||!!(target||y)
+ $('door').hidden=!lift.near()||moving||z< -2
  $('door').disabled=lift.inDoor()
  $('door').textContent=lift.inDoor()?'通行中':want?'关门 E':'开门 E'
  $('ride').hidden=!lift.inside()
  $('ride').disabled=moving
  $('ride').textContent=moving?(target?'上行中':'下行中'):y?'下行 R':'上行 R'
  $('readout').textContent=lift.inside()?'L01 升降舱　·　高度 '+y.toFixed(1)+' 米':(i<0?'中央通道':stops[i][1])+'　·　'+x.toFixed(1)+' 米'
- $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':i?stops[i][2]:moving?'抬头可见井道与天窗':y===TOP?'指挥甲板施工中 · 请乘原梯下行':lift.inside()?'按 R 上行 · 转身后可原路返回':want?'向前走进升降舱，门槛有人时保持开启':'按 E 开门 · 按住 W 走进升降舱'
+ $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':i?stops[i][2]:moving?'抬头可见井道与天窗':lift.inside()?'按 R 上行 · 转身后可原路返回':want?'向前走进升降舱，门槛有人时保持开启':'按 E 开门 · 按住 W 走进升降舱'
+ $('stations').hidden=upper
+ $('deckName').textContent=upper?'奥林匹斯号　 /　指挥甲板':'奥林匹斯号　 /　轴向通道'
+ $('seat').hidden=!aboard||Math.hypot(x-91,z)>2.45
+ $('seat').textContent=seated?'离席 F':'入座 F'
+ $('face').hidden=!aboard||seated
+ $('locate').hidden=!aboard||seated
+ for(const id of ['forward','back'])$(id).hidden=seated
+ $('control').hidden=!aboard
+ $('control').textContent=turn?'暂停双环 G':'启动双环 G'
+ $('guide').textContent=upper?'拖动环视　WASD 移动　F 入座或离席　G 控制双环　Esc 总装视图':'拖动环视　WASD 移动　Shift 加速　Esc 总装视图　·　站点直达仅限通道层'
+ if(upper){
+  $('info').textContent=aboard?(seated?'舰长席已就位 · 按 F 离席':'靠近中央座椅按 F 入座 · 返程可点「朝向升降口」'):(moving?'正在关闭舱门':want?'转身直走至通道中央，再点「面向舰首」':'按 E 开门')
+  if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
+  if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　双环'+(turn?'运行中':'已暂停')
+ }
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  renderer.render(scene,cam)
 }
@@ -190,9 +226,10 @@ build(4);size()
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- if(turn&&stage>=2&&!document.hidden){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
- if(inside){if(!document.hidden&&(held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
+ if(turn&&(inside||stage>=2)&&!document.hidden){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
+ if(inside){if(!document.hidden&&((turn&&person.y===TOP)||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
+ command.update(person,turn,rings)
  if(orbit.enabled)orbit.update(dt)
  renderer.render(scene,orbit.enabled?camera:ortho)
 }
