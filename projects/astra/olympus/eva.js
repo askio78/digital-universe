@@ -38,8 +38,8 @@ export function airlock(p){
    if(z<=1.2)return z>=-1.2
    const offset=Math.abs(x-PORT)
    if(offset>1.16)return false
-   if(Math.abs(z-INNER)<.53)return offset<.96&&s.mode==='entry'&&s.inner===1
-   if(Math.abs(z-OUTER)<.53)return offset<.96&&s.mode==='vacuum'
+   if(Math.abs(z-INNER)<.53)return offset<.46&&s.mode==='entry'&&s.inner===1
+   if(Math.abs(z-OUTER)<.53)return offset<.46&&s.mode==='vacuum'
    return z<=36.1
   }
   for(let i=0;i<n;i++){
@@ -58,14 +58,14 @@ export function airlock(p){
    if(p.z<=30.05)s.auto=false
    v.fill(0);return
   }
-  const k=(boost?54:13)/Math.max(1,Math.hypot(...axes))
+  const k=(boost?54:2.6)/Math.max(1,Math.hypot(...axes))
   for(let i=0;i<3;i++){
    v[i]+=(axes[i]*k-v[i])*(1-Math.exp(-dt*5))
    if(Math.abs(v[i])<.01)v[i]=0
   }
   p.x=clamp(p.x+v[0]*dt,65,179)
   s.height=clamp(s.height+v[1]*dt,-84,84)
-  const aligned=Math.abs(p.x-PORT)<.94&&Math.abs(s.height)<.18
+  const aligned=Math.abs(p.x-PORT)<.46&&Math.abs(s.height)<.18
   p.z=clamp(p.z+v[2]*dt,aligned?35.4:36,320)
   if(!outside()){v.fill(0);s.height=0}
  }

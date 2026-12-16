@@ -17,16 +17,16 @@ export function port(scene){
   const m=new T.Mesh(new T.PlaneGeometry(w,w/6.4),new T.MeshBasicMaterial({map}))
   m.position.set(0,y,z);m.rotation.y=front?0:Math.PI;group.add(m)
  }
- box(dark,0,-1.79,18.55,4,.18,33.1)
- box(ink,0,1.76,18.55,4,.2,33.1)
+ box(dark,0,-1.79,18.35,4,.18,32.7)
+ box(ink,0,1.76,18.35,4,.2,32.7)
  box(dark,0,1.36,1.96,4,.74,.56)
- sign('P01   左舷气闸',1.32,1.65,3.15)
+ sign('P01   左舷气闸',1.26,1.65,2.42)
  sign('轴向通道',1.31,2.26,2.6,true)
  for(const d of [-1,1]){
-  box(grey,d*1.9,0,18.6,.23,3.68,33)
+  box(grey,d*1.9,0,18.35,.23,3.68,32.5)
   box(orange,d*1.14,-1.68,18.6,.08,.018,32.8)
-  box(orange,d*1.62,-.64,18.6,.07,.07,32.5)
-  box(ice,d*.88,1.64,18.6,.21,.045,32.4)
+  box(orange,d*1.62,-.6,18.35,.045,.045,32)
+  box(ice,d*.88,1.64,18.6,.12,.045,32.4)
   for(let z=3;z<35;z+=3){
    box(dark,d*1.78,0,z,.16,3.5,.26)
    box(ink,d*1.78,.15,z+1.35,.06,1.08,2.25)
@@ -35,15 +35,15 @@ export function port(scene){
   }
  }
  const gates=[INNER,OUTER].map((z,i)=>{
-  box(ink,0,1.36,z,3.72,.68,.5)
-  sign(i?'02   外门':'01   内门',1.31,z-.27,2.68)
-  sign(i?'P01   左舷入口':'01   返回舰内',1.31,z+.29,2.64,true)
+  box(ink,0,1.15,z,3.72,1.1,.5)
+  sign(i?'02   外门':'01   内门',1.02,z-.27,2.08)
+  sign(i?'P01   左舷入口':'01   返回舰内',1.12,z+(i?.43:.29),i?1.91:2.08,true)
   return [-1,1].map(d=>{
-   box(ink,d*1.6,-.33,z,.55,2.76,.5)
-   box(orange,d*1.39,-.31,z,.08,2.62,.55)
+   box(ink,d*1.32,-.55,z,1.04,2.3,.5)
+   box(orange,d*.84,-.55,z,.07,2.3,.55)
    const door=new T.Group();group.add(door)
-   for(const m of [box(grey,0,-.34,z,1.33,2.73,.16),box(dark,0,-.36,z,1.13,2.22,.19),
-    box(orange,0,-.32,z,1.11,.16,.22),box(ice,-d*.59,-.33,z,.04,2.53,.2)])door.add(m)
+   for(const m of [box(grey,0,-.55,z,.8,2.3,.16),box(dark,0,-.55,z,.68,1.95,.19),
+    box(orange,0,-.55,z,.68,.09,.22),box(ice,-d*.36,-.55,z,.027,2.12,.2)])door.add(m)
    return door
   })
  })
@@ -51,8 +51,8 @@ export function port(scene){
  group.traverse(o=>o.layers.enable(1))
  return {group,update(s){
   gates.forEach((pair,i)=>pair.forEach((m,k)=>{
-   m.position.x=(k?1:-1)*(.665+(i?s.outer:s.inner)*1.34)
-   m.visible=Math.abs(m.position.x)<1.99
+   m.position.x=(k?1:-1)*(.4+(i?s.outer:s.inner)*.81)
+   m.visible=Math.abs(m.position.x)<1.2
   }))
   lamps.forEach((m,i)=>m.material=cache.get(s.pressure>i*10.1?ice:orange))
  }}

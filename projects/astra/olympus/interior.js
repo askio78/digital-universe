@@ -75,17 +75,17 @@ export function corridor(){
     box(light,x,1.62,.66,3.31,.07,.18)
     continue
    }
-   box(grey,x,0,2.22*s,3.94,2.56,.13)
-   box(edge,x,.86,2.14*s,3.96,.55,.12)
-   box(white,x,1.43,1.88*s,3.94,.15,.84,s*.76)
-   box(edge,x,-1.39,1.9*s,3.95,.13,.86,-s*.82)
+   box(grey,x,0,1.9*s,3.94,2.56,.2)
+   box(edge,x,.86,1.78*s,3.96,.55,.12)
+   box(white,x,1.43,1.68*s,3.94,.15,.84,s*.76)
+   box(edge,x,-1.39,1.68*s,3.95,.13,.86,-s*.82)
    box(white,x,1.72,1.04*s,3.92,.15,.92)
-   box(light,x,1.62,.66*s,3.31,.07,.18)
+   box(light,x,1.62,.66*s,3.31,.05,.11)
    box(blue,x,-1.47,1.65*s,3.34,.045,.06)
-   box(dark,x,-.68,2.1*s,3.97,.11,.12)
-   for(const d of [-1,1])box(grey,x+d*1.8,-.68,2.03*s,.07,.11,.23)
-   box(orange,x,-.68,1.94*s,3.72,.05,.05)
-   box(edge,x-2,0,2.1*s,.16,2.5,.2)
+   box(dark,x,-.6,1.79*s,3.97,.11,.12)
+   for(const d of [-1,1])box(grey,x+d*1.8,-.6,1.88*s,.06,.07,.54)
+   box(orange,x,-.6,1.62*s,3.72,.044,.044)
+   box(edge,x-2,0,1.86*s,.16,2.5,.2)
    box(grey,x-2,-1.68,.95*s,.12,.035,.18)
   }
  }
@@ -99,11 +99,11 @@ export function corridor(){
    box(dark,x,-.18,1.94*s,3.8,3,.26)
    box(i===1||i===4?0x19688a:0xb84a1c,x,.36,1.79*s,3.76,1.65,.07)
    for(const d of [-1,1]){
-    box(edge,x+d*.59,-.43,1.7*s,1.14,2.5,.14)
-    box(grey,x+d*.59,-.36,1.61*s,.94,2.12,.05)
-    box(dark,x+d*.59,.08,1.57*s,.77,.43,.05)
-    box(blue,x+d*.59,.18,1.53*s,.58,.025,.03)
-    box(white,x+d*1.22,-.27,1.65*s,.09,2.84,.2)
+    box(edge,x+d*.45,-.55,1.7*s,.88,2.3,.14)
+    box(grey,x+d*.45,-.55,1.61*s,.72,1.96,.05)
+    box(dark,x+d*.45,.08,1.57*s,.58,.43,.05)
+    box(blue,x+d*.45,.18,1.53*s,.58,.025,.03)
+    box(white,x+d*.96,-.55,1.65*s,.09,2.3,.2)
    }
    box(dark,x+1.53,-.24,1.71*s,.42,.74,.12)
    for(let n=0;n<5;n++)box(n?blue:orange,x+1.53,-.05-n*.075,1.64*s,.28-n*.03,.028,.03)
@@ -121,15 +121,15 @@ export function corridor(){
   label('奥林匹斯号 · 01',312+215.78*s,0,0,2.6,.49,-s*Math.PI/2)
  }
  // Landing and sill. The frame stays on deck 01 while the car moves.
- box(dark,X,1.29,2,4,.95,1.3)
+ box(dark,X,1.17,2,4,1.14,1.3)
  box(edge,X,-1.75,2,4,.1,1.3)
  box(orange,X,-1.69,1.58,2.36,.018,.085)
  label('01 / 舰桥升降舱',X,1.12,1.34,2.95,.46,Math.PI)
  for(const d of [-1,1]){
-  box(edge,X+d*1.6,-.42,2,.84,2.56,1.32)
-  box(orange,X+d*1.3,-.42,1.32,.23,2.56,.09)
-  box(light,X+d*1.29,-.42,1.26,.037,1.88,.04)
-  box(white,X+d*1.16,-.42,2,.04,2.55,1.22)
+  box(edge,X+d*1.45,-.55,2,1.1,2.3,1.32)
+  box(orange,X+d*1,-.55,1.32,.18,2.3,.09)
+  box(light,X+d*1,-.55,1.26,.025,1.88,.04)
+  box(white,X+d*.92,-.55,2,.04,2.3,1.22)
  }
  const cab=new T.Group(),doors=[],meters=[],arrows=[]
  scene.add(cab)
@@ -157,24 +157,24 @@ export function corridor(){
    const bar=part(cab,edge,X+d*1.18,-.96+i*.194,6.085,.14,.12,.028)
    meters.push({bar,i})
   }
-  part(g,grey,0,-.43,1.63,1.17,2.54,.14)
-  part(g,edge,0,-.46,1.55,.99,2.26,.04)
-  part(g,dark,0,.08,1.52,.96,.42,.04)
-  part(g,blue,0,.1,1.49,.76,.037,.02)
-  part(g,orange,-d*.54,-.43,1.54,.055,2.4,.04)
+  part(g,grey,0,-.55,1.63,.9,2.3,.14)
+  part(g,edge,0,-.55,1.55,.76,2.04,.04)
+  part(g,dark,0,.08,1.52,.72,.31,.04)
+  part(g,blue,0,.1,1.49,.58,.025,.02)
+  part(g,orange,-d*.41,-.55,1.54,.04,2.22,.04)
   part(cab,grey,X+d*1.8,0,Z,.12,3.4,3.5)
   part(cab,edge,X+d*1.71,0,Z,.08,2.92,2.6)
   part(cab,orange,X+d*1.59,-.66,Z,.07,.074,3.2)
   part(cab,orange,X+d*1.47,-1.68,Z,.054,.015,3)
   part(cab,light,X+d*1.42,1.58,Z,.12,.07,3.4)
-  part(cab,dark,X+d*1.5,-.43,2.76,.68,2.55,.13)
+  part(cab,dark,X+d*1.375,-.55,2.76,.95,2.3,.13)
   part(cab,edge,X,1.55,Z+d*1.69,3.65,.32,.22)
   for(const k of [-1,1])part(cab,light,X+d*1.53,0,Z+k*1.52,.06,3.05,.06)
  }
- part(cab,edge,X,1.21,2.76,3.7,.8,.13)
+ part(cab,edge,X,1.11,2.76,3.7,1.02,.13)
  part(cab,orange,X,-1.69,2.82,2.4,.018,.08)
  // Inner gate protects the moving cab from the landing shaft.
- const gates=doors.map(()=>part(cab,edge,X,-.43,2.77,1.17,2.54,.07))
+ const gates=doors.map(()=>part(cab,edge,X,-.55,2.77,.9,2.3,.07))
  for(const [color,list] of batch){
   const mesh=new T.InstancedMesh(cube,panel(color),list.length)
   list.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
@@ -182,8 +182,8 @@ export function corridor(){
  scene.traverse(o=>o.layers.set(1))
  function sync({y,open,target}){
   cab.position.y=y
-  doors.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.585+(y===0?open:0)*1.17))
-  gates.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.585+open*1.17))
+  doors.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.45+(y===0?open:0)*.9))
+  gates.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.45+open*.9))
   for(const {bar,i} of meters)bar.material.color.setHex(i<=10*y/TOP?blue:edge)
   for(const arrow of arrows)arrow.rotation.z=Math.sign(arrow.position.x-X)*(target===TOP&&y<TOP||!target&&!y?-.52:.52)
  }

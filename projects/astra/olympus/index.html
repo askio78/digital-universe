@@ -14,14 +14,36 @@ small,output{font:12px ui-monospace,monospace;letter-spacing:1.6px;color:var(--m
 #top{top:var(--g)}#route{bottom:var(--g)}#route nav{flex-wrap:wrap;border:none;padding:0}#readout{font-size:18px;margin:4px 0}#walk button{touch-action:none;user-select:none}
 @media(max-width:800px){header .row{gap:4px}header button{padding:0 6px;font-size:12px}#deck>div{padding:8px;gap:5px}#route nav button{height:27px;font-size:11px;padding:0 5px}#route small{display:none}#readout{font-size:14px}#info{font-size:11px}}
 #walk{flex-wrap:wrap;gap:5px}#toast{z-index:2}
-[hidden]{display:none!important}header .row{flex-wrap:wrap;justify-content:center}#route{gap:6px}</style>
-<body><canvas id="sky"></canvas><canvas id="view"></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.5</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
-<div class="row"><button class="on" id="eva">左舷气闸</button><button id="enter">进入舰内</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin">双环启动</button></div></header>
+[hidden]{display:none!important}header .row{flex-wrap:wrap;justify-content:center}#route{gap:6px}
+#ruler{pointer-events:none}body.inside #ruler{display:none}
+#mapBox{position:absolute;right:var(--g);top:calc(var(--g) + 116px);width:clamp(242px,23vw,340px);height:auto;aspect-ratio:320/196;padding:0;background:#061321ed;box-shadow:0 6px 25px #02071155;cursor:zoom-in;overflow:hidden}
+#mapBox.big{width:min(650px,87vw,85vh);cursor:zoom-out;top:50%;right:50%;transform:translate(50%,-50%);z-index:3}
+#toggleMap.on{background:#123449;color:#93e2ee;border-color:#4ea7c0}
+dialog{width:min(630px,94vw);max-height:90vh;padding:24px;background:#0b1928;border:1px solid #48617b;color:#dbeaf4;border-radius:16px;line-height:1.6}
+dialog::backdrop{background:#020810bd}dialog form{float:right}dialog h2{margin:8px 0 16px}dialog .row{flex-wrap:wrap}dialog input{width:78px;background:#1c3146;color:white;border:1px solid #536f88;padding:9px;border-radius:6px}dialog strong{display:block;color:#85e3df;margin-top:20px;font-size:17px}dialog h3{font-size:14px;margin:16px 0 6px}dialog p{margin:9px 0;color:#adc3d7}dialog summary{cursor:pointer;color:#ffad77}.bar{display:flex;height:9px;border-radius:4px;background:#24354a;overflow:hidden}.legend{display:flex;gap:5px 15px;flex-wrap:wrap;font-size:12px;margin-top:7px}.legend i{display:inline-block;width:8px;height:8px;margin-right:6px}.note{font-size:12px;border-top:1px solid #29405a;padding-top:10px}
+@media(max-width:1120px){nav button{padding:0 8px}#steps button{min-width:0}footer{flex-wrap:wrap}}
+@media(max-width:800px){#mapBox{width:205px;top:calc(var(--g) + 125px)}#top .row{gap:4px}#top{align-content:flex-start}#top section:first-child{max-width:100%}}
+@media(max-height:560px){#mapBox{width:175px;top:110px}}
+#modulePlan{display:grid;grid-template-columns:5fr 3.6fr 5fr;gap:3px;max-width:315px;margin:14px auto;color:#d4faff;text-align:center;font-size:12px}
+#modulePlan span{background:#184553;padding:4px 0}#modulePlan b{grid-column:2;grid-row:1/5;align-self:stretch;display:grid;place-items:center;background:#203044}
+@media(min-width:801px) and (max-width:1050px){header .row{max-width:60%}}
+</style>
+<body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.5.1</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<div class="row"><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="enter">进入舰内</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin">双环启动</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
-<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾</button><button id="side">正侧</button><button id="auto">环绕</button></nav></footer>
+<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
 <aside id="deck">
-<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><div id="readout"></div><span id="info"></span></section><button id="exit">总装视图</button></div>
+<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
+<button id="mapBox" aria-label="放大或缩小舰内地图"><canvas id="radar" width="960" height="588"></canvas></button>
 <div id="route"><nav id="stations"></nav><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，其他侧门施工中</small></div>
 </aside>
+<dialog id="crew"><form method="dialog"><button>关闭</button></form>
+<small>奥林匹斯号　 /　双环空间规划</small><h2>船员编制试算</h2>
+<section class="row">人数 <input aria-label="人数" type="number" min="1" max="1200" value="320"><button data-people="320">常驻 320</button><button data-people="1200">扩容 1200</button></section>
+<article></article>
+<details><summary>空间假设与计算方法</summary><div id="modulePlan"></div>
+<p>重力环外半径 105 米，内半径 93 米，轴向宽 20 米。每环试排两层，每层沿周向分 48 段，扣除 8 处辐条。假设两层地板半径为 97 和 101 米，每段取 12 × 16 米。住舱段两侧各排四间 3 × 5 米舱室。</p>
+<p>以 320 人方案为基准，各用途按人数等比例增加并分别向上取整。含环内交通和机动余量，不占用中央龙骨。前后环分开核算，尚未验证详细管线和疏散布局。</p></details>
+<p class="note">规划草案 · 住舱尚未建造。食物产量、空气与水循环、能源和散热能力仍需单独验证。</p></dialog>
 <div id="toast" role="status"></div><script>/*JS*/</script></body></html>

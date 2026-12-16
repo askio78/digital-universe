@@ -105,8 +105,8 @@ for(const [x,b,c] of [[79,127,silver],[128,135,rust],[136,155,steel],[156,169,gr
  shell(x,b,25,25,32,32,c)
  for(const s of sides){
   if(s>0&&x===156)continue
-  box(ink,(x+b)/2,-3,32*s,b-x,5,.55)
-  for(let k=x+2;k<b-1;k+=3.1)box(lit,k,-3,32.35*s,1.25,1.85,.35)
+  box(ink,(x+b)/2,-3,32*s,b-x,1.54,.55)
+  for(let k=x+2;k<b-1;k+=3.1)box(lit,k,-3,32.35*s,1.08,.78,.25)
   for(let k of [x+1,b-1])for(let h of [11,-11])box(graphite,k,h,32.25*s,.7,.7,.45)
   box(graphite,(x+b)/2,25.2,s*14,b-x-3,.55,2.7)
  }
@@ -125,7 +125,7 @@ for(const s of sides){
  tube(steel,22,1,38,0,9*s);tube(rust,4,1.25,2,0,9*s)
  strut(steel,[111,32,9*s],[119,48,9*s],.85)
  box(rust,119,48,9*s,3,1,2)
- for(let i=6;i<9;i++)box(lit,81+i*3.65,30,(11.5+i*.42)*s,2.4,1,.8)
+ for(let i=6;i<9;i++)box(lit,81+i*3.65,30,(11.5+i*.42)*s,1.6,.72,.8)
  for(let i=0;i<6;i++)box(ink,139+2.5*i,6,s*32,1.2,7,.8)
  for(let i=0;i<2;i++)tube(copper,134,1,70,-15-i*3,(30-i*3)*s)
  for(let i=0;i<3;i++)box(steel,91+i*13,-15,s*30,11,4,.75,-s*.84)
@@ -140,25 +140,25 @@ for(const s of sides){
  tube(ink,116,1.25,3,46,s*9)
  tube(lit,114.4,.7,.3,46,s*9)
  if(s>0){
-  for(const [z,r,h,c] of [[32,6,2,graphite],[33.6,5.3,1.4,silver],[34.4,4.5,.6,ink],[34.8,3.2,.4,steel]]){
+  for(const [z,r,h,c] of [[32,3,2,graphite],[33.6,2.86,1.4,silver],[34.4,2.72,.6,ink],[34.8,2.54,.4,steel]]){
    const shape=new T.Shape()
    shape.absarc(0,0,r,0,2*P,false)
    const hole=new T.Path()
-   hole.moveTo(-2,-2);hole.lineTo(-2,2);hole.lineTo(2,2);hole.lineTo(2,-2);hole.closePath()
+   hole.moveTo(-1,-1.76);hole.lineTo(-1,.76);hole.lineTo(1,.76);hole.lineTo(1,-1.76);hole.closePath()
    shape.holes.push(hole)
    put(new T.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false}),c,161,0,z-h/2)
   }
   for(const d of sides){
-   box(rust,161+d*2.25,0,35.14,.14,3.4,.14)
-   for(const k of sides)box(steel,161+d*2.25,k*1.6,34.96,.16,.18,.52)
-   box(lit,161,2.5*d,35.05,2,.18,.14)
+   box(rust,161+d*1.26,-.52,35.15,.055,1.38,.055)
+   for(const k of sides)box(steel,161+d*1.26,k*.65-.52,35.06,.07,.07,.22)
+   box(lit,161,2.03*d,35.05,.94,.08,.09)
   }
- }else for(const [z,r,h,c] of [[32,6,2,graphite],[33.6,5.3,1.4,silver],[34.4,4.5,.6,ink],[34.8,3.2,.4,steel]]){
+ }else for(const [z,r,h,c] of [[32,3,2,graphite],[33.6,2.86,1.4,silver],[34.4,2.72,.6,ink],[34.8,2.54,.4,steel]]){
   put(new T.CylinderGeometry(r,r,h,24),c,161,0,z*s).rotation.x=P/2
  }
  for(let j=0;j<4;j++){
   const a=j*P/2
-  box(rust,161+5*Math.cos(a),5*Math.sin(a),34.5*s,1.5,1.5,.5)
+  box(rust,161+2.66*Math.cos(a),2.66*Math.sin(a),34.34*s,.27,.27,.16)
  }
 }
 for(let k=0;k<8;k++)box(ink,139+k*3,25.3,0,1.7,1,18)

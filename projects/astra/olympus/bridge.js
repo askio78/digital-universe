@@ -80,14 +80,14 @@ export function bridge(scene){
  for(const y of [-1.42,1.62])block(slate,79,y,0,.65,1,18)
  block(ice,79.35,-1,0,.03,.04,17.85)
  block(ink,97.98,0,5.15,.19,4,7.7)
- block(slate,100,1.4,1.95,4,1.12,1.39)
+ block(slate,100,1.28,1.95,4,1.36,1.39)
  block(slate,100,-1.76,1.95,4,.12,1.39)
  display('L01   轴向通道',100,1.22,1.24,Math.PI,2.55)()
  for(const d of [-1,1]){
-  block(steel,100+d*1.6,-.43,1.95,.84,2.54,1.39)
-  block(amber,100+d*1.28,-.4,1.23,.16,2.62,.06)
+  block(steel,100+d*1.45,-.55,1.95,1.1,2.3,1.39)
+  block(amber,100+d*1,-.55,1.23,.16,2.3,.06)
  }
- const doors=[-1,1].map(()=>block(steel,100,-.43,1.46,1.17,2.54,.12))
+ const doors=[-1,1].map(()=>block(steel,100,-.55,1.46,.9,2.3,.12))
  display('指挥甲板   02',100,.2,-8.78,0,4.6)()
  display('舰桥   /   L01',97.86,.2,4.5,-Math.PI/2,3.4)()
  const monitors=[]
@@ -95,11 +95,11 @@ export function bridge(scene){
   block(ink,x,-1.36,z,l*.82,.67,w*.82)
   block(steel,x,-1.06,z,l,.12,w)
   if(!i){
-   block(ink,x,-.93,z,1,.22,1)
+   block(ink,x,-1.11,z,.84,.19,.82)
    block(ink,x+.44,-.39,z,.25,1.4,1.15)
    block(steel,x+.49,.32,z,.24,.34,.79)
    for(const d of [-1,1]){
-    block(slate,x,-.7,d*.62,1.2,.59,.16)
+    block(slate,x,-.93,d*.51,.94,.44,.14)
     block(amber,x+.58,-.28,d*.48,.05,1.15,.05)
    }
    display('舰长席',x+.58,-.18,0,Math.PI/2,.81)()
@@ -138,7 +138,7 @@ export function bridge(scene){
  room.traverse(o=>o.layers.enable(1))
  let last
  return {room,update(s,turn,rings){
-  doors.forEach((m,i)=>m.position.x=100+(i?1:-1)*(.585+(s.y===TOP?s.open:0)*1.17))
+  doors.forEach((m,i)=>m.position.x=100+(i?1:-1)*(.45+(s.y===TOP?s.open:0)*.9))
   if(turn!==last){status(turn?"双环运行   /   航行待命":"双环静止   /   航行待命");monitors[3](turn?'双环   运行':'双环   静止');wire.color.setHex(turn?0x50ffbc:ice);last=turn}
   wheels.forEach((w,i)=>w.rotation.z=rings[i].rotation.x)
  }}

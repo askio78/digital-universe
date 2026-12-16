@@ -40,7 +40,7 @@ export function liftState(){
     }
     if(z<=1.2)return !s.y&&x>=96.6&&x<=527.4&&z>=-1.2
     if(z>=3.05)return Math.abs(x-X)<=1.48&&z<=5.94
-    return s.target===s.y&&Math.abs(x-X)<=s.open*1.17-.34
+    return s.target===s.y&&Math.abs(x-X)<=s.open*.9-.34
    }
    if(valid(s.x+dx/n,s.z))s.x+=dx/n
    if(valid(s.x,s.z+dz/n))s.z+=dz/n

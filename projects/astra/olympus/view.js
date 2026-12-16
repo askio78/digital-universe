@@ -1,3 +1,6 @@
+import {chart} from './navigation.js'
+import {planner} from './capacity.js'
+import {survey} from './scale.js'
 import {airlock,PORT,INNER,OUTER} from './eva.js'
 import {port} from './port.js'
 import {bridge,sky} from './bridge.js'
@@ -15,6 +18,9 @@ function sun(x,y,z,color,intensity){
 }
 scene.add(ship,new T.HemisphereLight(0xe0eaff,0x8696b8,1.12))
 sun(-3,5,1.5,0xffdfb7,3.1);sun(1,2,-4,0xb5d8ff,4.1);sun(3,-2,2,0x9cb9ea,.85)
+const measure=survey(scene)
+planner($('crew'))
+$('plan').onclick=()=>$('crew').showModal()
 sky(scene)
 const command=bridge(scene),passage=port(scene)
 let tick=0,timer
@@ -34,6 +40,7 @@ function wake(){awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
 const shots={
+ measure:[340,0,0,1,790,495],hatch:[161,0,0,1,9.2,12.2],
  all:[309,-.69,.34,1,744,395],bow:[92,-.65,.32,1,242,148],mid:[316,-.26,.33,1,315,193],aft:[574,1.32,.43,1,323,265],side:[340,0,0,1,750,380]
 }
 function frame(id){
@@ -41,7 +48,7 @@ function frame(id){
  const [x,a,b,c,width,height]=shots[id],aspect=innerWidth/innerHeight
  const portrait=aspect<.86
  const span=Math.max(width/aspect,height)*(innerHeight<510?1.18:1)
- orbit.enabled=id!=='side'
+ orbit.enabled=!['side','measure','hatch'].includes(id)
  orbit.autoRotate=false;$('auto').classList.remove('on')
  for(let key of Object.keys(shots))$(key).classList.toggle('on',id===key)
  camera.aspect=aspect
@@ -50,10 +57,12 @@ function frame(id){
  camera.position.copy(orbit.target).addScaledVector(v(a,b,c).normalize(),span/(2*Math.tan(14*Math.PI/180)))
  orbit.update()
  ortho.left=-span*aspect/2;ortho.right=-ortho.left;ortho.top=span/2;ortho.bottom=-span/2
- ortho.position.set(340,0,1400);ortho.lookAt(340,0,0);ortho.updateProjectionMatrix()
+ ortho.position.set(x,0,1400);ortho.lookAt(x,0,0);ortho.updateProjectionMatrix()
+ measure(id,ortho)
  wake()
 }
 for(let id of Object.keys(shots))$(id).onclick=()=>{
+ if(id==='measure'||id==='hatch')build(4)
  if(id==='bow'&&stage<1)build(1)
  if(id==='aft'&&stage<3)build(3)
  frame(id)
@@ -90,7 +99,7 @@ function build(n){
  $('spin').disabled=n<2;wake()
 }
 $('spin').onclick=()=>{turn=!turn;$('spin').textContent=turn?'双环暂停':'双环启动';$('spin').classList.toggle('on',turn);wake()}
-$('auto').onclick=()=>{if(mode==='side')frame('all');orbit.autoRotate=!orbit.autoRotate;$('auto').classList.toggle('on',orbit.autoRotate);wake()}
+$('auto').onclick=()=>{if(!orbit.enabled)frame('all');orbit.autoRotate=!orbit.autoRotate;$('auto').classList.toggle('on',orbit.autoRotate);wake()}
 $('import').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return
@@ -131,9 +140,12 @@ stops.forEach(([,name],i)=>{
  const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
  $('stations').append(btn)
 })
+let showMap=true
+$('toggleMap').onclick=()=>{showMap=!showMap;$('mapBox').classList.remove('big');wake()}
+$('mapBox').onclick=()=>$('mapBox').classList.toggle('big')
 function visit(){
  if(!person.y&&!person.target&&!inPassage()){
-  person.x=PORT;person.z=-.8;yaw=Math.PI/2;pitch=0;wake()
+  person.x=PORT;person.z=-1.12;yaw=Math.PI/2;pitch=.14;wake()
  }
 }
 const shortcut=document.createElement('button');shortcut.textContent='左舷气闸';shortcut.onclick=visit
@@ -153,7 +165,7 @@ function release(){vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
  scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside')
- orbit.enabled=mode!=='side'
+ orbit.enabled=!['side','measure','hatch'].includes(mode)
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
  wake()
 }
@@ -171,8 +183,13 @@ for(const [id,d] of [['up',1],['down',-1]]){
 }
 $('door').onclick=()=>{if(lock.near())lock.action();else lift.door();wake()}
 $('ride').onclick=()=>{if(!lock.near())lift.ride();wake()}
-$('locate').onclick=()=>{yaw=Math.atan2(1.6-person.z,X-person.x);pitch=0;wake()}
-$('face').onclick=()=>{yaw=Math.PI;pitch=0;wake()}
+let approach=false
+function heading(){
+ const side=X-person.x
+ return Math.abs(side)<.48?Math.atan2(4.5-person.z,side):Math.atan2(-person.z,side)
+}
+$('locate').onclick=()=>{approach=true;yaw=heading();pitch=0;wake()}
+$('face').onclick=()=>{approach=false;yaw=Math.PI;pitch=0;wake()}
 $('control').onclick=()=>{if(onBridge(person))$('spin').click()}
 $('seat').onclick=()=>{
  if(!onBridge(person)||Math.hypot(person.x-91,person.z)>2.45)return
@@ -180,7 +197,7 @@ $('seat').onclick=()=>{
  if(seated){yaw=Math.PI;pitch=-.03}
  wake()
 }
-$('reverse').onclick=()=>{yaw+=Math.PI;pitch=0;wake()}
+$('reverse').onclick=()=>{approach=false;yaw+=Math.PI;pitch=0;wake()}
 for(const [id,d] of [['back',-1],['forward',1]]){
  $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=d;wake()}
  $(id).onlostpointercapture=()=>held=0
@@ -189,7 +206,9 @@ window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
  if(!inside)return
  if(e.code==='Space')e.preventDefault()
- if(e.key==='Escape')$('exit').click()
+ if(e.key==='Escape'&&$('mapBox').classList.contains('big'))$('mapBox').classList.remove('big')
+ else if(e.key==='Escape')$('exit').click()
+ else if(e.code==='KeyM'&&!e.repeat)$('toggleMap').click()
  else if(e.code==='KeyF'&&!e.repeat)$('seat').click()
  else if(e.code==='KeyG'&&!e.repeat)$('control').click()
  else if(e.code==='KeyE'&&!e.repeat)$('door').click()
@@ -203,6 +222,7 @@ canvas.onpointerdown=e=>{
 canvas.onlostpointercapture=()=>drag=null
 canvas.onpointermove=e=>{
  if(!drag)return
+ approach=false
  yaw-=(e.clientX-drag[0])*.005
  pitch=clamp(pitch+(e.clientY-drag[1])*.005,-1.35,1.35)
  drag=[e.clientX,e.clientY];wake()
@@ -241,7 +261,15 @@ function updatePort(){
 function walk(dt){
  const {cam}=deck
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
- const dist=seated?0:dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?12:2.6)/Math.max(1,Math.hypot(f,r))
+ const dist=seated?0:dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?4.5:1.4)/Math.max(1,Math.hypot(f,r))
+ if(approach){
+  if(person.y!==TOP||lift.inside()||r||f<0||seated)approach=false
+  else if(f>0){
+   const a=heading()-yaw
+   const delta=Math.atan2(Math.sin(a),Math.cos(a))
+   yaw+=clamp(delta,-dt*5,dt*5)
+  }
+ }
  lock.cycle(dt)
  const dx=f*Math.cos(yaw)-r*Math.sin(yaw),dz=f*Math.sin(yaw)+r*Math.cos(yaw)
  if(lock.outside()||air.auto){
@@ -256,8 +284,8 @@ function walk(dt){
  const upper=y===TOP,aboard=onBridge(person)
  command.update(person,turn,rings)
  scene.fog.density=inPassage()?.00045:upper?.006:.036
- if(seated)cam.position.set(90.92,TOP-.24,0)
- else cam.position.set(x,y+air.height,z)
+ if(seated)cam.position.set(90.92,TOP-.46,0)
+ else cam.position.set(x,y+air.height-.05,z)
  cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
  cam.lookAt(cam.position.x+Math.cos(yaw),cam.position.y+Math.tan(pitch),cam.position.z+Math.sin(yaw))
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
@@ -282,10 +310,15 @@ function walk(dt){
  $('guide').textContent=upper?'拖动环视　WASD 移动　F 入座或离席　G 控制双环　Esc 总装视图':'拖动环视　WASD 移动　Shift 加速　Esc 总装视图　·　站点直达仅限通道层'
  if(upper){
   $('info').textContent=aboard?(seated?'舰长席已就位 · 按 F 离席':'靠近中央座椅按 F 入座 · 返程可点「朝向升降口」'):(moving?'正在关闭舱门':want?'转身直走至通道中央，再点「面向舰首」':'按 E 开门')
-  if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
+  if(approach)$('info').textContent='按住 W 沿引导进舱 · 拖动视角取消引导'
+  else if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
   if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　双环'+(turn?'运行中':'已暂停')
  }
  updatePort()
+ $('mapBox').hidden=!showMap||lock.outside()
+ $('toggleMap').hidden=lock.outside()
+ $('toggleMap').classList.toggle('on',showMap)
+ if(!$('mapBox').hidden)chart(person,yaw,air,seated)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  renderer.render(scene,cam)
 }
