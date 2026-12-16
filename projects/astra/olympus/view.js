@@ -65,7 +65,7 @@ function load(slots){
   const mount=mounts[i];mount.clear()
   if(id)mount.add(catalog.get(id).model.clone())
  }
- notes[4]='全长 680 m　·　环径 210 m　·　K1 已装 '+slots.filter(Boolean).length+'/4'
+ notes[4]='全长 680 米　·　环径 210 米　·　K1 已装 '+slots.filter(Boolean).length+'/4'
 }
 load(['TK-01','FR-02','DK-04',null])
 for(const n of names){
@@ -180,8 +180,8 @@ function walk(dt){
  $('ride').hidden=!lift.inside()
  $('ride').disabled=moving
  $('ride').textContent=moving?(target?'上行中':'下行中'):y?'下行 R':'上行 R'
- $('readout').textContent=lift.inside()?'L01 升降舱　·　高度 '+y.toFixed(1)+' m':(i<0?'中央通道':stops[i][1])+'　·　'+x.toFixed(1)+' m'
- $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':i?stops[i][3]:moving?'抬头可见井道与天窗':y===TOP?'指挥甲板施工中 · 请乘原梯下行':lift.inside()?'按 R 上行 · 转身后可原路返回':want?'向前走进升降舱，门槛有人时保持开启':'按 E 开门 · 按住 W 走进升降舱'
+ $('readout').textContent=lift.inside()?'L01 升降舱　·　高度 '+y.toFixed(1)+' 米':(i<0?'中央通道':stops[i][1])+'　·　'+x.toFixed(1)+' 米'
+ $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':i?stops[i][2]:moving?'抬头可见井道与天窗':y===TOP?'指挥甲板施工中 · 请乘原梯下行':lift.inside()?'按 R 上行 · 转身后可原路返回':want?'向前走进升降舱，门槛有人时保持开启':'按 E 开门 · 按住 W 走进升降舱'
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  renderer.render(scene,cam)
 }

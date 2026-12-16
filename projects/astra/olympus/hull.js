@@ -132,12 +132,12 @@ for(let k=0;k<8;k++)box(ink,139+k*3,25.3,0,1.7,1,18)
 bake()
 const fore=group
 const decal=document.createElement('canvas');decal.width=1024;decal.height=200
-const ctx=decal.getContext('2d');ctx.fillStyle='#14202c';ctx.font='900 155px sans-serif';ctx.fillText('OLYMPUS-01',6,158,1012)
+const ctx=decal.getContext('2d');ctx.fillStyle='#14202c';ctx.font='bold 142px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';ctx.textAlign='center';ctx.fillText('奥林匹斯号 · 01',512,151,1000)
 for(let s of sides){
  const plate=new T.Mesh(new T.PlaneGeometry(42,9),new T.MeshBasicMaterial({map:new T.CanvasTexture(decal),transparent:true}))
  plate.position.set(103,6,s*32.45);plate.rotation.y=s<0?P:0;fore.add(plate)
 }
-section('02 · ATLAS / 轴向通道与承力节点')
+section('02 · 阿特拉斯 / 轴向通道与承力节点')
 tube(steel,316,6.2,302)
 for(let x of [175,227,405,457]){
  tube(graphite,x,19,12);tube(steel,x,20,6);tube(rust,x,20.1,1)
@@ -206,7 +206,7 @@ for(const [i,x] of [201,431].entries()){
  }
  bake()
 }
-section('05 · PROMETHEUS / 装甲与散热阵列')
+section('05 · 普罗米修斯 / 装甲与散热阵列')
 for(let s of sides){
  // Route the radiator headers back to the thrust frame.
  for(const y of [-2,-8]){

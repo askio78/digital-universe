@@ -1,12 +1,12 @@
 import {X,Z,TOP} from './lift.js'
 import * as T from 'three'
 export const stops=[
- [X,'舰桥升降口','01   /   BRIDGE','上行至指挥甲板与观测台'],
- [201,'前环转接舱','02   /   RING A','固定轴承座 · 转接至前重力环'],
- [268,'前部挂载舱','03   /   K1 A1 · B1','上下锁座连接 A1 和 B1'],
- [364,'后部挂载舱','04   /   K1 A2 · B2','上下锁座连接 A2 和 B2'],
- [431,'后环转接舱','05   /   RING B','固定轴承座 · 转接至后重力环'],
- [524,'动力检修区','06   /   DRIVE','冷却总管通向三联动力舱']
+ [X,'舰桥升降口','上行至指挥甲板与观测台'],
+ [201,'前环转接舱','固定轴承座 · 转接至前重力环'],
+ [268,'前部挂载舱','上下锁座连接 A1 和 B1'],
+ [364,'后部挂载舱','上下锁座连接 A2 和 B2'],
+ [431,'后环转接舱','固定轴承座 · 转接至后重力环'],
+ [524,'动力检修区','冷却总管通向三联动力舱']
 ]
 // Independent interior layer in hull coordinates, x measured from nose, in metres.
 export function corridor(){
@@ -45,7 +45,7 @@ export function corridor(){
   const canvas=document.createElement('canvas');canvas.width=1024;canvas.height=192
   const ctx=canvas.getContext('2d')
   ctx.fillStyle=bg;ctx.fillRect(0,0,1024,192)
-  ctx.fillStyle='#f1f8ff';ctx.font='bold 109px sans-serif';ctx.textAlign='center';ctx.fillText(txt,512,134,980)
+  ctx.fillStyle='#f1f8ff';ctx.font='bold 116px "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif';ctx.textAlign='center';ctx.fillText(txt,512,138,980)
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace
   const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}))
   m.rotation.y=angle;m.position.set(x,y,z);scene.add(m)
@@ -83,7 +83,8 @@ export function corridor(){
    box(grey,x-2,-1.68,.95*s,.12,.035,.18)
   }
  }
- for(const [i,[x,,title]] of stops.entries()){
+ for(const [i,[x,name]] of stops.entries()){
+  const title='0'+(i+1)+' / '+name
   for(const s of [-1,1]){
    if(!i&&s===1){
     box(edge,x+3.4,0,1.85,.38,3.3,.5)
@@ -111,13 +112,13 @@ export function corridor(){
  }
  for(const s of [-1,1]){
   box(edge,312+215.9*s,0,0,.2,3.7,4.5)
-  label('OLYMPUS  /  01',312+215.78*s,0,0,2.6,.49,-s*Math.PI/2)
+  label('奥林匹斯号 · 01',312+215.78*s,0,0,2.6,.49,-s*Math.PI/2)
  }
  // Landing and sill. The frame stays on deck 01 while the car moves.
  box(dark,X,1.29,2,4,.95,1.3)
  box(edge,X,-1.75,2,4,.1,1.3)
  box(orange,X,-1.69,1.58,2.36,.018,.085)
- label('01   /   BRIDGE LIFT',X,1.12,1.34,2.95,.46,Math.PI)
+ label('01 / 舰桥升降舱',X,1.12,1.34,2.95,.46,Math.PI)
  for(const d of [-1,1]){
   box(edge,X+d*1.6,-.42,2,.84,2.56,1.32)
   box(orange,X+d*1.3,-.42,1.32,.23,2.56,.09)
@@ -138,8 +139,8 @@ export function corridor(){
  part(cab,dark,X,-1.69,Z,2.9,.014,2.86)
  part(cab,edge,X,0,6.24,3.72,3.4,.12)
  part(cab,dark,X,.1,6.15,2.8,2.78,.08)
- sign('OLYMPUS   /   L01',X,.93,6.09,2.36,.4,Math.PI)
- sign('COMMAND DECK',X,-.33,6.09,1.9,.32,Math.PI)
+ sign('奥林匹斯号 · L01',X,.93,6.09,2.36,.4,Math.PI)
+ sign('指挥甲板',X,-.33,6.09,1.9,.32,Math.PI)
  for(let j=0;j<3;j++)for(const d of [-1,1]){
   const m=part(cab,j?orange:light,X+.14*d,.44-j*.15,6.08,.35,.046,.04)
   m.rotation.z=-d*.52;arrows.push(m)
