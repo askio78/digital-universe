@@ -1,3 +1,4 @@
+import {X,Z,TOP} from './lift.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {ship,rings,ports,library,jets} from '../workbench/ship.js'
@@ -41,11 +42,46 @@ function shell(x,end,h,h2,w,w2,c,y=0){
  const points=[],idx=[]
  for(const [u,a,b] of [[x,h,w],[end,h2,w2]])
   for(const [i,j] of [[1,.55],[.5,1],[-.5,1],[-1,.55],[-1,-.55],[-.5,-1],[.5,-1],[1,-.55]])points.push(u,y+i*a,j*b)
- for(let i=0;i<8;i++){let j=(i+1)%8;idx.push(i,j,i+8,j,j+8,i+8)}
+ for(let i=0;i<8;i++){let j=(i+1)%8
+  // Split the deck faces around the same well on every overlapping shell.
+  if(x<X-2&&end>X+2&&(i===7||(i===3&&y>0))){
+   const sign=i===7?1:-1
+   const f=(a,b,t)=>a+(b-a)*(t-x)/(end-x)
+   for(const [l,r] of [[x,X-2],[X-2,X+2],[X+2,end]]){
+    const cuts=l===X-2?[[-1,0],[1,2]]:[[-1,2]]
+    for(const [lo,hi] of cuts){
+     const base=points.length/3
+     for(const t of [l,r]){
+      const w0=f(w,w2,t)*.55
+      for(const k of sign>0?[lo,hi]:[hi,lo])points.push(t,y+sign*f(h,h2,t),[-w0,Z-1.9,Z+1.9,w0][k+1])
+     }
+     idx.push(base,base+1,base+2,base+1,base+3,base+2)
+    }
+   }
+   continue
+  }
+  idx.push(i,j,i+8,j,j+8,i+8)}
  for(let i=1;i<7;i++)idx.push(0,i+1,i,8,i+8,i+9)
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setIndex(idx)
  const flat=g.toNonIndexed();flat.computeVertexNormals();put(flat,c,0,0,0)
 }
+section('L01 · 舰桥升降井')
+for(const d of sides){
+ box(graphite,X+d*1.98,16,Z,.16,36,4)
+ box(steel,X+d*2,34.15,Z,.36,.38,4.3)
+ box(steel,X,34.15,Z+d*1.9,3.9,.38,.3)
+ box(copper,X+d*1.86,16,Z,.12,36,.18)
+ for(let y=2;y<TOP+4;y+=3){
+  box(steel,X+d*1.84,y,Z,.13,.16,3.7)
+  box(lit,X+d*1.75,y,Z,.05,.08,1.9)
+ }
+}
+box(graphite,X,16,Z+1.9,4,36,.12)
+box(graphite,X,17.5,Z-1.9,4,33,.12)
+for(const d of sides)box(rust,X+d*1.55,34.4,Z,.26,.1,3)
+bake()
+export const well=group
+well.traverse(o=>o.layers.enable(1))
 section('01 · 舰首 / 指挥与导航')
 shell(15,79,4,24,6,31,graphite)
 for(const [x,b,c] of [[17,35,steel],[36,59,silver],[60,78,steel]]){
@@ -206,7 +242,7 @@ bake()
 const stern=group
 export const stages=[
  [ship.getObjectByName('中央龙骨'),core,...ports.map(p=>ship.getObjectByName(p.id))],
- [fore],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
+ [fore,well],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
 ]
 export const mounts=ports.map(p=>{
  const m=new T.Group;m.position.copy(p.at);m.rotation.x=p.s<0?P:0;m.name='K1 '+p.id;ship.add(m);return m

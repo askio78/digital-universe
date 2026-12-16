@@ -1,6 +1,7 @@
+import {X,Z,TOP} from './lift.js'
 import * as T from 'three'
 export const stops=[
- [100,'舰桥升降口','01   /   BRIDGE','上行至指挥甲板与观测台'],
+ [X,'舰桥升降口','01   /   BRIDGE','上行至指挥甲板与观测台'],
  [201,'前环转接舱','02   /   RING A','固定轴承座 · 转接至前重力环'],
  [268,'前部挂载舱','03   /   K1 A1 · B1','上下锁座连接 A1 和 B1'],
  [364,'后部挂载舱','04   /   K1 A2 · B2','上下锁座连接 A2 和 B2'],
@@ -9,9 +10,8 @@ export const stops=[
 ]
 // Independent interior layer in hull coordinates, x measured from nose, in metres.
 export function corridor(){
- const scene=new T.Scene(),cam=new T.PerspectiveCamera(74,1,.035,100)
- scene.fog=new T.FogExp2(0x0a1422,.036)
- scene.background=new T.Color(0x0a1422)
+ const scene=new T.Group(),cam=new T.PerspectiveCamera(74,1,.035,100)
+ cam.layers.set(1)
  // Approximate repeated ceiling lights without hundreds of point lights.
  function panel(color){
   const mat=new T.MeshBasicMaterial({color})
@@ -52,15 +52,23 @@ export function corridor(){
  }
  for(const s of [-1,1]){
   box(dark,312,1.84*s,0,432,.12,4.6)
-  box(dark,312,0,2.26*s,432,3.7,.12)
-  box(edge,312,0,2.15*s,432,.055,.07)
+  for(const [a,b] of s<0?[[96,528]]:[[96,98],[102,528]]){
+   box(dark,(a+b)/2,0,2.26*s,b-a,3.7,.12)
+   box(edge,(a+b)/2,0,2.15*s,b-a,.055,.07)
+  }
   box(orange,312,-1.69,1.17*s,432,.012,.055)
-  box(edge,312,-1.68,1.54*s,432,.09,.5)
+  box(edge,s<0?312:315,-1.68,1.54*s,s<0?432:426,.09,.5)
  }
  for(let x=98;x<528;x+=4){
   box(edge,x,-1.75,0,3.96,.1,2.8)
   box(dark,x,1.7,0,3.95,.17,1.6)
   for(const s of [-1,1]){
+   if(s===1&&Math.abs(x-X)<3){
+    box(grey,x+Math.sign(x-X),0,2.22,1.98,3.5,.13)
+    box(white,x,1.72,1.04,3.92,.15,.92)
+    box(light,x,1.62,.66,3.31,.07,.18)
+    continue
+   }
    box(grey,x,0,2.22*s,3.94,2.56,.13)
    box(edge,x,.86,2.14*s,3.96,.55,.12)
    box(white,x,1.43,1.88*s,3.94,.15,.84,s*.76)
@@ -77,6 +85,10 @@ export function corridor(){
  }
  for(const [i,[x,,title]] of stops.entries()){
   for(const s of [-1,1]){
+   if(!i&&s===1){
+    box(edge,x+3.4,0,1.85,.38,3.3,.5)
+    continue
+   }
    box(dark,x,-.18,1.94*s,3.8,3,.26)
    box(i===1||i===4?0x19688a:0xb84a1c,x,.36,1.79*s,3.76,1.65,.07)
    for(const d of [-1,1]){
@@ -101,9 +113,72 @@ export function corridor(){
   box(edge,312+215.9*s,0,0,.2,3.7,4.5)
   label('OLYMPUS  /  01',312+215.78*s,0,0,2.6,.49,-s*Math.PI/2)
  }
+ // Landing and sill. The frame stays on deck 01 while the car moves.
+ box(dark,X,1.29,2,4,.95,1.3)
+ box(edge,X,-1.75,2,4,.1,1.3)
+ box(orange,X,-1.69,1.58,2.36,.018,.085)
+ label('01   /   BRIDGE LIFT',X,1.12,1.34,2.95,.46,Math.PI)
+ for(const d of [-1,1]){
+  box(edge,X+d*1.6,-.42,2,.84,2.56,1.32)
+  box(orange,X+d*1.3,-.42,1.32,.23,2.56,.09)
+  box(light,X+d*1.29,-.42,1.26,.037,1.88,.04)
+  box(white,X+d*1.16,-.42,2,.04,2.55,1.22)
+ }
+ const cab=new T.Group(),doors=[],meters=[],arrows=[]
+ scene.add(cab)
+ function part(parent,c,x,y,z,l,h,w){
+  const m=new T.Mesh(cube,new T.MeshBasicMaterial({color:c}))
+  m.position.set(x,y,z);m.scale.set(l,h,w);parent.add(m);return m
+ }
+ function sign(txt,x,y,z,w,h,a){
+  label(txt,x,y,z,w,h,a)
+  cab.add(scene.children.at(-1))
+ }
+ part(cab,edge,X,-1.78,Z,3.8,.16,3.8)
+ part(cab,dark,X,-1.69,Z,2.9,.014,2.86)
+ part(cab,edge,X,0,6.24,3.72,3.4,.12)
+ part(cab,dark,X,.1,6.15,2.8,2.78,.08)
+ sign('OLYMPUS   /   L01',X,.93,6.09,2.36,.4,Math.PI)
+ sign('COMMAND DECK',X,-.33,6.09,1.9,.32,Math.PI)
+ for(let j=0;j<3;j++)for(const d of [-1,1]){
+  const m=part(cab,j?orange:light,X+.14*d,.44-j*.15,6.08,.35,.046,.04)
+  m.rotation.z=-d*.52;arrows.push(m)
+ }
+ for(const d of [-1,1]){
+  const g=new T.Group();doors.push(g);scene.add(g)
+  for(let i=0;i<=10;i++){
+   const bar=part(cab,edge,X+d*1.18,-.96+i*.194,6.085,.14,.12,.028)
+   meters.push({bar,i})
+  }
+  part(g,grey,0,-.43,1.63,1.17,2.54,.14)
+  part(g,edge,0,-.46,1.55,.99,2.26,.04)
+  part(g,dark,0,.08,1.52,.96,.42,.04)
+  part(g,blue,0,.1,1.49,.76,.037,.02)
+  part(g,orange,-d*.54,-.43,1.54,.055,2.4,.04)
+  part(cab,grey,X+d*1.8,0,Z,.12,3.4,3.5)
+  part(cab,edge,X+d*1.71,0,Z,.08,2.92,2.6)
+  part(cab,orange,X+d*1.59,-.66,Z,.07,.074,3.2)
+  part(cab,orange,X+d*1.47,-1.68,Z,.054,.015,3)
+  part(cab,light,X+d*1.42,1.58,Z,.12,.07,3.4)
+  part(cab,dark,X+d*1.5,-.43,2.76,.68,2.55,.13)
+  part(cab,edge,X,1.55,Z+d*1.69,3.65,.32,.22)
+  for(const k of [-1,1])part(cab,light,X+d*1.53,0,Z+k*1.52,.06,3.05,.06)
+ }
+ part(cab,edge,X,1.21,2.76,3.7,.8,.13)
+ part(cab,orange,X,-1.69,2.82,2.4,.018,.08)
+ // Inner gate protects the moving cab from the landing shaft.
+ const gates=doors.map(()=>part(cab,edge,X,-.43,2.77,1.17,2.54,.07))
  for(const [color,list] of batch){
   const mesh=new T.InstancedMesh(cube,panel(color),list.length)
   list.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
  }
- return {scene,cam}
+ scene.traverse(o=>o.layers.set(1))
+ function sync({y,open,target}){
+  cab.position.y=y
+  doors.forEach((m,i)=>m.position.x=X+(i?1:-1)*(.585+open*1.17))
+  gates.forEach((m,i)=>m.position.x=doors[i].position.x)
+  for(const {bar,i} of meters)bar.material.color.setHex(i<=10*y/TOP?blue:edge)
+  for(const arrow of arrows)arrow.rotation.z=Math.sign(arrow.position.x-X)*(target===TOP&&y<TOP||!target&&!y?-.52:.52)
+ }
+ return {scene,cam,sync}
 }

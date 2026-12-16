@@ -1,0 +1,33 @@
+// All dimensions use hull metres. The cab and sliding doors share this state.
+export const X=100,Z=4.5,TOP=30
+export function liftState(){
+ const s={x:X,z:-.88,y:0,target:0,open:0,want:0}
+ const inside=()=>s.z>=3.05
+ const near=()=>Math.abs(s.x-X)<3.1
+ const inDoor=()=>s.z>1.2&&s.z<3.05
+ function door(){
+  if(s.y||s.target||!near())return
+  s.want=inDoor()?1:1-s.want
+ }
+ function ride(){
+  if(!inside()||s.y!==s.target)return
+  s.want=0;s.target=s.y?0:TOP
+ }
+ function step(dt,dx,dz){
+  // Substep to keep sprinting and low frame rates from tunnelling through jambs.
+  const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.045))
+  for(let i=0;i<n;i++){
+   if(inDoor())s.want=1
+   s.open+=Math.sign(s.want-s.open)*Math.min(Math.abs(s.want-s.open),dt*1.3/n)
+   if(s.open===0)s.y+=Math.sign(s.target-s.y)*Math.min(Math.abs(s.target-s.y),dt*6/n)
+   function valid(x,z){
+    if(z<=1.2)return !s.y&&x>=96.6&&x<=527.4&&z>=-1.2
+    if(z>=3.05)return Math.abs(x-X)<=1.48&&z<=5.94
+    return !s.target&&!s.y&&Math.abs(x-X)<=s.open*1.17-.34
+   }
+   if(valid(s.x+dx/n,s.z))s.x+=dx/n
+   if(valid(s.x,s.z+dz/n))s.z+=dz/n
+  }
+ }
+ return {s,near,inside,inDoor,door,ride,step}
+}

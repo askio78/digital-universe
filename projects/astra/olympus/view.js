@@ -1,7 +1,8 @@
+import {liftState,TOP,X} from './lift.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
-import {ship,stages,rings,ports,library,mounts} from './hull.js'
+import {well,ship,stages,rings,ports,library,mounts} from './hull.js'
 import '../workbench/space.js'
 import {corridor,stops} from './interior.js'
 const $=id=>document.getElementById(id),v=(...a)=>new T.Vector3(...a)
@@ -106,10 +107,14 @@ $('save').onclick=async()=>{
   setTimeout(()=>URL.revokeObjectURL(url),10000);say('已导出当前总装阶段')
  }catch{say('导出失败，请重新打开页面再试')}finally{button.disabled=false}
 }
-let inside=false,deck,x,z,yaw,pitch,drag,held=0
+const lift=liftState(),person=lift.s
+scene.children.filter(m=>m.isLight).forEach(m=>m.layers.enable(1))
+let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
 function jump(i){
- x=stops[i][0]-2.7;z=0;yaw=.34;pitch=.025;wake()
+ if(person.y||person.target){say('请先返回通道层');return}
+ person.x=i?stops[i][0]-2.7:X;person.z=i?0:-1.18
+ yaw=i?.34:Math.PI/2;pitch=i?.025:.085;wake()
 }
 stops.forEach(([,name],i)=>{
  const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
@@ -117,17 +122,23 @@ stops.forEach(([,name],i)=>{
 })
 $('enter').onclick=()=>{
  $('toast').textContent=''
- deck??=corridor()
+ const first=!deck
+ if(first){deck=corridor();scene.add(deck.scene)}
+ scene.fog=new T.FogExp2(0x0a1422,.036)
+ well.visible=true
  inside=true;orbit.enabled=false;document.body.classList.add('inside')
- jump(mode==='aft'?5:mode==='mid'?2:0)
+ if(first)jump(0);else wake()
 }
 function release(){keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
+ scene.fog=null;well.visible=stage>=1
  inside=false;release();document.body.classList.remove('inside')
  orbit.enabled=mode!=='side'
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
  wake()
 }
+$('door').onclick=()=>{lift.door();wake()}
+$('ride').onclick=()=>{lift.ride();wake()}
 $('reverse').onclick=()=>{yaw+=Math.PI;pitch=0;wake()}
 for(const [id,d] of [['back',-1],['forward',1]]){
  $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=d;wake()}
@@ -137,6 +148,8 @@ window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
  if(!inside)return
  if(e.key==='Escape')$('exit').click()
+ else if(e.code==='KeyE'&&!e.repeat)$('door').click()
+ else if(e.code==='KeyR'&&!e.repeat)$('ride').click()
  else {keys.add(e.code);wake()}
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
@@ -151,16 +164,24 @@ canvas.onpointermove=e=>{
  drag=[e.clientX,e.clientY];wake()
 }
 function walk(dt){
- const {cam,scene}=deck
+ const {cam}=deck
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
  const dist=dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?12:2.6)/Math.max(1,Math.hypot(f,r))
- x=clamp(x+dist*(f*Math.cos(yaw)-r*Math.sin(yaw)),96.6,527.4)
- z=clamp(z+dist*(f*Math.sin(yaw)+r*Math.cos(yaw)),-1.2,1.2)
- cam.position.set(x,0,z);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
- cam.lookAt(x+Math.cos(yaw),Math.tan(pitch),z+Math.sin(yaw))
+ lift.step(dt,dist*(f*Math.cos(yaw)-r*Math.sin(yaw)),dist*(f*Math.sin(yaw)+r*Math.cos(yaw)))
+ deck.sync(person)
+ const {x,y,z,open,want,target}=person
+ cam.position.set(x,y,z);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+ cam.lookAt(x+Math.cos(yaw),y+Math.tan(pitch),z+Math.sin(yaw))
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
- $('readout').textContent=(i<0?'中央通道':stops[i][1])+'　·　'+x.toFixed(1)+' m'
- $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':stops[i][3]
+ const moving=y!==target
+ $('door').hidden=!lift.near()||!!(target||y)
+ $('door').disabled=lift.inDoor()
+ $('door').textContent=lift.inDoor()?'通行中':want?'关门 E':'开门 E'
+ $('ride').hidden=!lift.inside()
+ $('ride').disabled=moving
+ $('ride').textContent=moving?(target?'上行中':'下行中'):y?'下行 R':'上行 R'
+ $('readout').textContent=lift.inside()?'L01 升降舱　·　高度 '+y.toFixed(1)+' m':(i<0?'中央通道':stops[i][1])+'　·　'+x.toFixed(1)+' m'
+ $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':i?stops[i][3]:moving?'抬头可见井道与天窗':y===TOP?'指挥甲板施工中 · 请乘原梯下行':lift.inside()?'按 R 上行 · 转身后可原路返回':want?'向前走进升降舱，门槛有人时保持开启':'按 E 开门 · 按住 W 走进升降舱'
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  renderer.render(scene,cam)
 }
@@ -169,9 +190,9 @@ build(4);size()
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- if(inside){if(!document.hidden&&(held||keys.size||now<=awake))walk(dt);return}
+ if(turn&&stage>=2&&!document.hidden){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
+ if(inside){if(!document.hidden&&(held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
- if(turn&&stage>=2){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
  if(orbit.enabled)orbit.update(dt)
  renderer.render(scene,orbit.enabled?camera:ortho)
 }
