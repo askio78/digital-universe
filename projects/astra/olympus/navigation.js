@@ -15,12 +15,27 @@ function marker(x,y,a){
  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.stroke();ctx.fill()
  ctx.restore()
 }
-export function chart(p,yaw,air,seated){
+export function chart(p,yaw,air,seated,rail){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ if(rail){
+  text('R01   前环接驳',13,20,white,13,'left')
+  text('径向 '+Math.max(0,z).toFixed(1)+' 米',307,20,cyan,11,'right')
+  const py=t=>39+t*1.19
+  line(34,34,252,10,'#35596c')
+  line(150,40,20,120,'#263f55')
+  for(let i=0;i<9;i++)line(152,53+11*i,16,1,muted)
+  line(82,151,156,17,'#347782')
+  line(145,py(rail.offset+4.5)-6,30,12,cyan)
+  text('轴向通道',44,61,muted,11,'left')
+  text('接驳舱',185,py(rail.offset+4.5)+(rail.offset>75?-10:16),cyan,11,'left')
+  text('A 区',94,183);text('到站大厅',160,183,white);text('B 区',226,183)
+  marker(160+(x-201)*9,py(z),yaw)
+  return
+ }
  if(air.flight){
   text('舱外俯视图',13,20,white,13,'left')
   text('高度 '+air.height.toFixed(1)+' 米',307,20,cyan,11,'right')
@@ -90,7 +105,7 @@ export function chart(p,yaw,air,seated){
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'双舷':'待开放',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':'待开放',Math.max(33,Math.min(287,b)),113,muted)
   }
   marker(px(x),80+z*3.2,yaw)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
@@ -99,7 +114,7 @@ export function chart(p,yaw,air,seated){
  const ax=t=>20+(t-96)*280/432
  line(20,158,280,3,'#416179')
  for(const [i,a] of [X,PORT,201,268,364,431,524].entries()){
-  line(ax(a)-2,154,4,11,i<2?cyan:muted)
+  line(ax(a)-2,154,4,11,i<3?cyan:muted)
   text(['升降','气闸','前环','前舱','后舱','后环','动力'][i],ax(a),182,muted,10)
  }
  line(ax(Math.max(96,x))-2,149,4,20,orange)

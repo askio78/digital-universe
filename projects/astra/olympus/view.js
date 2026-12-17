@@ -1,3 +1,4 @@
+import {transfer,HUB} from './transfer.js'
 import {chart} from './navigation.js'
 import {planner} from './capacity.js'
 import {survey} from './scale.js'
@@ -123,6 +124,8 @@ $('save').onclick=async()=>{
  }catch{say('导出失败，请重新打开页面再试')}finally{button.disabled=false}
 }
 const lift=liftState(),person=lift.s
+const tram=transfer(person),rail=tram.s
+const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
 const lock=airlock(person),air=lock.s
 let vertical=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
@@ -131,10 +134,12 @@ let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
 function jump(i){
+ if(atRing()&&tram.active()){say("请先乘 R01 返回轴向通道");return}
  if(inPassage()){say('请先复压并走回轴向通道');return}
  if(person.y||person.target){say('请先返回通道层');return}
  person.x=i?stops[i][0]-2.7:X;person.z=i?0:-1.18
- yaw=i?.34:Math.PI/2;pitch=i?.025:.085;wake()
+ if(i===1){person.x=HUB;person.z=-1.1}
+ yaw=i===1?Math.PI/2:i?.34:Math.PI/2;pitch=i?.025:.085;wake()
 }
 stops.forEach(([,name],i)=>{
  const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
@@ -144,7 +149,7 @@ let showMap=true
 $('toggleMap').onclick=()=>{showMap=!showMap;$('mapBox').classList.remove('big');wake()}
 $('mapBox').onclick=()=>$('mapBox').classList.toggle('big')
 function visit(side){
- if(!person.y&&!person.target&&!inPassage()){
+ if(!person.y&&!person.target&&!inPassage()&&!(atRing()&&tram.active())){
   air.side=air.target=side;person.x=PORT;person.z=-1.12*side;yaw=side*Math.PI/2;pitch=.14;wake()
  }
 }
@@ -194,7 +199,7 @@ for(const [id,d] of [['up',1],['down',-1]]){
  $(id).onlostpointercapture=()=>vertical=0
 }
 $('door').onclick=()=>{if(lock.near())lock.action();else lift.door();wake()}
-$('ride').onclick=()=>{if(!lock.near())lift.ride();wake()}
+$('ride').onclick=()=>{if(atRing())tram.ride();else if(!lock.near())lift.ride();wake()}
 let approach=false
 function heading(){
  const side=X-person.x
@@ -303,7 +308,10 @@ function walk(dt){
    pitch+=(-Math.atan2(air.height,Math.hypot(focus-person.x,person.z))-pitch)*Math.min(1,dt*4)
   }
  }else if(lock.near())lock.walk(dist*dx,dist*dz)
+ else if(atRing())tram.step(dt,dist*dx,dist*dz,aligned())
  else lift.step(dt,dist*dx,dist*dz)
+ if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
+ deck.syncRadial(rail)
  passage.update(lock.chambers[1])
  starboard.update(lock.chambers[-1])
  if(lock.outside()||(inPassage()&&air.outer>0))cam.layers.enable(0)
@@ -344,20 +352,37 @@ function walk(dt){
   if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　双环'+(turn?'运行中':'已暂停')
  }
  updatePort()
+ if(atRing()){
+  const arrived=rail.offset===90, busy=rail.moving,back=rail.returning
+  $('stations').hidden=tram.active()
+  $('door').hidden=true
+  $('ride').hidden=!tram.aboard()||busy
+  $('ride').textContent=arrived?'返回龙骨 R':'前往前环 R'
+  $('deckName').textContent='奥林匹斯号　 /　前环接驳'
+  $('readout').textContent='R01　·　'+(busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?'前环居住甲板':'轴向通道')
+  $('info').textContent=busy?'舱门联锁 · 到站自动开启':!aligned()?'前环正在对齐辐条':tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?'A、B 区施工中 · 从 R01 原路返回':'前环已锁定 · 走进左舷接驳舱'
+ }
  $('mapBox').hidden=!showMap
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
- if(!$('mapBox').hidden)chart(person,yaw,air,seated)
+ if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  renderer.render(scene,cam)
 }
 window.addEventListener('resize',size)
 build(4);size()
+const gap=()=>Math.round(rings[0].rotation.x/(Math.PI/4))*Math.PI/4-rings[0].rotation.x
+const aligned=()=>Math.abs(gap())<1e-6
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- if(turn&&(inside||stage>=2)&&!document.hidden){rings[0].rotation.x+=dt*.16;rings[1].rotation.x-=dt*.16}
- if(inside){if(!document.hidden&&((turn&&(person.y===TOP||inPassage()))||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
+ const docking=atRing()||rail.open>0
+ if(!document.hidden&&(inside||stage>=2)){
+  if(docking)rings[0].rotation.x+=clamp(gap(),-dt*.22,dt*.22)
+  else if(turn)rings[0].rotation.x+=dt*.16
+  if(turn)rings[1].rotation.x-=dt*.16
+ }
+ if(inside){if(!document.hidden&&((docking&&(!aligned()||rail.moving||rail.open!==(atRing()?1:0)))||(turn&&(person.y===TOP||inPassage()))||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings)
  if(orbit.enabled)orbit.update(dt)
