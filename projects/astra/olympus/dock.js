@@ -128,6 +128,10 @@ export function dock(ship){
   for(const [r,z,c] of [[1.06,-6.73,charcoal],[.83,-6.82,steel],[.68,-6.9,ice],[.41,-6.95,mint]])
    add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.16,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
+ // Fixed lintel meets the sliding leaves at Y=1.16 and overlaps the roof and jambs.
+ // The inner seal covers the joint without entering the 170 mm door track.
+ box(craft,white,0,1.39,-6,2.36,.46,.356)
+ box(craft,charcoal,0,1.15,-5.88,2.32,.12,.07)
  sign(craft,'EX   /   01',0,1.47,-6.22,1.84)
  box(craft,charcoal,0,-1.91,0,5,.42,12.42)
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)

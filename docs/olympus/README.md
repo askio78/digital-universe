@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.12　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.13　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,12 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.9.4.1 信使号尾舱门
+
+[进入 D01](https://askio78.github.io/digital-universe/assets/olympus/?v=0941#dock) · [关门后从艇内查看](../../assets/olympus/hatch.jpg)
+
+在双扇尾门上方补齐固定门楣，内侧增加密封条，遮住门板与舱顶间的空隙。原有门宽、滑轨和开闭联锁保持不变。
 
 ### V0.9.4 信使号视野、升降与顶灯
 
