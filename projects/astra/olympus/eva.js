@@ -29,7 +29,7 @@ export function clearance(x){
  if(x>=148&&x<185)return 36
  if(x<148)return x<60?25:54
  if(x>447)return 66
- if(x>303&&x<329)return 24
+ if(x>301&&x<331)return 70
  return 70
 }
 export function airlock(p){

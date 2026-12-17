@@ -18,12 +18,30 @@ function marker(x,y,a){
  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.stroke();ctx.fill()
  ctx.restore()
 }
-export function chart(p,yaw,air,seated,rail,station,systems,catalog){
+export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ if(boat){
+  text('D01   /   信使',12,19,white,13,'left')
+  text(boat.phase,307,19,cyan,12,'right')
+  if(boat.r>60){
+   const a=boat.a,r=boat.r*.145
+   ctx.strokeStyle='#426073';ctx.lineWidth=2
+   ctx.beginPath();ctx.arc(160,103,21,0,2*Math.PI);ctx.stroke()
+   line(157,100,6,6,white);line(157,109,6,5,cyan)
+   marker(160+r*Math.sin(a),103+r*Math.cos(a),Math.PI/2-a)
+   text('舰轴 '+boat.x.toFixed(0)+' 米',14,181,muted,11,'left')
+  }else{
+   line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
+   line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
+   text('轴向通道',77,63);text('候船区',83,91);text('登艇廊',213,118);text('驾驶舱',78,163)
+   marker(160+(x-316)*7,43+z*2.55,yaw)
+  }
+  return
+ }
  if(station>=0){
   if(station===power&&x>526.14&&z>6.6){
    text('P3   主机检修廊',13,20,white,13,'left')
@@ -168,7 +186,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog){
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':'K1',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'D01':'K1',Math.max(33,Math.min(287,b)),113,muted)
   }
   marker(px(x),80+z*3.2,yaw)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')

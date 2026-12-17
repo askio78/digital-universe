@@ -1,0 +1,136 @@
+import * as T from 'three'
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {DOCK,BERTH} from './sortie.js'
+export function dock(ship){
+ const base=new T.Group(),craft=new T.Group()
+ base.name='D01 / 左舷单泊位';craft.name='EX-01 / 信使'
+ base.position.x=DOCK;ship.add(base,craft)
+ const charcoal=0x172532,steel=0x526475,white=0xcbd1cc,gold=0xf27532,ice=0x89ebff,mint=0x80ffc8
+ const batches=new Map()
+ function add(g,color,geo,x,y,z,roll=0){
+  if(!batches.has(g))batches.set(g,new Map())
+  const m=batches.get(g)
+  if(!m.has(color))m.set(color,[])
+  const v=geo.index?geo.toNonIndexed():geo
+  v.deleteAttribute('uv');v.rotateZ(roll);v.translate(x,y,z);m.get(color).push(v)
+ }
+ const box=(g,c,x,y,z,w,h,l,r=0)=>add(g,c,new T.BoxGeometry(w,h,l),x,y,z,r)
+ function sign(g,t,x,y,z,w,angle=Math.PI){
+  const cv=document.createElement('canvas');cv.width=768;cv.height=128
+  const c=cv.getContext('2d');c.fillStyle='#142739';c.fillRect(0,0,768,128)
+  c.font='bold 78px sans-serif';c.textAlign='center';c.fillStyle='#ebf6ff';c.fillText(t,384,94,725)
+  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
+  const mesh=new T.Mesh(new T.PlaneGeometry(w,w/6),new T.MeshBasicMaterial({map:tex}))
+  mesh.position.set(x,y,z);mesh.rotation.y=angle;g.add(mesh)
+ }
+ // Pressurised link, departure lounge and enclosed gangway.
+ for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,39.8,1.94]]){
+  const z=(a+b)/2
+  box(base,steel,0,-1.82,z,2*w,.24,b-a)
+  box(base,charcoal,0,1.84,z,2*w,.28,b-a)
+  for(const k of [-1,1]){
+   box(base,steel,k*w,0,z,.16,3.6,b-a)
+   box(base,ice,k*.91,1.64,z,.105,.05,b-a-.1)
+   box(base,gold,k*1.1,-1.68,z,.05,.02,b-a)
+   for(let j=a+.2;j<b;j+=3)box(base,charcoal,k*(w-.12),0,j,.22,3.5,.14)
+  }
+ }
+ for(const k of [-1,1]){
+  box(base,steel,k*2.55,0,1.96,3.1,3.6,.35)
+  box(base,gold,k*1.02,-.42,1.68,.1,2.6,.18)
+  for(const z of [14,22])box(base,charcoal,k*3,0,z,2.12,3.65,.24)
+  box(base,white,k*3.46,-1.22,18,.92,.19,5)
+  box(base,steel,k*3.81,-.76,18,.17,.96,5)
+  sign(base,'D01   /   候船区',k*3.88,.55,18,4,-k*Math.PI/2)
+ }
+ for(const [z,t] of [[1.67,'D01   /   探索艇'],[21.8,'登艇廊   /   01'],[39.5,'EX-01   /   信使']]){
+  box(base,charcoal,0,1.28,z,4,.85,.2)
+  sign(base,t,0,1.26,z-.12,2.92)
+ }
+ // Independent hangar frame with a clear central launch aperture.
+ for(const k of [-1,1]){
+  box(base,steel,0,k*6,43,22,.65,31)
+  box(base,charcoal,k*10.9,0,43,.62,12,31)
+  for(const z of [28,34,40,46,52,58]){
+   box(base,white,k*10.9,0,z,1.34,13,1.18)
+   box(base,steel,0,k*6.3,z,22,.55,1.2)
+   box(base,ice,k*8.9,k*4,z,.17,.17,1.6)
+  }
+  box(base,gold,k*9.99,0,58,1.4,12,1.2)
+  box(base,mint,k*9.14,0,58,.13,10,1.3)
+  box(base,steel,k*4.5,0,28,7,11.6,.6)
+  box(base,gold,k*6,-5.62,43,.22,.08,30)
+  box(base,steel,k*4,-4.7,46,1.4,2.25,8)
+  box(base,ice,k*4,-3.5,46,1,.12,7)
+ }
+ const gates=[],doors=[],locks=[]
+ for(const k of [-1,1]){
+  const gate=new T.Group();base.add(gate);gates.push(gate)
+  box(gate,steel,0,0,57,18.6,5.95,.46)
+  for(let i=-4;i<=4;i++)box(gate,charcoal,i*2,0,57,1.83,5.43,.73)
+  box(gate,gold,0,-k*2.7,57,18,.3,.87)
+  sign(gate,k>0?'D01  /  奥林匹斯':'01  /  出坞',0,0,56.57,6)
+  sign(gate,'D01   /   01',0,0,57.43,6,0)
+  const door=new T.Group();craft.add(door);doors.push(door)
+  const lock=new T.Group();base.add(lock);locks.push(lock)
+  box(lock,steel,0,-.27,39.72,1.16,2.86,.14)
+  box(lock,gold,0,.2,39.63,.99,.11,.05)
+  box(door,steel,0,-.27,-6,1.16,2.86,.17)
+  box(door,charcoal,0,-.14,-6.1,.97,2.23,.07)
+  box(door,gold,0,.81,-6.15,.98,.12,.06)
+  for(let j=0;j<4;j++)box(door,steel,0,-.79+j*.18,-6.16,.83,.08,.07)
+  box(door,ice,0,.1,-5.89,.82,.055,.02)
+ }
+ // Faceted external canopy. Front faces only so the pilot retains an unobstructed view.
+ const canopy=new T.Mesh(new T.BoxGeometry(4.8,2.92,4.1),new T.MeshStandardMaterial({color:0x102839,metalness:.55,roughness:.23,emissive:0x072038}))
+ canopy.geometry.applyMatrix4(new T.Matrix4().makeShear(0,0,0,-.92,0,0))
+ canopy.position.set(0,.18,2.91);craft.add(canopy)
+ box(craft,white,0,1.7,-1.41,5.12,.39,10.26)
+ box(craft,steel,0,-1.55,6.16,4.78,.79,.55)
+ box(craft,gold,0,-1.25,6.45,3.52,.13,.04)
+ for(const k of [-1,1]){
+  const brace=new T.BoxGeometry(.16,4.0,.21).rotateX(-.745)
+  add(craft,white,brace,k*2.39,.18,4.97)
+  box(craft,steel,k*3.32,1.45,-4.5,1.36,.15,1.98)
+  box(craft,steel,k*3.3,.99,-1.35,1.26,.19,7.7)
+  box(craft,gold,k*1.74,1.91,-1.55,.27,.035,9.48)
+  for(let j=0;j<6;j++)box(craft,charcoal,k*3.29,1.1,-2+j*.38,1,.07,.17)
+  box(craft,mint,k*7.66,.01,-4,.25,.14,1.3)
+  for(const [r,z,c] of [[1.06,-6.73,charcoal],[.83,-6.82,steel],[.68,-6.9,ice],[.41,-6.95,mint]])
+   add(craft,c,new T.CylinderGeometry(r,r,.16,24).rotateX(Math.PI/2),k*3.32,-.4,z)
+ }
+ sign(craft,'EX   /   01',0,1.47,-6.22,1.84)
+ box(craft,charcoal,0,-1.91,0,5,.42,12.42)
+ box(craft,steel,0,1.69,-1.4,5,.32,9.4)
+ box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
+ box(craft,charcoal,0,-.99,4.32,3.38,.44,.91)
+ box(craft,ice,0,-.75,4.27,2.48,.035,.52)
+ sign(craft,'信使   /   EX-01',0,-.94,3.84,2)
+ for(const k of [-1,1]){
+  box(craft,white,k*1.78,-.1,-6,1.28,3.6,.36)
+  box(craft,steel,k*2.43,0,-2,.26,3.54,8)
+  box(craft,white,k*2.42,-.12,3.24,.22,3.4,.26)
+  box(craft,ice,k*1.74,1.47,-1.48,.085,.08,8)
+  box(craft,white,k*3.28,-.34,-.7,1.66,2.61,9.8)
+  box(craft,gold,k*3.3,-.35,2.15,1.72,2.68,.55)
+  const fin=new T.Shape()
+  fin.moveTo(3,3);fin.lineTo(7.8,-3.1);fin.lineTo(7.8,-5);fin.lineTo(3,-4)
+  add(craft,steel,new T.ExtrudeGeometry(fin,{depth:.45,bevelEnabled:false}).rotateX(-Math.PI/2).rotateY(k>0?0:Math.PI).scale(1,1,k>0?-1:1),0,-.8,0)
+  box(craft,gold,k*7.66,-.47,-4,.38,.84,2.2)
+  box(craft,charcoal,k*3.32,.93,-3.97,.35,3.47,2.14,k*-.21)
+  for(const [r,z,c] of [[1.14,-5.95,charcoal],[.98,-6.24,steel],[.76,-6.46,ice]])
+   add(craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
+ }
+ for(const [g,pool] of batches)for(const [color,geos] of pool){
+  const lit=color===ice||color===mint
+  const m=new T.Mesh(mergeGeometries(geos),new T.MeshStandardMaterial({color,side:T.DoubleSide,metalness:.28,roughness:.53,emissive:lit?color:color===charcoal?0x09101b:0x151b20,emissiveIntensity:lit?1.3:.55}))
+  g.add(m)
+ }
+ for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
+ return {base,craft,update(s){
+  craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))
+  craft.rotation.set(-s.a,2.76*T.MathUtils.smoothstep(s.r,76,145),0)
+  gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
+  doors.forEach((g,i)=>locks[i].position.x=g.position.x=(i?1:-1)*(.58+s.hatch*1.16))
+ }}
+}
