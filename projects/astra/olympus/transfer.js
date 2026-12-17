@@ -1,9 +1,10 @@
+import {clearDeck} from './habitat.js'
 // Radial coordinate is measured along the docked port spoke in hull metres.
 export const HUB=201,TRAVEL=90
 export function transfer(p){
- const s={offset:0,open:0,elapsed:0,moving:false,returning:false}
- const near=()=>!p.y&&Math.abs(p.x-HUB)<(p.z>1.2?8:4)
- const aboard=()=>near()&&Math.abs(p.z-s.offset-4.5)<=1.26
+ const s={night:false,lockers:Array(8).fill(false),offset:0,open:0,elapsed:0,moving:false,returning:false}
+ const near=()=>!p.y&&Math.abs(p.x-HUB)<(p.z>1.2?24:4)
+ const aboard=()=>near()&&Math.abs(p.x-HUB)<=1.42&&Math.abs(p.z-s.offset-4.5)<=1.26
  const active=()=>near()&&p.z>1.2
  const entry=()=>s.offset?96.5:2.5
  function ride(){
@@ -26,8 +27,8 @@ export function transfer(p){
   const valid=(x,z)=>{
    const a=Math.abs(x-HUB)
    if(z<=1.2)return z>=-1.2
+   if(s.offset&&(z>=97.15||x<HUB-8&&z>91))return clearDeck(x-HUB,z-100)
    if(Math.abs(z-4.5-s.offset)<=1.26)return a<=1.42
-   if(s.offset&&z>=97.15)return z<=102.5&&a<=7.5
    return aligned&&Math.abs(z-entry())<=1.31&&a<=s.open*.9-.34
   }
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.04))

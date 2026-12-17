@@ -1,3 +1,4 @@
+import {rooms,roomAt} from './habitat.js'
 import assert from 'node:assert/strict'
 import {transfer,HUB,TRAVEL} from './transfer.js'
 const p={x:HUB,y:0,z:0},t=transfer(p)
@@ -16,7 +17,7 @@ function ride(destination){
  t.ride()
  walk(1,4)
  assert.ok(t.s.moving)
- assert.equal(p.x,HUB)
+ assert.ok(Math.abs(p.x-HUB)<1e-8)
  wait(120)
  assert.equal(t.s.offset,destination)
  assert.ok(Math.abs(p.z-t.s.offset-start)<1e-6)
@@ -25,6 +26,18 @@ function ride(destination){
 ride(TRAVEL)
 walk(0,4.2)
 assert.ok(p.z>=97.15)
+walk(0,100-p.z)
+for(const r of rooms){
+ walk(HUB+r.x-p.x,0)
+ walk(0,10*r.side)
+ assert.ok(!t.aboard());t.ride();assert.ok(!t.s.moving)
+ assert.equal(roomAt(p.x-HUB,p.z-100),r)
+ assert.ok(Math.abs(p.z-100)>6&&t.active())
+ walk(-2,0);assert.ok(p.x-HUB-r.x>=-.08)
+ walk(2,0);assert.ok(p.x-HUB-r.x<=.35)
+ walk(HUB+r.x-p.x,0);walk(0,100-p.z)
+}
+walk(HUB-p.x,0);walk(0,1.5)
 for(const d of [-1,1]){
  walk(20*d,0)
  assert.ok(t.active()&&Math.abs(p.x-HUB)>7)

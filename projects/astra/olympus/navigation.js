@@ -1,3 +1,4 @@
+import {rooms} from './habitat.js'
 import {TOP,X,Z,furniture} from './lift.js'
 import {nameOf,PORT,INNER,OUTER} from './eva.js'
 import {stops} from './interior.js'
@@ -21,6 +22,23 @@ export function chart(p,yaw,air,seated,rail){
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ if(rail&&rail.offset===90&&x<195&&z>91){
+  text('A01   八人住舱',13,20,white,13,'left')
+  text(rail.night?'夜间照明':'日间照明',307,20,cyan,11,'right')
+  const px=v=>16+(v+24)*14,py=v=>102+v*10
+  line(16,84,287,36,'#38566c')
+  for(const r of rooms){
+   const c=px(r.x)
+   line(c-20,r.side<0?34:121,40,49,r.side<0?'#246669':'#875036')
+   line(c-8,py(1.8*r.side)-2,16,4,cyan)
+   text('0'+r.id,c,py(4.6*r.side)+4,white)
+  }
+  text('休息区',212,70,muted)
+  text('大厅 →',273,70,cyan)
+  text('R01',274,145,cyan)
+  marker(px(x-201),py(z-100),yaw)
+  return
+ }
  if(rail){
   text('R01   前环接驳',13,20,white,13,'left')
   text('径向 '+Math.max(0,z).toFixed(1)+' 米',307,20,cyan,11,'right')

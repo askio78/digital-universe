@@ -1,3 +1,4 @@
+import {roomAt} from './habitat.js'
 import {transfer,HUB} from './transfer.js'
 import {chart} from './navigation.js'
 import {planner} from './capacity.js'
@@ -214,6 +215,27 @@ $('seat').onclick=()=>{
  if(seated){yaw=Math.PI;pitch=-.03}
  wake()
 }
+const inHall=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
+const cabin=()=>atRing()&&rail.offset===90&&person.x<HUB-8
+const currentRoom=()=>cabin()&&roomAt(person.x-HUB,person.z-100)
+$('bearing').onclick=()=>{
+ if(!inHall()&&!cabin())return
+ const room=currentRoom()
+ if(room)yaw=Math.atan2(100+room.side*1.8-person.z,HUB+room.x-person.x)
+ else if(cabin())yaw=Math.atan2(100-person.z,HUB-7.95-person.x)
+ else if(Math.cos(yaw)<-.9)yaw=Math.atan2(96.5-person.z,HUB-person.x)
+ else yaw=Math.atan2(100-person.z,HUB-8-person.x)
+ pitch=0;wake()
+}
+$('lights').onclick=()=>{if(cabin()){rail.night=!rail.night;wake()}}
+$('locker').onclick=()=>{
+ const room=currentRoom()
+ if(!room)return
+ const i=room.id-1
+ rail.lockers[i]=!rail.lockers[i]
+ yaw=Math.atan2(room.side*5.86+100-person.z,HUB+room.x+.58-person.x)
+ pitch=-.19;wake()
+}
 $('reverse').onclick=()=>{approach=false;yaw+=Math.PI;pitch=0;wake()}
 for(const [id,d] of [['back',-1],['forward',1]]){
  $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=d;wake()}
@@ -228,7 +250,8 @@ window.addEventListener('keydown',e=>{
  else if(e.code==='KeyM'&&!e.repeat)$('toggleMap').click()
  else if(e.code==='KeyF'&&!e.repeat)$('seat').click()
  else if(e.code==='KeyG'&&!e.repeat)$('control').click()
- else if(e.code==='KeyE'&&!e.repeat)$('door').click()
+ else if(e.code==='KeyL'&&!e.repeat)$('lights').click()
+ else if(e.code==='KeyE'&&!e.repeat)$(currentRoom()?'locker':'door').click()
  else if(e.code==='KeyT'&&!e.repeat&&lock.outside())$('destination').click()
  else if(e.code==='KeyR'&&!e.repeat)$(lock.outside()?'home':'ride').click()
  else {keys.add(e.code);wake()}
@@ -360,7 +383,19 @@ function walk(dt){
   $('ride').textContent=arrived?'返回龙骨 R':'前往前环 R'
   $('deckName').textContent='奥林匹斯号　 /　前环接驳'
   $('readout').textContent='R01　·　'+(busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?'前环居住甲板':'轴向通道')
-  $('info').textContent=busy?'舱门联锁 · 到站自动开启':!aligned()?'前环正在对齐辐条':tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?'A、B 区施工中 · 从 R01 原路返回':'前环已锁定 · 走进左舷接驳舱'
+  $('info').textContent=busy?'舱门联锁 · 到站自动开启':!aligned()?'前环正在对齐辐条':tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?'右转进入 A01 八人住舱 · B 区暂未开放':'前环已锁定 · 走进左舷接驳舱'
+ }
+ const room=currentRoom()
+ $('bearing').hidden=!inHall()&&!cabin()
+ $('bearing').textContent=room?'面向房门':cabin()?'面向大厅':Math.cos(yaw)<-.9?'面向接驳舱':'面向 A 区'
+ $('lights').hidden=!cabin()
+ $('lights').textContent=rail.night?'日间照明 L':'夜间照明 L'
+ $('locker').hidden=!room
+ if(cabin()){
+  $('deckName').textContent='前重力环　 /　A01 八人住舱'
+  $('readout').textContent=room?'单人舱 0'+room.id:person.x>HUB-12?'公共休息区':'居住走道'
+  $('info').textContent=room?'按 E 操作个人储物柜 · L 切换照明':'两侧各四间单人舱 · 沿橙线返回 R01'
+  if(room)$('locker').textContent=(rail.lockers[room.id-1]?'关闭':'打开')+'储物柜 E'
  }
  $('mapBox').hidden=!showMap
  $('toggleMap').hidden=false

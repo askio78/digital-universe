@@ -1,3 +1,4 @@
+import {quarters} from './quarters.js'
 import * as T from 'three'
 import {HUB as X,TRAVEL} from './transfer.js'
 export function radial(scene,label){
@@ -62,14 +63,20 @@ export function radial(scene,label){
  }
  for(const d of [-1,1]){
   box(shell,ink,d*5,0,97.1,6,3.6,.16)
+  if(d<0){
+   for(const side of [-1,1])box(shell,metal,-7.95,0,100+side*2.1,.18,3.6,1.83)
+   box(shell,ink,-7.95,1.15,100,.21,1.1,2.4)
+   sign(shell,'A01  /  八人住舱',-7.81,1,100,2.4,Math.PI/2)
+   continue
+  }
   box(shell,metal,d*7.95,0,100,.16,3.6,6)
   box(shell,ink,d*7.82,-.49,100,.1,2.42,2.3)
-  sign(shell,d>0?'B 区  /  未开放':'A 区  /  未开放',d*7.75,1,100,2.4,-d*Math.PI/2)
+  sign(shell,'B 区  /  未开放',d*7.75,1,100,2.4,-d*Math.PI/2)
  }
  box(shell,ink,0,0,103,16,3.6,.16)
  box(shell,metal,0,0,102.88,6,2.9,.08)
  sign(shell,'前重力环   /   R01',0,.34,102.8,4.5)
- sign(shell,'‹  A 区     居住甲板     B 区  ›',0,-.45,102.8,3.4,Math.PI,'#94421f')
+ sign(shell,'‹  B 区     居住甲板     A 区  ›',0,-.45,102.8,3.4,Math.PI,'#94421f')
  for(let i=-7;i<=7;i+=2){
   box(shell,metal,i,-1.76,100,1.98,.12,6)
   box(shell,ink,i,1.77,100,2,.14,6)
@@ -79,6 +86,7 @@ export function radial(scene,label){
   }
   if(Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
  }
+ const syncRooms=quarters(shell,box,sign)
  for(const [g,batch] of groups)for(const [color,list] of batch){
   const mat=new T.MeshBasicMaterial({color})
   if(color!==ice&&color!==amber)mat.onBeforeCompile=shader=>{
@@ -100,6 +108,7 @@ export function radial(scene,label){
   list.forEach((a,i)=>m.setMatrixAt(i,a));g.add(m)
  }
  return s=>{
+  syncRooms(s)
   car.position.z=s.offset
   for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?s.open*.9:0))
  }
