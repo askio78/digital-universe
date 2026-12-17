@@ -47,17 +47,46 @@ body.flight #top #readout{font-size:14px}
 body.flight #deck #route{padding:7px;bottom:8px;background:#08131fc7}
 body.flight #route small{font-size:11px;letter-spacing:.4px}
 body.flight #mapBox:not(.big){width:min(18vw,218px);top:calc(var(--g) + 64px)}
+#stores{width:min(760px,95vw);background:linear-gradient(130deg,#122a3a,#071321);padding:26px}
+#stores h2{font-weight:500;letter-spacing:.08em}
+#accounts,#actions{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+#accounts section{background:#06132099;border:1px solid #385368;padding:14px;border-radius:8px}
+#accounts div{margin:8px 0 2px;color:#c5ddee}
+#accounts b{font:23px monospace;color:#a3eff1}
+#stores span{font-size:12px;color:#9cb6cc}
+#accounts progress{display:block;width:100%;height:7px;margin-top:12px;accent-color:#56c7cd}
+#actions button{height:auto;padding:9px 4px;color:#ffb77a;border-color:#cf8e59;background:#432b2080}
+#actions button:disabled{opacity:.67;cursor:default;background:#112131;color:#aac1d1;border-color:#385368}
+#actions span{display:block;margin-top:5px}
+#stores #balance{font-size:14px;color:#a3eff1}
+#logbook{min-height:24px}
+#stores .row{border-top:1px solid #385368;padding-top:16px;margin-top:20px}
+@media(max-width:700px){#accounts,#actions{grid-template-columns:repeat(2,1fr)}}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.9.4.1</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
-<div class="row"><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.10.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<div class="row"><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
 <aside id="deck">
-<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
+<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
 <button id="mapBox" aria-label="放大或缩小导航地图"><canvas id="radar" width="960" height="588"></canvas></button>
-<div id="route"><nav id="stations"></nav><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="lamp"></button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="tailCam"></button><button hidden id="limit"></button><button hidden id="panorama"></button><button hidden id="perspective">驾驶视角 V</button><button hidden id="lap">绕舰巡航</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
+<div id="route"><nav id="stations"></nav><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="lamp"></button><button hidden class="on" id="prospect"></button><button hidden id="leaveSite">结束作业</button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="tailCam"></button><button hidden id="limit"></button><button hidden id="panorama"></button><button hidden id="perspective">驾驶视角 V</button><button hidden id="lap">绕舰巡航</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
 </aside>
+<dialog id="stores">
+<form method="dialog"><button>关闭</button></form>
+<small>OLYMPUS　/　01　　深空自足试验</small>
+<h2>水冰采集与回收</h2>
+<div id="accounts"></div>
+<p id="balance"></p>
+<div id="actions"><button id="unload"></button><button id="purify"></button><button id="use"></button><button id="reclaim"></button></div>
+<p id="logbook"></p>
+<details><summary>首次任务指南</summary>
+<p>在 D01 按 E 开门，走到驾驶台按 E 入座。依次 P 通电、I 预热、E 离舰。按 Z 前往冰体，抵达后按 Z 扫描，再按 Z 采集。装载完成后按 R 回坞。</p>
+<p>复压后按 I 停机，P 断电，J 打开物资。依次卸货、净化、供水、回收。每次供水 10 kg，回收率 90%。为回收预留容量，水包与灰水合计上限 100 kg。卸下储罐或货架后库存保留，重新装回即可使用。</p>
+<p>库存独立于 K1 配装和飞行位置。重新打开网页从停泊状态继续，断电停泊时可以导入库存。</p></details>
+<div class="row"><button id="exportWater">导出库存</button><button id="restoreWater">导入库存</button><input type="file" id="waterFile" accept=".json" hidden><span id="persist"></span></div>
+</dialog>
 <dialog id="fitting"><form method="dialog"><button>关闭</button></form>
 <small>赫菲斯托斯工坊　 /　K1</small><h2>挂载与检修通路</h2>
 <p>卸下模块会封闭对应入口。检修廊内有人时，需先退回轴向通道。</p>

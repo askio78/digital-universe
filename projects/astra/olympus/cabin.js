@@ -30,6 +30,10 @@ export function cabin(craft,base,box,sign){
    box(g,metal,k*.07,.74,-.09,.14,.13,.07)
   }
  }
+ const sample=part('S01 / 取样箱',1.92,-.21,-4.96)
+ box(sample,metal,0,0,0,.42,.64,1.08)
+ for(const z of [-.38,.38])box(sample,orange,0,0,z,.44,.66,.075)
+ sign(sample,'I–01   /   ICE',-.22,0,0,.68,-Math.PI/2)
  const shutter=part('S01 / 储物柜卷帘',1.62,1.04,-4.96)
  for(let j=0;j<12;j++)box(shutter,pale,0,-.1-j*.2,0,.055,.187,1.28)
  box(shutter,orange,-.035,-2.25,0,.05,.08,.58)

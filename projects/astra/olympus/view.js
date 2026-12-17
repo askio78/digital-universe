@@ -1,3 +1,4 @@
+import {stores} from './stores.js'
 import {sortie,seats} from './sortie.js'
 import {propulsion,driveText} from './propulsion.js'
 import {exhaust} from './nozzles.js'
@@ -264,6 +265,7 @@ for(const d of [1,-1]){
  $(d>0?'eva':'starboard').onclick=()=>{$('enter').click();visit(d)}
 }
 $('dockEntry').onclick=()=>{$('enter').click();if(!inDock())jump(6)}
+const mission=stores(scene,boat,systems,release,wake,berth)
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
 function resetTail(){tailYaw=tailPitch=0;tailZoom=1}
@@ -284,7 +286,7 @@ for(const id of ['supply','drive','lamp'])$(id).onclick=()=>{
 const panelRay=new T.Raycaster()
 let touchStart
 canvas.onpointerup=e=>{
- if(!inside||flight.seat!==0||!touchStart||Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)>6)return
+ if(!inside||mission.active()||flight.seat!==0||!touchStart||Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)>6)return
  touchStart=null
  const rect=canvas.getBoundingClientRect()
  panelRay.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},deck.cam)
@@ -310,6 +312,7 @@ $('board').onclick=()=>board(0)
 function board(side){
  if(!inDock())return
  if(hot()&&flight.phase==='就座'){say('请先在舰尾停机并等待冷却');return}
+ if(boat.flying())mission.cancel()
  boat.action(hot(),side)
  if(boat.pilot()){yaw=Math.PI/2;pitch=0}
  release();wake()
@@ -331,7 +334,7 @@ $('enter').onclick=()=>{
 }
 function release(){slide=0;vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
- circuit=null;scene.fog=null;build(stage)
+ mission.cancel();circuit=null;scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside','flight')
  orbit.enabled=!['side','measure','hatch'].includes(mode)
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
@@ -407,7 +410,10 @@ for(const [id,d] of [['back',-1],['forward',1]]){
 }
 window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
- if(!inside)return
+ if(!inside||mission.paused())return
+ if(e.code==='KeyJ'&&!e.repeat){$('inventory').click();return}
+ if(e.code==='KeyZ'&&!e.repeat&&boat.flying()){$('prospect').click();return}
+ if(mission.active()&&!['KeyR','Escape','KeyM'].includes(e.code))return
  if(e.code==='Space')e.preventDefault()
  if(e.key==='Escape'&&$('mapBox').classList.contains('big'))$('mapBox').classList.remove('big')
  else if(e.key==='Escape')$('exit').click()
@@ -633,7 +639,8 @@ function walk(dt){
  }else if(lock.near())lock.walk(dx,dz)
  else if(dockNear()){
   boat.walk(dx,dz)
-  boat.step(dt,f,r+slide,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')))
+  if(mission.active())mission.tick(dt)
+  else boat.step(dt,f,r+slide,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')))
   berth.update(flight)
  }
  else if(atRing())tram.step(dt,dx,dz,true,ringAngle())
@@ -755,14 +762,15 @@ function walk(dt){
   $('info').textContent=x>611?'主机安装核对 '+checked+'/3 · 点火联锁生效':'点火已锁定 · Shift 加速 · 沿灯带返回动力间'
  }
  updateDock(cam)
- $('mapBox').hidden=!showMap
+ mission.update(cam)
+ $('mapBox').hidden=!showMap||mission.active()
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
  if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?flight:null)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  if(inDock()&&person.z>35&&cam.position.distanceToSquared(berth.craft.position)<130)cam.layers.enable(3)
  const cutaway=tailCam&&flight.phase==='就座'
- const clearView=panorama&&boat.flying()&&!tailCam
+ const clearView=!mission.active()&&panorama&&boat.flying()&&!tailCam
  if(clearView)berth.craft.visible=false
  if(cutaway)berth.passage.visible=berth.sleeve.visible=false
  try{renderer.render(scene,cam)}
