@@ -270,6 +270,16 @@ for(const {y,z} of [0,1,2].map(i=>({y:26*Math.cos(i*2*P/3),z:26*Math.sin(i*2*P/3
 }
 bake()
 const stern=group
+// A/B status strips on the two outer radiator banks.
+export const radiator=[1,-1].map(side=>{
+ const mat=new T.MeshBasicMaterial({color:0x29404a})
+ for(let k=0;k<4;k++){
+  const strip=new T.Mesh(new T.BoxGeometry(18,1.35,.28),mat)
+  strip.position.set(515+k*23,-18,46.22*side)
+  stern.add(strip)
+ }
+ return mat
+})
 export const stages=[
  [ship.getObjectByName('中央龙骨'),core,...ports.map(p=>ship.getObjectByName(p.id))],
  [fore,well],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]

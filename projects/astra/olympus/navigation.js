@@ -1,3 +1,4 @@
+import {bays,power,thermal} from './engineering.js'
 import {radius} from './loop.js'
 import {rooms} from './habitat.js'
 import {TOP,X,Z,furniture} from './lift.js'
@@ -17,12 +18,28 @@ function marker(x,y,a){
  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.stroke();ctx.fill()
  ctx.restore()
 }
-export function chart(p,yaw,air,seated,rail){
+export function chart(p,yaw,air,seated,rail,station,systems,catalog){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ if(station>=0){
+  const engine=station===power,origin=engine?50:99,scale=engine?9:6
+  text(engine?'动力检修区':'K1  /  '+bays[station].x+' 米',13,20,white,13,'left')
+  text(engine?thermal(systems):'背部 A  /  腹部 B',307,20,cyan,11,'right')
+  line(15,origin-6,290,12,'#405869')
+  text('龙骨',33,origin-10,muted)
+  for(const k of engine?[power]:[station,station+2]){
+   const bay=bays[k],open=engine||systems.slots[k],y=origin+bay.d*(engine?115:56)
+   line(145,Math.min(y,origin),30,Math.abs(y-origin),open?'#28677a':'#2a323b')
+   line(135,y-7,50,14,open?cyan:orange)
+   text(bay.name,118,y+4,white,12,'right')
+   text(engine?'冷却面板':open?catalog.get(open).title:'空位封闭',193,y+4,open?cyan:orange,12,'left')
+  }
+  marker(160+(x-bays[station].x)*9,origin+z*scale,yaw)
+  return
+ }
  const aft=rail?.hub===431,arc=rail?x-rail.hub+rail.shift:0
  if(rail&&rail.offset===90&&z>91&&(arc>7||arc<=-24||aft&&arc< -7)){
   const theta=arc/radius-Math.PI/2
@@ -141,7 +158,7 @@ export function chart(p,yaw,air,seated,rail){
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':'待开放',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':'K1',Math.max(33,Math.min(287,b)),113,muted)
   }
   marker(px(x),80+z*3.2,yaw)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
@@ -150,7 +167,7 @@ export function chart(p,yaw,air,seated,rail){
  const ax=t=>20+(t-96)*280/432
  line(20,158,280,3,'#416179')
  for(const [i,a] of [X,PORT,201,268,364,431,524].entries()){
-  line(ax(a)-2,154,4,11,i<3||i===5?cyan:muted)
+  line(ax(a)-2,154,4,11,cyan)
   text(['升降','气闸','前环','前舱','后舱','后环','动力'][i],ax(a),182,muted,10)
  }
  line(ax(Math.max(96,x))-2,149,4,20,orange)
