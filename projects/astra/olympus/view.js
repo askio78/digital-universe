@@ -213,7 +213,7 @@ const inService=()=>!lock.outside()&&eng.occupied(person)>=0
 const inDriveHall=()=>!lock.outside()&&inTunnel(person)
 const hot=()=>engineState.phase!=='待机'
 $('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
-$('ignite').onclick=()=>{motor.toggle(inDriveHall()||lock.outside()||(boat.pilot()&&flight.phase!=='就座'));if(engineState.phase==='预热')checked=0;wake()}
+$('ignite').onclick=()=>{motor.toggle(inDriveHall()||lock.outside()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电')));if(engineState.phase==='预热')checked=0;wake()}
 $('tunnel').onclick=()=>{
  if(inDriveHall())yaw=Math.PI
  else yaw=Math.atan2(8-person.z,526.66-person.x)
@@ -226,7 +226,7 @@ function enginePanel(){
  const show=inside?(onBridge(person)||powerRoom):mode==='aft'&&stage>=3
  if(panel.hidden===show)panel.hidden=!show
  if(!show)return
- const blocked=inDriveHall()||lock.outside()||(boat.pilot()&&flight.phase!=='就座')
+ const blocked=inDriveHall()||lock.outside()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
  const key=[s.phase,s.target,Math.round(s.output),Math.round(s.heat*100),blocked,systems.loop].join('/')
  if(key===panelKey)return
  panelKey=key
@@ -265,6 +265,23 @@ for(const d of [1,-1]){
 }
 $('dockEntry').onclick=()=>{$('enter').click();if(!inDock())jump(6)}
 let cockpit=false
+for(const id of ['supply','drive','lamp'])$(id).onclick=()=>{
+ boat.control(id,hot());wake()
+}
+const panelRay=new T.Raycaster()
+let touchStart
+canvas.onpointerup=e=>{
+ if(!inside||flight.seat!==0||!touchStart||Math.hypot(e.clientX-touchStart.x,e.clientY-touchStart.y)>6)return
+ touchStart=null
+ const rect=canvas.getBoundingClientRect()
+ panelRay.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},deck.cam)
+ const hit=panelRay.intersectObjects(berth.controls,false)[0]
+ if(hit&&hit.distance<2){
+  const id=hit.object.userData.command
+  if(id==='launch'){if(flight.phase==='就座')$('board').click()}
+  else $(id).click()
+ }
+}
 $('perspective').onclick=()=>{if(boat.flying()){cockpit=!cockpit;yaw=Math.PI/2;pitch=0;wake()}}
 $('stow').onclick=()=>{if(inDock()&&!boat.pilot()&&person.z>=40.5&&person.z<42){flight.stow=1-flight.stow;wake()}}
 $('otherSeat').onclick=()=>{if(inDock()&&!boat.pilot()&&boat.row()>=0)board(1)}
@@ -278,7 +295,7 @@ function board(side){
 }
 $('lap').onclick=()=>{boat.orbit();wake()}
 $('disembark').onclick=()=>{
- if(!['就座','乘坐'].includes(flight.phase))return
+ if(!['就座','乘坐'].includes(flight.phase)||flight.power!=='断电')return
  boat.leave();yaw=-Math.PI/2;pitch=0;wake()
 }
 $('enter').onclick=()=>{
@@ -381,6 +398,7 @@ window.addEventListener('keydown',e=>{
  else if(e.code==='KeyE'&&!e.repeat&&inDock())$('board').click()
  else if(e.code==='KeyR'&&!e.repeat&&boat.flying())$('board').click()
  else if(e.code==='KeyG'&&!e.repeat)$('control').click()
+ else if(flight.seat===0&&!e.repeat&&['KeyP','KeyI','KeyL'].includes(e.code))$(({KeyP:'supply',KeyI:'drive',KeyL:'lamp'})[e.code]).click()
  else if(e.code==='KeyL'&&!e.repeat)$('lights').click()
  else if(e.code==='KeyE'&&!e.repeat)$(inService()?'inspect':currentRoom()?'locker':'door').click()
  else if(e.code==='KeyT'&&!e.repeat&&lock.outside())$('destination').click()
@@ -389,6 +407,7 @@ window.addEventListener('keydown',e=>{
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
 canvas.onpointerdown=e=>{
+ touchStart={x:e.clientX,y:e.clientY}
  if(inside){canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
 }
 canvas.onlostpointercapture=()=>drag=null
@@ -454,7 +473,19 @@ function updateDock(cam){
  $('perspective').hidden=!free
  $('perspective').textContent=cockpit?'跟随视角 V':'驾驶视角 V'
  $('lap').hidden=!free
- $('disembark').hidden=!seated&&!rider
+ const powered=s.power!=='断电',driveOn=!['断电','通电','待命'].includes(s.power)
+ $('disembark').hidden=(!seated&&!rider)||powered
+ $('supply').hidden=$('drive').hidden=!seated
+ $('lamp').hidden=s.seat!==0
+ $('supply').textContent=powered?'断电 P':'通电 P'
+ $('supply').disabled=driveOn
+ $('drive').textContent=driveOn?'停机 I':'启动推进 I'
+ $('drive').disabled=['断电','通电','停机'].includes(s.power)||(!driveOn&&hot())
+ $('lamp').textContent='照明 · '+s.light+' L'
+ $('board').disabled=seated&&(s.power!=='就绪'||hot())
+ $('board').classList.toggle('on',!$('board').disabled)
+ $('supply').classList.toggle('on',seated&&(!powered||s.returned&&s.power==='待命'))
+ $('drive').classList.toggle('on',seated&&(s.power==='待命'&&!s.returned||s.power==='就绪'&&s.returned))
  $('reverse').hidden=piloting
  for(const [id,walk,fly] of [['up','升','向舰尾'],['down','降','向舰首'],['forward','前进','远离'],['back','后退','靠近']]){
   const label=free?fly:walk
@@ -466,7 +497,7 @@ function updateDock(cam){
  $('deckName').textContent='D01　 /　左舷探索艇船坞'
  $('readout').textContent=piloting?'EX-01  信使　·　'+s.phase:person.z<14?'候船区入口':person.z<22?'候船区':person.z<40?'登艇廊':person.z<41.8?'登艇舱':person.z<46.7?'乘员舱':'信使号驾驶舱'
  $('info').textContent=person.z<45.2?'沿橙线直行至驾驶位 · Shift 加速':'按 E 入座 · 转身可步行返回'
- $('board').textContent=free?'辅助回坞 R':seated?'解锁离舰 E':door?(s.open?'关闭双门 E':'开启双门 E'):row>=0?seats[row].name+' E':''
+ $('board').textContent=free?'辅助回坞 R':seated?'申请离舰 E':door?(s.open?'关闭双门 E':'开启双门 E'):row>=0?seats[row].name+' E':''
  $('lap').textContent=s.phase==='绕舰巡航'?'停止巡航':'绕舰巡航'
  if(!piloting){
   if(inDock()&&Math.sin(yaw)<-.4)$('info').textContent='沿橙线返回轴向通道'
@@ -479,9 +510,19 @@ function updateDock(cam){
  $('guide').textContent=free?'W/S 远离或靠近　A/D 绕舰　空格/Q 沿舰轴移动　R 回坞':'舱门联锁 · 泊位锁定并复压后可离席'
  $('info').textContent=free?'距中轴 '+Math.round(s.r)+' 米　·　'+(s.phase==='绕舰巡航'?'巡航 '+Math.floor(s.lap*100)+'%':'手动飞行'):seated?(hot()?'主机未冷却 · 请在舰尾停机':'泊位锁定 · 按 E 离舰，F 离席'):'自动引导中 · 请保持就座'
  if(rider||seated)$('info').textContent=seats[s.seat].name+(rider?' · 拖动环视 · F 离席':hot()?' · 主机未冷却':' · E 封舱离舰 · F 离席')
+ if(seated){
+  const hint={断电:s.returned?'F 离席 · 到尾门按 E 返回母舰':'P 接通电源 · F 离席',通电:'驾驶屏依次上线',待命:s.returned?'P 断电后离席 · I 再次启动':'I 启动推进 · 自动关闭双门',自检:'检查舱门、储物柜和泊位锁定',预热:'推进器预热中',就绪:s.returned?'I 停机 → P 断电 → F 离席':'E 申请离舰 · I 停机',停机:'等待推进器停转'}
+  $('info').textContent='主驾驶　/　'+s.power+'　·　'+(hot()?'母舰主机未冷却 · 请先停机':hint[s.power])
+  $('guide').textContent='点击驾驶台开关或使用快捷键 · L 切换照明'
+ }
  scene.fog.density=.00034
  const sn=Math.sin(s.a),cs=Math.cos(s.a)
- if(!cockpit&&(s.r>74||free||s.phase==='返航')){
+ if(['收廊','解锁','锁定','接廊'].includes(s.phase)){
+  $('info').textContent='泊位监控　·　'+({收廊:'登艇廊收回',解锁:'释放锁爪',锁定:'锁爪闭合',接廊:'登艇廊对接'})[s.phase]
+  cam.layers.set(0)
+  cam.position.set(325,2.4,34)
+  cam.lookAt(318,-.75,40)
+ }else if(!cockpit&&(s.r>74||free||s.phase==='返航')){
   cam.layers.set(0)
   cam.position.set(s.x-12,(s.r+30)*sn+14*cs,(s.r+30)*cs-14*sn)
   cam.up.set(0,cs,-sn)

@@ -5,7 +5,9 @@ function tick(n,...axes){
  for(let i=0;i<n;i++){
   b.step(.1,...axes)
   assert(!(s.hatch&&s.gate))
-  if(!s.locked){assert.equal(s.gate,1);assert.equal(s.hatch,0)}
+  if(!s.locked){assert.equal(s.retract,1);assert.equal(s.hatch,0)}
+  if(s.r>BERTH){assert.equal(s.gate,1);assert.equal(s.release,1);assert.equal(s.power,'就绪')}
+  if(s.retract)assert(!s.link&&!s.hatch&&!s.storage)
   if(s.r<145){assert.equal(s.x,DOCK);assert.equal(Math.abs(s.a),0)}
  }
 }
@@ -25,8 +27,16 @@ for(const [row,z] of [[2,42.75],[4,44.25],[6,45.75],[0,48.1]]){
 s.stow=1;tick(10);assert.equal(s.storage,1)
 for(const mode of ['manual','lap','abort']){
  b.action();b.action(true);assert.equal(s.phase,'就座')
+ b.action();assert.equal(s.phase,'就座')
+ b.control('supply');b.control('drive');assert.equal(s.power,'通电')
+ tick(17);b.control('drive',true);assert.equal(s.power,'待命')
+ b.control('drive');tick(22);assert.equal(s.power,'预热')
+ b.control('supply');b.leave();assert.equal(s.seat,0)
+ tick(32);assert.equal(s.power,'就绪')
+ b.action(true);assert.equal(s.phase,'就座')
  b.action();tick(25);b.leave();assert(b.pilot())
- tick(75);assert(b.flying())
+ tick(95);assert(b.flying())
+ b.control('drive');b.control('supply');assert.equal(s.power,'就绪')
  if(mode==='manual'){
   tick(240,-1,-1,1);assert.equal(s.r,145);assert.equal(s.x,745)
   tick(101,1,0,-1);assert.equal(s.r,480)
@@ -38,8 +48,10 @@ for(const mode of ['manual','lap','abort']){
  b.action();b.leave();assert.equal(s.phase,'返航')
  while(s.phase==='返航'&&s.time<22)tick(1)
  assert.equal(s.phase,'进坞')
- tick(76);b.leave();assert.equal(s.phase,'锁定复压')
+ tick(107);b.leave();assert.equal(s.phase,'锁定复压')
  tick(35);assert.equal(s.phase,'就座');assert.equal(s.r,BERTH)
+ b.leave();assert(b.pilot())
+ b.control('drive');tick(19);b.control('supply')
  b.leave();assert(!b.pilot())
 }
 b.walk(0,-56);assert(p.z>=41.3&&p.z<41.4)

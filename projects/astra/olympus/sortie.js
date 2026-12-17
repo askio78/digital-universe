@@ -9,7 +9,7 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export function sortie(p){
- const s={phase:'停泊',x:DOCK,r:BERTH,a:0,steer:0,thrust:0,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
+ const s={phase:'停泊',x:DOCK,r:BERTH,a:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
  const near=()=>p.y===0&&Math.abs(p.x-DOCK)<7
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
@@ -42,13 +42,36 @@ export function sortie(p){
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
   }
  }
+ const seated=()=>s.phase==='就座'
+ function power(mode){s.power=mode;s.timer=0}
+ function control(id,hot=false){
+  if(s.seat!==0)return
+  if(id==='lamp'){
+   s.light=({正常:'待机',待机:'应急',应急:'正常'})[s.light]
+   return
+  }
+  if(!seated())return
+  if(id==='supply'){
+   if(s.power==='断电'){power('通电');s.light='正常'}
+   else if(['待命','通电'].includes(s.power)){power('断电');s.light='待机'}
+  }
+  if(id==='drive'){
+   if(s.power==='待命'&&!hot){
+    s.open=false;s.stow=0;s.returned=false;power('自检')
+   }else if(['自检','预热','就绪'].includes(s.power)){
+    s.coolFrom=s.power==='就绪'?1:s.power==='预热'?s.timer/3:0
+    power('停机')
+   }
+  }
+  if(id==='launch'&&s.power==='就绪'&&!hot)set('收廊')
+ }
  function action(hot=false,side=0){
   if(!pilot()&&doorway())return door()
   if(!pilot()&&active()&&row()>=0&&s.locked){
    s.seat=row()+side
    set(s.seat===0?'就座':'乘坐')
   }
-  else if(s.phase==='就座'&&!hot){s.open=false;s.stow=0;set('封舱')}
+  else if(seated())control('launch',hot)
   else if(flying()){
    s.start={x:s.x,r:s.r,a:s.a%tau}
    if(Math.abs(s.start.a)>Math.PI)s.start.a-=Math.sign(s.start.a)*tau
@@ -56,7 +79,7 @@ export function sortie(p){
    set('返航')
   }
  }
- function leave(){if(['就座','乘坐'].includes(s.phase)&&s.locked){s.seat=-1;set('停泊')}}
+ function leave(){if(['就座','乘坐'].includes(s.phase)&&s.locked&&s.power==='断电'){s.seat=-1;set('停泊')}}
  function orbit(){
   if(s.phase==='自由飞行'){s.start={x:s.x,r:s.r,a:s.a};s.lap=0;set('绕舰巡航')}
   else if(s.phase==='绕舰巡航')set('自由飞行')
@@ -76,12 +99,24 @@ export function sortie(p){
   }
   const u=t=>ease(Math.min(s.time/t,1))
   switch(s.phase){
-   case '封舱':
-    if(!s.link&&!s.hatch&&!s.storage&&s.time>=1.2)set('开坞')
+   case '就座':
+    s.timer+=dt
+    if(s.power==='通电'&&s.timer>=1.6)power('待命')
+    if(s.power==='自检'&&!s.link&&!s.hatch&&!s.storage&&s.timer>=2)power('预热')
+    if(s.power==='预热'&&s.timer>=3)power('就绪')
+    if(s.power==='停机'&&s.timer>=1.8)power('待命')
+    break
+   case '收廊':
+    s.retract=u(2)
+    if(s.retract===1)set('解锁')
+    break
+   case '解锁':
+    s.release=u(1.4)
+    if(s.release===1){s.locked=false;set('开坞')}
     break
    case '开坞':
     s.gate=u(2)
-    if(s.gate===1){s.locked=false;set('离舰')}
+    if(s.gate===1)set('离舰')
     break
    case '离舰':
     s.r=BERTH+(180-BERTH)*u(6)
@@ -110,12 +145,20 @@ export function sortie(p){
    }
    case '进坞':
     s.r=180-(180-BERTH)*u(7)
-    if(s.time>=7){s.locked=true;set('锁定复压')}
+    if(s.time>=7)set('锁定')
+    break
+   case '锁定':
+    s.release=1-u(1.4)
+    if(!s.release){s.locked=true;set('接廊')}
+    break
+   case '接廊':
+    s.retract=1-u(2)
+    if(!s.retract)set('锁定复压')
     break
    case '锁定复压':
     s.gate=1-u(2)
-    if(s.time>=3.3)set('就座')
+    if(s.time>=3.3){s.returned=true;set('就座')}
   }
  }
- return {s,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
+ return {s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
 }

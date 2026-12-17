@@ -25,8 +25,26 @@ export function dock(ship){
   mesh.position.set(x,y,z);mesh.rotation.y=angle;g.add(mesh)
  }
  // Pressurised link, departure lounge and enclosed gangway.
- for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,39.8,1.94]]){
-  const z=(a+b)/2
+ const shipBase=base
+ const cores=new T.Group();craft.add(cores);cores.name='EX-01 / 推进器内芯'
+ const sleeve=new T.Group(),clamps=[]
+ sleeve.name='D01 / 伸缩登艇廊';base.add(sleeve)
+ for(const k of [-1,1]){
+  const jaw=new T.Group();base.add(jaw);clamps.push(jaw)
+  jaw.name='D01 / 泊位锁爪'
+  for(const z of [41.7,47.8]){
+   box(base,steel,k*4.8,-4.48,z,3.2,1,1.5)
+   box(jaw,charcoal,k*4.62,-2.9,z,.64,2.5,1.07)
+   box(jaw,gold,k*4.52,-1.71,z,.78,1.06,1.26)
+   box(jaw,ice,k*4.52,-1.55,z-.65,.62,.13,.05)
+   box(jaw,steel,k*4,-1.85,z,.39,.34,.87)
+  }
+  box(sleeve,steel,k*1.6,0,39.64,.94,3.75,.35)
+  box(sleeve,gold,k*2.07,0,39.63,.1,3.78,.37)
+  box(sleeve,ice,k*2.135,0,39.63,.04,2.5,.13)
+ }
+ for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,36.5,1.94],[36.5,39.8,1.94]]){
+  const z=(a+b)/2,base=a===36.5?sleeve:shipBase
   box(base,steel,0,-1.82,z,2*w,.24,b-a)
   box(base,charcoal,0,1.84,z,2*w,.28,b-a)
   for(const k of [-1,1]){
@@ -45,6 +63,7 @@ export function dock(ship){
   sign(base,'D01   /   候船区',k*3.88,.55,18,4,-k*Math.PI/2)
  }
  for(const [z,t] of [[1.67,'D01   /   探索艇'],[21.8,'登艇廊   /   01'],[39.5,'EX-01   /   信使']]){
+  const base=z>39?sleeve:shipBase
   box(base,charcoal,0,1.28,z,4,.85,.2)
   sign(base,t,0,1.26,z-.12,2.92)
  }
@@ -73,7 +92,7 @@ export function dock(ship){
   sign(gate,k>0?'D01  /  奥林匹斯':'01  /  出坞',0,0,56.57,6)
   sign(gate,'D01   /   01',0,0,57.43,6,0)
   const door=new T.Group();craft.add(door);doors.push(door)
-  const lock=new T.Group();base.add(lock);locks.push(lock)
+  const lock=new T.Group();sleeve.add(lock);locks.push(lock)
   box(lock,steel,0,-.27,39.72,1.16,2.86,.14)
   box(lock,gold,0,.2,39.63,.99,.11,.05)
   sign(lock,k<0?"01  /  登艇":"EX  /  01",0,-.12,39.638,.94)
@@ -103,14 +122,14 @@ export function dock(ship){
   for(let j=0;j<6;j++)box(craft,charcoal,k*3.29,1.1,-2+j*.38,1,.07,.17)
   box(craft,mint,k*7.66,.01,-4,.25,.14,1.3)
   for(const [r,z,c] of [[1.06,-6.73,charcoal],[.83,-6.82,steel],[.68,-6.9,ice],[.41,-6.95,mint]])
-   add(craft,c,new T.CylinderGeometry(r,r,.16,24).rotateX(Math.PI/2),k*3.32,-.4,z)
+   add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.16,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
  sign(craft,'EX   /   01',0,1.47,-6.22,1.84)
  box(craft,charcoal,0,-1.91,0,5,.42,12.42)
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
  box(craft,charcoal,0,-.99,4.32,3.38,.44,.91)
- const instruments=cabin(craft,base,box,sign)
+ const instruments=cabin(craft,sleeve,box,sign)
  sign(craft,'信使   /   EX-01',0,-.94,3.84,2)
  for(const k of [-1,1]){
   box(craft,white,k*1.78,-.1,-6,1.28,3.6,.36)
@@ -125,7 +144,7 @@ export function dock(ship){
   box(craft,gold,k*7.66,-.47,-4,.38,.84,2.2)
   box(craft,charcoal,k*3.32,.93,-3.97,.35,3.47,2.14,k*-.21)
   for(const [r,z,c] of [[1.14,-5.95,charcoal],[.98,-6.24,steel],[.76,-6.46,ice]])
-   add(craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
+   add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
  for(const [g,pool] of batches)for(const [color,geos] of pool){
   const lit=color===ice||color===mint
@@ -133,10 +152,17 @@ export function dock(ship){
   g.add(m)
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
- return {base,craft,update(s){
+ return {base,craft,controls:instruments.controls,update(s){
+  sleeve.position.z=-3.3*s.retract
+  clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))
   craft.rotation.set(-s.a,2.76*T.MathUtils.smoothstep(s.r,76,145),0)
   gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
+  const glow=s.power==='就绪'?1:s.power==='预热'?Math.min(1,s.timer/3):s.power==='停机'?Math.max(0,s.coolFrom*(1-s.timer/1.8)):0
+  cores.children.forEach(m=>{
+   m.material.emissiveIntensity=1.35*glow
+   m.material.color.copy(m.material.emissive).multiplyScalar(.045+.955*glow)
+  })
   instruments(s)
   locks.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.link*1.16))
   doors.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.hatch*1.16))
