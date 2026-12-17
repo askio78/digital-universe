@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {DOCK,BERTH} from './sortie.js'
+import {cabin} from './cabin.js'
+import {DOCK} from './sortie.js'
 export function dock(ship){
  const base=new T.Group(),craft=new T.Group()
  base.name='D01 / 左舷单泊位';craft.name='EX-01 / 信使'
@@ -75,6 +76,8 @@ export function dock(ship){
   const lock=new T.Group();base.add(lock);locks.push(lock)
   box(lock,steel,0,-.27,39.72,1.16,2.86,.14)
   box(lock,gold,0,.2,39.63,.99,.11,.05)
+  sign(lock,k<0?"01  /  登艇":"EX  /  01",0,-.12,39.638,.94)
+  sign(door,k<0?"01  /  离艇":"D01  /  返回",0,-.12,-5.888,.94,0)
   box(door,steel,0,-.27,-6,1.16,2.86,.17)
   box(door,charcoal,0,-.14,-6.1,.97,2.23,.07)
   box(door,gold,0,.81,-6.15,.98,.12,.06)
@@ -83,6 +86,9 @@ export function dock(ship){
  }
  // Faceted external canopy. Front faces only so the pilot retains an unobstructed view.
  const canopy=new T.Mesh(new T.BoxGeometry(4.8,2.92,4.1),new T.MeshStandardMaterial({color:0x102839,metalness:.55,roughness:.23,emissive:0x072038}))
+ // Omit the aft face so the canopy never partitions the cabin.
+ canopy.geometry.setIndex(Array.from(canopy.geometry.index.array.slice(0,30)))
+ canopy.geometry.clearGroups()
  canopy.geometry.applyMatrix4(new T.Matrix4().makeShear(0,0,0,-.92,0,0))
  canopy.position.set(0,.18,2.91);craft.add(canopy)
  box(craft,white,0,1.7,-1.41,5.12,.39,10.26)
@@ -104,7 +110,7 @@ export function dock(ship){
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
  box(craft,charcoal,0,-.99,4.32,3.38,.44,.91)
- box(craft,ice,0,-.75,4.27,2.48,.035,.52)
+ const instruments=cabin(craft,base,box,sign)
  sign(craft,'信使   /   EX-01',0,-.94,3.84,2)
  for(const k of [-1,1]){
   box(craft,white,k*1.78,-.1,-6,1.28,3.6,.36)
@@ -131,6 +137,8 @@ export function dock(ship){
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))
   craft.rotation.set(-s.a,2.76*T.MathUtils.smoothstep(s.r,76,145),0)
   gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
-  doors.forEach((g,i)=>locks[i].position.x=g.position.x=(i?1:-1)*(.58+s.hatch*1.16))
+  instruments(s)
+  locks.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.link*1.16))
+  doors.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.hatch*1.16))
  }}
 }

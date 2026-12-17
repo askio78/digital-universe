@@ -3,6 +3,7 @@ import {radius} from './loop.js'
 import {rooms} from './habitat.js'
 import {TOP,X,Z,furniture} from './lift.js'
 import {nameOf,PORT,INNER,OUTER} from './eva.js'
+import {seats,DOCK,BERTH} from './sortie.js'
 import {stops} from './interior.js'
 
 const canvas=document.querySelector('#radar'),ctx=canvas.getContext('2d')
@@ -34,6 +35,19 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    line(157,100,6,6,white);line(157,109,6,5,cyan)
    marker(160+r*Math.sin(a),103+r*Math.cos(a),Math.PI/2-a)
    text('舰轴 '+boat.x.toFixed(0)+' 米',14,181,muted,11,'left')
+  }else if(z>38){
+   line(128,51,64,133,'#244259')
+   line(145,32,30,20,'#344f64')
+   line(145,50,30,3,boat.hatch===1?cyan:orange)
+   text('尾门',97,55);text('乘员舱',84,109);text('驾驶舱',84,164)
+   const py=v=>52+(v+6)*12
+   seats.forEach(({x,z,name},i)=>{
+    line(152+x*13,py(z)-7,16,14,i===boat.seat?orange:'#547185')
+    text(name.slice(0,2),160+x*13,py(z)+3,white,9)
+   })
+   const chair=seats[boat.seat]
+   if(chair)text(chair.name,254,121,cyan)
+   else marker(160+(x-DOCK)*13,py(z-BERTH),yaw)
   }else{
    line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')

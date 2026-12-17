@@ -10,7 +10,19 @@ function tick(n,...axes){
  }
 }
 b.action();assert(!b.pilot())
-b.walk(0,60);assert(p.z<=47.9&&p.z>47)
+b.walk(0,60);assert(p.z<=38.42&&p.z>38)
+b.action();tick(5);assert(s.link>0&&!s.hatch)
+b.walk(0,4);assert(p.z<=38.42)
+tick(12);b.walk(0,1.5);b.action();assert(b.passage())
+for(const [row,z] of [[2,42.75],[4,44.25],[6,45.75],[0,48.1]]){
+ b.walk(0,z-p.z)
+ for(const side of [0,1]){
+  b.action(false,side);assert.equal(s.seat,row+side)
+  if(s.seat!==0){b.action();assert.equal(s.phase,'乘坐')}
+  b.leave()
+ }
+}
+s.stow=1;tick(10);assert.equal(s.storage,1)
 for(const mode of ['manual','lap','abort']){
  b.action();b.action(true);assert.equal(s.phase,'就座')
  b.action();tick(25);b.leave();assert(b.pilot())
@@ -30,5 +42,6 @@ for(const mode of ['manual','lap','abort']){
  tick(35);assert.equal(s.phase,'就座');assert.equal(s.r,BERTH)
  b.leave();assert(!b.pilot())
 }
-b.walk(0,-56);assert(!b.active());assert(p.z>=-1.2)
+b.walk(0,-56);assert(p.z>=41.3&&p.z<41.4)
+b.action();tick(16);b.walk(0,-56);assert(!b.active());assert(p.z>=-1.2)
 console.log('D01 boarding, hot inhibit, flight limits, takeover, return and door sequencing OK')
