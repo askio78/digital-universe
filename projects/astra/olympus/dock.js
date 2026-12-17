@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cabinLighting} from './lighting.js'
+import {belly} from './belly.js'
 import {jets} from './jets.js'
 import {cabin} from './cabin.js'
 import {DOCK} from './sortie.js'
@@ -133,7 +134,7 @@ export function dock(ship){
  box(craft,white,0,1.39,-6,2.36,.46,.356)
  box(craft,charcoal,0,1.15,-5.88,2.32,.12,.07)
  sign(craft,'EX   /   01',0,1.47,-6.22,1.84)
- box(craft,charcoal,0,-1.91,0,5,.42,12.42)
+ const bay=belly(craft,box,sign)
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
  box(craft,charcoal,0,-.99,4.32,3.38,.44,.91)
@@ -162,7 +163,7 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {base,craft,passage,sleeve,controls:instruments.controls,update(s){
+ return {base,craft,bay,passage,sleeve,controls:instruments.controls,update(s){
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))

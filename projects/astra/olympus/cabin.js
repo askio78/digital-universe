@@ -30,10 +30,6 @@ export function cabin(craft,base,box,sign){
    box(g,metal,k*.07,.74,-.09,.14,.13,.07)
   }
  }
- const sample=part('S01 / 取样箱',1.92,-.21,-4.96)
- box(sample,metal,0,0,0,.42,.64,1.08)
- for(const z of [-.38,.38])box(sample,orange,0,0,z,.44,.66,.075)
- sign(sample,'I–01   /   ICE',-.22,0,0,.68,-Math.PI/2)
  const shutter=part('S01 / 储物柜卷帘',1.62,1.04,-4.96)
  for(let j=0;j<12;j++)box(shutter,pale,0,-.1-j*.2,0,.055,.187,1.28)
  box(shutter,orange,-.035,-2.25,0,.05,.08,.58)
@@ -41,7 +37,7 @@ export function cabin(craft,base,box,sign){
  for(const k of [-1,1]){
   box(trim,dark,2.22*k,-.19,-4.96,.12,2.9,1.48)
   for(const z of [-5.64,-4.28])box(trim,pale,1.91*k,-.19,z,.64,2.9,.085)
-  for(const y of [-1.38,-.6,.19,1.08])box(trim,metal,1.91*k,y,-4.96,.62,.07,1.39)
+  for(const y of k>0?[-.6,.19,1.08]:[-1.38,-.6,.19,1.08])box(trim,metal,1.91*k,y,-4.96,.62,.07,1.39)
   sign(craft,k>0?'S01  /  储物':'O₂  /  应急',1.58*k,1.13,-4.96,1.25,-k*Math.PI/2)
   for(const z of [-4.02,-2.52,-1.02,.48]){
    box(trim,metal,k*2.11,-.13,z,.26,3.12,.115)

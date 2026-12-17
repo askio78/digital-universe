@@ -11,8 +11,8 @@ function mine(){
  job.act();wait(5);assert.equal(job.m.phase,'发现水冰')
  job.act()
 }
-mine();wait(5);job.cancel();wait(10);assert.equal(s.cargo,0)
-mine();wait(10);job.act();job.act();wait(12)
+mine();wait(5);assert(!job.cancel());assert(job.m.recall);wait(10);assert.equal(s.cargo,0);assert.equal(job.m.phase,'待命')
+mine();wait(15);assert(!job.cancel());assert(!job.m.recall);wait(15);assert.equal(s.cargo,0);wait(2);job.act();job.act();wait(12)
 assert.equal(s.total,20);assert.equal(s.cargo,20)
 assert(!process(s,'unload',slots,false))
 assert(!process(s,'unload',[null,'FR-02'],true))
@@ -22,7 +22,7 @@ assert(!process(s,'purify',['TK-01'],true))
 doIt('purify');doIt('use');doIt('reclaim')
 assert.deepEqual(decode(encode(s)),{cargo:0,ice:10,water:9,grey:0,loss:1,total:20})
 for(const change of [{total:60},{ice:-5},{grey:1.5},{cargo:80}])assert.throws(()=>decode(encode({...s,...change})))
-for(let i=0;i<5;i++){mine();wait(10);job.cancel();if(i<4)doIt('unload')}
+for(let i=0;i<5;i++){mine();wait(32);job.cancel();if(i<4)doIt('unload')}
 assert.equal(s.ice,90);assert(!process(s,'unload',slots,true))
 doIt('purify');doIt('unload');assert.equal(s.ice,100)
 assert.deepEqual(decode(encode(s)),s)

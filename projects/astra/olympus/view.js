@@ -312,7 +312,7 @@ $('board').onclick=()=>board(0)
 function board(side){
  if(!inDock())return
  if(hot()&&flight.phase==='就座'){say('请先在舰尾停机并等待冷却');return}
- if(boat.flying())mission.cancel()
+ if(boat.flying()&&!mission.cancel('board'))return
  boat.action(hot(),side)
  if(boat.pilot()){yaw=Math.PI/2;pitch=0}
  release();wake()
@@ -334,7 +334,8 @@ $('enter').onclick=()=>{
 }
 function release(){slide=0;vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
- mission.cancel();circuit=null;scene.fog=null;build(stage)
+ if(!mission.cancel('exit'))return
+ circuit=null;scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside','flight')
  orbit.enabled=!['side','measure','hatch'].includes(mode)
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
@@ -411,6 +412,7 @@ for(const [id,d] of [['back',-1],['forward',1]]){
 window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
  if(!inside||mission.paused())return
+ if(e.code==='KeyU'&&!e.repeat&&flight.phase==='就座'){$('bayCam').click();return}
  if(e.code==='KeyJ'&&!e.repeat){$('inventory').click();return}
  if(e.code==='KeyZ'&&!e.repeat&&boat.flying()){$('prospect').click();return}
  if(mission.active()&&!['KeyR','Escape','KeyM'].includes(e.code))return
@@ -763,7 +765,7 @@ function walk(dt){
  }
  updateDock(cam)
  mission.update(cam)
- $('mapBox').hidden=!showMap||mission.active()
+ $('mapBox').hidden=!showMap||mission.active()||mission.inspecting()
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
  if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?flight:null)
@@ -775,6 +777,7 @@ function walk(dt){
  if(cutaway)berth.passage.visible=berth.sleeve.visible=false
  try{renderer.render(scene,cam)}
  finally{
+  berth.bay.cover.visible=true
   if(cutaway)berth.passage.visible=berth.sleeve.visible=true
   if(clearView)berth.craft.visible=true
  }

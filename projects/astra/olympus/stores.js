@@ -1,4 +1,5 @@
 import {initial,operations,process,encode,decode,expedition} from './water.js'
+import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
 const $=id=>document.getElementById(id)
 const key='olympus.water.v1'
@@ -12,7 +13,7 @@ export function stores(scene,boat,systems,release,wake,berth){
   cargo()
  }
  function cargo(){
-  berth.craft.getObjectByName('S01 / 取样箱').visible=!!s.cargo
+  berth.bay.update(0,!!s.cargo)
   $('inventory').textContent=s.cargo?'样品 20 kg · 物资 J':'物资 J'
  }
  cargo()
@@ -75,15 +76,62 @@ export function stores(scene,boat,systems,release,wake,berth){
   if(f.phase==='绕舰巡航')boat.orbit()
   trip.act();release();wake()
  }
- const cancel=()=>{trip.cancel();field(m,false)}
+ let inspect=false,pending=''
+ $('bayCam').onclick=()=>{if(f.phase==='就座'){inspect=!inspect;wake()}}
+ function cancel(request=''){
+  inspect=false
+  if(!trip.cancel()){
+   if(request)pending=request
+   return false
+  }
+  field(m,false)
+  return true
+ }
  $('leaveSite').onclick=()=>{cancel();wake()}
  function tick(dt){
   if(!active()||panel.open)return
   if(trip.tick(dt))save()
+  if(m.phase!=='采集'&&pending){
+   const request=pending;pending=''
+   $(request).click()
+  }
  }
  function update(cam){
   const busy=active(),free=boat.flying()
   field(m,busy)
+  const running=m.phase==='采集',time=running?m.t*cycleTime:0
+  const state=berth.bay.update(time,!!s.cargo)
+  $('bayCam').hidden=f.phase!=='就座'
+  if(f.phase!=='就座')inspect=false
+  $('bayCam').textContent=inspect?'返回驾驶 U':'无人机舱 U'
+  $('leaveSite').textContent=running?'召回无人机':'结束作业'
+  $('leaveSite').disabled=running&&(m.recall||time>=sealTime)
+  if(inspect||running){
+   for(const id of ['lap','perspective','panorama','tailCam','forward','back','up','down','slideLeft','slideRight','limit','lamp','prospect'])$(id).hidden=true
+   $('leaveSite').hidden=!running
+   $('readout').textContent='D-01　/　'+(inspect?'机库剖视 · 无人机锁定':m.recall?'中止采集 · 正在回收':state.stage)
+   $('info').textContent='载人舱 101 kPa　·　气闸 '+Math.round(state.pressure)+' kPa　·　机库 0 kPa'
+   $('guide').textContent=inspect?'密封监控 · 剖视不改变压力边界':pending?'安全收妥后'+(pending==='exit'?'返回总装':'自动回坞'):'外闸 '+(state.outer?'开放':'锁闭')+'　内闸 '+(state.inner?'开放':'锁闭')+'　·　R 排队回坞'
+   if(running)$('board').textContent=pending==='board'?'等待收妥':'排队回坞 R'
+   cam.layers.set(0);cam.up.set(0,1,0);cam.fov=54;cam.updateProjectionMatrix()
+   const at=(x,y,z)=>berth.craft.localToWorld(cam.position.clone().set(x,y,z))
+   if(time>=4.8&&time<=14.2){
+    const drone=berth.bay.fuselage.position
+    const k=state.fly
+    cam.position.copy(at(-12+5*k,drone.y+3,drone.z+8-5*k))
+    cam.lookAt(at(0,drone.y,drone.z-1.5))
+   }else if(time>=20.9){
+    berth.bay.cover.visible=false
+    cam.position.copy(at(3.42,-2.9,-4.96))
+    cam.lookAt(at(1.92,-2.91,-4.96))
+    cam.fov=80;cam.updateProjectionMatrix()
+   }else{
+    berth.bay.cover.visible=false
+    cam.position.copy(at(inspect?3.84:7.92,inspect?-2.79:-4.85,inspect?-2.8:-4.4))
+    cam.lookAt(at(0,inspect?-3.21:-4.43,inspect?-1.56:-1.95))
+   }
+   return
+  }
   const btn=$('prospect')
   btn.hidden=!free||!!s.cargo&&!busy
   $('leaveSite').hidden=!busy
@@ -108,11 +156,10 @@ export function stores(scene,boat,systems,release,wake,berth){
    cam.position.copy(berth.craft.position).addScalar(24);cam.position.z-=52
    cam.lookAt(berth.craft.position)
   }else{
-   const k=m.phase==='采集'?Math.sin(Math.PI*m.t):0
-   cam.position.set(368-30*k,17-9*k,473+24*k)
-   cam.lookAt(316,1,504+9*k)
+   cam.position.set(368,17,473)
+   cam.lookAt(316,1,504)
    cam.fov=55;cam.updateProjectionMatrix()
   }
  }
- return {active,tick,update,cancel,paused:()=>panel.open}
+ return {inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
 }

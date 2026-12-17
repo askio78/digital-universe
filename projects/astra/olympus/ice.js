@@ -1,3 +1,4 @@
+import {cycleTime} from './transferBay.js'
 import * as T from 'three'
 export function iceField(scene){
  const field=new T.Group()
@@ -36,21 +37,6 @@ export function iceField(scene){
  fan.material.transparent=true;fan.material.side=T.DoubleSide
  fan.material.opacity=.13;fan.material.depthWrite=false;fan.material.blending=T.AdditiveBlending
  fan.rotation.x=-Math.PI/2
- const drone=new T.Group();field.add(drone)
- const block=(x,y,z,w,h,d,c,lit)=>mesh(drone,new T.BoxGeometry(w,h,d),c,x,y,z,lit)
- block(0,0,0,1.7,1.4,2.6,0xced7df);block(0,0,.72,1.8,1.52,.52,0xf37332)
- for(const k of [-1,1]){
-  block(k*1.21,0,0,.76,.93,2.9,0x243243)
-  block(k*1.21,0,-1.5,.52,.55,.1,0x75eaff,true)
-  block(k*.88,0,1.9,.22,.31,1.8,0xff8a42)
- }
- const sample=mesh(drone,shard,0xa3f8ff,0,0,2.12)
- sample.scale.set(.77,.69,1.17)
- for(const k of [-1,1]){
-  for(const j of [-1,1])block(k*1.22,j*.47,0,.6,.07,1.55,0xf37530)
-  block(k*.56,0,2.62,.61,.29,.23,0x31404c)
-  block(k*1.64,0,-.8,.12,.26,.39,0x95efff,true)
- }
  const ring=mesh(field,new T.TorusGeometry(1,.015,8,80),0x68eaf9,0,0,-27,true)
  const beam=mesh(field,new T.CylinderGeometry(.08,.22,1,12),0x70ffff,0,0,-30,true)
  beam.rotation.x=Math.PI/2
@@ -62,12 +48,7 @@ export function iceField(scene){
   ring.scale.setScalar(m.phase==='扫描'?2+15*(t*2%1):7)
   fan.visible=m.phase==='扫描'
   fan.scale.set(ring.scale.x,32,ring.scale.x)
-  sample.visible=t>.62
-  sample.scale.setScalar(.8*Math.min(1,Math.max(0,(t-.62)*16)))
-  drone.visible=m.phase==='采集'
-  const v=Math.min(1,t*3,(1-t)*3)
-  drone.position.set(0,2.6, -59+29*v*v*(3-2*v))
-  beam.visible=drone.visible&&v===1
+  beam.visible=m.phase==='采集'&&m.t*cycleTime>=8&&m.t*cycleTime<11
   beam.position.set(0,2.6,-25);beam.scale.y=8
  }
 }
