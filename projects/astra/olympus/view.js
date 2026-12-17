@@ -1,4 +1,5 @@
-import {advanceRings,carrier} from './rotation.js'
+import {gravity,length as circumference} from './loop.js'
+import {advanceRings,carrier,speed} from './rotation.js'
 import {advanceDoors,locker} from './locker.js'
 import {roomAt} from './habitat.js'
 import {transfer,HUB} from './transfer.js'
@@ -102,7 +103,15 @@ function build(n){
  $('details').textContent=notes[n]
  $('spin').disabled=n<2;wake()
 }
-$('spin').onclick=()=>{turn=!turn;$('spin').textContent=turn?'双环暂停':'双环启动';$('spin').classList.toggle('on',turn);wake()}
+const drive=[true,true]
+function drives(){
+ turn=drive.some(Boolean)
+ $('spin').textContent=turn?'双环暂停':'双环启动'
+ $('spin').classList.toggle('on',turn)
+ wake()
+}
+$('spin').onclick=()=>{drive.fill(!turn);drives()}
+$('ringDrive').onclick=()=>{const i=aft()?1:0;drive[i]=!drive[i];drives()}
 $('auto').onclick=()=>{if(!orbit.enabled)frame('all');orbit.autoRotate=!orbit.autoRotate;$('auto').classList.toggle('on',orbit.autoRotate);wake()}
 $('import').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
@@ -128,6 +137,11 @@ $('save').onclick=async()=>{
 }
 const lift=liftState(),person=lift.s
 const tram=transfer(person),rail=tram.s
+const aft=()=>rail.hub===431
+const ringAngle=()=>rings[aft()?1:0].rotation.x
+const localX=()=>person.x-rail.hub+rail.shift
+const onDeck=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
+let circuit=null
 const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
 const lock=airlock(person),air=lock.s
 let vertical=0
@@ -137,12 +151,12 @@ let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
 function jump(i){
- if(atRing()&&tram.active()){say("请先乘 R01 返回轴向通道");return}
+ if(atRing()&&tram.active()){say('请先乘接驳舱返回轴向通道');return}
  if(inPassage()){say('请先复压并走回轴向通道');return}
  if(person.y||person.target){say('请先返回通道层');return}
  person.x=i?stops[i][0]-2.7:X;person.z=i?0:-1.18
- if(i===1){person.x=HUB;person.z=-1.1}
- yaw=i===1?Math.PI/2:i?.34:Math.PI/2;pitch=i?.025:.085;wake()
+ if(i===1||i===4){person.x=stops[i][0];person.z=-1.1}
+ yaw=i===1||i===4?Math.PI/2:i?.34:Math.PI/2;pitch=i?.025:.085;wake()
 }
 stops.forEach(([,name],i)=>{
  const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
@@ -175,7 +189,7 @@ $('enter').onclick=()=>{
 }
 function release(){vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
- scene.fog=null;build(stage)
+ circuit=null;scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside')
  orbit.enabled=!['side','measure','hatch'].includes(mode)
  if(camera.view.fullWidth!==innerWidth||camera.view.fullHeight!==innerHeight)frame(mode)
@@ -218,12 +232,14 @@ $('seat').onclick=()=>{
  wake()
 }
 const inHall=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
-const cabin=()=>atRing()&&rail.offset===90&&person.x<HUB-8
+const cabin=()=>atRing()&&!aft()&&rail.offset===90&&localX()< -8&&localX()>-24
 const currentRoom=()=>cabin()&&roomAt(person.x-HUB,person.z-100)
 $('bearing').onclick=()=>{
  if(!inHall()&&!cabin())return
  const room=currentRoom()
- if(room)yaw=Math.atan2(100+room.side*1.8-person.z,HUB+room.x-person.x)
+ if(aft()||localX()>7||localX()<=-24){
+  yaw=Math.abs(localX())<1.5?-Math.PI/2:localX()>0?Math.PI:0
+ }else if(room)yaw=Math.atan2(100+room.side*1.8-person.z,HUB+room.x-person.x)
  else if(cabin())yaw=Math.atan2(100-person.z,HUB-7.95-person.x)
  else if(Math.cos(yaw)<-.9)yaw=Math.atan2(96.5-person.z,HUB-person.x)
  else yaw=Math.atan2(100-person.z,HUB-8-person.x)
@@ -313,6 +329,11 @@ function updatePort(){
   $('guide').textContent='WASD 平移　空格上升　Q 下降　Shift 加速　M 地图'
  }
 }
+$('circuit').onclick=()=>{
+ if(circuit)circuit=null
+ else if(onDeck()&&Math.abs(localX())<2)circuit={phase:'center',distance:0,velocity:0}
+ wake()
+}
 function walk(dt){
  const {cam}=deck
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
@@ -326,19 +347,37 @@ function walk(dt){
   }
  }
  lock.cycle(dt)
- const dx=f*Math.cos(yaw)-r*Math.sin(yaw),dz=f*Math.sin(yaw)+r*Math.cos(yaw)
+ const forward=f*Math.cos(yaw)-r*Math.sin(yaw),lateral=f*Math.sin(yaw)+r*Math.cos(yaw)
+ let dx=dist*forward,dz=dist*lateral
+ if(circuit&&(f||r||!onDeck()))circuit=null
+ if(circuit){
+  const c=circuit
+  const target=c.phase==='finish'?-Math.PI/2:0
+  yaw+=clamp(Math.atan2(Math.sin(target-yaw),Math.cos(target-yaw)),-dt*2.6,dt*2.6)
+  pitch+=clamp(-pitch,-dt,dt)
+  if(c.phase==='center'){
+   dx=clamp(-localX(),-dt*1.5,dt*1.5)
+   dz=clamp(100-person.z,-dt*1.5,dt*1.5)
+   if(Math.abs(localX())<.001&&Math.abs(person.z-100)<.001&&Math.cos(yaw)>.999)c.phase='tour'
+  }else if(c.phase==='tour'){
+   const remaining=circumference-c.distance
+   c.velocity=Math.min(12,c.velocity+dt*4,Math.sqrt(8*remaining))
+   dx=Math.min(remaining,c.velocity*dt);c.distance+=dx
+   if(remaining<=dx)c.phase='finish'
+  }else if(Math.sin(yaw)<-.999){yaw=-Math.PI/2;circuit=null}
+ }
  if(lock.outside()||air.auto){
   const guiding=air.auto,focus=air.tour?Math.min(680,sites[air.site][1]):PORT
-  lock.fly(dt,[dx,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')),dz],keys.has('ShiftLeft')||keys.has('ShiftRight'))
+  lock.fly(dt,[forward,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')),lateral],keys.has('ShiftLeft')||keys.has('ShiftRight'))
   if(guiding){
    const bearing=Math.atan2(-person.z,focus-person.x)
    const gap=bearing-yaw
    yaw+=Math.atan2(Math.sin(gap),Math.cos(gap))*Math.min(1,dt*4)
    pitch+=(-Math.atan2(air.height,Math.hypot(focus-person.x,person.z))-pitch)*Math.min(1,dt*4)
   }
- }else if(lock.near())lock.walk(dist*dx,dist*dz)
- else if(atRing())tram.step(dt,dist*dx,dist*dz,true,rings[0].rotation.x)
- else lift.step(dt,dist*dx,dist*dz)
+ }else if(lock.near())lock.walk(dx,dz)
+ else if(atRing())tram.step(dt,dx,dz,true,ringAngle())
+ else lift.step(dt,dx,dz)
  if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
  rail.animating=advanceDoors(rail,dt)
  deck.syncRadial(rail)
@@ -349,10 +388,11 @@ function walk(dt){
  deck.sync(person)
  const {x,y,z,open,want,target}=person
  const upper=y===TOP,aboard=onBridge(person)
- command.update(person,turn,rings)
+ command.update(person,turn,rings,drive)
  scene.fog.density=inPassage()?.00045:upper?.006:.036
  if(seated)cam.position.set(90.92,TOP-.46,0)
- else cam.position.set(x,y+air.height-.05,z)
+ else cam.position.set(x+rail.shift,y+air.height-.05,z)
+ cam.far=rail.offset===90?65:5100
  cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
  cam.lookAt(cam.position.x+Math.cos(yaw),cam.position.y+Math.tan(pitch),cam.position.z+Math.sin(yaw))
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
@@ -379,7 +419,7 @@ function walk(dt){
   $('info').textContent=aboard?(seated?'舰长席已就位 · 按 F 离席':'靠近中央座椅按 F 入座 · 返程可点「朝向升降口」'):(moving?'正在关闭舱门':want?'转身直走至通道中央，再点「面向舰首」':'按 E 开门')
   if(approach)$('info').textContent='按住 W 沿引导进舱 · 拖动视角取消引导'
   else if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
-  if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　双环'+(turn?'运行中':'已暂停')
+  if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　'+(drive.every(Boolean)?'双环运行中':turn?drive[0]?'前环运行':'后环运行':'双环已暂停')
  }
  updatePort()
  if(atRing()){
@@ -387,10 +427,10 @@ function walk(dt){
   $('stations').hidden=tram.active()
   $('door').hidden=true
   $('ride').hidden=!tram.aboard()||busy
-  $('ride').textContent=arrived?'返回龙骨 R':'前往前环 R'
-  $('deckName').textContent='奥林匹斯号　 /　前环接驳'
-  $('readout').textContent='R01　·　'+(busy&&rail.syncing?'转接角 '+Math.round(rail.angle*180/Math.PI%360)+'°':busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?'前环居住甲板':'轴向通道')
-  $('info').textContent=busy?(rail.open?'正在关闭舱门':rail.syncing?(back?'接驳舱正在对准固定站台':'接驳舱正在同步辐条'):'舱门联锁 · 到站自动开启'):tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?'右转进入 A01 八人住舱 · B 区暂未开放':'龙骨端已对接 · 走进左舷接驳舱'
+  $('ride').textContent=arrived?'返回龙骨 R':aft()?'前往后环 R':'前往前环 R'
+  $('deckName').textContent=aft()?'奥林匹斯号　 /　后环接驳':'奥林匹斯号　 /　前环接驳'
+  $('readout').textContent=(aft()?'R02　·　':'R01　·　')+(busy&&rail.syncing?'转接角 '+Math.round(rail.angle*180/Math.PI%360)+'°':busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?(aft()?'后环生态甲板':'前环居住甲板'):'轴向通道')
+  $('info').textContent=busy?(rail.open?'正在关闭舱门':rail.syncing?(back?'接驳舱正在对准固定站台':'接驳舱正在同步辐条'):'舱门联锁 · 到站自动开启'):tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?(aft()?'两侧通往生态环廊':'右转进入 A01 八人住舱 · 左转进入环廊'):'龙骨端已对接 · 走进左舷接驳舱'
  }
  const room=currentRoom()
  $('bearing').hidden=!inHall()&&!cabin()
@@ -409,6 +449,19 @@ function walk(dt){
    else if(open)$('info').textContent='储物柜已打开 · 在床尾面向柜口查看四层隔间'
   }
  }
+ $('circuit').hidden=!circuit&&(!onDeck()||Math.abs(localX())>=2)
+ $('circuit').textContent=circuit?'停止巡览':'绕环巡览'
+ $('ringDrive').hidden=!atRing()
+ $('ringDrive').textContent=(drive[aft()?1:0]?'暂停':'恢复')+(aft()?'后环':'前环')
+ if(onDeck()&&(aft()||localX()>7||localX()<=-24)){
+  $('bearing').textContent=Math.abs(localX())<1.5?'面向接驳舱':'面向近路'
+  if(Math.abs(localX())>7)$('info').textContent='沿环廊可回到 '+(aft()?'R02':'R01')+' · Shift 加速'
+  if(Math.abs(localX())>7)$('readout').textContent=(aft()?'生态环廊':'生活环廊')+'　·　距站 '+Math.round(Math.abs(localX()))+' 米'
+ }
+ if(circuit){
+  $('bearing').hidden=true
+  $('info').textContent='巡览 '+Math.floor(circuit.distance)+' / 628 米 · 移动可中止'
+ }
  $('mapBox').hidden=!showMap
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
@@ -422,24 +475,24 @@ function ringStatus(){
  const status=$('ringStatus')
  if(!atRing()){status.hidden=true;return}
  status.hidden=false
- const degrees=Math.floor((rings[0].rotation.x*180/Math.PI%360+360)%360)
- const mode=turn?'旋转中':'已暂停'
- const value='　·　前环'+mode+' '+degrees+'°'
+ const degrees=Math.floor((ringAngle()*180/Math.PI%360+360)%360)
+ const run=drive[aft()?1:0],mode=run?(aft()?'反转':'旋转中'):'已暂停'
+ const value=(aft()?'　·　后环':'　·　前环')+mode+' '+degrees+'°'+(rail.offset===90?'　'+gravity(run?speed:0).toFixed(2)+' g':'')
  if(status.textContent!==value)status.textContent=value
 }
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
  if(!document.hidden&&(inside||stage>=2)){
-  advanceRings(rings,dt,turn)
-  if(!inside&&rail.moving)tram.step(dt,0,0,true,rings[0].rotation.x)
-  else if(rail.offset===90&&rail.returning)carrier(rail,rings[0].rotation.x)
+  advanceRings(rings,dt,drive[0],drive[1])
+  if(!inside&&rail.moving)tram.step(dt,0,0,true,ringAngle())
+  else if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
  }
  if(inside)ringStatus()
- const servicing=rail.moving||rail.open!==(atRing()?1:0)
+ const servicing=circuit||rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
- command.update(person,turn,rings)
+ command.update(person,turn,rings,drive)
  if(orbit.enabled)orbit.update(dt)
  renderer.render(scene,orbit.enabled?camera:ortho)
 }

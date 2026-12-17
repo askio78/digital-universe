@@ -53,7 +53,7 @@ export function corridor(){
  }
  for(const s of [-1,1]){
   box(dark,312,1.84*s,0,432,.12,4.6)
-  for(const [a,b] of s<0?[[96,159],[163,528]]:[[96,98],[102,159],[163,199],[203,528]]){
+  for(const [a,b] of s<0?[[96,159],[163,528]]:[[96,98],[102,159],[163,199],[203,429],[433,528]]){
    box(dark,(a+b)/2,0,2.26*s,b-a,3.7,.12)
    box(edge,(a+b)/2,0,2.15*s,b-a,.055,.07)
   }
@@ -64,6 +64,16 @@ export function corridor(){
   box(edge,x,-1.75,0,3.96,.1,2.8)
   box(dark,x,1.7,0,3.95,.17,1.6)
   for(const s of [-1,1]){
+   if(s===1&&x===430){
+    box(grey,428.5,0,2.19,1,3.56,.13)
+    box(white,x,1.72,1.04,3.92,.15,.92)
+    continue
+   }
+   if(s===1&&x===434){
+    box(grey,434.5,0,2.19,3,3.56,.13)
+    box(white,x,1.72,1.04,3.92,.15,.92)
+    continue
+   }
    if(s===1&&(x===198||x===202)){
     if(x===198)box(grey,197.5,0,2.19,3,3.56,.13)
     else box(grey,203.5,0,2.19,1,3.56,.13)
@@ -100,7 +110,7 @@ export function corridor(){
  for(const [i,[x,name]] of stops.entries()){
   const title='0'+(i+1)+' / '+name
   for(const s of [-1,1]){
-   if(i===1&&s===1)continue
+   if((i===1||i===4)&&s===1)continue
    if(!i&&s===1){
     box(edge,x+3.4,0,1.85,.38,3.3,.5)
     continue
@@ -188,7 +198,8 @@ export function corridor(){
   const mesh=new T.InstancedMesh(cube,panel(color),list.length)
   list.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
  }
- const syncRadial=radial(scene,label)
+ const front=radial(scene,label),aft=radial(scene,label,true)
+ const syncRadial=s=>{front(s);aft(s)}
  scene.traverse(o=>o.layers.set(1))
  function sync({y,open,target}){
   cab.position.y=y

@@ -1,3 +1,4 @@
+import {radius} from './loop.js'
 import {rooms} from './habitat.js'
 import {TOP,X,Z,furniture} from './lift.js'
 import {nameOf,PORT,INNER,OUTER} from './eva.js'
@@ -22,7 +23,24 @@ export function chart(p,yaw,air,seated,rail){
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
- if(rail&&rail.offset===90&&x<195&&z>91){
+ const aft=rail?.hub===431,arc=rail?x-rail.hub+rail.shift:0
+ if(rail&&rail.offset===90&&z>91&&(arc>7||arc<=-24||aft&&arc< -7)){
+  const theta=arc/radius-Math.PI/2
+  text(aft?'R02   生态环廊':'R01   生活环廊',13,20,white,13,'left')
+  text('距站 '+Math.abs(arc).toFixed(0)+' 米',307,20,cyan,11,'right')
+  ctx.strokeStyle=aft?'#338673':'#3a718a';ctx.lineWidth=9
+  ctx.beginPath();ctx.arc(160,101,65,0,2*Math.PI);ctx.stroke()
+  for(let j=0;j<8;j++){
+   const a=j*Math.PI/4
+   line(157+65*Math.cos(a),98+65*Math.sin(a),6,6,cyan)
+  }
+  text('接驳站',160,21,orange)
+  text('全长 628 米',160,98,white,12)
+  text('第 '+(1+Math.floor(((arc/radius+2*Math.PI)%(2*Math.PI))*24/Math.PI))+' 段',160,118)
+  marker(160+65*Math.cos(theta),101+65*Math.sin(theta),theta+Math.PI/2+yaw)
+  return
+ }
+ if(rail&&rail.offset===90&&!aft&&x<195&&z>91){
   text('A01   八人住舱',13,20,white,13,'left')
   text(rail.night?'夜间照明':'日间照明',307,20,cyan,11,'right')
   const px=v=>16+(v+24)*14,py=v=>102+v*10
@@ -40,7 +58,7 @@ export function chart(p,yaw,air,seated,rail){
   return
  }
  if(rail){
-  text('R01   前环接驳',13,20,white,13,'left')
+  text(aft?'R02   后环接驳':'R01   前环接驳',13,20,white,13,'left')
   text('径向 '+Math.max(0,z).toFixed(1)+' 米',307,20,cyan,11,'right')
   const py=t=>39+t*1.19
   line(34,34,252,10,'#35596c')
@@ -50,8 +68,8 @@ export function chart(p,yaw,air,seated,rail){
   line(145,py(rail.offset+4.5)-6,30,12,cyan)
   text('轴向通道',44,61,muted,11,'left')
   text('接驳舱',185,py(rail.offset+4.5)+(rail.offset>75?-10:16),cyan,11,'left')
-  text('A 区',94,183);text('到站大厅',160,183,white);text('B 区',226,183)
-  marker(160+(x-201)*9,py(z),yaw)
+  text(aft?'育苗':'A 区',94,183);text('到站大厅',160,183,white);text('环廊',226,183)
+  marker(160+arc*9,py(z),yaw)
   return
  }
  if(air.flight){
@@ -123,7 +141,7 @@ export function chart(p,yaw,air,seated,rail){
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':'待开放',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':'待开放',Math.max(33,Math.min(287,b)),113,muted)
   }
   marker(px(x),80+z*3.2,yaw)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
@@ -132,7 +150,7 @@ export function chart(p,yaw,air,seated,rail){
  const ax=t=>20+(t-96)*280/432
  line(20,158,280,3,'#416179')
  for(const [i,a] of [X,PORT,201,268,364,431,524].entries()){
-  line(ax(a)-2,154,4,11,i<3?cyan:muted)
+  line(ax(a)-2,154,4,11,i<3||i===5?cyan:muted)
   text(['升降','气闸','前环','前舱','后舱','后环','动力'][i],ax(a),182,muted,10)
  }
  line(ax(Math.max(96,x))-2,149,4,20,orange)

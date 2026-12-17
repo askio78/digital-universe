@@ -19,9 +19,9 @@ export function quarters(shell,box,sign){
    box(lamps,glow,x,1.65,s*.88,.96,.045,.12)
   }
  }
- b(navy,-24,0,0,.15,3.5,13.6)
- b(teal,-23.9,0,0,.05,2.7,3.4)
- sign(deck,'A01   /   静休区',-23.85,.24,0,2.6,Math.PI/2)
+ for(const side of [-1,1])b(navy,-24,0,side*4.3,.15,3.5,5)
+ b(teal,-23.9,1.35,0,.05,.7,3.6)
+ sign(deck,'环形步道',-23.85,1.32,0,2.6,Math.PI/2)
  sign(deck,'R01   /   接驳大厅',-8.15,1,0,2.45,-Math.PI/2)
  for(const d of [-1,1]){
   b(slate,-12,0,d*4.3,.14,3.5,5)

@@ -10,7 +10,7 @@ export function clearDeck(x,z){
  const d=Math.abs(z)
  if(x>=-7.5)return x<=7.5&&z>=-2.85&&z<=2.5
  if(x>=-8.48)return d<=.8
- if(x< -23.58)return false
+ if(x< -23.58)return d<=1.4
  if(d<=1.46)return true
  if(x> -12)return false
  const room=roomAt(x,Math.sign(z)*3)

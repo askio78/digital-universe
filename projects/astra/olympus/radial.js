@@ -1,9 +1,11 @@
+import {promenade,curveDeck} from './promenade.js'
 import {quarters} from './quarters.js'
 import * as T from 'three'
 import {HUB as X,TRAVEL} from './transfer.js'
-export function radial(scene,label){
+export function radial(scene,label,aft=false){
+ const hub=aft?431:X,code=aft?'R02':'R01'
  const shell=new T.Group(),car=new T.Group(),cube=new T.BoxGeometry()
- scene.add(shell);shell.position.x=X;shell.add(car)
+ scene.add(shell);shell.position.x=hub;shell.add(car)
  const ink=0x101e2a,metal=0x384b5a,steel=0x728795,amber=0xff853d,ice=0x91eafa
  const groups=new Map()
  function box(g,c,x,y,z,w,h,l){
@@ -37,7 +39,7 @@ export function radial(scene,label){
  for(const d of [-1,1]){
   const z=4.5+d*2
   box(car,ink,0,1.12,z,3.8,1.04,.12)
-  sign(car,d>0?'R01  /  前环居住区':'01  /  轴向通道',0,1,z-d*.08,2.65,d>0?Math.PI:0)
+  sign(car,d>0?(aft?'R02  /  后环生态区':'R01  /  前环居住区'):'01  /  轴向通道',0,1,z-d*.08,2.65,d>0?Math.PI:0)
   for(const k of [-1,1]){
    box(car,metal,k*1.4,-.55,z,1,2.3,.2)
    box(car,ice,k*.96,-.55,z-d*.12,.04,2.2,.03)
@@ -55,7 +57,7 @@ export function radial(scene,label){
  for(const [z,d] of [[2,1],[96.9,-1]]){
   box(shell,metal,0,-1.75,z,4,.1,1.2)
   box(shell,ink,0,1.17,z,4,1.14,1.2)
-  sign(shell,d>0?'R01  /  前环接驳':'R01  /  返回龙骨',0,1,z-d*.64,2.74,d>0?Math.PI:0)
+  sign(shell,d>0?(aft?'R02  /  后环接驳':'R01  /  前环接驳'):code+'  /  返回龙骨',0,1,z-d*.64,2.74,d>0?Math.PI:0)
   for(const k of [-1,1]){
    box(shell,metal,k*1.45,-.55,z,1.1,2.3,1.15)
    box(shell,amber,k*.98,-.55,z-d*.6,.1,2.3,.05)
@@ -63,20 +65,14 @@ export function radial(scene,label){
  }
  for(const d of [-1,1]){
   box(shell,ink,d*5,0,97.1,6,3.6,.16)
-  if(d<0){
-   for(const side of [-1,1])box(shell,metal,-7.95,0,100+side*2.1,.18,3.6,1.83)
-   box(shell,ink,-7.95,1.15,100,.21,1.1,2.4)
-   sign(shell,'A01  /  八人住舱',-7.81,1,100,2.4,Math.PI/2)
-   continue
-  }
-  box(shell,metal,d*7.95,0,100,.16,3.6,6)
-  box(shell,ink,d*7.82,-.49,100,.1,2.42,2.3)
-  sign(shell,'B 区  /  未开放',d*7.75,1,100,2.4,-d*Math.PI/2)
+  for(const side of [-1,1])box(shell,metal,7.95*d,0,100+side*2.1,.18,3.6,1.83)
+  box(shell,ink,7.95*d,1.15,100,.21,1.1,2.4)
+  sign(shell,aft?'E02  /  生态环廊':d<0?'A01  /  八人住舱':'生活环廊',7.81*d,1,100,2.4,-d*Math.PI/2)
  }
  box(shell,ink,0,0,103,16,3.6,.16)
  box(shell,metal,0,0,102.88,6,2.9,.08)
- sign(shell,'前重力环   /   R01',0,.34,102.8,4.5)
- sign(shell,'‹  B 区     居住甲板     A 区  ›',0,-.45,102.8,3.4,Math.PI,'#94421f')
+ sign(shell,aft?'后重力环   /   R02':'前重力环   /   R01',0,.34,102.8,4.5)
+ sign(shell,aft?'‹  生态环廊   /   育苗区  ›':'‹  环廊     居住甲板     A 区  ›',0,-.45,102.8,3.4,Math.PI,'#94421f')
  for(let i=-7;i<=7;i+=2){
   box(shell,metal,i,-1.76,100,1.98,.12,6)
   box(shell,ink,i,1.77,100,2,.14,6)
@@ -86,7 +82,8 @@ export function radial(scene,label){
   }
   if(Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
  }
- const syncRooms=quarters(shell,box,sign)
+ promenade(shell,box,aft)
+ const syncRooms=aft?()=>{}:quarters(shell,box,sign)
  for(const [g,batch] of groups)for(const [color,list] of batch){
   const mat=new T.MeshBasicMaterial({color})
   if(color!==ice&&color!==amber)mat.onBeforeCompile=shader=>{
@@ -107,9 +104,13 @@ export function radial(scene,label){
   const m=new T.InstancedMesh(cube,mat,list.length)
   list.forEach((a,i)=>m.setMatrixAt(i,a));g.add(m)
  }
+ curveDeck(shell)
  return s=>{
+  const here=s.hub===hub
+  shell.visible=here||!s.offset
+  if(!shell.visible)return
   syncRooms(s)
-  car.position.z=s.offset
-  for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?s.open*.9:0))
+  car.position.z=here?s.offset:0
+  for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?here?s.open*.9:0:0))
  }
 }

@@ -137,9 +137,10 @@ export function bridge(scene){
  }
  room.traverse(o=>o.layers.enable(1))
  let last
- return {room,update(s,turn,rings){
+ return {room,update(s,turn,rings,drive){
   doors.forEach((m,i)=>m.position.x=100+(i?1:-1)*(.45+(s.y===TOP?s.open:0)*.9))
-  if(turn!==last){status(turn?"双环运行   /   航行待命":"双环静止   /   航行待命");monitors[3](turn?'双环   运行':'双环   静止');wire.color.setHex(turn?0x50ffbc:ice);last=turn}
+  const mode=drive.every(Boolean)?'双环运行':turn?(drive[0]?'前环运行':'后环运行'):'双环静止'
+  if(mode!==last){status(mode+'   /   航行待命');monitors[3](mode);wire.color.setHex(turn?0x50ffbc:ice);last=mode}
   wheels.forEach((w,i)=>w.rotation.z=rings[i].rotation.x)
  }}
 }

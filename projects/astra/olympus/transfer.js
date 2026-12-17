@@ -1,11 +1,19 @@
+import {clearLoop,wrap} from './loop.js'
 import {carrier,rideTime} from './rotation.js'
 import {clearDeck} from './habitat.js'
 // Radial coordinate is measured along the docked port spoke in hull metres.
 export const HUB=201,TRAVEL=90
 export function transfer(p){
- const s={angle:0,spoke:null,home:null,syncing:false,night:false,travel:Array(8).fill(0),lockers:Array(8).fill(false),offset:0,open:0,elapsed:0,moving:false,returning:false}
- const near=()=>!p.y&&Math.abs(p.x-HUB)<(p.z>1.2?24:4)
- const aboard=()=>near()&&Math.abs(p.x-HUB)<=1.42&&Math.abs(p.z-s.offset-4.5)<=1.26
+ const s={hub:HUB,shift:0,angle:0,spoke:null,home:null,syncing:false,night:false,travel:Array(8).fill(0),lockers:Array(8).fill(false),offset:0,open:0,elapsed:0,moving:false,returning:false}
+ function near(){
+  if(p.y)return false
+  if(p.z<=1.2&&!s.offset&&!s.moving){
+   const hub=p.x>316?431:HUB
+   if(hub!==s.hub){s.hub=hub;s.open=0}
+  }
+  return Math.abs(p.x-s.hub)<(p.z>1.2?27:4)
+ }
+ const aboard=()=>near()&&Math.abs(p.x-s.hub)<=1.42&&Math.abs(p.z-s.offset-4.5)<=1.26
  const active=()=>near()&&p.z>1.2
  const entry=()=>s.offset?96.5:2.5
  function ride(){
@@ -30,15 +38,21 @@ export function transfer(p){
   }
   if(!near())return
   const valid=(x,z)=>{
-   const a=Math.abs(x-HUB)
+   const local=wrap(x-s.hub+s.shift),a=Math.abs(local)
    if(z<=1.2)return z>=-1.2
-   if(s.offset&&(z>=97.15||x<HUB-8&&z>91))return clearDeck(x-HUB,z-100)
+   if(s.offset&&(z>=97.15||local< -8&&z>91))return clearLoop(local,z-100,s.hub===431)??clearDeck(local,z-100)
    if(Math.abs(z-4.5-s.offset)<=1.26)return a<=1.42
    return aligned&&Math.abs(z-entry())<=1.31&&a<=s.open*.9-.34
   }
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.04))
   for(let k=0;k<n;k++){
-   if(valid(p.x+dx/n,p.z))p.x+=dx/n
+   if(valid(p.x+dx/n,p.z)){
+    if(s.offset===TRAVEL&&p.z>91){
+     const local=wrap(p.x-s.hub+s.shift+dx/n)
+     const clipped=Math.max(-26,Math.min(26,local))
+     p.x=s.hub+clipped;s.shift=local-clipped
+    }else p.x+=dx/n
+   }
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
   }
  }

@@ -1,9 +1,8 @@
 // Ring drives have no dependency on passenger or door state.
 export const speed=.16
-export function advanceRings(rings,dt,run){
- if(!run)return
- rings[0].rotation.x+=dt*speed
- rings[1].rotation.x-=dt*speed
+export function advanceRings(rings,dt,run,rear=run){
+ if(run)rings[0].rotation.x+=dt*speed
+ if(rear)rings[1].rotation.x-=dt*speed
 }
 
 const pitch=Math.PI/4
