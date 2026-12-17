@@ -25,3 +25,11 @@
 原创源码采用 [MIT](LICENSE)，原创模型、图像、动画和音乐采用 [CC BY 4.0](LICENSE-ASSETS.md)。
 
 第三方代码按各自许可使用，见 [Three.js](projects/youlin/licenses/Three-LICENSE.txt) 和 [fflate](projects/youlin/licenses/fflate-LICENSE.txt)。
+
+## 版本发布清单
+
+每次发布可体验版本时，按以下步骤完成双端备份。
+
+1. 运行相关测试，核对 SHA256SUMS，将源码、离线网页和更新说明同步到 GitHub，确认线上网页与构建产物一致。
+2. 从同一提交导出可独立恢复的项目压缩包，包含源码、依赖清单、资产、文档和许可。以日期、版本和提交号命名，存入 Google Drive「数字宇宙 / 08_历史版本与备份」。保留旧版，在项目分类中另存离线网页。
+3. 比对 Drive 返回的 SHA-256 与本地文件，记录版本、提交号和存档链接。如有一端未完成，明确标记待补存项。
