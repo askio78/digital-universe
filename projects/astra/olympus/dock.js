@@ -27,6 +27,8 @@ export function dock(ship){
   mesh.position.set(x,y,z);mesh.rotation.y=angle;g.add(mesh)
  }
  // Pressurised link, departure lounge and enclosed gangway.
+ const passage=new T.Group()
+ passage.name='D01 / 固定登艇廊';base.add(passage)
  const shipBase=base
  const cores=new T.Group();craft.add(cores);cores.name='EX-01 / 推进器内芯'
  const sleeve=new T.Group(),clamps=[]
@@ -46,7 +48,7 @@ export function dock(ship){
   box(sleeve,ice,k*2.135,0,39.63,.04,2.5,.13)
  }
  for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,36.5,1.94],[36.5,39.8,1.94]]){
-  const z=(a+b)/2,base=a===36.5?sleeve:shipBase
+  const z=(a+b)/2,base=a===36.5?sleeve:a===22?passage:shipBase
   box(base,steel,0,-1.82,z,2*w,.24,b-a)
   box(base,charcoal,0,1.84,z,2*w,.28,b-a)
   for(const k of [-1,1]){
@@ -116,7 +118,7 @@ export function dock(ship){
  box(craft,steel,0,-1.55,6.16,4.78,.79,.55)
  box(craft,gold,0,-1.25,6.45,3.52,.13,.04)
  for(const k of [-1,1]){
-  const brace=new T.BoxGeometry(.16,4.0,.21).rotateX(-.745)
+  const brace=new T.BoxGeometry(.105,4.0,.14).rotateX(-.745)
   add(craft,white,brace,k*2.39,.18,4.97)
   box(craft,steel,k*3.32,1.45,-4.5,1.36,.15,1.98)
   box(craft,steel,k*3.3,.99,-1.35,1.26,.19,7.7)
@@ -156,11 +158,11 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {base,craft,controls:instruments.controls,update(s){
+ return {base,craft,passage,sleeve,controls:instruments.controls,update(s){
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))
-  craft.rotation.set(-s.a,2.76*T.MathUtils.smoothstep(s.r,76,145),0)
+  craft.rotation.set(-s.bank,Math.PI*T.MathUtils.smoothstep(s.r,76,145),0)
   gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
   const glow=s.power==='就绪'?1:s.power==='预热'?Math.min(1,s.timer/3):s.power==='停机'?Math.max(0,s.coolFrom*(1-s.timer/1.8)):0
   cores.children.forEach(m=>{

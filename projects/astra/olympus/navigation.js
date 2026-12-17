@@ -33,7 +33,8 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    ctx.strokeStyle='#426073';ctx.lineWidth=2
    ctx.beginPath();ctx.arc(160,103,21,0,2*Math.PI);ctx.stroke()
    line(157,100,6,6,white);line(157,109,6,5,cyan)
-   marker(160+r*Math.sin(a),103+r*Math.cos(a),Math.PI/2-a)
+   marker(160+r*Math.cos(a),103-r*Math.sin(a),Math.PI-boat.bank)
+   text('高度 '+Math.round(boat.r*Math.sin(a))+' 米',305,181,cyan,11,'right')
    text('舰轴 '+boat.x.toFixed(0)+' 米',14,181,muted,11,'left')
   }else if(z>38){
    line(128,51,64,133,'#244259')

@@ -9,7 +9,7 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export function sortie(p){
- const s={phase:'停泊',x:DOCK,r:BERTH,a:0,limit:.6,output:[0,0],steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
+ const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
  const near=()=>p.y===0&&Math.abs(p.x-DOCK)<7
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
@@ -77,7 +77,7 @@ export function sortie(p){
   }
   else if(seated())control('launch',hot)
   else if(flying()){
-   s.start={x:s.x,r:s.r,a:s.a%tau}
+   s.start={offset:Math.atan2(Math.sin(s.bank-s.a),Math.cos(s.bank-s.a)),x:s.x,r:s.r,a:s.a%tau}
    if(Math.abs(s.start.a)>Math.PI)s.start.a-=Math.sign(s.start.a)*tau
    s.duration=Math.max(4,Math.abs(s.start.a)*6,Math.abs(s.x-DOCK)/46,Math.abs(s.r-180)/46)
    set('返航')
@@ -85,22 +85,22 @@ export function sortie(p){
  }
  function leave(){if(['就座','乘坐'].includes(s.phase)&&s.locked&&s.power==='断电'){s.seat=-1;set('停泊')}}
  function orbit(){
-  if(s.phase==='自由飞行'){s.start={x:s.x,r:s.r,a:s.a};s.lap=0;set('绕舰巡航')}
+  if(s.phase==='自由飞行'){s.start={offset:Math.atan2(Math.sin(s.bank-s.a),Math.cos(s.bank-s.a)),x:s.x,r:s.r,a:s.a};s.lap=0;set('绕舰巡航')}
   else if(s.phase==='绕舰巡航')set('自由飞行')
  }
- function step(dt,radial=0,tangent=0,axial=0){
+ function step(dt,forward=0,strafe=0,lift=0){
   s.time+=dt
   const move=(v,target)=>v+clamp(target-v,-dt*1.6,dt*1.6)
-  s.steer=move(s.steer,flying()?tangent:0)
-  s.thrust=move(s.thrust,flying()?clamp(radial,-1,1):0)
+  s.steer=move(s.steer,flying()?strafe:0)
+  s.thrust=move(s.thrust,flying()?clamp(forward,-1,1):0)
   // Arcade flight uses a cylindrical envelope. Blend the two engines during turns.
   let demand=0
-  if(s.phase==='自由飞行')demand=s.limit*Math.min(1,Math.hypot(radial,tangent,axial))
+  if(s.phase==='自由飞行')demand=s.limit*Math.min(1,Math.hypot(forward,strafe,lift))
   if(s.phase==='绕舰巡航'||s.phase==='返航')demand=.54
   if(s.phase==='离舰'&&s.r>66)demand=.88*Math.sin(Math.min(1,s.time/6)*Math.PI)
   if(s.phase==='进坞'&&s.r>92)demand=.22
   for(let i=0;i<2;i++){
-   const turn=s.phase==='自由飞行'?tangent*(i?1:-1):0
+   const turn=s.phase==='自由飞行'?strafe*(i?1:-1):0
    s.output[i]=move(s.output[i],demand*(1-.57*Math.max(0,turn)))
   }
   s.storage=move(s.storage,s.stow)
@@ -137,22 +137,30 @@ export function sortie(p){
     if(s.time>=6)set('自由飞行')
     break
    case '绕舰巡航':{
-    if(radial||tangent||axial){set('自由飞行');break}
+    if(forward||strafe||lift){set('自由飞行');break}
     const t=u(38),blend=u(6)
     s.lap=t;s.a=s.start.a+t*tau
+    s.bank=s.a+s.start.offset*(1-blend)
     s.x=s.start.x+(DOCK-s.start.x)*blend+205*Math.sin(t*tau)
     s.r=s.start.r+(310-s.start.r)*blend
     if(t===1)set('自由飞行')
     break
    }
-   case '自由飞行':
-    s.r=clamp(s.r+radial*dt*80*s.limit,145,480)
-    s.a+=tangent*dt*55*s.limit/.6/s.r
-    s.x=clamp(s.x+axial*dt*55*s.limit/.6,-65,745)
+   case '自由飞行':{
+    // Keep the local horizon fixed during manual flight, even when climbing.
+    const d=dt*80*s.limit/Math.max(1,Math.hypot(forward,strafe,lift))
+    const angle=s.a-s.bank
+    const height=s.r*Math.sin(angle)+lift*d
+    const depth=s.r*Math.cos(angle)-forward*d
+    s.a=s.bank+Math.atan2(height,depth)
+    s.r=clamp(Math.hypot(height,depth),145,480)
+    s.x=clamp(s.x+strafe*d,-65,745)
     break
+   }
    case '返航':{
     const t=u(s.duration)
     s.x=s.start.x+(DOCK-s.start.x)*t;s.a=s.start.a*(1-t)
+    s.bank=(s.start.a+s.start.offset)*(1-t)
     s.r=s.start.r+(180-s.start.r)*t
     if(t===1)set('进坞')
     break
