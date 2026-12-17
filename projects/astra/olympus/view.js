@@ -1,3 +1,4 @@
+import {advanceRings,dockingRequired,gap} from './rotation.js'
 import {advanceDoors,locker} from './locker.js'
 import {roomAt} from './habitat.js'
 import {transfer,HUB} from './transfer.js'
@@ -417,18 +418,24 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
-const gap=()=>Math.round(rings[0].rotation.x/(Math.PI/4))*Math.PI/4-rings[0].rotation.x
-const aligned=()=>Math.abs(gap())<1e-6
+const aligned=()=>rail.offset>0||Math.abs(gap(rings[0].rotation.x))<1e-6
+function ringStatus(docking){
+ const status=$('ringStatus')
+ if(!atRing()){status.hidden=true;return}
+ status.hidden=false
+ const degrees=Math.floor((rings[0].rotation.x*180/Math.PI%360+360)%360)
+ const mode=docking?(Math.abs(gap(rings[0].rotation.x))<1e-6?'对接锁定':'对齐中'):turn?'旋转中':'已暂停'
+ const value='　·　前环'+mode+' '+degrees+'°'
+ if(status.textContent!==value)status.textContent=value
+}
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- const docking=atRing()||rail.open>0
- if(!document.hidden&&(inside||stage>=2)){
-  if(docking)rings[0].rotation.x+=clamp(gap(),-dt*.22,dt*.22)
-  else if(turn)rings[0].rotation.x+=dt*.16
-  if(turn)rings[1].rotation.x-=dt*.16
- }
- if(inside){if(!document.hidden&&((docking&&(!aligned()||rail.moving||rail.open!==(atRing()?1:0)))||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
+ const docking=dockingRequired(rail,atRing())
+ if(!document.hidden&&(inside||stage>=2))advanceRings(rings,dt,turn,docking)
+ if(inside)ringStatus(docking)
+ const servicing=rail.moving||(docking&&!aligned())||rail.open!==(atRing()?1:0)
+ if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings)
  if(orbit.enabled)orbit.update(dt)
