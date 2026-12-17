@@ -1,3 +1,4 @@
+import {advanceDoors,locker} from './locker.js'
 import {roomAt} from './habitat.js'
 import {transfer,HUB} from './transfer.js'
 import {chart} from './navigation.js'
@@ -233,8 +234,12 @@ $('locker').onclick=()=>{
  if(!room)return
  const i=room.id-1
  rail.lockers[i]=!rail.lockers[i]
- yaw=Math.atan2(room.side*5.86+100-person.z,HUB+room.x+.58-person.x)
- pitch=-.19;wake()
+ const dz=room.side*locker.front+100-person.z,dx=HUB+room.x+locker.x-person.x
+ if(room.side*dz>0){
+  yaw=Math.atan2(dz,dx)
+  pitch=Math.atan2(-.32,Math.hypot(dx,dz))
+ }
+ wake()
 }
 $('reverse').onclick=()=>{approach=false;yaw+=Math.PI;pitch=0;wake()}
 for(const [id,d] of [['back',-1],['forward',1]]){
@@ -334,6 +339,7 @@ function walk(dt){
  else if(atRing())tram.step(dt,dist*dx,dist*dz,aligned())
  else lift.step(dt,dist*dx,dist*dz)
  if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
+ rail.animating=advanceDoors(rail,dt)
  deck.syncRadial(rail)
  passage.update(lock.chambers[1])
  starboard.update(lock.chambers[-1])
@@ -395,7 +401,12 @@ function walk(dt){
   $('deckName').textContent='前重力环　 /　A01 八人住舱'
   $('readout').textContent=room?'单人舱 0'+room.id:person.x>HUB-12?'公共休息区':'居住走道'
   $('info').textContent=room?'按 E 操作个人储物柜 · L 切换照明':'两侧各四间单人舱 · 沿橙线返回 R01'
-  if(room)$('locker').textContent=(rail.lockers[room.id-1]?'关闭':'打开')+'储物柜 E'
+  if(room){
+   const i=room.id-1,open=rail.lockers[i]
+   $('locker').textContent=(open?'关闭':'打开')+'储物柜 E'
+   if(rail.travel[i]!==Number(open))$('info').textContent=(open?'柜门上升中':'柜门下降中')+' · 按 E 反向'
+   else if(open)$('info').textContent='储物柜已打开 · 在床尾面向柜口查看四层隔间'
+  }
  }
  $('mapBox').hidden=!showMap
  $('toggleMap').hidden=false
@@ -417,7 +428,7 @@ function animate(now){
   else if(turn)rings[0].rotation.x+=dt*.16
   if(turn)rings[1].rotation.x-=dt*.16
  }
- if(inside){if(!document.hidden&&((docking&&(!aligned()||rail.moving||rail.open!==(atRing()?1:0)))||(turn&&(person.y===TOP||inPassage()))||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
+ if(inside){if(!document.hidden&&((docking&&(!aligned()||rail.moving||rail.open!==(atRing()?1:0)))||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings)
  if(orbit.enabled)orbit.update(dt)

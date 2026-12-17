@@ -1,3 +1,4 @@
+import {locker,shutter} from './locker.js'
 import * as T from 'three'
 import {rooms} from './habitat.js'
 export function quarters(shell,box,sign){
@@ -52,16 +53,29 @@ export function quarters(shell,box,sign){
   b(pearl,x-.89,-.92,5.99*d,.77,.19,.39)
   b(slate,x-.89,-.68,6.37*d,1.13,1.42,.1)
   b(glow,x-.89,.16,6.43*d,.78,.055,.14)
-  b(navy,x+1.05,-.43,5.86*d,.76,2.54,1.44)
-  for(const y of [-1.12,-.52,.08,.67]){
-   b(slate,x+.98,y,5.83*d,.7,.048,1.32)
-   b(accent,x+.9,y+.17,5.85*d,.46,.28,.92)
+  const cx=x+locker.x,f=locker.front,w=locker.width,l=locker.depth
+  // Separate panels leave a clear opening and four recessed compartments.
+  b(navy,cx,-.43,d*(f+l),w,2.54,.05)
+  for(const side of [-1,1]){
+   b(slate,cx+side*.475,-.43,d*(f+l/2),.05,2.54,l)
+   b(pearl,cx+side*.475,-.43,d*(f-.025),.05,2.54,.05)
   }
-  const door=new T.Group();deck.add(door);doors.push(door)
-  box(door,0x92a7ad,x+.58,-.43,5.86*d,.09,2.56,1.46)
-  box(door,orange,x+.51,-.39,5.35*d,.055,.45,.055)
-  sign(door,'0'+id,x+.52,.39,5.86*d,.88,-Math.PI/2)
-  sign(deck,'A01   /   0'+id,x,.68,6.71*d,1.9,d>0?Math.PI:0)
+  for(const y of [-1.63,-1.05,-.47,.11,.69]){
+   b(0x627e8a,cx,y,d*(f+.5),.9,.048,.84)
+   b(pearl,cx,y,d*(f+.073),.9,.025,.018)
+   if(y> -1.6)b(glow,cx,y-.038,d*(f+.18),.72,.015,.04)
+  }
+  b(navy,cx,.88,d*(f+.4),w,.38,1.04)
+  b(slate,cx,-1.65,d*(f+.43),w,.1,.96)
+  sign(deck,'A01  /  0'+id,cx,.89,d*(f-.132),.82,d>0?Math.PI:0)
+  // Leave two shelves empty so the rear wall and usable depth stay visible.
+  for(const y of [-1.606,-.446]){
+   b(accent,cx,y+.14,d*(f+.53),.68,.28,.53)
+   b(navy,cx,y+.17,d*(f+.26),.26,.065,.022)
+   b(pearl,cx,y+.14,d*(f+.243),.15,.02,.018)
+  }
+  doors.push(shutter(deck,cx,d))
+  sign(deck,'A01   /   0'+id,x-.51,.68,6.71*d,1.56,d>0?Math.PI:0)
   b(blue,x,-1.69,d*2.01,1.34,.035,.04)
  }
  return state=>{
@@ -75,8 +89,6 @@ export function quarters(shell,box,sign){
     }
    })
   }
-  doors.forEach((door,i)=>{
-   door.visible=!state.lockers[i]
-  })
+  doors.forEach((update,i)=>update(state.travel[i]))
  }
 }
