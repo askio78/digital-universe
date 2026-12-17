@@ -137,12 +137,13 @@ export function bridge(scene){
  }
  room.traverse(o=>o.layers.enable(1))
  let last
- return {room,update(s,turn,rings,drive,cooling){
+ return {room,update(s,turn,rings,drive,cooling,thrust){
   doors.forEach((m,i)=>m.position.x=100+(i?1:-1)*(.45+(s.y===TOP?s.open:0)*.9))
   const mode=drive.every(Boolean)?'双环运行':turn?(drive[0]?'前环运行':'后环运行'):'双环静止'
-  if(mode+cooling!==last){
+  if(mode+cooling+thrust!==last){
+   monitors[0](thrust)
    status(mode+'   /   '+cooling);monitors[2](cooling);monitors[3](mode)
-   wire.color.setHex(turn?0x50ffbc:ice);last=mode+cooling
+   wire.color.setHex(turn?0x50ffbc:ice);last=mode+cooling+thrust
   }
   wheels.forEach((w,i)=>w.rotation.z=rings[i].rotation.x)
  }}

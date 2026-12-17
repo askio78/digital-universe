@@ -25,6 +25,15 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog){
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
  if(station>=0){
+  if(station===power&&x>526.14&&z>6.6){
+   text('P3   主机检修廊',13,20,white,13,'left')
+   line(24,87,272,15,'#38566c')
+   for(let i=0;i<12;i++)line(29+23*i,87,2,15,cyan)
+   text('动力间',39,63);text('主机',280,63)
+   marker(24+(x-526)*3.1,94+(z-8)*5,yaw)
+   text('距主机 '+Math.ceil(613.08-x)+' 米',160,152,orange)
+   return
+  }
   const engine=station===power,origin=engine?50:99,scale=engine?9:6
   text(engine?'动力检修区':'K1  /  '+bays[station].x+' 米',13,20,white,13,'left')
   text(engine?thermal(systems):'背部 A  /  腹部 B',307,20,cyan,11,'right')
@@ -37,6 +46,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog){
    text(bay.name,118,y+4,white,12,'right')
    text(engine?'冷却面板':open?catalog.get(open).title:'空位封闭',193,y+4,open?cyan:orange,12,'left')
   }
+  if(engine){line(175,117,118,10,'#40697b');text('主机检修廊 →',243,109,cyan)}
   marker(160+(x-bays[station].x)*9,origin+z*scale,yaw)
   return
  }

@@ -1,9 +1,11 @@
+import {serviceDrive} from './serviceDrive.js'
 import * as T from 'three'
 import {bays,power,thermal} from './engineering.js'
 export function service(scene,box,label){
  const dark=0x111d2c,steel=0x465b6b,light=0xe4fbff,orange=0xf87a36,blue=0x6dd8ff
  const cylinder=new T.CylinderGeometry(1,1,1,20),cube=new T.BoxGeometry()
  const live=[0,1].map(()=>new T.MeshBasicMaterial())
+ const gate=serviceDrive(scene,box,label)
  const stations=bays.map(({x,d,name},i)=>{
   const engine=i===power,end=engine?14:10,angle=d>0?Math.PI:0
   const block=(c,u,y,z,w,h,l)=>box(c,x+u,y,z*d,w,h,l)
@@ -28,17 +30,23 @@ export function service(scene,box,label){
    block(orange,k*1.03,-.39,1.67,.09,2.62,.1)
    block(steel,k*1.7,-.4,4.34,.2,2.65,2.9)
    block(steel,k*2.17,0,5.71,1.02,3.5,.19)
-   block(steel,k*2.68,0,(end+5.6)/2,.16,3.6,end-5.6)
+   if(engine&&k===1){
+    block(steel,2.68,0,6,.16,3.6,.65)
+    block(steel,2.68,0,11.87,.16,3.6,4.26)
+    block(dark,2.68,1.43,8,.2,.63,3.5)
+   }else block(steel,k*2.68,0,(end+5.6)/2,.16,3.6,end-5.6)
    block(light,k*.79,.84,4,.09,.06,3.8)
    block(blue,k*.83,-1.684,(end+1)/2,.04,.01,end-2)
    for(let z=6;z<end;z+=2){
+    if(engine&&k===1&&z===8)continue
     block(dark,k*2.52,0,z,.22,3.5,.19)
     block(light,k*1.55,1.52,z+.8,.16,.08,1.6)
    }
    const mat=engine?live[k<0?0:1]:paint(0x4695ae)
-   const pipe=part(cylinder,mat,k*2.37,-.28,(end+5.8)/2,.116,end-5.8,.116)
+   const pipe=part(cylinder,mat,k*2.37,engine&&k===1?1.24:-.28,(end+5.8)/2,.116,end-5.8,.116)
    pipe.rotation.x=Math.PI/2
    for(let z=6.7;z<end-1.5;z+=1.5){
+    if(engine&&k===1&&z<10.5)continue
     block(0x8199a7,k*2.51,.42,z,.14,1.25,1.34)
     block(orange,k*2.41,.59,z,.08,.06,.92)
     block(dark,k*2.39,-.25,z,.45,.44,.19)
@@ -86,7 +94,8 @@ export function service(scene,box,label){
    map.needsUpdate=true
   }
  })
- return (s,catalog)=>{
+ return (s,catalog,locked)=>{
+  gate(locked)
   live.forEach((m,i)=>m.color.setHex(s.loop===i?0x56e8f3:0x344858))
   stations.forEach(update=>update(s,catalog))
  }

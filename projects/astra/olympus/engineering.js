@@ -5,11 +5,12 @@ export const bays=[
  {x:524,d:1,name:'动力间'}
 ]
 export const power=4
+export const inTunnel=p=>p.y===0&&p.x>526.14&&p.z>=6.65&&p.z<=9.35
 export function engineering(){
  const s={slots:['TK-01','FR-02','DK-04',null],tested:Array(4).fill(false),loop:0}
  const available=i=>i===power||!!s.slots[i]
- const near=p=>p.y===0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7):-1
- const occupied=p=>Math.abs(p.z)>1.2&&near(p)>=0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7&&b.d*p.z>1.2):-1
+ const near=p=>inTunnel(p)?power:p.y===0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7):-1
+ const occupied=p=>inTunnel(p)?power:Math.abs(p.z)>1.2&&near(p)>=0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7&&b.d*p.z>1.2):-1
  function install(next,person){
   const i=occupied(person)
   if(i>=0&&i<power&&next[i]!==s.slots[i])return false
@@ -17,8 +18,9 @@ export function engineering(){
   s.slots=next.slice()
   return true
  }
- function step(p,dx,dz){
+ function step(p,dx,dz,locked=false){
   function valid(x,z){
+   if(!locked&&x>=526&&x<=613.08&&z>=6.79&&z<=9.21)return true
    if(Math.abs(z)<=1.2)return x<=527.4
    return bays.some(({x:a,d},i)=>{
     const r=z*d
@@ -33,7 +35,7 @@ export function engineering(){
  }
  function act(p,attached){
   const i=occupied(p)
-  if(i<0||!available(i)||Math.abs(p.z)<(i===power?10:6.3))return
+  if(inTunnel(p)||i<0||!available(i)||Math.abs(p.z)<(i===power?10:6.3))return
   if(i===power)s.loop=1-s.loop
   else s.tested[i]=attached[i]===s.slots[i]
  }

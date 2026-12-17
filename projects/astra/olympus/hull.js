@@ -1,3 +1,4 @@
+import {buildDrives} from './nozzles.js'
 import {X,Z,TOP} from './lift.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -261,13 +262,8 @@ for(let s of sides){
   box(i===1?rust:steel,466+i*13,0,35*s,10,16,2)
  }
 }
-for(const {y,z} of [0,1,2].map(i=>({y:26*Math.cos(i*2*P/3),z:26*Math.sin(i*2*P/3)}))){
- for(const [x,r,l,c] of [[622,22.2,3,steel],[640,22.4,2,ink],[650,20.5,2,copper],[659,18,1,steel],[675,20,1,copper]])tube(c,x,r,l,y,z)
- for(let j=0;j<16;j++){
-  const a=j*P/8
-  box(graphite,647,y+20*Math.cos(a),z+20*Math.sin(a),8,1,3,a)
- }
-}
+export const driveMaterials=buildDrives(ship,jets)
+export {jets}
 bake()
 const stern=group
 // A/B status strips on the two outer radiator banks.

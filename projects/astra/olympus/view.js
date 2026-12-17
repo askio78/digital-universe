@@ -1,4 +1,6 @@
-import {engineering,bays,power,thermal} from './engineering.js'
+import {propulsion,driveText} from './propulsion.js'
+import {exhaust} from './nozzles.js'
+import {engineering,bays,power,thermal,inTunnel} from './engineering.js'
 import {gravity,length as circumference} from './loop.js'
 import {advanceRings,carrier,speed} from './rotation.js'
 import {advanceDoors,locker} from './locker.js'
@@ -14,7 +16,7 @@ import {liftState,onBridge,TOP,X} from './lift.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
-import {well,ship,stages,rings,ports,library,mounts,radiator} from './hull.js'
+import {well,ship,stages,rings,ports,library,mounts,radiator,driveMaterials,jets} from './hull.js'
 import '../workbench/space.js'
 import {corridor,stops} from './interior.js'
 const $=id=>document.getElementById(id),v=(...a)=>new T.Vector3(...a)
@@ -24,6 +26,7 @@ function sun(x,y,z,color,intensity){
 }
 scene.add(ship,new T.HemisphereLight(0xe0eaff,0x8696b8,1.12))
 sun(-3,5,1.5,0xffdfb7,3.1);sun(1,2,-4,0xb5d8ff,4.1);sun(3,-2,2,0x9cb9ea,.85)
+const motor=propulsion(),engineState=motor.s,plumes=exhaust(scene,jets,driveMaterials)
 const measure=survey(scene)
 planner($('crew'))
 $('plan').onclick=()=>$('crew').showModal()
@@ -47,7 +50,7 @@ orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
 const shots={
  measure:[340,0,0,1,790,495],hatch:[161,0,0,1,9.2,12.2],
- all:[309,-.69,.34,1,744,395],bow:[92,-.65,.32,1,242,148],mid:[316,-.26,.33,1,315,193],aft:[574,1.32,.43,1,323,265],side:[340,0,0,1,750,380]
+ all:[309,-.69,.34,1,744,395],bow:[92,-.65,.32,1,242,148],mid:[316,-.26,.33,1,315,193],aft:[657,1,.34,.88,248,174],side:[340,0,0,1,750,380]
 }
 function frame(id){
  mode=id
@@ -200,7 +203,44 @@ $('exportFit').onclick=()=>{
  a.download='Olympus-K1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 const inService=()=>!lock.outside()&&eng.occupied(person)>=0
-$('inspect').onclick=()=>{if(inService()){eng.act(person,mounts.map(m=>m.children[0]?.name));syncRadiators();wake()}}
+const inDriveHall=()=>!lock.outside()&&inTunnel(person)
+const hot=()=>engineState.phase!=='待机'
+$('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
+$('ignite').onclick=()=>{motor.toggle(inDriveHall()||lock.outside());if(engineState.phase==='预热')checked=0;wake()}
+$('tunnel').onclick=()=>{
+ if(inDriveHall())yaw=Math.PI
+ else yaw=Math.atan2(8-person.z,526.66-person.x)
+ pitch=0;wake()
+}
+let checked=0,panelKey=''
+function enginePanel(){
+ const panel=$('propulsion'),s=engineState
+ const powerRoom=inside&&inService()&&eng.occupied(person)===power
+ const show=inside?(onBridge(person)||powerRoom):mode==='aft'&&stage>=3
+ if(panel.hidden===show)panel.hidden=!show
+ if(!show)return
+ const blocked=inDriveHall()||lock.outside()
+ const key=[s.phase,s.target,Math.round(s.output),Math.round(s.heat*100),blocked,systems.loop].join('/')
+ if(key===panelKey)return
+ panelKey=key
+ $('phase').textContent=s.phase
+ $('setpoint').textContent=s.target+'%'
+ $('actual').textContent=Math.round(s.output)+'%'
+ $('warm').value=s.heat
+ $('ignite').disabled=s.phase==='冷却'||(!hot()&&blocked)
+ $('ignite').textContent=s.phase==='冷却'?'冷却中':hot()?'停机':blocked?'检修联锁':'预热点火'
+ $('heatNote').textContent=blocked?'人员未撤离':thermal(systems)+' · '+(hot()?'检修门锁定':'检修门开放')
+}
+$('inspect').onclick=()=>{
+ if(inDriveHall()){
+  if(person.x>611&&checked<3){
+   const unit=ship.getObjectByName('推进器 '+(checked+1))
+   if(unit?.children[0]?.name==='P3 / 0'+(checked+1)&&!hot())checked++
+   wake()
+  }
+  return
+ }
+ if(inService()){eng.act(person,mounts.map(m=>m.children[0]?.name));syncRadiators();wake()}}
 let showMap=true
 $('toggleMap').onclick=()=>{showMap=!showMap;$('mapBox').classList.remove('big');wake()}
 $('mapBox').onclick=()=>$('mapBox').classList.toggle('big')
@@ -416,12 +456,12 @@ function walk(dt){
   }
  }else if(lock.near())lock.walk(dx,dz)
  else if(atRing())tram.step(dt,dx,dz,true,ringAngle())
- else if(eng.near(person)>=0)eng.step(person,dx,dz)
+ else if(eng.near(person)>=0)eng.step(person,dx,dz,hot())
  else lift.step(dt,dx,dz)
  if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
  rail.animating=advanceDoors(rail,dt)
  deck.syncRadial(rail)
- deck.syncEngineering(systems,catalog)
+ deck.syncEngineering(systems,catalog,hot())
  passage.update(lock.chambers[1])
  starboard.update(lock.chambers[-1])
  if(lock.outside()||(inPassage()&&air.outer>0))cam.layers.enable(0)
@@ -429,7 +469,7 @@ function walk(dt){
  deck.sync(person)
  const {x,y,z,open,want,target}=person
  const upper=y===TOP,aboard=onBridge(person)
- command.update(person,turn,rings,drive,thermal(systems))
+ command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))
  scene.fog.density=inPassage()?.00045:upper?.006:.036
  if(seated)cam.position.set(90.92,TOP-.46,0)
  else cam.position.set(x+rail.shift,y+air.height-.05,z)
@@ -521,6 +561,16 @@ function walk(dt){
    $('inspect').textContent=engine?'切换至 '+(systems.loop?'A':'B')+' 路 E':'锁座自检 E'
   }
  }
+ const tunnel=inDriveHall()
+ $('tunnel').hidden=bay!==power||!tunnel&&(hot()||z<6.9||z>9.1)
+ $('tunnel').textContent=tunnel?'面向动力间':'面向检修廊'
+ if(bay===power&&!tunnel&&z<10)$('info').textContent=hot()?'主机运转或冷却 · 检修廊已封闭':'行至 8 米处左转进检修廊 · 直行至冷却台'
+ if(tunnel){
+  $('readout').textContent='P3 检修廊　·　'+(x>611?'抵达三联主机':'距主机 '+Math.ceil(613.08-x)+' 米')
+  $('inspect').hidden=x<=611||checked===3
+  $('inspect').textContent='核对 0'+(checked+1)+' 号机 E'
+  $('info').textContent=x>611?'主机安装核对 '+checked+'/3 · 点火联锁生效':'点火已锁定 · Shift 加速 · 沿灯带返回动力间'
+ }
  $('mapBox').hidden=!showMap
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
@@ -530,6 +580,7 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
+if(location.hash==='#aft')frame('aft')
 function ringStatus(){
  const status=$('ringStatus')
  if(!atRing()){status.hidden=true;return}
@@ -547,11 +598,16 @@ function animate(now){
   if(!inside&&rail.moving)tram.step(dt,0,0,true,ringAngle())
   else if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
  }
+ if(!document.hidden){
+  motor.tick(dt)
+  plumes(dt,engineState,inside||stage>=3)
+  enginePanel()
+ }
  if(inside)ringStatus()
- const servicing=circuit||rail.moving||rail.open!==(atRing()?1:0)
+ const servicing=(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
- if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
- command.update(person,turn,rings,drive,thermal(systems))
+ if(document.hidden||(!hot()&&!turn&&!orbit.autoRotate&&now>awake))return
+ command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))
  if(orbit.enabled)orbit.update(dt)
  renderer.render(scene,orbit.enabled?camera:ortho)
 }
