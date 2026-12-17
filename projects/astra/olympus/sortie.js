@@ -9,7 +9,7 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export function sortie(p){
- const s={phase:'停泊',x:DOCK,r:BERTH,a:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
+ const s={phase:'停泊',x:DOCK,r:BERTH,a:0,limit:.6,output:[0,0],steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
  const near=()=>p.y===0&&Math.abs(p.x-DOCK)<7
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
@@ -46,6 +46,10 @@ export function sortie(p){
  function power(mode){s.power=mode;s.timer=0}
  function control(id,hot=false){
   if(s.seat!==0)return
+  if(id==='limit'&&flying()){
+   s.limit=s.limit===.6?1:s.limit===1?.25:.6
+   return
+  }
   if(id==='lamp'){
    s.light=({正常:'待机',待机:'应急',应急:'正常'})[s.light]
    return
@@ -89,6 +93,16 @@ export function sortie(p){
   const move=(v,target)=>v+clamp(target-v,-dt*1.6,dt*1.6)
   s.steer=move(s.steer,flying()?tangent:0)
   s.thrust=move(s.thrust,flying()?clamp(radial,-1,1):0)
+  // Arcade flight uses a cylindrical envelope. Blend the two engines during turns.
+  let demand=0
+  if(s.phase==='自由飞行')demand=s.limit*Math.min(1,Math.hypot(radial,tangent,axial))
+  if(s.phase==='绕舰巡航'||s.phase==='返航')demand=.54
+  if(s.phase==='离舰'&&s.r>66)demand=.88*Math.sin(Math.min(1,s.time/6)*Math.PI)
+  if(s.phase==='进坞'&&s.r>92)demand=.22
+  for(let i=0;i<2;i++){
+   const turn=s.phase==='自由飞行'?tangent*(i?1:-1):0
+   s.output[i]=move(s.output[i],demand*(1-.57*Math.max(0,turn)))
+  }
   s.storage=move(s.storage,s.stow)
   if(s.open){
    s.link=move(s.link,1)
@@ -132,9 +146,9 @@ export function sortie(p){
     break
    }
    case '自由飞行':
-    s.r=clamp(s.r+radial*dt*48,145,480)
-    s.a+=tangent*dt*55/s.r
-    s.x=clamp(s.x+axial*dt*55,-65,745)
+    s.r=clamp(s.r+radial*dt*80*s.limit,145,480)
+    s.a+=tangent*dt*55*s.limit/.6/s.r
+    s.x=clamp(s.x+axial*dt*55*s.limit/.6,-65,745)
     break
    case '返航':{
     const t=u(s.duration)

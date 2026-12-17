@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {seats} from './sortie.js'
 
 // Local coordinates in metres, floor Y = -1.70, forward +Z.
@@ -6,7 +7,7 @@ export function cabin(craft,base,box,sign){
  const dark=0x12202c,metal=0x43576a,pale=0xb6bfbb,orange=0xf16a24,pad=0x243847,light=0x89ebff
  function part(name,x,y,z,ry=0){
   const g=new T.Group()
-  g.position.set(x,y,z);g.rotation.y=ry;g.name=name;craft.add(g);return g
+  g.position.set(x,y,z);g.rotation.y=ry;g.name=name;g.userData.interior=true;craft.add(g);return g
  }
  const trim=part('EX-01 / 内饰',0,0,0)
  const controls=[],screens=[]
@@ -60,17 +61,34 @@ export function cabin(craft,base,box,sign){
   box(trim,dark,k*.87,-.14,.73,.12,3.12,.26)
   box(trim,light,k*.81,.22,.73,.025,.89,.12)
   box(trim,dark,k*1.22,-1.18,3.46,1.65,.96,.68)
-  box(trim,pale,k*1.22,-.75,3.35,1.76,.17,1.14)
-  box(trim,metal,k*1.22,-.432,3.56,1.66,.48,.29)
+  const panel=part('EX-01 / 仪表台',k*1.22,0,0)
+  const shell=(x,y,z,w,h,d,r,color,pitch=0)=>{
+   const m=new T.Mesh(new RoundedBoxGeometry(w,h,d,2,r),new T.MeshStandardMaterial({color,metalness:.38,roughness:.43}))
+   m.position.set(x,y,z);m.rotation.x=pitch;panel.add(m)
+  }
+  shell(0,-.768,3.32,1.67,.215,1.07,.078,0x283744)
+  shell(0,-.717,2.816,1.53,.023,.056,.009,0xb7743f)
+  shell(-.045,-.47,3.588,1.46,.528,.37,.067,0x435463)
+  shell(-.045,-.46,3.41,1.357,.467,.07,.032,0x0d161e)
+  shell(-.045,-.214,3.413,1.416,.044,.174,.019,0x192733)
+  shell(-.065,-.684,3.06,1.14,.073,.411,.032,0x0e171e,-.26)
+  for(const side of [-1,1]){
+   for(let j=0;j<5;j++)box(panel,metal,side*.756,-.65,3.06+j*.048,.08,.014,.017)
+   box(panel,orange,-.045+side*.646,-.395,3.369,.012,.105,.015)
+  }
   if(k<0)for(let j=0;j<6;j++){
    box(trim,j===0?orange:j===4?light:metal,k*1.22-.55+j*.134,-.64,3,.085,.06,.108)
   }
-  box(trim,dark,k*1.22+.65,-.55,2.96,.21,.16,.28)
-  const stick=part(k>0?'主操纵杆':'副操纵杆',k*1.22+.65,-.53,2.96)
+  for(const [r,h,y,c] of [[.113,.058,-.63,metal],[.092,.052,-.59,dark],[.072,.023,-.558,orange]]){
+   const collar=new T.Mesh(new T.CylinderGeometry(r*.92,r,h,24),new T.MeshStandardMaterial({color:c}))
+   collar.position.set(.626,y,3.065);panel.add(collar)
+  }
+  const stick=part(k>0?'主操纵杆':'副操纵杆',k*1.22+.626,-.55,3.065)
   sticks.push(stick)
-  box(stick,metal,0,.16,0,.055,.36,.056)
-  box(stick,dark,0,.30,0,.093,.14,.125)
-  box(stick,orange,0,.36,-.03,.062,.04,.072)
+  box(stick,metal,0,.072,0,.044,.17,.046)
+  const grip=new T.Mesh(new RoundedBoxGeometry(.091,.204,.118,3,.033),new T.MeshStandardMaterial({color:dark}))
+  grip.position.y=.182;grip.rotation.x=.16;stick.add(grip)
+  box(stick,orange,0,.249,-.047,.048,.033,.046)
  }
  for(const [z,c] of [[-5.32,0xbb3522],[-4.88,pale],[-4.51,pale]]){
   const tank=new T.Mesh(new T.CylinderGeometry(.145,.145,.58,16),new T.MeshStandardMaterial({color:c}))
@@ -94,18 +112,22 @@ export function cabin(craft,base,box,sign){
  // Raised, labelled keys on the commander's console.
  for(const [i,id] of ['supply','drive','launch','lamp'].entries()){
   const label=['电源 P','推进 I','离舰 E','灯光 L'][i]
-  const button=new T.Mesh(new T.BoxGeometry(.25,.088,.23),new T.MeshStandardMaterial({color:dark}))
-  button.name=label;button.userData.command=id;button.rotation.x=-.35
-  button.position.set(1.574-i*.283,-.609,2.94)
-  const legend=document.createElement('canvas');legend.width=256;legend.height=128
+  const button=new T.Mesh(new RoundedBoxGeometry(.238,.035,.211,2,.014),new T.MeshStandardMaterial({color:0x35444d,roughness:.44}))
+  button.name=label;button.userData.command=id;button.rotation.x=-.29
+  button.position.set(1.552-i*.266,-.613,3.051)
+  const legend=document.createElement('canvas');legend.width=384;legend.height=256
   const ink=legend.getContext('2d')
-  ink.fillStyle='#132635';ink.fillRect(0,0,256,128)
-  ink.fillStyle='#f1faff';ink.font='bold 55px sans-serif';ink.textAlign='center';ink.fillText(label,128,88)
+  ink.fillStyle=i===2?'#603a21':'#16242f';ink.fillRect(0,0,384,256)
+  ink.fillStyle=i===2?'#ffc185':'#97bfd1';ink.font='500 38px sans-serif'
+  ink.fillText(['01   PWR','02   ENG','03   DEP','04   LUX'][i],24,57)
+  ink.fillStyle='#f1faff';ink.font='bold 69px sans-serif'
+  ink.fillText(label.slice(0,2),22,176)
+  ink.fillStyle='#9fb7c2';ink.font='48px monospace';ink.fillText(label.at(-1),307,170)
   const map=new T.CanvasTexture(legend);map.colorSpace=T.SRGBColorSpace
-  const face=new T.Mesh(new T.PlaneGeometry(.24,.2),new T.MeshBasicMaterial({map}))
-  face.rotation.set(-Math.PI/2,0,Math.PI);face.position.y=.046
-  const bar=new T.Mesh(new T.BoxGeometry(.235,.015,.025),new T.MeshBasicMaterial())
-  bar.position.set(0,.046,-.102)
+  const face=new T.Mesh(new T.PlaneGeometry(.222,.179),new T.MeshBasicMaterial({map}))
+  face.rotation.set(-Math.PI/2,0,Math.PI);face.position.y=.018
+  const bar=new T.Mesh(new T.BoxGeometry(.166,.005,.009),new T.MeshBasicMaterial())
+  bar.position.set(0,.019,-.093)
   button.add(face,bar);craft.add(button);controls.push(button)
  }
  const cv=document.createElement('canvas');cv.width=768;cv.height=216
@@ -114,21 +136,11 @@ export function cabin(craft,base,box,sign){
  const screen=new T.MeshBasicMaterial({map:texture})
  for(const k of [-1,1]){
   const m=new T.Mesh(new T.PlaneGeometry(1.2,.4),screen.clone());screens.push(m)
-  m.rotation.y=Math.PI;m.position.set(k*1.22-.075,-.423,3.403);craft.add(m)
+  m.rotation.y=Math.PI;m.position.set(k*1.22-.045,-.454,3.37);craft.add(m)
  }
  let last='',lighting=''
  function update(s){
-  if(s.light!==lighting){
-   lighting=s.light
-   const tint=lighting==='正常'?0xffffff:lighting==='待机'?0x6586ae:0xff4931
-   trim.traverse(m=>{
-    if(!m.material)return
-    const mat=m.material
-    mat.userData.base??=mat.color.getHex()
-    mat.color.setHex(mat.userData.base).multiply(new T.Color(tint))
-    if(mat.emissiveIntensity>1)mat.emissive.setHex(lighting==='正常'?light:tint)
-   })
-  }
+  lighting=s.light
   screens.forEach((mesh,i)=>mesh.material.color.setScalar(s.power==='断电'?.001:s.power==='通电'?Math.min(1,Math.max(.001,(s.timer-(i?0:.75))*2)):1))
   const lamps=[s.power!=='断电'?0x55ffbd:0xffad52,s.power==='就绪'?0x55ffbd:s.power==='断电'?dark:orange,
    s.power==='就绪'&&s.phase==='就座'?0x55ffbd:dark,lighting==='应急'?0xff4422:light]
@@ -138,25 +150,38 @@ export function cabin(craft,base,box,sign){
   shutter.scale.y=1-.98*s.storage
   const starting=['通电','自检','预热','停机'].includes(s.power)
   const percent=starting?Math.min(100,Math.floor(100*s.timer/({通电:1.6,自检:2,预热:3,停机:1.8})[s.power])):0
-  const key=[s.phase,s.power,percent,Math.round(s.r),Math.round(s.a*57.296),s.hatch===0].join('/')
+  const values=s.output.map(v=>Math.round(v*100))
+  const key=[...values,s.limit,s.phase,s.power,percent,Math.round(s.r),Math.round(s.a*57.296),s.hatch===0].join('/')
   if(key===last)return
   last=key
-  ctx.fillStyle='#051829';ctx.fillRect(0,0,768,216)
-  ctx.fillStyle='#79e8ff';ctx.font='bold 31px sans-serif'
-  ctx.fillText('EX–01     /     '+(s.phase==='就座'?s.power:s.phase),22,44)
-  ctx.fillText(s.hatch?'尾门开启':'尾门密封',588,44)
-  ctx.fillRect(22,62,722,3)
+  ctx.fillStyle='#071922';ctx.fillRect(0,0,768,216)
+  ctx.fillStyle='#123345';ctx.fillRect(0,0,768,49)
+  ctx.fillStyle='#79e8ff';ctx.font='bold 29px sans-serif'
+  ctx.fillText('EX–01     /     '+(s.phase==='就座'?s.power:s.phase),22,36)
+  ctx.fillText(s.hatch?'尾门开启':'尾门密封',588,36)
+  ctx.fillRect(0,49,768,2)
   if(starting){
    ctx.fillStyle='#ffbc62';ctx.font='bold 42px sans-serif'
    ctx.fillText(({通电:'总线初始化',自检:'舱门与锁定自检',预热:'推进器预热',停机:'推进器停机'})[s.power],22,127)
-   ctx.fillText(percent+'%',597,127);ctx.fillRect(22,158,7.22*percent,18)
+   ctx.fillText(percent+'%',597,127);ctx.fillRect(22,151,7.22*percent,14)
    texture.needsUpdate=true;return
   }
-  ctx.font='bold 62px monospace';ctx.fillStyle='#edfaff'
-  ctx.fillText(Math.round(s.r)+' m',25,149)
-  ctx.fillText(((Math.round(s.a*180/Math.PI)%360+360)%360)+'°',410,149)
-  ctx.font='27px sans-serif';ctx.fillStyle='#ffad60'
-  ctx.fillText('距舰轴',26,194);ctx.fillText('绕舰角度',411,194)
+  ctx.font='25px sans-serif';ctx.fillStyle='#85baca'
+  ctx.fillText('距舰轴',22,91);ctx.fillText('绕舰角',240,91)
+  ctx.font='bold 51px monospace';ctx.fillStyle='#f1fcff'
+  ctx.fillText(Math.round(s.r)+' m',22,151)
+  ctx.fillText(((Math.round(s.a*180/Math.PI)%360+360)%360)+'°',240,151)
+  ctx.fillStyle='#284353';ctx.fillRect(215,70,2,88);ctx.fillRect(406,70,2,88)
+  ctx.font='bold 25px monospace'
+  for(const [i,v] of values.entries()){
+   const y=80+i*51
+   ctx.fillStyle='#ffb770';ctx.fillText(i?'R':'L',432,y+20)
+   for(let n=0;n<16;n++){
+    ctx.fillStyle=n<v*.16?(n>=13?'#ffad57':'#65e5e9'):'#294457'
+    ctx.fillRect(462+13*n,y,10,22)
+   }
+   ctx.fillStyle='#e1f8ff';ctx.fillText(v+'%',680,y+20)
+  }
   texture.needsUpdate=true
  }
  update.controls=controls

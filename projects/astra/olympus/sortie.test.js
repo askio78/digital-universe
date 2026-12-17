@@ -38,6 +38,12 @@ for(const mode of ['manual','lap','abort']){
  tick(95);assert(b.flying())
  b.control('drive');b.control('supply');assert.equal(s.power,'就绪')
  if(mode==='manual'){
+  b.control('limit');assert.equal(s.limit,1)
+  tick(9,0,1);assert(s.output[0]>s.output[1])
+  tick(9,0,-1);assert(s.output[0]<s.output[1])
+  tick(10);assert.deepEqual(s.output,[0,0])
+  b.control('limit');tick(10,1);assert.deepEqual(s.output,[.25,.25])
+  b.control('limit');assert.equal(s.limit,.6)
   tick(240,-1,-1,1);assert.equal(s.r,145);assert.equal(s.x,745)
   tick(101,1,0,-1);assert.equal(s.r,480)
  }else{

@@ -264,7 +264,9 @@ for(const d of [1,-1]){
  $(d>0?'eva':'starboard').onclick=()=>{$('enter').click();visit(d)}
 }
 $('dockEntry').onclick=()=>{$('enter').click();if(!inDock())jump(6)}
-let cockpit=false
+let cockpit=false,tailCam=false
+$('tailCam').onclick=()=>{if(flight.seat===0){tailCam=!tailCam;wake()}}
+$('limit').onclick=()=>{boat.control('limit');wake()}
 for(const id of ['supply','drive','lamp'])$(id).onclick=()=>{
  boat.control(id,hot());wake()
 }
@@ -282,7 +284,7 @@ canvas.onpointerup=e=>{
   else $(id).click()
  }
 }
-$('perspective').onclick=()=>{if(boat.flying()){cockpit=!cockpit;yaw=Math.PI/2;pitch=0;wake()}}
+$('perspective').onclick=()=>{if(boat.flying()){tailCam=false;cockpit=!cockpit;yaw=Math.PI/2;pitch=0;wake()}}
 $('stow').onclick=()=>{if(inDock()&&!boat.pilot()&&person.z>=40.5&&person.z<42){flight.stow=1-flight.stow;wake()}}
 $('otherSeat').onclick=()=>{if(inDock()&&!boat.pilot()&&boat.row()>=0)board(1)}
 $('board').onclick=()=>board(0)
@@ -296,7 +298,7 @@ function board(side){
 $('lap').onclick=()=>{boat.orbit();wake()}
 $('disembark').onclick=()=>{
  if(!['就座','乘坐'].includes(flight.phase)||flight.power!=='断电')return
- boat.leave();yaw=-Math.PI/2;pitch=0;wake()
+ tailCam=false;boat.leave();yaw=-Math.PI/2;pitch=0;wake()
 }
 $('enter').onclick=()=>{
  $('toast').textContent=''
@@ -391,6 +393,8 @@ window.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&$('mapBox').classList.contains('big'))$('mapBox').classList.remove('big')
  else if(e.key==='Escape')$('exit').click()
  else if(e.code==='KeyM'&&!e.repeat)$('toggleMap').click()
+ else if(e.code==='KeyN'&&!e.repeat&&flight.seat===0)$('tailCam').click()
+ else if(e.code==='KeyX'&&!e.repeat&&boat.flying())$('limit').click()
  else if(e.code==='KeyV'&&!e.repeat&&boat.flying())$('perspective').click()
  else if(e.code==='KeyC'&&!e.repeat&&inDock())$('stow').click()
  else if(e.code==='KeyB'&&!e.repeat&&inDock())$('otherSeat').click()
@@ -470,6 +474,10 @@ function updateDock(cam){
  if(row>=0)$('otherSeat').textContent=seats[row+1].name+' B'
  $('stow').hidden=!inDock()||piloting||person.z<40.5||person.z>=42
  $('stow').textContent=(s.stow?'关闭':'开启')+'储物柜 C'
+ $('tailCam').hidden=s.seat!==0||(!seated&&!free)
+ $('tailCam').textContent=tailCam?'返回视角 N':'艇尾 N'
+ $('limit').hidden=!free
+ $('limit').textContent='推力 '+Math.round(s.limit*100)+'% X'
  $('perspective').hidden=!free
  $('perspective').textContent=cockpit?'跟随视角 V':'驾驶视角 V'
  $('lap').hidden=!free
@@ -522,6 +530,13 @@ function updateDock(cam){
   cam.layers.set(0)
   cam.position.set(325,2.4,34)
   cam.lookAt(318,-.75,40)
+ }else if(tailCam&&(seated||free)){
+  cam.layers.set(0)
+  const craft=berth.craft
+  cam.up.set(0,1,0).applyQuaternion(craft.quaternion)
+  cam.position.set(...(seated?[0,-5.38,-10.7]:[7,4.4,-21])).applyQuaternion(craft.quaternion).add(craft.position)
+  cam.lookAt(new T.Vector3(0,seated?-1.26:-.35,-6.7).applyQuaternion(craft.quaternion).add(craft.position))
+  if(free)$('info').textContent='双机输出　'+s.output.map(x=>Math.round(x*100)+'%').join('　/　')+'　·　按住方向键推进'
  }else if(!cockpit&&(s.r>74||free||s.phase==='返航')){
   cam.layers.set(0)
   cam.position.set(s.x-12,(s.r+30)*sn+14*cs,(s.r+30)*cs-14*sn)
@@ -707,6 +722,7 @@ function walk(dt){
  $('toggleMap').classList.toggle('on',showMap)
  if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?flight:null)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
+ if(inDock()&&person.z>35&&cam.position.distanceToSquared(berth.craft.position)<130)cam.layers.enable(3)
  renderer.render(scene,cam)
 }
 window.addEventListener('resize',size)

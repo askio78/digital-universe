@@ -1,5 +1,7 @@
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {cabinLighting} from './lighting.js'
+import {jets} from './jets.js'
 import {cabin} from './cabin.js'
 import {DOCK} from './sortie.js'
 export function dock(ship){
@@ -129,6 +131,7 @@ export function dock(ship){
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
  box(craft,charcoal,0,-.99,4.32,3.38,.44,.91)
+ const exhaust=jets(craft,box)
  const instruments=cabin(craft,sleeve,box,sign)
  sign(craft,'信使   /   EX-01',0,-.94,3.84,2)
  for(const k of [-1,1]){
@@ -152,6 +155,7 @@ export function dock(ship){
   g.add(m)
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
+ const illuminate=cabinLighting(craft)
  return {base,craft,controls:instruments.controls,update(s){
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
@@ -160,9 +164,11 @@ export function dock(ship){
   gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
   const glow=s.power==='就绪'?1:s.power==='预热'?Math.min(1,s.timer/3):s.power==='停机'?Math.max(0,s.coolFrom*(1-s.timer/1.8)):0
   cores.children.forEach(m=>{
-   m.material.emissiveIntensity=1.35*glow
-   m.material.color.copy(m.material.emissive).multiplyScalar(.045+.955*glow)
+   m.material.emissiveIntensity=.62*glow
+   m.material.color.copy(m.material.emissive).multiplyScalar(.012+.23*glow)
   })
+  exhaust(s,glow)
+  illuminate(s.light)
   instruments(s)
   locks.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.link*1.16))
   doors.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.hatch*1.16))
