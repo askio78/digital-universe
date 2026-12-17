@@ -18,7 +18,7 @@ function ride(destination){
  walk(1,4)
  assert.ok(t.s.moving)
  assert.ok(Math.abs(p.x-HUB)<1e-8)
- wait(120)
+ wait(145)
  assert.equal(t.s.offset,destination)
  assert.ok(Math.abs(p.z-t.s.offset-start)<1e-6)
  assert.equal(t.s.open,1)

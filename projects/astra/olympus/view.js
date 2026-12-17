@@ -1,4 +1,4 @@
-import {advanceRings,dockingRequired,gap} from './rotation.js'
+import {advanceRings,carrier} from './rotation.js'
 import {advanceDoors,locker} from './locker.js'
 import {roomAt} from './habitat.js'
 import {transfer,HUB} from './transfer.js'
@@ -39,7 +39,7 @@ renderer.toneMappingExposure=1.13
 const camera=new T.PerspectiveCamera(28,1,1,6000),ortho=new T.OrthographicCamera(-1,1,1,-1,1,5000)
 const orbit=new OrbitControls(camera,canvas)
 orbit.enableDamping=true;orbit.minDistance=38;orbit.maxDistance=4500
-let stage=4,mode='all',turn=false,awake=0
+let stage=4,mode='all',turn=true,awake=0
 function wake(){awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
@@ -337,7 +337,7 @@ function walk(dt){
    pitch+=(-Math.atan2(air.height,Math.hypot(focus-person.x,person.z))-pitch)*Math.min(1,dt*4)
   }
  }else if(lock.near())lock.walk(dist*dx,dist*dz)
- else if(atRing())tram.step(dt,dist*dx,dist*dz,aligned())
+ else if(atRing())tram.step(dt,dist*dx,dist*dz,true,rings[0].rotation.x)
  else lift.step(dt,dist*dx,dist*dz)
  if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
  rail.animating=advanceDoors(rail,dt)
@@ -389,8 +389,8 @@ function walk(dt){
   $('ride').hidden=!tram.aboard()||busy
   $('ride').textContent=arrived?'返回龙骨 R':'前往前环 R'
   $('deckName').textContent='奥林匹斯号　 /　前环接驳'
-  $('readout').textContent='R01　·　'+(busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?'前环居住甲板':'轴向通道')
-  $('info').textContent=busy?'舱门联锁 · 到站自动开启':!aligned()?'前环正在对齐辐条':tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?'右转进入 A01 八人住舱 · B 区暂未开放':'前环已锁定 · 走进左舷接驳舱'
+  $('readout').textContent='R01　·　'+(busy&&rail.syncing?'转接角 '+Math.round(rail.angle*180/Math.PI%360)+'°':busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?'前环居住甲板':'轴向通道')
+  $('info').textContent=busy?(rail.open?'正在关闭舱门':rail.syncing?(back?'接驳舱正在对准固定站台':'接驳舱正在同步辐条'):'舱门联锁 · 到站自动开启'):tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?'右转进入 A01 八人住舱 · B 区暂未开放':'龙骨端已对接 · 走进左舷接驳舱'
  }
  const room=currentRoom()
  $('bearing').hidden=!inHall()&&!cabin()
@@ -418,23 +418,25 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
-const aligned=()=>rail.offset>0||Math.abs(gap(rings[0].rotation.x))<1e-6
-function ringStatus(docking){
+function ringStatus(){
  const status=$('ringStatus')
  if(!atRing()){status.hidden=true;return}
  status.hidden=false
  const degrees=Math.floor((rings[0].rotation.x*180/Math.PI%360+360)%360)
- const mode=docking?(Math.abs(gap(rings[0].rotation.x))<1e-6?'对接锁定':'对齐中'):turn?'旋转中':'已暂停'
+ const mode=turn?'旋转中':'已暂停'
  const value='　·　前环'+mode+' '+degrees+'°'
  if(status.textContent!==value)status.textContent=value
 }
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- const docking=dockingRequired(rail,atRing())
- if(!document.hidden&&(inside||stage>=2))advanceRings(rings,dt,turn,docking)
- if(inside)ringStatus(docking)
- const servicing=rail.moving||(docking&&!aligned())||rail.open!==(atRing()?1:0)
+ if(!document.hidden&&(inside||stage>=2)){
+  advanceRings(rings,dt,turn)
+  if(!inside&&rail.moving)tram.step(dt,0,0,true,rings[0].rotation.x)
+  else if(rail.offset===90&&rail.returning)carrier(rail,rings[0].rotation.x)
+ }
+ if(inside)ringStatus()
+ const servicing=rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings)
