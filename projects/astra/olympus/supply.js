@@ -1,0 +1,90 @@
+import * as T from 'three'
+import {route} from './freight.js'
+import {DOCK} from './sortie.js'
+const $=id=>document.getElementById(id)
+export function supply(scene,renderer,berth,boat,release,wake){
+ const {bay,depot,base,craft}=berth
+ const cam=new T.PerspectiveCamera(52,1,.025,150)
+ for(const obj of [depot.root,bay.tube,bay.freight,bay.capsule,...scene.children.filter(o=>o.isLight)])
+  obj.traverse(m=>m.layers.enable(6))
+ let mode='',t=0,commit=null,inventory,previous
+ const pages=['舱外服与背包','设备架与 S01','三机托架','低温仓','卸货演示']
+ function tab(i){
+  t=0;mode=pages[i]
+  for(const [j,b] of [...$('supplyNav').children].entries())b.classList.toggle('on',i===j)
+  berth.update({...boat.s,storage:1})
+  bay.update(0,!!inventory.cargo)
+  depot.move(route(0));depot.stock(inventory.ice)
+ }
+ pages.forEach((name,i)=>{
+  const b=document.createElement('button')
+  b.textContent=name;b.onclick=()=>{if(!commit)tab(i)}
+  $('supplyNav').append(b)
+ })
+ function start(s,finish=null){
+  if(mode)return
+  release();inventory=s;commit=finish
+  previous=[base.visible,craft.visible];base.visible=craft.visible=true
+  document.body.classList.add('surface')
+  $('cargoView').hidden=false
+  $('supplyNav').hidden=$('endSupply').hidden=!!commit
+  tab(finish?4:0)
+ }
+ function close(){
+  if(!mode||commit)return
+  mode='';bay.cover.visible=true
+  berth.update(boat.s);bay.update(0,!!inventory.cargo)
+  depot.move(route(0));depot.stock(inventory.ice)
+  ;[base.visible,craft.visible]=previous
+  document.body.classList.remove('surface')
+  $('cargoView').hidden=true;release();wake()
+ }
+ $('endSupply').onclick=close
+ function draw(dt){
+  t+=dt
+  const i=pages.indexOf(mode)
+  let title=mode,info=''
+  function view(x,y,z,a,b,c){
+   cam.position.set(DOCK+x,y,z)
+   cam.lookAt(DOCK+a,b,c)
+  }
+  cam.layers.set(i>=3?6:1)
+  bay.cover.visible=i!==2&&i!==4
+  if(i<=1){
+   const k=i?1:-1
+   view(-k*1.1,-.086,41.837,k*1.73,-.297,41.906)
+   info=i?'急救 · 维修 · 地质采样 · 信标　 /　下层保留样品接收位':'两套舱外服 · 两组生命保障背包　 /　主副驾驶 + 四名乘员'
+  }else if(i===2){
+   bay.update(0,!!inventory.cargo)
+   const dy=bay.fuselage.position.y
+   view(.18,dy+.89,41.25,0,dy-.12,44.29)
+   info='I–03 照明　 /　I–01 采样　 /　I–02 测绘　·　共用非增压机库'
+  }else if(i===3){
+   view(5.1,-3.21,20,-.9,-4.23,18)
+   info='候船区下层　 /　水冰 '+inventory.ice+' kg　 /　100 kg　·　每格 10 kg'
+  }else{
+   const q=route(t)
+   title=(commit?'实际卸货':'演示 · 不计入库存')+'　/　'+q.stage
+   info='S01　→　D01 货运层　→　低温仓　·　气闸 '+Math.round(q.pressure)+' kPa'
+   bay.inner.position.z=-4.96+.62*q.inner
+   bay.outer.position.z=-4.96+.62*q.outer
+   bay.freight.position.z=-4.96+.61*q.hatch
+   bay.capsule.position.set(q.x,q.y,q.z-46)
+   depot.move(q)
+   depot.stock((commit?inventory.ice:0)+20*q.fill)
+   if(t<9.3)view(6.62,-3.27,42.21,1.92,-3.45,41.04)
+   else if(t<15.6)view(q.x+2.51,-3.42,q.z+2.25,q.x,-4.97,q.z-.71)
+   else view(4.15,-2.97,20.6,-.82,-4.27,18)
+   if(t>=19.6){
+    if(commit){const finish=commit;commit=null;close();finish();return}
+    tab(3)
+   }
+  }
+  $('supplyTitle').textContent=title
+  $('supplyNote').textContent=info
+  cam.aspect=innerWidth/innerHeight
+  cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:52;cam.updateProjectionMatrix()
+  renderer.render(scene,cam)
+ }
+ return {start,close,draw,active:()=>!!mode}
+}

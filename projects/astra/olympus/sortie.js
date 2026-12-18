@@ -4,7 +4,7 @@ export const DOCK=316,BERTH=46
 export const seats=[
  {name:'01 主驾驶',x:1.22,z:2.08,angle:0},
  {name:'02 副驾驶',x:-1.22,z:2.08,angle:0},
- ...[-3.25,-1.75,-.25].flatMap((z,j)=>[1,-1].map(k=>({
+ ...[-1.75,-.25].flatMap((z,j)=>[1,-1].map(k=>({
   name:'0'+(3+j*2+(k<0?1:0))+' 乘客',x:k*1.59,z,angle:-k*Math.PI/2
  })))
 ]
@@ -17,7 +17,7 @@ export function sortie(p){
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
  const doorway=()=>active()&&p.z>=36.6&&p.z<41.8
- const row=()=>p.z>=47.15?0:p.z>=41.8&&p.z<46.5?2+2*clamp(Math.round((p.z-42.75)/1.5),0,2):-1
+ const row=()=>p.z>=47.15?0:p.z>=43.5&&p.z<46.5?2+2*clamp(Math.round((p.z-44.25)/1.5),0,1):-1
  function door(){
   if(!doorway()||pilot()||!s.locked||p.z>39.28&&p.z<40.48)return
   s.open=!s.open

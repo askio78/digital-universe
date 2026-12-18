@@ -3,7 +3,7 @@ import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
 const $=id=>document.getElementById(id)
 const key='olympus.water.v1'
-export function stores(scene,boat,systems,release,wake,berth){
+export function stores(scene,boat,systems,release,wake,berth,monitor){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
  const field=iceField(scene),panel=$('stores')
  let saved=true
@@ -13,6 +13,7 @@ export function stores(scene,boat,systems,release,wake,berth){
   cargo()
  }
  function cargo(){
+  berth.depot.stock(s.ice)
   berth.bay.update(0,!!s.cargo)
   $('inventory').textContent=s.cargo?'样品 20 kg · 物资 J':'物资 J'
  }
@@ -47,11 +48,24 @@ export function stores(scene,boat,systems,release,wake,berth){
   $('logbook').textContent=message||(!s.total?'前往 D01，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
   $('persist').textContent=saved?'库存自动保存于本浏览器':'本地存储不可用，请导出库存'
   $('restoreWater').disabled=!berthed()
+  $('supplyVisitJ').disabled=!berthed()
  }
  function open(){release();render();panel.showModal()}
+ $('supplyVisit').onclick=$('supplyVisitJ').onclick=()=>{
+  if(!berthed())return
+  if(panel.open)panel.close()
+  monitor.start(s)
+ }
  $('inventory').onclick=$('resources').onclick=open
  for(const [id,,,message] of steps)$(id).onclick=()=>{
-  if(process(s,id,systems.slots,berthed())){save();render(message)}
+  if(id==='unload'){
+   if(operations(s,systems.slots,berthed()).unload)return
+   panel.close()
+   monitor.start(s,()=>{
+    if(process(s,id,systems.slots,berthed()))save()
+    open();render(s.cargo?'接收失败，样品留在艇上':message)
+   })
+  }else if(process(s,id,systems.slots,berthed())){save();render(message)}
  }
  $('exportWater').onclick=()=>{
   const a=document.createElement('a')
@@ -109,7 +123,7 @@ export function stores(scene,boat,systems,release,wake,berth){
   if(inspect||running){
    for(const id of ['lap','perspective','panorama','tailCam','forward','back','up','down','slideLeft','slideRight','limit','lamp','prospect'])$(id).hidden=true
    $('leaveSite').hidden=!running
-   $('readout').textContent='D-01　/　'+(inspect?'机库剖视 · 无人机锁定':m.recall?'中止采集 · 正在回收':state.stage)
+   $('readout').textContent='D-01　/　'+(inspect?'机库剖视 · 三机锁定':m.recall?'中止采集 · 正在回收':state.stage)
    $('info').textContent='载人舱 101 kPa　·　气闸 '+Math.round(state.pressure)+' kPa　·　机库 0 kPa'
    $('guide').textContent=inspect?'密封监控 · 剖视不改变压力边界':pending?'安全收妥后'+(pending==='exit'?'返回总装':'自动回坞'):'外闸 '+(state.outer?'开放':'锁闭')+'　内闸 '+(state.inner?'开放':'锁闭')+'　·　R 排队回坞'
    if(running)$('board').textContent=pending==='board'?'等待收妥':'排队回坞 R'
@@ -119,7 +133,7 @@ export function stores(scene,boat,systems,release,wake,berth){
     const drone=berth.bay.fuselage.position
     const k=state.fly
     cam.position.copy(at(-12+8.1*k,drone.y+3-1.45*k,drone.z+8-6.9*k))
-    cam.lookAt(at(0,drone.y,drone.z-1.5))
+    cam.lookAt(at(0,drone.y,drone.z-.69))
    }else if(time>=18&&time<20.9){
     berth.bay.cover.visible=false
     const p=berth.bay.trolley.position
@@ -154,7 +168,7 @@ export function stores(scene,boat,systems,release,wake,berth){
   }
   for(const id of ['lap','perspective','panorama','tailCam','forward','back','up','down','slideLeft','slideRight','limit','lamp'])$(id).hidden=true
   $('readout').textContent='I–01　 /　'+m.phase
-  $('info').textContent=({'抵达':'已保持安全距离 · 扫描冰体表面','发现水冰':'发现近表层冰脉 · 可采集 20 kg','扫描':'正在测绘水冰分布','采集':'无人机取样 · 返艇后入箱','装载完成':'已装载 20 kg 水冰 · R 回坞'})[m.phase]||'信使号自动导航中'
+  $('info').textContent=({'抵达':'已保持安全距离 · 扫描冰体表面','发现水冰':'发现近表层冰脉 · 可采集 20 kg','扫描':'正在测绘水冰分布','采集':'三机协同 · 测绘、取样、照明','装载完成':'已装载 20 kg 水冰 · R 回坞'})[m.phase]||'信使号自动导航中'
   $('guide').textContent='Z 执行下一步　·　R 辅助回坞'
   cam.layers.set(0);cam.up.set(0,1,0)
   if(m.phase==='前往冰体'){

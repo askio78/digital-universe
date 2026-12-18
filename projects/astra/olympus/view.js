@@ -1,4 +1,5 @@
 import {surface} from './surface.js'
+import {supply} from './supply.js'
 import {stores} from './stores.js'
 import {sortie,seats} from './sortie.js'
 import {propulsion,driveText} from './propulsion.js'
@@ -273,7 +274,8 @@ $('surfaceGo').onclick=()=>{
   landing.start(false)
  }
 }
-const mission=stores(scene,boat,systems,release,wake,berth)
+const monitor=supply(scene,renderer,berth,boat,release,wake)
+const mission=stores(scene,boat,systems,release,wake,berth,monitor)
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
 function resetTail(){tailYaw=tailPitch=0;tailZoom=1}
@@ -314,7 +316,7 @@ $('panorama').onclick=()=>{
  if(!boat.flying())return
  panorama=!panorama;cockpit=true;tailCam=false;yaw=Math.PI/2;pitch=0;wake()
 }
-$('stow').onclick=()=>{if(inDock()&&!boat.pilot()&&person.z>=40.5&&person.z<42){flight.stow=1-flight.stow;wake()}}
+$('stow').onclick=()=>{if(inDock()&&!boat.pilot()&&person.z>=40.5&&person.z<43.5){flight.stow=1-flight.stow;wake()}}
 $('otherSeat').onclick=()=>{if(inDock()&&!boat.pilot()&&boat.row()>=0)board(1)}
 $('board').onclick=()=>board(0)
 function board(side){
@@ -419,6 +421,7 @@ for(const [id,d] of [['back',-1],['forward',1]]){
 }
 window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
+ if(monitor.active()){e.preventDefault();if(e.code==='Escape')monitor.close();return}
  if(landing.alive()){e.preventDefault();landing.key(e);return}
  if(!inside||mission.paused())return
  if(e.code==='KeyG'&&!e.repeat&&boat.flying()&&!mission.active()){$('surfaceGo').click();return}
@@ -515,7 +518,7 @@ function updateDock(cam){
  $('board').hidden=!inDock()||(!piloting&&!door&&row<0)||(piloting&&!free&&!seated)
  $('otherSeat').hidden=!inDock()||piloting||row<0
  if(row>=0)$('otherSeat').textContent=seats[row+1].name+' B'
- $('stow').hidden=!inDock()||piloting||person.z<40.5||person.z>=42
+ $('stow').hidden=!inDock()||piloting||person.z<40.5||person.z>=43.5
  $('stow').textContent=(s.stow?'关闭':'开启')+'储物柜 C'
  document.body.classList.toggle('flight',free||tailCam)
  $('slideLeft').hidden=$('slideRight').hidden=!free
@@ -550,14 +553,15 @@ function updateDock(cam){
  $('ride').hidden=true
  $('stations').hidden=inDock()
  $('deckName').textContent='D01　 /　左舷探索艇船坞'
- $('readout').textContent=piloting?'EX-01  信使　·　'+s.phase:person.z<14?'候船区入口':person.z<22?'候船区':person.z<40?'登艇廊':person.z<41.8?'登艇舱':person.z<46.7?'乘员舱':'信使号驾驶舱'
+ $('readout').textContent=piloting?'EX-01  信使　·　'+s.phase:person.z<14?'候船区入口':person.z<22?'候船区':person.z<40?'登艇廊':person.z<43.5?'装备舱':person.z<46.7?'乘员舱':'信使号驾驶舱'
  $('info').textContent=person.z<45.2?'沿橙线直行至驾驶位 · Shift 加速':'按 E 入座 · 转身可步行返回'
  $('board').textContent=free?'辅助回坞 R':seated?'申请离舰 E':door?(s.open?'关闭双门 E':'开启双门 E'):row>=0?seats[row].name+' E':''
  $('lap').textContent=s.phase==='绕舰巡航'?'停止巡航':'绕舰巡航'
  if(!piloting){
   if(inDock()&&Math.sin(yaw)<-.4)$('info').textContent='沿橙线返回轴向通道'
   if(door)$('info').textContent=person.z>39.28&&person.z<40.48?'门槛保护 · 请继续前行':boat.passage()?'双门已开 · 通行后可按 E 关闭':s.open?'正在依次开门':s.link||s.hatch?'正在关闭':'按 E 开启廊门与艇门'
-  else if(person.z>=41.8&&Math.sin(yaw)>=-.4)$('info').textContent=row===0?'E 主驾驶 · B 副驾驶':'沿过道前往驾驶舱 · E / B 选择座位'
+  if(person.z>=40.5&&person.z<43.5)$('info').textContent='舱外服 · 生命保障背包 · 野外设备　/　C 操作 S01'
+  else if(person.z>=43.5&&Math.sin(yaw)>=-.4)$('info').textContent=row===0?'E 主驾驶 · B 副驾驶':'沿过道前往驾驶舱 · E / B 选择座位'
   return
  }
  $('forward').hidden=$('back').hidden=!free
@@ -800,6 +804,7 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 if(location.hash==='#aft')frame('aft')
+if(location.hash==='#supply')$('supplyVisit').click()
 if(location.hash==='#surface')$('trial').click()
 if(location.hash==='#dock')$('dockEntry').click()
 function ringStatus(){
@@ -814,6 +819,7 @@ function ringStatus(){
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
+ if(monitor.active()){if(!document.hidden)monitor.draw(dt);return}
  if(landing.alive()){if(!document.hidden)landing.draw(dt);return}
  if(!document.hidden&&(inside||stage>=2)){
   advanceRings(rings,dt,drive[0],drive[1])

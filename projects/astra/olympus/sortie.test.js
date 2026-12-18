@@ -16,7 +16,8 @@ b.walk(0,60);assert(p.z<=38.42&&p.z>38)
 b.action();tick(5);assert(s.link>0&&!s.hatch)
 b.walk(0,4);assert(p.z<=38.42)
 tick(12);b.walk(0,1.5);b.action();assert(b.passage())
-for(const [row,z] of [[2,42.75],[4,44.25],[6,45.75],[0,48.1]]){
+b.walk(0,42.75-p.z);b.action();assert(!b.pilot()&&b.row()===-1)
+for(const [row,z] of [[2,44.25],[4,45.75],[0,48.1]]){
  b.walk(0,z-p.z)
  for(const side of [0,1]){
   b.action(false,side);assert.equal(s.seat,row+side)

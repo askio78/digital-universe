@@ -1,3 +1,4 @@
+import {equipment} from './equipment.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {seats} from './sortie.js'
@@ -30,6 +31,7 @@ export function cabin(craft,base,box,sign){
    box(g,metal,k*.07,.74,-.09,.14,.13,.07)
   }
  }
+ equipment(craft,box,sign)
  const shutter=part('S01 / 储物柜卷帘',1.62,1.04,-4.96)
  for(let j=0;j<12;j++)box(shutter,pale,0,-.1-j*.2,0,.055,.187,1.28)
  box(shutter,orange,-.035,-2.25,0,.05,.08,.58)
@@ -37,8 +39,8 @@ export function cabin(craft,base,box,sign){
  for(const k of [-1,1]){
   box(trim,dark,2.22*k,-.19,-4.96,.12,2.9,1.48)
   for(const z of [-5.64,-4.28])box(trim,pale,1.91*k,-.19,z,.64,2.9,.085)
-  for(const y of k>0?[-.6,.19,1.08]:[-1.38,-.6,.19,1.08])box(trim,metal,1.91*k,y,-4.96,.62,.07,1.39)
-  sign(craft,k>0?'S01  /  储物':'O₂  /  应急',1.58*k,1.13,-4.96,1.25,-k*Math.PI/2)
+  for(const y of k>0?[-.6,.19,1.08]:[-1.38,1.08])box(trim,metal,1.91*k,y,-4.96,.62,.07,1.39)
+  sign(craft,k>0?'S01  /  设备':'E01  /  舱外服',1.58*k,1.13,-4.96,1.25,-k*Math.PI/2)
   for(const z of [-4.02,-2.52,-1.02,.48]){
    box(trim,metal,k*2.11,-.13,z,.26,3.12,.115)
    box(trim,pale,k*1.79,1.12,z,.17,.98,.12,k*.8)
@@ -50,7 +52,7 @@ export function cabin(craft,base,box,sign){
    const z=-3.25+1.5*j
    box(trim,pale,k*1.24,1.27,z,.09,.35,1.44)
    box(trim,dark,k*1.18,1.24,z,.055,.06,.25)
-   sign(craft,'EX   /   0'+(3+j*2+(k<0?1:0)),k*1.96,.68,z,1.03,-k*Math.PI/2)
+   sign(craft,j?'EX   /   0'+(1+j*2+(k<0?1:0)):(k<0?'E02   /   生命保障':'E03   /   野外设备'),k*1.96,.68,z,1.03,-k*Math.PI/2)
   }
   for(const z of [-5,-3,-1,1,3]){
    box(trim,metal,k*.56,-1.685,z,1.1,.022,1.975)

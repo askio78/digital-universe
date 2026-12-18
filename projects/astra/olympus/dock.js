@@ -1,3 +1,4 @@
+import {freight} from './freight.js'
 import {airframe} from './airframe.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -131,6 +132,7 @@ export function dock(ship){
  box(craft,white,0,1.39,-6,2.36,.46,.356)
  box(craft,charcoal,0,1.15,-5.88,2.32,.12,.07)
  sign(craft,'EX   /   01',0,1.47,-6.22,1.84)
+ const depot=freight(base,box,sign)
  const bay=belly(craft,box,sign)
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
@@ -154,7 +156,7 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {base,craft,bay,frame,passage,sleeve,controls:instruments.controls,update(s){
+ return {base,craft,bay,depot,frame,passage,sleeve,controls:instruments.controls,update(s){
   frame.docked(s)
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)

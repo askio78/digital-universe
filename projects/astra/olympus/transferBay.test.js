@@ -20,6 +20,14 @@ for(let i=0;i<=cycleTime*60;i++){
  if(s.lift)assert.equal(s.door,1)
  if(s.fly)assert.equal(s.latch,1)
  if(s.outer||s.inner)assert(!s.door&&!s.lift&&!s.fly)
+ const hulls=bay.escorts.map(({drone})=>{
+  const body=new T.Box3()
+  drone.children.filter(o=>o.geometry?.type==='BoxGeometry').forEach(o=>body.union(bounds(o)))
+  assert(!body.intersectsBox(bounds(bay.fuselage)),'escort vs sampler '+t)
+  for(const obstacle of [...bay.posts,...bay.doors])assert(!body.intersectsBox(bounds(obstacle)),'escort clearance '+t)
+  return body
+ })
+ assert(hulls.length===2&&!hulls[0].intersectsBox(hulls[1]))
  const drone=bounds(bay.fuselage),cart=bounds(bay.trolley)
  for(const o of [...bay.posts,...bay.doors,bay.trolley])
   assert(!drone.intersectsBox(bounds(o)),'drone at '+t+' vs '+o.name)

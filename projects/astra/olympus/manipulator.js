@@ -4,7 +4,7 @@ import {ease} from './terrain.js'
 const V=(...a)=>new T.Vector3(...a)
 const orange=0xff8022,steel=0x35495a,chrome=0xe2ebee
 export function sampler(drone,box,part){
- const chip=new T.Mesh(new T.OctahedronGeometry(.3),new T.MeshStandardMaterial({color:0xa7faff,emissive:0x258db4}))
+ const chip=new T.Mesh(new T.OctahedronGeometry(.48),new T.MeshStandardMaterial({color:0xa7faff,emissive:0x258db4}))
  drone.add(chip)
  const arms=[-1,1].map(k=>{
   const arm=part('I–01 / 伸缩采冰臂',drone)
@@ -21,7 +21,7 @@ export function sampler(drone,box,part){
   box(claw,orange,k*.15,0,0,.34,.16,.15)
   for(const j of [-1,1])box(claw,chrome,0,0,j*.105,.085,.12,.17)
   return (tip,u,open)=>{
-   const jaw=tip.clone();jaw.x=k*(.276+open*.23)
+   const jaw=tip.clone();jaw.x=k*(.434+open*.23)
    const wrist=jaw.clone();wrist.x+=k*.31
    const elbow=base.clone().lerp(wrist,.46).add(V(k*(.57-.34*u),.39,.04))
    const a=base.clone().lerp(elbow,.67),b=elbow.clone().lerp(wrist,.5)
@@ -33,10 +33,10 @@ export function sampler(drone,box,part){
  return t=>{
   const ramp=(a,b)=>ease((t-a)/(b-a))
   const u=ramp(8,9)-ramp(9.46,10.48),grip=ramp(9,9.4)-ramp(10.48,10.85)
-  const tip=V(0,.67*(1-u)+.42*Math.sin(Math.PI*u),2.123+(3/.65-2.123)*u)
+  const tip=V(0,.98*(1-u)+.42*Math.sin(Math.PI*u),2.123+(1.662/.36-2.123)*u)
   arms.forEach(run=>run(tip,u,1-grip))
   chip.visible=t>=9.46&&t<11
-  chip.position.copy(tip);chip.position.y-=.66*ramp(10.48,11)
+  chip.position.copy(tip);chip.position.y-=.98*ramp(10.48,11)
   chip.scale.setScalar(1-.26*ramp(10.48,11))
  }
 }

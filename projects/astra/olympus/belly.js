@@ -49,8 +49,8 @@ export function belly(craft,box,sign){
    const post=part('伸缩支柱',bay);posts.push(post)
    box(post,steel,k*1.307,-.5,z,.09,1,.105)
    box(lift,hull,k*1.3,-3.81,z,.14,.17,.29)
-   box(jaw,orange,k*1.18,-3.22,z,.1,.37,.22)
-   box(jaw,orange,k*1.10,-3.43,z,.26,.065,.22)
+   box(jaw,orange,k*1.26,-3.22,z,.065,.37,.22)
+   box(jaw,orange,k*1.17,-3.43,z,.26,.065,.22)
   }
   box(lift,ink,k*.88,-3.86,-1.15,.97,.105,2.39)
   box(lift,ice,k*1.28,-3.923,-1.15,.05,.025,2.31)
@@ -63,7 +63,13 @@ export function belly(craft,box,sign){
   box(trolley,steel,0,-4.01,k*.156,.45,.09,.33)
   box(bay,orange,1,-4.09,-4.96+k*.294,2.2,.07,.05)
  }
- box(bay,hull,0,-4.22,-4.71,4.77,.15,2.02)
+ // Independent sliding freight hatch below the sample lock.
+ const freight=part('S01 / 卸货闸',bay)
+ box(freight,orange,1.92,-4.34,0,.54,.08,.54)
+ box(bay,hull,-.3675,-4.22,-4.71,4.035,.15,2.02)
+ box(bay,hull,2.2875,-4.22,-4.71,.195,.15,2.02)
+ box(bay,hull,1.92,-4.22,-5.475,.54,.15,.49)
+ box(bay,hull,1.92,-4.22,-4.195,.54,.15,.99)
  box(bay,hull,0,-4.22,1.27,4.77,.15,1.12)
  for(const [gate,y] of [[inner,-1.93],[outer,-3.39]]){
   box(gate,orange,1.92,y,0,.55,.08,.56)
@@ -91,7 +97,7 @@ export function belly(craft,box,sign){
   body(k*1.21,0,0,.76,.93,2.9,ink)
   body(k*1.21,0,-1.5,.52,.55,.1,ice)
   const arm=part('折叠采集爪',fuselage);arms.push(arm)
-  arm.position.set(k*.72,0,1.16)
+  arm.position.set(k*1,0,1.16)
   box(arm,orange,0,0,.48,.18,.24,1.03)
   box(arm,steel,-k*.20,0,.963,.46,.23,.22)
   body(k*1.595,.04,.25,.04,.61,1.67,steel)
@@ -101,9 +107,39 @@ export function belly(craft,box,sign){
   body(k*1.22,.57,-.04,.07,.015,.62,ice)
   body(k*1.64,0,-.8,.12,.26,.39,ice)
  }
- fuselage.rotation.y=Math.PI;fuselage.scale.setScalar(.65)
- const sample=sampler(fuselage,box,part)
+ fuselage.rotation.y=Math.PI;fuselage.scale.setScalar(.36)
  const exhaust=[]
+ const escorts=[]
+ for(const k of [-1,1]){
+  const drone=part(k<0?'I–02 / 测绘':'I–03 / 照明',bay)
+  const color=k<0?ice:orange
+  box(drone,steel,0,0,0,.39,.38,.62)
+  box(drone,hull,0,.176,0,.365,.075,.58)
+  box(drone,color,0,.22,0,.12,.02,.41)
+  box(drone,ink,0,0,-.339,.348,.24,.11)
+  box(drone,ice,0,0,-.397,k<0?.23:.303,k<0?.045:.16,.018)
+  for(const j of [-1,1]){
+   box(drone,ink,j*.222,0,0,.104,.222,.739)
+   box(drone,color,j*.222,.112,0,.074,.023,.377)
+   box(drone,ice,j*.222,0,.371,.086,.155,.02)
+   for(const d of [-1,1]){
+    const jet=new T.Mesh(new T.ConeGeometry(.041,1,10).translate(0,.5,0).rotateX(d*Math.PI/2),
+     new T.MeshBasicMaterial({color:ice,transparent:true,opacity:.59,depthWrite:false}))
+    jet.position.set(j*.222,0,d*.382);drone.add(jet);exhaust.push({jet,j:-d,scale:.227})
+   }
+  }
+  const beam=new T.Mesh(new T.ConeGeometry(.53,1.8,24,1,true).translate(0,-.9,0).rotateX(Math.PI/2),
+   new T.MeshBasicMaterial({color:k<0?ice:0xffefd4,transparent:true,opacity:k<0?.22:.085,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}))
+  beam.position.z=-.401;drone.add(beam)
+  const lamp=new T.PointLight(k<0?ice:0xffeacc,0,4)
+  lamp.position.z=-.465;drone.add(lamp)
+  box(lift,steel,k*.956,-3.603,-1.69,.385,.546,.476)
+  box(lift,orange,k*.956,-3.36,-1.69,.48,.068,.571)
+  box(lift,steel,k*.36,-3.638,-1.76,.263,.475,.63)
+  box(lift,ink,k*.36,-3.44,-1.76,.33,.086,.7)
+  escorts.push({drone,k,beam,lamp})
+ }
+ const sample=sampler(fuselage,box,part)
  for(const k of [-1,1])for(const j of [-1,1]){
   const jet=new T.Mesh(new T.ConeGeometry(.19,1,12).translate(0,.5,0).rotateX(j*Math.PI/2),
    new T.MeshBasicMaterial({color:ice,transparent:true,opacity:.64,depthWrite:false,blending:T.AdditiveBlending}))
@@ -121,13 +157,28 @@ export function belly(craft,box,sign){
   // Clear the underside horizontally before climbing towards the ice face.
   const u=b.fly,v=Math.max(0,(u-.25)/.75)
   sample(time)
-  for(const {jet,j} of exhaust){
+  for(const {jet,j,scale=1.36} of exhaust){
    const thrust=Math.sin(Math.PI*u)**.5
    jet.visible=thrust>.015&&j===(time<8?-1:1)
-   jet.scale.y=jet.visible?thrust*1.36:.001
+   jet.scale.y=jet.visible?thrust*scale:.001
   }
-  arms.forEach((arm,i)=>arm.position.x=(i?1:-1)*(.72+.28*(b.drop**.3)))
-  fuselage.position.set(0,-3.14+lift.position.y+8.44*v*v*(3-2*v),-1.15-28.85*u)
+  arms.forEach((arm,i)=>arm.position.x=(i?1:-1)*(1+.28*(b.drop**.3)))
+  fuselage.position.set(0,-3.14+lift.position.y+8.44*v*v*(3-2*v),-1.766-29.572*u)
+  for(const {drone,k,beam,lamp} of escorts){
+   const fan=v*v*(3-2*v)
+   drone.position.copy(fuselage.position)
+   drone.position.x=k*(.956+.43*fan)
+   drone.position.y+=k*.86*fan
+   drone.position.z+=.076+.44*fan
+   drone.rotation.y=k*.81*fan
+   const active=time>=8&&time<=11
+   beam.visible=active
+   beam.scale.x=k<0?.053:1
+   beam.rotation.y=k<0?.28*Math.sin(time*6):0
+   drone.rotation.x=-k*.414*fan
+   lamp.intensity=active?(k<0?.65:3):0
+  }
+  freight.position.z=-4.96
   outer.position.z=-4.96+.62*b.outer;inner.position.z=-4.96+.62*b.inner
   trolley.position.set(1.92*b.cross,0,-2.53-2.43*b.slide-1.64*b.park)
   const reach=5.07+trolley.position.z
@@ -135,10 +186,10 @@ export function belly(craft,box,sign){
   transfer(time,b,trolley.position)
   capsule.visible=true
   if(loaded) capsule.position.set(1.92,-1.43,-4.96)
-  else if(time<19) capsule.position.copy(fuselage.position).add(new T.Vector3(0,0,-1.38))
+  else if(time<19) capsule.position.copy(fuselage.position).add(new T.Vector3(0,0,-.764))
   else capsule.position.set(trolley.position.x,-3.14-.55*b.drop+1.02*b.raise+1.24*b.deliver,trolley.position.z)
   return b
  }
  update(0,false)
- return {update,cover,fuselage,doors,posts,outer,inner,trolley,capsule}
+ return {update,freight,cover,bay,tube,escorts,fuselage,doors,posts,outer,inner,trolley,capsule}
 }
