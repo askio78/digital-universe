@@ -1,3 +1,4 @@
+import {trim} from './pulse.js'
 import {position,thrust} from './thrust.js'
 export const DOCK=316,BERTH=46
 export const seats=[
@@ -10,6 +11,7 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export function sortie(p){
+ const pulse=trim()
  const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
  const near=()=>p.y===0&&Math.abs(p.x-DOCK)<7
  const active=()=>near()&&p.z>1.2
@@ -95,6 +97,7 @@ export function sortie(p){
   s.steer=move(s.steer,flying()?strafe:0)
   s.thrust=move(s.thrust,flying()?clamp(forward,-1,1):0)
   const prev=position(s),manual=s.phase==='自由飞行'
+  s.pulse=manual?pulse(dt,Math.max(0,-forward),strafe,lift):pulse(dt,0,0,0)
   s.storage=move(s.storage,s.stow)
   if(s.open){
    s.link=move(s.link,1)
@@ -141,6 +144,9 @@ export function sortie(p){
    case '自由飞行':{
     // Keep the local horizon fixed during manual flight, even when climbing.
     const d=dt*80*s.limit/Math.max(1,Math.hypot(forward,strafe,lift))
+    const speed=s.pulse?.speed??1
+    lift*=speed;strafe*=speed
+    if(forward<0)forward*=speed
     const angle=s.a-s.bank
     const height=s.r*Math.sin(angle)+lift*d
     const depth=s.r*Math.cos(angle)-forward*d

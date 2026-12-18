@@ -52,6 +52,7 @@ export function expedition(f,s){
  }
  function tick(dt){
   if(m.phase==='待命')return
+  f.pulse=null
   const prev=position(f)
   thrust(f,prev,dt)
   if(m.recall){

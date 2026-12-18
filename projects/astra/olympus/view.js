@@ -566,7 +566,8 @@ function updateDock(cam){
  $('info').textContent=free?'距中轴 '+Math.round(s.r)+' 米　·　'+(s.phase==='绕舰巡航'?'巡航 '+Math.floor(s.lap*100)+'%':'高度 '+Math.round(s.r*Math.sin(s.a))+' 米'):seated?(hot()?'主机未冷却 · 请在舰尾停机':'泊位锁定 · 按 E 离舰，F 离席'):'自动引导中 · 请保持就座'
  if(free){
    const channels=[['主推',s.output[0]],['反推',s.reverse],[s.side>0?'右移':'左移',Math.abs(s.side)],[s.lift>0?'上升':'下降',Math.abs(s.lift)]]
-   $('info').textContent+='　·　'+(channels.filter(([,v])=>v>.005).map(([name,v])=>name+' '+Math.round(v*100)+'%').join('　')||'喷口待机')
+   if(s.pulse&&(s.reverse||s.side||s.lift))$('info').textContent+='　·　'+s.pulse.mode
+   $('info').textContent+='　·　'+(channels.filter(([,v])=>v>.0001).map(([name,v])=>name+' '+Math.max(1,Math.round(v*100))+'%').join('　')||'喷口待机')
   }
  if(rider||seated)$('info').textContent=seats[s.seat].name+(rider?' · 拖动环视 · F 离席':hot()?' · 主机未冷却':' · E 封舱离舰 · F 离席')
  if(seated){

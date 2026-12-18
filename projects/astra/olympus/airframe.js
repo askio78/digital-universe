@@ -78,14 +78,14 @@ export function airframe(craft,box,add,sign){
    brace(root.clone().add(V(0,.09,-.81*j)),root.clone().lerp(tip,.73))
   })
  }
- function pose(fold,stroke,splay,distances,normals,lift,side=0,reverse=0){
+ function pose(fold,stroke,splay,distances,normals,lift,side=0,reverse=0,pulse){
   wings.forEach((w,i)=>w.rotation.z=(i?1:-1)*fold*1.11)
   legs.forEach((leg,i)=>leg(stroke,splay,distances[i],normals?.[i]||up))
-  jets.forEach(update=>update(lift,side,reverse))
+  jets.forEach(update=>update(lift,side,reverse,pulse))
  }
  function docked(s){
   const extension=1-s.release
-  pose(1-ease((s.r-67)/42),extension,0,[3.44,3.44,3.44,3.44],null,s.lift,s.side,s.reverse)
+  pose(1-ease((s.r-67)/42),extension,0,[3.44,3.44,3.44,3.44],null,s.lift,s.side,s.reverse,s.pulse)
  }
  return {pose,docked,wings}
 }

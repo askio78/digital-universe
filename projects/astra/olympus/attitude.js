@@ -19,15 +19,17 @@ export function attitude(pod,add,face,z){
  plume.position.y=.103
  plume.name='姿控短焰'
  pivot.add(plume)
- function update(lift,side=0,reverse=0){
+ function update(lift,side=0,reverse=0,pulse){
   const normal=.8*Math.hypot(side,reverse)+2*Math.max(0,-face*lift)
   dir.set(side,face*normal,reverse)
   const power=Math.min(1,dir.length()/1.65)
   if(!power)dir.set(0,face,0)
   pivot.quaternion.setFromUnitVectors(axis,dir.normalize())
-  plume.visible=power>.005
-  plume.scale.y=.13+.74*power
-  plume.material.opacity=.5+.35*power
+  const opening=power?(pulse?.open??Math.min(1,power*2)):0
+  pivot.scale.x=pivot.scale.z=.76+.39*opening
+  plume.visible=power>.0001&&(pulse?.fire??true)
+  plume.scale.y=.24+(.23+.4*opening)*power
+  plume.material.opacity=.76+.19*power
  }
  update(0)
  return update
