@@ -1,3 +1,4 @@
+import {refining,complete} from './refining.js'
 import {slots} from './isolation.js'
 import * as T from 'three'
 import {ease} from './terrain.js'
@@ -18,13 +19,14 @@ export function classify({seal,ice,metal}){
 export function check(t,sample,decision='',count=0){
  if(count>=slots.length&&decision==='hold')decision=''
  const result=classify(sample)
- const release=decision==='release'&&result.lane!==0
- const limit=decision==='hold'?held:release?sorted:review
+ const release=(decision==='release'||decision==='refine')&&result.lane!==0
+ const limit=decision==='hold'?held:release?(decision==='refine'?complete:sorted):review
  t=Math.min(limit,Math.max(0,t))
  const ramp=(a,b)=>ease((t-a)/(b-a))
  const entry=ramp(0,.72)-ramp(2.8,3.6)
  const exit=release?ramp(review,9.2)-ramp(11.3,12.1):0
- const z=-1.5-ramp(.8,2.7)-(release?ramp(9.3,11.2)*1.05:0)
+ const mill=refining(t,release?result.lane:0,sample)
+ const z=-1.5-1.07*mill.travel-ramp(.8,2.7)-(release?ramp(9.3,11.2)*1.05:0)
  const hold=decision==='hold'
  const rise=hold?ramp(9.8,10.9):0,seal=hold?ramp(10.9,11.5):0
  const side=hold?ramp(11.6,12.5)-ramp(15.4,16.3):0
@@ -35,8 +37,8 @@ export function check(t,sample,decision='',count=0){
  const progress=Math.max(0,Math.min(1,(t-3.8)/4))
  const isolation=hold?ramp(review,9.8)-ramp(16.4,held):0
  const phase=[[.8,'开启入舱门'],[2.8,'货箱进舱'],[3.8,'关闭入舱门'],[5.8,'密封检查'],[7.8,'成分扫描'],[review,'核对分类']].find(([end])=>t<end)?.[1]||
-  (hold?(t<9.8?'锁闭主闸':t<11.6?'升起封套并合盖':t<12.6?'开启 C 线侧闸':t<15.4?'转入隔离位':t<16.4?'关闭侧闸':t<held?'检疫舱复位':'已隔离 · Q01 就绪'):!release?'等待处置':t<9.3?'开启出舱门':t<11.3?'移出检疫舱':t<12.15?'关闭出舱门':t<sorted?'横移分流':'分流完成')
- return {rise,seal,side,cPan,arrived:travel===1,entry,exit,z,x,beam,progress,isolation,result,phase,limit,release,pan:release?ramp(review,11.6):0}
+  (hold?(t<9.8?'锁闭主闸':t<11.6?'升起封套并合盖':t<12.6?'开启 C 线侧闸':t<15.4?'转入隔离位':t<16.4?'关闭侧闸':t<held?'检疫舱复位':'已隔离 · Q01 就绪'):!release?'等待处置':t<9.3?'开启出舱门':t<11.3?'移出检疫舱':t<12.15?'关闭出舱门':t<sorted?'横移分流':decision==='refine'?mill.phase:'分流完成')
+ return {mill,rise,seal,side,cPan,arrived:travel===1,entry,exit,z,x,beam,progress,isolation,result,phase,limit,release,pan:release?ramp(review,11.6):0}
 }
 
 export function quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan}){
@@ -60,13 +62,6 @@ export function quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan
   box(rig,metal,0,-.004,-3.55+k*.15,1.87,.008,.044)
   const end=node(rig,k<0?'A / 低温':'B / 矿料',new T.Vector3(k*.67,0,-3.55))
   for(const j of [-1,1])box(end,k<0?cyan:orange,.29*j,.002,0,.021,.004,.58)
-  box(end,grey,0,.214,-.31,.581,.428,.068)
-  label(end,k<0?'A  ICE':'B  ORE',0,.27,-.274,.435,.106)
-  box(end,k<0?cyan:orange,0,.412,-.275,.498,.02,.012)
-  const reverse=node(end,'背面标牌',new T.Vector3(0,0,-.346))
-  reverse.rotation.y=Math.PI
-  label(reverse,k<0?'A  ICE':'B  ORE',0,.245,0,.435,.106)
-  box(reverse,k<0?cyan:orange,0,.394,0,.498,.02,.012)
   if(k>0){
   box(rig,white,k*.41,.117,-2.5,.053,.234,.79)
   box(rig,ink,k*.41,.502,-2.5,.022,.54,.70).material=glass

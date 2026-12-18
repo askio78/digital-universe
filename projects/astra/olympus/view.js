@@ -849,5 +849,7 @@ if(location.hash==='#face'){$('antVisit').click();$('portrait').click()}
 if(location.hash==='#forge'){$('antVisit').click();$('forgeOpen').click()}
 if(location.hash==='#arms'){$('antVisit').click();$('wave').click()}
 if(location.hash==='#cargo'){$('supplyVisit').click();$('supplyNav').lastElementChild.click()}
-if(location.hash==='#qc'||location.hash==='#isolate'){$('supplyVisit').click();$('supplyNav').lastElementChild.click();$('qcNext').click()}
-if(location.hash==='#isolate')$('qcSamples').lastElementChild.click()
+if(['#qc','#isolate','#ice','#ore'].includes(location.hash)){
+ $('supplyVisit').click();$('supplyNav').lastElementChild.click()
+ $('qcNext').dataset.route=location.hash;$('qcNext').click()
+}

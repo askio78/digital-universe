@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.35　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.36　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.14.3 D01 · 双线加工平台
+
+[A 线融冰净化](https://askio78.github.io/digital-universe/assets/olympus/?v=0143#ice) · [B 线选矿压制](https://askio78.github.io/digital-universe/assets/olympus/?v=0143#ore) · [从检疫开始](https://askio78.github.io/digital-universe/assets/olympus/?v=0143#qc)
+
+直达链接从分流完成处开始。点击「融冰净化」或「选矿压制」启动十秒加工演练。可暂停、拖动进度、旋转镜头或导出当前姿态。检疫流程中仍需确认放行，密封异常箱交由 C 线处理。
+
+20 kg 标准货箱扣除 4 kg 箱体。演练按净载乘以对应的冰或金属比例，四舍五入到 0.1 kg，余量归入残料。当前水冰箱产出净水 15 kg、残料 1 kg。矿料箱产出精矿 12.2 kg、残料 3.8 kg。显示单箱结果，下一箱重置设备。库存、转运和空箱回送待接入。
+
+[双线平台模型](../../assets/olympus/D01-AB.glb)与[演练截图](../../assets/olympus/refining.jpg)来自本项目 Three.js 场景，沿用仓库资产许可。
 
 ### V0.14.2 C 线 · 异常样本处理
 

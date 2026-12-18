@@ -1,3 +1,4 @@
+import {refineries} from './refining.js'
 import {isolation} from './isolation.js'
 import {quarantine,check,samples} from "./quarantine.js"
 import * as T from 'three'
@@ -71,7 +72,8 @@ export function cargoCell(){
   // Locking shoes enter the side slots of the top flange.
   box(crate,orange,k*.113,.155,0,.034,.01,.125,.002)
  }
- label(crate,'C01  20kg',0,.012,.1832,.189,.051)
+ const tag=node(crate,'箱重')
+ label(tag,'C01  20kg',0,.012,.1832,.189,.051)
  box(crate,cyan,0,-.036,.182,.104,.008,.002)
  const deck=node(root,'交接区甲板')
  box(deck,ink,-.31,-.092,-.65,2.68,.17,2.38,.045)
@@ -137,7 +139,11 @@ export function cargoCell(){
  })
  const bot=myrmidon();root.add(bot.root);bot.root.rotation.y=-Math.PI/2
  const scan=quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan})
+ const refine=refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,orange})
  const route=isolation({root,box,node,label,metal,grey,ink,white,orange,cyan,carrier,crate})
+ const empty=node(crate,'空箱')
+ label(empty,'TARE  4kg',0,.012,.1832,.189,.051)
+ const tare={...standard,massKg:standard.tareKg}
  function pose(t,elapsed=0,sample=samples[0],decision="",queue=[],mode='',cycle=0,last=''){
   const q=transfer(t)
   turn.rotation.y=q.yaw;first.rotation.z=q.pitch;second.rotation.z=q.elbow
@@ -146,6 +152,10 @@ export function cargoCell(){
   for(const hook of hooks)hook.getObjectByName('吊锁指示灯').material=mats.get(q.lock===1?cyan:ink)
   const state=check(t>=finish?elapsed:0,sample,decision,queue.length)
   route(state,queue,mode,cycle,last)
+  empty.visible=state.mill.fill===1
+  tag.visible=!empty.visible
+  crate.userData.physics=empty.visible?tare:standard
+  refine(state.mill)
   scan(state);if(t>=finish)q.qc=state
   carrier.position.set(state.x,0,state.z)
   if(t>=finish)q.crate.set(state.x,.57,state.z)
