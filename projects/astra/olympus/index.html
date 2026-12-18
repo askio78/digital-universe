@@ -80,14 +80,14 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 #kitPick{position:absolute;right:var(--g);top:var(--g);gap:5px}
 #kitPick button{padding:0 10px;height:32px}
 @media(max-width:860px){#kitPick{top:123px;padding:5px!important}}
-#antPanel,#forgePanel{position:absolute;right:var(--g);top:var(--g)}
+#loadPanel,#antPanel,#forgePanel{position:absolute;right:var(--g);top:var(--g)}
 #antPanel button{padding-inline:9px}#antStep{display:block;width:100%;margin:10px 0 0;accent-color:#fa8c40}
-#cargoView.ant{touch-action:none;cursor:grab}
-@media(max-width:810px){#antPanel,#forgePanel{top:105px;padding:5px!important}#antPanel button{height:28px}#supplyNav{gap:3px}}
+#cargoView.loadingCell,#cargoView.ant{touch-action:none;cursor:grab}
+@media(max-width:810px){#loadPanel,#antPanel,#forgePanel{top:105px;padding:5px!important}#antPanel button{height:28px}#supplyNav{gap:3px}}
 #supplyTitle{font-size:18px;font-weight:600}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.13.10</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.14.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
@@ -148,6 +148,9 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 <div class="row"><button id="forgePlay" class="on">开始换装</button><button id="forgeView">工位特写</button><button id="forgeFile">导出 GLB</button><button id="forgeLeave">返回检视</button></div>
 <input id="forgeTime" type="range" min="0" max="13" step=".01" value="0" aria-label="换装进度" style="display:block;width:100%;margin-top:12px;accent-color:#fa8c40">
 </section>
+<section id="loadPanel" hidden><small id="loadStatus"></small>
+<div class="row" style="margin:9px 0"><button class="on" id="loadPlay">启动卸货</button><button id="loadView">跟随货箱</button><button id="loadReset">重置</button><button id="loadFile">导出 GLB</button></div>
+<input id="loadTime" type="range" min="0" max="8" value="0" step=".01" aria-label="货箱交接进度" style="width:100%;accent-color:#fa8c40"></section>
 <section id="kitPick"  class="row" hidden></section>
 <section class="row"><div id="supplyNav"  class="row"></div><button id="endSupply">返回 Esc</button></section>
 </div>

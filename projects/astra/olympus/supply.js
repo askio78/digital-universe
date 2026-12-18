@@ -1,3 +1,4 @@
+import {cargoView} from "./cargoView.js"
 import * as T from 'three'
 import {robotView} from './robotView.js'
 import {route,completion,arrival} from './freight.js'
@@ -21,9 +22,11 @@ export function supply(scene,renderer,berth,boat,release,wake){
   }
   $('kitPick').append(b)
  })
- const pages=['舱外服与背包','设备架与 S01','三机托架','低温仓','卸货演示','工蚁']
+ const cell=cargoView(scene)
+ const pages=['舱外服与背包','设备架与 S01','三机托架','低温仓','卸货演示','工蚁','货箱交接']
  function tab(i){
   robot.reset(i===5)
+  cell.reset(i===6)
   kits.reset();picked=-1
   $('kitPick').hidden=i!==0
   for(const b of $('kitPick').children)b.classList.remove('on')
@@ -50,6 +53,7 @@ export function supply(scene,renderer,berth,boat,release,wake){
  function close(){
   if(!mode||commit)return
   robot.reset(false)
+  cell.reset(false)
   kits.reset();mode='';bay.cover.visible=true
   berth.update(boat.s);bay.update(0,!!inventory.cargo)
   depot.move(route(0));depot.stock(inventory.ice)
@@ -83,6 +87,8 @@ export function supply(scene,renderer,berth,boat,release,wake){
    info='候船区下层　 /　水冰 '+inventory.ice+' kg　 /　100 kg　·　每格 10 kg'
   }else if(i===5){
    [title,info]=robot.draw(cam,dt)
+  }else if(i===6){
+   [title,info]=cell.draw(cam,dt)
   }else{
    const q=route(t)
    title=(commit?'实际卸货':'演示 · 不计入库存')+'　/　'+q.stage
