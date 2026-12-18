@@ -162,11 +162,12 @@ export function dock(ship){
   craft.rotation.set(-s.bank,Math.PI*T.MathUtils.smoothstep(s.r,76,145),0)
   gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
   const glow=s.power==='就绪'?1:s.power==='预热'?Math.min(1,s.timer/3):s.power==='停机'?Math.max(0,s.coolFrom*(1-s.timer/1.8)):0
+  const heat=glow*(.16+.84*Math.min(1,s.output[0]*2))
   cores.children.forEach(m=>{
-   m.material.emissiveIntensity=.62*glow
-   m.material.color.copy(m.material.emissive).multiplyScalar(.012+.23*glow)
+   m.material.emissiveIntensity=.62*heat
+   m.material.color.copy(m.material.emissive).multiplyScalar(.012+.23*heat)
   })
-  exhaust(s,glow)
+  exhaust(s,heat)
   illuminate(s.light)
   instruments(s)
   locks.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.link*1.16))

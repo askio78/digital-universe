@@ -1,3 +1,4 @@
+import {position,thrust} from './thrust.js'
 import {cycleTime,sealTime} from './transferBay.js'
 // Integer kilograms. Keep one shared inventory per module type, including while detached.
 export const initial=()=>({cargo:0,ice:0,water:0,grey:0,loss:0,total:0})
@@ -51,6 +52,8 @@ export function expedition(f,s){
  }
  function tick(dt){
   if(m.phase==='待命')return
+  const prev=position(f)
+  thrust(f,prev,dt)
   if(m.recall){
    m.t=Math.max(0,m.t-dt/cycleTime)
    if(!m.t){m.recall=false;set('待命')}
@@ -61,7 +64,7 @@ export function expedition(f,s){
    const v=m.t*m.t*(3-2*m.t),a=m.start
    f.x=316+(a.x-316)*(1-v);f.r=480+(a.r-480)*(1-v)
    f.a=a.a*(1-v);f.bank=a.bank*(1-v)
-   f.output.fill(.56*Math.sin(m.t*Math.PI))
+   thrust(f,prev,dt)
    if(m.t===1)set('抵达')
   }else if(m.phase==='扫描'&&m.t===1)set('发现水冰')
   else if(m.phase==='采集'&&m.t===1){

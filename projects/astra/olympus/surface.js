@@ -76,6 +76,7 @@ export function surface(berth,renderer,flight,release,wake){
  function start(sim){
   if(current)return
   release();trial=sim
+  berth.update({...flight,output:[0,0],reverse:0,side:0,lift:0})
   document.body.classList.add('surface')
   $('planet').hidden=false
   select(0)

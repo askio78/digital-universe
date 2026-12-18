@@ -7,7 +7,10 @@ const wait=n=>{for(let i=0;i<n*10;i++)job.tick(.1)}
 job.act();assert.equal(job.m.phase,'待命')
 f.phase='自由飞行'
 function mine(){
- job.act();wait(9);assert.equal(job.m.phase,'抵达')
+ const outbound=f.r<480
+ job.act();wait(3)
+ if(outbound){assert(f.reverse>0);assert.deepEqual(f.output,[0,0])}
+ wait(6);assert.equal(job.m.phase,'抵达');assert.equal(f.reverse,0)
  job.act();wait(5);assert.equal(job.m.phase,'发现水冰')
  job.act()
 }

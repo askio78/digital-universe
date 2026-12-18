@@ -39,20 +39,22 @@ for(const mode of ['manual','lap','abort']){
  b.control('drive');b.control('supply');assert.equal(s.power,'就绪')
  if(mode==='manual'){
   b.control('limit');assert.equal(s.limit,1)
-  tick(9,0,1);assert(s.output[0]>s.output[1])
-  tick(9,0,-1);assert(s.output[0]<s.output[1])
+  tick(1,1);assert.deepEqual(s.output,[1,1])
+  tick(1,-1);assert.deepEqual(s.output,[0,0]);assert.equal(s.reverse,1)
+  tick(9,0,1);assert.equal(s.side,1);assert.equal(s.reverse,0);assert.deepEqual(s.output,[0,0])
+  tick(9,0,-1);assert.equal(s.side,-1);assert.deepEqual(s.output,[0,0])
   tick(10);assert.deepEqual(s.output,[0,0])
   b.control('limit');tick(10,1);assert.deepEqual(s.output,[.25,.25])
   b.control('limit');assert.equal(s.limit,.6)
   const z=s.r,x=s.x
-  tick(10,0,0,1)
+  tick(10,0,0,1);assert.equal(s.lift,.6);assert.deepEqual(s.output,[0,0])
   assert(Math.abs(s.r*Math.sin(s.a)-48)<1e-8)
   assert(Math.abs(s.r*Math.cos(s.a)-z)<1e-8)
   assert.equal(s.x,x);assert.equal(s.bank,0)
   tick(10,0,0,-1);assert(Math.abs(s.a)<1e-8)
   tick(240,0,1);assert.equal(s.x,745)
   tick(10,1);assert.equal(s.r,145)
-  tick(101,-1);assert.equal(s.r,480)
+  tick(101,-1);assert.equal(s.r,480);assert.equal(s.reverse,0);assert.deepEqual(s.output,[0,0])
  }else{
   b.orbit()
   if(mode==='lap'){tick(385);assert.equal(s.lap,1)}

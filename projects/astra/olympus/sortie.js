@@ -1,3 +1,4 @@
+import {position,thrust} from './thrust.js'
 export const DOCK=316,BERTH=46
 export const seats=[
  {name:'01 主驾驶',x:1.22,z:2.08,angle:0},
@@ -9,7 +10,7 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export function sortie(p){
- const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
+ const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
  const near=()=>p.y===0&&Math.abs(p.x-DOCK)<7
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
@@ -93,16 +94,7 @@ export function sortie(p){
   const move=(v,target)=>v+clamp(target-v,-dt*1.6,dt*1.6)
   s.steer=move(s.steer,flying()?strafe:0)
   s.thrust=move(s.thrust,flying()?clamp(forward,-1,1):0)
-  // Arcade flight uses a cylindrical envelope. Blend the two engines during turns.
-  let demand=0
-  if(s.phase==='自由飞行')demand=s.limit*Math.min(1,Math.hypot(forward,strafe,lift))
-  if(s.phase==='绕舰巡航'||s.phase==='返航')demand=.54
-  if(s.phase==='离舰'&&s.r>66)demand=.88*Math.sin(Math.min(1,s.time/6)*Math.PI)
-  if(s.phase==='进坞'&&s.r>92)demand=.22
-  for(let i=0;i<2;i++){
-   const turn=s.phase==='自由飞行'?strafe*(i?1:-1):0
-   s.output[i]=move(s.output[i],demand*(1-.57*Math.max(0,turn)))
-  }
+  const prev=position(s),manual=s.phase==='自由飞行'
   s.storage=move(s.storage,s.stow)
   if(s.open){
    s.link=move(s.link,1)
@@ -181,6 +173,7 @@ export function sortie(p){
     s.gate=1-u(2)
     if(s.time>=3.3){s.returned=true;set('就座')}
   }
+  thrust(s,prev,dt,manual?[forward,strafe,lift]:null)
  }
  return {s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
 }

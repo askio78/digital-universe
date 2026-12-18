@@ -150,7 +150,7 @@ export function cabin(craft,base,box,sign){
   shutter.scale.y=1-.98*s.storage
   const starting=['通电','自检','预热','停机'].includes(s.power)
   const percent=starting?Math.min(100,Math.floor(100*s.timer/({通电:1.6,自检:2,预热:3,停机:1.8})[s.power])):0
-  const values=s.output.map(v=>Math.round(v*100))
+  const values=[s.output[0],s.reverse].map(v=>Math.round(v*100))
   const key=[...values,s.limit,s.phase,s.power,percent,Math.round(s.r),Math.round(s.a*57.296),s.hatch===0].join('/')
   if(key===last)return
   last=key
@@ -175,7 +175,7 @@ export function cabin(craft,base,box,sign){
   ctx.font='bold 25px monospace'
   for(const [i,v] of values.entries()){
    const y=80+i*51
-   ctx.fillStyle='#ffb770';ctx.fillText(i?'R':'L',432,y+20)
+   ctx.fillStyle='#ffb770';ctx.fillText(i?'反':'主',432,y+20)
    for(let n=0;n<16;n++){
     ctx.fillStyle=n<v*.16?(n>=13?'#ffad57':'#65e5e9'):'#294457'
     ctx.fillRect(462+13*n,y,10,22)

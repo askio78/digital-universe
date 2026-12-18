@@ -564,6 +564,10 @@ function updateDock(cam){
  $('up').hidden=$('down').hidden=!free
  $('guide').textContent=free?'W/S 前后　A/D 左右　空格/Q 升降　R 回坞':'舱门联锁 · 泊位锁定并复压后可离席'
  $('info').textContent=free?'距中轴 '+Math.round(s.r)+' 米　·　'+(s.phase==='绕舰巡航'?'巡航 '+Math.floor(s.lap*100)+'%':'高度 '+Math.round(s.r*Math.sin(s.a))+' 米'):seated?(hot()?'主机未冷却 · 请在舰尾停机':'泊位锁定 · 按 E 离舰，F 离席'):'自动引导中 · 请保持就座'
+ if(free){
+   const channels=[['主推',s.output[0]],['反推',s.reverse],[s.side>0?'右移':'左移',Math.abs(s.side)],[s.lift>0?'上升':'下降',Math.abs(s.lift)]]
+   $('info').textContent+='　·　'+(channels.filter(([,v])=>v>.005).map(([name,v])=>name+' '+Math.round(v*100)+'%').join('　')||'喷口待机')
+  }
  if(rider||seated)$('info').textContent=seats[s.seat].name+(rider?' · 拖动环视 · F 离席':hot()?' · 主机未冷却':' · E 封舱离舰 · F 离席')
  if(seated){
   const hint={断电:s.returned?'F 离席 · 到尾门按 E 返回母舰':'P 接通电源 · F 离席',通电:'驾驶屏依次上线',待命:s.returned?'P 断电后离席 · I 再次启动':'I 启动推进 · 自动关闭双门',自检:'检查舱门、储物柜和泊位锁定',预热:'推进器预热中',就绪:s.returned?'I 停机 → P 断电 → F 离席':'E 申请离舰 · I 停机',停机:'等待推进器停转'}
@@ -590,7 +594,6 @@ function updateDock(cam){
   cam.lookAt(target)
   $('guide').textContent='拖动旋转 · 滚轮缩放 · N 返回'
   if(seated)$('readout').textContent='艇尾检视 · 登艇廊已隐藏'
-  if(free)$('info').textContent='双机输出　'+s.output.map(x=>Math.round(x*100)+'%').join('　/　')+'　·　按住方向键推进'
  }else if(!cockpit&&(s.r>74||free||s.phase==='返航')){
   cam.layers.set(0)
   cam.position.set(-10,12*cs+30*sn,30*cs-12*sn).add(berth.craft.position)

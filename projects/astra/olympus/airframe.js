@@ -90,7 +90,7 @@ export function airframe(craft,box,add,sign){
  }
  function docked(s){
   const extension=1-s.release
-  pose(1-ease((s.r-67)/42),extension,0,[3.44,3.44,3.44,3.44],null,s.release*(1-ease((s.r-46)/22))*.28)
+  pose(1-ease((s.r-67)/42),extension,0,[3.44,3.44,3.44,3.44],null,Math.max(0,s.lift))
  }
  return {pose,docked,wings}
 }
