@@ -1,6 +1,8 @@
+import {myrmidon,handling,cycle} from './myrmidon.js'
 import * as T from 'three'
 import {ease} from './terrain.js'
 
+export const arrival=16,completion=arrival+cycle
 export function route(t){
  const r=(a,b)=>ease((t-a)/(b-a))
  const pressure=101*(r(0,1)-r(4,5))
@@ -9,8 +11,10 @@ export function route(t){
  const x=1.92*(1-r(9.3,10.6)),z=41.04-23.04*r(10.6,16)
  const y=-1.43-1.24*r(1.6,3.3)-2.37*r(6.8,8.6)
  const tray=-5.24+2.37*(r(5.7,6.8)-r(6.8,8.6))
- const stage=[[1,'气闸复压'],[1.6,'打开内闸'],[3.3,'样品筒下降'],[4,'隔离载人舱'],[5,'气闸泄压'],[5.7,'开启卸货口'],[6.8,'托盘接货'],[8.6,'降至货运层'],[9.3,'关闭卸货口'],[10.6,'横移换轨'],[16,'沿独立货道运输'],[19,'低温仓接收']].find(([end])=>t<end)?.[1]||'入仓完成'
- return {pressure,inner,outer,hatch,x,y,z,tray,stage,couple:r(16,16.5)-r(19,19.5),fill:r(16.5,19)}
+ const robot=handling(t<arrival?cycle:t-arrival)
+ const stage=[[1,'气闸复压'],[1.6,'打开内闸'],[3.3,'样品筒下降'],[4,'隔离载人舱'],[5,'气闸泄压'],[5.7,'开启卸货口'],[6.8,'托盘接货'],[8.6,'降至货运层'],[9.3,'关闭卸货口'],[10.6,'横移换轨'],[16,'沿独立货道运输'],[24.35,robot.stage],[27.5,'低温仓接收 · 工蚁归位'],[28.65,'充电对接']].find(([end])=>t<end)?.[1]||'入仓完成'
+ const sample=t<arrival?new T.Vector3(x,y,z):robot.sample
+ return {pressure,inner,outer,hatch,x,y,z,tray,stage,robot,sample,couple:r(24.35,24.85)-r(27.5,28),fill:r(24.85,27.5)}
 }
 export function freight(base,box,sign){
  const metal=0x435668,white=0xc5cfd1,dark=0x10202e,blue=0x89ebff,orange=0xee7926
@@ -18,6 +22,20 @@ export function freight(base,box,sign){
   const g=new T.Group();g.name=name;parent.add(g);return g
  }
  const root=group('D01 / 低温仓与物流通道')
+ const bot=myrmidon()
+ root.add(bot.root);bot.root.rotation.y=-Math.PI/2
+ for(const j of [-1,1]){
+  box(root,metal,.62+j*.124,-5.632,16.56,.114,.045,3.96)
+  box(root,orange,.62+j*.208,-5.603,16.56,.018,.011,3.96)
+ }
+ for(let i=0;i<19;i++)box(root,metal,.62,-5.605,14.75+i*.2,.094,.012,.02)
+ const charge=group('MYR / 充电座',root)
+ box(root,dark,.925,-5.412,15,.208,.392,.526)
+ box(root,white,.917,-5.204,15,.18,.04,.522)
+ box(root,blue,.813,-5.26,15,.022,.028,.306)
+ box(charge,orange,.828,-5.32,15,.12,.087,.137)
+ box(root,metal,0,-5.451,16.5,.44,.315,.44)
+ box(root,orange,0,-5.267,16.5,.428,.054,.428)
  const cart=group('L01 / 真空货运车',root),tray=group('升降台',cart)
  const rod=group('伸缩顶杆',cart),bins=[]
  for(const k of [-1,1]){
@@ -47,9 +65,9 @@ export function freight(base,box,sign){
  box(root,blue,-1.53,-3.086,18,.059,.043,7.82)
  box(root,metal,-.664,-5.257,18,.11,.152,6.5)
  const connector=group('TK-01 / 接收接头',root)
- box(root,orange,-.563,-5.052,18,.284,.148,.142)
- box(connector,white,-.409,-5.052,18,.224,.092,.093)
- box(connector,blue,-.295,-5.052,18,.042,.131,.128)
+ box(root,orange,-.563,-5.052,16.5,.284,.148,.142)
+ box(connector,white,-.409,-5.052,16.5,.224,.092,.093)
+ box(connector,blue,-.295,-5.052,16.5,.042,.131,.128)
  for(const k of [-1,1]){
   box(root,metal,1.92+k*.414,-4.88,41.42,.086,1.15,.08)
   if(k<0)box(root,dark,k*.66,-4.82,31,.065,.894,17.8)
@@ -72,10 +90,13 @@ export function freight(base,box,sign){
  }
  function stock(kg){bins.forEach((b,i)=>b.visible=kg>=10*(i+1))}
  function move(q){
+  bot.root.position.set(.62,-5.61,q.robot.z)
+  bot.pose(q.robot)
+  charge.position.x=.1*(1-q.robot.dock)
   connector.position.x=.091*q.couple
   cart.position.set(q.x,-5.42,q.z)
   tray.position.y=q.tray+5.42;rod.scale.y=tray.position.y
  }
  stock(0);move(route(0))
- return {root,move,stock}
+ return {root,move,stock,bot}
 }

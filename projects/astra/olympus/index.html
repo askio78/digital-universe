@@ -80,11 +80,15 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 #kitPick{position:absolute;right:var(--g);top:var(--g);gap:5px}
 #kitPick button{padding:0 10px;height:32px}
 @media(max-width:860px){#kitPick{top:123px;padding:5px!important}}
+#antPanel{position:absolute;right:var(--g);top:var(--g)}
+#antStep{display:block;width:100%;margin:10px 0 0;accent-color:#fa8c40}
+#cargoView.ant{touch-action:none;cursor:grab}
+@media(max-width:810px){#antPanel{top:105px;padding:5px!important}#antPanel button{height:28px}#supplyNav{gap:3px}}
 #supplyTitle{font-size:18px;font-weight:600}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.12.1</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
-<div class="row"><button class="on" id="trial">起降试验</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.13.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
 <aside id="deck">
@@ -102,7 +106,7 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 <p id="logbook"></p>
 <details><summary>首次任务指南</summary>
 <p>在 D01 按 E 开门，走到驾驶台按 E 入座。依次 P 通电、I 预热、E 离舰。按 Z 前往冰体，抵达后按 Z 扫描，再按 Z 采集。无人机收回后，密封筒经双闸转运至 S01。按 R 可提前召回并排队回坞。主驾驶停泊时按 U 查看非增压舱。</p>
-<p>复压后按 I 停机，P 断电，J 打开物资。依次卸货、净化、供水、回收。每次供水 10 kg，回收率 90%。为回收预留容量，水包与灰水合计上限 100 kg。卸下储罐或货架后库存保留，重新装回即可使用。</p>
+<p>复压后按 I 停机，P 断电，J 打开物资。选择卸货，等待工蚁转运、低温仓接收和归位确认（约 29 秒），再进行净化、供水、回收。每次供水 10 kg，回收率 90%。为回收预留容量，水包与灰水合计上限 100 kg。卸下储罐或货架后库存保留，重新装回即可使用。</p>
 <p>库存独立于 K1 配装和飞行位置。重新打开网页从停泊状态继续，断电停泊时可以导入库存。</p></details>
 <div class="row"><button id="exportWater">导出库存</button><button id="restoreWater">导入库存</button><input type="file" id="waterFile" accept=".json" hidden><span id="persist"></span></div>
 </dialog>
@@ -129,6 +133,10 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 </section>
 <div hidden id="cargoView">
 <section><small>D01　 /　信使号　·　船务监视</small><div id="supplyTitle"></div><small id="supplyNote"></small></section>
+<section id="antPanel" hidden>
+<div class="row"><button id="practice" class="on">搬运演练</button><button id="freeze">暂停</button><button id="antFile">导出 GLB</button></div>
+<input type="range" id="antStep" aria-label="搬运进度" min="0" max="13" value="0" step=".01">
+</section>
 <section id="kitPick" class="row" hidden></section>
 <section class="row"><div id="supplyNav"  class="row"></div><button id="endSupply">返回 Esc</button></section>
 </div>

@@ -804,6 +804,7 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 if(location.hash==='#aft')frame('aft')
+if(location.hash==='#myr')$('antVisit').click()
 if(location.hash==='#supply')$('supplyVisit').click()
 if(location.hash==='#surface')$('trial').click()
 if(location.hash==='#dock')$('dockEntry').click()

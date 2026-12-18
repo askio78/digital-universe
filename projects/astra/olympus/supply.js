@@ -1,5 +1,6 @@
 import * as T from 'three'
-import {route} from './freight.js'
+import {robotView} from './robotView.js'
+import {route,completion,arrival} from './freight.js'
 import {DOCK,seats} from './sortie.js'
 const $=id=>document.getElementById(id)
 export function supply(scene,renderer,berth,boat,release,wake){
@@ -8,6 +9,7 @@ export function supply(scene,renderer,berth,boat,release,wake){
  for(const obj of [depot.root,bay.tube,bay.freight,bay.capsule,...scene.children.filter(o=>o.isLight)])
   obj.traverse(m=>m.layers.enable(6))
  let mode='',t=0,commit=null,inventory,previous
+ const robot=robotView(scene,depot,bay)
  const {kits}=berth
  let picked=-1
  seats.forEach(({name},i)=>{
@@ -19,8 +21,9 @@ export function supply(scene,renderer,berth,boat,release,wake){
   }
   $('kitPick').append(b)
  })
- const pages=['舱外服与背包','设备架与 S01','三机托架','低温仓','卸货演示']
+ const pages=['舱外服与背包','设备架与 S01','三机托架','低温仓','卸货演示','工蚁']
  function tab(i){
+  robot.reset(i===5)
   kits.reset();picked=-1
   $('kitPick').hidden=i!==0
   for(const b of $('kitPick').children)b.classList.remove('on')
@@ -35,17 +38,18 @@ export function supply(scene,renderer,berth,boat,release,wake){
   b.textContent=name;b.onclick=()=>{if(!commit)tab(i)}
   $('supplyNav').append(b)
  })
- function start(s,finish=null){
+ function start(s,finish=null,page=0){
   if(mode)return
   release();inventory=s;commit=finish
   previous=[base.visible,craft.visible];base.visible=craft.visible=true
   document.body.classList.add('surface')
   $('cargoView').hidden=false
   $('supplyNav').hidden=$('endSupply').hidden=!!commit
-  tab(finish?4:0)
+  tab(finish?4:page)
  }
  function close(){
   if(!mode||commit)return
+  robot.reset(false)
   kits.reset();mode='';bay.cover.visible=true
   berth.update(boat.s);bay.update(0,!!inventory.cargo)
   depot.move(route(0));depot.stock(inventory.ice)
@@ -77,20 +81,25 @@ export function supply(scene,renderer,berth,boat,release,wake){
   }else if(i===3){
    view(5.1,-3.21,20,-.9,-4.23,18)
    info='候船区下层　 /　水冰 '+inventory.ice+' kg　 /　100 kg　·　每格 10 kg'
+  }else if(i===5){
+   [title,info]=robot.draw(cam,dt)
   }else{
    const q=route(t)
    title=(commit?'实际卸货':'演示 · 不计入库存')+'　/　'+q.stage
    info='S01　→　D01 货运层　→　低温仓　·　气闸 '+Math.round(q.pressure)+' kPa'
+   if(t>=arrival)info='MYR–01　·　20 kg　/　'+(t<24.35?'货运车 → 接收座':t<27.5?'低温仓接收中':'接收完毕 · 确认归位')
    bay.inner.position.z=-4.96+.62*q.inner
    bay.outer.position.z=-4.96+.62*q.outer
    bay.freight.position.z=-4.96+.61*q.hatch
-   bay.capsule.position.set(q.x,q.y,q.z-46)
+   bay.capsule.position.set(q.sample.x,q.sample.y,q.sample.z-46)
    depot.move(q)
    depot.stock((commit?inventory.ice:0)+20*q.fill)
    if(t<9.3)view(6.62,-3.27,42.21,1.92,-3.45,41.04)
    else if(t<15.6)view(q.x+2.51,-3.42,q.z+2.25,q.x,-4.97,q.z-.71)
-   else view(4.15,-2.97,20.6,-.82,-4.27,18)
-   if(t>=19.6){
+   else if(t<16)view(2.2,-3.43,19.6,.12,-5.04,17)
+   else if(t<25)view(.87,-4.52,q.robot.z+1.58,.345,-5.18,q.robot.z)
+   else view(4.15,-2.97,19.6,-.82,-4.27,17)
+   if(t>=completion){
     if(commit){const finish=commit;commit=null;close();finish();return}
     tab(3)
    }
@@ -98,7 +107,7 @@ export function supply(scene,renderer,berth,boat,release,wake){
   $('supplyTitle').textContent=title
   $('supplyNote').textContent=info
   cam.aspect=innerWidth/innerHeight
-  cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:52;cam.updateProjectionMatrix()
+  cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:i===5?48:52;cam.updateProjectionMatrix()
   renderer.render(scene,cam)
  }
  return {start,close,draw,active:()=>!!mode}

@@ -56,6 +56,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
   if(panel.open)panel.close()
   monitor.start(s)
  }
+ $('antVisit').onclick=()=>{if(berthed())monitor.start(s,null,5)}
  $('inventory').onclick=$('resources').onclick=open
  for(const [id,,,message] of steps)$(id).onclick=()=>{
   if(id==='unload'){

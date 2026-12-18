@@ -7,7 +7,8 @@
 [星渊号 V2.0 · 龙骨改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [组件与存档说明](projects/astra/workbench/README.md)
 | 作品 | 可编辑源码 | 离线网页 | 预览 |
 | --- | --- | --- | --- |
-| 奥林匹斯号 V0.12.1 | [舰体与总装台](projects/astra/olympus) | [离线网页](assets/olympus/index.html) | [装备与物流](https://askio78.github.io/digital-universe/assets/olympus/?v=0121#supply) · [地表试降](https://askio78.github.io/digital-universe/assets/olympus/?v=0121#surface) · [船坞试飞](https://askio78.github.io/digital-universe/assets/olympus/?v=0121#dock) · [在线总装](https://askio78.github.io/digital-universe/assets/olympus/) · [GLB](assets/olympus/Olympus-01.glb) |
+| 工蚁 MYR-01 | [机器人与搬运动作](projects/astra/olympus/myrmidon.js) | [独立 GLB](assets/olympus/MYR-01.glb) | [模型检视与搬运演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0130#myr) |
+| 奥林匹斯号 V0.13.0 | [舰体与总装台](projects/astra/olympus) | [离线网页](assets/olympus/index.html) | [装备与物流](https://askio78.github.io/digital-universe/assets/olympus/?v=0130#supply) · [地表试降](https://askio78.github.io/digital-universe/assets/olympus/?v=0130#surface) · [船坞试飞](https://askio78.github.io/digital-universe/assets/olympus/?v=0130#dock) · [在线总装](https://askio78.github.io/digital-universe/assets/olympus/) · [GLB](assets/olympus/Olympus-01.glb) |
 | 游鳞 | [模型与动画生成器](projects/youlin) | [Youlin.html](assets/youlin/Youlin.html) | [配乐短片](assets/youlin/Youlin-Preview.mp4) |
 | 星渊号 | [苏醒 V1.1 · 飞船与分层交互](projects/astra) | [Astra.html](assets/astra/Astra.html) | [拆解演示](assets/astra/Astra-mobile.mp4) |
 
