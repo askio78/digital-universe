@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.33　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.34　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.14.1 Q01 · 货箱检疫与资源分类
+
+[直接进入检疫舱](https://askio78.github.io/digital-universe/assets/olympus/?v=0141#qc) · [从卸货开始](https://askio78.github.io/digital-universe/assets/olympus/?v=0141#cargo) · [静态 GLB](../../assets/olympus/D01-Q01.glb)
+
+![检疫扫描](../../assets/olympus/q01-scan.jpg)
+
+W01 交货后，点击「进入 Q01 检疫舱」，也可从货箱交接首页直达。选择模拟样本并开始检疫，载台沿轨道进舱，入口闭合后扫描环往返一次。8.4 秒时检查读数并决定处置。水冰放行到低温待加工位 A，金属矿石放行到矿料待加工位 B。密封异常或成分不明时禁止放行。任一样本均可锁舱隔离。重置后可换样。
+
+本版采用预设读数和运动轨迹，不做真实检测或库存记账。原水冰入库支线保持独立。舱体、四扇闸板和扫描环在 GLB 节点 extras.physics 中预留碰撞体等参数。
 
 ### V0.14.0 D01 · 标准货箱与固定卸货臂
 

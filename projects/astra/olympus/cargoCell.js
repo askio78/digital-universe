@@ -1,3 +1,4 @@
+import {quarantine,check,samples} from "./quarantine.js"
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {myrmidon,handling} from './myrmidon.js'
@@ -79,8 +80,10 @@ export function cargoCell(){
   box(deck,cyan,.62+k*.204,.001,-.75,.009,.002,2.02)
  }
  const lamps=[]
+ let carrier
  for(const [i,[x,z]] of [[-1.24,0],[0,0],[0,-1.5]].entries()){
   const base=node(deck,['A / 来料','B / 交接','C / 待检'][i],V(x,0,z))
+  if(i===2)carrier=base
   box(base,grey,0,.045,0,.47,.09,.47,.014)
   box(base,ink,0,.219,0,.311,.3,.32,.018)
   box(base,orange,0,.36,0,.456,.064,.456,.012)
@@ -132,12 +135,17 @@ export function cargoCell(){
   return hook
  })
  const bot=myrmidon();root.add(bot.root);bot.root.rotation.y=-Math.PI/2
- function pose(t){
+ const scan=quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan})
+ function pose(t,elapsed=0,sample=samples[0],decision=""){
   const q=transfer(t)
   turn.rotation.y=q.yaw;first.rotation.z=q.pitch;second.rotation.z=q.elbow
   level.rotation.z=-q.pitch-q.elbow;tool.rotation.y=-q.yaw
   hooks.forEach((g,i)=>g.position.x=(2*i-1)*(.19-.047*q.lock))
   for(const hook of hooks)hook.getObjectByName('吊锁指示灯').material=mats.get(q.lock===1?cyan:ink)
+  const state=check(t>=finish?elapsed:0,sample,decision)
+  scan(state);if(t>=finish)q.qc=state
+  carrier.position.set(state.x,0,state.z)
+  if(t>=finish)q.crate.set(state.x,.57,state.z)
   crate.position.copy(q.crate)
   bot.root.position.set(.62,0,-1.5*q.robot.travel);bot.pose(q.robot)
   lamps.forEach((l,i)=>l.material=mats.get(t<[1.5,5.9,finish][i]?grey:cyan))

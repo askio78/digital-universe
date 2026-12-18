@@ -5,7 +5,7 @@ const {root,tool,crate,pose,bot,hooks}=cargoCell()
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,a+' ≠ '+b)
 const p=new T.Vector3()
 const joints=[]
-root.traverse(m=>{
+root.getObjectByName("A01 / 固定卸货臂").traverse(m=>{
  const data=m.userData.physics
  if(!data?.joint)return
  assert.ok(data.massKg>0&&data.collider.halfExtents.every(x=>x>0))
