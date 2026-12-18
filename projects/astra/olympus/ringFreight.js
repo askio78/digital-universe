@@ -1,3 +1,4 @@
+import {warehouse,shelves} from './warehouse.js'
 import * as T from 'three'
 import {speed} from './rotation.js'
 import {radius} from './loop.js'
@@ -11,12 +12,16 @@ const V=(...p)=>new T.Vector3(...p)
 // driven by ride time. The rotor clock itself never follows the time slider.
 export function coupling(){
  let spoke=null,initial=0
- return (t,rotor,k)=>{
+ return (t,rotor,k,rows=[])=>{
+  const sector=n=>((k<0?4:0)-n%8+8)%8+1
   const r=(a,b)=>ease((t-a)/(b-a))
   if(t<=84)spoke=null
   else if(spoke===null){
    const start=rotor+speed*(t-84)
    spoke=Math.round((start-.4)/pitch)
+   // Select only at engagement. Never switch tracks on a moving cabin.
+   const alternative=[0,1,-1,2,-2,3,-3,4].find(offset=>!shelves(rows,sector(spoke+offset),k).full)
+   spoke+=alternative??0
    initial=start-spoke*pitch
   }
   const sync=r(84,89)
@@ -27,14 +32,15 @@ export function coupling(){
   const cargo=4.81+(hub-4.81)*shift+radial-hub+1.8*unload
   const phase=t<79.65?'释放站台锁':t<81.65?'双盘入舱':t<82.7?'闭合防护闸':t<84?'移入同步轨':t<89?'追踪辐条':t<90?'接合导轨':t<102?'沿辐条外送':t===102?'外环站待接收':t<102.9?'打开外闸':t<105.2?'双盘出舱':t<106?'固定货盘':'后环站已签收'
   return {angle,k,radial,cargo,depth,phase,sync,run,unload,
-   inner:1-r(81.65,82.7),outer:r(102,102.9),pin:r(105.2,106),lock:r(89,90),
-   spoke:spoke===null?0:((k<0?4:0)-spoke%8+8)%8+1,
+   inner:1-r(81.65,82.7),outer:r(102,102.9),pin:r(105.2,106)-r(106,106.55),lock:r(89,90),
+   spoke:spoke===null?0:sector(spoke),
    world:(x,y,z)=>V(k*x,y,z-2.18*depth).applyAxisAngle(axis,angle)}
  }
 }
 
-export function freightLift({root,rotor,node,box,label,grey,white,metal,ink,orange,cyan,end}){
+export function freightLift({root,rotor,node,box,disc,label,grey,white,metal,ink,orange,cyan,end}){
  const link=coupling()
+ const store=warehouse({root,node,box,disc,label,grey,white,metal,ink,orange,cyan})
  const rack=node(rotor,'R02 / 旋转货运轨')
  function hoop(r,thickness,color,z){
   const m=new T.Mesh(new T.TorusGeometry(r,thickness,8,256),new T.MeshStandardMaterial({color}))
@@ -114,13 +120,16 @@ export function freightLift({root,rotor,node,box,label,grey,white,metal,ink,oran
  const track=node(root,'入轨导向座')
  box(track,metal,0,-.34,-1.055,1.523,.21,2.87)
  for(const s of [-1,1])box(track,orange,s*.563,-.229,-1.055,.064,.018,2.82)
- return (t,k,loads)=>{
-  const q=link(t,rotor.rotation.z,k)
+ return (t,k,loads,rows=[])=>{
+  const q=link(t,rotor.rotation.z,k,rows)
   q.rotor=rotor.rotation.z
   rack.visible=t>=70
   cabin.visible=guide.visible=track.visible=t>=79&&!!k
-  if(!cabin.visible)return q
   const pivot=V(0,.36,end)
+  const center=q.world(100,0,0).add(pivot)
+  q.plan=t>=106?shelves(rows,q.spoke,k):null
+  q.stock=store(q,t,center,q.plan)
+  if(!cabin.visible)return q
   track.position.set(k*hub,.36,end+ease((t-83.6)/.4)*1.31)
   guide.scale.x=1.34*Math.max(.001,q.inner)
   guide.position.set(k*(5.39+guide.scale.x/2),.36,end)
@@ -144,9 +153,15 @@ export function freightLift({root,rotor,node,box,label,grey,white,metal,ink,oran
    // Product and residue are children of the rear-facing mill, trays face forward.
    const p=part.getWorldPosition(V()).sub(pivot)
    p.x+=k*(q.cargo-4.81);p.z-=2.18*q.depth
+   if(q.stock){
+    const j=index%2
+    p.sub(V(k*(100+(j?-.33:.33)),.16,-2.18))
+    const offset=q.stock.positions[j].clone().applyAxisAngle(axis,k*Math.PI/2)
+    p.applyAxisAngle(axis,q.stock.turn).add(offset).add(V(k*100,.16,-2.18))
+   }
    p.applyAxisAngle(axis,q.angle).add(pivot)
    part.position.copy(part.parent.worldToLocal(p))
-   part.rotation.z=index<2?-q.angle:q.angle
+   part.rotation.z=(index<2?-1:1)*(q.angle+(q.stock?.turn||0))
   }
   return q
  }

@@ -1,3 +1,4 @@
+import {stocked} from './warehouse.js'
 import {outerStop,acceptedAt} from './ringFreight.js'
 import {berth,unloaded} from './keel.js'
 import {delivered} from './dispatch.js'
@@ -22,8 +23,8 @@ export function classify({seal,ice,metal}){
 export function check(t,sample,decision='',count=0){
  if(count>=slots.length&&decision==='hold')decision=''
  const result=classify(sample)
- const trunk=['trunk','unload','sync','store'].includes(decision)
- const limits={release:sorted,refine:complete,dispatch:delivered,trunk:berth,unload:unloaded,sync:outerStop,store:acceptedAt}
+ const trunk=['trunk','unload','sync','store','shelve'].includes(decision)
+ const limits={release:sorted,refine:complete,dispatch:delivered,trunk:berth,unload:unloaded,sync:outerStop,store:acceptedAt,shelve:stocked}
  const release=Object.hasOwn(limits,decision)&&result.lane!==0
  const limit=decision==='hold'?held:release?limits[decision]:review
  t=Math.min(limit,Math.max(0,t))

@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.39　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.40　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,18 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.15.2 R02 · 后环总仓
+
+[净水入库](https://askio78.github.io/digital-universe/assets/olympus/?v=0152#warehouse) · [精矿入库](https://askio78.github.io/digital-universe/assets/olympus/?v=0152#warehouseOre) · [从接驳舱开始](https://askio78.github.io/digital-universe/assets/olympus/?v=0152#sync)
+
+后环站收货后点击「自动分仓」，双盘沿导轨退出接收台，独立调平。两台升降机分送成品和残料。货叉推盘后收回，核对目标货位并点击「确认入库」。同一批回放不会重复入账。重新打开入口可开始新批次。
+
+八根辐条分别服务 S01 至 S08，场景展示当前仓区。每区净水 W 六位、精矿 M 六位、残料 R 十二位。同步前选择有余位的仓区，途中保持辐条锁定。全仓按八区共 192 个货位、最多 96 批设计。当前只演示入库，不含出库与调拨。
+
+「总仓台账」按浏览器来源保存在 olympus.r02.training.v1。浏览器禁用本地存储时仅本次会话有效。演练与正式供水库存分开。网页和离线包不共享台账。容量按双盘批次核算，质量仅计成品和残料，空箱留在 D01。
+
+[当前仓区静态模型](../../assets/olympus/R02-Warehouse.glb) · [分仓截图](../../assets/olympus/warehouse.jpg)。模型与截图来自本项目 Three.js 场景，沿用资产许可，GLB 使用 EXT_mesh_gpu_instancing。
 
 ### V0.15.1 R02 · 同步货运接驳舱
 
