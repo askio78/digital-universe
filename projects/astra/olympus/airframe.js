@@ -1,3 +1,4 @@
+import {attitude} from './attitude.js'
 import * as T from 'three'
 import {stations,ease} from './terrain.js'
 const up=new T.Vector3(0,1,0)
@@ -58,14 +59,8 @@ export function airframe(craft,box,add,sign){
   skin(dark,0,3.82,.095,.27);skin(white,.18,2.47,.16,.35);skin(amber,2.5,2.95,.164,.36);skin(steel,2.98,3.73,.14,.32)
   box(wing,dark,k*3.76,0,-4.24,.22,.43,2.18)
   box(wing,ice,k*3.76,0,-3.13,.18,.19,.05)
-  for(const j of [-1,1]){
-   const z=j*1.27
-   for(const [r,y,c] of [[.57,-1.67,dark],[.5,-1.85,steel],[.42,-1.95,ice]])
-    add(pod,c,new T.CylinderGeometry(r*.94,r,.19,16),0,y,z)
-   const jet=new T.Mesh(new T.ConeGeometry(.39,1,24).translate(0,.5,0).rotateX(Math.PI),
-    new T.MeshBasicMaterial({transparent:true,opacity:.52,depthWrite:false,color:0x7adcff,blending:T.AdditiveBlending}))
-   jet.name='垂直推力';jet.position.set(0,-2,z);pod.add(jet);jets.push(jet)
-  }
+  for(const face of [-1,1])for(const j of [-1,1])
+   jets.push(attitude(pod,add,face,j*1.18))
  }
  for(const [k,j] of stations){
   const foot=group(hull,'万向脚垫',0,0,0)
@@ -83,14 +78,14 @@ export function airframe(craft,box,add,sign){
    brace(root.clone().add(V(0,.09,-.81*j)),root.clone().lerp(tip,.73))
   })
  }
- function pose(fold,stroke,splay,distances,normals,thrust){
+ function pose(fold,stroke,splay,distances,normals,lift,side=0,reverse=0){
   wings.forEach((w,i)=>w.rotation.z=(i?1:-1)*fold*1.11)
   legs.forEach((leg,i)=>leg(stroke,splay,distances[i],normals?.[i]||up))
-  jets.forEach(j=>{j.visible=thrust>.02;j.scale.y=thrust*3.5})
+  jets.forEach(update=>update(lift,side,reverse))
  }
  function docked(s){
   const extension=1-s.release
-  pose(1-ease((s.r-67)/42),extension,0,[3.44,3.44,3.44,3.44],null,Math.max(0,s.lift))
+  pose(1-ease((s.r-67)/42),extension,0,[3.44,3.44,3.44,3.44],null,s.lift,s.side,s.reverse)
  }
  return {pose,docked,wings}
 }

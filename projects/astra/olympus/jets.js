@@ -2,32 +2,8 @@ import * as T from 'three'
 
 // No plume in the berth. The hot core remains visible through shutdown.
 export function jets(craft,box){
- const bells=[],ports=[]
- function port(name,at,dir,demand){
-  const group=new T.Group()
-  group.name=name;group.position.set(...at)
-  group.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),new T.Vector3(...dir))
-  craft.add(group)
-  for(const [r,z,c] of [[.32,-.14,0x364253],[.26,-.045,0x101c28]]){
-   const rim=new T.Mesh(new T.CylinderGeometry(r,r,.16,16).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:c}))
-   rim.position.z=z;group.add(rim)
-  }
-  const flame=new T.Mesh(new T.ConeGeometry(.205,1,16).translate(0,.5,0).rotateX(Math.PI/2),
-   new T.MeshBasicMaterial({color:0x61dfff,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
-  flame.position.z=.04;group.add(flame)
-  ports.push(s=>{
-   const f=demand(s)
-   flame.visible=f>.005
-   flame.scale.z=.28+3*f
-   flame.material.opacity=.44+.45*f
-  })
- }
+ const bells=[]
  for(const k of [1,-1]){
-  port('前向反推',[k*3.01,-1.07,6],[0,0,1],s=>s.reverse)
-  for(const j of [-1,1]){
-   port('横移喷口',[k*4.55,-.82,j*1.94],[k,0,0],s=>Math.max(0,k*s.side))
-   port('下沉喷口',[k*3.35,1.57,j*1.36],[0,1,0],s=>Math.max(0,-s.lift))
-  }
   const bell=new T.Group()
   bell.name=k>0?'EX-01 / 左喷口':'EX-01 / 右喷口'
   bell.position.set(k*3.32,-.4,-7.06)
@@ -55,7 +31,6 @@ export function jets(craft,box){
   bells.push({jet,hot,vanes})
  }
  return (s,heat)=>{
-  ports.forEach(update=>update(s))
   bells.forEach(({jet,hot,vanes},i)=>{
    const f=s.output[i]
    hot.material.color.setRGB(.015+.16*heat,.04+.68*heat+f,.05+.94*heat)
