@@ -1,0 +1,36 @@
+# 数字宇宙 · 资产总目录
+
+2026-12-18　｜　奥林匹斯号 V0.12.1　｜　[开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
+
+新会话先读本页和开发记录。按模块打开源码，避免一次读取合并后的 HTML、GLB 和所有历史档案。目录编号用于检索，模型和游戏内仍沿用原有编号。
+
+## 独立作品与工具
+
+| 编号 | 资产与基线 | 源码与复用范围 | 成果 |
+|---|---|---|---|
+| YL-001 | 游鳞 · 已发布 | [生成器、材质、骨骼、分镜及配乐](../../projects/youlin/README.md) | [网页、GLB、Blender、正片和音轨](../../assets/youlin) |
+| AST-001 | 星渊号 · V1.1 技术验证原型 | [分层建模与启动交互](../../projects/astra) | [Astra.html 与演示](../../assets/astra) |
+| HEP-001 | 赫菲斯托斯工坊 · V2.0 龙骨 | [工作台、共享船体、K1 方案导入导出](../../projects/astra/workbench/README.md) | [Keel.html](../../assets/astra/Keel.html) |
+| OLY-001 | 奥林匹斯号 · V0.12.1 在建 | [总装、舱内行走、重力环和系统](../../projects/astra/olympus) | [离线体验、静态 GLB 与截图](../../assets/olympus) |
+| MYR-001 | 工蚁 MYR-01 · 设计提案 | 预定独立底盘、机械臂、货物接口 | 尚无模型或交互 |
+
+## 奥林匹斯号可复用组件
+
+下表各项随 OLY-001 发布，共用 [Three.js 工程](../../projects/astra/package.json) 与 [构建脚本](../../projects/astra/build-olympus.mjs)。目前没有分别导出独立模型。动态交互需要网页代码。
+
+| 编号 | 组件 | 源码入口与依赖 |
+|---|---|---|
+| EX-001 | 信使号 EX-01，六座、折叠翼、起降 | [dock](../../projects/astra/olympus/dock.js) 集成 cabin、airframe、sortie、attitude、pulse、terrain、surface |
+| EVA-001 | 六人装备柜与托盘 | [kits](../../projects/astra/olympus/kits.js) 使用座位表，equipment 建柜，supply 处理检视 |
+| DR-001 | I–01 采样无人机 | [belly](../../projects/astra/olympus/belly.js) 与 manipulator、transferBay、ice 协作 |
+| DR-002 | I–02 测绘机 | [belly](../../projects/astra/olympus/belly.js) 共用托架和出动时序 |
+| DR-003 | I–03 照明机 | [belly](../../projects/astra/olympus/belly.js) 共用托架，提供作业照明 |
+| LOG-001 | D01 低温仓与接收支线 | [freight](../../projects/astra/olympus/freight.js) 管理货运车、气闸和仓储，supply 提供监视视角 |
+| RES-001 | 水冰库存与循环 | [water](../../projects/astra/olympus/water.js) 负责质量守恒，stores 在收货结束后入账，依赖 K1 |
+| RING-001 | 双环、同步接驳与通行 | [rotation](../../projects/astra/olympus/rotation.js)、transfer、radial、loop，R02 货运接驳尚未实现 |
+
+## 文件索引
+
+- [发布文件 SHA-256](../../SHA256SUMS) 按路径列出全部 44 个现有发布文件。新增、替换或移除发布文件时同步更新。
+- [源码许可](../../LICENSE) 与 [素材授权](../../LICENSE-ASSETS.md) 分开管理。保留第三方许可。
+- 云盘按 00 工程档案、01 工坊、02 星渊号、03 奥林匹斯号、04 通用资产、05 材质、06 概念图、07 影片、08 历史版本归档。个人云盘链接和核对明细仅放在私人归档中。
