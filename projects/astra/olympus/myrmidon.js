@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {ballDrive,roll} from './ballDrive.js'
+import {ballDrive,roll,disturb} from './ballDrive.js'
 import {ease} from './terrain.js'
 
 // D01 metres. The trolley stops at 18, the receiving cradle is at 16.5.
@@ -142,19 +142,25 @@ export function myrmidon(){
   }
   if(ball)root.remove(ball.root)
   root.remove(base);root.add(useBall?ball.root:base)
-  core.position.y=useBall ? .308:.201
+  core.position.set(0,useBall ? .308:.201,0)
   core.rotation.set(0,0,0)
   pose(handling(cycle))
  }
- function exhibit(useBall,t,moving,split){
+ function exhibit(useBall,t,moving,split,pushTime=0){
   const q=roll(moving?t:0)
   core.position.y=(useBall ? .308:.201)+.158*split
   core.rotation.set(useBall?q.lean.z:0,0,useBall?-q.lean.x:0)
-  if(useBall)ball.pose(q)
+  if(useBall){
+   if(!moving)disturb(q,pushTime)
+   ball.pose(q)
+   core.rotation.set(q.lean.z,0,-q.lean.x)
+   core.position.set(0,.188,0).applyQuaternion(core.quaternion)
+   core.position.y+=.12+.158*split
+  }
   const scan=Math.sin(1.53*t)
   head.rotation.set(.05*Math.sin(2*t),moving ? .45*Math.sin(t*1.25):.24*scan,.09*scan)
   eyes.forEach(eye=>eye.scale.y=1-.91*Math.exp(-Math.pow(((t%3.75)-2.85)/.075,2)))
-  lamps.forEach(l=>l.material.color.setHex(moving&&q.foot<1?ice:idle))
+  lamps.forEach(l=>l.material.color.setHex(moving||q.lean.length()>.005?ice:idle))
   return q
  }
  function pose(q){

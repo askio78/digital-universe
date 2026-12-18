@@ -7,19 +7,29 @@ const count=name=>root.getObjectsByProperty('name',name).length
 assert.ok(core)
 bot.configure(true)
 assert.equal(count('磁吸轮'),0)
-assert.equal(count('防滑垫'),3)
-const pad=root.getObjectByName('防滑垫')
+for(const part of ['防滑垫','伸缩杆','外展支脚'])assert.equal(count(part),0)
+const frame=root.getObjectByName('IMU / 陀螺仪与球轮驱动座')
+assert.ok(frame)
+let peak=0,reverse=false
+for(let i=0;i<=960;i++){
+ const q=bot.exhibit(true,0,false,0,i/240)
+ peak=Math.max(peak,Math.abs(q.lean.z))
+ if(i>120&&q.lean.z>0)reverse=true
+ assert.ok(q.offset.length()<.14)
+ assert.ok(Math.abs(q.spin.angleTo(roll(0).spin)-Math.abs(q.offset.z)/.12)<1e-6)
+ assert.equal(core.rotation.x,frame.rotation.x)
+ assert.ok(Math.abs(core.position.z-.188*Math.sin(q.lean.z))<1e-8)
+ if(i>=480)assert.ok(q.offset.length()<.01&&Math.abs(q.lean.z)<.01)
+}
+assert.ok(peak>.09&&peak<.16&&reverse)
+assert.equal(core.rotation.x,0)
 let last=roll(0)
-assert.equal(last.foot,1)
 for(let i=1;i<=780;i++){
  const q=bot.exhibit(true,i/60,true,0)
  const travel=q.offset.distanceTo(last.offset)
- if(travel>0)assert.equal(q.foot,0)
  assert.ok(Math.abs(last.spin.angleTo(q.spin)-travel/.12)<1e-6)
- assert.ok(pad.position.y>=0)
  last=q
 }
-assert.equal(last.foot,1)
 assert.ok(last.offset.length()<1e-9)
 assert.deepEqual(roll(3),bot.exhibit(true,3,true,0))
 bot.exhibit(true,0,false,1)

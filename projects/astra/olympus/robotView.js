@@ -25,9 +25,9 @@ export function robotView(scene,depot,bay){
  depot.bot.root.traverse(o=>o.layers.enable(7))
  scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(7))
  let play=false,run=false,time=0,yaw=.65,el=.31,dist=1.13,drag
- let ball=false,idleTime=0,apart=false,gap=0
+ let pushTime=4,ball=false,idleTime=0,apart=false,gap=0
  function split(on){
-  apart=on
+  apart=on;pushTime=4
   $('coupling').textContent=on?'合上接口':'拆开接口'
  }
  function setBase(on){
@@ -38,11 +38,13 @@ export function robotView(scene,depot,bay){
   slider.setAttribute('aria-label',ball?'滚动进度':'搬运进度')
   state(false)
  }
+ $('nudge').onclick=()=>{if(ball&&!run&&!apart&&gap===0&&pushTime>=2)pushTime=0}
  $('wheelBase').onclick=()=>setBase(false)
  $('ballBase').onclick=()=>setBase(true)
  $('coupling').onclick=()=>{if(!run)split(!apart)}
  function state(on){
-  play=on
+  play=on;pushTime=4
+  $('nudge').hidden=!ball||run
   $('freeze').disabled=!run
   $('freeze').textContent=play?'暂停':time===cycle?'重播':'继续'
   $('coupling').disabled=run
@@ -90,6 +92,8 @@ export function robotView(scene,depot,bay){
   if(play){time=Math.min(cycle,time+dt);slider.value=time;if(time>=cycle)state(false)}
   const freight=run&&!ball
   idleTime+=dt
+  pushTime=Math.min(4,pushTime+dt)
+  $('nudge').disabled=apart||gap>0||pushTime<2
   gap=T.MathUtils.clamp(gap+(apart?1:-1)*dt*2.5,0,1)
   const q=route(freight?arrival+time:0)
   depot.move(q)
@@ -99,7 +103,7 @@ export function robotView(scene,depot,bay){
   if(freight){target.x-=.235;target.y+=.085}
   let motion
   if(!freight){
-   motion=depot.bot.exhibit(ball,run?time:idleTime,run,gap)
+   motion=depot.bot.exhibit(ball,run?time:idleTime,run,gap,pushTime)
    const offset=motion.offset.applyQuaternion(depot.bot.root.quaternion)
    depot.bot.root.position.add(offset)
    shadow.position.set(offset.x,.002,offset.z)
@@ -112,7 +116,7 @@ export function robotView(scene,depot,bay){
   cam.position.set(Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el)).multiplyScalar(radius).add(target)
   if(freight)cam.position.y=Math.max(cam.position.y,-5.04)
   cam.lookAt(target)
-  if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':'室内移动　·　三点驻停')]
+  if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':pushTime<2?'球轮纠偏　·　自动回正':'陀螺仪　·　平衡驻停')]
   if(apart)return ['MYR–01　/　W01 四轮','CORE–01　·　腰部快锁 · 分离检视']
   return [run?'MYR–01　/　'+q.robot.stage:'MYR–01　/　工蚁',
    run?'模拟载荷 20 kg　·　不计入库存　·　'+time.toFixed(1)+' / 13 s':'高 0.61 m　·　拖动环视，滚轮缩放　·　滑动时间条检查动作']
