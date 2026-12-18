@@ -10,6 +10,7 @@ export function cargoView(scene){
  const screen=$('cargoView'),slider=$('loadTime')
  let cell,active=false,playing=false,accepted=false,time=0,zoom=1,yaw=.24,pitch=.31,drag,detail=false
  let qc=false,elapsed=0,decision='',sample=samples[0]
+ const outgoing=()=>elapsed===complete&&decision==='refine'
  const ready=()=>elapsed===sorted&&decision==='release'
  let last='',queue=[],mode='',cycle=0,totals=[0,0],focus=0
  const status=()=>check(elapsed,sample,decision,queue.length)
@@ -41,7 +42,8 @@ export function cargoView(scene){
   if(time!==finish&&time!==0)return
   const route=$('qcNext').dataset.route
   delete $('qcNext').dataset.route
-  startQC(samples[route==='#ore'?1:route==='#isolate'?2:0])
+  startQC(samples[route==='#ore'||route==='#oreRun'?1:route==='#isolate'?2:0])
+  if(route==='#waterRun'||route==='#oreRun'){elapsed=complete;decision='refine';controls()}
   if(route==='#ore'||route==='#ice'){
    elapsed=sorted;decision='release';controls()
   }
@@ -68,7 +70,7 @@ export function cargoView(scene){
    $('qcProcess').hidden=!count()||!!mode||playing||(elapsed!==0&&!pending&&elapsed!==q.limit)
    $('qcRelease').disabled=!q.result.lane
    $('loadPlay').disabled=pending||!!mode
-   $('loadPlay').textContent=mode?'处理中':pending?'等待处置':playing?'暂停':ready()?(q.result.lane<0?'融冰净化':'选矿压制'):elapsed===q.limit?'下一箱':elapsed?'继续':'开始检疫'
+   $('loadPlay').textContent=mode?'处理中':pending?'等待处置':playing?'暂停':outgoing()?'派遣工蚁':ready()?(q.result.lane<0?'融冰净化':'选矿压制'):elapsed===q.limit?'下一箱':elapsed?'继续':'开始检疫'
    slider.max=q.limit;slider.value=elapsed
    for(const [i,b] of [...$('qcSamples').children].entries()){
     b.classList.toggle('on',samples[i]===sample)
@@ -97,7 +99,8 @@ export function cargoView(scene){
  }
  $('loadPlay').onclick=()=>{
   if(qc){
-   if(ready()){decision='refine';detail=false;cycle=0}
+   if(outgoing()){decision='dispatch';detail=false;cycle=0}
+   else if(ready()){decision='refine';detail=false;cycle=0}
    else if(elapsed===status().limit)startQC(sample)
    cycle=0;playing=!playing;controls();return
   }
@@ -110,6 +113,7 @@ export function cargoView(scene){
  slider.oninput=()=>{
   if(qc){
    elapsed=+slider.value
+   if(elapsed<=complete&&decision==='dispatch')decision='refine'
    if(elapsed<=sorted&&decision==='refine')decision='release'
    if(elapsed<=review)decision=''
   }else time=+slider.value
@@ -164,15 +168,22 @@ export function cargoView(scene){
   const target=detail?q.crate.clone():qc?new T.Vector3(0,.47,-2.5):new T.Vector3(-.31,.49,-.54)
   const side=qc?Math.max(q.qc.cPan,focus):0
   const mill=qc?q.qc.mill:null,track=(mill?.camera||0)*(1-focus)
-  const distance=zoom*(detail?1.7:qc?2.69+.46*(qc?q.qc.pan-track:0)+side*1.08-focus*.69:3.24)*Math.max(1,.87*innerHeight/innerWidth)
+  const d=mill?.delivery,follow=(d?.view||0)*(1-focus)
+  const distance=zoom*(detail?1.7:qc?2.69+follow*(.08+.64*(d?.overview||0))+.46*(qc?q.qc.pan-track:0)+side*1.08-focus*.69:3.24)*Math.max(1,.87*innerHeight/innerWidth)
   const pan=qc?q.qc.pan*(1-focus):0
-  const a=yaw-2.30*pan+.9*side,b=Math.min(1.49,pitch+.56*pan-.65*track+.21*track*(1-(mill?.travel||0))+.04*side)
+  const a=yaw-2.30*pan-(2.23+.49*(d?.overview||0))*follow*(mill?.lane||0)+.9*side,b=Math.min(1.49,pitch+(.34+.11*(d?.overview||0))*follow+.56*pan-.65*track+.21*track*(1-(mill?.travel||0))+.04*side)
   if(qc&&!detail){
    target.x-=1.28*side+focus*.91
    target.z-=1.04*pan+1.08*track
    target.x+=mill.lane*1.044*track
    target.y+=.26*track
    target.addScaledVector(new T.Vector3(Math.cos(a),0,-Math.sin(a)),.21)
+  }
+  if(follow){
+   const job=d.jobs[d.index]
+   const aim=new T.Vector3(detail?d.robot:d.cameraX,.49,detail?job.z:-6.07)
+   if(!detail)aim.addScaledVector(new T.Vector3(Math.cos(a),0,-Math.sin(a)),.39)
+   target.lerp(aim,follow)
   }
   cam.layers.set(8)
   cam.position.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(distance).add(target)
@@ -195,8 +206,16 @@ export function cargoView(scene){
      (done?'产出':'预计')+(ice?'净水 ':'精矿 ')+(mill.product/10)+' kg　残料 '+mill.residue/10+' kg',
      done?'空箱 4 kg · 产物待转运':ready()?'点击上方加工按钮启动设备':'加工进度　'+Math.round((elapsed-sorted)*10)+'%')
    }
+   if(!mode&&decision==='dispatch'){
+    const names=[mill.lane<0?'净水罐':'精矿锭','残料匣','空箱']
+    const mass=[mill.product/10,mill.residue/10,4]
+    report.splice(0,5,'W02 工蚁　·　'+s.phase,...names.map((name,i)=>
+     name+'　'+mass[i]+' kg　'+(d.jobs[i].received?'已签收':i===d.index?'交接中':'等候')),
+     'D01 交接区　·　尚未入库')
+   }
    $('qcReport').textContent=report.join('\n')
    $('qcReport').style.borderColor=elapsed>=5.8&&!sample.seal||decision==='hold'?'#ff804b':'#57cbe8'
+   if(!mode&&decision==='dispatch')return ['W02　/　'+s.phase,'D01 交接区　·　演练不计入库存']
    return ['C01　/　'+s.phase,(mill.fill===1?'空箱 4 kg':'净载 16 kg')+'　·　演练不计入库存']
   }
   const waiting=time===gate&&!accepted

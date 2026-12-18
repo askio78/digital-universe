@@ -1,3 +1,4 @@
+import {dispatchDeck} from './dispatch.js'
 import {refineries} from './refining.js'
 import {isolation} from './isolation.js'
 import {quarantine,check,samples} from "./quarantine.js"
@@ -139,6 +140,7 @@ export function cargoCell(){
  })
  const bot=myrmidon();root.add(bot.root);bot.root.rotation.y=-Math.PI/2
  const scan=quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan})
+ const deliver=dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan,orange})
  const refine=refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,orange})
  const route=isolation({root,box,node,label,metal,grey,ink,white,orange,cyan,carrier,crate})
  const empty=node(crate,'空箱')
@@ -157,8 +159,11 @@ export function cargoCell(){
   crate.userData.physics=empty.visible?tare:standard
   refine(state.mill)
   scan(state);if(t>=finish)q.qc=state
-  carrier.position.set(state.x,0,state.z)
-  if(t>=finish)q.crate.set(state.x,.57,state.z)
+  const d=state.mill.delivery,job=d.jobs[2]
+  deliver(state.mill.lane,d)
+  carrier.position.set(state.x,0,state.z-1.22*d.tray)
+  crate.rotation.y=carrier.rotation.y=Math.PI/2*d.turn
+  if(t>=finish)q.crate.set(d.turn===1?job.x:state.x,job.y,carrier.position.z-job.arm.inset)
   crate.position.copy(q.crate)
   bot.root.position.set(.62,0,-1.5*q.robot.travel);bot.pose(q.robot)
   lamps.forEach((l,i)=>l.material=mats.get(t<[1.5,5.9,finish][i]?grey:cyan))

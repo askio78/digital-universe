@@ -1,3 +1,4 @@
+import {output,dispatch} from './dispatch.js'
 import * as T from 'three'
 import {ease} from './terrain.js'
 
@@ -7,7 +8,7 @@ export function refining(t,lane,sample){
  const ramp=(a,b)=>lane?ease((t-a)/(b-a)):0
  const product=lane?Math.round(160*(ice?sample.ice:sample.metal)/100):0
  const phase=t<16?'托盘进站':t<17?'密闭接料':t<20?(ice?'融冰过滤':'对辊破碎'):t<22.5?(ice?'净水收集':'精矿压制'):t<complete?'接口复位':'加工完成 · 空箱待回收'
- return {lane,phase,product,residue:lane?160-product:0,travel:ramp(14,16),
+ return {time:t,delivery:dispatch(t,lane),lane,phase,product,residue:lane?160-product:0,travel:ramp(14,16),
   dock:ramp(16,17)-ramp(22.5,23.8),flow:ramp(17,21),fill:ramp(18,22.5),
   ram:ramp(20,21.1)-ramp(21.3,22),compact:ramp(20,21.1),eject:ramp(22,23.6),camera:ramp(11.7,14.4)}
 }
@@ -48,7 +49,7 @@ export function refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,o
   box(unit,grey,0,.655,-.24,.58,.978,.11)
   const bin=node(unit,"残料匣");box(bin,orange,-d*.235,.1,0,.144,.13,.28)
   label(bin,'RES',-d*.235,.104,.144,.125,.045)
-  let run
+  let run,block
   if(ice){
    const tank=disc(unit,grey,0,.68,0,.238,.86);tank.material=glass
    const water=disc(unit,0x168dcd,0,.28,0,.217,.8)
@@ -61,7 +62,7 @@ export function refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,o
    }
    label(unit,'H2O',0,.12,.345,.22,.074)
    run=p=>{
-    const h=.8*p.fill*p.product/160
+    const h=.8*p.fill*p.product/160*(1-p.delivery.fill)
     water.visible=level.visible=h>0
     water.scale.y=Math.max(.001,h/.8);water.position.y=.3+h/2;level.position.y=.3+h
    }
@@ -85,8 +86,8 @@ export function refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,o
    box(press,grey,0,.652,0,.447,.08,.375)
    const piston=box(press,metal,0,.732,0,.188,.11,.175)
    box(unit,grey,0,.232,.231,.462,.034,.94)
-   const block=node(unit,'精矿锭')
-   box(block,0xb5a283,0,.108,0,.382,.216,.316,.02)
+   block=node(unit,'精矿锭')
+   box(block,0xb5a283,0,.108,0,.366,.216,.316,.02)
    for(const j of [-1,1])box(block,ink,j*.117,.109,0,.027,.221,.321)
    label(unit,'ORE',0,.12,.345,.226,.076)
    run=p=>{
@@ -98,12 +99,14 @@ export function refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,o
     block.scale.y=Math.max(.001,Math.min(1,p.fill*2.5)*(1+.42*(1-p.compact)))
    }
   }
+  const load=output({unit,node,box,disc,label,metal,ink,grey,white,cyan,orange,k,bin,block,glass})
   return p=>{
    head.position.y=-.127*p.dock
    dots.forEach((m,i)=>m.visible=p.flow>0&&p.flow<1&&(i-Math.floor(p.flow*24))%3===0)
    bin.position.z=.21+.103*p.eject
    run(p)
+   load(p,p.delivery)
   }
  })
- return p=>machines.forEach((run,i)=>run(p.lane===2*i-1?p:refining(0,0)))
+ return p=>machines.forEach((run,i)=>run(p.lane===2*i-1?p:refining(0,2*i-1,{ice:0,metal:0})))
 }
