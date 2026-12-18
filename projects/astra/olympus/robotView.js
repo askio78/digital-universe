@@ -16,7 +16,7 @@ export function robotView(scene,depot,bay){
  plate(.472,-.006,.012,0x344658)
  for(let i=0;i<60;i++){
   const a=i*Math.PI/30
-  const line=new T.Mesh(new T.BoxGeometry(.004,.002,i%5?.018:.039),new T.MeshBasicMaterial({color:i%5?0x7b94a7:0xf6b070}))
+  const line=new T.Mesh(new T.BoxGeometry(.004,.002,i%5 ? .018:.039),new T.MeshBasicMaterial({color:i%5?0x7b94a7:0xf6b070}))
   line.rotation.y=a;line.position.set(.435*Math.sin(a),.001,.435*Math.cos(a));display.add(line)
  }
  const shadow=new T.Mesh(new T.CircleGeometry(.22,40),new T.MeshBasicMaterial({color:0x0c1822,opacity:.55,transparent:true}))
@@ -25,14 +25,32 @@ export function robotView(scene,depot,bay){
  depot.bot.root.traverse(o=>o.layers.enable(7))
  scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(7))
  let play=false,run=false,time=0,yaw=.65,el=.31,dist=1.13,drag
+ let ball=false,idleTime=0,apart=false,gap=0
+ function split(on){
+  apart=on
+  $('coupling').textContent=on?'合上接口':'拆开接口'
+ }
+ function setBase(on){
+  ball=on;run=false;time=gap=idleTime=0;slider.value=0;split(false)
+  depot.bot.configure(on)
+  $('wheelBase').classList.toggle('on',!ball)
+  $('ballBase').classList.toggle('on',ball)
+  slider.setAttribute('aria-label',ball?'滚动进度':'搬运进度')
+  state(false)
+ }
+ $('wheelBase').onclick=()=>setBase(false)
+ $('ballBase').onclick=()=>setBase(true)
+ $('coupling').onclick=()=>{if(!run)split(!apart)}
  function state(on){
   play=on
   $('freeze').disabled=!run
   $('freeze').textContent=play?'暂停':time===cycle?'重播':'继续'
-  $('practice').textContent=run?'模型检视':'搬运演练'
+  $('coupling').disabled=run
+  if(run)split(false)
+  $('practice').textContent=run?'模型检视':ball?'移动演练':'搬运演练'
  }
  function reset(active){
-  run=false;time=0;slider.value=0;drag=null
+  setBase(false);drag=null;shadow.position.x=shadow.position.z=0
   screen.classList.toggle('ant',active)
   $('antPanel').hidden=!active
   state(false)
@@ -65,23 +83,37 @@ export function robotView(scene,depot,bay){
    const data=await new GLTFExporter().parseAsync(copy,{binary:true})
    const a=document.createElement('a')
    a.href=URL.createObjectURL(new Blob([data],{type:'model/gltf-binary'}))
-   a.download='MYR-01.glb';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+   a.download=ball?'MYR-01-B01.glb':'MYR-01.glb';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
   }catch{b.textContent='导出失败 · 重试'}finally{b.disabled=false}
  }
  function draw(cam,dt){
   if(play){time=Math.min(cycle,time+dt);slider.value=time;if(time>=cycle)state(false)}
-  const q=route(run?arrival+time:0)
+  const freight=run&&!ball
+  idleTime+=dt
+  gap=T.MathUtils.clamp(gap+(apart?1:-1)*dt*2.5,0,1)
+  const q=route(freight?arrival+time:0)
   depot.move(q)
-  if(run)bay.capsule.position.set(q.sample.x,q.sample.y,q.sample.z-46)
+  if(freight)bay.capsule.position.set(q.sample.x,q.sample.y,q.sample.z-46)
   const target=new T.Vector3(DOCK+.62,-5.31,q.robot.z)
   display.position.set(DOCK+.62,-5.61,q.robot.z)
-  if(run){target.x-=.235;target.y+=.085}
-  const a=run?yaw-.44:yaw-Math.PI/2
-  cam.layers.set(run?6:7)
-  const radius=dist*(run?1.57:1)
+  if(freight){target.x-=.235;target.y+=.085}
+  let motion
+  if(!freight){
+   motion=depot.bot.exhibit(ball,run?time:idleTime,run,gap)
+   const offset=motion.offset.applyQuaternion(depot.bot.root.quaternion)
+   depot.bot.root.position.add(offset)
+   shadow.position.set(offset.x,.002,offset.z)
+   shadow.scale.setScalar(ball ? .63:1)
+   target.y+=(ball ? .052:0)+gap*.079
+  }
+  const a=freight?yaw-.44:yaw-Math.PI/2
+  cam.layers.set(freight?6:7)
+  const radius=dist*(freight?1.57:1+gap*.23+(ball ? .15:0)+(run ? .19:0))
   cam.position.set(Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el)).multiplyScalar(radius).add(target)
-  if(run)cam.position.y=Math.max(cam.position.y,-5.04)
+  if(freight)cam.position.y=Math.max(cam.position.y,-5.04)
   cam.lookAt(target)
+  if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':'室内移动　·　三点驻停')]
+  if(apart)return ['MYR–01　/　W01 四轮','CORE–01　·　腰部快锁 · 分离检视']
   return [run?'MYR–01　/　'+q.robot.stage:'MYR–01　/　工蚁',
    run?'模拟载荷 20 kg　·　不计入库存　·　'+time.toFixed(1)+' / 13 s':'高 0.61 m　·　拖动环视，滚轮缩放　·　滑动时间条检查动作']
  }

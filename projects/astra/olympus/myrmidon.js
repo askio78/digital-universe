@@ -1,6 +1,7 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
+import {ballDrive,roll} from './ballDrive.js'
 import {ease} from './terrain.js'
 
 // D01 metres. The trolley stops at 18, the receiving cradle is at 16.5.
@@ -29,14 +30,19 @@ export function myrmidon(){
  }
  function mesh(g,key,geo,c,x,y,z){
   if(!geos.has(key))geos.set(key,geo())
-  if(!mats.has(c))mats.set(c,c===ice?new T.MeshBasicMaterial({color:ice}):new T.MeshStandardMaterial({color:c,metalness:c===chrome?.74:.28,roughness:c===black?.3:.51}))
+  if(!mats.has(c))mats.set(c,c===ice?new T.MeshBasicMaterial({color:ice}):new T.MeshStandardMaterial({color:c,metalness:c===chrome ? .74:.28,roughness:c===black ? .3:.51}))
   const m=new T.Mesh(geos.get(key),mats.get(c));m.position.set(x,y,z);g.add(m);return m
  }
  const box=(g,c,x,y,z,w,h,d,r=.004)=>mesh(g,[w,h,d,r].join(),()=>r?new RoundedBoxGeometry(w,h,d,r>.008?2:1,r):new T.BoxGeometry(w,h,d),c,x,y,z)
  function disc(g,c,x,y,z,r,d){
   return mesh(g,'d'+r+','+d,()=>new T.CylinderGeometry(r,r,d,24).rotateX(Math.PI/2),c,x,y,z)
  }
- const base=group(root,'磁吸底盘',0,0,0),wheels=[]
+ const core=group(root,'CORE-01 / 通用上身',0,.201,0)
+ const carrier=group(core,'核心框架',0,-.201,0)
+ const collar=group(core,'腰部快锁',0,0,0)
+ disc(collar,metal,0,.007,0,.104,.014).rotation.x=Math.PI/2
+ for(const k of [-1,1])box(collar,orange,k*.092,.014,.052,.026,.025,.033)
+ const base=group(root,'W01 / 磁吸底盘',0,0,0),wheels=[]
  box(base,dark,0,.109,0,.356,.095,.235,.026)
  box(base,orange,0,.156,0,.33,.021,.209,.009)
  box(base,white,0,.181,0,.319,.041,.206,.013)
@@ -50,8 +56,8 @@ export function myrmidon(){
    if(n%3===0)disc(wheel,chrome,.035*Math.cos(a),.035*Math.sin(a),j*.043,.004,.006)
   }
  }
- const body=group(root,'主机 / 快换电池',0,.291,0)
- box(body,metal,0,-.085,0,.194,.093,.142)
+ const body=group(carrier,'主机 / 快换电池',0,.291,0)
+ box(body,metal,0,-.066,0,.178,.047,.114)
  box(body,white,0,0,0,.273,.175,.19,.026)
  box(body,orange,0,.068,.003,.269,.034,.191,.01)
  box(body,dark,0,0,-.111,.21,.144,.067,.014)
@@ -63,24 +69,25 @@ export function myrmidon(){
  for(const [i,pattern] of ['101111101101101','101101010010010','110101110101101','111101101101111','010110010010111'].entries())
   for(let n=0;n<15;n++)if(pattern[n]==='1')box(badge,white,(i-2)*.026+n%3*.005,-Math.floor(n/3)*.005,0,.005,.005,.002,0)
  box(body,chrome,0,.1,0,.112,.076,.095)
- const head=group(root,'双目传感器',0,.493,.009)
+ const head=group(carrier,'双目传感器',0,.493,.009)
  box(head,white,0,0,0,.325,.177,.219,.043)
  box(head,dark,0,.004,.06,.318,.139,.129,.037)
  box(head,black,0,.005,.106,.28,.117,.062,.028)
  box(head,orange,0,.091,-.018,.123,.009,.124)
- const lamps=[],arms=[]
+ const lamps=[],arms=[],eyes=[]
  for(const k of [-1,1]){
   const x=k*.074
   disc(head,metal,x,.009,.136,.043,.012)
   disc(head,dark,x,.009,.144,.037,.01)
-  disc(head,ice,x,.009,.151,.029,.006)
-  disc(head,black,x,.009,.155,.021,.006)
-  disc(head,ice,x-.006,.016,.159,.006,.004)
+  const lens=group(head,'光圈',x,.009,.151);eyes.push(lens)
+  disc(lens,ice,0,0,0,.029,.006)
+  disc(lens,black,0,0,.004,.021,.006)
+  disc(lens,ice,-.006,.007,.008,.006,.004)
   for(const [c,r,a] of [[metal,.059,.161],[orange,.048,.17],[dark,.03,.179]])disc(head,c,k*a,0,-.017,r,.018).rotation.y=Math.PI/2
   box(head,dark,k*.119,.091,-.048,.023,.032,.035)
   const lamp=box(head,ice,k*.119,.11,-.048,.017,.01,.018)
   lamp.material=lamp.material.clone();lamps.push(lamp)
-  const arm=group(root,k>0?'右伸缩臂':'左伸缩臂',0,0,0)
+  const arm=group(carrier,k>0?'右伸缩臂':'左伸缩臂',0,0,0)
   const joint=group(arm,'肘轴',0,0,0),hand=group(arm,'夹爪',0,0,0)
   const shoulder=V(k*.169,.318,.004)
   for(const [c,r,w] of [[dark,.058,.082],[orange,.045,.091],[chrome,.029,.098]]){
@@ -127,7 +134,31 @@ export function myrmidon(){
    g.remove(...items);g.add(new T.Mesh(geo,mat))
   }
  }
+ let ball=null
+ function configure(useBall){
+  if(useBall&&!ball){
+   ball=ballDrive({group,box,mesh,white,orange,metal,dark,black,chrome,ice})
+   ball.root.traverse(o=>o.layers.enable(7))
+  }
+  if(ball)root.remove(ball.root)
+  root.remove(base);root.add(useBall?ball.root:base)
+  core.position.y=useBall ? .308:.201
+  core.rotation.set(0,0,0)
+  pose(handling(cycle))
+ }
+ function exhibit(useBall,t,moving,split){
+  const q=roll(moving?t:0)
+  core.position.y=(useBall ? .308:.201)+.158*split
+  core.rotation.set(useBall?q.lean.z:0,0,useBall?-q.lean.x:0)
+  if(useBall)ball.pose(q)
+  const scan=Math.sin(1.53*t)
+  head.rotation.set(.05*Math.sin(2*t),moving ? .45*Math.sin(t*1.25):.24*scan,.09*scan)
+  eyes.forEach(eye=>eye.scale.y=1-.91*Math.exp(-Math.pow(((t%3.75)-2.85)/.075,2)))
+  lamps.forEach(l=>l.material.color.setHex(moving&&q.foot<1?ice:idle))
+  return q
+ }
  function pose(q){
+  head.rotation.z=0;eyes.forEach(eye=>eye.scale.y=1)
   lamps.forEach(l=>l.material.color.setHex(q.carrying?busy:q.dock===1?idle:ice))
   head.rotation.y=q.scan*(.36*(1-q.reach)-.1*q.travel)
   head.rotation.x=.09*q.scan-.19*q.reach
@@ -135,5 +166,5 @@ export function myrmidon(){
   arms.forEach(update=>update(q))
  }
  pose(handling(cycle))
- return {root,pose}
+ return {root,pose,configure,exhibit}
 }

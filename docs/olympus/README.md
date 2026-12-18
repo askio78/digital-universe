@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.22　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.23　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,14 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.13.1 工蚁 · 通用上身与可换底盘
+
+[进入球轮检视台](https://askio78.github.io/digital-universe/assets/olympus/?v=0131#ball) · [B01 静态模型](../../assets/olympus/MYR-01-B01.glb) · [腰部接口](../../assets/olympus/waist.jpg)
+
+![工蚁球轮版](../../assets/olympus/ball.jpg)
+
+选择「拆开接口」检查 CORE-01 的腰部快锁。两种底盘共用双目、夹爪和上身。B01 在「移动演练」中收起三枚支脚，沿八字路线滚动，再展开支脚驻停。可以暂停并拖动进度条。姿态由预设轨迹驱动，尚未模拟动态平衡。W01 负责 D01 磁轨搬运，退出检视时恢复四轮配置。
 
 ### V0.13.0 工蚁 MYR-01 · 低温仓接货
 
