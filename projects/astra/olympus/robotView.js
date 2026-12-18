@@ -1,3 +1,4 @@
+import {workshop,slots} from './workshop.js'
 import {moods,expression} from './face.js'
 import {consoleRig} from './biped.js'
 import {course} from './legDrive.js'
@@ -53,7 +54,68 @@ export function robotView(scene,depot,bay){
   if(on)focusFace(false)
   $('coupling').textContent=on?'合上接口':'拆开接口'
  }
+ let rig,installed='W01',next,bench=false,clock=0,rolling=false,detail=false
+ const timeline=$('forgeTime')
+ function controls(){
+  const done=clock===13
+  $('forgeLabel').textContent='当前 '+installed+'　→　目标 '+next
+  $('forgePlay').textContent=done?'确认安装':rolling?'暂停':clock?'继续':'开始换装'
+  $('forgeLeave').textContent=clock?'取消换装':'返回检视'
+  $('forgeView').textContent=detail?'查看全景':'工位特写'
+  for(const [i,b] of [...$('targets').children].entries()){
+   b.disabled=slots[i]===installed||clock>0||rolling
+   b.classList.toggle('on',slots[i]===next)
+  }
+ }
+ slots.forEach((id,i)=>{
+  const button=document.createElement('button')
+  button.textContent=id+' '+['四轮','滚珠','舰外','四足','双足'][i]
+  button.onclick=()=>{next=id;controls()}
+  $('targets').append(button)
+ })
+ function hideBench(){
+  if(rig)rig.root.visible=false
+  depot.bot.root.visible=true
+  bench=rolling=false
+  $('forgePanel').hidden=true
+  $('cargoLabel').textContent='D01　 /　信使号　·　船务监视'
+ }
+ function leave(id){
+  hideBench();$('antPanel').hidden=false;setBase(id)
+ }
+ $('forgeOpen').onclick=()=>{
+  if(!rig){rig=workshop();scene.add(rig.root)}
+  setBase(installed);focusFace(false)
+  next=slots[(slots.indexOf(installed)+1)%slots.length]
+  bench=true;detail=rolling=false;clock=0;timeline.value=0
+  $('antPanel').hidden=true;$('forgePanel').hidden=false
+  display.visible=depot.bot.root.visible=false
+  $('cargoLabel').textContent='K1　 /　工蚁　·　底盘装配'
+  rig.root.visible=true
+  controls()
+ }
+ $('forgeLeave').onclick=()=>leave(installed)
+ $('forgeView').onclick=()=>{detail=!detail;controls()}
+ $('forgePlay').onclick=()=>{
+  if(clock===13){leave(next);return}
+  rolling=!rolling;controls()
+ }
+ timeline.oninput=()=>{rolling=false;clock=+timeline.value;controls()}
+ function forgeDraw(cam,dt){
+  if(rolling){
+   clock=Math.min(13,clock+dt);timeline.value=clock
+   if(clock===13){rolling=false;controls()}
+  }
+  const q=rig.pose(installed,next,clock)
+  const target=new T.Vector3(0,detail ? q.y+.027:.135,detail ? .72:.23)
+  const r=dist*(detail?1.25:2.48),angle=yaw-.18,pitch=Math.min(1.35,detail?el:el+.15)
+  cam.layers.set(7)
+  cam.position.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch)).multiplyScalar(r).add(target)
+  cam.lookAt(target)
+  return ['赫菲斯托斯　/　换装台',(clock?q.phase:'选择目标底盘')+'　·　'+clock.toFixed(1)+' / 13 s']
+ }
  function setBase(id){
+  installed=id
   const on=id==='B01',useJet=id==='T01',useLegs=id==='L04'
   two=id==='L02'
   if(two&&!station){station=consoleRig();scene.add(station.rig)}
@@ -93,6 +155,7 @@ export function robotView(scene,depot,bay){
   $('practice').textContent=run?'模型检视':two?'作业演练':legs?'越障演练':jet?'检修演练':ball?'移动演练':'搬运演练'
  }
  function reset(active){
+  hideBench()
   focusFace(false);$('moods').firstChild.click()
   setBase('W01');drag=null;shadow.position.x=shadow.position.z=0
   screen.classList.toggle('ant',active)
@@ -119,11 +182,13 @@ export function robotView(scene,depot,bay){
   if(!screen.classList.contains('ant'))return
   e.preventDefault();dist=T.MathUtils.clamp(dist*Math.exp(e.deltaY*.001),.78,1.73)
  }
- $('antFile').onclick=async()=>{
-  const b=$('antFile');b.disabled=true
+ $('forgeFile').onclick=()=>download($('forgeFile'),rig.root,'Hephaestus-01.glb')
+ $('antFile').onclick=()=>download($('antFile'),depot.bot.root)
+ async function download(b,source,filename){
+  b.disabled=true
   try{
-   const name=two?'MYR-01-L02.glb':legs?'MYR-01-L04.glb':jet?'MYR-01-T01.glb':ball?'MYR-01-B01.glb':'MYR-01.glb'
-   const copy=depot.bot.root.clone()
+   const name=filename||(two?'MYR-01-L02.glb':legs?'MYR-01-L04.glb':jet?'MYR-01-T01.glb':ball?'MYR-01-B01.glb':'MYR-01.glb')
+   const copy=source.clone()
    copy.rotation.set(0,0,0);copy.position.set(0,0,0)
    const data=await new GLTFExporter().parseAsync(copy,{binary:true})
    const a=document.createElement('a')
@@ -132,6 +197,7 @@ export function robotView(scene,depot,bay){
   }catch{b.textContent='导出失败 · 重试'}finally{b.disabled=false}
  }
  function draw(cam,dt){
+  if(bench)return forgeDraw(cam,dt)
   if(play){time=Math.min(cycle,time+dt);slider.value=time;if(time>=cycle)state(false)}
   const freight=run&&!ball&&!jet&&!legs&&!two
   display.visible=!((legs||two)&&run)
