@@ -1,13 +1,15 @@
+import {haul,keel,origin} from './keel.js'
 import * as T from 'three'
 import {ease} from './terrain.js'
 import {myrmidon,handling} from './myrmidon.js'
 
 export const delivered=55
 const starts=[27,36.5,46],sources=[1.463,1.463,.67],dest=[3.38,2.72,2.06]
-const station=-5.84
+const station=origin
 export function dispatch(t,k){
  const r=(a,b)=>ease((t-a)/(b-a))
  const index=t<33.75?0:t<43.25?1:2
+ const rail=haul(t)
  const jobs=starts.map((start,i)=>{
   const arm=handling(2.8+Math.min(6.75,Math.max(0,t-start)))
   const x=k*T.MathUtils.lerp(sources[i],dest[i],arm.travel)
@@ -19,7 +21,10 @@ export function dispatch(t,k){
  const robot=T.MathUtils.lerp(k*from,x,approach)*(1-r(52.75,55))
  const phase=t>=delivered?'三座签收 · 工蚁归位':t>=52.75?'返回待命':t<starts[index]?['接收成品','残料匣升降对位','空箱推出转向'][index]:arm.stage.replace('样品筒','货物')
  const cameraX=T.MathUtils.lerp(robot*.72+k*.56,k*1.92,r(52.75,55))
- return {jobs,index,robot,cameraX,arm:{...arm,z:15+robot},phase,overview:r(51.7,54.7),view:r(24,26.8),
+ for(const j of jobs.slice(0,2)){
+  j.z-=rail.distance;j.x+=k*rail.shift
+ }
+ return {rail,jobs,index,robot,cameraX,arm:{...arm,z:15+robot},phase,overview:r(51.7,54.7),view:r(24,26.8),
   fill:r(24.8,26.35),nozzle:r(24,24.8)-r(26.35,27),feed:r(24,25.55),
   raise:r(25.55,26.9)-r(32,33.9),slide:r(33.9,35.1),align:r(35.1,35.55),rise:r(35.55,36.45),
   tray:r(43.25,45),turn:r(45,45.9)}
@@ -36,21 +41,23 @@ export function dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan
  const runner=myrmidon()
  runner.root.name='W02 / 出料工蚁'
  deck.add(runner.root)
+ const line=keel({root,node,box,label,ink,metal,grey,cyan,white,orange})
  const lanes=[-1,1].map(k=>{
   for(const j of [-1,1])box(deck,metal,k*.67+j*.15,.003,-5.38,.047,.006,1.38)
   const lights=dest.map((dx,i)=>{
    const g=node(deck,['成品接收座','残料接收座','空箱回收座'][i],new T.Vector3(k*dx,0,station))
-   box(g,ink,0,.043,0,.54,.086,.49)
-   box(g,grey,0,.213,0,.394,.31,.361)
+   if(i===2)box(g,ink,0,.043,0,.54,.086,.49)
+   if(i===2)box(g,grey,0,.213,0,.394,.31,.361)
    box(g,[k<0?cyan:white,orange,metal][i],0,.364,0,.47,.042,.42)
    const top=box(g,metal,0,.397,0,.45,.026,.398)
-   const front=node(g,'读数');front.rotation.y=Math.PI
+   const front=node(g,'读数');front.rotation.y=Math.PI;front.visible=i===2
    label(front,[k<0?'H2O':'ORE','RES','TARE'][i],0,.208,.182,.29,.079)
-   const led=box(g,cyan,0,.137,-.183,.27,.018,.009)
-   return {led,top}
+   const led=box(g,cyan,0,.364,.211,.27,.012,.005)
+   return {led,top,g}
   })
   return d=>{
-   lights.forEach(({led,top},i)=>{
+   lights.forEach(({led,top,g},i)=>{
+    if(i<2)g.position.set(k*dest[i]+k*(d?.rail.shift||0),0,station-(d?.rail.distance||0))
     led.visible=!!d?.jobs[i].received
     const ore=k===1&&i===0
     top.scale.y=ore?5:1
@@ -58,11 +65,13 @@ export function dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan
    })
   }
  })
- return (k,d)=>{
+ const updateDeck=(k,d)=>{
+  line.pose(k,d.rail)
   lanes.forEach((update,i)=>update(k===2*i-1?d:null))
   runner.root.position.set(d.robot,0,station-.62)
   runner.pose(d.arm)
  }
+ return {pose:updateDeck,tick:line.tick}
 }
 
 // Local coordinates of each output module face towards -Z in the ship.

@@ -160,7 +160,7 @@ export function cargoCell(){
   refine(state.mill)
   scan(state);if(t>=finish)q.qc=state
   const d=state.mill.delivery,job=d.jobs[2]
-  deliver(state.mill.lane,d)
+  deliver.pose(state.mill.lane,d)
   carrier.position.set(state.x,0,state.z-1.22*d.tray)
   crate.rotation.y=carrier.rotation.y=Math.PI/2*d.turn
   if(t>=finish)q.crate.set(d.turn===1?job.x:state.x,job.y,carrier.position.z-job.arm.inset)
@@ -171,5 +171,5 @@ export function cargoCell(){
  }
  pose(0)
  root.traverse(o=>o.layers.set(8))
- return {root,pose,tool,crate,bot,hooks}
+ return {root,pose,tick:deliver.tick,tool,crate,bot,hooks}
 }

@@ -1,3 +1,4 @@
+import {berth,unloaded} from './keel.js'
 import {delivered} from './dispatch.js'
 import {refining,complete} from './refining.js'
 import {slots} from './isolation.js'
@@ -20,8 +21,9 @@ export function classify({seal,ice,metal}){
 export function check(t,sample,decision='',count=0){
  if(count>=slots.length&&decision==='hold')decision=''
  const result=classify(sample)
- const release=(decision==='release'||decision==='refine'||decision==='dispatch')&&result.lane!==0
- const limit=decision==='hold'?held:release?(decision==='dispatch'?delivered:decision==='refine'?complete:sorted):review
+ const trunk=decision==='trunk'||decision==='unload'
+ const release=(trunk||decision==='release'||decision==='refine'||decision==='dispatch')&&result.lane!==0
+ const limit=decision==='hold'?held:release?(trunk?(decision==='trunk'?berth:unloaded):decision==='dispatch'?delivered:decision==='refine'?complete:sorted):review
  t=Math.min(limit,Math.max(0,t))
  const ramp=(a,b)=>ease((t-a)/(b-a))
  const entry=ramp(0,.72)-ramp(2.8,3.6)
@@ -38,7 +40,7 @@ export function check(t,sample,decision='',count=0){
  const progress=Math.max(0,Math.min(1,(t-3.8)/4))
  const isolation=hold?ramp(review,9.8)-ramp(16.4,held):0
  const phase=[[.8,'开启入舱门'],[2.8,'货箱进舱'],[3.8,'关闭入舱门'],[5.8,'密封检查'],[7.8,'成分扫描'],[review,'核对分类']].find(([end])=>t<end)?.[1]||
-  (hold?(t<9.8?'锁闭主闸':t<11.6?'升起封套并合盖':t<12.6?'开启 C 线侧闸':t<15.4?'转入隔离位':t<16.4?'关闭侧闸':t<held?'检疫舱复位':'已隔离 · Q01 就绪'):!release?'等待处置':t<9.3?'开启出舱门':t<11.3?'移出检疫舱':t<12.15?'关闭出舱门':t<sorted?'横移分流':decision==='dispatch'&&t>=complete?mill.delivery.phase:decision==='refine'||decision==='dispatch'?mill.phase:'分流完成')
+  (hold?(t<9.8?'锁闭主闸':t<11.6?'升起封套并合盖':t<12.6?'开启 C 线侧闸':t<15.4?'转入隔离位':t<16.4?'关闭侧闸':t<held?'检疫舱复位':'已隔离 · Q01 就绪'):!release?'等待处置':t<9.3?'开启出舱门':t<11.3?'移出检疫舱':t<12.15?'关闭出舱门':t<sorted?'横移分流':trunk&&t>=delivered?mill.delivery.rail.phase:(trunk||decision==='dispatch')&&t>=complete?mill.delivery.phase:trunk||decision==='refine'||decision==='dispatch'?mill.phase:'分流完成')
  return {mill,rise,seal,side,cPan,arrived:travel===1,entry,exit,z,x,beam,progress,isolation,result,phase,limit,release,pan:release?ramp(review,11.6):0}
 }
 

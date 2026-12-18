@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.37　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.38　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.15.0 K01 · 龙骨物流干线
+
+[净水发车](https://askio78.github.io/digital-universe/assets/olympus/?v=0150#keel) · [精矿发车](https://askio78.github.io/digital-universe/assets/olympus/?v=0150#keelOre) · [从工蚁接货开始](https://askio78.github.io/digital-universe/assets/olympus/?v=0150#waterRun)
+
+W02 归位后点击「干线发车」。成品和残料两座随车移动，4 kg 空箱留在 D01。双座磁轨车从 316 m 站出发，运行 115 m 至 431 m 后环固定接驳站。演练采用 2 秒锁定与自检、3 秒加速、12 秒巡航和 3 秒制动。途中可暂停、切换跟随视角和回看。停车后点击「确认接收」，滑台横移 1.76 m，锁销到位后两盘签收。
+
+该场景独立演示固定站与旋转轴承的相对运动。轴承按后环角速度持续反转，独立于货车演练进度。R02 签收仅代表到达固定接收台。实际入环、总仓记账、空车返程和空箱回送仍待接入。
+
+[交接模型](../../assets/olympus/D01-K01.glb) · [运行截图](../../assets/olympus/keel.jpg)。本项目 Three.js 场景导出，沿用资产许可。轨枕和桁架使用 EXT_mesh_gpu_instancing，查看 GLB 需支持此扩展。
 
 ### V0.14.4 D01 · W02 工蚁出料转运
 

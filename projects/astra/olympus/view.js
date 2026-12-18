@@ -849,7 +849,7 @@ if(location.hash==='#face'){$('antVisit').click();$('portrait').click()}
 if(location.hash==='#forge'){$('antVisit').click();$('forgeOpen').click()}
 if(location.hash==='#arms'){$('antVisit').click();$('wave').click()}
 if(location.hash==='#cargo'){$('supplyVisit').click();$('supplyNav').lastElementChild.click()}
-if(['#qc','#isolate','#ice','#ore','#waterRun','#oreRun'].includes(location.hash)){
+if(['#qc','#isolate','#ice','#ore','#waterRun','#oreRun','#keel','#keelOre'].includes(location.hash)){
  $('supplyVisit').click();$('supplyNav').lastElementChild.click()
  $('qcNext').dataset.route=location.hash;$('qcNext').click()
 }

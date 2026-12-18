@@ -87,7 +87,7 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 #supplyTitle{font-size:18px;font-weight:600}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.14.4</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.15.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
@@ -153,6 +153,10 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 <button id="qcNext" hidden style="width:100%;margin-bottom:8px" class="on">进入 Q01 检疫舱</button>
 <div hidden id="qcControls">
 <div class="row" id="qcSamples" style="margin-bottom:8px"></div>
+<div id="railMap" hidden style="margin:10px 0;padding:0 8px;font-size:11px;color:#acd2de">
+<div style="display:flex;justify-content:space-between"><span>D01 · 316 m</span><span id="railMark"></span><span>R02 · 431 m</span></div>
+<div style="background:#3a5362;height:4px;margin-top:7px"><div id="railTrace" style="background:#6ee3ff;height:4px;position:relative"><b style="position:absolute;right:-4px;top:-3px;width:9px;height:10px;background:#ff974d;border-radius:2px"></b></div></div>
+</div>
 <div id="qcReport" style="padding:8px 12px;background:#102332;border-left:3px solid #57cbe8;margin-bottom:10px;font-size:13px;white-space:pre-line"></div>
 <div class="row" style="margin:8px 0" id="qcDecide" hidden><button id="qcRelease" class="on">确认放行</button><button id="qcHold">转入 C 线</button></div>
 <div id="qcProcess" class="row" hidden style="margin-bottom:8px"><button id="qcReuse">回收再加工</button><button id="qcWaste">封存废弃</button></div>
