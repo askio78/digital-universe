@@ -87,7 +87,7 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 #supplyTitle{font-size:18px;font-weight:600}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.14.1</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.14.2</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
@@ -154,7 +154,8 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 <div hidden id="qcControls">
 <div class="row" id="qcSamples" style="margin-bottom:8px"></div>
 <div id="qcReport" style="padding:8px 12px;background:#102332;border-left:3px solid #57cbe8;margin-bottom:10px;font-size:13px;white-space:pre-line"></div>
-<div class="row" style="margin:8px 0" id="qcDecide" hidden><button id="qcRelease" class="on">确认放行</button><button id="qcHold">锁舱隔离</button></div>
+<div class="row" style="margin:8px 0" id="qcDecide" hidden><button id="qcRelease" class="on">确认放行</button><button id="qcHold">转入 C 线</button></div>
+<div id="qcProcess" class="row" hidden style="margin-bottom:8px"><button id="qcReuse">回收再加工</button><button id="qcWaste">封存废弃</button></div>
 <button id="qcBack" style="width:100%;margin-bottom:6px">返回卸货演练</button>
 </div>
 <input id="loadTime" type="range" min="0" max="8" value="0" step=".01" aria-label="货箱交接进度" style="width:100%;accent-color:#fa8c40"></section>

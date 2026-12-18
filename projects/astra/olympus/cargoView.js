@@ -1,3 +1,4 @@
+import {slots,duration,processState,yieldKg} from './isolation.js'
 import {samples,review,check} from './quarantine.js'
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -8,8 +9,21 @@ export function cargoView(scene){
  const screen=$('cargoView'),slider=$('loadTime')
  let cell,active=false,playing=false,accepted=false,time=0,zoom=1,yaw=.24,pitch=.31,drag,detail=false
  let qc=false,elapsed=0,decision='',sample=samples[0]
- const status=()=>check(elapsed,sample,decision)
+ let last='',queue=[],mode='',cycle=0,totals=[0,0],focus=0
+ const status=()=>check(elapsed,sample,decision,queue.length)
+ const arrived=()=>decision==='hold'&&elapsed===status().limit
+ const count=()=>queue.length+Number(arrived())
+ function process(action){
+  if(mode||!count()||playing)return
+  if(arrived())startQC(sample)
+  mode=action;cycle=0;detail=false;controls()
+ }
+ $('qcReuse').onclick=()=>process('reuse')
+ $('qcWaste').onclick=()=>process('waste')
  function startQC(item){
+  if(mode)return
+  cycle=0
+  if(arrived())queue.push(sample)
   sample=item;decision='';elapsed=0;time=finish;qc=true;playing=false;detail=false
   zoom=1;yaw=-.83;pitch=.31
   $('cargoLabel').textContent='D01　/　Q01 检疫与分类试验'
@@ -24,7 +38,7 @@ export function cargoView(scene){
  $('qcNext').onclick=()=>{if(time===finish||time===0)startQC(samples[0])}
  $('qcBack').onclick=()=>reset(true)
  function decide(action){
-  if(!qc||decision||elapsed!==review||(!status().result.lane&&action==='release'))return
+  if(mode||action==='hold'&&count()>=slots.length||!qc||decision||elapsed!==review||(!status().result.lane&&action==='release'))return
   decision=action;playing=true;controls()
  }
  $('qcRelease').onclick=()=>decide('release')
@@ -33,20 +47,22 @@ export function cargoView(scene){
   $('qcControls').hidden=!qc
   $('qcNext').hidden=qc||playing||(time!==0&&time!==finish)
   $('qcNext').textContent=time?'进入 Q01 检疫舱':'直接试验检疫'
-  $('loadPlay').disabled=false
+  slider.disabled=$('loadView').disabled=$('loadReset').disabled=$('loadPlay').disabled=!!mode
   slider.setAttribute('aria-label',qc?'检疫进度':'货箱交接进度')
   $('loadView').textContent=detail?'全景':'跟随货箱'
   $('loadView').classList.toggle('on',detail)
   if(qc){
    const q=status(),pending=elapsed===review&&!decision
-   $('qcDecide').hidden=!pending
+   $('qcDecide').hidden=!pending||!!mode
+   $('qcHold').disabled=count()>=slots.length
+   $('qcProcess').hidden=!count()||!!mode||playing||(elapsed!==0&&!pending&&elapsed!==q.limit)
    $('qcRelease').disabled=!q.result.lane
-   $('loadPlay').disabled=pending
-   $('loadPlay').textContent=pending?'等待处置':playing?'暂停':elapsed===q.limit?'重新试验':elapsed?'继续':'开始检疫'
+   $('loadPlay').disabled=pending||!!mode
+   $('loadPlay').textContent=mode?'处理中':pending?'等待处置':playing?'暂停':elapsed===q.limit?'下一箱':elapsed?'继续':'开始检疫'
    slider.max=q.limit;slider.value=elapsed
    for(const [i,b] of [...$('qcSamples').children].entries()){
     b.classList.toggle('on',samples[i]===sample)
-    b.disabled=elapsed>0&&elapsed<q.limit||playing||pending
+    b.disabled=!!mode||elapsed>0&&elapsed<q.limit||playing||pending
    }
    return
   }
@@ -55,6 +71,7 @@ export function cargoView(scene){
   $('loadPlay').textContent=time===finish?'重新演练':playing?'暂停':time===gate&&!accepted?'确认接货':time?'继续':'启动卸货'
  }
  function reset(on){
+  last='';queue=[];mode='';cycle=focus=0;totals=[0,0];decision=''
   qc=false;active=on;time=0;accepted=playing=detail=false;drag=null
   $('loadPanel').hidden=!on
   screen.classList.toggle('loadingCell',on)
@@ -71,7 +88,7 @@ export function cargoView(scene){
  $('loadPlay').onclick=()=>{
   if(qc){
    if(elapsed===status().limit)startQC(sample)
-   playing=!playing;controls();return
+   cycle=0;playing=!playing;controls();return
   }
   if(time===finish){time=0;accepted=false}
   if(time===gate)accepted=true
@@ -105,7 +122,7 @@ export function cargoView(scene){
   const button=$('loadFile');button.disabled=true
   playing=false;controls()
   try{
-   cell.pose(time,qc?elapsed:0,sample,qc?decision:'')
+   cell.pose(time,qc?elapsed:0,sample,qc?decision:'',queue,mode,cycle,last)
    const bytes=await new GLTFExporter().parseAsync(cell.root.clone(),{binary:true})
    const link=document.createElement('a')
    link.href=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}))
@@ -113,6 +130,15 @@ export function cargoView(scene){
   }catch{button.textContent='重试导出'}finally{button.disabled=false}
  }
  function draw(cam,dt){
+  if(mode){
+   cycle=Math.min(duration,cycle+dt)
+   if(cycle===duration){
+    const result=yieldKg(queue.shift(),mode)
+    totals=totals.map((n,i)=>n+result[i])
+    last=mode;mode='';controls()
+   }
+  }
+  focus=T.MathUtils.damp(focus,mode||cycle===duration&&!playing&&!elapsed?1:0,5,dt)
   if(qc&&playing){
    const end=status().limit
    elapsed=Math.min(end,elapsed+dt);slider.value=elapsed
@@ -122,12 +148,14 @@ export function cargoView(scene){
    time=Math.min(end,time+dt);slider.value=time
    if(time===end){playing=false;controls()}
   }
-  const q=cell.pose(time,qc?elapsed:0,sample,qc?decision:'')
+  const q=cell.pose(time,qc?elapsed:0,sample,qc?decision:'',queue,mode,cycle,last)
   const target=detail?q.crate.clone():qc?new T.Vector3(0,.47,-2.5):new T.Vector3(-.31,.49,-.54)
-  const distance=zoom*(detail?1.7:qc?2.69:3.24)*Math.max(1,.87*innerHeight/innerWidth)
+  const side=qc?Math.max(q.qc.cPan,focus):0
+  const distance=zoom*(detail?1.7:qc?2.69+side*1.08-focus*.69:3.24)*Math.max(1,.87*innerHeight/innerWidth)
   const pan=qc?q.qc.pan:0
-  const a=yaw-1.88*pan,b=Math.min(1.49,pitch+.24*pan)
+  const a=yaw-1.88*pan+.9*side,b=Math.min(1.49,pitch+.24*pan+.04*side)
   if(qc&&!detail){
+   target.x-=1.28*side+focus*.91
    target.z-=.62*pan
    target.addScaledVector(new T.Vector3(Math.cos(a),0,-Math.sin(a)),.21)
   }
@@ -138,9 +166,14 @@ export function cargoView(scene){
    const s=q.qc,r=s.result
    const seal=elapsed<5.8?'待检':sample.seal?'完整':'异常'
    const scan=elapsed<7.8?'等待扫描':'冰 '+sample.ice+'%　金属 '+sample.metal+'%'
-   const port=elapsed<review?'待判定':decision==='hold'?'原位隔离':r.port
+   const port=elapsed<review?'待判定':decision==='hold'?'C · 隔离处理':r.port
    $('loadStatus').textContent='Q01　/　'+s.phase+'　·　'+elapsed.toFixed(1)+' s'
-   $('qcReport').textContent=['箱体密封　'+seal,'模拟读数　'+scan,'建议去向　'+port].join('\n')
+   if(!mode&&cycle===duration&&!elapsed)$('loadStatus').textContent='C　/　处理完成 · Q01 就绪'
+   if(mode)$('loadStatus').textContent='C　/　'+processState(cycle,mode).phase
+   const next=queue[0]||(arrived()?sample:null)
+   const occupancy='隔离位 '+count()+'/'+slots.length+(next?'　首箱 '+next.name:'')+(count()===slots.length?' · 请先处理':'')
+   const balance='累计回收 '+totals[0]+' kg　废料 '+totals[1]+' kg'
+   $('qcReport').textContent=['箱体密封　'+seal,'模拟读数　'+scan,'建议去向　'+port,occupancy,balance].join('\n')
    $('qcReport').style.borderColor=elapsed>=5.8&&!sample.seal||decision==='hold'?'#ff804b':'#57cbe8'
    return ['C01　/　'+s.phase,'净载 16 kg　·　模拟检疫，不计入库存']
   }

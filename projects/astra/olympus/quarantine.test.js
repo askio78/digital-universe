@@ -19,26 +19,26 @@ for(const sample of [...samples,unknown]){
  assert.equal(wait.limit,review);near(wait.z,-2.5)
  for(const decision of ['hold','release']){
   const pass=decision==='release'&&!!lane
-  for(let i=0;i<=sorted*60;i++){
+  for(let i=0;i<=held*60;i++){
    const q=cell.pose(finish,i/60,sample,decision).qc
    near(carrier.position.z,crate.position.z)
    near(carrier.position.x,crate.position.x)
    near(crate.position.y-.16,.41)
    assert.ok(!(q.entry&&q.exit))
    if(q.beam){near(q.entry+q.exit,0);near(q.z,-2.5)}
-   if(!pass){near(q.exit,0);near(q.x,0);assert.ok(q.z>=-2.5)}
+   if(!pass){near(q.exit,0);if(decision!=="hold")near(q.x,0);assert.ok(q.z>=-2.5)}
    if(Math.abs(q.z+2.025)<.26)near(q.entry,1)
    if(Math.abs(q.z+2.975)<.26)near(q.exit,1)
-   if(q.x){near(q.exit,0);near(q.z,-3.55)}
+   if(q.x&&pass){near(q.exit,0);near(q.z,-3.55)}
    for(const m of nodes){
     const {axis,pivot,limits}=m.userData.physics.joint
     const d=m.position.clone().sub(new Vector3(...pivot)).dot(new Vector3(...axis))
     assert.ok(d>=limits[0]-1e-8&&d<=limits[1]+1e-8)
    }
   }
-  const end=check(sorted,sample,decision)
-  near(end.x,pass ? .67*lane:0)
-  if(decision==='hold'){near(end.isolation,1);near(end.limit,held)}
+  const end=check(held,sample,decision)
+  near(end.x,pass ? .67*lane:decision==="hold"?-2.16:0)
+  if(decision==='hold'){near(end.isolation,0);near(end.limit,held)}
   if(!lane&&decision==='release')near(end.limit,review)
  }
 }

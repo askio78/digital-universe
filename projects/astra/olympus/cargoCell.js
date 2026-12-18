@@ -1,3 +1,4 @@
+import {isolation} from './isolation.js'
 import {quarantine,check,samples} from "./quarantine.js"
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -136,13 +137,15 @@ export function cargoCell(){
  })
  const bot=myrmidon();root.add(bot.root);bot.root.rotation.y=-Math.PI/2
  const scan=quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan})
- function pose(t,elapsed=0,sample=samples[0],decision=""){
+ const route=isolation({root,box,node,label,metal,grey,ink,white,orange,cyan,carrier,crate})
+ function pose(t,elapsed=0,sample=samples[0],decision="",queue=[],mode='',cycle=0,last=''){
   const q=transfer(t)
   turn.rotation.y=q.yaw;first.rotation.z=q.pitch;second.rotation.z=q.elbow
   level.rotation.z=-q.pitch-q.elbow;tool.rotation.y=-q.yaw
   hooks.forEach((g,i)=>g.position.x=(2*i-1)*(.19-.047*q.lock))
   for(const hook of hooks)hook.getObjectByName('吊锁指示灯').material=mats.get(q.lock===1?cyan:ink)
-  const state=check(t>=finish?elapsed:0,sample,decision)
+  const state=check(t>=finish?elapsed:0,sample,decision,queue.length)
+  route(state,queue,mode,cycle,last)
   scan(state);if(t>=finish)q.qc=state
   carrier.position.set(state.x,0,state.z)
   if(t>=finish)q.crate.set(state.x,.57,state.z)
