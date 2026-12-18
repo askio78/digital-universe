@@ -1,3 +1,4 @@
+import {reaction,recoveryTime} from './reaction.js'
 import {workshop,slots} from './workshop.js'
 import {moods,expression} from './face.js'
 import {consoleRig} from './biped.js'
@@ -41,7 +42,7 @@ export function robotView(scene,depot,bay){
   return input
  })
  function hands(on=false){
-  inspect=on;waveTime=5;closing=false;curl=0;pushTime=4
+  inspect=on;waveTime=5;closing=false;curl=0;pushTime=recoveryTime
   $('grasp').textContent='握拳'
   $('handView').textContent=on?'退出调试':'三指调试'
   $('digits').hidden=!on
@@ -74,11 +75,11 @@ export function robotView(scene,depot,bay){
   $('moods').append(b)
  })
  let play=false,run=false,time=0,yaw=.65,el=.31,dist=1.13,drag
- let pushTime=4,ball=false,idleTime=0,apart=false,gap=0
+ let pushTime=recoveryTime,ball=false,idleTime=0,apart=false,gap=0
  function split(on){
   hands()
   $('handTools').hidden=on||run
-  apart=on;pushTime=4
+  apart=on;pushTime=recoveryTime
   $('portrait').disabled=on||run
   if(on)focusFace(false)
   $('coupling').textContent=on?'合上接口':'拆开接口'
@@ -166,7 +167,7 @@ export function robotView(scene,depot,bay){
   slider.setAttribute('aria-label',two?'作业进度':legs?'越障进度':jet?'检修进度':ball?'滚动进度':'搬运进度')
   state(false)
  }
- $('nudge').onclick=()=>{if(ball&&!run&&!apart&&gap===0&&pushTime>=2){hands();focusFace(false);pushTime=0}}
+ $('nudge').onclick=()=>{if(ball&&!run&&!apart&&gap===0&&pushTime>=recoveryTime){hands();focusFace(false);pushTime=0}}
  $('twoBase').onclick=()=>setBase('L02')
  $('legBase').onclick=()=>setBase('L04')
  $('jetBase').onclick=()=>setBase('T01')
@@ -174,7 +175,7 @@ export function robotView(scene,depot,bay){
  $('ballBase').onclick=()=>setBase('B01')
  $('coupling').onclick=()=>{if(!run)split(!apart)}
  function state(on){
-  play=on;pushTime=4
+  play=on;pushTime=recoveryTime
   $('nudge').hidden=!ball||run
   $('freeze').disabled=!run
   $('freeze').textContent=play?'暂停':time===cycle?'重播':'继续'
@@ -240,8 +241,8 @@ export function robotView(scene,depot,bay){
    input.value=Math.min(100,Math.max(0,+input.value+dt*curl*(212-i*21)))
   })
   idleTime+=dt
-  pushTime=Math.min(4,pushTime+dt)
-  $('nudge').disabled=apart||gap>0||pushTime<2
+  pushTime=Math.min(recoveryTime,pushTime+dt)
+  $('nudge').disabled=apart||gap>0||pushTime<recoveryTime
   gap=T.MathUtils.clamp(gap+(apart?1:-1)*dt*2.5,0,1)
   const q=route(freight?arrival+time:0)
   depot.move(q,true)
@@ -318,10 +319,10 @@ export function robotView(scene,depot,bay){
   if(two)return ['MYR–01　/　L02 双足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'双足驻停　·　检修台复位']
   if(legs)return ['MYR–01　/　L04 四足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'四足驻停　·　阶梯高 50 / 90 mm']
   if(jet)return ['MYR–01　/　T01 舰外推进',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'冷气姿控　·　检修待命']
-  if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':pushTime<2?'球轮纠偏　·　自动回正':'陀螺仪　·　平衡驻停')]
+  if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':pushTime<recoveryTime?reaction(pushTime).phase:'陀螺仪　·　平衡驻停')]
   if(apart)return ['MYR–01　/　W01 四轮','CORE–01　·　腰部快锁 · 分离检视']
   return [run?'MYR–01　/　'+q.robot.stage:'MYR–01　/　工蚁',
-   run?'模拟载荷 20 kg　·　不计入库存　·　'+time.toFixed(1)+' / 13 s':'高 0.61 m　·　拖动环视，滚轮缩放　·　滑动时间条检查动作']
+   run?'H02　·　模拟 20 kg　·　不计入库存　·　'+time.toFixed(1)+' / 13 s':'高 0.61 m　·　拖动环视，滚轮缩放　·　滑动时间条检查动作']
  }
  return {draw,reset}
 }

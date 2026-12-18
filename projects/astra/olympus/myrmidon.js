@@ -16,12 +16,14 @@ export function handling(t){
  const r=(a,b)=>ease((t-a)/(b-a))
  const reach=r(2.8,4)-r(8.35,9.55)
  const grip=r(4,4.45)-r(7.9,8.35)
- const lift=r(4.45,5.15)-r(7.2,7.9)
+ const lift=r(4.45,4.94)-r(7.52,7.9)
+ const pull=r(4.81,5.36)-r(7.07,7.62)
+ const inset=.24*pull
  const travel=r(5.25,7.15)
  const z=15+3*r(.35,2.7)-1.5*travel-1.5*r(9.65,11.7)
- const stage=[[.35,'解除充电锁'],[2.8,'前往接货位'],[4,'展开双臂'],[4.45,'夹紧样品筒'],[5.25,'提离托盘'],[7.2,'磁轨转运'],[7.9,'放入接收座'],[8.35,'释放夹爪'],[9.55,'收拢双臂'],[11.7,'返回充电位'],[12.65,'对接充电座']].find(([end])=>t<end)?.[1]||'待命'
- return {stage,reach,grip,lift,z,travel,carrying:t>=4.45&&t<7.9,
-  sample:new T.Vector3(.14*lift,-5.04+.095*lift,18-1.5*travel),
+ const stage=[[.35,'解除充电锁'],[2.8,'前往接货位'],[4,'展开双臂'],[4.45,'夹紧样品筒'],[4.81,'提离托盘'],[5.36,'屈肘收载'],[7.07,'磁轨转运'],[7.62,'伸臂对位'],[7.9,'放入接收座'],[8.35,'释放夹爪'],[9.55,'收拢双臂'],[11.7,'返回充电位'],[12.65,'对接充电座']].find(([end])=>t<end)?.[1]||'待命'
+ return {stage,reach,grip,lift,inset,z,travel,carrying:t>=4.45&&t<7.9,
+  sample:new T.Vector3(inset,-5.04+.095*lift,18-1.5*travel),
   scan:r(0,.9)-r(11.7,12.65),dock:1-r(0,.35)+r(11.7,12.35)}
 }
 
@@ -171,6 +173,11 @@ export function myrmidon(){
   arms.forEach(update=>update(natural))
   const scan=Math.sin(1.53*t)
   head.rotation.set(.05*Math.sin(2*t),moving ? .45*Math.sin(t*1.25):.24*scan,.09*scan)
+  if(useBall&&!moving){
+   head.rotation.y*=1-.88*action.attention
+   head.rotation.x+=.105*action.follow-.065*action.spread
+   head.rotation.z=head.rotation.z*(1-action.attention)-.105*action.scratch
+  }
   lamps.forEach(l=>l.material.color.setHex(moving||q.lean.length()>.005?ice:idle))
   return q
  }

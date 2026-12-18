@@ -10,8 +10,12 @@ const V=(...args)=>new T.Vector3(...args)
 const response=[{x:0,angle:0}]
 {
  const dt=1/240,h=.3,g=9.81
- let x=0,v=0,angle=0,omega=1.15
+ let x=0,v=0,angle=0,omega=0
  for(let i=0;i<4/dt;i++){
+  // Apply the push over a finite contact interval instead of injecting
+  // an instantaneous change in angular velocity.
+  const t=i*dt
+  omega+=1.1*(ease((t+dt)/.27)-ease(t/.27))
   const a=96*angle+12*omega+36*x+23*v
   omega+=(g*angle-a)/h*dt
   v+=a*dt
@@ -23,7 +27,8 @@ const response=[{x:0,angle:0}]
 export function balance(t){
  if(t<=0||t>=4)return {x:0,angle:0}
  const f=240*t,i=Math.floor(f),a=response[i],b=response[i+1]
- return {x:a.x+(b.x-a.x)*(f-i),angle:a.angle+(b.angle-a.angle)*(f-i)}
+ const fade=1-ease((t-2.75)/.75)
+ return {x:fade*(a.x+(b.x-a.x)*(f-i)),angle:fade*(a.angle+(b.angle-a.angle)*(f-i))}
 }
 function path(t){
  const m=ease((t-1)/9)*Math.PI*2

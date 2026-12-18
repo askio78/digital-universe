@@ -1,3 +1,4 @@
+import {reaction} from './reaction.js'
 import * as T from 'three'
 import {ease} from './terrain.js'
 
@@ -48,28 +49,34 @@ export function buildArm({carrier,k,group,disc,box,mesh,V,white,orange,metal,dar
    tip.rotation.y=k*(thumb ? .64+.9*curl:-1.12*curl)
   }
  })
- // Retain the original H02 gripping surfaces for D01 sample cylinders.
- box(claw,dark,0,0,0,.049,.1,.133,.009)
- for(const j of [-1,1]){
-  box(claw,orange,-k*.02,j*.038,0,.038,.021,.124)
-  box(claw,black,-k*.039,j*.035,0,.012,.029,.044)
- }
+ // H02 contact faces are 45 mm inboard at full closure.
+ const plate=group(claw,'H02 / 重载夹具',0,0,0)
+ box(plate,metal,0,0,0,.046,.126,.134,.009)
+ box(plate,white,k*.023,0,0,.025,.117,.11,.008)
+ box(plate,dark,k*.036,0,0,.006,.081,.064,.003)
+ box(plate,ice,k*.04,0,0,.004,.013,.04,.001)
+ const pads=[-1,1].map(j=>{
+  const shoe=group(plate,'浮动压块',0,j*.038,0)
+  box(shoe,orange,-k*.022,0,0,.033,.024,.123)
+  box(shoe,black,-k*.039,0,0,.012,.029,.055)
+  return shoe
+ })
  const stages=[.33,.66].map((fraction,i)=>{
   const stage=group(arm,'伸缩护套',0,0,0)
   const r=i ? .031:.035
   disc(stage,metal,0,0,0,r,.092)
   disc(stage,i?chrome:orange,0,0,.04,r+.002,.012)
   return b=>{
-   stage.visible=b>.185
+   stage.scale.z=Math.min(1,b/.19)
    stage.position.copy(joint.position).lerp(wrist.position,fraction)
    stage.quaternion.copy(lower.quaternion)
   }
  })
  const axis=V(0,0,1)
- function solve(target){
+ function solve(target,load){
   const line=target.clone().sub(shoulder),d=line.length()
   line.normalize()
-  const a=.125,b=Math.max(.119,d-.118)
+  const a=.125,b=Math.max(.119,d-.118+.053*load)
   const along=(d*d+a*a-b*b)/(2*d)
   const pole=V(k*.65,-1,-.72).projectOnPlane(line).normalize()
   const elbow=joint.position.copy(shoulder).addScaledVector(line,along)
@@ -83,12 +90,15 @@ export function buildArm({carrier,k,group,disc,box,mesh,V,white,orange,metal,dar
   stages.forEach(set=>set(b))
  }
  return function update(q){
-  const {reach=0,lift=0,grip=0,t=0,heavy=false,wave=0,waveTime=0,spread=0,scratch=0,extend=0,swing=0,show=0}=q
+  const {reach=0,lift=0,grip=0,t=0,heavy=false,wave=0,waveTime=0,spread=0,follow=0,scratch=0,rub:stroke=0,extend=0,swing=0,show=0}=q
   palm.visible=!heavy;claw.visible=heavy
   if(heavy){
-   claw.position.set(k*(.242+.053*reach-.067*grip),.27+.30*reach+.095*lift,.212+.408*reach-.14*lift)
-   wrist.position.copy(claw.position);wrist.position.z-=.093
-   wrist.rotation.set(0,0,0)
+   const align=ease(reach/.89)
+   claw.position.set(k*(.247+.048*reach-.067*grip),.234+.336*reach+.095*lift,.205+.415*reach-q.inset)
+   claw.rotation.set(.36*(1-align),k*.13*(1-align),k*.48*(1-align))
+   pads.forEach(p=>p.position.x=k*.011*(1-grip))
+   wrist.rotation.copy(claw.rotation)
+   wrist.position.set(0,0,-.093).applyQuaternion(claw.quaternion).add(claw.position)
   }else{
    const right=k>0,hello=right?0:wave,rub=right?scratch:0
    const sway=Math.sin(t*1.9+k*.45)
@@ -100,21 +110,26 @@ export function buildArm({carrier,k,group,disc,box,mesh,V,white,orange,metal,dar
    }
    if(q.tuck)aim(.234,.31,.131,.14,0,0,q.tuck)
    aim(.242+.053*reach,.27+.3*reach,.212+.408*reach+.0665-.148,0,0,0,extend)
-   aim(.411,.325,.085,.23,k*.97,-k*.3,spread)
+   const open=right ? .72*spread+.28*follow:spread
+   aim(.395,.31+.027*k,.11,.27,k*.91,-k*.3,open)
+   p.z+=.056*Math.sin(Math.PI*open)
+   rot.x+=.32*(open-follow)
    aim(.29,.355,.168,-1.4,0,k*1.57,right?show:0)
    aim(.334+.042*Math.sin(8*waveTime),.433,.103,-1.47,-.44*Math.sin(8*waveTime-.36),-1.57,hello)
-   aim(.309,.565+.009*Math.sin(17*t),-.014,-.12,-1.28,.48,rub)
+   aim(.309,.565+.009*stroke,-.014,-.12+.08*stroke,-1.28,.48,rub)
+   // Sweep around the shoulder instead of cutting straight through it.
+   const arc=Math.sin(Math.PI*rub)
+   p.x+=k*.085*arc;p.z+=.08*arc
+   rot.y+=k*.29*arc
    wrist.rotation.copy(rot)
    digits.forEach((set,i)=>{
     const curl=.18+.07*Math.sin(2*t+i*.7)-.12*swing
-    set((right?q.fingers?.[i]:null)??(curl*(1-extend)*(1-hello)*(1-spread)*(1-rub)))
+    set((right?q.fingers?.[i]:null)??(curl*(1-extend)*(1-hello)*(1-follow)*(1-rub)))
    })
   }
-  solve(wrist.position)
+  solve(wrist.position,heavy?q.inset/.24:0)
  }
 }
 export function gesture(t,push){
- const recover=ease((push-.01)/.15)-ease((push-.54)/.56)
- return {wave:ease(t/.58)-ease((t-2.54)/.64),spread:recover,
-  scratch:ease((push-.9)/.4)-ease((push-1.64)/.36)}
+ return {wave:ease(t/.58)-ease((t-2.54)/.64),...reaction(push)}
 }

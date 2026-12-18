@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.31　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.32　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.13.10 工蚁 · 轻推反应与 H02 重载夹具
+
+[球轮自稳](https://askio78.github.io/digital-universe/assets/olympus/?v=01310#ball) · [四轮搬运](https://askio78.github.io/digital-universe/assets/olympus/?v=01310#myr) · [重载静态模型](../../assets/olympus/MYR-01-H02.glb)
+
+选择 B01 和自动表情，点击「轻推一下」。球轮响应、错开张臂、回稳和挠头共用四秒时间轴。推力在 0.27 秒内施加，复位后可以再次触发。仍采用简化平衡模型和预设手势。
+
+![工蚁回稳](../../assets/olympus/recovery.jpg)
+
+W01 搬运演练和入库流程使用 H02 双侧夹具。样品筒先提升 95 毫米，再向机身收回 240 毫米。到站后先伸臂对位，再放下松夹。夹具按场景切换，实体工具架尚未接入。
 
 ### V0.13.9 工蚁 · 第二代机械臂与 H01 三指手
 

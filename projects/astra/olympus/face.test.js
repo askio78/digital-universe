@@ -10,7 +10,7 @@ for(const id of ['B01','T01','L02','L04','W01']){
  assert.equal(panel,bot.root.getObjectByName(panel.name))
 }
 assert.equal(expression(.3,{push:.3}).mood,4)
-assert.equal(expression(1,{push:1}).mood,2)
+assert.equal(expression(2.8,{push:2.8}).mood,2)
 assert.equal(expression(7,{run:true}).mood,3)
 assert.equal(expression(13,{run:true}).mood,2)
 assert.equal(expression(2.64).blink,1)

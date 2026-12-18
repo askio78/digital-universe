@@ -1,11 +1,13 @@
+import {reaction} from './reaction.js'
 import * as T from 'three'
 
 export const moods=['自动','好奇','开心','专注','惊讶','休眠']
 export function expression(t,{choice=0,run=false,push=4,apart=false}={}){
- const auto=run?(t>=12.6?2:3):push<.72?4:push<1.8?2:apart?1:[2,1,1,2,1][Math.floor(t/3)%5]
+ const response=reaction(push)
+ const auto=run?(t>=12.6?2:3):response.mood||(apart?1:[2,1,1,2,1][Math.floor(t/3)%5])
  const mood=choice||auto
- const blink=Math.max(0,1-Math.abs((t%3.6)-2.64)/.13)
- return {mood,blink:Math.round(blink*6)/6,gaze:Math.round(12*Math.sin(1.53*t)),lift:Math.round(3*Math.sin(2*t))}
+ const blink=response.attention>.5?response.blink:Math.max(0,1-Math.abs((t%3.6)-2.64)/.13)
+ return {mood,blink:Math.round(blink*6)/6,gaze:Math.round(12*Math.sin(1.53*t)*(1-response.attention)+10*response.scratch),lift:Math.round(3*Math.sin(2*t))}
 }
 
 export function facePanel(head){

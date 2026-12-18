@@ -26,9 +26,9 @@ for(const id of ['W01','B01','T01','L04','L02']){
  }
 }
 bot.configure('B01')
-bot.exhibit(1,false,0,.3)
-assert.ok(wrists.every(w=>Math.abs(w.position.x)>.4))
-assert.ok(gesture(5,1.5).scratch>.99)
+bot.exhibit(1,false,0,.7)
+assert.ok(wrists.every(w=>Math.abs(w.position.x)>.38))
+assert.ok(gesture(5,2.9).scratch>.99)
 const digits=['食指','中指','拇指'].map(name=>palms[1].getObjectByName(name))
 const pose=fingers=>{
  bot.exhibit(0,false,0,4,{fingers})
