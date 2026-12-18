@@ -6,12 +6,12 @@ import {myrmidon} from './myrmidon.js'
 const bot=myrmidon(),root=bot.root
 const find=name=>root.getObjectsByProperty('name',name)
 const core=find('CORE-01 / 通用上身')[0]
-bot.configure(false,true)
+bot.configure('T01')
 assert.equal(find('脉冲喷口').length,12)
 const fixture=inspection()
 const plumes=find('冷气脉冲')
 for(let i=0;i<=1300;i++){
- const t=i/100,q=bot.exhibit(false,t,true,0)
+ const t=i/100,q=bot.exhibit(t,true,0)
  const lit=plumes.filter(p=>p.visible)
  assert.equal(lit.length,4*Math.abs(q.vertical)+2*Math.abs(q.axial)+2*Math.abs(q.torque),JSON.stringify([t,q]))
  assert.ok(q.offset.y>=0&&q.offset.y<=.245)
@@ -25,7 +25,7 @@ for(let i=0;i<=1300;i++){
  }
 }
 assert.ok(flight(13).offset.length()<1e-8)
-const q=bot.exhibit(false,6.5,true,0)
+const q=bot.exhibit(6.5,true,0)
 fixture.panel.rotation.y=0
 const pads=fixture.panel.getObjectsByProperty('name','检修触点')
 for(const hand of find('夹爪')){
@@ -36,8 +36,8 @@ for(const hand of find('夹爪')){
  assert.ok(bounds.containsPoint(pad.position.clone().setZ(panel.min.z+.0).addScalar(-1e-7)))
  assert.ok(Math.abs(bounds.max.z-panel.min.z)<1e-6)
 }
-bot.configure(true)
+bot.configure('B01')
 assert.equal(find('脉冲喷口').length,0)
-bot.configure(false)
+bot.configure('W01')
 assert.equal(core,find(core.name)[0])
 assert.equal(find('磁吸轮').length,4)

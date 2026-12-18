@@ -844,3 +844,4 @@ function animate(now){
 requestAnimationFrame(animate)
 if(location.hash==='#jet'){$('antVisit').click();$('jetBase').click()}
 if(location.hash==='#legs'){$('antVisit').click();$('legBase').click()}
+if(location.hash==='#biped'){$('antVisit').click();$('twoBase').click()}

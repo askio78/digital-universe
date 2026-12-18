@@ -1,3 +1,4 @@
+import {biped,service} from './biped.js'
 import {legDrive,walk} from './legDrive.js'
 import {jetDrive,flight} from './jetDrive.js'
 import * as T from 'three'
@@ -136,22 +137,36 @@ export function myrmidon(){
    g.remove(...items);g.add(new T.Mesh(geo,mat))
   }
  }
- let ball=null,jet=null,legs=null,active=base
- function configure(useBall,useJet=false,useLegs=false){
+ let ball=null,jet=null,legs=null,pair=null,active=base
+ function configure(id){
+  const useBall=id==='B01',useJet=id==='T01',useLegs=id==='L04',two=id==='L02'
   const parts={group,box,mesh,white,orange,metal,dark,black,chrome,ice}
+  if(two&&!pair)pair=biped(parts)
   if(useLegs&&!legs)legs=legDrive(parts)
   if(useJet&&!jet)jet=jetDrive(parts)
   if(useBall&&!ball)ball=ballDrive(parts)
   root.remove(active)
-  active=useLegs?legs.root:useJet?jet.root:useBall?ball.root:base
+  active=two?pair.root:useLegs?legs.root:useJet?jet.root:useBall?ball.root:base
   if(active!==base)active.traverse(o=>o.layers.enable(7))
   root.add(active)
-  core.position.set(0,useLegs ? .296:useJet ? .255:useBall ? .308:.201,0)
+  core.position.set(0,two ? .334:useLegs ? .296:useJet ? .255:useBall ? .308:.201,0)
   core.rotation.y=active.rotation.y=0
   core.rotation.set(0,0,0)
   pose(handling(cycle))
  }
- function exhibit(useBall,t,moving,split,pushTime=0){
+ function exhibit(t,moving,split,pushTime=0){
+  const useBall=active===ball?.root
+  if(active===pair?.root){
+   const q=service(moving?t:0)
+   pair.pose(q)
+   core.position.set(0,.334+.158*split,0)
+   head.rotation.set(.08+.18*q.extend,q.extend*(ease((t-6.2)/.5)-.5)*.62+.05*Math.sin(t*2),0)
+   arms.forEach((update,i)=>{
+    const swing=q.feet[i].z-q.feet[1-i].z
+    update({reach:.3*q.extend+.04*q.press[i],lift:.4*(1-q.extend)+swing,grip:0})
+   })
+   return q
+  }
   if(active===legs?.root){
    const q=walk(moving?t:0)
    legs.pose(q)

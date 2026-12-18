@@ -3,13 +3,13 @@ import {walk,heightAt} from './legDrive.js'
 import {myrmidon} from './myrmidon.js'
 
 const bot=myrmidon(),find=name=>bot.root.getObjectsByProperty('name',name)
-bot.configure(false,false,true)
+bot.configure('L04')
 const pads=find('足垫'),hips=find('髋轴'),knees=find('膝轴')
 assert.equal(pads.length,4)
 const cross=(a,b,p)=>(b.x-a.x)*(p.z-a.z)-(b.z-a.z)*(p.x-a.x)
 let last=walk(0)
 for(let i=0;i<=3120;i++){
- const q=bot.exhibit(false,i/240,true,0)
+ const q=bot.exhibit(i/240,true,0)
  const support=[]
  q.feet.forEach((p,j)=>{
   const pad=pads[j].position
@@ -31,7 +31,7 @@ for(let i=0;i<=3120;i++){
  last=q
 }
 assert.equal(last.offset.z,5*.18)
-assert.deepEqual(walk(3.77),bot.exhibit(false,3.77,true,0))
-bot.configure(false)
+assert.deepEqual(walk(3.77),bot.exhibit(3.77,true,0))
+bot.configure('W01')
 assert.equal(find('足垫').length,0)
 assert.equal(find('磁吸轮').length,4)

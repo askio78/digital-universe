@@ -6,7 +6,7 @@ import {myrmidon} from './myrmidon.js'
 const bot=myrmidon(),root=bot.root,core=root.getObjectByName('CORE-01 / 通用上身')
 const count=name=>root.getObjectsByProperty('name',name).length
 assert.ok(core)
-bot.configure(true)
+bot.configure('B01')
 assert.equal(count('磁吸轮'),0)
 for(const part of ['防滑垫','伸缩杆','外展支脚'])assert.equal(count(part),0)
 const frame=root.getObjectByName('IMU / 陀螺仪与球轮驱动座')
@@ -24,7 +24,7 @@ function checkShell(){
 }
 let peak=0,reverse=false
 for(let i=0;i<=960;i++){
- const q=bot.exhibit(true,0,false,0,i/240)
+ const q=bot.exhibit(0,false,0,i/240)
  checkShell()
  peak=Math.max(peak,Math.abs(q.lean.z))
  if(i>120&&q.lean.z>0)reverse=true
@@ -38,7 +38,7 @@ assert.ok(peak>.09&&peak<.16&&reverse)
 assert.equal(core.rotation.x,0)
 let last=roll(0)
 for(let i=1;i<=780;i++){
- const q=bot.exhibit(true,i/60,true,0)
+ const q=bot.exhibit(i/60,true,0)
  checkShell()
  const travel=q.offset.distanceTo(last.offset)
  assert.ok(Math.abs(last.spin.angleTo(q.spin)-travel/.12)<1e-6)
@@ -47,10 +47,10 @@ for(let i=1;i<=780;i++){
 console.log("Minimum clearance (m)",minimum)
 assert.ok(minimum>.04)
 assert.ok(last.offset.length()<1e-9)
-assert.deepEqual(roll(3),bot.exhibit(true,3,true,0))
-bot.exhibit(true,0,false,1)
+assert.deepEqual(roll(3),bot.exhibit(3,true,0))
+bot.exhibit(0,false,1)
 assert.ok(core.position.y>.45)
-for(const on of [false,true,false])bot.configure(on)
+for(const on of [false,true,false])bot.configure(on?'B01':'W01')
 assert.equal(core,root.getObjectByName(core.name))
 assert.equal(core.position.y,.201)
 assert.equal(count('磁吸轮'),4)
