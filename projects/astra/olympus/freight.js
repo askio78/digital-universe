@@ -89,9 +89,9 @@ export function freight(base,box,sign){
   }
  }
  function stock(kg){bins.forEach((b,i)=>b.visible=kg>=10*(i+1))}
- function move(q){
+ function move(q,preview=false){
   bot.root.position.set(.62,-5.61,q.robot.z)
-  bot.pose(q.robot)
+  bot.pose(q.robot,preview)
   charge.position.x=.1*(1-q.robot.dock)
   connector.position.x=.091*q.couple
   cart.position.set(q.x,-5.42,q.z)

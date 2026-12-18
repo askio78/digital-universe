@@ -1,3 +1,4 @@
+import {moods,expression} from './face.js'
 import {consoleRig} from './biped.js'
 import {course} from './legDrive.js'
 import {inspection} from './jetDrive.js'
@@ -28,10 +29,28 @@ export function robotView(scene,depot,bay){
  depot.bot.root.traverse(o=>o.layers.enable(7))
  scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(7))
  let two=false,station,jet=false,fixture,legs=false,track
+ let choice=0,closeup=false
+ function focusFace(on){
+  closeup=on
+  $('portrait').textContent=on?'全身':'面屏特写'
+  $('portrait').classList.toggle('on',on)
+ }
+ $('portrait').onclick=()=>focusFace(!closeup)
+ moods.forEach((label,i)=>{
+  const b=document.createElement('button')
+  b.textContent=label;b.classList.toggle('on',!i)
+  b.onclick=()=>{
+   choice=i
+   for(const o of $('moods').children)o.classList.toggle('on',o===b)
+  }
+  $('moods').append(b)
+ })
  let play=false,run=false,time=0,yaw=.65,el=.31,dist=1.13,drag
  let pushTime=4,ball=false,idleTime=0,apart=false,gap=0
  function split(on){
   apart=on;pushTime=4
+  $('portrait').disabled=on||run
+  if(on)focusFace(false)
   $('coupling').textContent=on?'合上接口':'拆开接口'
  }
  function setBase(id){
@@ -69,10 +88,12 @@ export function robotView(scene,depot,bay){
   $('freeze').disabled=!run
   $('freeze').textContent=play?'暂停':time===cycle?'重播':'继续'
   $('coupling').disabled=run
-  if(run)split(false)
+  $('portrait').disabled=run||apart
+  if(run){split(false);focusFace(false)}
   $('practice').textContent=run?'模型检视':two?'作业演练':legs?'越障演练':jet?'检修演练':ball?'移动演练':'搬运演练'
  }
  function reset(active){
+  focusFace(false);$('moods').firstChild.click()
   setBase('W01');drag=null;shadow.position.x=shadow.position.z=0
   screen.classList.toggle('ant',active)
   $('antPanel').hidden=!active
@@ -124,7 +145,7 @@ export function robotView(scene,depot,bay){
   $('nudge').disabled=apart||gap>0||pushTime<2
   gap=T.MathUtils.clamp(gap+(apart?1:-1)*dt*2.5,0,1)
   const q=route(freight?arrival+time:0)
-  depot.move(q)
+  depot.move(q,true)
   if(freight)bay.capsule.position.set(q.sample.x,q.sample.y,q.sample.z-46)
   const target=new T.Vector3(DOCK+.62,-5.31,q.robot.z)
   display.position.set(DOCK+.62,-5.61,q.robot.z)
@@ -155,13 +176,30 @@ export function robotView(scene,depot,bay){
    if(jet){target.y+=.03;if(run){target.x-=.21;target.y+=.16}}
    target.y+=(ball ? .052:0)+gap*.079
   }
+  const face=expression(run?time:idleTime,{choice,run,push:pushTime,apart})
+  depot.bot.face(face)
+  if(face.mood===5&&!run)depot.bot.head.rotation.x+=.22
   const a=freight?yaw-.44:yaw-Math.PI/2+(two&&run ? 1.43:legs&&run ? .61:jet&&run ? 1.59:0)
   cam.layers.set(freight?6:7)
   const pitch=jet ? el-.22:ball ? Math.max(.025,el-.16):el
   const radius=dist*(freight?1.57:1+(two ? (run ? .37:.24):legs ? .28:0)+(jet ? (run ? .32:.1):0)+gap*.23+(ball ? .15:0)+(run ? .19:0))
   cam.position.set(Math.sin(a)*Math.cos(pitch),Math.sin(pitch),Math.cos(a)*Math.cos(pitch)).multiplyScalar(radius).add(target)
   if(freight)cam.position.y=Math.max(cam.position.y,-5.04)
+  if(closeup){
+   const head=depot.bot.head
+   head.getWorldPosition(target)
+   const direction=new T.Vector3(0,.06,1).applyQuaternion(head.getWorldQuaternion(new T.Quaternion()))
+   const zoom=Math.max(.46,.54*dist)
+   cam.position.copy(target).addScaledVector(direction,zoom)
+   const right=new T.Vector3(direction.z,0,-direction.x).normalize()
+   if(cam.aspect>1.3){
+    target.addScaledVector(right,.062*zoom)
+    cam.position.addScaledVector(right,.062*zoom)
+   }
+   target.y+=.03*zoom
+  }
   cam.lookAt(target)
+  if(closeup)return ['CORE–01　/　表情面屏',(choice?'手动':'自动')+'　·　'+moods[face.mood]+'　·　滚轮缩放']
   if(two)return ['MYR–01　/　L02 双足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'双足驻停　·　检修台复位']
   if(legs)return ['MYR–01　/　L04 四足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'四足驻停　·　阶梯高 50 / 90 mm']
   if(jet)return ['MYR–01　/　T01 舰外推进',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'冷气姿控　·　检修待命']

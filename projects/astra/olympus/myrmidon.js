@@ -1,3 +1,4 @@
+import {facePanel} from './face.js'
 import {biped,service} from './biped.js'
 import {legDrive,walk} from './legDrive.js'
 import {jetDrive,flight} from './jetDrive.js'
@@ -72,20 +73,14 @@ export function myrmidon(){
  for(const [i,pattern] of ['101111101101101','101101010010010','110101110101101','111101101101111','010110010010111'].entries())
   for(let n=0;n<15;n++)if(pattern[n]==='1')box(badge,white,(i-2)*.026+n%3*.005,-Math.floor(n/3)*.005,0,.005,.005,.002,0)
  box(body,chrome,0,.1,0,.112,.076,.095)
- const head=group(carrier,'双目传感器',0,.493,.009)
+ const head=group(carrier,'显示头部',0,.493,.009)
  box(head,white,0,0,0,.325,.177,.219,.043)
  box(head,dark,0,.004,.06,.318,.139,.129,.037)
- box(head,black,0,.005,.106,.28,.117,.062,.028)
+ box(head,black,0,.005,.106,.295,.123,.062,.016)
  box(head,orange,0,.091,-.018,.123,.009,.124)
- const lamps=[],arms=[],eyes=[]
+ const face=facePanel(head)
+ const lamps=[],arms=[]
  for(const k of [-1,1]){
-  const x=k*.074
-  disc(head,metal,x,.009,.136,.043,.012)
-  disc(head,dark,x,.009,.144,.037,.01)
-  const lens=group(head,'光圈',x,.009,.151);eyes.push(lens)
-  disc(lens,ice,0,0,0,.029,.006)
-  disc(lens,black,0,0,.004,.021,.006)
-  disc(lens,ice,-.006,.007,.008,.006,.004)
   for(const [c,r,a] of [[metal,.059,.161],[orange,.048,.17],[dark,.03,.179]])disc(head,c,k*a,0,-.017,r,.018).rotation.y=Math.PI/2
   box(head,dark,k*.119,.091,-.048,.023,.032,.035)
   const lamp=box(head,ice,k*.119,.11,-.048,.017,.01,.018)
@@ -197,12 +192,12 @@ export function myrmidon(){
   }
   const scan=Math.sin(1.53*t)
   head.rotation.set(.05*Math.sin(2*t),moving ? .45*Math.sin(t*1.25):.24*scan,.09*scan)
-  eyes.forEach(eye=>eye.scale.y=1-.91*Math.exp(-Math.pow(((t%3.75)-2.85)/.075,2)))
   lamps.forEach(l=>l.material.color.setHex(moving||q.lean.length()>.005?ice:idle))
   return q
  }
- function pose(q){
-  head.rotation.z=0;eyes.forEach(eye=>eye.scale.y=1)
+ function pose(q,preview=false){
+  head.rotation.z=0
+  if(!preview)face({mood:q.carrying||q.reach>0?3:q.dock===1?1:2})
   lamps.forEach(l=>l.material.color.setHex(q.carrying?busy:q.dock===1?idle:ice))
   head.rotation.y=q.scan*(.36*(1-q.reach)-.1*q.travel)
   head.rotation.x=.09*q.scan-.19*q.reach
@@ -210,5 +205,5 @@ export function myrmidon(){
   arms.forEach(update=>update(q))
  }
  pose(handling(cycle))
- return {root,pose,configure,exhibit}
+ return {root,pose,configure,exhibit,face,head}
 }
