@@ -1,3 +1,4 @@
+import {course} from './legDrive.js'
 import {inspection} from './jetDrive.js'
 import * as T from 'three'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -25,26 +26,32 @@ export function robotView(scene,depot,bay){
  display.traverse(o=>o.layers.set(7));scene.add(display)
  depot.bot.root.traverse(o=>o.layers.enable(7))
  scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(7))
- let jet=false,fixture
+ let jet=false,fixture,legs=false,track
  let play=false,run=false,time=0,yaw=.65,el=.31,dist=1.13,drag
  let pushTime=4,ball=false,idleTime=0,apart=false,gap=0
  function split(on){
   apart=on;pushTime=4
   $('coupling').textContent=on?'合上接口':'拆开接口'
  }
- function setBase(on,useJet=false){
+ function setBase(on,useJet=false,useLegs=false){
+  legs=useLegs
+  if(legs&&!track){track=course();scene.add(track)}
+  if(track)track.visible=false
+  display.visible=true
+  $('legBase').classList.toggle('on',legs)
   jet=useJet
   if(jet&&!fixture){fixture=inspection();display.add(fixture.panel)}
   if(fixture)fixture.panel.visible=false
   $('jetBase').classList.toggle('on',jet)
   ball=on;run=false;time=gap=idleTime=0;slider.value=0;split(false)
-  depot.bot.configure(on,jet)
-  $('wheelBase').classList.toggle('on',!ball&&!jet)
+  depot.bot.configure(on,jet,legs)
+  $('wheelBase').classList.toggle('on',!ball&&!jet&&!legs)
   $('ballBase').classList.toggle('on',ball)
-  slider.setAttribute('aria-label',jet?'检修进度':ball?'滚动进度':'搬运进度')
+  slider.setAttribute('aria-label',legs?'越障进度':jet?'检修进度':ball?'滚动进度':'搬运进度')
   state(false)
  }
  $('nudge').onclick=()=>{if(ball&&!run&&!apart&&gap===0&&pushTime>=2)pushTime=0}
+ $('legBase').onclick=()=>setBase(false,false,true)
  $('jetBase').onclick=()=>setBase(false,true)
  $('wheelBase').onclick=()=>setBase(false)
  $('ballBase').onclick=()=>setBase(true)
@@ -56,7 +63,7 @@ export function robotView(scene,depot,bay){
   $('freeze').textContent=play?'暂停':time===cycle?'重播':'继续'
   $('coupling').disabled=run
   if(run)split(false)
-  $('practice').textContent=run?'模型检视':jet?'检修演练':ball?'移动演练':'搬运演练'
+  $('practice').textContent=run?'模型检视':legs?'越障演练':jet?'检修演练':ball?'移动演练':'搬运演练'
  }
  function reset(active){
   setBase(false);drag=null;shadow.position.x=shadow.position.z=0
@@ -87,7 +94,7 @@ export function robotView(scene,depot,bay){
  $('antFile').onclick=async()=>{
   const b=$('antFile');b.disabled=true
   try{
-   const name=jet?'MYR-01-T01.glb':ball?'MYR-01-B01.glb':'MYR-01.glb'
+   const name=legs?'MYR-01-L04.glb':jet?'MYR-01-T01.glb':ball?'MYR-01-B01.glb':'MYR-01.glb'
    const copy=depot.bot.root.clone()
    copy.rotation.set(0,0,0);copy.position.set(0,0,0)
    const data=await new GLTFExporter().parseAsync(copy,{binary:true})
@@ -98,7 +105,9 @@ export function robotView(scene,depot,bay){
  }
  function draw(cam,dt){
   if(play){time=Math.min(cycle,time+dt);slider.value=time;if(time>=cycle)state(false)}
-  const freight=run&&!ball&&!jet
+  const freight=run&&!ball&&!jet&&!legs
+  display.visible=!(legs&&run)
+  if(track)track.visible=legs&&run
   if(fixture){
    fixture.panel.visible=jet&&run
   }
@@ -120,16 +129,24 @@ export function robotView(scene,depot,bay){
    depot.bot.root.position.add(offset)
    shadow.position.set(offset.x,.002,offset.z)
    shadow.scale.setScalar(ball ? .63:jet ? .74:1)
+   if(legs){
+    target.y+=run ? .024:0
+    if(run){
+     track.position.copy(display.position)
+     target.x+=offset.x;target.y+=offset.y
+    }
+   }
    if(jet){target.y+=.03;if(run){target.x-=.21;target.y+=.16}}
    target.y+=(ball ? .052:0)+gap*.079
   }
-  const a=freight?yaw-.44:yaw-Math.PI/2+(jet&&run ? 1.59:0)
+  const a=freight?yaw-.44:yaw-Math.PI/2+(legs&&run ? .61:jet&&run ? 1.59:0)
   cam.layers.set(freight?6:7)
   const pitch=jet ? el-.22:ball ? Math.max(.025,el-.16):el
-  const radius=dist*(freight?1.57:1+(jet ? (run ? .32:.1):0)+gap*.23+(ball ? .15:0)+(run ? .19:0))
+  const radius=dist*(freight?1.57:1+(legs ? .28:0)+(jet ? (run ? .32:.1):0)+gap*.23+(ball ? .15:0)+(run ? .19:0))
   cam.position.set(Math.sin(a)*Math.cos(pitch),Math.sin(pitch),Math.cos(a)*Math.cos(pitch)).multiplyScalar(radius).add(target)
   if(freight)cam.position.y=Math.max(cam.position.y,-5.04)
   cam.lookAt(target)
+  if(legs)return ['MYR–01　/　L04 四足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'四足驻停　·　阶梯高 50 / 90 mm']
   if(jet)return ['MYR–01　/　T01 舰外推进',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'冷气姿控　·　检修待命']
   if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':pushTime<2?'球轮纠偏　·　自动回正':'陀螺仪　·　平衡驻停')]
   if(apart)return ['MYR–01　/　W01 四轮','CORE–01　·　腰部快锁 · 分离检视']

@@ -1,3 +1,4 @@
+import {legDrive,walk} from './legDrive.js'
 import {jetDrive,flight} from './jetDrive.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
@@ -135,21 +136,30 @@ export function myrmidon(){
    g.remove(...items);g.add(new T.Mesh(geo,mat))
   }
  }
- let ball=null,jet=null,active=base
- function configure(useBall,useJet=false){
+ let ball=null,jet=null,legs=null,active=base
+ function configure(useBall,useJet=false,useLegs=false){
   const parts={group,box,mesh,white,orange,metal,dark,black,chrome,ice}
+  if(useLegs&&!legs)legs=legDrive(parts)
   if(useJet&&!jet)jet=jetDrive(parts)
   if(useBall&&!ball)ball=ballDrive(parts)
   root.remove(active)
-  active=useJet?jet.root:useBall?ball.root:base
+  active=useLegs?legs.root:useJet?jet.root:useBall?ball.root:base
   if(active!==base)active.traverse(o=>o.layers.enable(7))
   root.add(active)
-  core.position.set(0,useJet ? .255:useBall ? .308:.201,0)
+  core.position.set(0,useLegs ? .296:useJet ? .255:useBall ? .308:.201,0)
   core.rotation.y=active.rotation.y=0
   core.rotation.set(0,0,0)
   pose(handling(cycle))
  }
  function exhibit(useBall,t,moving,split,pushTime=0){
+  if(active===legs?.root){
+   const q=walk(moving?t:0)
+   legs.pose(q)
+   core.position.set(0,.296+.158*split,0)
+   head.rotation.set(moving ? .18:.04,.15*Math.sin(t*1.6),0)
+   arms.forEach(update=>update({reach:0,lift:.56,grip:0}))
+   return q
+  }
   if(active===jet?.root){
    const q=flight(moving?t:0)
    jet.pose(q)
