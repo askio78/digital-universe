@@ -1,3 +1,4 @@
+import {airframe} from './airframe.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {cabinLighting} from './lighting.js'
@@ -85,8 +86,8 @@ export function dock(ship){
   box(base,mint,k*9.14,0,58,.13,10,1.3)
   box(base,steel,k*4.5,0,28,7,11.6,.6)
   box(base,gold,k*6,-5.62,43,.22,.08,30)
-  box(base,steel,k*4,-4.7,46,1.4,2.25,8)
-  box(base,ice,k*4,-3.5,46,1,.12,7)
+  box(base,steel,k*3.85,-4.55,46,2.36,2.22,8)
+  box(base,ice,k*4.69,-3.46,46,.091,.08,7.7)
  }
  const gates=[],doors=[],locks=[]
  for(const k of [-1,1]){
@@ -121,11 +122,7 @@ export function dock(ship){
  for(const k of [-1,1]){
   const brace=new T.BoxGeometry(.105,4.0,.14).rotateX(-.745)
   add(craft,white,brace,k*2.39,.18,4.97)
-  box(craft,steel,k*3.32,1.45,-4.5,1.36,.15,1.98)
-  box(craft,steel,k*3.3,.99,-1.35,1.26,.19,7.7)
-  box(craft,gold,k*1.74,1.91,-1.55,.27,.035,9.48)
-  for(let j=0;j<6;j++)box(craft,charcoal,k*3.29,1.1,-2+j*.38,1,.07,.17)
-  box(craft,mint,k*7.66,.01,-4,.25,.14,1.3)
+
   for(const [r,z,c] of [[1.06,-6.73,charcoal],[.83,-6.82,steel],[.68,-6.9,ice],[.41,-6.95,mint]])
    add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.16,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
@@ -146,16 +143,10 @@ export function dock(ship){
   box(craft,steel,k*2.43,0,-2,.26,3.54,8)
   box(craft,white,k*2.42,-.12,3.24,.22,3.4,.26)
   box(craft,ice,k*1.74,1.47,-1.48,.085,.08,8)
-  box(craft,white,k*3.28,-.34,-.7,1.66,2.61,9.8)
-  box(craft,gold,k*3.3,-.35,2.15,1.72,2.68,.55)
-  const fin=new T.Shape()
-  fin.moveTo(3,3);fin.lineTo(7.8,-3.1);fin.lineTo(7.8,-5);fin.lineTo(3,-4)
-  add(craft,steel,new T.ExtrudeGeometry(fin,{depth:.45,bevelEnabled:false}).rotateX(-Math.PI/2).rotateY(k>0?0:Math.PI).scale(1,1,k>0?-1:1),0,-.8,0)
-  box(craft,gold,k*7.66,-.47,-4,.38,.84,2.2)
-  box(craft,charcoal,k*3.32,.93,-3.97,.35,3.47,2.14,k*-.21)
   for(const [r,z,c] of [[1.14,-5.95,charcoal],[.98,-6.24,steel],[.76,-6.46,ice]])
    add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
+ const frame=airframe(craft,box,add,sign)
  for(const [g,pool] of batches)for(const [color,geos] of pool){
   const lit=color===ice||color===mint
   const m=new T.Mesh(mergeGeometries(geos),new T.MeshStandardMaterial({color,side:T.DoubleSide,metalness:.28,roughness:.53,emissive:lit?color:color===charcoal?0x09101b:0x151b20,emissiveIntensity:lit?1.3:.55}))
@@ -163,7 +154,8 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {base,craft,bay,passage,sleeve,controls:instruments.controls,update(s){
+ return {base,craft,bay,frame,passage,sleeve,controls:instruments.controls,update(s){
+  frame.docked(s)
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))

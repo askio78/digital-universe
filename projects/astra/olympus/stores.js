@@ -118,8 +118,13 @@ export function stores(scene,boat,systems,release,wake,berth){
    if(time>=4.8&&time<=14.2){
     const drone=berth.bay.fuselage.position
     const k=state.fly
-    cam.position.copy(at(-12+5*k,drone.y+3,drone.z+8-5*k))
+    cam.position.copy(at(-12+8.1*k,drone.y+3-1.45*k,drone.z+8-6.9*k))
     cam.lookAt(at(0,drone.y,drone.z-1.5))
+   }else if(time>=18&&time<20.9){
+    berth.bay.cover.visible=false
+    const p=berth.bay.trolley.position
+    cam.position.copy(at(p.x+1.89,-3.19,p.z-.83))
+    cam.lookAt(at(p.x,-3.47,p.z))
    }else if(time>=20.9){
     berth.bay.cover.visible=false
     cam.position.copy(at(3.42,-2.9,-4.96))

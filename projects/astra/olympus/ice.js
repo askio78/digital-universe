@@ -25,6 +25,7 @@ export function iceField(scene){
   const crystal=mesh(field,shard,i%3?0x75cde0:0xbdedff,x,y,-21*Math.sqrt(1-(r/16)**2))
   crystal.scale.set(1+rand()*2,1+rand()*2,2+rand()*4)
   crystal.rotation.set(rand()-.5,rand()-.5,a)
+  if(Math.hypot(x,y-2.6)<4.5)crystal.position.z+=1.9
  }
  const rubble=new T.IcosahedronGeometry(1,1)
  for(let i=0;i<44;i++){
@@ -38,8 +39,9 @@ export function iceField(scene){
  fan.material.opacity=.13;fan.material.depthWrite=false;fan.material.blending=T.AdditiveBlending
  fan.rotation.x=-Math.PI/2
  const ring=mesh(field,new T.TorusGeometry(1,.015,8,80),0x68eaf9,0,0,-27,true)
- const beam=mesh(field,new T.CylinderGeometry(.08,.22,1,12),0x70ffff,0,0,-30,true)
- beam.rotation.x=Math.PI/2
+ const vein=mesh(field,shard,0x60b9d7,0,2.6,-23)
+ vein.scale.set(1.8,1.46,3.87)
+ const chip=mesh(field,new T.OctahedronGeometry(.195),0xa7faff,0,2.6,-27)
  field.visible=false
  return (m,show)=>{
   field.visible=show
@@ -48,7 +50,6 @@ export function iceField(scene){
   ring.scale.setScalar(m.phase==='扫描'?2+15*(t*2%1):7)
   fan.visible=m.phase==='扫描'
   fan.scale.set(ring.scale.x,32,ring.scale.x)
-  beam.visible=m.phase==='采集'&&m.t*cycleTime>=8&&m.t*cycleTime<11
-  beam.position.set(0,2.6,-25);beam.scale.y=8
+  chip.visible=m.phase!=='装载完成'&&(m.phase!=='采集'||m.t*cycleTime<9.46)
  }
 }

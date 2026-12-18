@@ -1,5 +1,6 @@
 import * as T from 'three'
-import {bayState,sealTime} from './transferBay.js'
+import {sampler,handoff} from './manipulator.js'
+import {bayState} from './transferBay.js'
 
 export function belly(craft,box,sign){
  const hull=0xb2c1ca,steel=0x455768,ink=0x132330,orange=0xee7029,ice=0x89ebff
@@ -19,6 +20,7 @@ export function belly(craft,box,sign){
  const tube=part('S01 / 样品气闸',bay)
  const outer=part('真空侧闸板',tube),inner=part('载人侧闸板',tube)
  const capsule=part('S01 / 密封样品筒',bay)
+ const runner=part('纵向伸缩导轨',bay)
  const trolley=part('S01 / 转运滑车',bay)
  for(const k of [-1,1]){
   const wall=k>0?cover:bay
@@ -57,7 +59,9 @@ export function belly(craft,box,sign){
   box(tube,steel,1.92,-2.79,-4.96+k*.29,.65,1.34,.08)
   box(k>0?cover:tube,hull,1.92+k*.29,-2.79,-4.96,.08,1.34,.5)
   box(bay,steel,k*.41,-4.09,-4.27,.09,.09,1.44)
-  box(bay,orange,1,-4.08,-4.96+k*.32,2.2,.07,.05)
+  box(runner,steel,k*.16,-4.09,0,.09,.07,1)
+  box(trolley,steel,0,-4.01,k*.156,.45,.09,.33)
+  box(bay,orange,1,-4.09,-4.96+k*.294,2.2,.07,.05)
  }
  box(bay,hull,0,-4.22,-4.71,4.77,.15,2.02)
  box(bay,hull,0,-4.22,1.27,4.77,.15,1.12)
@@ -66,7 +70,11 @@ export function belly(craft,box,sign){
   box(gate,ink,1.92,y-.05,0,.48,.02,.46)
  }
  box(trolley,steel,0,-4.01,0,.5,.09,.5)
- box(trolley,orange,0,-3.91,0,.39,.06,.39)
+ const transfer=handoff(bay,box,part)
+ for(const k of [-1,1]){
+  for(const [y,h] of [[-2.6,1.34],[-1.68,.38]])
+   box(k>0?cover:tube,steel,1.92+k*.217,y,-4.96,.046,h,.11)
+ }
  const can=new T.Mesh(new T.CylinderGeometry(.183,.183,.39,20),new T.MeshStandardMaterial({color:hull,metalness:.45}))
  capsule.add(can)
  for(const y of [-.17,.17])box(capsule,orange,0,y,0,.385,.057,.385)
@@ -83,9 +91,9 @@ export function belly(craft,box,sign){
   body(k*1.21,0,0,.76,.93,2.9,ink)
   body(k*1.21,0,-1.5,.52,.55,.1,ice)
   const arm=part('折叠采集爪',fuselage);arms.push(arm)
-  arm.position.set(k*.88,0,1.16)
-  box(arm,orange,0,0,.74,.22,.31,1.52)
-  box(arm,steel,-k*.32,0,1.46,.61,.29,.23)
+  arm.position.set(k*.72,0,1.16)
+  box(arm,orange,0,0,.48,.18,.24,1.03)
+  box(arm,steel,-k*.20,0,.963,.46,.23,.22)
   body(k*1.595,.04,.25,.04,.61,1.67,steel)
   for(let j=0;j<5;j++)body(k*1.62,0,.05+j*.17,.025,.32,.086,ink)
   body(k*1.22,.52,-.04,.46,.05,.98,hull)
@@ -94,6 +102,14 @@ export function belly(craft,box,sign){
   body(k*1.64,0,-.8,.12,.26,.39,ice)
  }
  fuselage.rotation.y=Math.PI;fuselage.scale.setScalar(.65)
+ const sample=sampler(fuselage,box,part)
+ const exhaust=[]
+ for(const k of [-1,1])for(const j of [-1,1]){
+  const jet=new T.Mesh(new T.ConeGeometry(.19,1,12).translate(0,.5,0).rotateX(j*Math.PI/2),
+   new T.MeshBasicMaterial({color:ice,transparent:true,opacity:.64,depthWrite:false,blending:T.AdditiveBlending}))
+  jet.position.set(k*1.21,-.13,j*1.49)
+  fuselage.add(jet);exhaust.push({jet,j})
+ }
  function update(time,loaded){
   const b=bayState(time)
   for(let i=0;i<2;i++){
@@ -104,11 +120,20 @@ export function belly(craft,box,sign){
   for(const p of posts){p.position.y=-2.12;p.scale.y=1.69+2.7*b.lift}
   // Clear the underside horizontally before climbing towards the ice face.
   const u=b.fly,v=Math.max(0,(u-.25)/.75)
-  for(const arm of arms)arm.rotation.x=-.88*(1-u)
+  sample(time)
+  for(const {jet,j} of exhaust){
+   const thrust=Math.sin(Math.PI*u)**.5
+   jet.visible=thrust>.015&&j===(time<8?-1:1)
+   jet.scale.y=jet.visible?thrust*1.36:.001
+  }
+  arms.forEach((arm,i)=>arm.position.x=(i?1:-1)*(.72+.28*(b.drop**.3)))
   fuselage.position.set(0,-3.14+lift.position.y+8.44*v*v*(3-2*v),-1.15-28.85*u)
   outer.position.z=-4.96+.62*b.outer;inner.position.z=-4.96+.62*b.inner
   trolley.position.set(1.92*b.cross,0,-2.53-2.43*b.slide-1.64*b.park)
-  capsule.visible=loaded||time>=sealTime
+  const reach=5.07+trolley.position.z
+  runner.scale.z=reach;runner.position.z=-5.07+reach/2
+  transfer(time,b,trolley.position)
+  capsule.visible=true
   if(loaded) capsule.position.set(1.92,-1.43,-4.96)
   else if(time<19) capsule.position.copy(fuselage.position).add(new T.Vector3(0,0,-1.38))
   else capsule.position.set(trolley.position.x,-3.14-.55*b.drop+1.02*b.raise+1.24*b.deliver,trolley.position.z)

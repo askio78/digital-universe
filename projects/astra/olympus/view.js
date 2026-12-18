@@ -1,3 +1,4 @@
+import {surface} from './surface.js'
 import {stores} from './stores.js'
 import {sortie,seats} from './sortie.js'
 import {propulsion,driveText} from './propulsion.js'
@@ -265,6 +266,13 @@ for(const d of [1,-1]){
  $(d>0?'eva':'starboard').onclick=()=>{$('enter').click();visit(d)}
 }
 $('dockEntry').onclick=()=>{$('enter').click();if(!inDock())jump(6)}
+const landing=surface(berth,renderer,flight,release,wake)
+$('surfaceGo').onclick=()=>{
+ if(!mission.active()&&boat.flying()){
+  if(flight.phase==='绕舰巡航')boat.orbit()
+  landing.start(false)
+ }
+}
 const mission=stores(scene,boat,systems,release,wake,berth)
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
@@ -411,7 +419,9 @@ for(const [id,d] of [['back',-1],['forward',1]]){
 }
 window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
+ if(landing.alive()){e.preventDefault();landing.key(e);return}
  if(!inside||mission.paused())return
+ if(e.code==='KeyG'&&!e.repeat&&boat.flying()&&!mission.active()){$('surfaceGo').click();return}
  if(e.code==='KeyU'&&!e.repeat&&flight.phase==='就座'){$('bayCam').click();return}
  if(e.code==='KeyJ'&&!e.repeat){$('inventory').click();return}
  if(e.code==='KeyZ'&&!e.repeat&&boat.flying()){$('prospect').click();return}
@@ -765,6 +775,7 @@ function walk(dt){
  }
  updateDock(cam)
  mission.update(cam)
+ $('surfaceGo').hidden=!boat.flying()||mission.active()
  $('mapBox').hidden=!showMap||mission.active()||mission.inspecting()
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
@@ -785,6 +796,7 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 if(location.hash==='#aft')frame('aft')
+if(location.hash==='#surface')$('trial').click()
 if(location.hash==='#dock')$('dockEntry').click()
 function ringStatus(){
  const status=$('ringStatus')
@@ -798,6 +810,7 @@ function ringStatus(){
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
+ if(landing.alive()){if(!document.hidden)landing.draw(dt);return}
  if(!document.hidden&&(inside||stage>=2)){
   advanceRings(rings,dt,drive[0],drive[1])
   if(!inside&&rail.moving)tram.step(dt,0,0,true,ringAngle())
