@@ -1,3 +1,4 @@
+import {jetDrive,flight} from './jetDrive.js'
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
@@ -134,19 +135,31 @@ export function myrmidon(){
    g.remove(...items);g.add(new T.Mesh(geo,mat))
   }
  }
- let ball=null
- function configure(useBall){
-  if(useBall&&!ball){
-   ball=ballDrive({group,box,mesh,white,orange,metal,dark,black,chrome,ice})
-   ball.root.traverse(o=>o.layers.enable(7))
-  }
-  if(ball)root.remove(ball.root)
-  root.remove(base);root.add(useBall?ball.root:base)
-  core.position.set(0,useBall ? .308:.201,0)
+ let ball=null,jet=null,active=base
+ function configure(useBall,useJet=false){
+  const parts={group,box,mesh,white,orange,metal,dark,black,chrome,ice}
+  if(useJet&&!jet)jet=jetDrive(parts)
+  if(useBall&&!ball)ball=ballDrive(parts)
+  root.remove(active)
+  active=useJet?jet.root:useBall?ball.root:base
+  if(active!==base)active.traverse(o=>o.layers.enable(7))
+  root.add(active)
+  core.position.set(0,useJet ? .255:useBall ? .308:.201,0)
+  core.rotation.y=active.rotation.y=0
   core.rotation.set(0,0,0)
   pose(handling(cycle))
  }
  function exhibit(useBall,t,moving,split,pushTime=0){
+  if(active===jet?.root){
+   const q=flight(moving?t:0)
+   jet.pose(q)
+   core.position.set(0,.255+.158*split,0)
+   core.rotation.y=active.rotation.y=q.yaw
+   head.rotation.set(.03*Math.sin(t*2),.105*Math.sin(t*1.9),0)
+   arms.forEach(update=>update({reach:q.reach,lift:0,grip:0}))
+   lamps.forEach(l=>l.material.color.setHex(q.reach===.25?idle:ice))
+   return q
+  }
   const q=roll(moving?t:0)
   core.position.y=(useBall ? .308:.201)+.158*split
   core.rotation.set(useBall?q.lean.z:0,0,useBall?-q.lean.x:0)

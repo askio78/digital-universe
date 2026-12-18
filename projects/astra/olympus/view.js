@@ -842,3 +842,4 @@ function animate(now){
  renderer.render(scene,orbit.enabled?camera:ortho)
 }
 requestAnimationFrame(animate)
+if(location.hash==='#jet'){$('antVisit').click();$('jetBase').click()}
