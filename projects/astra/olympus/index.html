@@ -77,10 +77,13 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 #cargoView section:first-child{align-self:flex-start}
 #cargoView small{color:#9fd5ea}
 #cargoView .row{flex-wrap:wrap;justify-content:center}
+#kitPick{position:absolute;right:var(--g);top:var(--g);gap:5px}
+#kitPick button{padding:0 10px;height:32px}
+@media(max-width:860px){#kitPick{top:123px;padding:5px!important}}
 #supplyTitle{font-size:18px;font-weight:600}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.12.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.12.1</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
@@ -126,7 +129,8 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 </section>
 <div hidden id="cargoView">
 <section><small>D01　 /　信使号　·　船务监视</small><div id="supplyTitle"></div><small id="supplyNote"></small></section>
-<section class="row"><div id="supplyNav" class="row"></div><button id="endSupply">返回 Esc</button></section>
+<section id="kitPick" class="row" hidden></section>
+<section class="row"><div id="supplyNav"  class="row"></div><button id="endSupply">返回 Esc</button></section>
 </div>
 <div hidden id="planet">
 <section><small>EX–01　 /　地表起降试验</small><div id="zone"></div><div id="groundReport"></div></section>

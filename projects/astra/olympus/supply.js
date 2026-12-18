@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {route} from './freight.js'
-import {DOCK} from './sortie.js'
+import {DOCK,seats} from './sortie.js'
 const $=id=>document.getElementById(id)
 export function supply(scene,renderer,berth,boat,release,wake){
  const {bay,depot,base,craft}=berth
@@ -8,8 +8,22 @@ export function supply(scene,renderer,berth,boat,release,wake){
  for(const obj of [depot.root,bay.tube,bay.freight,bay.capsule,...scene.children.filter(o=>o.isLight)])
   obj.traverse(m=>m.layers.enable(6))
  let mode='',t=0,commit=null,inventory,previous
+ const {kits}=berth
+ let picked=-1
+ seats.forEach(({name},i)=>{
+  const b=document.createElement('button')
+  b.textContent=name.slice(0,2);b.title=name+' · 检视或收回'
+  b.onclick=()=>{
+   picked=kits.select(i)
+   for(const [j,item] of [...$('kitPick').children].entries())item.classList.toggle('on',j===picked)
+  }
+  $('kitPick').append(b)
+ })
  const pages=['舱外服与背包','设备架与 S01','三机托架','低温仓','卸货演示']
  function tab(i){
+  kits.reset();picked=-1
+  $('kitPick').hidden=i!==0
+  for(const b of $('kitPick').children)b.classList.remove('on')
   t=0;mode=pages[i]
   for(const [j,b] of [...$('supplyNav').children].entries())b.classList.toggle('on',i===j)
   berth.update({...boat.s,storage:1})
@@ -32,7 +46,7 @@ export function supply(scene,renderer,berth,boat,release,wake){
  }
  function close(){
   if(!mode||commit)return
-  mode='';bay.cover.visible=true
+  kits.reset();mode='';bay.cover.visible=true
   berth.update(boat.s);bay.update(0,!!inventory.cargo)
   depot.move(route(0));depot.stock(inventory.ice)
   ;[base.visible,craft.visible]=previous
@@ -51,9 +65,10 @@ export function supply(scene,renderer,berth,boat,release,wake){
   cam.layers.set(i>=3?6:1)
   bay.cover.visible=i!==2&&i!==4
   if(i<=1){
+   if(!i)kits.draw(dt)
    const k=i?1:-1
    view(-k*1.1,-.086,41.837,k*1.73,-.297,41.906)
-   info=i?'急救 · 维修 · 地质采样 · 信标　 /　下层保留样品接收位':'两套舱外服 · 两组生命保障背包　 /　主副驾驶 + 四名乘员'
+   info=i?'急救 · 维修 · 地质采样 · 信标　 /　下层保留样品接收位':picked<0?'六人配装　·　按座号抽出舱外服与背包':seats[picked].name+'　·　舱外服、头盔与生命保障背包　·　再按收回'
   }else if(i===2){
    bay.update(0,!!inventory.cargo)
    const dy=bay.fuselage.position.y

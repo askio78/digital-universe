@@ -156,7 +156,7 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {base,craft,bay,depot,frame,passage,sleeve,controls:instruments.controls,update(s){
+ return {base,craft,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s){
   frame.docked(s)
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)

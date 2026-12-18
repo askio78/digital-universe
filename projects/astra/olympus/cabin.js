@@ -31,7 +31,7 @@ export function cabin(craft,base,box,sign){
    box(g,metal,k*.07,.74,-.09,.14,.13,.07)
   }
  }
- equipment(craft,box,sign)
+ const kits=equipment(craft,box,sign)
  const shutter=part('S01 / 储物柜卷帘',1.62,1.04,-4.96)
  for(let j=0;j<12;j++)box(shutter,pale,0,-.1-j*.2,0,.055,.187,1.28)
  box(shutter,orange,-.035,-2.25,0,.05,.08,.58)
@@ -91,13 +91,6 @@ export function cabin(craft,base,box,sign){
   const grip=new T.Mesh(new RoundedBoxGeometry(.091,.204,.118,3,.033),new T.MeshStandardMaterial({color:dark}))
   grip.position.y=.182;grip.rotation.x=.16;stick.add(grip)
   box(stick,orange,0,.249,-.047,.048,.033,.046)
- }
- for(const [z,c] of [[-5.32,0xbb3522],[-4.88,pale],[-4.51,pale]]){
-  const tank=new T.Mesh(new T.CylinderGeometry(.145,.145,.58,16),new T.MeshStandardMaterial({color:c}))
-  tank.position.set(-1.87,-.27,z);craft.add(tank)
-  box(trim,dark,-1.87,.07,z,.15,.1,.14)
-  box(trim,orange,-1.8,.119,z,.26,.033,.084)
-  box(trim,metal,-1.71,-.32,z,.05,.078,.36)
  }
  box(trim,dark,0,1.04,.73,1.74,.9,.2)
  sign(craft,'01　/　驾驶舱',0,.74,.615,1.55)
@@ -186,6 +179,7 @@ export function cabin(craft,base,box,sign){
   }
   texture.needsUpdate=true
  }
+ update.kits=kits
  update.controls=controls
  return update
 }
