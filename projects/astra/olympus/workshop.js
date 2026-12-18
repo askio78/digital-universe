@@ -42,7 +42,7 @@ export function workshop(){
  }
  const bot=myrmidon(),core=bot.root.getObjectByName('CORE-01 / 通用上身')
  const modules=slots.map(id=>{
-  bot.configure(id);bot.exhibit(0,false,0)
+  bot.configure(id);bot.exhibit(0,false,0,4,{tuck:1})
   return bot.root.children.find(m=>m!==core)
  })
  const trays=modules.map((m,i)=>{

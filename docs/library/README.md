@@ -1,6 +1,6 @@
 # 数字宇宙 · 资产总目录
 
-2026-12-18　｜　奥林匹斯号 V0.13.8　｜　[开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
+2026-12-18　｜　奥林匹斯号 V0.13.9　｜　[开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
 
 新会话先读本页和开发记录。按模块打开源码，避免一次读取合并后的 HTML、GLB 和所有历史档案。目录编号用于检索，模型和游戏内仍沿用原有编号。
 
@@ -11,9 +11,9 @@
 | YL-001 | 游鳞 · 已发布 | [生成器、材质、骨骼、分镜及配乐](../../projects/youlin/README.md) | [网页、GLB、Blender、正片和音轨](../../assets/youlin) |
 | AST-001 | 星渊号 · V1.1 技术验证原型 | [分层建模与启动交互](../../projects/astra) | [Astra.html 与演示](../../assets/astra) |
 | HEP-001 | 赫菲斯托斯工坊 · V2.0 龙骨 | [工作台、共享船体、K1 方案导入导出](../../projects/astra/workbench/README.md) | [Keel.html](../../assets/astra/Keel.html) |
-| OLY-001 | 奥林匹斯号 · V0.13.8 在建 | [总装、舱内行走、重力环和系统](../../projects/astra/olympus) | [离线体验、静态 GLB 与截图](../../assets/olympus) |
-| MYR-001 | 工蚁 MYR-01 · 通用上身与五种底盘 | [底盘、伸缩臂与动作](../../projects/astra/olympus/myrmidon.js) 使用 three、terrain.ease，freight 驱动 D01 交接 | [W01](../../assets/olympus/MYR-01.glb) · [B01](../../assets/olympus/MYR-01-B01.glb) · [T01](../../assets/olympus/MYR-01-T01.glb) · [L04](../../assets/olympus/MYR-01-L04.glb) · [L02](../../assets/olympus/MYR-01-L02.glb) · [检视与演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#myr) · [球轮演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#ball) · [舰外检修演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#jet) · [四足越障](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#legs) · [双足作业](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#biped) · [表情面屏](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#face) |
-| 赫菲斯托斯 · 换装台 | [转盘与夹具](../../projects/astra/olympus/workshop.js) | [静态 GLB](../../assets/olympus/Hephaestus-01.glb) | [五位换装台](https://askio78.github.io/digital-universe/assets/olympus/?v=0138#forge) |
+| OLY-001 | 奥林匹斯号 · V0.13.9 在建 | [总装、舱内行走、重力环和系统](../../projects/astra/olympus) | [离线体验、静态 GLB 与截图](../../assets/olympus) |
+| MYR-001 | 工蚁 MYR-01 · 通用上身与五种底盘 | [底盘、伸缩臂与动作](../../projects/astra/olympus/myrmidon.js) 使用 three、terrain.ease，freight 驱动 D01 交接 | [W01](../../assets/olympus/MYR-01.glb) · [B01](../../assets/olympus/MYR-01-B01.glb) · [T01](../../assets/olympus/MYR-01-T01.glb) · [L04](../../assets/olympus/MYR-01-L04.glb) · [L02](../../assets/olympus/MYR-01-L02.glb) · [检视与演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#myr) · [球轮演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#ball) · [舰外检修演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#jet) · [四足越障](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#legs) · [双足作业](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#biped) · [表情面屏](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#face) · [三指手](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#arms) |
+| 赫菲斯托斯 · 换装台 | [转盘与夹具](../../projects/astra/olympus/workshop.js) | [静态 GLB](../../assets/olympus/Hephaestus-01.glb) | [五位换装台](https://askio78.github.io/digital-universe/assets/olympus/?v=0139#forge) |
 
 ## 奥林匹斯号可复用组件
 

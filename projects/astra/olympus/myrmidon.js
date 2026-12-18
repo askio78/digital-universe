@@ -1,3 +1,4 @@
+import {buildArm,gesture} from './arm.js'
 import {facePanel} from './face.js'
 import {biped,service} from './biped.js'
 import {legDrive,walk} from './legDrive.js'
@@ -85,33 +86,7 @@ export function myrmidon(){
   box(head,dark,k*.119,.091,-.048,.023,.032,.035)
   const lamp=box(head,ice,k*.119,.11,-.048,.017,.01,.018)
   lamp.material=lamp.material.clone();lamps.push(lamp)
-  const arm=group(carrier,k>0?'右伸缩臂':'左伸缩臂',0,0,0)
-  const joint=group(arm,'肘轴',0,0,0),hand=group(arm,'夹爪',0,0,0)
-  const shoulder=V(k*.169,.318,.004)
-  for(const [c,r,w] of [[dark,.058,.082],[orange,.045,.091],[chrome,.029,.098]]){
-   disc(arm,c,shoulder.x,shoulder.y,shoulder.z,r,w).rotation.y=Math.PI/2
-   disc(joint,c,0,0,0,r*.73,w*.75).rotation.y=Math.PI/2
-  }
-  function link(c,w){
-   const part=box(arm,c,0,0,0,w,.1,w,.008);part.name='连杆'
-   return (a,b)=>{
-    const v=b.clone().sub(a)
-    part.position.copy(a).lerp(b,.5);part.scale.y=v.length()/.1
-    part.quaternion.setFromUnitVectors(V(0,1,0),v.normalize())
-   }
-  }
-  const upper=link(white,.064),piston=link(metal,.043),sleeve=link(orange,.063),rod=link(chrome,.039)
-  box(hand,dark,0,0,0,.049,.1,.133,.009)
-  for(const j of [-1,1]){
-   box(hand,orange,-k*.02,j*.038,0,.038,.021,.124)
-   box(hand,black,-k*.039,j*.035,0,.012,.029,.044)
-  }
-  arms.push(q=>{
-   const elbow=joint.position.set(k*(.203+.06*q.reach),.244+.21*q.reach,.115+.14*q.reach)
-   const wrist=hand.position.set(k*(.242+.053*q.reach-.067*q.grip),.27+.3*q.reach+.095*q.lift,.212+.408*q.reach-.14*q.lift)
-   const a=shoulder.clone().lerp(elbow,.69),b=elbow.clone().lerp(wrist,.53)
-   upper(shoulder,a);piston(a,elbow);sleeve(elbow,b);rod(b,wrist)
-  })
+  arms.push(buildArm({carrier,k,group,disc,box,mesh,V,white,orange,metal,dark,black,chrome,ice}))
  }
  // Batch only rigid parts sharing the same parent. Keep joints independent.
  const groups=[]
@@ -149,7 +124,10 @@ export function myrmidon(){
   core.rotation.set(0,0,0)
   pose(handling(cycle))
  }
- function exhibit(t,moving,split,pushTime=0){
+ function exhibit(t,moving,split,pushTime=4,options={}){
+  const {waveTime=5,fingers,tuck=0}=options
+  const action=gesture(waveTime,pushTime)
+  const natural={t,tuck,...action,waveTime,show:fingers?1:0,fingers}
   const useBall=active===ball?.root
   if(active===pair?.root){
    const q=service(moving?t:0)
@@ -158,7 +136,7 @@ export function myrmidon(){
    head.rotation.set(.08+.18*q.extend,q.extend*(ease((t-6.2)/.5)-.5)*.62+.05*Math.sin(t*2),0)
    arms.forEach((update,i)=>{
     const swing=q.feet[i].z-q.feet[1-i].z
-    update({reach:.3*q.extend+.04*q.press[i],lift:.4*(1-q.extend)+swing,grip:0})
+    update({...natural,swing,reach:.3*q.extend+.04*q.press[i],extend:q.extend})
    })
    return q
   }
@@ -167,7 +145,7 @@ export function myrmidon(){
    legs.pose(q)
    core.position.set(0,.296+.158*split,0)
    head.rotation.set(moving ? .18:.04,.15*Math.sin(t*1.6),0)
-   arms.forEach(update=>update({reach:0,lift:.56,grip:0}))
+   arms.forEach(update=>update({...natural,tuck:1}))
    return q
   }
   if(active===jet?.root){
@@ -176,7 +154,7 @@ export function myrmidon(){
    core.position.set(0,.255+.158*split,0)
    core.rotation.y=active.rotation.y=q.yaw
    head.rotation.set(.03*Math.sin(t*2),.105*Math.sin(t*1.9),0)
-   arms.forEach(update=>update({reach:q.reach,lift:0,grip:0}))
+   arms.forEach(update=>update({...natural,tuck:1,reach:q.reach,extend:q.reach*4}))
    lamps.forEach(l=>l.material.color.setHex(q.reach===.25?idle:ice))
    return q
   }
@@ -190,6 +168,7 @@ export function myrmidon(){
    core.position.set(0,.188,0).applyQuaternion(core.quaternion)
    core.position.y+=.12+.158*split
   }
+  arms.forEach(update=>update(natural))
   const scan=Math.sin(1.53*t)
   head.rotation.set(.05*Math.sin(2*t),moving ? .45*Math.sin(t*1.25):.24*scan,.09*scan)
   lamps.forEach(l=>l.material.color.setHex(moving||q.lean.length()>.005?ice:idle))
@@ -202,7 +181,7 @@ export function myrmidon(){
   head.rotation.y=q.scan*(.36*(1-q.reach)-.1*q.travel)
   head.rotation.x=.09*q.scan-.19*q.reach
   wheels.forEach(w=>w.rotation.z=-(q.z-15)/.067)
-  arms.forEach(update=>update(q))
+  arms.forEach(update=>update({...q,heavy:true}))
  }
  pose(handling(cycle))
  return {root,pose,configure,exhibit,face,head}

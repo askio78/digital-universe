@@ -847,3 +847,4 @@ if(location.hash==='#legs'){$('antVisit').click();$('legBase').click()}
 if(location.hash==='#biped'){$('antVisit').click();$('twoBase').click()}
 if(location.hash==='#face'){$('antVisit').click();$('portrait').click()}
 if(location.hash==='#forge'){$('antVisit').click();$('forgeOpen').click()}
+if(location.hash==='#arms'){$('antVisit').click();$('wave').click()}

@@ -28,7 +28,7 @@ assert.ok(flight(13).offset.length()<1e-8)
 const q=bot.exhibit(6.5,true,0)
 fixture.panel.rotation.y=0
 const pads=fixture.panel.getObjectsByProperty('name','检修触点')
-for(const hand of find('夹爪')){
+for(const hand of find('腕部快换接口')){
  root.updateMatrixWorld()
  const bounds=new T.Box3().setFromObject(hand,true).translate(q.offset)
  const pad=pads.find(p=>Math.sign(p.position.x)===Math.sign(hand.position.x))

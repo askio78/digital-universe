@@ -87,7 +87,7 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 #supplyTitle{font-size:18px;font-weight:600}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.13.8</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.13.9</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
 <nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
@@ -136,7 +136,10 @@ body.surface #deck,body.surface header,body.surface footer,body.surface #propuls
 <section id="antPanel" hidden>
 <div class="row" style="margin-bottom:8px"><button id="wheelBase">W01 四轮</button><button id="ballBase">B01 滚珠</button><button id="jetBase">T01 舰外</button><button id="legBase">L04 四足</button><button id="twoBase">L02 双足</button></div><div class="row" style="margin-bottom:8px"><button id="coupling">拆开接口</button><button id="practice" class="on">搬运演练</button><button id="freeze">暂停</button><button id="antFile">导出 GLB</button></div>
 <div class="row" id="moods" style="margin-bottom:7px"></div><div class="row"><button id="portrait">面屏特写</button><button id="forgeOpen" class="on">赫菲斯托斯 · 换装台</button></div>
-<button id="nudge" hidden style="width:100%;margin-top:7px">轻推一下 · 测试自稳</button>
+<div id="handTools" style="margin-top:7px">
+<div class="row"><button id="wave">挥手问好</button><button id="handView">三指调试</button><button id="grasp">握拳</button></div>
+<div id="digits" hidden></div></div>
+<button id="nudge"  hidden style="width:100%;margin-top:7px">轻推一下 · 测试自稳</button>
 <input type="range" id="antStep" aria-label="搬运进度" min="0" max="13" value="0" step=".01">
 </section>
 <section id="forgePanel" hidden>

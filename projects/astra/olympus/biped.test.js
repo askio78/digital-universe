@@ -5,7 +5,7 @@ import {consoleRig,service} from './biped.js'
 
 const bot=myrmidon(),find=name=>bot.root.getObjectsByProperty('name',name)
 bot.configure('L02')
-const feet=find('防滑靴'),hips=find('髋关节'),knees=find('膝关节'),hands=find('夹爪')
+const feet=find('防滑靴'),hips=find('髋关节'),knees=find('膝关节'),hands=find('腕部快换接口')
 assert.equal(feet.length,2)
 const bench=consoleRig()
 bench.rig.rotation.y=0

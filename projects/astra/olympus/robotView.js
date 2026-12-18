@@ -30,8 +30,35 @@ export function robotView(scene,depot,bay){
  depot.bot.root.traverse(o=>o.layers.enable(7))
  scene.children.filter(o=>o.isLight).forEach(o=>o.layers.enable(7))
  let two=false,station,jet=false,fixture,legs=false,track
+ let waveTime=5,inspect=false,closing=false,curl=0
+ const controlsH01=['食指','中指','拇指'].map(name=>{
+  const label=document.createElement('label'),input=document.createElement('input')
+  label.style.cssText='display:flex;align-items:center;gap:12px;margin:7px 6px'
+  input.type='range';input.min=0;input.max=100;input.value=0
+  input.style.cssText='flex:1;accent-color:#fa8c40'
+  input.oninput=()=>{closing=false;curl=0;$('grasp').textContent='握拳'}
+  label.append(name,input);$('digits').append(label)
+  return input
+ })
+ function hands(on=false){
+  inspect=on;waveTime=5;closing=false;curl=0;pushTime=4
+  $('grasp').textContent='握拳'
+  $('handView').textContent=on?'退出调试':'三指调试'
+  $('digits').hidden=!on
+  controlsH01.forEach(input=>input.value=0)
+  if(on)focusFace(false)
+ }
+ $('wave').onclick=()=>{hands();focusFace(false);waveTime=0}
+ $('handView').onclick=()=>hands(!inspect)
+ $('grasp').onclick=()=>{
+  if(!inspect)hands(true)
+  closing=!closing
+  $('grasp').textContent=closing?'松开':'握拳'
+  curl=closing?1:-1
+ }
  let choice=0,closeup=false
  function focusFace(on){
+  if(on)hands()
   closeup=on
   $('portrait').textContent=on?'全身':'面屏特写'
   $('portrait').classList.toggle('on',on)
@@ -49,6 +76,8 @@ export function robotView(scene,depot,bay){
  let play=false,run=false,time=0,yaw=.65,el=.31,dist=1.13,drag
  let pushTime=4,ball=false,idleTime=0,apart=false,gap=0
  function split(on){
+  hands()
+  $('handTools').hidden=on||run
   apart=on;pushTime=4
   $('portrait').disabled=on||run
   if(on)focusFace(false)
@@ -137,7 +166,7 @@ export function robotView(scene,depot,bay){
   slider.setAttribute('aria-label',two?'作业进度':legs?'越障进度':jet?'检修进度':ball?'滚动进度':'搬运进度')
   state(false)
  }
- $('nudge').onclick=()=>{if(ball&&!run&&!apart&&gap===0&&pushTime>=2)pushTime=0}
+ $('nudge').onclick=()=>{if(ball&&!run&&!apart&&gap===0&&pushTime>=2){hands();focusFace(false);pushTime=0}}
  $('twoBase').onclick=()=>setBase('L02')
  $('legBase').onclick=()=>setBase('L04')
  $('jetBase').onclick=()=>setBase('T01')
@@ -206,6 +235,10 @@ export function robotView(scene,depot,bay){
   if(fixture){
    fixture.panel.visible=jet&&run
   }
+  waveTime=Math.min(5,waveTime+dt)
+  if(curl)controlsH01.forEach((input,i)=>{
+   input.value=Math.min(100,Math.max(0,+input.value+dt*curl*(212-i*21)))
+  })
   idleTime+=dt
   pushTime=Math.min(4,pushTime+dt)
   $('nudge').disabled=apart||gap>0||pushTime<2
@@ -218,7 +251,7 @@ export function robotView(scene,depot,bay){
   if(freight){target.x-=.235;target.y+=.085}
   let motion
   if(!freight){
-   motion=depot.bot.exhibit(run?time:idleTime,run,gap,pushTime)
+   motion=depot.bot.exhibit(run?time:idleTime,run,gap,pushTime,{waveTime,fingers:inspect?controlsH01.map(input=>input.value/100):null})
    if(jet&&run)fixture.update(motion)
    const offset=motion.offset.applyQuaternion(depot.bot.root.quaternion)
    depot.bot.root.position.add(offset)
@@ -243,14 +276,28 @@ export function robotView(scene,depot,bay){
    target.y+=(ball ? .052:0)+gap*.079
   }
   const face=expression(run?time:idleTime,{choice,run,push:pushTime,apart})
+  if(waveTime<3.18){
+   if(!choice)face.mood=2
+   depot.bot.head.rotation.z+=.12*Math.sin(waveTime*3.6)*Math.sin(Math.PI*waveTime/3.18)
+  }
   depot.bot.face(face)
   if(face.mood===5&&!run)depot.bot.head.rotation.x+=.22
   const a=freight?yaw-.44:yaw-Math.PI/2+(two&&run ? 1.43:legs&&run ? .61:jet&&run ? 1.59:0)
   cam.layers.set(freight?6:7)
   const pitch=jet ? el-.22:ball ? Math.max(.025,el-.16):el
-  const radius=dist*(freight?1.57:1+(two ? (run ? .37:.24):legs ? .28:0)+(jet ? (run ? .32:.1):0)+gap*.23+(ball ? .15:0)+(run ? .19:0))
+  const radius=dist*(freight?1.57:1+(!run ? .08:0)+(two ? (run ? .37:.24):legs ? .28:0)+(jet ? (run ? .32:.1):0)+gap*.23+(ball ? .15:0)+(run ? .19:0))
   cam.position.set(Math.sin(a)*Math.cos(pitch),Math.sin(pitch),Math.cos(a)*Math.cos(pitch)).multiplyScalar(radius).add(target)
   if(freight)cam.position.y=Math.max(cam.position.y,-5.04)
+  if(!run&&!closeup&&!inspect&&cam.aspect>1.35){
+   const shift=new T.Vector3(Math.cos(a),0,-Math.sin(a)).multiplyScalar(radius*.118)
+   target.add(shift);cam.position.add(shift)
+  }
+  if(inspect){
+   const wrist=depot.bot.root.getObjectsByProperty('name','腕部快换接口')[1]
+   wrist.getWorldPosition(target)
+   target.y+=.063
+   cam.position.set(Math.sin(a)*Math.cos(pitch),Math.sin(pitch),Math.cos(a)*Math.cos(pitch)).multiplyScalar(.274*dist).add(target)
+  }
   if(closeup){
    const head=depot.bot.head
    head.getWorldPosition(target)
@@ -265,6 +312,8 @@ export function robotView(scene,depot,bay){
    target.y+=.03*zoom
   }
   cam.lookAt(target)
+  if(waveTime<3.18)return ['H01　/　挥手问好','三指机械手　·　肩肘腕联动']
+  if(inspect)return ['H01　/　三指机械手','独立调节指节　·　拖动环视　·　滚轮缩放']
   if(closeup)return ['CORE–01　/　表情面屏',(choice?'手动':'自动')+'　·　'+moods[face.mood]+'　·　滚轮缩放']
   if(two)return ['MYR–01　/　L02 双足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'双足驻停　·　检修台复位']
   if(legs)return ['MYR–01　/　L04 四足',run?motion.phase+'　·　'+time.toFixed(1)+' / 13 s':apart?'腰部快锁 · 分离检视':'四足驻停　·　阶梯高 50 / 90 mm']
