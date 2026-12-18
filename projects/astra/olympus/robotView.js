@@ -112,8 +112,9 @@ export function robotView(scene,depot,bay){
   }
   const a=freight?yaw-.44:yaw-Math.PI/2
   cam.layers.set(freight?6:7)
+  const pitch=ball ? Math.max(.025,el-.16):el
   const radius=dist*(freight?1.57:1+gap*.23+(ball ? .15:0)+(run ? .19:0))
-  cam.position.set(Math.sin(a)*Math.cos(el),Math.sin(el),Math.cos(a)*Math.cos(el)).multiplyScalar(radius).add(target)
+  cam.position.set(Math.sin(a)*Math.cos(pitch),Math.sin(pitch),Math.cos(a)*Math.cos(pitch)).multiplyScalar(radius).add(target)
   if(freight)cam.position.y=Math.max(cam.position.y,-5.04)
   cam.lookAt(target)
   if(ball)return ['MYR–01　/　B01 滚珠','CORE–01　·　'+(run?motion.phase+'　'+time.toFixed(1)+' s':apart?'腰部快锁 · 分离检视':pushTime<2?'球轮纠偏　·　自动回正':'陀螺仪　·　平衡驻停')]

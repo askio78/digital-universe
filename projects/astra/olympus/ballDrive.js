@@ -66,18 +66,42 @@ export function ballDrive({group,box,mesh,white,orange,metal,dark,black,chrome,i
   const mark=box(tyre,n%3?metal:orange,.119*Math.cos(a),0,-.119*Math.sin(a),.003,.038,.012,.001)
   mark.rotation.y=a
  }
- const band=(r,y,h,c)=>mesh(frame,'band'+r+','+h,()=>new T.CylinderGeometry(r*.97,r,h,48),c,0,y-radius,0)
- band(.13,.254,.024,dark);band(.153,.266,.018,orange);band(.158,.284,.022,white)
- band(.105,.301,.014,metal)
- band(.124,.249,.005,ice)
+ // Profiles use (radius, height above deck). The lip leaves 60 mm
+ // of the 240 mm wheel exposed. The housing tilts about the ball centre.
+ const shell=group(frame,'B01 / 包覆式轮舱',0,0,0)
+ function skin(name,color,profile){
+  const part=mesh(shell,name,()=>new T.LatheGeometry(
+   [...profile,profile[0]].map(([r,y])=>new T.Vector2(r,y-radius)),64
+  ),color,0,0,0)
+  part.name=name
+ }
+ skin('防尘唇口',black,[[.112,.06],[.12,.06],[.13,.074],[.134,.09],[.122,.09]])
+ skin('下护圈',metal,[[.125,.074],[.131,.074],[.142,.096],[.143,.105],[.128,.105]])
+ skin('轮舱内衬',dark,[[.127,.098],[.141,.098],[.152,.147],[.152,.218],[.14,.267],[.128,.267],[.128,.148]])
+ skin('下壳',white,[[.14,.101],[.144,.101],[.151,.119],[.156,.145],[.156,.161],[.153,.164],[.148,.164]])
+ skin('检修带',dark,[[.15,.16],[.154,.16],[.154,.202],[.15,.202]])
+ skin('上壳',white,[[.15,.197],[.155,.197],[.158,.201],[.158,.225],[.155,.241],[.148,.255],[.138,.263],[.137,.217]])
+ skin('橙色识别环',orange,[[.137,.261],[.142,.261],[.142,.272],[.137,.276],[.128,.276]])
+ skin('腰座',metal,[[0,.252],[.129,.252],[.137,.276],[.128,.288],[.105,.293],[.105,.308],[0,.308]])
+ for(const sign of [-1,1]){
+  const face=group(shell,'状态窗',0,.06,0)
+  face.rotation.y=sign===1?0:Math.PI
+  box(face,black,0,0,.153,.094,.029,.012,.006)
+  box(face,ice,0,0,.16,.061,.006,.003,.001)
+  const side=group(shell,'散热格栅',0,.06,0)
+  side.rotation.y=sign*Math.PI/2
+  for(let n=-3;n<=3;n++){
+   const slot=group(side,'导流片',0,0,0)
+   slot.rotation.y=.104*n
+   box(slot,n===-3?orange:metal,0,0,.155,.007,.023,.004,.001).rotation.z=-.25
+  }
+ }
  for(let i=0;i<3;i++){
   const drive=group(frame,'驱动滚轮',0,0,0)
   drive.rotation.y=i*2*Math.PI/3
   box(drive,dark,0,.108,.098,.074,.052,.043,.012)
   const wheel=mesh(drive,'roller',()=>new T.CylinderGeometry(.022,.022,.052,24),metal,0,.099,.101)
   wheel.rotation.z=Math.PI/2
-  box(drive,white,0,.113,.121,.081,.045,.018,.008)
-  box(drive,ice,0,.113,.131,.042,.006,.003,.001)
  }
  function pose(q){
   tyre.quaternion.copy(q.spin)
