@@ -1,3 +1,5 @@
+import {outerStop,acceptedAt} from './ringFreight.js'
+import {ease} from './terrain.js'
 import {DOCK} from './sortie.js'
 import {delivered} from './dispatch.js'
 import {berth,unloaded,origin,length} from './keel.js'
@@ -12,8 +14,36 @@ const $=id=>document.getElementById(id)
 export function cargoView(scene){
  const screen=$('cargoView'),slider=$('loadTime')
  let cell,active=false,playing=false,accepted=false,time=0,zoom=1,yaw=.24,pitch=.31,drag,detail=false
+ let overview=false
+ const locator=new T.Mesh(new T.RingGeometry(3.5,4.6,48),new T.MeshBasicMaterial({color:0xff9c41,depthTest:false}))
+ locator.layers.set(8);locator.visible=false;locator.renderOrder=120
+ scene.add(locator)
+ const diagram=new T.Group()
+ scene.add(diagram)
+ diagram.position.set(0,.36,origin-length-2.93)
+ diagram.visible=false
+ const mapLine=new T.MeshBasicMaterial({color:0x43728c})
+ const mapActive=new T.MeshBasicMaterial({color:0x65e8ff})
+ const lines=Array.from({length:8},(_,i)=>{
+  const group=new T.Group()
+  group.rotation.z=i*Math.PI/4;diagram.add(group)
+  const track=new T.Mesh(new T.BoxGeometry(92,.69,.14),mapLine)
+  track.position.set(53.5,0,1.18)
+  const point=new T.Mesh(new T.CircleGeometry(1.82,20),mapLine)
+  point.position.set(100,0,1.23);group.add(track,point)
+  return [track,point]
+ })
+ for(const r of [7.5,100]){
+  const rim=new T.Mesh(new T.RingGeometry(r-.48,r+.48,192),mapLine)
+  rim.position.z=1.15;diagram.add(rim)
+ }
+ diagram.traverse(m=>m.layers.set(8))
+ $('orbitCargo').onclick=()=>{overview=!overview;controls()}
  let qc=false,elapsed=0,decision='',sample=samples[0]
- const hauling=()=>decision==='trunk'||decision==='unload'
+ const enterRing=()=>decision==='unload'&&elapsed===unloaded
+ const atRing=()=>decision==='sync'&&elapsed===outerStop
+ const radial=()=>decision==='sync'||decision==='store'
+ const hauling=()=>radial()||decision==='trunk'||decision==='unload'
  const launch=()=>decision==='dispatch'&&elapsed===delivered
  const receive=()=>decision==='trunk'&&elapsed===berth
  const outgoing=()=>elapsed===complete&&decision==='refine'
@@ -48,7 +78,8 @@ export function cargoView(scene){
   if(time!==finish&&time!==0)return
   const route=$('qcNext').dataset.route
   delete $('qcNext').dataset.route
-  startQC(samples[route==='#ore'||route==='#oreRun'||route==='#keelOre'?1:route==='#isolate'?2:0])
+  startQC(samples[route==='#ore'||route==='#oreRun'||route==='#keelOre'||route==='#syncOre'?1:route==='#isolate'?2:0])
+  if(route==='#sync'||route==='#syncOre'){elapsed=unloaded;decision='unload';controls()}
   if(route==='#keel'||route==='#keelOre'){elapsed=delivered;decision='dispatch';controls()}
   if(route==='#waterRun'||route==='#oreRun'){elapsed=complete;decision='refine';controls()}
   if(route==='#ore'||route==='#ice'){
@@ -63,23 +94,30 @@ export function cargoView(scene){
  $('qcRelease').onclick=()=>decide('release')
  $('qcHold').onclick=()=>decide('hold')
  function controls(){
+  if(!qc||!radial())overview=false
+  $('orbitCargo').hidden=!qc||!radial()
+  $('orbitCargo').textContent=overview?'返回接驳舱':'全环俯瞰'
   $('qcControls').hidden=!qc
   $('qcNext').hidden=qc||playing||(time!==0&&time!==finish)
   $('qcNext').textContent=time?'进入 Q01 检疫舱':'直接试验检疫'
   slider.disabled=$('loadView').disabled=$('loadReset').disabled=$('loadPlay').disabled=!!mode
   slider.setAttribute('aria-label',qc?'检疫进度':'货箱交接进度')
   $('loadView').textContent=detail?'全景':'跟随货箱'
+  $('loadView').disabled=!!mode||overview
   $('loadView').classList.toggle('on',detail)
   if(qc){
    const q=status(),pending=elapsed===review&&!decision
    $('qcDecide').hidden=!pending||!!mode
    $('qcHold').disabled=count()>=slots.length
    $('railMap').hidden=!hauling()
-   if(hauling())slider.setAttribute('aria-label','龙骨干线演练进度')
+   $('railMap').firstElementChild.firstElementChild.textContent=radial()?'轴心':'D01 · 316 m'
+   $('railMap').firstElementChild.lastElementChild.textContent=radial()?'后环 · 100 m':'R02 · 431 m'
+   if(radial())$('loadView').textContent=detail?'全景':'跟随接驳舱'
+   if(hauling())slider.setAttribute('aria-label',radial()?'后环接驳演练进度':'龙骨干线演练进度')
    $('qcProcess').hidden=hauling()||!count()||!!mode||playing||(elapsed!==0&&!pending&&elapsed!==q.limit)
    $('qcRelease').disabled=!q.result.lane
    $('loadPlay').disabled=pending||!!mode
-   $('loadPlay').textContent=mode?'处理中':pending?'等待处置':playing?'暂停':launch()?'干线发车':receive()?'确认接收':outgoing()?'派遣工蚁':ready()?(q.result.lane<0?'融冰净化':'选矿压制'):elapsed===q.limit?'下一箱':elapsed?'继续':'开始检疫'
+   $('loadPlay').textContent=mode?'处理中':pending?'等待处置':playing?'暂停':enterRing()?'同步入环':atRing()?'外环接收':launch()?'干线发车':receive()?'确认接收':outgoing()?'派遣工蚁':ready()?(q.result.lane<0?'融冰净化':'选矿压制'):elapsed===q.limit?'下一箱':elapsed?'继续':'开始检疫'
    slider.max=q.limit;slider.value=elapsed
    for(const [i,b] of [...$('qcSamples').children].entries()){
     b.classList.toggle('on',samples[i]===sample)
@@ -100,6 +138,7 @@ export function cargoView(scene){
    cell=cargoCell();scene.add(cell.root)
    scene.children.filter(c=>c.isLight).forEach(c=>c.layers.enable(8))
   }
+  diagram.visible=locator.visible=false;overview=false
   if(cell)cell.root.visible=on
   if(on){
    $('cargoLabel').textContent='D01　/　标准货箱交接试验'
@@ -108,7 +147,9 @@ export function cargoView(scene){
  }
  $('loadPlay').onclick=()=>{
   if(qc){
-   if(launch()){decision='trunk';detail=false}
+   if(enterRing()){decision='sync';detail=false}
+   else if(atRing()){decision='store'}
+   else if(launch()){decision='trunk';detail=false}
    else if(receive()){decision='unload'}
    else if(outgoing()){decision='dispatch';detail=false;cycle=0}
    else if(ready()){decision='refine';detail=false;cycle=0}
@@ -124,6 +165,8 @@ export function cargoView(scene){
  slider.oninput=()=>{
   if(qc){
    elapsed=+slider.value
+   if(elapsed<=outerStop&&decision==='store')decision='sync'
+   if(elapsed<=unloaded&&decision==='sync')decision='unload'
    if(elapsed<=berth&&decision==='unload')decision='trunk'
    if(elapsed<=delivered&&decision==='trunk')decision='dispatch'
    if(elapsed<=complete&&decision==='dispatch')decision='refine'
@@ -155,7 +198,7 @@ export function cargoView(scene){
    const bytes=await new GLTFExporter().parseAsync(cell.root.clone(),{binary:true})
    const link=document.createElement('a')
    link.href=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}))
-   link.download=hauling()?'D01-K01.glb':'D01-Q01.glb';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+   link.download=radial()?'R02-Cargo.glb':hauling()?'D01-K01.glb':'D01-Q01.glb';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
   }catch{button.textContent='重试导出'}finally{button.disabled=false}
  }
  function draw(cam,dt){
@@ -207,6 +250,31 @@ export function cargoView(scene){
   }
   cam.layers.set(8)
   cam.position.set(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b)).multiplyScalar(distance).add(target)
+  cam.up.set(0,1,0)
+  if(qc&&radial()){
+   const h=q.qc.lift,blend=ease((elapsed-79)/2.1),axis=new T.Vector3(0,0,1)
+   const swing=1-ease((elapsed-89)/3)
+   const far=detail?2.64:4.2+7*ease((elapsed-83)/2)*swing+1.9*Math.sin(Math.PI*h.run)
+   const center=h.world(h.cargo,.19,0).add(new T.Vector3(0,.36,origin-length))
+   const angle=yaw+.83+.24*h.k
+   const offset=new T.Vector3(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch))
+   offset.multiplyScalar(far*zoom*Math.max(1,.85*innerHeight/innerWidth))
+   center.add(new T.Vector3(detail?0:far*.114,0,0).applyAxisAngle(axis,h.angle))
+   target.lerp(center,blend)
+   cam.position.lerp(center.add(offset.applyAxisAngle(axis,h.angle)),blend)
+   cam.up.applyAxisAngle(axis,h.angle)
+  }
+  diagram.visible=locator.visible=overview
+  if(overview){
+   const h=q.qc.lift
+   cam.up.set(0,1,0)
+   diagram.rotation.z=h.rotor
+   lines.forEach((line,i)=>line.forEach(m=>m.material=i+1===h.spoke?mapActive:mapLine))
+   const margin=innerWidth/innerHeight>1.4?42:0
+   target.set(margin,-6,origin-length-2.93)
+   cam.position.copy(target).add(new T.Vector3(0,0,277*Math.max(1,innerHeight/innerWidth)))
+   locator.position.copy(h.world(h.cargo,0,0)).add(new T.Vector3(0,.36,origin-length+1))
+  }
   cam.lookAt(target)
   if(qc){
    const s=q.qc,r=s.result
@@ -243,6 +311,19 @@ export function cargoView(scene){
      (mill.lane<0?'净水 ':'精矿 ')+mill.product/10+' kg　残料 '+mill.residue/10+' kg',
      done?'两盘已签收 · 等待入环':receive()?'请确认接收 · 后环持续旋转':rail.phase,
      '空箱 4 kg　留在 D01')
+   }
+   if(radial()){
+    const h=s.lift
+    $('railMark').textContent='半径 '+h.cargo.toFixed(1)+' m'
+    $('railTrace').style.width=h.cargo+'%'
+    $('loadStatus').textContent='R02　/　'+h.phase
+    report.splice(0,5,'R02　·　'+h.phase,
+     '后环反转　0.16 rad/s　'+(h.spoke?'辐条 0'+h.spoke:'固定台'),
+     h.sync===1?'已同步　·　'+(h.lock===1?'导轨锁定':'接合中'):h.spoke?'同步进度　'+Math.round(100*h.sync)+'%':'双盘转接',
+     (mill.lane<0?'净水 ':'精矿 ')+mill.product/10+' kg　残料 '+mill.residue/10+' kg',
+     elapsed===acceptedAt?'后环已收货 · 等待分仓':atRing()?'点击「外环接收」卸货':'演练中 · 不计入库存')
+    $('qcReport').textContent=report.join('\n')
+    return ['R02　/　'+h.phase,'后重力环　·　货运接驳演练']
    }
    $('qcReport').textContent=report.join('\n')
    $('qcReport').style.borderColor=elapsed>=5.8&&!sample.seal||decision==='hold'?'#ff804b':'#57cbe8'

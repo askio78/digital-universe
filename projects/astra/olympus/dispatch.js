@@ -55,8 +55,10 @@ export function dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan
    const led=box(g,cyan,0,.364,.211,.27,.012,.005)
    return {led,top,g}
   })
-  return d=>{
+  return (d,loads)=>{
    lights.forEach(({led,top,g},i)=>{
+    g.rotation.z=0
+    if(i<2&&d)loads.push(g)
     if(i<2)g.position.set(k*dest[i]+k*(d?.rail.shift||0),0,station-(d?.rail.distance||0))
     led.visible=!!d?.jobs[i].received
     const ore=k===1&&i===0
@@ -65,13 +67,13 @@ export function dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan
    })
   }
  })
- const updateDeck=(k,d)=>{
+ const updateDeck=(k,d,loads)=>{
   line.pose(k,d.rail)
-  lanes.forEach((update,i)=>update(k===2*i-1?d:null))
+  lanes.forEach((update,i)=>update(k===2*i-1?d:null,loads))
   runner.root.position.set(d.robot,0,station-.62)
   runner.pose(d.arm)
  }
- return {pose:updateDeck,tick:line.tick}
+ return {rotor:line.rotor,pose:updateDeck,tick:line.tick}
 }
 
 // Local coordinates of each output module face towards -Z in the ship.
@@ -97,7 +99,9 @@ export function output({unit,node,box,disc,label,metal,ink,grey,white,cyan,orang
   const stem=box(bin,grey,k*.235+j*.116,.105,0,.108,.082,.09)
   return {pad,stem,j}
  })
- return (p,d)=>{
+ return (p,d,loads)=>{
+  product.rotation.z=bin.rotation.z=0
+  if(loads)loads.push(product,bin)
   const [a,b]=d.jobs
   const travel=j=>1.22-(j.z-station)
   const offset=j=>k*1.463-j.x

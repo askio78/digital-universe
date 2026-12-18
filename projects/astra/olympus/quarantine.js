@@ -1,3 +1,4 @@
+import {outerStop,acceptedAt} from './ringFreight.js'
 import {berth,unloaded} from './keel.js'
 import {delivered} from './dispatch.js'
 import {refining,complete} from './refining.js'
@@ -21,9 +22,10 @@ export function classify({seal,ice,metal}){
 export function check(t,sample,decision='',count=0){
  if(count>=slots.length&&decision==='hold')decision=''
  const result=classify(sample)
- const trunk=decision==='trunk'||decision==='unload'
- const release=(trunk||decision==='release'||decision==='refine'||decision==='dispatch')&&result.lane!==0
- const limit=decision==='hold'?held:release?(trunk?(decision==='trunk'?berth:unloaded):decision==='dispatch'?delivered:decision==='refine'?complete:sorted):review
+ const trunk=['trunk','unload','sync','store'].includes(decision)
+ const limits={release:sorted,refine:complete,dispatch:delivered,trunk:berth,unload:unloaded,sync:outerStop,store:acceptedAt}
+ const release=Object.hasOwn(limits,decision)&&result.lane!==0
+ const limit=decision==='hold'?held:release?limits[decision]:review
  t=Math.min(limit,Math.max(0,t))
  const ramp=(a,b)=>ease((t-a)/(b-a))
  const entry=ramp(0,.72)-ramp(2.8,3.6)

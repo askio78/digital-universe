@@ -70,6 +70,7 @@ export function supply(scene,renderer,berth,boat,release,wake){
    cam.position.set(DOCK+x,y,z)
    cam.lookAt(DOCK+a,b,c)
   }
+  cam.up.set(0,1,0);cam.far=i===6?Math.max(480,350*innerHeight/innerWidth):150
   cam.layers.set(i>=3?6:1)
   bay.cover.visible=i!==2&&i!==4
   if(i<=1){

@@ -1,3 +1,5 @@
+import {freightLift} from './ringFreight.js'
+import {origin,length} from './keel.js'
 import {dispatchDeck} from './dispatch.js'
 import {refineries} from './refining.js'
 import {isolation} from './isolation.js'
@@ -141,6 +143,7 @@ export function cargoCell(){
  const bot=myrmidon();root.add(bot.root);bot.root.rotation.y=-Math.PI/2
  const scan=quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan})
  const deliver=dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan,orange})
+ const lift=freightLift({root,rotor:deliver.rotor,node,box,label,grey,white,metal,ink,orange,cyan,end:origin-length})
  const refine=refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,orange})
  const route=isolation({root,box,node,label,metal,grey,ink,white,orange,cyan,carrier,crate})
  const empty=node(crate,'空箱')
@@ -157,10 +160,12 @@ export function cargoCell(){
   empty.visible=state.mill.fill===1
   tag.visible=!empty.visible
   crate.userData.physics=empty.visible?tare:standard
-  refine(state.mill)
+  const loads=[]
+  refine(state.mill,loads)
   scan(state);if(t>=finish)q.qc=state
   const d=state.mill.delivery,job=d.jobs[2]
-  deliver.pose(state.mill.lane,d)
+  deliver.pose(state.mill.lane,d,loads)
+  state.lift=lift(state.mill.time,state.mill.lane,loads)
   carrier.position.set(state.x,0,state.z-1.22*d.tray)
   crate.rotation.y=carrier.rotation.y=Math.PI/2*d.turn
   if(t>=finish)q.crate.set(d.turn===1?job.x:state.x,job.y,carrier.position.z-job.arm.inset)

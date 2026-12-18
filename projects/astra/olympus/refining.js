@@ -100,13 +100,13 @@ export function refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,o
    }
   }
   const load=output({unit,node,box,disc,label,metal,ink,grey,white,cyan,orange,k,bin,block,glass})
-  return p=>{
+  return (p,loads)=>{
    head.position.y=-.127*p.dock
    dots.forEach((m,i)=>m.visible=p.flow>0&&p.flow<1&&(i-Math.floor(p.flow*24))%3===0)
    bin.position.z=.21+.103*p.eject
    run(p)
-   load(p,p.delivery)
+   load(p,p.delivery,loads)
   }
  })
- return p=>machines.forEach((run,i)=>run(p.lane===2*i-1?p:refining(0,2*i-1,{ice:0,metal:0})))
+ return (p,loads)=>machines.forEach((run,i)=>p.lane===2*i-1?run(p,loads):run(refining(0,2*i-1,{ice:0,metal:0})))
 }

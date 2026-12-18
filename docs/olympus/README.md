@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.38　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.39　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -52,6 +52,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.15.1 R02 · 同步货运接驳舱
+
+[净水入环](https://askio78.github.io/digital-universe/assets/olympus/?v=0151#sync) · [精矿入环](https://askio78.github.io/digital-universe/assets/olympus/?v=0151#syncOre) · [从龙骨干线发车](https://askio78.github.io/digital-universe/assets/olympus/?v=0151#keel)
+
+固定台签收后点击「同步入环」。双盘经伸缩桥入舱，舱闸关闭后移入同步轨。接驳舱在半径 7.5 米处选定一根辐条，用 5 秒同步，再锁定径向导轨。舱体停在半径 98.2 米处。点击「外环接收」后，成品和残料横移至半径 100 米的收货位，分别等待分仓。空箱留在 D01。
+
+点击「全环俯瞰」可用橙色标记追踪货盘，青色线指示选定的辐条。接驳演练使用独立的后环时钟，以 0.16 rad/s 反转。暂停运输或等待接收时仍继续转动。重播时可因后环相位不同而选中其他辐条。此段采用预设运动，尚未接入总仓与正式库存。
+
+[接驳单元模型](../../assets/olympus/R02-Cargo.glb) · [运行截图](../../assets/olympus/ring-freight.jpg)。模型与截图来自项目 Three.js 场景，沿用资产许可。GLB 为签收时的静态姿态，需支持 EXT_mesh_gpu_instancing。
 
 ### V0.15.0 K01 · 龙骨物流干线
 

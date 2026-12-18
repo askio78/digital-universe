@@ -12,7 +12,7 @@ export function haul(t){
  const distance=u<3?v*u*u/6:u<15?v*(u-1.5):length-v*(18-u)**2/6
  const phase=t<56?'双座夹紧':t<57?'发车自检':t<60?'驶离 D01':t<72?'龙骨巡航':t<berth?'进站制动':t===berth?'停稳 · 等待签收':t<76?'对接解锁':t<78.3?'横移卸货':t<unloaded?'接收座锁定':'R02 已签收'
  return {distance,velocity:v*Math.min(1,u/3,(18-u)/3),phase,
-  lock:r(55,56)-r(75,76),shift:1.76*r(76,78.3),pin:r(78.3,79),
+  lock:r(55,56)-r(75,76),shift:1.76*r(76,78.3),pin:r(78.3,79)-r(79,79.65),
   view:r(55,57),dock:r(71.8,75)}
 }
 
@@ -106,7 +106,7 @@ export function keel({root,node,box,label,ink,metal,grey,cyan,white,orange}){
   }
  })
  return {
-  pose(k,q){lanes.forEach((run,i)=>run(k===2*i-1?q:haul(0)))},
+  rotor,pose(k,q){lanes.forEach((run,i)=>run(k===2*i-1?q:haul(0)))},
   tick(dt){rotor.rotation.z-=dt*speed}
  }
 }
