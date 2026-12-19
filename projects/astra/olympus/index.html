@@ -114,17 +114,46 @@ body.sectioning header,body.sectioning footer{display:none}
 #level{width:60px;color:#8be3ff}
 @media(max-width:1350px){footer button{padding:0 8px}footer nav{flex-wrap:wrap;justify-content:flex-end}}
 @media(max-width:820px){#atlas button{font-size:11px;padding:0 7px;height:27px}#atlas nav{overflow:auto;max-height:85px}#atlas h2{font-size:16px}#atlas>div{gap:5px}}
+body.globalPlanning header,body.globalPlanning footer{display:none}
+#globalPlan{position:absolute;inset:0;pointer-events:none}
+#globalPlan button{pointer-events:auto;background:#09182bef;height:33px;padding:0 12px;font-size:13px}
+#globalPlan button:hover,#globalPlan button.on{background:#e7f4ff;color:#0b1b28}
+#globalPlan .planTools,#globalPlan .planBar{position:absolute;left:3vw;right:3vw;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.planTools{top:4vh}
+.planTools strong{font-size:21px;font-weight:500;letter-spacing:2px;margin-right:auto}
+.planTools small{display:block;color:#83deff;font-size:10px;margin-bottom:6px}
+.planBar{bottom:4vh;flex-direction:column}
+#planNote{font-size:13px;color:#c8d9ea;text-align:center}
+#shipKeys,#statusPlan{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+#shipKeys{background:#071322ed;padding:7px;border:1px solid #84acc63b;border-radius:10px}
+#shipKeys button:before{content:"";display:inline-block;background:var(--c);height:9px;width:9px;margin-right:7px;border-radius:2px}
+#shipKeys button:disabled{opacity:.35;cursor:default}
+#shipKeys button.selected{outline:1px solid var(--c);color:var(--c)}
+#globalPlan .shipPin{position:absolute;transform:translate(-50%,-50%);color:var(--c);border:1px solid var(--c);height:27px;line-height:24px;font-size:12px;letter-spacing:.5px;padding:0 9px;border-radius:4px}
+.shipPin:after,.shipPin:before{content:"";position:absolute;left:50%;background:var(--c);pointer-events:none}
+.shipPin:after{height:calc(var(--leg) - 13px);bottom:100%;width:1px;opacity:.8}
+.shipPin:before{width:5px;height:5px;bottom:calc(var(--leg) + 10px);border-radius:50%;margin-left:-2px}
+.shipPin.above:after{top:100%;bottom:auto}
+.shipPin.above:before{top:calc(var(--leg) + 10px);bottom:auto}
+@media(max-width:850px){.planTools{top:10px}.planBar{bottom:10px}#globalPlan button{font-size:11px;padding:0 6px;height:27px}.planTools strong{font-size:16px}.planTools small{display:none}#shipKeys{padding:3px}#planNote{font-size:11px}}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
 <section hidden id="atlas">
 <div><h2>已建舱室　/　<b id="areaTitle"></b><span id="areaDesc"></span></h2><button id="overhead">俯视</button><button id="recenter">复位</button><button id="seePlan">扩建规划</button><button id="closeAtlas">返回总装</button></div>
 <section><label>剖切高度<input type="range" id="slice" min=".15" step=".05" max="4" value="1.7"><output id="level"></output></label><nav id="areaTabs"></nav></section>
 </section>
-<section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div><a id="seeBuilt" href="#insidePlan">查看已建舱室剖视图 ↗</a></section>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.19.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<section id="globalPlan" hidden>
+<div id="shipPins"></div>
+<div class="planTools"><strong><small>OLYMPUS　/　01</small>全舰三维规划</strong>
+<div id="statusPlan"><button data-state="both">全部</button><button data-state="built">已建</button><button data-state="future">待建</button></div>
+<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
+<div class="planBar"><div id="planNote"></div><div id="shipKeys"></div></div>
+</section>
+<section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div><a id="seeBuilt" href="#shipPlan">返回全舰三维规划 ↗</a></section>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.19.1</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
-<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="keelPlan">扩建规划</button><button id="insidePlan">舱室剖视</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
+<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="shipPlan">全舰规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
 <button hidden id="backToShip" class="on">返回舰内 · Esc</button>
 <aside id="deck">
 <section id="duty" hidden>

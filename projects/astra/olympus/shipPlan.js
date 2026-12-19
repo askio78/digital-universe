@@ -1,0 +1,182 @@
+import * as T from 'three'
+import {proposals} from './keelPlan.js'
+import {rooms} from './habitat.js'
+import {bayX} from './stockWalk.js'
+
+// Hull coordinates in metres. The ring deck's walking x is arc length,
+// walking z is the cross-deck coordinate. Do not project the flat atlas.
+export const ringPoint=(hub,arc,cross)=>[hub+cross,-100*Math.sin(arc/100),100*Math.cos(arc/100)]
+export const groups=[
+ ['指挥',0xb4a0ff,'舰桥与 L01 升降井'],
+ ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
+ ['居住',0x5797ff,'前环步道、接驳厅与八间单人舱'],
+ ['生态',0x4ae598,'后环步道与绿植区'],
+ ['船坞',0xff953e,'D01 登艇廊、信使号泊位、设备间及资源处理翼'],
+ ['物流',0xff639e,'艇腹卸货、TK-01、K01 和后环八区总仓'],
+ ['工程',0xffd65e,'K1 检修接口、动力间和三联主机检修廊']
+]
+export function layout(){
+ const list=[]
+ const put=(id,k,box,planned=false,hub=0,angle=0)=>list.push({id,k,box,planned,hub,angle})
+ put('舰桥',0,[90.5,30,0,23,3.8,18])
+ put('L01',0,[100,15,4.5,4,33.6,4.1])
+ put('主轴',1,[312,0,0,432,3.7,4.6])
+ for(const s of [-1,1]){
+  put(s>0?'P01':'S01',1,[161,0,17.5*s,4,3.8,35])
+  for(const x of [268,364])put('K1',6,[x,0,s*4.4,5,3.6,8.8])
+ }
+ for(const [i,box] of proposals[0][4].entries())put('G01',1,box,i!==1&&i!==4)
+ for(const b of proposals[1][4])put('工作间',6,b,true)
+ for(const b of proposals[2][4])put('观景平台',3,b,true)
+ for(const [id,box] of [
+  ['候船区',[316,0,18,8,3.6,8]],['登艇廊',[316,0,20,4,3.6,40]],
+  ['泊位观察窗',[322,0,32.5,8,3.6,5]],['侧廊',[324.65,0,40,2.7,3.6,20]],
+  ['泊位',[316,0,46,14,11.5,18]],['设备间',[333.5,-.8,40,9,9.5,20]],
+  ['设备通道',[327.5,-3.8,38,3,3.6,4]],['货运梯',[327.5,-2,32.5,3,7.6,3]],
+  ['处理翼入口',[307.5,0,18,9,3.6,3.3]],['巡检梯',[304.5,-2,23.5,3,7.6,8]],
+  ['巡检廊',[309.7,-3.8,20.7,7.4,3.6,13.2]],['来料窗',[307.6,-3.8,11.1,2.7,3.6,6]],
+  ['检疫加工',proposals[3][4][1]]])put(id,4,box)
+ for(const [id,box] of [['K01',proposals[3][4][0]],['TK-01',[315,-4,18,4,3.4,8.3]],
+  ['货运廊',[322.6,-3.8,28,6.8,3.6,28]],['货道',[316,-4.9,30,1.5,1.5,24]],
+  ['气闸',[317.92,-3.6,41,1.2,4,1.2]],['出料管',[312.4,-4.81,15,4.5,.35,.35]]])put(id,5,box)
+ put('动力间',6,[524,0,6.3,5,3.8,13])
+ put('动力检修',6,[570,0,8,88,3.6,3.4])
+ for(const hub of [201,431]){
+  const k=hub===201?2:3
+  put('转接舱',1,[hub,0,0,6,7,7])
+  put('径向接驳',1,[hub,0,50,5,4,96],false,hub)
+  put('接驳厅',k,[hub,0,100,6,3.6,16],false,hub)
+  put('环廊',k,[hub,0,0,3.6,3.6,100],false,hub)
+ }
+ for(const r of rooms)put('单人舱',2,[...ringPoint(201,r.x,r.side*4.3),5,3.5,2.95],false,201,r.x/100)
+ put('公共休息区',2,[...ringPoint(201,-10,0),6,3.5,4],false,201,-.1)
+ put('总仓巡检廊',5,[...ringPoint(431,0,5.5),5,3.6,31],false,431)
+ for(let i=1;i<=8;i++){
+  const arc=bayX(i)
+  put('S0'+i,5,[...ringPoint(431,arc,10),4,3.6,3.7],false,431,arc/100)
+ }
+ return list
+}
+const $=id=>document.getElementById(id)
+const color=c=>'#'+c.toString(16).padStart(6,'0')
+export function shipPlan(scene,camera,orbit,rings,wake,frame){
+ const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
+ let active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ root.visible=false;scene.add(root)
+ const views=[
+  ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
+  ['R01 居住环',2,[201,0,0],true,274],['G01 外廊',1,[313,0,-18.5],true,130],
+  ['D01 船坞',4,[316,0,37],false,90],['R02 生态环',3,[431,0,0],true,274],
+  ['K01 物流',5,[390,-5,10],false,190],['动力检修',6,[567,0,8],true,110],
+  ['后环总仓',5,[431,0,100],false,278,431],['前环居住舱',2,ringPoint(201,-18,0),false,278,201],
+  ['K1 挂载',6,[268,0,0],false,76],['主轴',1,[230,0,0],true,155],
+  ['O1 平台',3,[313,15,55],false,110,0,true],['O2 平台',3,[347,0,-30],true,110,0,true],
+  ['工作间',6,[285,0,-24],true,128,0,true],
+  ['资源处理翼',4,[307,-3.8,14],true,50],['重装设备间',4,[333,-2,40],true,44],
+  ['信使号泊位',4,[316,0,46],false,40],['候船区',4,[316,0,18],false,51],
+  ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],
+  ['后挂载舱',6,[364,0,0],false,78],['升降井',0,[100,14,4],false,80]]
+ function build(){
+  ready=true
+  for(const hub of [201,431]){
+   const g=new T.Group();g.position.x=hub;root.add(g);rotors[hub]=g
+  }
+  // Reduce the exterior brightness without changing ship materials or exports.
+  const shade=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+   vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
+   fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
+   transparent:true,depthWrite:false,depthTest:false}))
+  shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
+  for(const {id,k,box,hub,angle,planned} of layout()){
+   const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
+   const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
+   const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}
+   const body=new T.Mesh(geo,new T.MeshBasicMaterial(opts))
+   body.position.set(x-hub,y,z);body.rotation.x=angle;body.renderOrder=90
+   const parent=hub?rotors[hub]:root
+   parent.add(body)
+   let edge
+   if(!loop){
+    const mat=planned?new T.LineDashedMaterial({...opts,dashSize:1.65,gapSize:.85}):new T.LineBasicMaterial(opts)
+    edge=new T.LineSegments(new T.EdgesGeometry(geo),mat)
+    edge.computeLineDistances();edge.renderOrder=92;body.add(edge)
+   }
+   items.push({body,edge,k,planned})
+  }
+  root.traverse(o=>o.layers.set(12))
+  for(const [i,[name,k,pos,up,span,hub,planned]] of views.entries()){
+   const el=document.createElement('button');el.textContent=name
+   el.style.setProperty('--c',color(groups[k][1]));el.className='shipPin '+(up?'north':'south')
+   el.onclick=()=>focus(i);$('shipPins').append(el)
+   pins.push({el,k,pos,up,hub,planned})
+  }
+  for(const [i,[name,c,desc]] of groups.entries()){
+   const b=document.createElement('button');b.textContent=name;b.title=desc
+   b.style.setProperty('--c',color(c));b.onclick=()=>{filter=filter===i?-1:i;refresh()}
+   $('shipKeys').append(b);keys.push(b)
+  }
+ }
+ function focus(i){
+  if(i<0){local=-1;frame('shipPlan');return}
+  local=i
+  const [name,k,[x,y,z],up,span,hub]=views[i]
+  const target=orbit.target;target.set(x,hub?0:y,hub?0:z)
+  camera.position.copy(target).addScaledVector(new T.Vector3(hub?1:.29,.85,hub?.53:1).normalize(),span*Math.max(1,1.3/camera.aspect)/.49)
+  orbit.update();refresh()
+ }
+ function refresh(){
+  keys.forEach((b,i)=>{
+   b.disabled=state==='future'&&!items.some(o=>o.planned&&o.k===i)
+   if(b.disabled&&filter===i)filter=-1
+  })
+  for(const {body,edge,k,planned} of items){
+   const on=filter<0||filter===k
+   body.visible=state==='both'||planned===(state==='future')
+   body.material.opacity=on?(planned?.14:.79):.048
+   body.renderOrder=on?90:86
+   if(edge)edge.material.opacity=on?1:.07
+  }
+  keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
+  for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
+  $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
+  $('planNote').textContent=(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  camera.layers.set(12);if(shell)camera.layers.enable(0)
+  wake()
+ }
+ $('shipReset').onclick=()=>{filter=-1;state='both';shell=true;focus(-1)}
+ $('shellPlan').onclick=()=>{shell=!shell;refresh()}
+ $('planExit').onclick=()=>frame('all')
+ $('detailKeel').onclick=()=>frame('keelPlan')
+ for(const b of $('statusPlan').children)b.onclick=()=>{state=b.dataset.state;refresh()}
+ const v=new T.Vector3()
+ function update(){
+  if(!active)return
+  rotors[201].rotation.x=rings[0].rotation.x;rotors[431].rotation.x=rings[1].rotation.x
+  const placed=[]
+  for(const [i,{el,k,pos,up,hub,planned}] of pins.entries()){
+   el.hidden=true
+   if(filter>=0&&k!==filter)continue
+   if(filter<0&&state!=='future'&&i>=8&&(local<0||k!==views[local][1]))continue
+   if(i>=15&&local<0)continue
+   if((state==='future'&&!planned&&i!==3)||(state==='built'&&planned))continue
+   v.set(...pos)
+   if(hub)v.applyQuaternion(rotors[hub].quaternion)
+   v.project(camera)
+   const x=(v.x+1)*innerWidth/2,y=(1-v.y)*innerHeight/2
+   if(Math.abs(v.z)>1||x<52||x>innerWidth-52)continue
+   for(const n of [1,-1,1.65,-1.65]){
+    const dy=Math.round(Math.min(102,innerHeight*.13)*n*(up?-1:1)),cy=y+dy
+    if(cy<95||cy>innerHeight-115||placed.some(([a,b])=>Math.abs(a-x)<108&&Math.abs(b-cy)<36))continue
+    el.style.left=x+'px';el.style.top=cy+'px'
+    el.classList.toggle('above',dy<0);el.style.setProperty('--leg',Math.abs(dy)+'px')
+    el.hidden=false;placed.push([x,cy]);break
+   }
+  }
+ }
+ return {update,toggle(on){
+  if(!on&&!active)return
+  active=on;root.visible=on;panel.hidden=!on;document.body.classList.toggle('globalPlanning',on)
+  if(on){if(!ready)build();local=-1;refresh()}
+  else camera.layers.set(0)
+ }}
+}

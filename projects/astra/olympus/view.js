@@ -1,3 +1,4 @@
+import {shipPlan} from './shipPlan.js'
 import {atlas} from './atlas.js'
 import {walkway,inWay} from './crewWay.js'
 import {keelPlan} from './keelPlan.js'
@@ -57,14 +58,16 @@ let stage=4,mode='all',turn=true,awake=0
 function wake(){awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
+const overviewPlan=shipPlan(scene,camera,orbit,rings,wake,frame)
 const proposal=keelPlan(scene,frame,wake)
 const sections=atlas(camera,orbit,wake,hub=>{
  if(!deck){deck=corridor();scene.add(deck.scene);jump(0)}
  deck.sync(person);deck.syncEngineering(systems,catalog,hot())
  deck.syncRadial({...rail,hub:hub||201,offset:hub?90:0,inDepot:hub===431,refreshStock:true,liveStock:mission.live,receiving:null},0)
 },frame)
-$('seeBuilt').onclick=e=>{e.preventDefault();frame('insidePlan')}
+$('seeBuilt').onclick=e=>{e.preventDefault();frame('shipPlan')}
 const shots={
+ shipPlan:[325,-.37,.46,1,754,357],
  insidePlan:[316,0,1,1,110,85],
  keelPlan:[316,-.13,1,.49,280,202],
  drydock:[316,.83,.55,1,102,72],
@@ -87,12 +90,13 @@ function frame(id){
  orbit.update()
  ortho.left=-span*aspect/2;ortho.right=-ortho.left;ortho.top=span/2;ortho.bottom=-span/2
  ortho.position.set(x,0,1400);ortho.lookAt(x,0,0);ortho.updateProjectionMatrix()
+ overviewPlan.toggle(id==='shipPlan')
  sections.toggle(id==='insidePlan')
  measure(id,ortho)
  wake()
 }
 for(let id of Object.keys(shots))$(id).onclick=()=>{
- if(id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
+ if(id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
  if(id==='bow'&&stage<1)build(1)
  if(id==='aft'&&stage<3)build(3)
  frame(id)
@@ -1065,6 +1069,7 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
+if(location.hash==='#shipPlan')frame('shipPlan')
 if(location.hash==='#insidePlan')frame('insidePlan')
 if(location.hash==='#keelPlan')frame('keelPlan')
 if(location.hash==='#crewWay'||location.hash==='#g01'){
@@ -1148,6 +1153,7 @@ function animate(now){
  if(document.hidden||(!hot()&&!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))
  if(orbit.enabled)orbit.update(dt)
+ overviewPlan.update()
  if(mode==='insidePlan')sections.draw(renderer,scene,monitor.observe)
  else renderer.render(scene,orbit.enabled?camera:ortho)
 }

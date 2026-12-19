@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.47　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.48　·　工程基线 ASTRA-07 V2.0
 
-[改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0191#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -54,6 +54,14 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.19.1 全舰三维规划
+
+[整舰规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0191#shipPlan) · [原龙骨规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0191#keelPlan) · [实测图](../../assets/olympus/ship-plan.jpg)
+
+在同一艘 680 米母舰上查看七类彩色空间。点标注靠近，拖动旋转，滚轮缩放。用「隐藏舰壳」查看内部布局。选择「已建」或「待建」区分施工状态，底部功能图层可单独高亮，再点一次取消。全舰复位恢复初始视角。
+
+主轴、舰桥、气闸、外廊、船坞、工程和物流按舰体坐标布置。前环单人舱与后环仓区按步道弧长映射回环面，随各自重力环转动。色块表示舱段空间范围，径向接驳显示代表性对接位置，不能用作精确碰撞或实时接驳位置判断。规划层独立于导出模型。后续大型建设先在整舰上查看布局，再细化局部方案。
 
 ### V0.19.0 G01 右舷外廊一期与舱室剖视
 
