@@ -12,11 +12,50 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
  let tracking=false
  let sortie=null,rate=2,pause=false
  const eye=new T.Vector3(),aim=new T.Vector3()
- function fly(s,step,recall,finish){
+ let duty=null
+ const walking=()=>!!duty&&!duty.follow
+ function follow(show){
+  if(!duty)return
+  if(duty.follow!==show)release()
+  duty.follow=show;wake()
+  document.body.classList.toggle('surface',show)
+  $('cargoView').hidden=$('backToShip').hidden=!show
+  $('runEnd').hidden=true
+  $('visitReceipt').hidden=true
+ }
+ function beginDuty(){
+  duty={follow:false,stage:'出航准备',progress:0,seconds:0}
+  rate=1;pause=false
+  $('jobDismiss').hidden=true
+  $('duty').hidden=false
+ }
+ function finishDuty(label){
+  if(!duty)return
+  follow(false)
+  $('jobText').textContent=label
+  $('toDock').classList.remove('on');$('toStock').classList.remove('on')
+  $('toStock').textContent=duty.receipt?'总仓 S0'+duty.receipt.sector:'后环总仓'
+  $('jobFill').style.width=duty.receipt?'100%':'0%'
+  $('jobDismiss').hidden=false
+  $('followJob').hidden=$('jobSpeed').hidden=true
+  $('runEnd').hidden=false
+  duty=null
+  wake()
+ }
+ $('backToShip').onclick=()=>follow(false)
+ $('followJob').onclick=()=>follow(true)
+ $('jobDismiss').onclick=()=>$('duty').hidden=true
+ $('jobSpeed').onclick=()=>{
+  if(!duty)return
+  if(duty.paused){$(sortie?'flightPause':'runPause').click();return}
+  if(sortie||commit)$('flightSpeed').click()
+  else $('runSpeed').click()
+ }
+ function fly(s,step,recall,finish,flight){
   start(s,null,4)
-  sortie={step,recall,finish}
-  pause=false;rate=2
-  $('flightSpeed').textContent='2×';$('flightPause').textContent='暂停'
+  sortie={step,recall,finish,flight}
+  pause=false;rate=1
+  $('flightSpeed').textContent='1×';$('flightPause').textContent='暂停'
   $('supplyNav').hidden=$('endSupply').hidden=true
   $('voyagePanel').hidden=false
   $('recallFlight').textContent='安全召回'
@@ -30,21 +69,28 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('recallFlight').textContent='返航中'
  }
  function track(dt){
-  const f=boat.s
+  const f=sortie.flight
   const n=pause?1:rate
   const oldZ=craft.position.z
+  if(!pause)duty.seconds+=dt*n
   let q
   for(let i=0;i<n;i++)q=sortie.step(pause?0:dt)
   if(q.done){
    const finish=sortie.finish
    sortie=null;$('voyagePanel').hidden=true;close()
    if(!q.recall)finish()
+   else finishDuty(inventory.cargo?'已召回 · 20 kg 水冰留在艇上':'已召回 · 信使号停泊')
    return
   }
   berth.update(f)
   eye.z+=craft.position.z-oldZ;aim.z+=craft.position.z-oldZ
   const state=bay.update(q.time,!!inventory.cargo)
   bay.cover.visible=!(q.time>17.5)
+  duty.returning=!q.recall&&['返航','进坞','锁定','接廊'].includes(f.phase)
+  duty.dock=f.locked?'泊位锁定':f.phase
+  duty.stage='信使号 · '+(q.time?state.stage:q.phase)
+  duty.progress=Math.min(.32,duty.seconds/254)
+  duty.paused=pause;duty.speed=rate
   const local=(x,y,z)=>craft.localToWorld(new T.Vector3(x,y,z))
   let target=craft.position.clone(),camera=target.clone().add(new T.Vector3(15,7,-21))
   const docked=f.r<65
@@ -65,6 +111,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   }
   const blend=1-Math.exp(-dt*n*(q.time?4:2.7))
   if(!pause){eye.lerp(camera,blend);aim.lerp(target,blend)}
+  if(walking()){bay.cover.visible=true;return}
   cam.position.copy(eye);cam.up.set(0,1,0);cam.lookAt(aim)
   cam.fov=58;cam.aspect=innerWidth/innerHeight;cam.far=2800;cam.layers.set(0);cam.updateProjectionMatrix()
   $('cargoLabel').textContent='S01　/　信使号 · 自动实采'
@@ -109,12 +156,14 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
  function start(s,finish=null,page=0,follow=false){
   if(mode)return
   tracking=follow
-  release();inventory=s;commit=finish
+  if(!duty)release()
+  inventory=s;commit=finish
   previous=[base.visible,craft.visible];base.visible=craft.visible=true
-  document.body.classList.add('surface')
-  $('cargoView').hidden=false
+  document.body.classList.toggle('surface',!walking())
+  $('cargoView').hidden=walking()
   $('supplyNav').hidden=$('endSupply').hidden=!!commit
   tab(finish?4:page)
+  if(duty)$('runEnd').hidden=true
  }
  function close(){
   if(sortie){$('recallFlight').click();return}
@@ -127,7 +176,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   depot.move(route(0));depot.stock(inventory.ice)
   ;[base.visible,craft.visible]=previous
   document.body.classList.remove('surface')
-  $('cargoView').hidden=true;release();wake()
+  $('cargoView').hidden=true;if(!duty)release();wake()
  }
  $('endSupply').onclick=close
  function draw(dt){
@@ -192,8 +241,35 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('supplyNote').textContent=info
   cam.updateProjectionMatrix()
   const link=i===6&&cell.link()
+  if(duty){
+   if(i===6){
+    const s=cell.status()
+    Object.assign(duty,s,{stage:title,progress:.44+.56*s.progress})
+    $('visitReceipt').hidden=true
+    if(s.warning){close();finishDuty(s.warning);return}
+   }else{
+    duty.dock='停泊';duty.stage=title;duty.progress=.32+.12*t/completion;duty.speed=rate
+   }
+   if(walking())return
+  }
   if(link)renderReceiving(link,cam,dt)
   else renderer.render(scene,cam)
  }
- return {fly,run:cell.run,start,close,draw,active:()=>!!mode}
+ function tick(dt){
+  draw(dt)
+  if(!duty)return
+  $('toDock').classList.toggle('on',!!sortie&&!!duty.returning)
+  $('toStock').classList.toggle('on',!!duty.sector)
+  $('jobText').textContent=(duty.paused?'已暂停 · ':'')+duty.stage+(duty.sector?'　→ S0'+duty.sector:'')
+  if(sortie&&!duty.returning&&duty.seconds>=45&&duty.seconds<66&&duty.dock==='自由飞行'){
+   $('jobText').textContent+=' · 即将返航'
+   $('toDock').classList.add('on')
+  }
+  $('jobFill').style.width=Math.min(100,duty.progress*100)+'%'
+  $('jobSpeed').hidden=$('followJob').hidden=false
+  $('jobSpeed').textContent=duty.paused?'继续':(duty.speed||rate)+'×'
+  $('jobSpeed').disabled=!!duty.receipt||(!sortie&&!commit&&$('runSpeed').disabled&&!duty.paused)
+ }
+ return {fly,run:cell.run,start,close,draw:tick,active:()=>!!mode,
+  beginDuty,finishDuty,follow,walking,duty:()=>duty,link:()=>cell.link()}
 }

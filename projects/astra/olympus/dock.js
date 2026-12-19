@@ -50,11 +50,12 @@ export function dock(ship){
   box(sleeve,gold,k*2.07,0,39.63,.1,3.78,.37)
   box(sleeve,ice,k*2.135,0,39.63,.04,2.5,.13)
  }
- for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,36.5,1.94],[36.5,39.8,1.94]]){
-  const z=(a+b)/2,base=a===36.5?sleeve:a===22?passage:shipBase
+ for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,30,1.94],[30,35,1.94],[35,36.5,1.94],[36.5,39.8,1.94]]){
+  const z=(a+b)/2,base=a===36.5?sleeve:a>=22?passage:shipBase
   box(base,steel,0,-1.82,z,2*w,.24,b-a)
   box(base,charcoal,0,1.84,z,2*w,.28,b-a)
   for(const k of [-1,1]){
+   if(a===30&&k===1)continue
    box(base,steel,k*w,0,z,.16,3.6,b-a)
    box(base,ice,k*.91,1.64,z,.105,.05,b-a-.1)
    box(base,gold,k*1.1,-1.68,z,.05,.02,b-a)
@@ -74,6 +75,47 @@ export function dock(ship){
   box(base,charcoal,0,1.28,z,4,.85,.2)
   sign(base,t,0,1.26,z-.12,2.92)
  }
+ // Sealed viewing bay off the fixed gangway, clear of the sliding sleeve.
+ const glass=new T.Mesh(new T.BoxGeometry(5.32,2.65,.065),
+  new T.MeshStandardMaterial({color:0x72cbe4,transparent:true,opacity:.085,depthWrite:false}))
+ glass.position.set(4.64,.04,35);base.add(glass)
+ for(const k of [-1,1]){
+  box(base,steel,4.64,k*1.82,32.5,5.42,.24,5.14)
+  box(base,charcoal,4.64,k*1.52,35,5.42,.42,.21)
+  box(base,ice,4.64,k*1.32,34.88,5.17,.035,.027)
+  box(base,gold,4.64+k*2.58,0,34.95,.12,2.62,.16)
+  box(base,ice,4.64,1.67,32.5+k*1.49,4.67,.044,.12)
+  box(base,gold,4.4,-1.68,32.5+k*1.12,5.02,.014,.044)
+ }
+ // Side gallery behind a pressure pane. The crew can follow the last
+ // metres of approach without entering the clamp or gangway envelope.
+ box(base,charcoal,9.98,0,40,.16,3.6,20.14)
+ box(base,steel,8.64,0,30,2.74,3.6,.14)
+ const sideGlass=new T.Mesh(new T.BoxGeometry(.064,2.8,15),glass.material)
+ sideGlass.position.set(7.36,0,42.5);base.add(sideGlass)
+ const endGlass=new T.Mesh(new T.BoxGeometry(2.65,2.8,.064),glass.material)
+ endGlass.position.set(8.66,0,50);base.add(endGlass)
+ for(const k of [-1,1]){
+  box(base,steel,8.64,1.82*k,40,2.74,.24,20.14)
+  box(base,charcoal,7.36,1.55*k,42.5,.2,.33,15)
+  box(base,steel,8.66,1.55*k,50,2.68,.33,.2)
+  box(base,ice,7.5,1.39*k,42.5,.04,.04,15)
+  box(base,gold,8.68+k*.91,-1.68,40,.044,.01,19.82)
+ }
+ for(const z of [35,40,45,50]){
+  box(base,steel,7.36,0,z,.13,3.43,.135)
+  box(base,gold,7.44,.93,z,.04,.28,.106)
+  box(base,ice,8.74,1.68,z-2.43,.15,.035,4.27)
+  box(base,steel,9.8,0,z,.21,3.4,.22)
+ }
+ sign(base,'D01    /    观景廊',8.67,.13,30.1,2.18,0)
+ box(base,steel,7.49,-1.12,42.5,.27,.07,14.95)
+ box(base,steel,4.64,0,30,5.42,3.6,.14)
+ box(base,steel,4.64,-1.06,34.78,5.32,.09,.38)
+ box(base,ice,4.64,-1,34.59,4.72,.02,.035)
+ sign(base,'D01    /    泊位观察窗',4.64,1.51,34.87,2.35)
+ sign(base,'返回登艇廊    /    D01',4.64,.12,30.09,3.14,0)
+ sign(base,'‹    泊位观察窗',-1.82,.19,32.5,2.84,Math.PI/2)
  // Independent hangar frame with a clear central launch aperture.
  for(const k of [-1,1]){
   box(base,steel,0,k*6,43,22,.65,31)

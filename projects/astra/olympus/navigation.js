@@ -29,7 +29,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
  if(boat){
   text('D01   /   信使',12,19,white,13,'left')
   text(boat.phase,307,19,cyan,12,'right')
-  if(boat.r>60){
+  if(boat.r>60&&!boat.remote){
    const a=boat.a,r=boat.r*.145
    ctx.strokeStyle='#426073';ctx.lineWidth=2
    ctx.beginPath();ctx.arc(160,103,21,0,2*Math.PI);ctx.stroke()
@@ -37,7 +37,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    marker(160+r*Math.cos(a),103-r*Math.sin(a),Math.PI-boat.bank)
    text('高度 '+Math.round(boat.r*Math.sin(a))+' 米',305,181,cyan,11,'right')
    text('舰轴 '+boat.x.toFixed(0)+' 米',14,181,muted,11,'left')
-  }else if(z>38){
+  }else if(z>38&&x<DOCK+2){
    line(128,51,64,133,'#244259')
    line(145,32,30,20,'#344f64')
    line(145,50,30,3,boat.hatch===1?cyan:orange)
@@ -53,7 +53,9 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   }else{
    line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
-   text('轴向通道',77,63);text('候船区',83,91);text('登艇廊',213,118);text('驾驶舱',78,163)
+   line(167,119,57,13,'#348c97');line(212,128,12,43,'#348c97')
+   text('观景廊',253,132,cyan,11)
+   text('轴向通道',77,63);text('候船区',83,91);text('登艇廊',220,110);text(boat.remote?'泊位':'驾驶舱',78,163)
    marker(160+(x-316)*7,43+z*2.55,yaw)
   }
   return

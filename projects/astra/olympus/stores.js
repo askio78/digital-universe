@@ -1,3 +1,4 @@
+import {sortie} from './sortie.js'
 import {recoveryFlight} from './voyage.js'
 import {deposit,initial,operations,process,encode,decode,expedition} from './water.js'
 import {cycleTime,sealTime} from './transferBay.js'
@@ -12,6 +13,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
  function save(){
   try{localStorage.setItem(key,encode(s));saved=true}catch{saved=false}
   cargo()
+  if(panel.open)render()
  }
  function cargo(){
   berth.depot.stock(s.ice)
@@ -46,13 +48,18 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
   if(monitor.active()||!berthed()||f.phase!=='停泊'||!systems.slots.includes('TK-01')||live.rows().length>=48||s.ice>80){
    open();return
   }
-  if(s.cargo){through();return}
-  const pilot=recoveryFlight(boat,trip,save)
+  if(f.open||f.hatch||f.link){open();render('请先关闭登艇廊双门');return}
+  if(s.cargo){monitor.beginDuty();through(true);return}
+  // The remote helm never occupies a player seat or consumes walking input.
+  const helm=sortie({x:316,y:0,z:0})
+  const remote=expedition(helm.s,s)
+  const pilot=recoveryFlight(helm,remote,save)
+  monitor.beginDuty()
   monitor.fly(s,dt=>{
    const result=pilot.step(dt)
-   field(m,!result.done&&result.field)
+   field(remote.m,!result.done&&result.field)
    return result
-  },()=>pilot.recall(),()=>through(true))
+  },()=>pilot.recall(),()=>through(true),helm.s)
  }
  $('voyage').onclick=fly
  function launch(rate=2){monitor.start(s,null,6);monitor.run(0,live,rate)}
@@ -68,9 +75,9 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
   }else if(s.ice>=16){panel.close();launch()}
  }
  function render(message=''){
-  const slots=systems.slots,blocked=operations(s,slots,berthed())
+  const reserved=monitor.duty(),slots=systems.slots,blocked=operations(s,slots,berthed())
   const n=live.rows().length,unloading=s.cargo&&!blocked.unload
-  $('through').disabled=!berthed()||!slots.includes('TK-01')||(!unloading&&s.ice<16)||n>=48
+  $('through').disabled=reserved||!berthed()||!slots.includes('TK-01')||(!unloading&&s.ice<16)||n>=48
   $('through').textContent=n>=48?'总仓净水位已满':!berthed()?'联运需回坞断电':!slots.includes('TK-01')?'联运需 TK-01':unloading?'卸货并联运 16 kg 至总仓':s.ice>=16?'低温仓 → 总仓 · 16 kg':'联运需 16 kg 水冰'
   $('liveBook').textContent='R02 实采　'+n+' 批 · 净水 '+15*n+' kg · 残料 '+n+' kg'+(n?'　最近入库 S0'+s.r02.at(-1).sector:'')
   $('accounts').replaceChildren()
@@ -82,14 +89,14 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
   }
   for(const [id,label,qty] of steps){
    const b=$(id)
-   b.disabled=!!blocked[id]
+   b.disabled=reserved||!!blocked[id]
    b.innerHTML=label+'<span>'+(blocked[id]||qty)+'</span>'
   }
   $('balance').textContent='累计采集 '+s.total+' kg　 /　现存 '+(s.total-s.loss)+' kg　 /　累计损耗 '+s.loss+' kg'
   $('logbook').textContent=message||(!s.total?'前往 D01，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
   $('persist').textContent=saved?'库存自动保存于本浏览器':'本地存储不可用，请导出库存'
-  $('restoreWater').disabled=!berthed()
-  $('supplyVisitJ').disabled=!berthed()
+  $('restoreWater').disabled=$('supplyVisitJ').disabled=reserved||!berthed()
+  if(reserved)$('logbook').textContent='实采联运中 · 库存只读，货架锁定后结算'
  }
  function open(){release();render();panel.showModal()}
  $('supplyVisit').onclick=$('supplyVisitJ').onclick=()=>{
@@ -222,5 +229,5 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
    cam.fov=55;cam.updateProjectionMatrix()
   }
  }
- return {live,inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
+ return {refresh:()=>{if(panel.open)render()},live,inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
 }

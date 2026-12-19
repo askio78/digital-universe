@@ -421,6 +421,7 @@ export function cargoView(scene){
    locator.position.copy(h.world(h.cargo,0,0)).add(new T.Vector3(0,.36,origin-length+1))
   }
   cam.lookAt(target)
+  if(auto&&qc)cell.root.userData.destination=q.qc.lift.spoke
   if(auto&&elapsed<102){
    cam.applyMatrix4(keelFrame)
    if(live&&elapsed<54)cam.layers.enable(6)
@@ -516,5 +517,9 @@ export function cargoView(scene){
   else if(auto)result[1]=receipt?'已入库 S0'+receipt.sector+' · '+(saved?'本机已保存':'仅本次有效'):live?'实采联运 · 货架锁定后从低温仓转出 16 kg':'全程演练 · 仅写入演练台账'
   return result
  }
- return {reset,draw:render,run,link:()=>link}
+ return {reset,draw:render,run,link:()=>link,status:()=>({
+  progress:(8-packing+time+(qc?elapsed:0))/(8+finish+stocked),
+  sector:qc&&elapsed>84?cell.root.userData.destination:null,
+  paused,speed:elapsed>=110.65?1:speed,receipt,warning
+ })}
 }

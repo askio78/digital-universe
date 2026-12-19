@@ -10,14 +10,15 @@ export const seats=[
 ]
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
+export const gallery=p=>p.y===0&&p.x>DOCK+1.95&&p.x<DOCK+10&&p.z>=30&&p.z<=50
 export function sortie(p){
  const pulse=trim()
  const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
- const near=()=>p.y===0&&Math.abs(p.x-DOCK)<7
+ const near=()=>gallery(p)||p.y===0&&Math.abs(p.x-DOCK)<7
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
- const doorway=()=>active()&&p.z>=36.6&&p.z<41.8
- const row=()=>p.z>=47.15?0:p.z>=43.5&&p.z<46.5?2+2*clamp(Math.round((p.z-44.25)/1.5),0,1):-1
+ const doorway=()=>!gallery(p)&&active()&&p.z>=36.6&&p.z<41.8
+ const row=()=>gallery(p)?-1:p.z>=47.15?0:p.z>=43.5&&p.z<46.5?2+2*clamp(Math.round((p.z-44.25)/1.5),0,1):-1
  function door(){
   if(!doorway()||pilot()||!s.locked||p.z>39.28&&p.z<40.48)return
   s.open=!s.open
@@ -25,7 +26,7 @@ export function sortie(p){
  const pilot=()=>s.phase!=='停泊'
  const flying=()=>s.phase==='自由飞行'||s.phase==='绕舰巡航'
  function set(phase){s.phase=phase;s.time=0}
- function walk(dx,dz){
+ function walk(dx,dz,reserved=false){
   if(pilot())return
   const valid=(x,z)=>{
    const a=Math.abs(x-DOCK)
@@ -33,6 +34,9 @@ export function sortie(p){
    if(z<=3)return a<=.65
    if(z<14)return a<=1.48
    if(z<22)return a<=3.35
+   if(z>=30.42&&z<=34.25&&x>=DOCK&&x<=DOCK+9.55)return true
+   if(z>=33&&z<=49.48&&x>=DOCK+7.78&&x<=DOCK+9.55)return true
+   if(reserved&&z>35.55)return false
    if(z<=38.42)return a<=1.42
    if(z>38.42&&z<41.3&&!passage()&&Math.abs(z-39.86)<Math.abs(p.z-39.86))return false
    if(z<41.8)return a<=.73
