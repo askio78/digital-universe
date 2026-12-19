@@ -3,7 +3,7 @@ import * as T from 'three'
 // Section boxes in hull metres. Ring rooms use the walking deck's tangent frame.
 // name, centre x/z, horizontal extents, floor, description, optional radial hub
 export const sections=[
- ['G01 外廊',316,-9,54,25,-1.7,'52 米中段 · 313 米联络廊 · 双感应门'],
+ ['G01 外廊',316,-10,158,27,-1.7,'156 米外廊 · 三条主轴联络廊 · 分段感应门'],
  ['舰桥',90.5,0,24,19,28.3,'指挥甲板 · 舰长席与观测窗'],
  ['主轴',312,0,432,7,-1.7,'96–528 米 · 轴向通道与各段接口'],
  ['双舷气闸',161,0,10,73,-1.7,'P01 / S01 · 内门、气闸室与外门'],
@@ -21,7 +21,8 @@ export const sections=[
  ['舰桥升降井',100,4,6,6,-1.7,'L01 · 主轴至指挥甲板，高差 30 米'],
  ['环舱接驳',201,49,10,99,-1.7,'R01 · 接驳舱与径向导轨',201],
  ['维修工作间',347,-23,21,13,-1.7,'M02 · G01 入口、维修台、值班与派工终端'],
- ['O2 观景台',347,-33.6,15,15,-1.7,'O2 · 三面观察窗与外甲板巡检臂']
+ ['O2 观景台',347,-33.6,15,15,-1.7,'O2 · 三面观察窗与外甲板巡检臂'],
+ ['M01 分析室',285,-23,21,12,-1.7,'任务终端、冰体示意投影与六人简报席']
 ]
 export function atlas(camera,orbit,wake,prepare,exit){
  const $=id=>document.getElementById(id)

@@ -75,17 +75,37 @@ for(const s of sides){
  for(let x=0;x<10;x++)box(black,53,15.4,s*(1+x),7,.5,.56).rotation.z=.29
 }
 module('中央龙骨')
-cyl(dark,316,5,288)
-for(let j=0;j<4;j++){
- let a=j*H
- function pos(x,r,z){return [x,r*Math.cos(a)-z*Math.sin(a),r*Math.sin(a)+z*Math.cos(a)]}
- box(steel,...pos(316,12,12),252,2.6,2.6,a)
- box(bronze,...pos(316,11,8),252,1.6,1.6,a)
- for(let i=0;i<20;i++){
-  let x=196+i*12
-  beam(i%4?steel:pale,pos(x,12,i%2?11:-11),pos(x+12,12,i%2?-11:11),1.6)
-  if(i%2===0)box(dark,...pos(x,12,0),2,3,24,a)
+function lattice(links){
+ if(!links.length)cyl(dark,316,5,288)
+ for(let j=0;j<4;j++){
+  let a=j*H
+  function pos(x,r,z){return [x,r*Math.cos(a)-z*Math.sin(a),r*Math.sin(a)+z*Math.cos(a)]}
+  box(steel,...pos(316,12,12),252,2.6,2.6,a)
+  box(bronze,...pos(316,11,8),252,1.6,1.6,a)
+  for(let i=0;i<20;i++){
+   let x=196+i*12
+   // Route the diagonal round the jamb when the starboard gallery crosses it.
+   const crossing=j===3&&links.find(a=>Math.abs(a-x-6)<4)
+   if(crossing){
+    const y=i%2?11:-11
+    beam(steel,pos(x,12,y),pos(x+6,12,-y*.36),1.6)
+    beam(steel,pos(x+6,12,-y*.36),pos(x+12,12,-y),1.6)
+   }else beam(i%4?steel:pale,pos(x,12,i%2?11:-11),pos(x+12,12,i%2?-11:11),1.6)
+   if(j===3&&i%2===0&&links.some(a=>Math.abs(x-a)<2.9)){
+    for(const k of [-1,1])box(dark,...pos(x,12,7.1*k),2,3,9.8,a)
+   }else if(i%2===0)box(dark,...pos(x,12,0),2,3,24,a)
+  }
  }
+}
+lattice([])
+// Olympus supplies its own pressure tube. Leave the original K1 workbench intact.
+export function refitLattice(links){
+ const previous=unit
+ unit=ship.getObjectByName('中央龙骨')
+ unit.clear()
+ lattice(links)
+ batch(unit)
+ unit=previous
 }
 for(let x of [201,431]){
  module('重力环 '+x);rings.push(unit)

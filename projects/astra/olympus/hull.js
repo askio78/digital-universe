@@ -1,10 +1,10 @@
-import {buildWay} from './crewWay.js'
+import {buildWay,links} from './crewWay.js'
 import {dock} from './dock.js'
 import {buildDrives} from './nozzles.js'
 import {X,Z,TOP} from './lift.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
-import {ship,rings,ports,library,jets} from '../workbench/ship.js'
+import {refitLattice,ship,rings,ports,library,jets} from '../workbench/ship.js'
 export {ship,rings,ports,library}
 const P=Math.PI,V=(...a)=>new T.Vector3(...a),sides=[-1,1]
 const steel=0x818d99,graphite=0x303b49,ink=0x111b26,silver=0xc1beb3,rust=0xdb5822,copper=0xba7952,lit=0xffcc89
@@ -171,13 +171,34 @@ for(let s of sides){
  plate.position.set(103,6,s*32.45);plate.rotation.y=s<0?P:0;fore.add(plate)
 }
 section('02 · 阿特拉斯 / 轴向通道与承力节点')
-tube(steel,316,6.2,302)
+refitLattice(links)
+const passages=[...links].sort((a,b)=>a-b)
+function spine(x,r,length){
+ const starts=[x-length/2,x+length/2]
+ for(const a of passages)for(const t of [a-1.9,a+1.9])if(t>starts[0]&&t<starts[1])starts.push(t)
+ starts.sort((a,b)=>a-b)
+ for(const [i,end] of starts.entries())if(i){
+  const begin=starts[i-1],mid=(begin+end)/2
+  const gap=passages.some(a=>Math.abs(mid-a)<1.9)?Math.asin(2/r):0
+  const skin=new T.CylinderGeometry(r,r,end-begin,48,1,true,P+gap,2*(P-gap))
+  put(skin,r===6.2?steel:graphite,mid,0,0).rotation.z=-P/2
+ }
+}
+spine(316,6.2,302)
+for(const a of passages)for(const k of sides){
+ box(graphite,a,2.56*k,-12,6.2,1,3.7)
+ box(rust,a+2.18*k,0,-14,.44,4.2,.68)
+}
 for(let x of [175,227,405,457]){
  tube(graphite,x,19,12);tube(steel,x,20,6);tube(rust,x,20.1,1)
 }
 for(let x=232;x<402;x+=12){
- tube(graphite,x,7.6,2)
+ spine(x,7.6,2)
  for(let s of sides){
+  if(s<0&&passages.some(a=>Math.abs(a-x)<3)){
+   for(const d of sides)box(graphite,x,7.3*d,-13,2.2,10.4,1.2)
+   continue
+  }
   box(graphite,x,0,s*13,2.2,25,1.2)
   box(rust,x,0,s*14,2,3,1)
  }

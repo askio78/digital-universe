@@ -7,7 +7,7 @@ for(const p of parts){
  assert.ok(p.box.slice(3).every(v=>v>0))
  if(p.hub)assert.ok([201,431].includes(p.hub))
 }
-assert.deepEqual(by('G01').filter(p=>!p.planned).map(p=>p.box),[proposals[0][4][1],proposals[0][4][4]])
+assert.deepEqual(by('G01').filter(p=>!p.planned).map(p=>p.box),proposals[0][4])
 assert.equal(by('单人舱').length,8)
 assert.equal(parts.filter(p=>p.hub===431&&/^S0[1-8]$/.test(p.id)).length,8)
 for(const arc of [-22.5,0,13.125]){

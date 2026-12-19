@@ -1,6 +1,6 @@
 import * as T from 'three'
 
-export const hatches=[[339.5,-20.5],[347,-27.5]]
+export const hatches=[[339.5,-20.5],[347,-27.5],[285,-20.5]]
 export const inShop=p=>p.z< -20.5&&p.x>=337&&p.x<=357
 export function clearShop(x,z,doors){
  for(const [i,[cx,cz]] of hatches.entries()){
@@ -84,15 +84,15 @@ export function maintenance(root,b,sign,glass){
  b(amber,347,-1.661,-25.75,.064,.018,3.5)
  b(ink,347,-1.65,-32.38,10.6,.04,.46)
  for(let i=-15;i<=15;i++)b(i%5?steel:ice,347+i*.33,-1.62,-32.39,.035,.02,i%5?.11:.32)
- sign(root,'O2   /   装甲巡检',347,1.41,-33.19,3.09)
- sign(root,'M02    /    工程维修',337.14,.14,-24,3.7,Math.PI/2)
- sign(root,'G01    /    后段预留',355.3,.17,-20.64,2.59,Math.PI)
+ sign('O2   /   装甲巡检',347,1.41,-33.19,3.09)
+ sign('M02    /    工程维修',337.14,.14,-24,3.7,Math.PI/2)
+ sign('G01    /    后段 387 m',355.3,.17,-20.68,2.59,Math.PI)
  b(ink,355.3,-.28,-20.6,2.83,2.81,.12)
  // Test bay at the aft end, clear of the circulation lane.
  b(ink,356.8,-.08,-24,.21,3.2,3.02)
  b(slate,356.59,-1.12,-24,.54,1.13,2.83)
  b(pearl,356.49,-.54,-24,.79,.095,2.85)
- sign(root,'M02   /   校准台',356.65,.98,-24,2.27,-Math.PI/2)
+ sign('M02   /   校准台',356.65,.98,-24,2.27,-Math.PI/2)
  for(const k of [-1,1]){
   b(ice,356.64,.036,-24+k*1.36,.08,2.72,.054)
   b(amber,356.24,-1.03,-24+k*1.08,.08,.64,.11)
@@ -109,8 +109,8 @@ export function maintenance(root,b,sign,glass){
  // Sensor-operated doors slide into the surrounding bulkheads.
  const leaves=hatches.map(([x,z],i)=>{
   b(ink,x,1.3,z,3.36,.86,.34)
-  sign(root,i?'O2    /    观景平台':'M02    /    维修间',x,1.29,z+.19,2.86)
-  sign(root,i?'M02    /    维修间':'G01    /    外廊',x,1.29,z-.19,2.78,Math.PI)
+  sign(i===2?'M01    /    分析室':i?'O2    /    观景平台':'M02    /    维修间',x,1.29,z+.19,2.86)
+  sign(i===1?'M02    /    维修间':'G01    /    外廊',x,1.29,z-.19,2.78,Math.PI)
   return [-1,1].map(k=>{
    b(steel,x+1.5*k,-.42,z,.25,2.58,.35)
    b(ice,x+1.41*k,-.35,z+.19,.048,2.26,.043)
@@ -155,8 +155,8 @@ export function maintenance(root,b,sign,glass){
  const tex=new T.CanvasTexture(cv);tex.colorSpace=T.SRGBColorSpace
  const screen=new T.Mesh(new T.PlaneGeometry(3.13,1.25),new T.MeshBasicMaterial({map:tex}))
  screen.position.set(346.4,.08,-20.96);screen.rotation.y=Math.PI;root.add(screen)
- sign(root,'03    /    工具管理',342.9,.34,-20.96,2.64,Math.PI)
- sign(root,'01    /    工程值班',349.9,.34,-20.96,2.64,Math.PI)
+ sign('03    /    工具管理',342.9,.34,-20.96,2.64,Math.PI)
+ sign('01    /    工程值班',349.9,.34,-20.96,2.64,Math.PI)
  for(const x of [342.9,349.9])for(let i=0;i<10;i++)
   b(i===7?amber:ice,x-1.13+i*.25,-.39+.013*i,-20.965,.16,.18+.026*i,.028)
  // External inspection deck and an articulated probe on a captive rail.

@@ -13,7 +13,7 @@ export const groups=[
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['船坞',0xff953e,'D01 登艇廊、信使号泊位、设备间及资源处理翼'],
  ['物流',0xff639e,'艇腹卸货、TK-01、K01 和后环八区总仓'],
- ['工程',0xffd65e,'M02 维修间、K1 接口与动力检修廊']
+ ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊']
 ]
 export function layout(){
  const list=[]
@@ -25,8 +25,8 @@ export function layout(){
   put(s>0?'P01':'S01',1,[161,0,17.5*s,4,3.8,35])
   for(const x of [268,364])put('K1',6,[x,0,s*4.4,5,3.6,8.8])
  }
- for(const [i,box] of proposals[0][4].entries())put('G01',1,box,i!==1&&i!==4)
- for(const b of proposals[1][4])put(b[0]===347?'M02':'工作间',6,b,b[0]!==347)
+ for(const box of proposals[0][4])put('G01',1,box)
+ for(const b of proposals[1][4])put(b[0]===347?'M02':'M01',6,b)
  for(const b of proposals[2][4])put(b[0]===347?'O2':'观景平台',3,b,b[0]!==347)
  put('外甲板巡检',6,[347,-1.9,-36.55,12.2,.7,6.5])
  for(const [id,box] of [
@@ -72,7 +72,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   ['后环总仓',5,[431,0,100],false,278,431],['前环居住舱',2,ringPoint(201,-18,0),false,278,201],
   ['K1 挂载',6,[268,0,0],false,76],['主轴',1,[230,0,0],true,155],
   ['O1 平台',3,[313,15,55],false,110,0,true],['O2 平台',3,[347,0,-30.5],true,52],
-  ['前工作间',6,[285,0,-24],true,128,0,true],['M02 维修间',6,[347,0,-24],true,60],
+  ['M01 分析室',6,[285,0,-24],true,128],['M02 维修间',6,[347,0,-24],true,60],
   ['资源处理翼',4,[307,-3.8,14],true,50],['重装设备间',4,[333,-2,40],true,44],
   ['信使号泊位',4,[316,0,46],false,40],['候船区',4,[316,0,18],false,51],
   ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],

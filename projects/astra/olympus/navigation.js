@@ -1,3 +1,5 @@
+import {inWay,links,seams} from './crewWay.js'
+import {inLab} from './analysisRoom.js'
 import {bayX,bayAt} from './stockWalk.js'
 import {bays,power,thermal} from './engineering.js'
 import {radius} from './loop.js'
@@ -26,29 +28,49 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
- if(!air.flight&&y===0&&x>=289&&x<=357&&z< -1.2&&z>=-33.5){
-  if(x>=334&&z< -16){
+ if(!air.flight&&inWay(p)){
+  if(inLab(p)){
+   const px=u=>20+14*(u-275),py=v=>42+(v+27.5)*13
+   text('M01    /    实采数据分析',14,19,white,13,'left')
+   line(20,42,280,91,'#354f68');line(20,42,280,16,'#12283a')
+   line(20,135,280,37,'#306077');line(142,128,36,10,orange)
+   for(const a of [20,183])line(a,118,97,14,'#223345')
+   line(119,45,82,5,cyan)
+   line(222,65,53,29,'#182f44')
+   text('航前简报',248,84,white);text('任务终端',160,72,cyan)
+   text('冰体投影',75,89,white);text('G01　/　285 m',160,160,white)
+   marker(px(x),py(z),yaw);return
+  }
+  if(x>=334&&x<=358&&z< -19.99){
    const px=u=>34+(u-337)*12,py=v=>36+(v+34)*8
    text('G01    /    工程维修区',14,19,white,13,'left')
-   line(15,146,79,31,'#35677b');line(34,90,240,54,'#445e78')
+   line(15,146,290,31,'#35677b');line(34,90,240,54,'#445e78')
    line(82,40,144,48,'#246374');line(82,39,144,2,cyan)
    line(48,140,32,11,orange);line(138,84,32,10,orange)
    line(91,132,136,10,'#233647')
    for(const a of [48,186])line(a,93,80,10,'#233647')
    text('O2   /   观景',154,66,white);text('M02   /   维修间',158,120,white)
-   text('← 主轴',51,166);text('值班台',164,140,cyan,10)
+   text('← 313 m',51,166);text('387 m →',263,166);text('值班台',164,140,cyan,10)
    marker(px(x),py(z),yaw);return
   }
-  const px=u=>15+(u-290)*4.2,py=v=>165+v*3.85
+  const px=u=>14+(u-238)*1.87,py=v=>165+v*4
   text('G01   /   右舷外廊',16,21,white,13,'left')
-  line(15,86,219,16,'#35677b');line(15,85,196,2,cyan)
-  line(104,101,15,57,'#35677b');line(15,157,290,17,'#415970')
-  line(212,59,84,26,'#445e78');line(229,36,50,22,'#246374')
-  line(217,81,12,9,orange);line(248,55,12,8,orange)
-  text('M02',254,76,white);text('O2',254,51,white)
-  for(const a of [110,147])line(104,a,15,2,orange)
-  text('舰首',33,120);text('舰尾',216,120);text('313 m',146,133)
-  text('主轴',64,169,white);text('D01 ↓',130,189,cyan)
+  text(x.toFixed(1)+' m',302,21,cyan,12,'right')
+  line(14,83,292,18,'#35677b');line(14,157,292,17,'#415970')
+  for(const a of links){
+   line(px(a)-6,101,12,56,'#35677b')
+   for(const v of [-4.6,-14.2])line(px(a)-6,py(v),12,2,orange)
+   text(a+' m',px(a)+(a>320?-33:33),133,white)
+  }
+  for(const a of seams)line(px(a),84,2,16,cyan)
+  for(const a of [285,347]){
+   line(px(a)-19,55,38,28,'#445e78')
+   text(a===285?'M01':'M02',px(a),73,white)
+   line(px(a===285?285:339.5)-4,80,8,6,orange)
+  }
+  line(px(347)-12,34,24,20,'#246374');text('O2',px(347),48,white)
+  text('舰首',33,72);text('舰尾',285,72)
+  text('主轴',87,169,white);text('D01 ↓',165,189,cyan)
   marker(px(x),py(z),yaw);return
  }
  if(boat?.wing){
