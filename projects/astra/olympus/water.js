@@ -1,7 +1,15 @@
+import {receive} from './warehouse.js'
 import {position,thrust} from './thrust.js'
 import {cycleTime,sealTime} from './transferBay.js'
 // Integer kilograms. Keep one shared inventory per module type, including while detached.
 export const initial=()=>({cargo:0,ice:0,water:0,grey:0,loss:0,total:0})
+// A 20 kg shipping unit is a reusable 4 kg case plus 16 kg from TK-01.
+export function deposit(s,row){
+ if(s.ice<16||row.lane!==-1||row.product!==150||typeof row.id!=='string'||row.id.length>64)throw Error('批次无效')
+ const rows=s.r02||[],next=receive(rows,row)
+ if(next===rows)throw Error('重复入库')
+ s.r02=next;s.ice-=16
+}
 export function decode(raw){
  const f=JSON.parse(raw)
  if(f?.schema!=='olympus/water/1')throw Error()
@@ -11,8 +19,13 @@ export function decode(raw){
   if(!Number.isSafeInteger(n)||n<0||n>1e9)throw Error()
   s[k]=n
  }
- if(![0,20].includes(s.cargo)||s.ice>100||s.ice%10||s.water+s.grey>100||s.grey%10||
-    s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss)throw Error()
+ if(f.r02!==undefined){
+  if(!Array.isArray(f.r02)||f.r02.length>48)throw Error()
+  s.ice+=16*f.r02.length
+  for(const {id,sector,lane,product} of f.r02)deposit(s,{id,sector,lane,product})
+ }
+ if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*(s.r02?.length||0))%10||s.water+s.grey>100||s.grey%10||
+    s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*(s.r02?.length||0))throw Error()
  return s
 }
 export const encode=s=>JSON.stringify({...s,schema:'olympus/water/1'})

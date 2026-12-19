@@ -117,5 +117,5 @@ export function supply(scene,renderer,berth,boat,release,wake){
   cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:i===5?48:52;cam.updateProjectionMatrix()
   renderer.render(scene,cam)
  }
- return {start,close,draw,active:()=>!!mode}
+ return {run:cell.run,start,close,draw,active:()=>!!mode}
 }

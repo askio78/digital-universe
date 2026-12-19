@@ -1,4 +1,4 @@
-import {bayX,bayAt,bayReport} from './stockWalk.js'
+import {readDepot,bayX,bayAt,bayReport} from './stockWalk.js'
 import {surface} from './surface.js'
 import {supply} from './supply.js'
 import {stores} from './stores.js'
@@ -277,6 +277,7 @@ $('surfaceGo').onclick=()=>{
 }
 const monitor=supply(scene,renderer,berth,boat,release,wake)
 const mission=stores(scene,boat,systems,release,wake,berth,monitor)
+if(mission.live.rows().length)rail.liveStock=mission.live
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
 function resetTail(){tailYaw=tailPitch=0;tailZoom=1}
@@ -343,18 +344,47 @@ $('enter').onclick=()=>{
  inside=true;orbit.enabled=false;document.body.classList.add('inside')
  if(first)jump(0);else wake()
 }
-function visitDepot(){
+function focusReceipt(live){
+ rail.liveStock=live
+ const rows=live?live.rows():readDepot(),row=rows.at(-1)
+ rail.refreshStock=true
+ if(!row)return
+ person.x=431+bayX(row.sector);rail.shift=0;person.z=106.09
+ yaw=Math.PI/2;pitch=-.085;rail.scanBay=row.sector
+ wake()
+}
+function visitDepot(live=mission.live.rows().length?mission.live:null){
  if(!deck){
   $('enter').click()
   Object.assign(rail,{hub:431,offset:90,returning:true,spoke:Math.round(rings[1].rotation.x/(Math.PI/4)),open:1})
-  person.x=427.6;person.z=104.52;yaw=.68;pitch=-.15
+  person.x=427.6;person.z=104.52;yaw=.68;pitch=-.15;focusReceipt(live)
   wake()
  }else{
   $('enter').click()
-  if(!atRing()||!rail.offset)jump(4)
+  if(inWarehouse())focusReceipt(live)
+  else if(!atRing()||!rail.offset)jump(4)
  }
 }
-$('depotEntry').onclick=visitDepot
+$('depotEntry').onclick=()=>visitDepot()
+function beginInbound(i=0){
+ $('supplyVisit').click()
+ if(!monitor.active()){say('请先回坞断电');return}
+ $('supplyNav').lastElementChild.click()
+ monitor.run(i)
+}
+$('runInbound').onclick=()=>beginInbound()
+$('oreInbound').onclick=()=>beginInbound(1)
+$('switchStock').onclick=()=>focusReceipt(rail.liveStock?null:mission.live)
+$('cargoView').addEventListener('stored',({detail})=>{
+ rail.liveStock=detail.live;rail.refreshStock=true
+ if(deck&&!inWarehouse()){
+  $('visitReceipt').textContent='返回当前舱段 · 后环 S0'+detail.row.sector+' 已入库'
+  $('visitReceipt').onclick=()=>monitor.close()
+  return
+ }
+ monitor.close()
+ visitDepot(detail.live)
+})
 window.addEventListener('storage',()=>{rail.refreshStock=true;wake()})
 function release(){slide=0;vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
@@ -778,12 +808,16 @@ function walk(dt){
   $('bearing').hidden=true
   $('info').textContent='巡览 '+Math.floor(circuit.distance)+' / 628 米 · 移动可中止'
  }
- $('rackCheck').hidden=!inWarehouse()
+ $('oreInbound').hidden=$('runInbound').hidden=$('rackCheck').hidden=!inWarehouse()
+ $('switchStock').hidden=!inWarehouse()||!mission.live.rows().length
+ $('switchStock').textContent=rail.liveStock?'看演练仓':'看实采仓'
  if(inWarehouse()){
   const id=bayAt(localX()),q=rail.patrols[id<=4?0:1],report=bayReport(rail.goods,id)
   const task=q.manual&&q.id===id
   $('bearing').textContent=Math.abs(localX())<.94?'面向出口':'对准蓝线'
-  $('deckName').textContent='R02　/　后环总仓 · 演练库存'
+  const latest=rail.goods.at(-1)
+  const marks=latest?.sector===id?' · '+report.slots.slice(-2).map(slot=>slot.name).join(' / '):''
+  $('deckName').textContent='R02　/　'+(rail.liveStock?'实采':'演练')+'总仓'+(latest?'　最近入库 S0'+latest.sector+marks+' · 绿灯标记':'　暂无入库 · 可启动入库演练')
   $('readout').textContent=report.summary
   $('rackCheck').textContent='巡检 S0'+id+' E'
   $('info').textContent=task?(q.done?'巡检完成 · '+([0,1,2].map(k=>report.slots.filter(s=>s.kind===k)).filter(a=>a.length).map(a=>a[0].name+(a.length>1?' 至 '+a.at(-1).name:'')).join('　')||'本区空置'):q.scan>=0?'正在扫描货架':'工蚁前往 S0'+id):'蓝色净水 · 金色精矿 · 橙色残料　沿蓝线返回大厅'
@@ -839,6 +873,8 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 if(location.hash==='#depot')visitDepot()
+if(location.hash==='#training')visitDepot(null)
+if(location.hash==='#inbound'||location.hash==='#inboundOre')beginInbound(Number(location.hash==='#inboundOre'))
 if(location.hash==='#aft')frame('aft')
 if(location.hash==='#ball'){$('antVisit').click();$('ballBase').click()}
 if(location.hash==='#myr')$('antVisit').click()

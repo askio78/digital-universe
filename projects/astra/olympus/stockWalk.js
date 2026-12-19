@@ -3,7 +3,10 @@ import {ease} from './terrain.js'
 
 export const bayX=id=>(4.5-id)*3.75
 export const bayAt=x=>Math.max(1,Math.min(8,Math.floor(4-x/3.75)+1))
+let session
+export function cacheDepot(rows){session=rows}
 export function readDepot(){
+ if(session)return session
  try{return JSON.parse(localStorage.getItem(storageKey)||'[]').reduce(receive,[])}
  catch{return []}
 }

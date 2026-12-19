@@ -98,23 +98,39 @@ export function depotHall(shell,sign){
  }
  const stock=new T.InstancedMesh(geom,mat,192*5)
  stock.frustumCulled=false;stock.count=0;hall.add(stock)
+ const tanks=new T.InstancedMesh(new T.CylinderGeometry(.5,.5,1,20),mat,48*4)
+ tanks.frustumCulled=false;tanks.count=0;hall.add(tanks)
+ const tags=[-1,1].map(()=>part(hall,0x65ffac,0,0,109.54,.46,.05,.025,true))
  function update(rows){
+  tags.forEach(m=>m.visible=false)
+  const last=rows.at(-1)
   const ids=Array.from({length:8},(_,i)=>bayReport(rows,i+1).slots)
-  stock.count=0
-  function put(c,x,y,z,w,h,d){
-   const i=stock.count++
-   stock.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z))
-   stock.setColorAt(i,new T.Color(c))
+  stock.count=tanks.count=0
+  function put(c,x,y,z,w,h,d,mesh=stock){
+   const i=mesh.count++
+   mesh.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z))
+   mesh.setColorAt(i,new T.Color(c))
   }
   for(const {id,kind,index,x,y} of positions){
    if(!ids[id-1].some(s=>s.i===index&&s.kind===kind))continue
-   put([0x2486ad,0xb6a184,orange][kind],x,y-.01,109.98,.41,.345,.405)
-   for(const side of [-1,1])put(kind?dark:white,x+side*.147,y-.01,109.976,.041,.374,.433)
-   put(bands[kind],x,y+.049,109.757,.197,.038,.012)
+   if(id===last.sector&&ids[id-1].slice(-2).some(s=>s.kind===kind&&s.i===index)){
+    const tag=tags[Number(kind===2)];tag.visible=true;tag.position.set(x,y+.21,109.54)
+   }
+   if(!kind){
+    put(0x368ab5,x,y-.01,109.98,.309,.35,.309,tanks)
+    for(const side of [-1,1])put(white,x,y-.01+side*.164,109.98,.34,.047,.34,tanks)
+    put(cyan,x,y+.094,109.98,.316,.026,.316,tanks)
+   }else{
+    put(kind===1?0xb6a184:orange,x,y-.01,109.98,.41,.345,.405)
+    for(const side of [-1,1])put(dark,x+side*.147,y-.01,109.976,.041,.374,.433)
+    put(bands[kind],x,y+.049,109.757,.197,.038,.012)
+   }
    put(0x83ffc3,x+.166,y-.276,109.584,.105,.045,.018)
   }
-  stock.instanceMatrix.needsUpdate=true
-  if(stock.instanceColor)stock.instanceColor.needsUpdate=true
+  for(const mesh of [stock,tanks]){
+   mesh.instanceMatrix.needsUpdate=true
+   if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true
+  }
  }
  const bots=[0,1].map(i=>{
   const unit=myrmidon()
@@ -143,7 +159,7 @@ export function depotHall(shell,sign){
   for(const {door,s:k} of doors)door.position.x=k*(.66+s.gate*1.30)
   if(!present){loaded=false;return}
   if(!loaded||s.refreshStock){
-   s.goods=readDepot();update(s.goods);loaded=true;s.refreshStock=false
+   s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods);loaded=true;s.refreshStock=false
   }
   s.patrols=bots.map(step=>step(s,dt));s.scanBay=0
  }

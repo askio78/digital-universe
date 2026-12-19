@@ -1,3 +1,4 @@
+import {cacheDepot,readDepot as readTraining} from './stockWalk.js'
 import {stocked,storageKey,receive as record,balance} from './warehouse.js'
 import {outerStop,acceptedAt} from './ringFreight.js'
 import {ease} from './terrain.js'
@@ -47,11 +48,13 @@ export function cargoView(scene){
  const shelving=()=>decision==='shelve'
  const radial=()=>decision==='sync'||decision==='store'||shelving()
  let rows=[],snapshot=[],receipt=null,book=false,warning='',saved=true
+ let auto=false,live=null,paused=false,speed=2,arrivalDelay=0
  const readRows=()=>JSON.parse(localStorage.getItem(storageKey)||'[]').reduce(record,[])
  try{rows=readRows()}catch{saved=false}
+ let trainingSaved=saved
  const showBook=()=>{
   const [water,ore,residue]=balance(rows)
-  $('warehouseTotals').textContent=['R02　总仓演练 · '+rows.length+' 批 · '+(saved?'本机保存':'仅本次'),
+  $('warehouseTotals').textContent=['R02　'+(live?'实采库存':'总仓演练')+' · '+rows.length+' 批 · '+(saved?'本机保存':'仅本次'),
    '净水 '+water+' kg　精矿 '+ore+' kg　残料 '+residue+' kg',
    '仓区批次　'+Array.from({length:8},(_,i)=>rows.filter(r=>r.sector===i+1).length).join(' / ')].join('\n')
   $('warehouseTotals').hidden=!book
@@ -63,16 +66,26 @@ export function cargoView(scene){
   const {lift,mill}=cell.pose(time,elapsed,sample,decision,queue,mode,cycle,last,snapshot).qc
   if(lift.stock?.locked!==1||lift.plan.full)return
   const row={id:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),sector:lift.spoke,lane:mill.lane,product:mill.product}
-  if(saved)try{
-   const latest=readRows()
-   if(latest.filter(r=>r.sector===row.sector).length!==snapshot.filter(r=>r.sector===row.sector).length){
-    rows=snapshot=latest;elapsed=acceptedAt;decision='store';warning='仓位已变更，请重新分仓';controls();return
-   }
-   rows=latest
-  }catch{saved=false}
-  rows=record(rows,row)
-  if(saved)try{localStorage.setItem(storageKey,JSON.stringify(rows))}catch{saved=false}
-  receipt=row;book=true;controls()
+  if(live){
+   try{saved=live.commit(row);rows=live.rows()}
+   catch(e){warning=e.message;paused=true;controls();return}
+  }else{
+   if(saved)try{
+    const latest=readRows()
+    if(latest.filter(r=>r.sector===row.sector).length!==snapshot.filter(r=>r.sector===row.sector).length){
+     rows=snapshot=latest;paused=true;elapsed=acceptedAt;decision='store';warning='仓位已变更，请重新分仓';controls();return
+    }
+    rows=latest
+   }catch{saved=false}
+   rows=record(rows,row)
+   if(saved)try{localStorage.setItem(storageKey,JSON.stringify(rows))}catch{saved=false}
+   trainingSaved=saved
+   if(!saved)cacheDepot(rows)
+  }
+  if(auto&&['#inbound','#inboundOre','#depot','#training'].includes(location.hash)){
+   try{history.replaceState(null,'',live?'#depot':'#training')}catch{}
+  }
+  receipt=row;book=true;arrivalDelay=auto?2.5:0;controls()
  }
  const hauling=()=>radial()||decision==='trunk'||decision==='unload'
  const launch=()=>decision==='dispatch'&&elapsed===delivered
@@ -126,7 +139,37 @@ export function cargoView(scene){
  }
  $('qcRelease').onclick=()=>decide('release')
  $('qcHold').onclick=()=>decide('hold')
+ function run(i,source=null){
+  if(mode||!active||auto||queue.length||arrived())return
+  reset(true)
+  live=source;auto=true;sample=samples[i];paused=false
+  snapshot=rows=live?live.rows():rows
+  playing=true;controls()
+ }
+ $('iceChain').onclick=()=>run(0)
+ $('oreChain').onclick=()=>run(1)
+ $('runSpeed').onclick=()=>{speed=speed===1?2:speed===2?4:1;controls()}
+ $('runPause').onclick=()=>{paused=!paused;controls()}
+ $('runEnd').onclick=()=>$('endSupply').click()
+ function visit(){
+  if(!receipt)return
+  arrivalDelay=0
+  screen.dispatchEvent(new CustomEvent('stored',{detail:{row:receipt,live}}))
+ }
+ $('visitReceipt').onclick=visit
  function controls(){
+  $('runChoice').hidden=auto||qc||playing||!!time
+  $('runBar').hidden=!auto
+  $('runSpeed').textContent=speed+'×'
+  $('runPause').textContent=paused?'继续':'暂停'
+  $('runPause').disabled=!!receipt||!!warning
+  $('runSpeed').disabled=!!receipt
+  $('visitReceipt').hidden=!receipt
+  $('loadPlay').parentElement.hidden=slider.hidden=$('qcBack').hidden=$('qcSamples').hidden=auto
+  $('supplyNav').hidden=auto
+  $('endSupply').hidden=auto
+  if(auto)$('runName').textContent=(live?'实采':'演练')+' · '+sample.name+'　 /　'+(!qc?'01 卸货':receipt?'07 入库完成':shelving()?'07 分仓':radial()?'06 同步入环':hauling()?'05 龙骨干线':decision==='dispatch'?'04 工蚁转运':decision==='refine'?'03 加工':'02 检疫')
+
   if(!qc||!radial())overview=false
   $('orbitCargo').hidden=!qc||!radial()
   $('orbitCargo').textContent=overview?'返回接驳舱':'全环俯瞰'
@@ -135,7 +178,7 @@ export function cargoView(scene){
   showBook()
   slider.min=qc&&receipt?acceptedAt:0
   $('qcControls').hidden=!qc
-  $('qcNext').hidden=qc||playing||(time!==0&&time!==finish)
+  $('qcNext').hidden=auto||qc||playing||(time!==0&&time!==finish)
   $('qcNext').textContent=time?'进入 Q01 检疫舱':'直接试验检疫'
   slider.disabled=$('loadView').disabled=$('loadReset').disabled=$('loadPlay').disabled=!!mode
   slider.setAttribute('aria-label',qc?'检疫进度':'货箱交接进度')
@@ -168,6 +211,12 @@ export function cargoView(scene){
   $('loadPlay').textContent=time===finish?'重新演练':playing?'暂停':time===gate&&!accepted?'确认接货':time?'继续':'启动卸货'
  }
  function reset(on){
+  $('visitReceipt').onclick=visit
+  $('visitReceipt').textContent='查看入库货架'
+  auto=paused=false;live=receipt=null;arrivalDelay=0;elapsed=0;warning=''
+  saved=trainingSaved
+  if(on&&saved)try{rows=readRows()}catch{trainingSaved=saved=false}
+  if(on&&!saved)rows=readTraining()
   last='';queue=[];mode='';cycle=focus=0;totals=[0,0];decision=''
   qc=false;active=on;time=0;accepted=playing=detail=false;drag=null
   $('loadPanel').hidden=!on
@@ -183,7 +232,7 @@ export function cargoView(scene){
    zoom=1;yaw=.24;pitch=.31;controls()
   }
  }
- $('loadPlay').onclick=()=>{
+ function advance(){
   if(qc){
    if(shelving()&&elapsed===stocked&&!receipt){commit();return}
    if(inbound()){
@@ -203,6 +252,7 @@ export function cargoView(scene){
   if(time===gate)accepted=true
   playing=!playing;controls()
  }
+ $('loadPlay').onclick=advance
  $('loadReset').onclick=()=>qc?startQC(sample):reset(true)
  $('loadView').onclick=()=>{detail=!detail;controls()}
  slider.oninput=()=>{
@@ -245,7 +295,27 @@ export function cargoView(scene){
    link.download=shelving()?'R02-Warehouse.glb':radial()?'R02-Cargo.glb':hauling()?'D01-K01.glb':'D01-Q01.glb';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
   }catch{button.textContent='重试导出'}finally{button.disabled=false}
  }
+ function nextStage(){
+  if(!qc&&time===finish){startQC(sample);playing=true;controls();return}
+  if(qc&&elapsed===review&&!decision){
+   if(status().result.lane)decide('release')
+   else {paused=true;controls()}
+   return
+  }
+  if(inbound()&&cell.pose(time,elapsed,sample,decision,queue,mode,cycle,last,snapshot).qc.lift.plan.full){
+   warning='仓位已满，未扣减库存';paused=true;controls();return
+  }
+  advance()
+ }
  function draw(cam,dt){
+  if(auto){
+   if(arrivalDelay>0){
+    arrivalDelay-=dt
+    if(arrivalDelay<=0)queueMicrotask(visit)
+   }
+   dt=paused?0:dt*speed
+   $('runFill').style.width=100*(time+(qc?elapsed:0))/(finish+stocked)+'%'
+  }
   if(mode){
    cycle=Math.min(duration,cycle+dt)
    if(cycle===duration){
@@ -258,11 +328,11 @@ export function cargoView(scene){
   if(qc&&playing){
    const end=status().limit
    elapsed=Math.min(end,elapsed+dt);slider.value=elapsed
-   if(elapsed===end){playing=false;controls()}
+   if(elapsed===end){playing=false;if(auto)nextStage();else controls()}
   }else if(playing){
    const end=accepted?finish:gate
    time=Math.min(end,time+dt);slider.value=time
-   if(time===end){playing=false;controls()}
+   if(time===end){playing=false;if(auto)nextStage();else controls()}
   }
   cell.tick(dt)
   const q=cell.pose(time,qc?elapsed:0,sample,qc?decision:'',queue,mode,cycle,last,snapshot)
@@ -383,14 +453,14 @@ export function cargoView(scene){
       (mill.lane<0?'净水 ':'精矿 ')+mill.product/10+' kg　→　'+(h.plan.full?'待分配':slots[0].name),
       '残料 '+mill.residue/10+' kg　→　'+(h.plan.full?'待分配':slots[1].name),
       warning||(h.plan.full?'暂无空位 · 货盘留在接收台':receipt?'已记账 · 回放不重复入库':elapsed===stocked?'请核对货位并确认入库':state)].join('\n')
-     return ['R02　/　'+state,'总仓演练　·　独立台账']
+     return ['R02　/　'+state,live?'实采库存 · TK-01 → R02':'总仓演练　·　独立台账']
     }
     $('loadStatus').textContent='R02　/　'+h.phase
     report.splice(0,5,'R02　·　'+h.phase,
      '后环反转　0.16 rad/s　'+(h.spoke?'辐条 0'+h.spoke:'固定台'),
      h.sync===1?'已同步　·　'+(h.lock===1?'导轨锁定':'接合中'):h.spoke?'同步进度　'+Math.round(100*h.sync)+'%':'双盘转接',
      (mill.lane<0?'净水 ':'精矿 ')+mill.product/10+' kg　残料 '+mill.residue/10+' kg',
-     elapsed===acceptedAt?'后环已收货 · 等待分仓':atRing()?'点击「外环接收」卸货':'演练中 · 不计入库存')
+     elapsed===acceptedAt?'后环已收货 · 等待分仓':live?'实采联运 · 等待货架锁定':atRing()?'点击「外环接收」卸货':'演练中 · 不计入库存')
     $('qcReport').textContent=report.join('\n')
     return ['R02　/　'+h.phase,'后重力环　·　货运接驳演练']
    }
@@ -404,5 +474,11 @@ export function cargoView(scene){
   $('loadStatus').textContent=waiting?'吊具已撤离　·　请确认接货':time===finish?'待检位已接收　·　演练不入账':'承托　/　'+q.owner+'　·　'+time.toFixed(1)+' s'
   return ['C01　/　'+(waiting?'等待确认':q.phase),'总重 20 kg　·　演练不计入库存']
  }
- return {reset,draw}
+ function render(cam,dt){
+  const result=draw(cam,dt)
+  if(auto&&warning)result[1]=warning
+  else if(auto)result[1]=receipt?'已入库 S0'+receipt.sector+' · '+(saved?'本机已保存':'仅本次有效'):live?'实采联运 · 货架锁定后从低温仓转出 16 kg':'全程演练 · 仅写入演练台账'
+  return result
+ }
+ return {reset,draw:render,run}
 }
