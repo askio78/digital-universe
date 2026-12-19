@@ -1,3 +1,4 @@
+import {depotHall} from './depotHall.js'
 import {promenade,curveDeck} from './promenade.js'
 import {quarters} from './quarters.js'
 import * as T from 'three'
@@ -69,10 +70,12 @@ export function radial(scene,label,aft=false){
   box(shell,ink,7.95*d,1.15,100,.21,1.1,2.4)
   sign(shell,aft?'E02  /  生态环廊':d<0?'A01  /  八人住舱':'生活环廊',7.81*d,1,100,2.4,-d*Math.PI/2)
  }
+ if(!aft){
  box(shell,ink,0,0,103,16,3.6,.16)
  box(shell,metal,0,0,102.88,6,2.9,.08)
  sign(shell,aft?'后重力环   /   R02':'前重力环   /   R01',0,.34,102.8,4.5)
  sign(shell,aft?'‹  生态环廊   /   育苗区  ›':'‹  环廊     居住甲板     A 区  ›',0,-.45,102.8,3.4,Math.PI,'#94421f')
+ }
  for(let i=-7;i<=7;i+=2){
   box(shell,metal,i,-1.76,100,1.98,.12,6)
   box(shell,ink,i,1.77,100,2,.14,6)
@@ -80,10 +83,10 @@ export function radial(scene,label,aft=false){
    box(shell,ice,i,1.64,z,1.85,.05,.15)
    box(shell,amber,i,-1.69,z,2,.01,.06)
   }
-  if(Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
+  if(!aft&&Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
  }
  promenade(shell,box,aft)
- const syncRooms=aft?()=>{}:quarters(shell,box,sign)
+ const syncRooms=aft?depotHall(shell,sign):quarters(shell,box,sign)
  for(const [g,batch] of groups)for(const [color,list] of batch){
   const mat=new T.MeshBasicMaterial({color})
   if(color!==ice&&color!==amber)mat.onBeforeCompile=shader=>{
@@ -105,11 +108,11 @@ export function radial(scene,label,aft=false){
   list.forEach((a,i)=>m.setMatrixAt(i,a));g.add(m)
  }
  curveDeck(shell)
- return s=>{
+ return (s,dt)=>{
   const here=s.hub===hub
   shell.visible=here||!s.offset
   if(!shell.visible)return
-  syncRooms(s)
+  syncRooms(s,dt)
   car.position.z=here?s.offset:0
   for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?here?s.open*.9:0:0))
  }

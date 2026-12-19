@@ -208,7 +208,7 @@ export function corridor(){
   list.forEach((m,i)=>mesh.setMatrixAt(i,m));scene.add(mesh)
  }
  const front=radial(scene,label),aft=radial(scene,label,true)
- const syncRadial=s=>{front(s);aft(s)}
+ const syncRadial=(s,dt)=>{front(s,dt);aft(s,dt)}
  scene.traverse(o=>o.layers.set(1))
  function sync({y,open,target}){
   cab.position.y=y

@@ -1,3 +1,4 @@
+import {bayX,bayAt,bayReport} from './stockWalk.js'
 import {surface} from './surface.js'
 import {supply} from './supply.js'
 import {stores} from './stores.js'
@@ -342,6 +343,19 @@ $('enter').onclick=()=>{
  inside=true;orbit.enabled=false;document.body.classList.add('inside')
  if(first)jump(0);else wake()
 }
+function visitDepot(){
+ if(!deck){
+  $('enter').click()
+  Object.assign(rail,{hub:431,offset:90,returning:true,spoke:Math.round(rings[1].rotation.x/(Math.PI/4)),open:1})
+  person.x=427.6;person.z=104.52;yaw=.68;pitch=-.15
+  wake()
+ }else{
+  $('enter').click()
+  if(!atRing()||!rail.offset)jump(4)
+ }
+}
+$('depotEntry').onclick=visitDepot
+window.addEventListener('storage',()=>{rail.refreshStock=true;wake()})
 function release(){slide=0;vertical=0;keys.clear();held=0;drag=null}
 $('exit').onclick=()=>{
  if(!mission.cancel('exit'))return
@@ -388,12 +402,21 @@ $('seat').onclick=()=>{
  wake()
 }
 const inHall=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
+const inWarehouse=()=>inHall()&&aft()&&person.z>=103
+$('rackCheck').onclick=()=>{
+ if(!inWarehouse())return
+ const id=bayAt(localX())
+ rail.scanBay=id;rail.refreshStock=true
+ yaw=Math.atan2(109.8-person.z,bayX(id)-localX());pitch=-.2;wake()
+}
 const cabin=()=>atRing()&&!aft()&&rail.offset===90&&localX()< -8&&localX()>-24
 const currentRoom=()=>cabin()&&roomAt(person.x-HUB,person.z-100)
 $('bearing').onclick=()=>{
  if(!inHall()&&!cabin())return
  const room=currentRoom()
- if(aft()||localX()>7||localX()<=-24){
+ if(inWarehouse()){
+  yaw=Math.atan2((Math.abs(localX())<.94?100:104.25)-person.z,-localX())
+ }else if(aft()||localX()>7||localX()<=-24){
   yaw=Math.abs(localX())<1.5?-Math.PI/2:localX()>0?Math.PI:0
  }else if(room)yaw=Math.atan2(100+room.side*1.8-person.z,HUB+room.x-person.x)
  else if(cabin())yaw=Math.atan2(100-person.z,HUB-7.95-person.x)
@@ -440,6 +463,7 @@ window.addEventListener('keydown',e=>{
  else if(e.code==='KeyC'&&!e.repeat&&inDock())$('stow').click()
  else if(e.code==='KeyB'&&!e.repeat&&inDock())$('otherSeat').click()
  else if(e.code==='KeyF'&&!e.repeat)$(boat.pilot()?'disembark':'seat').click()
+ else if(e.code==='KeyE'&&!e.repeat&&inWarehouse())$('rackCheck').click()
  else if(e.code==='KeyE'&&!e.repeat&&inDock())$('board').click()
  else if(e.code==='KeyR'&&!e.repeat&&boat.flying())$('board').click()
  else if(e.code==='KeyG'&&!e.repeat)$('control').click()
@@ -668,7 +692,8 @@ function walk(dt){
  else lift.step(dt,dx,dz)
  if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
  rail.animating=advanceDoors(rail,dt)
- deck.syncRadial(rail)
+ rail.inDepot=aft()&&rail.offset===90&&person.z>=97.15&&Math.abs(localX())<18
+ deck.syncRadial(rail,dt)
  deck.syncEngineering(systems,catalog,hot())
  passage.update(lock.chambers[1])
  starboard.update(lock.chambers[-1])
@@ -740,7 +765,7 @@ function walk(dt){
    else if(open)$('info').textContent='储物柜已打开 · 在床尾面向柜口查看四层隔间'
   }
  }
- $('circuit').hidden=!circuit&&(!onDeck()||Math.abs(localX())>=2)
+ $('circuit').hidden=!circuit&&(inWarehouse()||!onDeck()||Math.abs(localX())>=2)
  $('circuit').textContent=circuit?'停止巡览':'绕环巡览'
  $('ringDrive').hidden=!atRing()
  $('ringDrive').textContent=(drive[aft()?1:0]?'暂停':'恢复')+(aft()?'后环':'前环')
@@ -753,6 +778,16 @@ function walk(dt){
   $('bearing').hidden=true
   $('info').textContent='巡览 '+Math.floor(circuit.distance)+' / 628 米 · 移动可中止'
  }
+ $('rackCheck').hidden=!inWarehouse()
+ if(inWarehouse()){
+  const id=bayAt(localX()),q=rail.patrols[id<=4?0:1],report=bayReport(rail.goods,id)
+  const task=q.manual&&q.id===id
+  $('bearing').textContent=Math.abs(localX())<.94?'面向出口':'对准蓝线'
+  $('deckName').textContent='R02　/　后环总仓 · 演练库存'
+  $('readout').textContent=report.summary
+  $('rackCheck').textContent='巡检 S0'+id+' E'
+  $('info').textContent=task?(q.done?'巡检完成 · '+([0,1,2].map(k=>report.slots.filter(s=>s.kind===k)).filter(a=>a.length).map(a=>a[0].name+(a.length>1?' 至 '+a.at(-1).name:'')).join('　')||'本区空置'):q.scan>=0?'正在扫描货架':'工蚁前往 S0'+id):'蓝色净水 · 金色精矿 · 橙色残料　沿蓝线返回大厅'
+ }else if(aft()&&onDeck()&&Math.abs(localX())<7&&!circuit)$('info').textContent='正前方通往总仓 · 两侧为生态环廊'
  const station=lock.outside()?-1:eng.near(person),bay=station<0?-1:eng.occupied(person)
  $('inspect').hidden=true
  if(aboard)$('readout').textContent+='　·　'+thermal(systems)
@@ -803,6 +838,7 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
+if(location.hash==='#depot')visitDepot()
 if(location.hash==='#aft')frame('aft')
 if(location.hash==='#ball'){$('antVisit').click();$('ballBase').click()}
 if(location.hash==='#myr')$('antVisit').click()
@@ -834,7 +870,7 @@ function animate(now){
   enginePanel()
  }
  if(inside)ringStatus()
- const servicing=boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
+ const servicing=rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake))walk(dt);return}
  if(document.hidden||(!hot()&&!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))

@@ -1,3 +1,4 @@
+import {bayX,bayAt} from './stockWalk.js'
 import {bays,power,thermal} from './engineering.js'
 import {radius} from './loop.js'
 import {rooms} from './habitat.js'
@@ -84,6 +85,24 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   return
  }
  const aft=rail?.hub===431,arc=rail?x-rail.hub+rail.shift:0
+ if(aft&&rail.offset===90&&z>=100.5&&Math.abs(arc)<16){
+  text('R02   /   后环总仓',12,20,white,13,'left')
+  text('● 工蚁巡检',305,20,cyan,11,'right')
+  const px=a=>160-a*9.25,py=b=>151-(b-100)*10.5
+  line(15,38,290,78,'#263f55')
+  line(148,113,24,30,'#31546a')
+  line(88,144,144,21,'#347782')
+  for(let id=1;id<=8;id++){
+   const u=px(bayX(id)),fill=rail.goods?.some(r=>r.sector===id)
+   line(u-16,41,32,19,z>=103&&bayAt(arc)===id?'#b25527':fill?'#278378':'#38556c')
+   text('S0'+id,u,54,white,10)
+  }
+  line(18,py(108.25),284,1,orange)
+  for(const bot of rail.patrols||[])line(px(bot.x)-3,py(109)-3,6,6,cyan)
+  text('接驳大厅',160,182,white)
+  marker(px(arc),py(z),Math.PI+yaw)
+  return
+ }
  if(rail&&rail.offset===90&&z>91&&(arc>7||arc<=-24||aft&&arc< -7)){
   const theta=arc/radius-Math.PI/2
   text(aft?'R02   生态环廊':'R01   生活环廊',13,20,white,13,'left')
