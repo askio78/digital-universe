@@ -1,3 +1,4 @@
+import {cargoDeck} from './cargoDeck.js'
 import {trim} from './pulse.js'
 import {position,thrust} from './thrust.js'
 export const DOCK=316,BERTH=46
@@ -12,13 +13,13 @@ const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export const gallery=p=>p.y===0&&p.x>DOCK+1.95&&p.x<DOCK+10&&p.z>=30&&p.z<=50
 export function sortie(p){
- const pulse=trim()
+ const pulse=trim(),car=cargoDeck()
  const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
- const near=()=>gallery(p)||p.y===0&&Math.abs(p.x-DOCK)<7
+ const near=()=>p.y===0&&(car.lower||gallery(p)||car.canWalk(p.x-DOCK,p.z)||car.moving||Math.abs(p.x-DOCK)<7)
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
- const doorway=()=>!gallery(p)&&active()&&p.z>=36.6&&p.z<41.8
- const row=()=>gallery(p)?-1:p.z>=47.15?0:p.z>=43.5&&p.z<46.5?2+2*clamp(Math.round((p.z-44.25)/1.5),0,1):-1
+ const doorway=()=>!car.lower&&!gallery(p)&&active()&&p.z>=36.6&&p.z<41.8
+ const row=()=>car.lower||gallery(p)?-1:p.z>=47.15?0:p.z>=43.5&&p.z<46.5?2+2*clamp(Math.round((p.z-44.25)/1.5),0,1):-1
  function door(){
   if(!doorway()||pilot()||!s.locked||p.z>39.28&&p.z<40.48)return
   s.open=!s.open
@@ -27,8 +28,9 @@ export function sortie(p){
  const flying=()=>s.phase==='自由飞行'||s.phase==='绕舰巡航'
  function set(phase){s.phase=phase;s.time=0}
  function walk(dx,dz,reserved=false){
-  if(pilot())return
+  if(pilot()||car.moving)return
   const valid=(x,z)=>{
+   if(car.lower||x>DOCK+9.55)return car.canWalk(x-DOCK,z)
    const a=Math.abs(x-DOCK)
    if(z<=1.2)return z>=-1.2
    if(z<=3)return a<=.65
@@ -185,5 +187,5 @@ export function sortie(p){
   }
   thrust(s,prev,dt,manual?[forward,strafe,lift]:null)
  }
- return {s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
+ return {car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
 }

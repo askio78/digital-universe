@@ -1,8 +1,10 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.44　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.45　·　工程基线 ASTRA-07 V2.0
 
 [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+
+**长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
 > 携文明之火，潜入无尽星海。<br>
 > —— 奥林匹斯号舰铭草案
@@ -52,6 +54,14 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.17.0 D01 货运甲板与船坞扩建
+
+[船坞外观](https://askio78.github.io/digital-universe/assets/olympus/?v=0170#drydock) · [升降机](https://askio78.github.io/digital-universe/assets/olympus/?v=0170#liftD01) · [艇腹卸货窗](https://askio78.github.io/digital-universe/assets/olympus/?v=0170#freightDeck) · [侧翼设备间](https://askio78.github.io/digital-universe/assets/olympus/?v=0170#works) · [实测截图](../../assets/olympus/freight-deck.jpg)
+
+沿 D01 登艇廊前行约 32 米，转入侧廊直行至升降机。走进轿厢按 R，下降 3.91 米后出梯，面向玻璃，左手是艇腹接货位，右手是 TK-01。按 M 切换地图。点击「实采联运」，可在艇腹观察样品筒降下、横移、沿轨运输，再到低温仓看工蚁接收。跟踪镜头可随时退出。
+
+船坞主体由约 22 米宽的中央泊位向两翼拓展，外廓最宽约 48 米。保留单泊位。卸货窗对面通往侧翼设备间。H01 为静态卷扬机与吊轨模型，H02 留出 6 × 7 米地面空间。既有龙骨设备尚未迁移。检疫和加工设备的步行巡检路线仍待建造。
 
 ### V0.16.1 信使号出航期间的舰内活动
 

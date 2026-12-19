@@ -9,7 +9,8 @@ const p={x:DOCK,y:0,z:0},crew=sortie(p)
 const helm=sortie({x:DOCK,y:0,z:0}),cargo=initial()
 const run=recoveryFlight(helm,expedition(helm.s,cargo),()=>{})
 function walk(x,z){crew.walk(x,z,true);assert(crew.near())}
-walk(0,32)
+// The new lift is centred at 32.5 m. Check the solid wall beside it.
+walk(0,31)
 walk(13,0)
 assert(gallery(p)&&p.x<326)
 walk(0,24)

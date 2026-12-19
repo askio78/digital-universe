@@ -1,3 +1,4 @@
+import {yard} from './yard.js'
 import {freight} from './freight.js'
 import {airframe} from './airframe.js'
 import * as T from 'three'
@@ -40,8 +41,13 @@ export function dock(ship){
   const jaw=new T.Group();base.add(jaw);clamps.push(jaw)
   jaw.name='D01 / 泊位锁爪'
   for(const z of [41.7,47.8]){
-   box(base,steel,k*4.8,-4.48,z,3.2,1,1.5)
-   box(jaw,charcoal,k*4.62,-2.9,z,.64,2.5,1.07)
+   if(k===1&&z===41.7){
+    box(base,steel,4.8,-2.16,z,3.2,.42,1.5)
+    box(jaw,charcoal,4.62,-2.48,z,.64,.56,1.07)
+   }else{
+    box(base,steel,k*4.8,-4.48,z,3.2,1,1.5)
+    box(jaw,charcoal,k*4.62,-2.9,z,.64,2.5,1.07)
+   }
    box(jaw,gold,k*4.52,-1.71,z,.78,1.06,1.26)
    box(jaw,ice,k*4.52,-1.55,z-.65,.62,.13,.05)
    box(jaw,steel,k*4,-1.85,z,.39,.34,.87)
@@ -89,7 +95,8 @@ export function dock(ship){
  }
  // Side gallery behind a pressure pane. The crew can follow the last
  // metres of approach without entering the clamp or gangway envelope.
- box(base,charcoal,9.98,0,40,.16,3.6,20.14)
+ box(base,charcoal,9.98,0,42,.16,3.6,16)
+ box(base,charcoal,9.98,0,30.5,.16,3.6,1)
  box(base,steel,8.64,0,30,2.74,3.6,.14)
  const sideGlass=new T.Mesh(new T.BoxGeometry(.064,2.8,15),glass.material)
  sideGlass.position.set(7.36,0,42.5);base.add(sideGlass)
@@ -119,15 +126,20 @@ export function dock(ship){
  // Independent hangar frame with a clear central launch aperture.
  for(const k of [-1,1]){
   box(base,steel,0,k*6,43,22,.65,31)
-  box(base,charcoal,k*10.9,0,43,.62,12,31)
+  if(k<0)box(base,charcoal,k*10.9,0,43,.62,12,31)
+  else{
+   box(base,charcoal,10.9,0,29.25,.62,12,3.5)
+   box(base,charcoal,10.9,2,46.25,.62,8,24.5)
+   box(base,charcoal,10.9,-4,49.25,.62,4,18.5)
+  }
   for(const z of [28,34,40,46,52,58]){
-   box(base,white,k*10.9,0,z,1.34,13,1.18)
+   if(k<0||![34,40].includes(z))box(base,white,k*10.9,0,z,1.34,13,1.18)
    box(base,steel,0,k*6.3,z,22,.55,1.2)
    box(base,ice,k*8.9,k*4,z,.17,.17,1.6)
   }
   box(base,gold,k*9.99,0,58,1.4,12,1.2)
   box(base,mint,k*9.14,0,58,.13,10,1.3)
-  box(base,steel,k*4.5,0,28,7,11.6,.6)
+  box(base,steel,k*4.5,1.95,28,7,7.7,.6)
   box(base,gold,k*6,-5.62,43,.22,.08,30)
   box(base,steel,k*3.85,-4.55,46,2.36,2.22,8)
   box(base,ice,k*4.69,-3.46,46,.091,.08,7.7)
@@ -190,6 +202,7 @@ export function dock(ship){
   for(const [r,z,c] of [[1.14,-5.95,charcoal],[.98,-6.24,steel],[.76,-6.46,ice]])
    add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
+ const works=yard(base,box,sign,add)
  const frame=airframe(craft,box,add,sign)
  for(const [g,pool] of batches)for(const [color,geos] of pool){
   const lit=color===ice||color===mint
@@ -198,7 +211,7 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {base,craft,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s){
+ return {works,base,craft,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s){
   frame.docked(s)
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
