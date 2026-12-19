@@ -1,9 +1,14 @@
+import {maintenance,hatches,clearShop,inShop} from './maintenance.js'
 import * as T from 'three'
 export const entry=313,span=[290,342],gates=[-4.6,-14.2]
-export const inWay=p=>p.y===0&&p.z< -1.2&&p.x>=290&&p.x<=342
+export const inWay=p=>p.y===0&&p.z< -1.2&&(p.x>=290&&p.x<=342||inShop(p))
 export function walkway(){
- const open=[0,0]
+ const open=[0,0],doors=[0,0]
  function tick(p,dt){
+  for(const [i,[x,z]] of hatches.entries()){
+   const target=Number(inWay(p)&&Math.abs(p.x-x)<2.5&&Math.abs(p.z-z)<3.3)
+   doors[i]+=T.MathUtils.clamp(target-doors[i],-dt*1.5,dt*1.5)
+  }
   for(const [i,z] of gates.entries()){
    const target=Number(inWay(p)&&Math.abs(p.x-entry)<1.8&&Math.abs(p.z-z)<3)
    open[i]+=T.MathUtils.clamp(target-open[i],-dt*1.45,dt*1.45)
@@ -11,6 +16,7 @@ export function walkway(){
  }
  function valid(x,z){
   if(z>=-1.2)return z<=1.2
+  if(z< -19.98&&x>=337)return clearShop(x,z,doors)
   if(z<=-16.98)return z>=-19.98&&x>=290.58&&x<=341.42
   if(Math.abs(x-entry)>1.25)return false
   return gates.every((a,i)=>Math.abs(z-a)>.5||Math.abs(x-entry)+.32<=open[i]*1.08)
@@ -22,7 +28,7 @@ export function walkway(){
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
   }
  }
- return {open,tick,move}
+ return {open,doors,tick,move}
 }
 export function buildWay(){
  const root=new T.Group(),cube=new T.BoxGeometry(),batch=new Map()
@@ -47,8 +53,8 @@ export function buildWay(){
   b(steel,313+s*1.73,0,-9.25,.14,3.6,14.5)
   b(cyan,313+s*1.38,1.55,-9.25,.095,.06,14.5)
   b(orange,313+s*.96,-1.687,-9.25,.052,.018,14.5)
-  b(steel,316,s*1.39,-20.4,52,.65,.2)
-  b(cyan,316,s*1.08,-20.26,51.8,.047,.09)
+  b(steel,313.5,s*1.39,-20.4,47,.65,.2)
+  b(cyan,313.5,s*1.08,-20.26,46.8,.047,.09)
   b(steel,316+25.89*s,0,-18.5,.22,3.55,4)
   b(white,316+25.72*s,0,-18.5,.12,3.36,2.84)
   for(const z of [-19.63,-17.37])b(orange,316+25.62*s,0,z,.11,3.35,.13)
@@ -60,8 +66,8 @@ export function buildWay(){
    b(cyan,313+1.47*s,-1.46,z,.08,.052,1.7)
   }
  }
- b(glass,316,0,-20.41,52,2.21,.055)
- b(steel,316,-.9,-20.13,51.8,.086,.13)
+ b(glass,313.5,0,-20.41,47,2.21,.055)
+ b(steel,313.5,-.9,-20.13,46.8,.086,.13)
  b(steel,300.6,0,-16.57,21.2,3.6,.14)
  b(steel,328.4,0,-16.57,27.2,3.6,.14)
  for(let i=0;i<13;i++){
@@ -70,9 +76,9 @@ export function buildWay(){
   b(white,x,1.61,-18.5,3.93,.16,2.47)
   b(dark,x,1.51,-18.5,3.42,.08,.53)
   b(cyan,x,1.45,-18.5,3.08,.05,.19)
-  b(steel,x-2,0,-20.32,.19,3.64,.36)
-  b(orange,x-2,.7,-20.11,.18,.44,.05)
-  b(cyan,x,-1.66,-19.79,3.75,.012,.038)
+  if(x<340)b(steel,x-2,0,-20.32,.19,3.64,.36)
+  if(x<340)b(orange,x-2,.7,-20.11,.18,.44,.05)
+  if(x<340)b(cyan,x,-1.66,-19.79,3.75,.012,.038)
   if(x!==312)b(orange,x,-1.66,-17.24,3.96,.012,.053)
   else b(cyan,313,-1.653,-17.24,2.24,.015,.085)
   if(Math.abs(x-313)<4)continue
@@ -102,11 +108,14 @@ export function buildWay(){
    g.position.set(313+s*.54,-.35,z);return g
   })
  })
+ const syncShop=maintenance(root,b,sign,glass)
+ b(steel,333.8,0,-20.32,.16,3.3,.2)
+ sign(root,'M02    →    O2',338.24,.25,-16.85,2.95,Math.PI)
  for(const [c,ms] of batch){
   const mat=c===glass?c:c===cyan?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c,metalness:.24,roughness:.55})
   const mesh=new T.InstancedMesh(cube,mat,ms.length)
   ms.forEach((m,i)=>mesh.setMatrixAt(i,m));root.add(mesh)
  }
  root.traverse(o=>o.layers.enable(1))
- return {root,sync(open){leaves.forEach((pair,i)=>pair.forEach((m,k)=>m.position.x=313+(2*k-1)*(.54+1.09*open[i]))) }}
+ return {root,syncShop,sync(open){leaves.forEach((pair,i)=>pair.forEach((m,k)=>m.position.x=313+(2*k-1)*(.54+1.09*open[i]))) }}
 }

@@ -10,10 +10,10 @@ export const groups=[
  ['指挥',0xb4a0ff,'舰桥与 L01 升降井'],
  ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
  ['居住',0x5797ff,'前环步道、接驳厅与八间单人舱'],
- ['生态',0x4ae598,'后环步道与绿植区'],
+ ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['船坞',0xff953e,'D01 登艇廊、信使号泊位、设备间及资源处理翼'],
  ['物流',0xff639e,'艇腹卸货、TK-01、K01 和后环八区总仓'],
- ['工程',0xffd65e,'K1 检修接口、动力间和三联主机检修廊']
+ ['工程',0xffd65e,'M02 维修间、K1 接口与动力检修廊']
 ]
 export function layout(){
  const list=[]
@@ -26,8 +26,9 @@ export function layout(){
   for(const x of [268,364])put('K1',6,[x,0,s*4.4,5,3.6,8.8])
  }
  for(const [i,box] of proposals[0][4].entries())put('G01',1,box,i!==1&&i!==4)
- for(const b of proposals[1][4])put('工作间',6,b,true)
- for(const b of proposals[2][4])put('观景平台',3,b,true)
+ for(const b of proposals[1][4])put(b[0]===347?'M02':'工作间',6,b,b[0]!==347)
+ for(const b of proposals[2][4])put(b[0]===347?'O2':'观景平台',3,b,b[0]!==347)
+ put('外甲板巡检',6,[347,-1.9,-36.55,12.2,.7,6.5])
  for(const [id,box] of [
   ['候船区',[316,0,18,8,3.6,8]],['登艇廊',[316,0,20,4,3.6,40]],
   ['泊位观察窗',[322,0,32.5,8,3.6,5]],['侧廊',[324.65,0,40,2.7,3.6,20]],
@@ -70,8 +71,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   ['K01 物流',5,[390,-5,10],false,190],['动力检修',6,[567,0,8],true,110],
   ['后环总仓',5,[431,0,100],false,278,431],['前环居住舱',2,ringPoint(201,-18,0),false,278,201],
   ['K1 挂载',6,[268,0,0],false,76],['主轴',1,[230,0,0],true,155],
-  ['O1 平台',3,[313,15,55],false,110,0,true],['O2 平台',3,[347,0,-30],true,110,0,true],
-  ['工作间',6,[285,0,-24],true,128,0,true],
+  ['O1 平台',3,[313,15,55],false,110,0,true],['O2 平台',3,[347,0,-30.5],true,52],
+  ['前工作间',6,[285,0,-24],true,128,0,true],['M02 维修间',6,[347,0,-24],true,60],
   ['资源处理翼',4,[307,-3.8,14],true,50],['重装设备间',4,[333,-2,40],true,44],
   ['信使号泊位',4,[316,0,46],false,40],['候船区',4,[316,0,18],false,51],
   ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],
@@ -156,8 +157,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   for(const [i,{el,k,pos,up,hub,planned}] of pins.entries()){
    el.hidden=true
    if(filter>=0&&k!==filter)continue
-   if(filter<0&&state!=='future'&&i>=8&&(local<0||k!==views[local][1]))continue
-   if(i>=15&&local<0)continue
+   if(filter<0&&state!=='future'&&i>=8&&i!==15&&(local<0||k!==views[local][1]))continue
+   if(i>=16&&local<0)continue
    if((state==='future'&&!planned&&i!==3)||(state==='built'&&planned))continue
    v.set(...pos)
    if(hub)v.applyQuaternion(rotors[hub].quaternion)

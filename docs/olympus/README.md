@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.48　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.49　·　工程基线 ASTRA-07 V2.0
 
-[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0191#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0200#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -54,6 +54,14 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.20.0 龙骨外扩二期 · 工程维修工作间与观景平台
+
+[全舰规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0200#shipPlan) · [G01 步行入口](https://askio78.github.io/digital-universe/assets/olympus/?v=0200#m02Entry) · [M02 工作间](https://askio78.github.io/digital-universe/assets/olympus/?v=0200#m02) · [O2 观景平台](https://askio78.github.io/digital-universe/assets/olympus/?v=0200#o2) · [实测图](../../assets/olympus/maintenance.jpg)
+
+从 G01 靠近滑门，沿橙色导线穿过 20 × 7 米的 M02 工作间，经第二道门进入 12 × 6 米的 O2。透过密封窗可以看见外甲板导轨和三块装甲。两处都能按 E 派工。巡检臂沿轨定位、伸展探头、依次扫描三块面板，再收回停靠。全程约 31 秒。离开房间后作业继续，返回时可在工作间屏幕查看进度。
+
+工具与备件为静态陈设。当前支持重复巡检，损伤判定、零件消耗和实际维修留待后续接入。
 
 ### V0.19.1 全舰三维规划
 

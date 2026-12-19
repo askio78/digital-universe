@@ -30,7 +30,7 @@ walk(10,0,0)
 assert.deepEqual(way.open,[0,0])
 assert.ok(!inWay({...p,z:-10,y:30}))
 assert.equal(proposals[0][4][1][3],span[1]-span[0])
-assert.equal(sections.length,17)
+assert.equal(sections.length,19)
 for(const [name,x,z,w,d,y,desc,hub] of sections){
  assert.ok(name&&[x,z,w,d,y].every(Number.isFinite)&&w>0&&d>0)
  assert.ok(typeof desc==='string'&&[201,431,undefined].includes(hub))
