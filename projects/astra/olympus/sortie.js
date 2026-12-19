@@ -1,3 +1,4 @@
+import {inspection} from './processWing.js'
 import {cargoDeck} from './cargoDeck.js'
 import {trim} from './pulse.js'
 import {position,thrust} from './thrust.js'
@@ -13,9 +14,10 @@ const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export const gallery=p=>p.y===0&&p.x>DOCK+1.95&&p.x<DOCK+10&&p.z>=30&&p.z<=50
 export function sortie(p){
- const pulse=trim(),car=cargoDeck()
+ const pulse=trim(),car=cargoDeck(),wing=inspection()
+ const inWing=()=>p.y===0&&!car.lower&&wing.inside(p.x-DOCK,p.z)
  const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
- const near=()=>p.y===0&&(car.lower||gallery(p)||car.canWalk(p.x-DOCK,p.z)||car.moving||Math.abs(p.x-DOCK)<7)
+ const near=()=>p.y===0&&(car.lower||inWing()||gallery(p)||car.canWalk(p.x-DOCK,p.z)||car.moving||Math.abs(p.x-DOCK)<7)
  const active=()=>near()&&p.z>1.2
  const passage=()=>s.open&&s.link===1&&s.hatch===1
  const doorway=()=>!car.lower&&!gallery(p)&&active()&&p.z>=36.6&&p.z<41.8
@@ -31,6 +33,7 @@ export function sortie(p){
   if(pilot()||car.moving)return
   const valid=(x,z)=>{
    if(car.lower||x>DOCK+9.55)return car.canWalk(x-DOCK,z)
+   if(x<DOCK-3.35||wing.down)return wing.walkable(x-DOCK,z)
    const a=Math.abs(x-DOCK)
    if(z<=1.2)return z>=-1.2
    if(z<=3)return a<=.65
@@ -49,6 +52,7 @@ export function sortie(p){
   for(let i=0;i<n;i++){
    if(valid(p.x+dx/n,p.z))p.x+=dx/n
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
+   wing.sync(p.x-DOCK,p.z)
   }
  }
  const seated=()=>s.phase==='就座'
@@ -187,5 +191,5 @@ export function sortie(p){
   }
   thrust(s,prev,dt,manual?[forward,strafe,lift]:null)
  }
- return {car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
+ return {wing,inWing,car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
 }

@@ -93,18 +93,26 @@ body:has(#duty:not([hidden])) #propulsion{top:calc(var(--g) + 265px)}
 #jobLine{background:#264158;height:3px;margin:9px 0}#jobFill{height:100%;background:#76eee4}
 #backToShip{position:absolute;bottom:var(--g);left:var(--g);z-index:11}
 @media(max-width:850px){#duty{top:calc(var(--g) + 134px);padding:7px;max-width:240px}#duty button{font-size:11px;padding:0 5px}}
+body.planning header,body.planning footer,body.inside #proposal,body.surface #proposal{display:none}
+#proposal{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#091625f5;border:1px solid #435666;border-radius:12px;padding:16px 20px;width:min(620px,90vw);box-sizing:border-box}
+#proposal p{color:#bad1de;font-size:13px;line-height:1.6;margin:6px 0 12px}
+#proposal div{display:flex;gap:7px;flex-wrap:wrap}
+#proposal>button{position:fixed;right:0;bottom:100%;margin-bottom:8px}
+#proposal button{height:32px;padding:0 12px}
+@media(max-width:720px){#proposal{padding:10px}#proposal button{padding:0 6px;font-size:11px}#proposal div{gap:4px}#proposal p{font-size:11px}}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.17.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
+<section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div></section>
+<header><div><small><b>赫菲斯托斯工坊</b>　　V0.18.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
 <div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
 <footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
-<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
+<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="keelPlan">外廊规划</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
 <button hidden id="backToShip" class="on">返回舰内 · Esc</button>
 <aside id="deck">
 <section id="duty" hidden>
 <small>EX-01　 /　信使号 · 航次</small><div id="jobText"></div>
 <div id="jobLine"><div id="jobFill"></div></div>
-<div class="row"><button id="toDock">船坞观景窗</button><button id="toFreight">货运层</button><button id="toStock">后环总仓</button><button id="followJob">跟踪</button><button id="jobSpeed">1×</button><button id="jobDismiss" hidden>收起</button></div>
+<div class="row"><button id="toDock">船坞观景窗</button><button id="toFreight">货运层</button><button id="toWing">处理翼</button><button id="toStock">后环总仓</button><button id="followJob">跟踪</button><button id="jobSpeed">1×</button><button id="jobDismiss" hidden>收起</button></div>
 </section>
 <div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
 <button id="mapBox" aria-label="放大或缩小导航地图"><canvas id="radar" width="960" height="588"></canvas></button>

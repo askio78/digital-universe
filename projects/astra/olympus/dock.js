@@ -1,3 +1,4 @@
+import {processWing} from './processWing.js'
 import {yard} from './yard.js'
 import {freight} from './freight.js'
 import {airframe} from './airframe.js'
@@ -62,6 +63,11 @@ export function dock(ship){
   box(base,charcoal,0,1.84,z,2*w,.28,b-a)
   for(const k of [-1,1]){
    if(a===30&&k===1)continue
+   if(a===14&&k===-1){
+    box(base,steel,-4,0,15.15,.16,3.6,2.3)
+    box(base,steel,-4,0,20.8,.16,3.6,2.4)
+    continue
+   }
    box(base,steel,k*w,0,z,.16,3.6,b-a)
    box(base,ice,k*.91,1.64,z,.105,.05,b-a-.1)
    box(base,gold,k*1.1,-1.68,z,.05,.02,b-a)
@@ -72,6 +78,10 @@ export function dock(ship){
   box(base,steel,k*2.55,0,1.96,3.1,3.6,.35)
   box(base,gold,k*1.02,-.42,1.68,.1,2.6,.18)
   for(const z of [14,22])box(base,charcoal,k*3,0,z,2.12,3.65,.24)
+  if(k<0){
+   sign(base,'资源处理翼   ←',-3.87,.2,20.8,2.16,Math.PI/2)
+   continue
+  }
   box(base,white,k*3.46,-1.22,18,.92,.19,5)
   box(base,steel,k*3.81,-.76,18,.17,.96,5)
   sign(base,'D01   /   候船区',k*3.88,.55,18,4,-k*Math.PI/2)
@@ -202,6 +212,7 @@ export function dock(ship){
   for(const [r,z,c] of [[1.14,-5.95,charcoal],[.98,-6.24,steel],[.76,-6.46,ice]])
    add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
+ processWing(base,box,sign)
  const works=yard(base,box,sign,add)
  const frame=airframe(craft,box,add,sign)
  for(const [g,pool] of batches)for(const [color,geos] of pool){

@@ -271,5 +271,5 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('jobSpeed').disabled=!!duty.receipt||(!sortie&&!commit&&$('runSpeed').disabled&&!duty.paused)
  }
  return {fly,run:cell.run,start,close,draw:tick,active:()=>!!mode,
-  beginDuty,finishDuty,follow,walking,duty:()=>duty,link:()=>cell.link()}
+  observe:cell.observe,beginDuty,finishDuty,follow,walking,duty:()=>duty,link:()=>cell.link()}
 }

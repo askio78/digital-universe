@@ -213,6 +213,24 @@ export function cargoView(scene){
   slider.value=time
   $('loadPlay').textContent=time===finish?'重新演练':playing?'暂停':time===gate&&!accepted?'确认接货':time?'继续':'启动卸货'
  }
+ // Keep one set of mechanisms for tracking and in-person observation.
+ function install(){
+  if(cell)return
+  cell=cargoCell();feed=feeder(cell.root);scene.add(cell.root)
+  scene.children.filter(c=>c.isLight).forEach(c=>c.layers.enable(8))
+  cell.root.visible=false
+ }
+ function observe(draw){
+  install()
+  const root=cell.root,visible=root.visible,prior=root.matrix.clone(),automatic=root.matrixAutoUpdate
+  const pipe=root.getObjectByName('TK-01 / 冰料封闭输送管'),open=pipe.visible
+  root.matrixAutoUpdate=false;root.matrix.copy(keelFrame);root.matrixWorldNeedsUpdate=true
+  root.visible=pipe.visible=true
+  try{draw()}finally{
+   pipe.visible=open;root.visible=visible;root.matrixAutoUpdate=automatic
+   root.matrix.copy(prior);root.matrixWorldNeedsUpdate=true
+  }
+ }
  function reset(on){
   $('visitReceipt').onclick=visit
   $('visitReceipt').textContent='查看入库货架'
@@ -226,10 +244,8 @@ export function cargoView(scene){
   qc=false;active=on;time=0;accepted=playing=detail=false;drag=null
   $('loadPanel').hidden=!on
   screen.classList.toggle('loadingCell',on)
-  if(on&&!cell){
-   cell=cargoCell();feed=feeder(cell.root);scene.add(cell.root)
-   scene.children.filter(c=>c.isLight).forEach(c=>c.layers.enable(8))
-  }
+  if(on)install()
+  if(!on&&cell){cell.pose(0);feed(0,true)}
   diagram.visible=locator.visible=false;overview=false
   if(cell)cell.root.visible=on
   if(on){
@@ -517,7 +533,7 @@ export function cargoView(scene){
   else if(auto)result[1]=receipt?'已入库 S0'+receipt.sector+' · '+(saved?'本机已保存':'仅本次有效'):live?'实采联运 · 货架锁定后从低温仓转出 16 kg':'全程演练 · 仅写入演练台账'
   return result
  }
- return {reset,draw:render,run,link:()=>link,status:()=>({
+ return {observe,reset,draw:render,run,link:()=>link,status:()=>({
   progress:(8-packing+time+(qc?elapsed:0))/(8+finish+stocked),
   sector:qc&&elapsed>84?cell.root.userData.destination:null,
   paused,speed:elapsed>=110.65?1:speed,receipt,warning
