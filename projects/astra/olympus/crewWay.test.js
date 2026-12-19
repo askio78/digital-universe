@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict'
+import {walkway,inWay,gates,entry,span} from './crewWay.js'
+import {sections} from './atlas.js'
+import {proposals} from './keelPlan.js'
+const p={x:entry,y:0,z:-1.18},way=walkway()
+const walk=(n,x,z)=>{
+ for(let i=0;i<n;i++){
+  way.move(p,x,z);way.tick(p,.1)
+  if(way.open.every(v=>v>0))assert.fail('Both doors opening together')
+ }
+}
+way.move(p,0,-20)
+assert.ok(p.z>=gates[0]+.5)
+walk(12,0,0)
+assert.equal(way.open[0],1)
+walk(2,0,-.36);walk(40,0,0)
+assert.equal(way.open[0],1)
+walk(40,0,-.45)
+assert.ok(inWay(p)&&p.z>=-20&&p.z< -19.9)
+walk(70,-.45,0)
+assert.ok(p.x>span[0]&&p.x<span[0]+.7)
+walk(6,0,.45)
+assert.ok(p.z<=-16.98)
+walk(130,.45,0)
+assert.ok(p.x<span[1]&&p.x>span[1]-.7)
+way.move(p,entry-p.x,0)
+walk(40,0,.45)
+assert.ok(!inWay(p))
+walk(10,0,0)
+assert.deepEqual(way.open,[0,0])
+assert.ok(!inWay({...p,z:-10,y:30}))
+assert.equal(proposals[0][4][1][3],span[1]-span[0])
+assert.equal(sections.length,17)
+for(const [name,x,z,w,d,y,desc,hub] of sections){
+ assert.ok(name&&[x,z,w,d,y].every(Number.isFinite)&&w>0&&d>0)
+ assert.ok(typeof desc==='string'&&[201,431,undefined].includes(hub))
+}

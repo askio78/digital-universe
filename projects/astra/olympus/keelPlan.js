@@ -3,7 +3,7 @@ import * as T from 'three'
 // Concept envelopes in ship coordinates. Keep these outside ship so preview
 // geometry cannot leak into GLB exports or the first-person simulation.
 export const proposals=[
- ['船员外廊',0x52e3ff,'舰轴 238–394 米 · 宽 4 米','沿船坞对侧分段铺设，三条联络廊接回主轴。两端止于固定结构，留出双环接驳区。',[
+ ['船员外廊',0x52e3ff,'舰轴 238–394 米 · 宽 4 米','已建 290–342 米中段与 313 米联络廊。两端各预留 52 米，另两条联络廊待建。',[
   ...[264,316,368].map(x=>[x,0,-18.5,52,3.6,4]),
   ...[245,313,387].map(x=>[x,0,-8.25,3.6,3.6,16.5])]],
  ['工作间',0xffa452,'两组 20 × 7 米 · 总占地 280 平方米','前段供样本分析与任务准备，后段供机器人调度和维修值班。每组两端开门，中央留连续通行带。',[
@@ -17,9 +17,11 @@ export function keelPlan(scene,select,wake){
  const panel=document.getElementById('proposal'),group=new T.Group()
  group.visible=false;scene.add(group)
  const buttons=[],layers=[]
+ const finished=new T.MeshBasicMaterial({color:0xe4fbff,depthTest:false,depthWrite:false,transparent:true,toneMapped:false})
  let focus=-1
  function highlight(id){
   focus=id
+  finished.opacity=id<=0?.84:.08
   layers.forEach(([fill,edge],i)=>{
    const active=id===-1||id===i
    fill.opacity=active?id<0?.49:.75:.038
@@ -27,7 +29,7 @@ export function keelPlan(scene,select,wake){
   })
   buttons.forEach((b,i)=>b.classList.toggle('on',i-1===id))
   panel.querySelector('strong').textContent=id<0?'船员与物流分层 · 空间提案':proposals[id][2]
-  panel.querySelector('p').textContent=id<0?'拖动旋转，滚轮缩放，选择下方图层查看位置。彩色体块可透视，外廊、工作间和平台尚未施工。':proposals[id][3]
+  panel.querySelector('p').textContent=id<0?'拖动旋转，滚轮缩放，选择下方图层查看位置。彩色体块可透视，外廊中段已通行（白色），前后段、工作间和平台待建。':proposals[id][3]
   wake()
  }
  for(const [i,[,color,,,boxes]] of proposals.entries()){
@@ -36,7 +38,8 @@ export function keelPlan(scene,select,wake){
   layers.push([fill,edge])
   for(const [x,y,z,w,h,d] of boxes){
    const geo=new T.BoxGeometry(w,h,d)
-   const part=new T.Mesh(geo,fill),lines=new T.LineSegments(new T.EdgesGeometry(geo),edge)
+   const built=i===0&&(x===316||x===313)
+   const part=new T.Mesh(geo,built?finished:fill),lines=new T.LineSegments(new T.EdgesGeometry(geo),edge)
    part.position.set(x,y,z);lines.position.copy(part.position)
    part.renderOrder=100;lines.renderOrder=101;group.add(part,lines)
   }

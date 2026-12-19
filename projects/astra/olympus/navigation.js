@@ -26,6 +26,16 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ if(!air.flight&&y===0&&x>=289&&x<=343&&z< -1.2&&z>=-20.5){
+  const px=x=>30+(x-290)*5
+  text('G01   /   右舷外廊',16,21,white,13,'left')
+  line(30,48,260,23,'#35677b');line(31,47,258,2,cyan)
+  line(136,71,18,76,'#35677b');line(15,147,290,17,'#415970')
+  for(const a of [86,126])line(136,a,18,2,orange)
+  text('舰首',31,91);text('舰尾',286,91);text('313 m',185,112)
+  text('主轴',64,159,white);text('D01 ↓',161,184,cyan)
+  marker(px(x),155+z*5.2,yaw);return
+ }
  if(boat?.wing){
   text('D01   /   资源处理翼',12,19,white,13,'left')
   text(boat.down?'下层巡检廊':'上层联络廊',304,19,cyan,12,'right')
@@ -79,7 +89,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
    line(167,119,57,13,'#348c97');line(212,128,12,43,'#348c97')
-   text('观景廊',253,132,cyan,11)
+   text('↑ G01',122,35,cyan);text('观景廊',253,132,cyan,11)
    text('轴向通道',77,63);text('候船区',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('登艇廊',220,110);text(boat.remote?'泊位':'驾驶舱',78,163)
    line(230,121,18,10,orange);text('货运梯',273,130)
    marker(160+(x-316)*7,43+z*2.55,yaw)

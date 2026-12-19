@@ -1,3 +1,4 @@
+import {buildWay} from './crewWay.js'
 import {dock} from './dock.js'
 import {buildDrives} from './nozzles.js'
 import {X,Z,TOP} from './lift.js'
@@ -277,10 +278,12 @@ export const radiator=[1,-1].map(side=>{
  }
  return mat
 })
+export const crewHall=buildWay()
+ship.add(crewHall.root)
 export const berth=dock(ship)
 export const stages=[
  [ship.getObjectByName('中央龙骨'),core,...ports.map(p=>ship.getObjectByName(p.id))],
- [fore,well,berth.base,berth.craft],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
+ [fore,well,crewHall.root,berth.base,berth.craft],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
 ]
 export const mounts=ports.map(p=>{
  const m=new T.Group;m.position.copy(p.at);m.rotation.x=p.s<0?P:0;m.name='K1 '+p.id;ship.add(m);return m
