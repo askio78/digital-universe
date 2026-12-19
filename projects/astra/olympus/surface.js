@@ -114,7 +114,7 @@ export function surface(berth,renderer,flight,release,wake){
   drag=[e.clientX,e.clientY]
  }
  screen.onlostpointercapture=()=>drag=null
- screen.onwheel=e=>{e.preventDefault();radius=T.MathUtils.clamp(radius*Math.exp(e.deltaY*.001),16,50)}
+ screen.onwheel=e=>{if(e.target!==screen)return;e.preventDefault();radius=T.MathUtils.clamp(radius*Math.exp(e.deltaY*.001),16,50)}
  function key(e){
   if(e.repeat)return
   if(e.code==='KeyG')action()

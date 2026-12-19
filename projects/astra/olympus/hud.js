@@ -1,3 +1,4 @@
+import {workHud} from "./workHud.js"
 import {duration} from './maintenance.js'
 const $=id=>document.getElementById(id)
 const titles={camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
@@ -10,6 +11,7 @@ export function scanReport(q){
 export function hud({repair,engine,drive,rings,mission,flight,assembled,release}){
  const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
  let pane='',last=0
+ const updateWork=workHud()
  const special=()=>body.matches('.planning,.sectioning,.globalPlanning,.surface')
  function show(next=''){
   if(pane)$(pane).hidden=true
@@ -73,6 +75,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled,release}
  return now=>{
   if(now-last<120)return
   last=now
+  updateWork()
   const hide=$('stations').hidden
   const noTools=!body.classList.contains('inside')||!$('craftTools').querySelector('button:not([hidden])')
   if($('moreCraft').hidden!==noTools)$('moreCraft').hidden=noTools

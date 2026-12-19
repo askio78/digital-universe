@@ -302,6 +302,7 @@ export function cargoView(scene){
   drag=[e.clientX,e.clientY]
  })
  screen.addEventListener('wheel',e=>{
+  if(e.target!==screen)return
   if(!active)return
   e.preventDefault();zoom=T.MathUtils.clamp(zoom*Math.exp(e.deltaY*.001),.53,1.7)
  },{passive:false})

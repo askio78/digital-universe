@@ -108,7 +108,7 @@ export function robotView(scene,depot,bay){
   depot.bot.root.visible=true
   bench=rolling=false
   $('forgePanel').hidden=true
-  $('cargoLabel').textContent='D01　 /　信使号　·　船务监视'
+  $('cargoLabel').textContent='MYR–01　/　工蚁 · 模块检视'
  }
  function leave(id){
   hideBench();$('antPanel').hidden=false;setBase(id)
@@ -209,7 +209,7 @@ export function robotView(scene,depot,bay){
   drag=[e.clientX,e.clientY]
  }
  screen.onwheel=e=>{
-  if(!screen.classList.contains('ant'))return
+  if(e.target!==screen||!screen.classList.contains('ant'))return
   e.preventDefault();dist=T.MathUtils.clamp(dist*Math.exp(e.deltaY*.001),.78,1.73)
  }
  $('forgeFile').onclick=()=>download($('forgeFile'),rig.root,'Hephaestus-01.glb')

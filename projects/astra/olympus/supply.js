@@ -9,6 +9,17 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
  const cam=new T.PerspectiveCamera(52,1,.025,150)
  for(const obj of [depot.root,bay.tube,bay.freight,bay.capsule,...scene.children.filter(o=>o.isLight)])
   obj.traverse(m=>m.layers.enable(6))
+ // Keep the workpiece clear of the desktop controls. Only this camera moves.
+ let offset=0
+ function project(dt,wide=false){
+  const clear=innerWidth>820&&innerHeight>520&&!$('workDock').hidden&&!document.body.classList.contains('folded')
+  const goal=clear&&wide?Math.min(innerWidth*.103,142):0
+  offset+=(goal-offset)*(1-Math.exp(-dt*10))
+  if(Math.abs(offset-goal)<.2)offset=goal
+  if(offset)cam.setViewOffset(innerWidth,innerHeight,offset,0,innerWidth,innerHeight)
+  else if(cam.view?.enabled)cam.clearViewOffset()
+  else cam.updateProjectionMatrix()
+ }
  let tracking=false
  let sortie=null,rate=2,pause=false
  const eye=new T.Vector3(),aim=new T.Vector3()
@@ -113,7 +124,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   if(!pause){eye.lerp(camera,blend);aim.lerp(target,blend)}
   if(walking()){bay.cover.visible=true;return}
   cam.position.copy(eye);cam.up.set(0,1,0);cam.lookAt(aim)
-  cam.fov=58;cam.aspect=innerWidth/innerHeight;cam.far=2800;cam.layers.set(0);cam.updateProjectionMatrix()
+  cam.fov=58;cam.aspect=innerWidth/innerHeight;cam.far=2800;cam.layers.set(0);project(dt)
   $('cargoLabel').textContent='S01　/　信使号 · 自动实采'
   $('supplyTitle').textContent=q.time?state.stage:q.phase
   $('supplyNote').textContent='I–01　·　艇载 '+inventory.cargo+' kg　/　目标 R02 总仓'
@@ -139,6 +150,8 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
  function tab(i){
   robot.reset(i===5)
   cell.reset(i===6)
+  if(i===5)$('cargoLabel').textContent='MYR–01　/　工蚁 · 模块检视'
+  else if(i!==6)$('cargoLabel').textContent=i<3?'EX–01　/　信使号 · 舱载装备':'D01　/　货运甲板'
   kits.reset();picked=-1
   $('kitPick').hidden=i!==0
   for(const b of $('kitPick').children)b.classList.remove('on')
@@ -239,7 +252,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   }
   $('supplyTitle').textContent=title
   $('supplyNote').textContent=info
-  cam.updateProjectionMatrix()
+  project(dt,i===6||i===0||i===5&&!$('forgePanel').hidden)
   const link=i===6&&cell.link()
   if(duty){
    if(i===6){
