@@ -1,0 +1,83 @@
+import {duration} from './maintenance.js'
+const $=id=>document.getElementById(id)
+const titles={camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
+export function angle(rad){
+ return Math.floor((rad*180/Math.PI%360+360)%360)+'°'
+}
+export function scanReport(q){
+ return q.phase+'　'+q.count+' / 3　·　'+(q.progress>=1?'已归位':q.progress?'剩余约 '+Math.ceil(duration*(1-q.progress))+' 秒':'预计 '+duration+' 秒')
+}
+export function hud({repair,engine,drive,rings,mission,flight,assembled,release}){
+ const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
+ let pane='',last=0
+ const special=()=>body.matches('.planning,.sectioning,.globalPlanning,.surface')
+ function show(next=''){
+  if(pane)$(pane).hidden=true
+  pane=next
+  drawer.hidden=!pane
+  for(const key of keys)key.setAttribute('aria-expanded',String(key.dataset.pane===pane))
+  if(pane){
+   $('paneTitle').textContent=titles[pane]
+   $(pane).hidden=false
+   $('mapBox').classList.remove('big')
+   $('buildNote').textContent=$('details').textContent
+   drawer.scrollTop=0
+   refresh()
+  }
+ }
+ for(const key of keys){
+  key.setAttribute('aria-controls','drawer')
+  key.onclick=()=>show(pane===key.dataset.pane?'':key.dataset.pane)
+ }
+ $('dismiss').onclick=()=>{const trigger=keys.find(k=>k.dataset.pane===pane);show();trigger?.focus()}
+ drawer.addEventListener('click',event=>{
+  const btn=event.target.closest('button')
+  if(!btn||btn.disabled)return
+  if(btn.dataset.link)$(btn.dataset.link).click()
+  if(btn.id!=='spin')show()
+ })
+ document.addEventListener('pointerdown',e=>{
+  if(pane&&!e.target.closest('#drawer,[data-pane]'))show()
+ },true)
+ function fold(){
+  show();release()
+  const off=body.classList.toggle('folded')
+  $('fold').innerHTML=(off?'展开':'收起')+' <kbd>F2</kbd>'
+  $('fold').title=(off?'展开':'收起')+'界面 F2'
+  $('fold').setAttribute('aria-expanded',String(!off))
+ }
+ $('fold').onclick=fold
+ window.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return
+  if(e.code==='F2'||(pane&&e.code==='Escape')){
+   e.preventDefault();e.stopImmediatePropagation()
+   if(!e.repeat)e.code==='F2'?fold():$('dismiss').click()
+  }
+ },true)
+ const text=(id,value)=>{if($(id).textContent!==value)$(id).textContent=value}
+ function refresh(){
+  if(pane==='craftTools')text('craftState',flight.phase+' · '+flight.power+' · 照明 '+flight.light)
+  if(pane!=='live')return
+  const q=repair.pose,parts=assembled(),stock=mission.inventory()
+  text('powerNow',parts<3?'未装配':engine.phase+' · '+Math.round(engine.output)+'%')
+  $('powerBar').value=parts<3?0:engine.output
+  rings.forEach((r,i)=>text(i?'rearNow':'frontNow',parts<2?'未装配':(drive[i]?(i?'反转':'正转'):'暂停')+' · '+angle(r.rotation.x)))
+  text('scanNow',scanReport(q))
+  $('scanBar').value=q.progress
+  text('scanTime',q.progress===1?'本轮完成 · 可在 M02 或 O2 重新派工':repair.active?'当前进度 '+Math.floor(q.progress*100)+'%':'前往 M02 或 O2 按 E 派工')
+  text('shipNow',$('duty').hidden?flight.phase+' · '+flight.power:$('jobText').textContent)
+  text('holdNow',stock.cargo+' kg 在艇 · '+stock.ice+' kg 低温仓')
+  text('stockNow',stock.rows+' 批 · 净水 '+stock.rows*15+' kg')
+ }
+ show()
+ return now=>{
+  if(now-last<120)return
+  last=now
+  const hide=$('stations').hidden
+  const noTools=!body.classList.contains('inside')||!$('craftTools').querySelector('button:not([hidden])')
+  if($('moreCraft').hidden!==noTools)$('moreCraft').hidden=noTools
+  if($('travelKey').hidden!==hide)$('travelKey').hidden=hide
+  if(pane&&(special()||pane==='craftTools'&&noTools||$('stores').open||pane==='travel'&&(!body.classList.contains('inside')||hide)))show()
+  else refresh()
+ }
+}

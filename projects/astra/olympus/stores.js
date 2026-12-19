@@ -229,5 +229,5 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
    cam.fov=55;cam.updateProjectionMatrix()
   }
  }
- return {refresh:()=>{if(panel.open)render()},live,inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
+ return {inventory:()=>({cargo:s.cargo,ice:s.ice,rows:live.rows().length}),refresh:()=>{if(panel.open)render()},live,inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
 }

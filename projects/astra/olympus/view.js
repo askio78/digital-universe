@@ -1,3 +1,4 @@
+import {hud} from "./hud.js"
 import {shipPlan} from './shipPlan.js'
 import {inspectionRun,inShop} from './maintenance.js'
 import {atlas} from './atlas.js'
@@ -1087,6 +1088,7 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
+const updateHud=hud({repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
 if(location.hash==='#shipPlan')frame('shipPlan')
 if(location.hash==='#insidePlan')frame('insidePlan')
 if(location.hash==='#keelPlan')frame('keelPlan')
@@ -1129,6 +1131,7 @@ function ringStatus(){
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
+ if(!document.hidden)updateHud(now)
  if(!document.hidden&&repair.active){
   repair.tick(dt)
   if(!inside||monitor.active()&&!monitor.walking())crewHall.syncShop(way.doors,repair.pose)

@@ -136,6 +136,86 @@ body.globalPlanning header,body.globalPlanning footer{display:none}
 .shipPin.above:after{top:100%;bottom:auto}
 .shipPin.above:before{top:calc(var(--leg) + 10px);bottom:auto}
 @media(max-width:850px){.planTools{top:10px}.planBar{bottom:10px}#globalPlan button{font-size:11px;padding:0 6px;height:27px}.planTools strong{font-size:16px}.planTools small{display:none}#shipKeys{padding:3px}#planNote{font-size:11px}}
+/* HUD */
+body{--g:clamp(14px,2.1vw,38px);--glass:rgba(6,17,29,.9);--ice:#86e2ed}
+header,footer{flex-direction:row;align-items:center;flex-wrap:nowrap}
+#brand{display:flex;align-items:center;gap:13px;text-align:left}
+#brand h1{font-size:21px;letter-spacing:4px;margin:0 0 3px}
+#brand small{font-size:10px;letter-spacing:3px;color:#abd4de}
+.rail,#quick,#top .row,#walk,#assembly,#drawer,footer .row{border:1px solid #8dbbd13d;background:var(--glass);padding:4px;border-radius:10px;box-shadow:0 6px 22px #0003;backdrop-filter:blur(12px)}
+.rail{margin-right:184px}
+#quick{position:fixed;right:var(--g);top:var(--g);z-index:12;display:flex;align-items:center;gap:3px}
+:is(#quick,.rail,#top .row,#walk,footer .row) button:not(.on){background:transparent;border:1px solid transparent}
+body :is(#quick,.rail,#top .row,#walk,footer .row) button{height:36px;padding:0 12px;font-size:13px}
+:is(#quick,.rail,#top .row,#walk,footer .row) button:not(.on):is(:hover,[aria-expanded=true]:not(#fold)),#drawer button:not(.on):hover,#assembly:hover{color:var(--ice);background:#83d4f31c;border-color:#83d4f332}
+#quick i{display:inline-block;width:6px;height:6px;background:#67e7c9;border-radius:50%;margin:0 8px 2px 0;box-shadow:0 0 9px #60ffe692}
+kbd{font:11px monospace;color:#acc5d4;padding:2px 4px;border:1px solid #ffffff33;border-radius:4px}
+#assembly{display:grid;text-align:left;height:auto;padding:11px 46px 11px 16px;gap:5px;position:relative}
+#assembly:after{content:'⌃';position:absolute;right:15px;top:19px;color:var(--ice)}
+#stage{display:block;font-size:15px}#details{font-size:12px}
+footer .row{gap:5px}
+body footer .row #enter{background:#ffa56e;color:#151b20;font-weight:650;padding:0 21px}
+#enter:after{content:'　→'}
+#drawer{position:fixed;top:calc(var(--g) + 58px);right:var(--g);width:min(328px,94vw);max-height:calc(100dvh - 2 * var(--g) - 64px);overflow:auto;overscroll-behavior:contain;z-index:13;background:#081522f5;padding:16px 18px 19px;scrollbar-width:thin}
+#drawerHead,#live div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#drawerHead{font-size:17px;letter-spacing:2px;padding-bottom:10px;border-bottom:1px solid var(--edge)}
+#dismiss{font-size:20px;padding:0;width:32px;height:32px}
+#drawer section,#drawer #stations,#drawer #steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#drawer :is(#stations,#steps,p,small){grid-column:1/-1}
+#drawer #stations{background:none;padding:0;border:none}
+#drawer section button{font-size:13px;padding:0 5px;border:1px solid var(--edge)}
+#drawer small{display:block;letter-spacing:1px;margin:10px 0 4px;color:var(--ice)}
+#drawer #live{grid-template-columns:1fr;font-size:13px;gap:9px}
+#live progress{width:100%;height:5px;appearance:none;border:none;background:#283c4c;accent-color:var(--ice)}
+#live progress::-webkit-progress-bar{background:#283c4c}
+#live progress::-webkit-progress-value{background:var(--ice)}
+#live output{color:#fff;letter-spacing:.4px}
+#live small:not(:first-child){border-top:1px solid var(--edge);padding-top:14px}
+#drawer p{margin:4px 0;line-height:1.7}
+#scanTime,#buildNote{color:#abc0d2;font-size:12px}
+#deck #top,#deck #route,body.flight #deck #route{background:none;border:none;padding:0;pointer-events:none;align-items:flex-start}
+#deck #top section:first-child{padding:12px 16px;background:linear-gradient(100deg,#061321ef,#061321bf);border-left:2px solid var(--ice);border-radius:2px 8px 8px 2px;max-width:calc(100% - 510px);line-height:1.5}
+#top .row{margin-right:184px;pointer-events:auto;gap:1px}
+#deckName{color:var(--ice)}#readout{font-size:16px}#info{font-size:12px;color:#c3d6e2}
+#deck #route{align-items:center;justify-content:center;flex-direction:column;gap:8px}
+#walk{pointer-events:auto;justify-content:center;max-height:32vh;overflow:auto}
+#guide{background:#061321bc;padding:4px 10px;border-radius:4px;letter-spacing:1px;color:#d4e0eb;text-align:center}
+#mapBox:not(.big){top:calc(var(--g) + 58px);width:clamp(220px,20vw,310px)}
+body:has(#drawer:not([hidden])) #mapBox{visibility:hidden}
+body:is(.planning,.sectioning,.globalPlanning,.surface) #quick{top:45%;right:6px}
+body:is(.planning,.sectioning,.globalPlanning,.surface,.folded) #telemetry,body:is(.planning,.sectioning,.globalPlanning,.surface) kbd{display:none}
+body.folded #quick{top:var(--g);right:var(--g);opacity:.65}body.folded #quick:hover{opacity:1}
+body.folded :is(header,footer,#propulsion,#ruler,#toast,#deck,#proposal,#globalPlan,#atlas,#backToShip,#planet>section,#cargoView>section){visibility:hidden!important}
+body.folded #cargoView,body.folded #planet{background:none}
+@media(max-width:960px){
+ #deck #top section:first-child{max-width:calc(100% - 415px)}
+ body :is(#quick,.rail,#top .row,#walk,footer .row) button{padding:0 8px;font-size:12px}
+ .rail,#top .row{margin-right:154px}
+}
+@media(max-width:760px){
+ #brand svg{width:32px;height:32px}#brand{gap:6px}#brand h1{font-size:16px}#brand small{letter-spacing:1px}
+ header .rail,#top .row{position:absolute;right:0;top:51px;margin:0}
+ #deck #top section:first-child{max-width:100%;margin-top:102px;padding:6px 10px}
+ #deck #top .row{left:0;right:auto;top:0}
+ #top #readout{font-size:13px}
+ #deck #top #info{font-size:11px}
+ body.inside:not(.surface,.folded) #quick{top:calc(var(--g) + 49px)}
+ body.inside.folded #quick{top:var(--g)}
+ #drawer{top:calc(var(--g) + 102px);max-height:calc(100dvh - 2 * var(--g) - 102px)}
+ #mapBox:not(.big),body.flight #mapBox:not(.big){width:148px;top:auto;bottom:25vh}
+ #details,#guide,kbd{display:none}#stage{font-size:12px}#assembly{padding:9px}#assembly:after{display:none}
+ body footer .row #enter{padding:0 8px}#enter:after{content:none}
+}
+@media(max-height:520px){
+ #drawer{top:8px;max-height:calc(100dvh - 16px)}
+ #deck #top section:first-child{margin-top:48px;max-width:58%}
+ #mapBox:not(.big){top:34%;bottom:auto}
+}
+@media(min-width:761px){#deck #top .row{position:absolute;right:0;top:0}}
+#drawer #craftState{line-height:1.6}
+#drawer #live button{margin-top:5px}
+#quick button:focus:not(:focus-visible){outline:none}
+@media(max-width:410px){#top .row{gap:0}body #deck #top .row button{padding:0 6px}footer{gap:4px}body footer .row button{padding:0 5px}}
 </style>
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
 <section hidden id="atlas">
@@ -150,10 +230,31 @@ body.globalPlanning header,body.globalPlanning footer{display:none}
 <div class="planBar"><div id="planNote"></div><div id="shipKeys"></div></div>
 </section>
 <section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div><a id="seeBuilt" href="#shipPlan">返回全舰三维规划 ↗</a></section>
-<header><div><small><b>赫菲斯托斯工坊</b>　　V0.20.0</small><h1>奥林匹斯号</h1><small>深空潜航母舰　·　舰号 01</small></div>
-<div class="row"><button class="on" id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button><button id="plan">编制试算</button><button class="on" id="eva">左舷气闸</button><button id="starboard">右舷气闸</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="enter">进入舰内</button><button id="outfit">K1 配装</button><button id="import">导入 K1</button><input id="file" hidden type="file" accept=".json"><button id="save">导出 GLB</button><button id="spin" class="on">双环暂停</button></div></header>
-<footer><div class="panel"><div id="stage"></div><div id="details"></div><div id="steps" class="row"></div></div>
-<nav><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="shipPlan">全舰规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="auto">环绕</button></nav></footer>
+<header>
+<div id="brand"><svg width="46" height="46" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="17"/><path d="M10 34 24 9l14 25-14-8z" fill="currentColor" stroke="none"/><ellipse cx="24" cy="24" rx="24" ry="7" transform="rotate(-29 24 24)" stroke="#ff9e60"/></svg><div><h1>奥林匹斯号</h1><small>OLYMPUS　/　01</small></div></div>
+<nav class="rail"><button data-pane="camera">视角</button><button data-pane="plans">规划</button><button data-pane="access">登舰</button><button data-pane="tools">工坊</button></nav>
+</header>
+<footer><button data-pane="build" id="assembly"><span id="stage"></span><span id="details"></span></button>
+<div class="row"><button id="shipPlan">全舰规划</button><button id="enter" class="on">进入舰内</button></div></footer>
+<input id="file" hidden type="file" accept=".json">
+<div id="quick"><button id="telemetry" data-pane="live"><i></i>舰况</button><button id="fold" title="收起界面 F2" aria-expanded="true">收起 <kbd>F2</kbd></button></div>
+<aside id="drawer" hidden aria-labelledby="paneTitle">
+<div id="drawerHead"><strong id="paneTitle"></strong><button id="dismiss" aria-label="关闭面板">×</button></div>
+<section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
+<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
+<section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.21.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button></section>
+<section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
+<section id="travel" hidden><small>通道层 · 站点直达</small><nav id="stations"></nav></section>
+<section id="craftTools" hidden><small id="craftState"></small><button hidden id="tailCam"></button><button hidden id="panorama"></button><button hidden id="lamp"></button><button hidden id="limit"></button><button hidden id="lap">绕舰巡航</button><button hidden id="bayCam">无人机舱 U</button></section>
+<section id="live" hidden>
+<small>主推进　/　P3</small><div>当前输出 <output id="powerNow"></output></div><progress max="100" id="powerBar"></progress>
+<div>前重力环 <output id="frontNow"></output></div><div>后重力环 <output id="rearNow"></output></div>
+<small>外甲板巡检　/　O2</small><div id="scanNow"></div><progress max="1" id="scanBar"></progress><div id="scanTime"></div>
+<small>信使号　/　EX-01</small><p id="shipNow"></p>
+<div>水冰样品 <output id="holdNow"></output></div><div>实采总仓 <output id="stockNow"></output></div>
+<button data-link="resources">查看物资循环 →</button></section>
+</aside>
 <button hidden id="backToShip" class="on">返回舰内 · Esc</button>
 <aside id="deck">
 <section id="duty" hidden>
@@ -161,9 +262,9 @@ body.globalPlanning header,body.globalPlanning footer{display:none}
 <div id="jobLine"><div id="jobFill"></div></div>
 <div class="row"><button id="toDock">船坞观景窗</button><button id="toFreight">货运层</button><button id="toWing">处理翼</button><button id="toStock">后环总仓</button><button id="followJob">跟踪</button><button id="jobSpeed">1×</button><button id="jobDismiss" hidden>收起</button></div>
 </section>
-<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
+<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="travelKey" data-pane="travel">站点</button><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
 <button id="mapBox" aria-label="放大或缩小导航地图"><canvas id="radar" width="960" height="588"></canvas></button>
-<div id="route"><nav id="stations"></nav><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="lamp"></button><button hidden id="surfaceGo">地表起降 G</button><button hidden id="bayCam">无人机舱 U</button><button hidden class="on" id="prospect"></button><button hidden id="leaveSite">结束作业</button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="tailCam"></button><button hidden id="limit"></button><button hidden id="panorama"></button><button hidden id="perspective">驾驶视角 V</button><button hidden id="lap">绕舰巡航</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button class="on" hidden id="dispatchArm">派出巡检臂 E</button><button hidden id="deckLift">乘梯 R</button><button class="on" hidden id="voyage">实采联运</button><button hidden id="runInbound">水冰演练</button><button hidden id="oreInbound">矿石演练</button><button hidden id="switchStock"></button><button hidden class="on" id="rackCheck">巡检 E</button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
+<div id="route"><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="surfaceGo">地表起降 G</button><button hidden class="on" id="prospect"></button><button hidden id="leaveSite">结束作业</button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="perspective">驾驶视角 V</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button class="on" hidden id="dispatchArm">派出巡检臂 E</button><button hidden id="deckLift">乘梯 R</button><button class="on" hidden id="voyage">实采联运</button><button hidden id="runInbound">水冰演练</button><button hidden id="oreInbound">矿石演练</button><button hidden id="switchStock"></button><button hidden class="on" id="rackCheck">巡检 E</button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button hidden data-pane="craftTools" id="moreCraft">艇载控制</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
 </aside>
 <dialog id="stores">
 <form method="dialog"><button>关闭</button></form>
