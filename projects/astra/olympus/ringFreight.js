@@ -1,3 +1,4 @@
+import {alignLoads} from './receiving.js'
 import {warehouse,shelves} from './warehouse.js'
 import * as T from 'three'
 import {speed} from './rotation.js'
@@ -120,7 +121,7 @@ export function freightLift({root,rotor,node,box,disc,label,grey,white,metal,ink
  const track=node(root,'入轨导向座')
  box(track,metal,0,-.34,-1.055,1.523,.21,2.87)
  for(const s of [-1,1])box(track,orange,s*.563,-.229,-1.055,.064,.018,2.82)
- return (t,k,loads,rows=[])=>{
+ return (t,k,loads,rows=[],joined=false)=>{
   const q=link(t,rotor.rotation.z,k,rows)
   q.rotor=rotor.rotation.z
   rack.visible=t>=70
@@ -128,7 +129,8 @@ export function freightLift({root,rotor,node,box,disc,label,grey,white,metal,ink
   const pivot=V(0,.36,end)
   const center=q.world(100,0,0).add(pivot)
   q.plan=t>=106?shelves(rows,q.spoke,k):null
-  q.stock=store(q,t,center,q.plan)
+  q.stock=store(q,t,center,q.plan,joined)
+  if(joined&&q.stock)alignLoads(t,q)
   if(!cabin.visible)return q
   track.position.set(k*hub,.36,end+ease((t-83.6)/.4)*1.31)
   guide.scale.x=1.34*Math.max(.001,q.inner)

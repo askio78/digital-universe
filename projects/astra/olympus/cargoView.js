@@ -1,3 +1,5 @@
+import {feeder,keelFrame,fillCamera} from './feeder.js'
+import {guide} from './receiving.js'
 import {cacheDepot,readDepot as readTraining} from './stockWalk.js'
 import {stocked,storageKey,receive as record,balance} from './warehouse.js'
 import {outerStop,acceptedAt} from './ringFreight.js'
@@ -15,6 +17,7 @@ import {cargoCell,gate,finish} from './cargoCell.js'
 const $=id=>document.getElementById(id)
 export function cargoView(scene){
  const screen=$('cargoView'),slider=$('loadTime')
+ let link=null,feed,packing=0
  let cell,active=false,playing=false,accepted=false,time=0,zoom=1,yaw=.24,pitch=.31,drag,detail=false
  let overview=false
  const locator=new T.Mesh(new T.RingGeometry(3.5,4.6,48),new T.MeshBasicMaterial({color:0xff9c41,depthTest:false}))
@@ -82,7 +85,7 @@ export function cargoView(scene){
    trainingSaved=saved
    if(!saved)cacheDepot(rows)
   }
-  if(auto&&['#inbound','#inboundOre','#depot','#training'].includes(location.hash)){
+  if(auto&&['#inbound','#inboundOre','#depot','#training','#voyage'].includes(location.hash)){
    try{history.replaceState(null,'',live?'#depot':'#training')}catch{}
   }
   receipt=row;book=true;arrivalDelay=auto?2.5:0;controls()
@@ -139,10 +142,10 @@ export function cargoView(scene){
  }
  $('qcRelease').onclick=()=>decide('release')
  $('qcHold').onclick=()=>decide('hold')
- function run(i,source=null){
+ function run(i,source=null,rate=2){
   if(mode||!active||auto||queue.length||arrived())return
   reset(true)
-  live=source;auto=true;sample=samples[i];paused=false
+  live=source;packing=live?8:0;speed=rate;auto=true;sample=samples[i];paused=false
   snapshot=rows=live?live.rows():rows
   playing=true;controls()
  }
@@ -171,7 +174,7 @@ export function cargoView(scene){
   if(auto)$('runName').textContent=(live?'实采':'演练')+' · '+sample.name+'　 /　'+(!qc?'01 卸货':receipt?'07 入库完成':shelving()?'07 分仓':radial()?'06 同步入环':hauling()?'05 龙骨干线':decision==='dispatch'?'04 工蚁转运':decision==='refine'?'03 加工':'02 检疫')
 
   if(!qc||!radial())overview=false
-  $('orbitCargo').hidden=!qc||!radial()
+  $('orbitCargo').hidden=!qc||!radial()||auto&&elapsed>=92
   $('orbitCargo').textContent=overview?'返回接驳舱':'全环俯瞰'
   $('warehouseBook').hidden=!qc||!(inbound()||shelving())
   if($('warehouseBook').hidden)book=false
@@ -213,6 +216,8 @@ export function cargoView(scene){
  function reset(on){
   $('visitReceipt').onclick=visit
   $('visitReceipt').textContent='查看入库货架'
+  if(feed)feed(0,false)
+  packing=0;link=null
   auto=paused=false;live=receipt=null;arrivalDelay=0;elapsed=0;warning=''
   saved=trainingSaved
   if(on&&saved)try{rows=readRows()}catch{trainingSaved=saved=false}
@@ -222,7 +227,7 @@ export function cargoView(scene){
   $('loadPanel').hidden=!on
   screen.classList.toggle('loadingCell',on)
   if(on&&!cell){
-   cell=cargoCell();scene.add(cell.root)
+   cell=cargoCell();feed=feeder(cell.root);scene.add(cell.root)
    scene.children.filter(c=>c.isLight).forEach(c=>c.layers.enable(8))
   }
   diagram.visible=locator.visible=false;overview=false
@@ -313,7 +318,12 @@ export function cargoView(scene){
     arrivalDelay-=dt
     if(arrivalDelay<=0)queueMicrotask(visit)
    }
-   dt=paused?0:dt*speed
+   dt=paused?0:dt*(elapsed>=110.65?1:speed)
+   if(packing>0){
+    packing=Math.max(0,packing-dt);dt=0
+    if(!packing)controls()
+   }
+   feed(8-packing,!!live)
    $('runFill').style.width=100*(time+(qc?elapsed:0))/(finish+stocked)+'%'
   }
   if(mode){
@@ -334,8 +344,15 @@ export function cargoView(scene){
    time=Math.min(end,time+dt);slider.value=time
    if(time===end){playing=false;if(auto)nextStage();else controls()}
   }
+  link=null
+  if(auto&&elapsed>=92){
+   const lock=ease((elapsed-92)/8)
+   yaw+=(-.83-yaw)*lock;pitch+=(.31-pitch)*lock;zoom+=(1-zoom)*lock
+   if(overview){overview=false;controls()}
+   $('orbitCargo').hidden=true
+  }
   cell.tick(dt)
-  const q=cell.pose(time,qc?elapsed:0,sample,qc?decision:'',queue,mode,cycle,last,snapshot)
+  const q=cell.pose(time,qc?elapsed:0,sample,qc?decision:'',queue,mode,cycle,last,snapshot,auto)
   const target=detail?q.crate.clone():qc?new T.Vector3(0,.47,-2.5):new T.Vector3(-.31,.49,-.54)
   const side=qc?Math.max(q.qc.cPan,focus):0
   const mill=qc?q.qc.mill:null,track=(mill?.camera||0)*(1-focus)
@@ -379,7 +396,7 @@ export function cargoView(scene){
    target.lerp(center,blend)
    cam.position.lerp(center.add(offset.applyAxisAngle(axis,h.angle)),blend)
    cam.up.applyAxisAngle(axis,h.angle)
-   if(shelving()){
+   if(shelving()&&!auto){
     const p=h.stock,blend=ease((elapsed-106)/4.55)
     const twist=h.angle+p.turn
     const focusPoint=detail?p.positions[0].clone().applyAxisAngle(axis,h.k*Math.PI/2):new T.Vector3(0,0,2.0*p.extension)
@@ -404,6 +421,20 @@ export function cargoView(scene){
    locator.position.copy(h.world(h.cargo,0,0)).add(new T.Vector3(0,.36,origin-length+1))
   }
   cam.lookAt(target)
+  if(auto&&elapsed<102){
+   cam.applyMatrix4(keelFrame)
+   if(live&&elapsed<54)cam.layers.enable(6)
+   if(packing)fillCamera(cam,8-packing)
+   link={frame:keelFrame,root:cell.root,keel:true}
+  }
+  if(auto&&elapsed>=102){
+   if(elapsed>=110.65){
+    $('runSpeed').textContent='靠架 1×';$('runSpeed').disabled=true
+   }
+   const h=q.qc.lift
+   const frame=guide(cam,h,elapsed)
+   link={frame,h,t:elapsed,live,receipt,warning,root:cell.root}
+  }
   if(qc){
    const s=q.qc,r=s.result
    const seal=elapsed<5.8?'待检':sample.seal?'完整':'异常'
@@ -447,7 +478,7 @@ export function cargoView(scene){
     if(inbound()||shelving()){
      const p=h.stock,zone='S0'+h.spoke,slots=h.plan.targets
      if(inbound())$('loadPlay').disabled=h.plan.full
-     const state=inbound()?'后环已收货 · 等待分仓':receipt&&elapsed===stocked?'已入库':p.phase
+     const state=inbound()?'后环已收货 · 等待分仓':receipt&&elapsed===stocked?'已入库':auto&&elapsed>=110.65&&elapsed<116.9?(elapsed<112.5?'分向双轨':elapsed<114.35?'升降对位':'从背面推入货架'):p.phase
      $('loadStatus').textContent=zone+'　/　'+state
      $('qcReport').textContent=['后环总仓　·　'+zone+' 仓区',
       (mill.lane<0?'净水 ':'精矿 ')+mill.product/10+' kg　→　'+(h.plan.full?'待分配':slots[0].name),
@@ -476,9 +507,14 @@ export function cargoView(scene){
  }
  function render(cam,dt){
   const result=draw(cam,dt)
+  if(packing){
+   $('runName').textContent='实采 · 水冰　 /　TK-01 → C01'
+   $('loadStatus').textContent='标准箱装料　'+(16*ease((4.9-packing)/3.8)).toFixed(1)+' / 16 kg'
+   return [packing>4.9?'低温仓接管':packing>1.1?'密闭定量装箱':'封口撤管','箱体 4 kg　·　净载 16 kg　·　锁定后记账']
+  }
   if(auto&&warning)result[1]=warning
   else if(auto)result[1]=receipt?'已入库 S0'+receipt.sector+' · '+(saved?'本机已保存':'仅本次有效'):live?'实采联运 · 货架锁定后从低温仓转出 16 kg':'全程演练 · 仅写入演练台账'
   return result
  }
- return {reset,draw:render,run}
+ return {reset,draw:render,run,link:()=>link}
 }

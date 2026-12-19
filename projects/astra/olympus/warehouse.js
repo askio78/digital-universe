@@ -122,9 +122,10 @@ export function warehouse({root,node,box,disc,label,grey,white,metal,ink,orange,
   label(n,'S / 0'+(i+1),0,0,0,1.13,.237)
   return n
  })
- return (q,t,center,plan)=>{
+ return (q,t,center,plan,joined=false)=>{
   room.visible=rail.visible=motor.visible=t>=106&&!!q.k
   if(!room.visible)return
+  if(joined)room.visible=false
   const p=transferPlan(t,q.k,plan.targets)
   room.position.copy(center);room.rotation.z=q.angle+q.k*Math.PI/2
   rail.position.copy(center);rail.rotation.z=q.angle

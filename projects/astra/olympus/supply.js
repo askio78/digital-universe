@@ -4,11 +4,76 @@ import {robotView} from './robotView.js'
 import {route,completion,arrival} from './freight.js'
 import {DOCK,seats} from './sortie.js'
 const $=id=>document.getElementById(id)
-export function supply(scene,renderer,berth,boat,release,wake){
+export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
  const {bay,depot,base,craft}=berth
  const cam=new T.PerspectiveCamera(52,1,.025,150)
  for(const obj of [depot.root,bay.tube,bay.freight,bay.capsule,...scene.children.filter(o=>o.isLight)])
   obj.traverse(m=>m.layers.enable(6))
+ let tracking=false
+ let sortie=null,rate=2,pause=false
+ const eye=new T.Vector3(),aim=new T.Vector3()
+ function fly(s,step,recall,finish){
+  start(s,null,4)
+  sortie={step,recall,finish}
+  pause=false;rate=2
+  $('flightSpeed').textContent='2×';$('flightPause').textContent='暂停'
+  $('supplyNav').hidden=$('endSupply').hidden=true
+  $('voyagePanel').hidden=false
+  $('recallFlight').textContent='安全召回'
+  eye.set(DOCK+8,-1,39);aim.set(DOCK,0,46)
+ }
+ $('flightSpeed').onclick=()=>{rate=rate===1?2:rate===2?4:1;$('flightSpeed').textContent=rate+'×'}
+ $('flightPause').onclick=()=>{pause=!pause;$('flightPause').textContent=pause?'继续':'暂停'}
+ $('recallFlight').onclick=()=>{
+  if(!sortie)return
+  sortie.recall();pause=false;$('flightPause').textContent='暂停'
+  $('recallFlight').textContent='返航中'
+ }
+ function track(dt){
+  const f=boat.s
+  const n=pause?1:rate
+  const oldZ=craft.position.z
+  let q
+  for(let i=0;i<n;i++)q=sortie.step(pause?0:dt)
+  if(q.done){
+   const finish=sortie.finish
+   sortie=null;$('voyagePanel').hidden=true;close()
+   if(!q.recall)finish()
+   return
+  }
+  berth.update(f)
+  eye.z+=craft.position.z-oldZ;aim.z+=craft.position.z-oldZ
+  const state=bay.update(q.time,!!inventory.cargo)
+  bay.cover.visible=!(q.time>17.5)
+  const local=(x,y,z)=>craft.localToWorld(new T.Vector3(x,y,z))
+  let target=craft.position.clone(),camera=target.clone().add(new T.Vector3(15,7,-21))
+  const docked=f.r<65
+  if(docked)camera=target.clone().add(new T.Vector3(7,-1.4,-7))
+  if(f.returned&&f.locked){
+   camera.set(DOCK+6.62,-3.27,42.21);target.set(DOCK+1.92,-3.45,41.04)
+  }
+  if(q.phase==='扫描'){
+   camera.set(338,11,465);target.set(316,1,501)
+  }
+  if(q.time){
+   const p=bay.fuselage.position,k=state.fly
+   target=local(0,p.y,p.z-.69)
+   camera=local(-10+6*k,p.y+2-1.2*k,p.z+7-5.6*k)
+   if(q.time>17.5){
+    target=local(.8,-3.5,-4.96);camera=local(4.1,-3.2,-4.5)
+   }
+  }
+  const blend=1-Math.exp(-dt*n*(q.time?4:2.7))
+  if(!pause){eye.lerp(camera,blend);aim.lerp(target,blend)}
+  cam.position.copy(eye);cam.up.set(0,1,0);cam.lookAt(aim)
+  cam.fov=58;cam.aspect=innerWidth/innerHeight;cam.far=2800;cam.layers.set(0);cam.updateProjectionMatrix()
+  $('cargoLabel').textContent='S01　/　信使号 · 自动实采'
+  $('supplyTitle').textContent=q.time?state.stage:q.phase
+  $('supplyNote').textContent='I–01　·　艇载 '+inventory.cargo+' kg　/　目标 R02 总仓'
+  $('voyageState').textContent=q.recall?'安全返航':q.time?'无人机作业':f.locked?'船坞联锁':'远程跟踪'
+  const fog=scene.fog;scene.fog=null
+  try{renderer.render(scene,cam)}finally{scene.fog=fog}
+ }
  let mode='',t=0,commit=null,inventory,previous
  const robot=robotView(scene,depot,bay)
  const {kits}=berth
@@ -41,8 +106,9 @@ export function supply(scene,renderer,berth,boat,release,wake){
   b.textContent=name;b.onclick=()=>{if(!commit)tab(i)}
   $('supplyNav').append(b)
  })
- function start(s,finish=null,page=0){
+ function start(s,finish=null,page=0,follow=false){
   if(mode)return
+  tracking=follow
   release();inventory=s;commit=finish
   previous=[base.visible,craft.visible];base.visible=craft.visible=true
   document.body.classList.add('surface')
@@ -51,7 +117,9 @@ export function supply(scene,renderer,berth,boat,release,wake){
   tab(finish?4:page)
  }
  function close(){
+  if(sortie){$('recallFlight').click();return}
   if(!mode||commit)return
+  renderReceiving(null)
   robot.reset(false)
   cell.reset(false)
   kits.reset();mode='';bay.cover.visible=true
@@ -63,6 +131,8 @@ export function supply(scene,renderer,berth,boat,release,wake){
  }
  $('endSupply').onclick=close
  function draw(dt){
+  if(sortie){track(dt);return}
+  if(tracking)dt*=rate
   t+=dt
   const i=pages.indexOf(mode)
   let title=mode,info=''
@@ -70,6 +140,7 @@ export function supply(scene,renderer,berth,boat,release,wake){
    cam.position.set(DOCK+x,y,z)
    cam.lookAt(DOCK+a,b,c)
   }
+  cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:i===5?48:52
   cam.up.set(0,1,0);cam.far=i===6?Math.max(480,350*innerHeight/innerWidth):150
   cam.layers.set(i>=3?6:1)
   bay.cover.visible=i!==2&&i!==4
@@ -106,16 +177,23 @@ export function supply(scene,renderer,berth,boat,release,wake){
    else if(t<16)view(2.2,-3.43,19.6,.12,-5.04,17)
    else if(t<25)view(.87,-4.52,q.robot.z+1.58,.345,-5.18,q.robot.z)
    else view(4.15,-2.97,19.6,-.82,-4.27,17)
+   if(tracking){
+    const blend=1-Math.exp(-dt*5)
+    eye.lerp(cam.position,blend)
+    aim.lerp(new T.Vector3(0,0,-3).applyQuaternion(cam.quaternion).add(cam.position),blend)
+    cam.position.copy(eye);cam.lookAt(aim)
+   }
    if(t>=completion){
-    if(commit){const finish=commit;commit=null;close();finish();return}
+    if(commit){const finish=commit;commit=null;close();finish(tracking?rate:2);return}
     tab(3)
    }
   }
   $('supplyTitle').textContent=title
   $('supplyNote').textContent=info
-  cam.aspect=innerWidth/innerHeight
-  cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:i===5?48:52;cam.updateProjectionMatrix()
-  renderer.render(scene,cam)
+  cam.updateProjectionMatrix()
+  const link=i===6&&cell.link()
+  if(link)renderReceiving(link,cam,dt)
+  else renderer.render(scene,cam)
  }
- return {run:cell.run,start,close,draw,active:()=>!!mode}
+ return {fly,run:cell.run,start,close,draw,active:()=>!!mode}
 }

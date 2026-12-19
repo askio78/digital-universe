@@ -149,7 +149,7 @@ export function cargoCell(){
  const empty=node(crate,'空箱')
  label(empty,'TARE  4kg',0,.012,.1832,.189,.051)
  const tare={...standard,massKg:standard.tareKg}
- function pose(t,elapsed=0,sample=samples[0],decision="",queue=[],mode='',cycle=0,last='',rows=[]){
+ function pose(t,elapsed=0,sample=samples[0],decision="",queue=[],mode='',cycle=0,last='',rows=[],joined=false){
   const q=transfer(t)
   turn.rotation.y=q.yaw;first.rotation.z=q.pitch;second.rotation.z=q.elbow
   level.rotation.z=-q.pitch-q.elbow;tool.rotation.y=-q.yaw
@@ -165,7 +165,8 @@ export function cargoCell(){
   scan(state);if(t>=finish)q.qc=state
   const d=state.mill.delivery,job=d.jobs[2]
   deliver.pose(state.mill.lane,d,loads)
-  state.lift=lift(state.mill.time,state.mill.lane,loads,rows)
+  state.lift=lift(state.mill.time,state.mill.lane,loads,rows,joined)
+  if(joined)state.lift.loads=loads
   carrier.position.set(state.x,0,state.z-1.22*d.tray)
   crate.rotation.y=carrier.rotation.y=Math.PI/2*d.turn
   if(t>=finish)q.crate.set(d.turn===1?job.x:state.x,job.y,carrier.position.z-job.arm.inset)

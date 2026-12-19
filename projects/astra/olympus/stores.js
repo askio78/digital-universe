@@ -1,3 +1,4 @@
+import {recoveryFlight} from './voyage.js'
 import {deposit,initial,operations,process,encode,decode,expedition} from './water.js'
 import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
@@ -41,15 +42,29 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
    deposit(s,row);save();return saved
   }
  }
- function launch(){monitor.start(s,null,6);monitor.run(0,live)}
- $('through').onclick=()=>{
+ function fly(){
+  if(monitor.active()||!berthed()||f.phase!=='停泊'||!systems.slots.includes('TK-01')||live.rows().length>=48||s.ice>80){
+   open();return
+  }
+  if(s.cargo){through();return}
+  const pilot=recoveryFlight(boat,trip,save)
+  monitor.fly(s,dt=>{
+   const result=pilot.step(dt)
+   field(m,!result.done&&result.field)
+   return result
+  },()=>pilot.recall(),()=>through(true))
+ }
+ $('voyage').onclick=fly
+ function launch(rate=2){monitor.start(s,null,6);monitor.run(0,live,rate)}
+ $('through').onclick=()=>through()
+ function through(follow=false){
   if(!berthed()||!systems.slots.includes('TK-01'))return
   if(s.cargo&&!operations(s,systems.slots,true).unload){
    panel.close()
-   monitor.start(s,()=>{
-    if(process(s,'unload',systems.slots,berthed())){save();launch()}
+   monitor.start(s,rate=>{
+    if(process(s,'unload',systems.slots,berthed())){save();launch(rate)}
     else open()
-   })
+   },0,follow)
   }else if(s.ice>=16){panel.close();launch()}
  }
  function render(message=''){

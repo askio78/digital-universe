@@ -275,7 +275,54 @@ $('surfaceGo').onclick=()=>{
   landing.start(false)
  }
 }
-const monitor=supply(scene,renderer,berth,boat,release,wake)
+let onFloor=false,remoteRail=null
+function renderReceiving(job,cam,dt){
+ if(!job){
+  if(!remoteRail&&!rail.receiving)return
+  rail.receiving=null;rail.called=false;rail.refreshStock=true;remoteRail=null;onFloor=false
+  if(deck)deck.syncRadial(rail,0)
+  return
+ }
+ if(job.keel){
+  const root=job.root
+  root.matrixAutoUpdate=false;root.matrix.copy(job.frame);root.matrixWorldNeedsUpdate=true
+  try{renderer.render(scene,cam)}finally{root.matrixAutoUpdate=true;root.updateMatrix()}
+  return
+ }
+ if(!deck)visitDepot(job.live)
+ const local=onFloor||inside&&inWarehouse()
+ if(!local&&!remoteRail)remoteRail={...rail,hub:431,offset:90,gate:0,inDepot:true,refreshStock:true}
+ const state=remoteRail||rail
+ if(!state.receiving||job.receipt&&!state.receiving.receipt){
+  state.liveStock=job.live;state.refreshStock=true
+ }
+ state.receiving=job
+ const root=job.root
+ root.matrixAutoUpdate=false;root.matrix.copy(job.frame);root.matrixWorldNeedsUpdate=true
+ root.visible=!job.receipt
+ try{
+  if(onFloor&&job.warning){
+   onFloor=false;document.body.classList.add('surface');$('cargoView').hidden=false
+  }
+  if(!remoteRail&&job.t>=114.15&&!job.warning&&!job.h.plan.full){
+   if(!onFloor){
+    onFloor=true
+    person.x=431+bayX(job.h.spoke);person.z=106.09;rail.shift=0
+    yaw=Math.PI/2;pitch=-Math.atan(.085);release()
+    document.body.classList.remove('surface');$('cargoView').hidden=true
+   }
+   if(job.receipt&&!state.called){state.called=true;rail.scanBay=job.h.spoke}
+   ringStatus();walk(dt)
+  }else{
+   deck.syncRadial(state,dt)
+   cam.layers.enable(1);cam.far=65;cam.updateProjectionMatrix()
+   renderer.render(scene,cam)
+  }
+ }finally{
+  root.matrixAutoUpdate=true;root.updateMatrix();root.visible=true
+ }
+}
+const monitor=supply(scene,renderer,berth,boat,release,wake,renderReceiving)
 const mission=stores(scene,boat,systems,release,wake,berth,monitor)
 if(mission.live.rows().length)rail.liveStock=mission.live
 let cockpit=false,tailCam=false,panorama=false
@@ -377,7 +424,8 @@ $('oreInbound').onclick=()=>beginInbound(1)
 $('switchStock').onclick=()=>focusReceipt(rail.liveStock?null:mission.live)
 $('cargoView').addEventListener('stored',({detail})=>{
  rail.liveStock=detail.live;rail.refreshStock=true
- if(deck&&!inWarehouse()){
+ if(onFloor){monitor.close();wake();return}
+ if(remoteRail||deck&&!inWarehouse()){
   $('visitReceipt').textContent='返回当前舱段 · 后环 S0'+detail.row.sector+' 已入库'
   $('visitReceipt').onclick=()=>monitor.close()
   return
@@ -474,7 +522,8 @@ for(const [id,d] of [['back',-1],['forward',1]]){
 }
 window.addEventListener('blur',release)
 window.addEventListener('keydown',e=>{
- if(monitor.active()){e.preventDefault();if(e.code==='Escape')monitor.close();return}
+ if(onFloor&&!['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyM'].includes(e.code))return
+ if(monitor.active()&&!onFloor){e.preventDefault();if(e.code==='Escape')monitor.close();return}
  if(landing.alive()){e.preventDefault();landing.key(e);return}
  if(!inside||mission.paused())return
  if(e.code==='KeyG'&&!e.repeat&&boat.flying()&&!mission.active()){$('surfaceGo').click();return}
@@ -728,6 +777,7 @@ function walk(dt){
  passage.update(lock.chambers[1])
  starboard.update(lock.chambers[-1])
  cam.layers.set(1)
+ if(onFloor)cam.layers.enable(8)
  if(lock.outside()||(inPassage()&&air.outer>0))cam.layers.enable(0)
  else cam.layers.disable(0)
  deck.sync(person)
@@ -808,7 +858,9 @@ function walk(dt){
   $('bearing').hidden=true
   $('info').textContent='巡览 '+Math.floor(circuit.distance)+' / 628 米 · 移动可中止'
  }
- $('oreInbound').hidden=$('runInbound').hidden=$('rackCheck').hidden=!inWarehouse()
+ $('voyage').disabled=hot()
+ $('voyage').textContent=hot()?'待主机冷却':'实采联运'
+ $('voyage').hidden=$('oreInbound').hidden=$('runInbound').hidden=$('rackCheck').hidden=!inWarehouse()
  $('switchStock').hidden=!inWarehouse()||!mission.live.rows().length
  $('switchStock').textContent=rail.liveStock?'看演练仓':'看实采仓'
  if(inWarehouse()){
@@ -850,6 +902,11 @@ function walk(dt){
   $('inspect').textContent='核对 0'+(checked+1)+' 号机 E'
   $('info').textContent=x>611?'主机安装核对 '+checked+'/3 · 点火联锁生效':'点火已锁定 · Shift 加速 · 沿灯带返回动力间'
  }
+ if(onFloor){
+  const job=rail.receiving
+  for(const id of ['voyage','runInbound','oreInbound','switchStock','rackCheck','exit','inventory'])$(id).hidden=true
+  $('info').textContent=job.receipt?'签收完成 · 绿灯指示本批货位':'S0'+job.h.spoke+'  ·  双轨送入 '+job.h.plan.targets.map(a=>a.name).join(' / ')+'　·　可自由走动'
+ }else $('exit').hidden=$('inventory').hidden=false
  updateDock(cam)
  mission.update(cam)
  $('surfaceGo').hidden=!boat.flying()||mission.active()
@@ -872,7 +929,7 @@ function walk(dt){
 }
 window.addEventListener('resize',size)
 build(4);size()
-if(location.hash==='#depot')visitDepot()
+if(location.hash==='#depot'||location.hash==='#voyage')visitDepot()
 if(location.hash==='#training')visitDepot(null)
 if(location.hash==='#inbound'||location.hash==='#inboundOre')beginInbound(Number(location.hash==='#inboundOre'))
 if(location.hash==='#aft')frame('aft')
@@ -893,7 +950,14 @@ function ringStatus(){
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- if(monitor.active()){if(!document.hidden)monitor.draw(dt);return}
+ if(monitor.active()){
+  if(!document.hidden){
+   advanceRings(rings,dt,drive[0],drive[1])
+   if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
+   monitor.draw(dt)
+  }
+  return
+ }
  if(landing.alive()){if(!document.hidden)landing.draw(dt);return}
  if(!document.hidden&&(inside||stage>=2)){
   advanceRings(rings,dt,drive[0],drive[1])

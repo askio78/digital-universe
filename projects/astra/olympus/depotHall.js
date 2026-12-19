@@ -1,3 +1,5 @@
+import {socket,approach} from './receiving.js'
+import {ease} from './terrain.js'
 import * as T from 'three'
 import {myrmidon,handling} from './myrmidon.js'
 import {bayX,bayReport,patrol,readDepot} from './stockWalk.js'
@@ -37,7 +39,30 @@ export function depotHall(shell,sign){
  title('R02   /   后环总仓',0,1.28,102.825,2.55)
  title('R02   /   接驳大厅',0,1.28,103.18,2.55,0)
  b(steel,0,-1.775,103,2.7,.15,.37)
- b(dark,0,0,110.82,31.49,3.65,.19)
+ // Rear loading aisle. Shutters isolate idle docks, never the viewing gallery.
+ b(navy,0,-1.8,113.44,31.44,.2,6.2)
+ b(dark,0,1.81,111.78,31.44,.15,2.96)
+ const shutters=[]
+ const forks=[0,1].map(j=>{
+  const frame=new T.Group();hall.add(frame)
+  part(frame,steel,0,0,0,.139,3.35,.15)
+  part(frame,orange,0,0,-.08,.044,3.22,.016,true)
+  const cart=part(frame,steel,0,0,-.15,.45,.18,.24)
+  const lamp=part(frame,cyan,0,0,-.28,.32,.025,.018,true)
+  const arms=[-1,1].map(k=>part(frame,white,k*.136,0,0,.064,.046,1))
+  return job=>{
+   frame.visible=!!job&&job.t>=109.7
+   if(!frame.visible)return
+   const {t,h}=job,p=approach(Math.max(t,110.65),h,j)
+   const reach=ease((t-109.7)/.9)*(1-ease((t-117.1)/.9))
+   frame.position.set(p.x+(j?-1:1)*1.6*(1-ease((t-109.7)/.9)),0,115.13)
+   cart.position.y=lamp.position.y=p.y-.21
+   for(const arm of arms){
+    arm.scale.z=.04+reach*(115.13-p.z+.2)
+    arm.position.set(arm.position.x,p.y-.202,-arm.scale.z/2)
+   }
+  }
+ })
  b(dark,0,1.835,106.91,31.32,.17,7.94)
  b(navy,0,-1.795,106.98,31.44,.16,8.12)
  for(let i=-10;i<=10;i++){
@@ -80,12 +105,20 @@ export function depotHall(shell,sign){
   b(steel,center,1.215,109.96,3.52,.48,.746)
   title('S0'+id+'    /    物资仓区',center,1.216,109.568,2.45)
   b(0x93eeff,center,.945,109.688,3.32,.027,.15,true)
-  for(let r=0;r<5;r++)b(steel,center,.88-.616*r,110.09,3.48,.078,.946)
-  for(let j=0;j<=6;j++)b(j===3?white:steel,center+(3-j)*.573,-.352,110.05,.052,2.51,.84)
+  const door=part(hall,navy,center,0,115.86,3.73,3.61,.13)
+  shutters.push(door)
+  for(const k of [-1,1]){
+   b(dark,center+k*1.872,0,113.18,.04,3.57,5.7)
+   b(steel,center+k*1.807,0,115.6,.099,3.36,.21)
+   b(orange,center+k*1.807,.12,115.48,.044,2.1,.017,true)
+   b(cyan,center+k*1.65,1.57,112.42,.074,.04,3.95,true)
+   for(let r=0;r<5;r++)b(steel,center+k*1.012,.88-.616*r,110.09,1.6,.062,.946)
+   for(let j=0;j<=3;j++)b(j?steel:white,center+k*(.2275+j*.523),-.352,110.05,.038,2.51,.84)
+  }
+  for(const y of [-1.63,1.61])b(steel,center,y,115.13,3.64,.13,.18)
   for(let j=0;j<6;j++)for(let r=0;r<4;r++){
    const kind=j>=3?2:r>=2?1:0,index=(kind===2?r:r%2)*3+j%3
-   const x=center+(2.5-j)*.573,y=.578-.616*r
-   b(navy,x,y,110.39,.5,.56,.041)
+   const {x,y}=socket(id,kind,index)
    b(dark,x,y-.212,109.99,.454,.05,.637)
    b(bands[kind],x,y-.298,109.605,.47,.025,.016,true)
    positions.push({id,kind,index,x,y})
@@ -101,7 +134,22 @@ export function depotHall(shell,sign){
  const tanks=new T.InstancedMesh(new T.CylinderGeometry(.5,.5,1,20),mat,48*4)
  tanks.frustumCulled=false;tanks.count=0;hall.add(tanks)
  const tags=[-1,1].map(()=>part(hall,0x65ffac,0,0,109.54,.46,.05,.025,true))
- function update(rows){
+ // Preserve the actual arriving meshes at the latch. Older stock uses
+ // the instanced representation, so draw calls do not grow per delivery.
+ const landed=new T.Group();hall.add(landed)
+ function update(rows,job){
+  if(job?.receipt&&job.receipt.id!==landed.name){
+   landed.clear();landed.name=job.receipt.id
+   hall.updateWorldMatrix(true,false)
+   const inverse=hall.matrixWorld.clone().invert()
+   for(const load of job.h.loads){
+    load.updateWorldMatrix(true,false)
+    const item=load.clone()
+    new T.Matrix4().multiplyMatrices(inverse,load.matrixWorld).decompose(item.position,item.quaternion,item.scale)
+    item.traverse(m=>m.layers.set(1));landed.add(item)
+   }
+  }
+  landed.visible=!!landed.name&&rows.at(-1)?.id===landed.name
   tags.forEach(m=>m.visible=false)
   const last=rows.at(-1)
   const ids=Array.from({length:8},(_,i)=>bayReport(rows,i+1).slots)
@@ -115,6 +163,7 @@ export function depotHall(shell,sign){
    if(!ids[id-1].some(s=>s.i===index&&s.kind===kind))continue
    if(id===last.sector&&ids[id-1].slice(-2).some(s=>s.kind===kind&&s.i===index)){
     const tag=tags[Number(kind===2)];tag.visible=true;tag.position.set(x,y+.21,109.54)
+    if(landed.visible)continue
    }
    if(!kind){
     put(0x368ab5,x,y-.01,109.98,.309,.35,.309,tanks)
@@ -153,13 +202,16 @@ export function depotHall(shell,sign){
  })
  let loaded=false
  return (s,dt)=>{
+  const job=s.receiving
+  for(const update of forks)update(job)
+  shutters.forEach((door,i)=>door.position.y=job?.h.spoke===i+1?3.7*(1-ease((job.t-111)/2.5)):0)
   const present=s.hub===431&&s.offset===90&&s.inDepot
   hall.visible=s.hub===431&&s.offset>72
   if(!hall.visible){loaded=false;return}
   for(const {door,s:k} of doors)door.position.x=k*(.66+s.gate*1.30)
   if(!present){loaded=false;return}
   if(!loaded||s.refreshStock){
-   s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods);loaded=true;s.refreshStock=false
+   s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods,job);loaded=true;s.refreshStock=false
   }
   s.patrols=bots.map(step=>step(s,dt));s.scanBay=0
  }
