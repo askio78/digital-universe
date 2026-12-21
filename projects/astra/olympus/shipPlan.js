@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {pipePlan} from './pipePlan.js'
 import {returnPlan} from './returnPlan.js'
 import {ringPoint,reservations,segments,trunkBox,isBuilt} from './returnRoutes.js'
 import {proposals} from './keelPlan.js'
@@ -78,7 +79,7 @@ const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
 export function shipPlan(scene,camera,orbit,rings,wake,frame){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
- let study,routing=false,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ let study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
  root.visible=false;scene.add(root)
  const views=[
   ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
@@ -170,7 +171,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
  function update(){
   if(!active)return
   rotors[201].rotation.x=rings[0].rotation.x;rotors[431].rotation.x=rings[1].rotation.x
-  if(routing){study.update();return}
+  if(detail){detail.update();return}
   const placed=[]
   for(const [i,{el,k,pos,up,hub,planned}] of pins.entries()){
    el.hidden=true
@@ -192,14 +193,16 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
    }
   }
  }
- return {update,toggle(on,route){
+ return {update,toggle(on,mode){
   if(!on&&!active)return
   active=on;root.visible=on;panel.hidden=!on;document.body.classList.toggle('globalPlanning',on)
   if(on&&!ready)build()
-  routing=route
-  if(route&&!study)study=returnPlan({root,rotors,items,camera,orbit,wake,frame})
-  study?.toggle(route)
-  if(route)return
+  const api={root,rotors,items,camera,orbit,wake,frame}
+  if(mode==='returnPlan'&&!study)study=returnPlan(api)
+  if(mode==='poseidon'&&!pipes)pipes=pipePlan(api)
+  detail=mode==='returnPlan'?study:mode==='poseidon'?pipes:null
+  for(const plan of [study,pipes])if(plan&&plan!==detail)plan.toggle(false)
+  if(detail){detail.toggle(true);return}
   if(on){local=-1;refresh()}
   else camera.layers.set(0)
  }}

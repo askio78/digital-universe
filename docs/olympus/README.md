@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.63　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.64　·　工程基线 ASTRA-07 V2.0
 
-[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +20,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.30.0 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.31.0 已完成波塞冬全舰管网三维规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -58,6 +58,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.31.0 波塞冬 · 全舰管网三维规划
+
+[全舰管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [M02 → D01 试验段](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidonPilot) · [规划截图](../../assets/olympus/poseidon.jpg)
+
+- 从总装的「规划」或「全舰规划」进入「波塞冬管网」。默认展开水循环。「全部介质」叠加氧气、冷却液和工业介质。点击介质可单独查看，底部按钮切换取景，F2 收起界面，Esc 关闭面板。
+- 选「已供水」查看 W05 至 E02、M01、M02 的蓝色实线。轴心处用圆环示意交接。虚线和接口为拟建，光点表示设计流向。全舰布管未进行水力计算，原有库存、作业和舱内模型保持不变。
+- 前后环近景分别显示净水、再生水、废水及氧气的独立环槽。固定端不转，集管跟随实际环相位，主轴留给通行。环槽半径 5.8 m，密封、支撑和泄漏保护待设计。
+- 首段由 M02 油水分离设备下引，经 G01 下方到 D01 拟建浓液入口，中心线约 67.2 m。可叠加 B1、K01 和 1.3 m 检修范围。已用现有固定空间包围盒初查试验段，首段允许穿出 M02 和清洗设备。需复核穿舱孔、弯头、隔离阀及接收设备的安装空间。
+- 下一步先试送成分已知且可泵送的浓液，验证双端关断、满罐停泵与收发平衡。保留 B1 密封箱运，滤芯、高固含物和异常样本继续按隔离要求规划，暂缓 M01 箱运延伸。
 
 ### V0.30.0 B1 跨舱回运线
 

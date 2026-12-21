@@ -370,6 +370,45 @@ dialog button:enabled:hover{border-color:var(--ice)}
 #crossSlots span{white-space:pre;text-align:center;line-height:1.8;border:1px solid var(--edge);border-radius:5px;color:#99afc0;padding:4px 0;font-size:11px}
 #crossSlots .held{color:var(--orange);background:#372617}
 #crossSlots .filled{color:#8dffe2;background:#0a333a}
+#globalPlan.piping>:not(#poseStudy){display:none}
+#poseStudy{position:absolute;inset:0;--accent:var(--ice)}
+#poseStudy small{font-size:11px;letter-spacing:1.3px;color:var(--ice)}
+#poseStudy button{padding:0 10px;font-size:12px}
+#pipeDock{position:absolute;right:var(--g);top:calc(var(--g) + 58px);width:286px;max-height:calc(100% - var(--g) - 78px);border:1px solid var(--edge);border-radius:12px;pointer-events:auto;padding:16px;background:var(--glass);backdrop-filter:blur(15px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+#pipeDock #pipeClose{background:transparent;border:none;font-size:20px;height:20px;color:var(--ice);padding:0 3px}
+#pipeMedia,#pipeSwitch{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin:11px 0}
+#pipeSwitch{grid-template-columns:repeat(3,1fr)}
+#pipeMedia button{text-align:left;height:30px}
+#pipeMedia button:before{display:inline-block;content:"";background:var(--c);width:8px;height:8px;border-radius:50%;margin-right:9px;box-shadow:0 0 8px color-mix(in srgb,var(--c),transparent 55%)}
+#pipeDock button{padding:0 6px;white-space:nowrap}
+#pipeDock [aria-pressed=true]{color:var(--c,var(--ice));background:#183445;border-color:var(--c,#4c879e)}
+#pipeStage button{flex:1;height:29px}
+#pipeDetail{margin:14px 0 17px;border-left:2px solid var(--accent);padding:11px 10px;background:#11273aba}
+#pipeDetail b{font-weight:550;color:var(--accent);font-size:14px}
+#pipeMetric{color:#e8f5ff;font-size:12px;font-variant-numeric:tabular-nums}
+#pipeDock p{color:#bcd1e0;line-height:1.75;font-size:12px;margin:7px 0 0}
+#pipeDock #pipeTrial{background:var(--orange);color:#111e29;width:100%;margin-top:12px;border:none;font-weight:600}
+#pipeDock #pipeTrial:hover{background:#ffd1ad}
+#poseStudy .studyLegend span{color:#cce3f3}
+#poseStudy .studyLegend span:first-child{color:#7dcaff}
+#poseStudy .studyLegend span:last-child{color:#ffba78}
+#pipePins button{padding:0 9px;font-size:12px}
+@media(min-width:961px){#poseStudy.open .studyFoot{left:calc(50% - 148px)}}
+@media(max-width:960px){
+ #pipeDock{top:64px;max-height:calc(100% - 146px)}
+ #poseStudy .studyMenu{right:calc(var(--g) + 68px)}
+ #poseStudy .studyHead{padding:4px 8px}
+ #poseStudy .studyHead strong{font-size:16px}
+ #poseStudy .studyHead small{display:none}
+ #poseStudy button{padding:0 6px;font-size:11px}
+}
+@media(max-width:570px){
+ #poseStudy .studyMenu{left:var(--g);right:auto}
+ #poseStudy .studyHead{top:52px}
+ #poseStudy #pipeShots{gap:2px}
+ #pipeShots button{padding:0 4px;font-size:10px}
+ #pipePins button{font-size:10px;padding:0 4px}
+}
 </style>
 
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
@@ -378,6 +417,32 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <section><label>剖切高度<input type="range" id="slice" min=".15" step=".05" max="4" value="1.7"><output id="level"></output></label><button id="areaMenu" aria-expanded="false" aria-controls="areaTabs">选择舱室</button><nav id="areaTabs" hidden></nav></section>
 </section>
 <section id="globalPlan" hidden>
+<section id="poseStudy" hidden aria-label="波塞冬管网规划">
+ <div id="pipePins"></div>
+ <div class="studyHead"><small>POSEIDON　 /　 OLYMPUS 01</small><strong>波塞冬 · 全舰管网</strong><span id="pipePhase"></span></div>
+ <div class="studyMenu"><button id="pipeOpen" aria-controls="pipeDock">管网图层</button><button id="pipeBack">全舰规划</button></div>
+ <aside id="pipeDock">
+  <div class="studyRow"><small>01　输送介质</small><button id="pipeAll">全部介质</button><button id="pipeClose" aria-label="关闭管网图层">×</button></div>
+  <div id="pipeMedia"></div>
+  <div id="pipeStage" class="studySet"><button data-stage="all">全部状态</button><button data-stage="live">已供水</button><button data-stage="plan">拟建</button></div>
+  <div id="pipeDetail">
+   <div class="studyRow"><b id="pipeTitle"></b><span id="pipeMetric"></span></div>
+   <p id="pipeDesc"></p>
+  </div>
+  <div class="studyRow"><small>02　参照与显示</small></div>
+  <div id="pipeSwitch">
+   <button data-layer="shell">舰壳</button><button data-layer="crew">人员通道</button><button data-layer="cargo">B1 / K01</button><button data-layer="space">检修净空</button><button data-layer="tags">标注</button><button data-layer="pulse">流向示意</button>
+  </div>
+  <p id="pipeNote"></p>
+  <button id="pipeTrial">查看 M02 → D01 试验段　↗</button>
+ </aside>
+ <div class="studyFoot">
+  <div class="studyLegend"><span>━ 现有供水</span><span>┄ 拟建管线</span><span>◇ 规划接口</span></div>
+  <div class="studySet" id="pipeShots">
+   <button data-shot="fleet">全舰</button><button data-shot="spine">龙骨</button><button data-shot="trial">试验段</button><button data-shot="front">前环</button><button data-shot="rear">后环</button><button data-shot="plant">处理翼</button><button data-shot="power">动力段</button>
+  </div>
+ </div>
+</section>
 <div id="routeStudy" hidden>
  <svg id="routeInk" aria-hidden="true"></svg>
  <div id="routePins"></div>
@@ -403,7 +468,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <div id="shipPins"></div>
 <div class="planTools"><strong><small>OLYMPUS　/　01</small>全舰三维规划</strong>
 <div id="statusPlan"><button data-state="both">全部</button><button data-state="built">已建</button><button data-state="future">待建</button></div>
-<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="returnPlan">回运规划</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
+<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="poseidon">波塞冬管网</button><button id="returnPlan">回运规划</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
 <div class="planBar"><div id="planNote"></div><div id="shipKeys"></div></div>
 </section>
 <section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div><a id="seeBuilt" href="#shipPlan">返回全舰三维规划 ↗</a></section>
@@ -418,9 +483,9 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <aside id="drawer" hidden aria-labelledby="paneTitle">
 <div id="drawerHead"><strong id="paneTitle"></strong><button id="dismiss" aria-label="关闭面板">×</button></div>
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
-<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
+<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
 <section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
-<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.30.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.31.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
 <section id="travel" hidden><small>通道层 · 站点直达</small><nav id="stations"></nav></section>
 <section id="craftTools" hidden><small id="craftState"></small><button hidden id="tailCam"></button><button hidden id="panorama"></button><button hidden id="lamp"></button><button hidden id="limit"></button><button hidden id="lap">绕舰巡航</button><button hidden id="bayCam">无人机舱 U</button></section>

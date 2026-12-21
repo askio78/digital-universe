@@ -76,6 +76,7 @@ const sections=atlas(camera,orbit,wake,hub=>{
 },frame)
 $('seeBuilt').onclick=e=>{e.preventDefault();frame('shipPlan')}
 const shots={
+ poseidon:[335,-.62,.52,1,760,356],
  returnPlan:[355,.45,1,.52,285,260],
  shipPlan:[325,-.37,.46,1,754,357],
  insidePlan:[316,0,1,1,110,85],
@@ -100,13 +101,13 @@ function frame(id){
  orbit.update()
  ortho.left=-span*aspect/2;ortho.right=-ortho.left;ortho.top=span/2;ortho.bottom=-span/2
  ortho.position.set(x,0,1400);ortho.lookAt(x,0,0);ortho.updateProjectionMatrix()
- overviewPlan.toggle(id==='shipPlan'||id==='returnPlan',id==='returnPlan')
+ overviewPlan.toggle(['shipPlan','returnPlan','poseidon'].includes(id),id)
  sections.toggle(id==='insidePlan')
  measure(id,ortho)
  wake()
 }
 for(let id of Object.keys(shots))$(id).onclick=()=>{
- if(id==='returnPlan'||id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
+ if(id==='poseidon'||id==='returnPlan'||id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
  if(id==='bow'&&stage<1)build(1)
  if(id==='aft'&&stage<3)build(3)
  frame(id)
@@ -1229,6 +1230,7 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 const updateHud=hud({repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+if(location.hash==='#poseidon'||location.hash==='#poseidonPilot')frame('poseidon')
 if(location.hash==='#returnPlan')frame('returnPlan')
 if(location.hash==='#shipPlan')frame('shipPlan')
 if(location.hash==='#insidePlan')frame('insidePlan')
