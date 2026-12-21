@@ -26,19 +26,25 @@ function marker(x,y,a){
 export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
+ // Project one forward step in the same local chart as the player. Map axes
+ // may be reversed or scaled independently. Keep the viewport fixed here.
+ function locate(px,py,u=x,v=z){
+  const a=px(u),b=py(v)
+  marker(a,b,Math.atan2(py(v+Math.sin(yaw))-b,px(u+Math.cos(yaw))-a))
+ }
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
  if(!air.flight&&(above(p)||lobby(p))){
   text('O1   /   坞顶起降观察台',14,20,white,13,'left')
   text(y.toFixed(1)+' m',302,20,cyan,12,'right')
-  const px=u=>146+(u-shaftX)*10,py=v=>164-v*2.08
-  line(50,161,220,11,'#345268');line(128,55,36,99,'#385675')
-  line(128,141,36,19,'#287581');line(121,36,120,24,'#23616d')
-  line(121,35,120,2,cyan);line(128,141,36,2,orange)
-  text('O1',218,52,white);text('L02',102,152,white)
-  text('坞顶通道',205,103);text('主轴   309.5 m',159,188)
-  marker(px(x),py(z),yaw);return
+  const px=u=>174-(u-shaftX)*10,py=v=>164-v*2.08
+  line(50,161,220,11,'#345268');line(156,55,36,99,'#385675')
+  line(156,141,36,19,'#287581');line(79,36,120,24,'#23616d')
+  line(79,35,120,2,cyan);line(156,141,36,2,orange)
+  text('O1',102,52,white);text('L02',218,152,white)
+  text('坞顶通道',115,103);text('主轴   309.5 m',159,188)
+  locate(px,py);return
  }
  if(!air.flight&&inWay(p)){
   if(inLab(p)){
@@ -51,7 +57,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    line(222,65,53,29,'#182f44')
    text('航前简报',248,84,white);text('任务终端',160,72,cyan)
    text('冰体投影',75,89,white);text('G01　/　285 m',160,160,white)
-   marker(px(x),py(z),yaw);return
+   locate(px,py);return
   }
   if(x>=334&&x<=358&&z< -19.99){
    const px=u=>34+(u-337)*12,py=v=>36+(v+34)*8
@@ -63,7 +69,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    for(const a of [48,186])line(a,93,80,10,'#233647')
    text('O2   /   观景',154,66,white);text('M02   /   维修间',158,120,white)
    text('← 313 m',51,166);text('387 m →',263,166);text('值班台',164,140,cyan,10)
-   marker(px(x),py(z),yaw);return
+   locate(px,py);return
   }
   const px=u=>14+(u-238)*1.87,py=v=>165+v*4
   text('G01   /   右舷外廊',16,21,white,13,'left')
@@ -83,7 +89,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   line(px(347)-12,34,24,20,'#246374');text('O2',px(347),48,white)
   text('舰首',33,72);text('舰尾',285,72)
   text('主轴',87,169,white);text('D01 ↓',165,189,cyan)
-  marker(px(x),py(z),yaw);return
+  locate(px,py);return
  }
  if(boat?.wing){
   text('D01   /   资源处理翼',12,19,white,13,'left')
@@ -97,7 +103,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   line(px(-7),py(8.1),2,43,cyan);line(px(-7),py(14.1),66,2,cyan)
   text('楼梯',32,148);text('来料',175,64);text('检疫',205,92);text('加工',243,76)
   text('候船区',274,128);text('巡检',151,157,white)
-  marker(px(x-316),py(z),yaw);return
+  locate(px,py,x-316);return
  }
  if(boat?.lower){
   text('D01   /   货运甲板',12,19,white,13,'left')
@@ -108,7 +114,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   line(182,101,80,80,'#344b5c')
   line(201,106,51,23,'#71889d');line(199,148,54,28,'#536b83')
   text('TK-01',35,52);text('卸货',35,151);text('升降机',174,95);text('卷扬',226,122,white);text('预留',226,166,white)
-  marker(px(x-316),py(z),yaw);return
+  locate(px,py,x-316);return
  }
  if(boat){
   text('D01   /   信使',12,19,white,13,'left')
@@ -133,7 +139,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    })
    const chair=seats[boat.seat]
    if(chair)text(chair.name,254,121,cyan)
-   else marker(160+(x-DOCK)*13,py(z-BERTH),yaw)
+   else locate(u=>160+(u-DOCK)*13,py,x,z-BERTH)
   }else{
    line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
@@ -141,7 +147,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    text('↑ G01',122,35,cyan);text('观景廊',253,132,cyan,11)
    text('轴向通道',77,63);text('候船区',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('登艇廊',220,110);text(boat.remote?'泊位':'驾驶舱',78,163)
    line(230,121,18,10,orange);text('货运梯',273,130)
-   marker(160+(x-316)*7,43+z*2.55,yaw)
+   locate(u=>160+(u-316)*7,v=>43+v*2.55)
   }
   return
  }
@@ -151,7 +157,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    line(24,87,272,15,'#38566c')
    for(let i=0;i<12;i++)line(29+23*i,87,2,15,cyan)
    text('动力间',39,63);text('主机',280,63)
-   marker(24+(x-526)*3.1,94+(z-8)*5,yaw)
+   locate(u=>24+(u-526)*3.1,v=>94+(v-8)*5)
    text('距主机 '+Math.ceil(613.08-x)+' 米',160,152,orange)
    return
   }
@@ -168,7 +174,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    text(engine?'冷却面板':open?catalog.get(open).title:'空位封闭',193,y+4,open?cyan:orange,12,'left')
   }
   if(engine){line(175,117,118,10,'#40697b');text('主机检修廊 →',243,109,cyan)}
-  marker(160+(x-bays[station].x)*9,origin+z*scale,yaw)
+  locate(u=>160+(u-bays[station].x)*9,v=>origin+v*scale)
   return
  }
  const aft=rail?.hub===431,arc=rail?x-rail.hub+rail.shift:0
@@ -187,7 +193,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   line(18,py(108.25),284,1,orange)
   for(const bot of rail.patrols||[])line(px(bot.x)-3,py(109)-3,6,6,cyan)
   text('接驳大厅',160,182,white)
-  marker(px(arc),py(z),Math.PI+yaw)
+  locate(px,py,arc)
   return
  }
  if(rail&&rail.offset===90&&z>91&&(arc>7||arc<=-24||aft&&arc< -7)){
@@ -203,7 +209,10 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   text('接驳站',160,21,orange)
   text('全长 628 米',160,98,white,12)
   text('第 '+(1+Math.floor(((arc/radius+2*Math.PI)%(2*Math.PI))*24/Math.PI))+' 段',160,118)
-  marker(160+65*Math.cos(theta),101+65*Math.sin(theta),theta+Math.PI/2+yaw)
+  // Increasing arc follows the tangent. Positive deck width points inward.
+  const r=65*(1-(z-100)/radius)
+  const heading=Math.atan2(65*Math.sin(yaw),r*Math.cos(yaw))
+  marker(160+r*Math.cos(theta),101+r*Math.sin(theta),theta+Math.PI/2+heading)
   return
  }
  if(rail&&rail.offset===90&&!aft&&x<195&&z>91){
@@ -220,7 +229,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   text('休息区',212,70,muted)
   text('大厅 →',273,70,cyan)
   text('R01',274,145,cyan)
-  marker(px(x-201),py(z-100),yaw)
+  locate(px,py,x-201,z-100)
   return
  }
  if(rail){
@@ -235,7 +244,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   text('轴向通道',44,61,muted,11,'left')
   text('接驳舱',185,py(rail.offset+4.5)+(rail.offset>75?-10:16),cyan,11,'left')
   text(aft?'育苗':'A 区',94,183);text('到站大厅',160,183,white);text('环廊',226,183)
-  marker(160+arc*9,py(z),yaw)
+  locate(u=>160+u*9,py,arc)
   return
  }
  if(air.flight){
@@ -255,7 +264,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   text('舰首',73,101,muted,10,'right');text('舰尾',247,101,muted,10,'left')
   ctx.setLineDash([3,4]);ctx.strokeStyle=orange
   ctx.beginPath();ctx.moveTo(px(x),py(z));ctx.lineTo(px(PORT),py(air.target*OUTER));ctx.stroke();ctx.setLineDash([])
-  marker(px(x),py(z),Math.atan2(.12*Math.sin(yaw),.238*Math.cos(yaw)))
+  locate(px,py)
   text('目标  '+nameOf(air.target),13,182,orange,12,'left')
   text('轴向 '+x.toFixed(0)+' 米',307,182,muted,11,'right')
   return
@@ -274,7 +283,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   for(const [a,b,l,w] of furniture)line(px(a-l/2),py(b-w/2),6*l,5.35*w,b?muted:cyan)
   text('舷窗',82,85,cyan,11,'right');text('舰长席',160,70)
   text('L01',241,110,cyan,'11','left')
-  marker(px(x),py(z),yaw)
+  locate(px,py)
  }else if(rising){
   line(154,41,12,81,'#30556c')
   text('指挥甲板',142,46,cyan,12,'right');text('轴向通道',142,124,cyan,12,'right')
@@ -287,7 +296,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    text(nameOf(d),176,86+35*d,d>0?orange:cyan,11,'left')
   }
   text('舰首',32,70,muted);text('舰尾',286,70,muted)
-  marker(160+(x-PORT)*5,82+z*4,yaw)
+  locate(u=>160+(u-PORT)*5,v=>82+v*4)
  }else if(port){
   const dSide=air.side
   line(20,35,280,10,'#35596c')
@@ -298,7 +307,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    text(t+(o===1?' 已开':' 关闭'),183,44+d*2.5,white,11,'left')
   }
   text('轴向通道',30,62,muted,11,'left');text('气闸室',130,119,cyan,11,'right')
-  marker(160+(x-PORT)*2.5*dSide,40+2.5*z*dSide,yaw+(dSide<0?Math.PI:0))
+  locate(u=>160+(u-PORT)*2.5*dSide,v=>40+2.5*v*dSide)
  }else{
   const start=Math.max(92,Math.min(442,x-45)),px=t=>13+(t-start)*3.2
   line(px(96),74,432*3.2,12,'#35596c')
@@ -309,7 +318,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
    text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'D01':'K1',Math.max(33,Math.min(287,b)),113,muted)
   }
-  marker(px(x),80+z*3.2,yaw)
+  locate(px,v=>80+v*3.2)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
  }
  ctx.restore()

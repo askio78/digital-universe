@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict'
+import {TOP} from './lift.js'
+import {power} from './engineering.js'
+
+// Read the actual Canvas arrow transform without a WebGL renderer.
+let pin
+const ctx=new Proxy({
+ translate(x,y){pin={x,y}},
+ rotate(a){pin.a=a}
+},{get:(obj,key)=>obj[key]??(()=>{})})
+globalThis.document={querySelector:()=>({getContext:()=>ctx})}
+const {chart}=await import('./navigation.js')
+delete globalThis.document
+
+const front={hub:201,shift:0,offset:90},aft={...front,hub:431}
+const cases=[
+ [309.5,12,{y:15}],[313,55,{y:15}],[309.5,0],
+ [280,-18],[285,-23],[347,-29],
+ [316,17,{boat:{}}],[316,43,{boat:{}}],[309,17,{boat:{wing:true}}],
+ [321,39,{boat:{lower:true}}],[268,3,{station:0}],[540,8,{station:power}],
+ [431,106,{rail:aft}],[201,98,{rail:front}],[191,100,{rail:front}],
+ [241,101,{rail:front}],[391,99,{rail:aft}],
+ [161,0],[161,-17],[161,18],[97,0],[95,0,{y:TOP}],
+ [300,95,{air:{flight:true,height:12,target:1}}]
+]
+for(const [x,z,{y=0,air={side:Math.sign(z)},rail,station=-1,boat}={}] of cases){
+ for(const yaw of [0,Math.PI/2,Math.PI,-Math.PI/2,.69,-2.2]){
+  function sample(step,angle){
+   pin=null
+   chart({x:x+step*Math.cos(angle),y,z:z+step*Math.sin(angle)},yaw,air,false,rail,station,{slots:[]},null,boat)
+   return pin
+  }
+  const p=sample(0,yaw),c=Math.cos(p.a),s=Math.sin(p.a)
+  const forward=sample(.001,yaw),right=sample(.001,yaw+Math.PI/2)
+  const dx=forward.x-p.x,dy=forward.y-p.y
+  assert.ok(dx*c+dy*s>0&&Math.abs(dy*c-dx*s)<1e-5*Math.hypot(dx,dy),'forward '+[x,z,yaw])
+  assert.ok((right.y-p.y)*c-(right.x-p.x)*s>0,'right '+[x,z,yaw])
+ }
+}
