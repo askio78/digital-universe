@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {defaults,designs,layoutOf,checkSpace,drill,vessels,rackDrive,jointPose} from './harbour.js'
+import {defaults,designs,layoutOf,checkSpace,drill,vessels,rackDrive,jointPose,walkway} from './harbour.js'
 import {harbourModel} from './harbourModel.js'
 import {sequence,plant,bays} from './fleet.js'
 import {sweeps} from './hades.js'
@@ -31,19 +31,25 @@ function overlays(world){
  }
  const zones=[...sweeps,plant('B'),...bays('B',24).map(b=>b.box)]
  const zonesDraw=zones.map((_,i)=>box(i===2?0xffa750:0x7ed6ec))
- const paths=vessels.map(([,l,s,color])=>{
+ const paths=[...vessels,vessels[0]].map(([,l,s,color],index)=>{
   const b=box(color)
   const mat=new T.MeshBasicMaterial({...style,color,opacity:.94})
-  const parts=Array.from({length:6},()=>mesh(new T.Mesh(new T.CylinderGeometry(.46,.46,1,10),mat),96))
-  const nodes=Array.from({length:7},()=>mesh(new T.Mesh(new T.SphereGeometry(1.1,12,8),mat),97))
+  const parts=Array.from({length:18},()=>mesh(new T.Mesh(new T.CylinderGeometry(.46,.46,1,10),mat),96))
+  const nodes=Array.from({length:19},()=>mesh(new T.Mesh(new T.SphereGeometry(1.1,12,8),mat),97))
   const y=new T.Vector3(0,1,0)
   return (f,mode,step,show,transfer)=>{
-   b(f.lane,show[0])
-   const coords=[[316,0,0],[316,-24,0]]
-   if(!s)coords.push([f.at[0],-25,0])
-   else if(mode==='C')for(const z of [11,23,34])coords.push([316,-24-17*(z/34)**2,s*z])
-   else coords.push([316,mode==='A'?-31:-36,s*({A:16,B:38,D:21}[mode])])
-   coords.push(f.point(19),f.point(16.5-9*sequence(step).sleeve*(s?transfer:1)))
+   b(f.lane,show[0]&&index!==3)
+   if(!show[1]||index===3&&mode!=='C'){
+    for(const o of [...nodes,...parts])o.visible=false
+    return
+   }
+   const coords=mode==='C'?walkway(f,s||(index===3?-1:1)):[[316,0,0],[316,-24,0]]
+   if(mode!=='C'){
+    if(!s)coords.push([f.at[0],-25,0])
+    else coords.push([316,mode==='A'?-31:-36,s*({A:16,B:38,D:21}[mode])])
+    coords.push(f.point(19))
+   }
+   coords.push(f.point(16.5-9*sequence(step).sleeve*(s?transfer:1)))
    nodes.forEach((o,i)=>{
     o.visible=show[1]&&i<coords.length
     if(o.visible)o.position.set(...coords[i])
@@ -59,7 +65,7 @@ function overlays(world){
  })
  return (fleet,mode,pos,show,transfer)=>{
   zonesDraw.forEach((draw,i)=>draw(zones[i],show[0]))
-  paths.forEach((draw,i)=>draw(fleet[i],mode,pos[i],show,transfer))
+  paths.forEach((draw,i)=>draw(fleet[i%3],mode,pos[i%3],show,transfer))
  }
 }
 export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,berth,stages}){
@@ -68,7 +74,17 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
  conf.mode=location.hash.match(/^#harbour([ABCD])$/)?.[1]||'C'
  let shot=location.hash==='#harbourEnd'?3:location.hash==='#harbourGate'?5:2
  let open=false,active=false,target=1,chosen=0,last=0,fleet,limits,narrow=slim()
- if(['#harbourShell','#harbourC','#harbourD'].includes(location.hash))shot=7
+ if(['#harbourShell','#harbourC','#harbourD','#harbourLoop','#harbour'].includes(location.hash))shot=7
+ if(location.hash==='#harbourPath'){shot=7;show[1]=true}
+ const loopViews={
+  2:[[316,-65,0],225,151,[1,-.23,.59],108],
+  3:[[316,-42,0],230,211,[1,0,0],93],
+  5:[[316,-64,0],177,147,[1,-.05,.095],88],
+  6:[[316,-97,0],302,222,[1,-.05,.12],105],
+  7:[[316,-67,0],202,151,[1,0,0],96]
+ }
+ const wideStern=[[316,-92,0],288,209,[1,0,0],99]
+ const angleFor=i=>conf.mode==='C'&&i===7&&occupied()?wideStern:conf.mode==='C'&&loopViews[i]||views[i]
  if(location.hash==='#harbourDrive'){conf.mode='D';shot=7;drive.preview()}
  // Hide whole outlying assemblies in close views so rings never slice through a carrier.
  const outer=[]
@@ -89,17 +105,22 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
   dock.hidden=!open;ui.classList.toggle('open',open);el('Open').setAttribute('aria-expanded',open);offset();wake()
  }
  function offset(){
-  const dx=!slim()&&!dock.hidden?163:0
+  const dx=!slim()&&!dock.hidden&&!document.body.classList.contains("folded")?163:0
   camera.setViewOffset(innerWidth,innerHeight,dx,innerWidth<570?16:28,innerWidth,innerHeight)
   return innerWidth-dx*2
  }
+ new MutationObserver(()=>{if(active){offset();wake()}})
+  .observe(document.getElementById('fold'),{attributes:true,attributeFilter:['aria-expanded']})
  function aim(i,close=true){
   shot=i;isolate([2,3,5,6,7,8].includes(i))
   if(close&&slim())panel(false)
-  const [p,w,h,dir]=views[i]
+  const [p,w,h,dir]=angleFor(i)
+  const stern=conf.mode==='C'&&i===7
+  camera.zoom=stern?2.35:1
+  model.outskirts.visible=!stern
   const span=Math.max(w*innerHeight/offset(),h*innerHeight/Math.max(200,innerHeight-(innerWidth<570?292:239)))
   orbit.target.copy(V(p))
-  camera.position.copy(orbit.target).addScaledVector(V(dir).normalize(),span/(2*Math.tan(camera.fov*Math.PI/360)))
+  camera.position.copy(orbit.target).addScaledVector(V(dir).normalize(),span*camera.zoom/(2*Math.tan(camera.fov*Math.PI/360)))
   orbit.update()
   buttons('Views').forEach((b,j)=>b.classList.toggle('on',i===j))
   wake()
@@ -108,8 +129,8 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
   const d=conf.mode==='D',busy=sim.queue.length>0,lock=!!occupied()||moving()
   const allow=!busy&&!moving()&&(!d||conf.spread===1)
   el('Aux').hidden=!d&&conf.mode!=='C'
-  el('Focus').textContent=d?'机械臂特写':'泊位特写'
-  el('Action').textContent=d?(drive.demo?'结束演示':moving()?'运动中':'收放演示'):open?'恢复坞壳':'隐藏坞壳'
+  el('Focus').textContent=d?'机械臂特写':'舰尾正视'
+  el('Action').textContent=d?(drive.demo?'结束演示':moving()?'运动中':'收放演示'):open?'恢复外甲':'隐藏外甲'
   el('Action').disabled=d&&!drive.demo&&lock
   buttons('Modes').forEach((b,i)=>b.classList.toggle('on',conf.mode===modes[i]))
   buttons('Tilt').forEach((b,i)=>{
@@ -118,6 +139,7 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
   })
   el('Arms').hidden=!d
   buttons('Arms').forEach((b,i)=>{b.disabled=lock;b.setAttribute('aria-pressed',i===target&&!moving())})
+  el('Trace').hidden=d;el('Trace').textContent=show[1]?'关闭路线':'登舰路线'
   buttons('Layers').forEach((b,i)=>b.setAttribute('aria-pressed',show[i]))
   el('Lower').disabled=el('Trim').disabled=lock
   el('Ship').disabled=busy
@@ -132,20 +154,20 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
   el('Title').textContent=conf.mode+'　'+designs[conf.mode][0]
   el('DriveInfo').hidden=!['C','D'].includes(conf.mode)
   if(conf.mode==='D')el('DriveInfo').textContent='肘部夹角 '+jointPose(fleet[1]).bend.toFixed(1)+'°　·　臂长 20 ＋ 22 m'
-  if(conf.mode==='C')el('DriveInfo').textContent=open?'坞壳已隐藏，保留锁座与接驳廊':'弧形坞壳　·　中舰 76 m　/　侧舰 66 m'
+  if(conf.mode==='C')el('DriveInfo').textContent=open?'外甲已隐藏，可查看前后承力框和内部通廊':'共用一座母港　·　中央舰低于侧舰 '+(fleet[1].at[1]-fleet[0].at[1])+' m'
   el('Info').textContent=designs[conf.mode][1]
   el('Deg').textContent=fleet[1].degrees.toFixed(moving()?1:0)+'°'
   el('Offset').textContent=conf.trim?(conf.trim<0?'前移 ':'后移 ')+Math.abs(conf.trim)+' m':'居中'
   el('Depth').textContent=conf.lower+' m'
   el('Read').innerHTML=[['三舰宽',width],['舰间',between],['重力环',ring],['哈迪斯',factory],['机库',bay],['脱离',Math.min(...lanes)]].map(([k,v])=>'<span>'+k+'<b>'+v.toFixed(1)+'</b></span>').join('')
-  el('Help').textContent=show[1]?'彩线从龙骨经接驳厅到各舰舱口。路线示意，暂不可步行。':show[0]?'彩框为各舰脱离包围盒，蓝框为环区与机库，橙框为哈迪斯。':'只计算子舰与脱离区包围盒，未计坞壳和臂架。载荷与喷流待核。'
+  el('Help').textContent=show[1]?'彩线从龙骨经接驳厅到各舰舱口。路线示意，暂不可步行。':show[0]?'彩框为各舰脱离包围盒，蓝框为环区与机库，橙框为哈迪斯。':'只计算子舰与脱离区包围盒，未计母港和臂架。载荷与喷流待核。'
   model.update(fleet,conf.mode,sim.pos,open,drive.transfer)
   guides(fleet,conf.mode,sim.pos,show,drive.transfer);controls();wake()
  }
  function reset(){
   sim.reset();drive.reset();target=1;open=false;conf.angle=Math.round(conf.angle/15)*15;refresh()
  }
- buttons('Modes').forEach((b,i)=>b.onclick=()=>{conf.mode=modes[i];reset();if(shot===8)aim(7)})
+ buttons('Modes').forEach((b,i)=>b.onclick=()=>{const before=conf.mode;conf.mode=modes[i];reset();if(shot===8||[before,conf.mode].includes('C'))aim(shot===8?7:shot,false)})
  buttons('Tilt').forEach((b,i)=>b.onclick=()=>{const angle=(i+1)*15
   if(['C','D'].includes(conf.mode))drive.change(1,angle)
   else conf.angle=angle
@@ -154,6 +176,7 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
  buttons('Layers').forEach((b,i)=>b.onclick=()=>{show[i]=!show[i];refresh()})
  buttons('Views').forEach((b,i)=>b.onclick=()=>aim(i))
  for(const k of ['Lower','Trim'])el(k).oninput=e=>{conf[k.toLowerCase()]=+e.target.value;refresh()}
+ el('Trace').onclick=()=>{show[1]=!show[1];refresh()}
  el('Focus').onclick=()=>aim(conf.mode==='C'?7:8)
  el('Action').onclick=()=>{
   if(conf.mode==='D'){
@@ -166,7 +189,7 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
  el('Open').onclick=()=>panel(dock.hidden)
  el('Close').onclick=()=>panel(false)
  el('Back').onclick=()=>frame('shipPlan')
- el('Reset').onclick=()=>{el('Lower').value=el('Trim').value=conf.lower=conf.trim=0;conf.angle=30;reset()}
+ el('Reset').onclick=()=>{el('Lower').value=el('Trim').value=conf.lower=conf.trim=0;conf.angle=30;reset();aim(shot,false)}
  el('Ship').onchange=e=>{chosen=+e.target.value;controls();wake()}
  function run(all){
   sim.start(all?[0,1,2]:[chosen])
@@ -209,13 +232,13 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
   }
   if(sim.queue.length){
    sim.step(dt);model.update(fleet,conf.mode,sim.pos,open,drive.transfer);guides(fleet,conf.mode,sim.pos,show,drive.transfer)
-   if(!sim.queue.length)controls()
+   if(!sim.queue.length){controls();if(shot===7&&!occupied())aim(7,false)}
    wake()
   }
   const phase=moving()?drive.phase:conf.mode==='D'&&conf.spread!==1?conf.spread===0?'远航收拢':'调平检修':sim.state()
-  const text='上置双舷　/　'+fleet[1].degrees.toFixed(0)+'°　/　'+phase
+  const text=(conf.mode==='C'&&shot===7?'舰尾正视　/　':'上置双舷　/　')+fleet[1].degrees.toFixed(0)+'°　/　'+phase
   if(el('Phase').textContent!==text)el('Phase').textContent=text
-  const d=orbit.target.distanceTo(camera.position),clip=views[shot][4]
+  const d=orbit.target.distanceTo(camera.position),clip=angleFor(shot)[4]
   camera.near=clip?Math.max(1,d-clip):1;camera.far=clip?d+clip:6000
   camera.updateProjectionMatrix();camera.updateMatrixWorld();labels()
  }
@@ -227,7 +250,7 @@ export function harbourPlan({root,camera,orbit,wake,frame,items,shade,mounts,ber
   if(!on){
    isolate(false)
    for(const o of masked)o.layers.enable(0)
-   masked.length=0;camera.near=1;camera.far=6000;camera.updateProjectionMatrix();return
+   masked.length=0;camera.zoom=1;camera.near=1;camera.far=6000;camera.updateProjectionMatrix();return
   }
   if(first){
    for(const g of [berth.base,berth.craft,...mounts.slice(2)])g.traverse(o=>{

@@ -4,7 +4,7 @@ import {bays,plant,sequence} from './fleet.js'
 export const designs={
  A:['三叉放射','三组斜撑从中央接驳厅分开，侧舰沿各自腹向脱离。',44,64,74],
  B:['倒三角错层','三艘保持水平，中央低 24 米。可前移中央舰，比较登舰口错位。',38,57,81],
- C:['半包覆式弧形母港','三座弧形坞壳各包覆 192°。背部连通加压廊，腹面敞开供子舰脱离。',51,66,82],
+ C:['半包覆式弧形母港','上拱连接龙骨，两侧泊位向下斜收，共同承托中央舰。中间留空。',62,66,112],
  D:['可变角度机械挂架','每侧两组刚性折臂同步承托。肩轴摆动、肘轴开合，腕轴调整锁座角度。',59,70,78]
 }
 export const vessels=[
@@ -77,7 +77,20 @@ export function jointPose(f){
  const bend=Math.acos((upper**2+fore**2-dist**2)/(2*upper*fore))*180/Math.PI
  return {base,elbow,tip,a,b,bend}
 }
-export const berthSection={inside:18.6,outside:21.6,halfAngle:96}
+// One transverse pressure loop. Starboard is the reflection of port.
+// Distances along the centreline also drive the boarding overlay.
+export const flank=[
+ [0,-28],[18,-28],[26,-28.4],[31,-30.1],[34.4,-33.4],[37,-39],
+ [39.6,-47],[40,-54],[39,-60],[35,-68],[26,-78],[17,-87],[11,-91.5],[6,-93],[0,-93]
+]
+export const shoulder=7
+export function walkway(f,side){
+ const pts=flank.slice(0,f.s?shoulder+1:flank.length)
+ const path=[[316,0,0],...pts.map(([z,y])=>[316,y-f.lower,z*side])]
+ if(!f.s&&f.at[0]!==316)path.push([f.at[0],-93-f.lower,0])
+ if(f.s)path.push(f.point(19))
+ return path
+}
 
 // Drive shoulder/elbow travel and wrist angle separately. A commanded change
 // retracts both passenger sleeves before the bearing moves.

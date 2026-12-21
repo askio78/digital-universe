@@ -3,7 +3,7 @@ import {group,childHull,bayModel,messenger} from './fleetModel.js'
 import {batch,armour} from './hadesModel.js'
 import {bridges} from './fleetPlan.js'
 import {plant,bays,sequence} from './fleet.js'
-import {vessels,upper,fore,jointPose,berthSection} from './harbour.js'
+import {vessels,upper,fore,jointPose,flank,shoulder} from './harbour.js'
 const ink=0x182633,blue=0x354b60,iron=0x657784,silver=0xa2b3ba,ivory=0xd2d6ce,rust=0xd65920,ice=0x7ee5ff,hot=0xff9c38
 const vec=p=>new T.Vector3(...p),axis=new T.Vector3(0,1,0)
 const pivot=(b,x,y,z,r)=>{
@@ -11,20 +11,81 @@ const pivot=(b,x,y,z,r)=>{
   b.put(color,new T.CylinderGeometry(r*ratio,r*ratio,w,24).rotateZ(Math.PI/2),x,y,z)
  }
 }
-// An extruded transverse rib follows the actual curved corridor in the yz plane.
-const rise=z=>-24-17*(z/34)**2
-function arch(b,x,w,dy,h,c,start=-34,end=34){
- const shape=new T.Shape(),n=48
- for(const side of [1,-1])for(let i=0;i<=n;i++){
-  const z=start+(end-start)*(side>0?i:n-i)/n
-  if(side===1&&!i)shape.moveTo(-z,rise(z)+dy+side*h/2)
-  else shape.lineTo(-z,rise(z)+dy+side*h/2)
+// The port is hollow through its axis. The upper and lower legs meet at
+// each shoulder even when all three ships, locks and sleeves are absent.
+export function loopAxis(){
+ return new T.CatmullRomCurve3([...flank,...flank.slice(1,-1).reverse().map(([z,y])=>[-z,y])].map(([z,y])=>new T.Vector3(0,y,z)),true)
+}
+function loopFrame(parent){
+ const g=group(parent),skin=group(g),b=batch(g),p=batch(skin)
+ const line=loopAxis()
+ const ring=Array.from({length:201},(_,i)=>{
+  const pt=line.getPointAt(i/200),t=line.getTangentAt(i/200)
+  return d=>[-pt.z+t.y*d,pt.y+t.z*d]
+ })
+ // Shared curved ribbon for the pressure passage, armour, rails and glazing.
+ function ribbon(builder,c,x,w,start,end,lo,hi){
+  const shape=new T.Shape()
+  for(let i=start;i<=end;i++)shape[i===start?'moveTo':'lineTo'](...ring[i](lo))
+  for(let i=end;i>=start;i--)shape.lineTo(...ring[i](hi))
+  shape.closePath()
+  const geo=new T.ExtrudeGeometry(shape,{depth:w,bevelEnabled:false}).rotateY(Math.PI/2)
+  builder.put(c,geo,x-w/2,0,0)
  }
- shape.closePath()
- b.put(c,new T.ExtrudeGeometry(shape,{depth:w,bevelSize:.1,bevelThickness:.1,bevelSegments:1}).rotateY(Math.PI/2),x-w/2,0,0)
+ for(const start of [0,100]){
+  ribbon(b,blue,316,11,start,start+100,-2.9,2.9)
+  ribbon(b,silver,316,11.3,start,start+100,1.45,2.15)
+  ribbon(b,ice,316,11.4,start,start+100,-.25,.25)
+  for(const k of [-1,1]){
+   const x=316+19*k
+   ribbon(b,iron,x,4.8,start,start+100,-3.3,3.3)
+   ribbon(b,ink,x+2.35*k,.44,start,start+100,-1.38,1.38)
+   ribbon(b,ice,x+2.6*k,.2,start,start+100,-.28,.28)
+   ribbon(p,rust,x,5.1,start,start+100,-3.53,-2.35)
+   ribbon(p,ivory,x,5.1,start,start+100,2.28,3.48)
+   for(let i=start;i<start+100;i+=5){
+    ribbon(p,blue,316+11*k,11.4,i,i+5,-2,2)
+    ribbon(p,(i%25===0?iron:silver),316+10.95*k,10.35,i,i+5,2,2.46)
+    ribbon(p,ink,316+11*k,11.1,i,i+5,-2.1,-2)
+    ribbon(p,silver,x+2.64*k,.24,i,i+1,-1.36,1.36)
+    ribbon(p,hot,x+2.78*k,.18,i,i+1,-.42,.42)
+   }
+  }
+ }
+ // Full-depth cross ties join the front and aft hoops to the walkway.
+ for(const s of [-1,1])for(const i of [2,5,shoulder,10,12]){
+  const [z,y]=flank[i],r=i===shoulder?4.1:2.6
+  b.put(blue,new T.CylinderGeometry(r,r,43.5,16).rotateZ(Math.PI/2),316,y,s*z)
+  for(const k of [-1,1])pivot(b,316+k*20.1,y,s*z,r)
+ }
+ b.slab(iron,316,-28,0,49,7.8,16,3.5)
+ b.slab(ink,316,-28,0,49.5,3.3,16.3,3)
+ for(const k of [-1,1])for(let j=-3;j<=3;j++)b.box(ice,316+24.83*k,-28,j*1.47,.21,1.14,1.05)
+ // The centre dock travels fore/aft on rails carried by the bottom bridge.
+ b.slab(blue,316,-93,0,59,6.4,16,3)
+ for(const s of [-1,1]){
+  b.slab(iron,316,-93,s*4.8,96,4,3.3,1)
+  b.box(rust,316,-93,s*6.48,92,.9,.16)
+  b.box(ice,316,-95.06,s*4.8,85,.16,.5)
+ }
+ b.finish();p.finish()
+ return {g,skin}
 }
 function station(parent,mode){
  const g=group(parent),b=batch(g)
+ if(mode==='C'){
+  const frame=loopFrame(g)
+  // Sliding neck below the keel. No support crosses the open centre.
+  b.slab(iron,316,-15,0,31,12,14,2.5)
+  b.slab(blue,316,-17,0,32,3,15,2)
+  for(const s of [-1,1])b.box(hot,316+s*16.1,-17,0,.3,.5,10)
+  const stays=[-1,0,1].map(k=>telescopic(g,k===0))
+  g.userData.sync=(lower,open)=>{
+   frame.g.position.y=-lower;frame.skin.visible=!open
+   stays.forEach((set,i)=>set([316+12*(i-1),-18,0],[316+17*(i-1),-28-lower,0]))
+  }
+  b.finish();return g
+ }
  // The lift core, axial concourse and its fore/aft sliding berth.
  b.slab(blue,316,-17,0,17,15,14,2)
  for(const x of [294,338])for(const s of [-1,1]){
@@ -55,24 +116,6 @@ function station(parent,mode){
  }
  for(const x of [294,338,316]){
   const main=x===316
-  if(mode==='C'){
-   arch(b,x,main?10:6,0,main?7:6,main?blue:iron)
-   arch(b,x,main?10.4:6.4,-2.9,1.25,rust)
-   arch(b,x,main?10.5:6.5,2.8,1.45,ivory)
-   arch(b,x,main?10.6:6.6,0,main?2.8:2,ink)
-   for(let i=-8;i<8;i++){
-    const a=i*4.2
-    arch(b,x,main?10.85:6.88,0,main?1.38:.46,main?ice:hot,a+.42,a+3.8)
-   }
-   for(const s of [-1,1]){
-    if(main)for(const k of [17,32]){
-     b.slab(iron,316,rise(k),k*s,50,3,4,.75)
-     b.box(ice,316,rise(k)-1.6,k*s,41,.26,.7)
-    }
-    pivot(b,x,-41,34*s,main?3.8:3.5)
-   }
-   continue
-  }
   for(const s of [-1,1]){
    const [z,y]=anchors[mode]
    if(mode==='D'&&!main){
@@ -93,7 +136,7 @@ function station(parent,mode){
  b.finish()
  return g
 }
-const anchors={A:[16,-31],B:[38,-36],C:[34,-41],D:[21,-36]}
+const anchors={A:[16,-31],B:[38,-36],C:flank[shoulder],D:[21,-36]}
 function telescopic(p,main){
  const g=group(p),b=batch(g),w=main?4.8:3.4
  b.box(main?blue:iron,0,.5,0,w,.99,w)
@@ -133,55 +176,6 @@ function ship(parent,[,l,s,color]){
  for(let j=0;j<7;j++)b.box(j===0?color:iron,-14+j*3.6,-7.6,0,2.6,.25,3.3)
  b.finish()
 }
-// A dock is fixed to its cradle, not the visiting ship. The sweep starts
-// above the dorsal lock and extends six degrees below the beam on both sides.
-function halfDock(carrier,length){
- const shell=group(carrier),b=batch(shell),L=length>115?38:33
- const {inside:r,outside:R,halfAngle:edge}=berthSection
- const rad=Math.PI/180
- function band(c,x,w,a,z,ri,ro){
-  const shape=new T.Shape()
-  shape.absarc(0,0,ro,(a+90)*rad,(z+90)*rad,false)
-  shape.absarc(0,0,ri,(z+90)*rad,(a+90)*rad,true)
-  shape.closePath()
-  const geo=new T.ExtrudeGeometry(shape,{depth:w,bevelEnabled:false,curveSegments:Math.max(3,Math.ceil((z-a)/7))})
-  b.put(c,geo.rotateY(Math.PI/2),x-w*.5,0,0)
- }
- band(blue,0,L*2,-edge,edge,r,r+1.25)
- for(const s of [-1,1]){
-  // Paired transverse frames carry the gallery and two service rails.
-  const strip=(c,x,w,a,z,u,v)=>band(c,x,w,s<0?-z:a,s<0?-a:z,u,v)
-  for(const x of [-L,-L*.52,0,L*.52,L]){
-   strip(iron,x,1.8,0,edge,r,R)
-   strip(ink,x,1.97,5,95,r+.36,R-.37)
-   strip(x===0?hot:ice,x,2.08,9,91,r+1,r+1.26)
-  }
-  for(let i=0;i<4;i++){
-   const x=(i-1.5)*L*.5,w=L*.5-2
-   strip(silver,x,w,2,37,r+1.23,R-.7)
-   strip(i===0||i===3?ivory:silver,x,w,38,69,r+1.24,R-.48)
-   strip(iron,x,w,70,edge-2,r+1.24,R-.5)
-   strip(ink,x,w,73,84,R-.49,R-.28)
-   for(let j=-2;j<=2;j++)strip(ice,x+j*w/5,w*.145,76,80,R-.27,R-.18)
-   strip(rust,x,w,58,64,R-.48,R-.27)
-   // A recessed light line and longitudinal tracks along the inside face.
-   strip(ink,x,w,28,43,r-.18,r+.02)
-   strip(ice,x,w*.75,32,34,r-.23,r-.17)
-  }
-  for(const k of [-1,1]){
-   strip(ivory,k*(L+1.15),.92,3,edge,r,R)
-   strip(rust,k*(L+1.67),.21,4,edge,r+.58,R-.57)
-   strip(hot,k*(L+1.81),.11,84,edge,r+.66,R-.62)
-  }
-  b.slab(ink,0,-1,s*20,L*2+2,2.85,3.35,.78)
-  b.box(rust,0,-2.45,s*20,L*2,.35,2.15)
-  for(const x of [-.84,-.57,-.28,0,.28,.57,.84])b.box(ice,x*L,-2.68,s*20,4,.18,.44)
-  for(const x of [-.54,.54])b.slab(iron,L*x,-1.7,s*20,6.2,2.8,4,1)
- }
- b.finish()
- return shell
-}
-
 // X-axis gearboxes sit on the two planes of the front and rear load rails.
 // Each rigid link rotates around its own input shaft and keeps its length.
 function rotaryRack(parent,f){
@@ -251,14 +245,10 @@ function rotaryRack(parent,f){
 function cradle(parent,v){
  const carrier=group(parent),shell=group(carrier),crown=group(carrier)
  ship(shell,v)
- const cover=halfDock(carrier,v[1]),rack=v[2]?rotaryRack(parent,v):null
- const saddle=group(parent),braces=[]
- if(!v[2])for(const s of [-1,1])for(const k of [-1,1]){
-  const start=[316+k*22,rise(28),28*s],set=telescopic(saddle,true)
-  braces.push(m=>set(start,[m.at[0]+k*22,m.at[1]+16,12*s]))
- }
- const standard=group(parent)
- const arms=[-1,0,1].map(k=>telescopic(k?standard:parent,!k))
+ const rack=v[2]?rotaryRack(parent,v):null
+ const struts=group(parent)
+ const standard=group(struts)
+ const arms=[-1,0,1].map(k=>telescopic(k?standard:struts,!k))
  const stage=group(carrier),b=batch(stage)
  const d=v[1]*.17
  b.slab(ink,0,18.5,0,d*2+8,3,7,1.5)
@@ -279,18 +269,17 @@ function cradle(parent,v){
   q.box(ice,d*k,-7.8,0,5.3,.34,7.9)
  }
  b.finish();q.finish()
- return (m,mode,pos,open,transfer)=>{
+ return (m,mode,pos,transfer)=>{
   const {s,point,roll,at}=m
   const geared=mode==='D'&&s
-  saddle.visible=cover.visible=mode==='C'&&!open
-  if(saddle.visible)for(const brace of braces)brace(m)
+  struts.visible=mode!=='C'||!!s
   standard.visible=!geared
   if(rack)rack(m,geared)
   carrier.position.set(...at);carrier.rotation.x=roll
   const [z,y]=anchors[mode],top=point(19)
   arms.forEach((set,j)=>{
    const k=j-1
-   set(s?[316+22*k,y,z*s]:[316+21*k,-26,0],[at[0]+k*d,top[1],top[2]])
+   set(s?[316+(mode==="C"?19:22)*k,mode==="C"?y-m.lower:y,z*s]:[316+21*k,-26,0],[at[0]+k*d,top[1],top[2]])
   })
   const {drop,sleeve:reach,lock}=sequence(pos)
   shell.position.y=-drop;sleeve.scale.y=.05+.95*reach*(s?transfer:1);crown.scale.y=.22+.78*lock
@@ -299,10 +288,11 @@ function cradle(parent,v){
 export function harbourModel(root,craft){
  const world=group(root),ports={},fill=new T.DirectionalLight(0xe4efff,1.64)
  fill.position.set(24,-90,20);world.add(fill)
- const industrial=group(world);armour(industrial);industrial.position.set(...plant('B').slice(0,3))
- bridges(world,'B',0)
+ const outskirts=group(world)
+ const industrial=group(outskirts);armour(industrial);industrial.position.set(...plant('B').slice(0,3))
+ bridges(outskirts,'B',0)
  const ex=messenger(craft)
- for(const bay of bays('B',24))bayModel(world,bay,ex)
+ for(const bay of bays('B',24))bayModel(outskirts,bay,ex)
  const units=vessels.map(v=>cradle(world,v))
  function update(plan,mode,pos,open=false,transfer=1){
   if(!ports[mode]){
@@ -310,7 +300,8 @@ export function harbourModel(root,craft){
    world.traverse(o=>o.layers.set(12))
   }
   for(const [key,g] of Object.entries(ports))g.visible=key===mode
-  plan.forEach((m,i)=>units[i](m,mode,pos[i],open,transfer))
+  ports[mode].userData.sync?.(plan[0].lower,open)
+  plan.forEach((m,i)=>units[i](m,mode,pos[i],transfer))
  }
- return {world,update}
+ return {world,update,outskirts}
 }

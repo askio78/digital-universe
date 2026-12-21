@@ -1233,7 +1233,7 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 const updateHud=hud({repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
-if(['#harbour','#harbourA','#harbourB','#harbourC','#harbourD','#harbourEnd','#harbourGate','#harbourShell','#harbourDrive'].includes(location.hash))frame('harbour')
+if(['#harbour','#harbourA','#harbourB','#harbourC','#harbourD','#harbourEnd','#harbourGate','#harbourShell','#harbourDrive','#harbourLoop','#harbourPath'].includes(location.hash))frame('harbour')
 if(['#fleet','#fleetA','#fleetB','#fleetC','#fleetBay','#fleetKeel'].includes(location.hash)||/^#fleet[ABC][1-7]$/.test(location.hash))frame('fleet')
 if(['#hades','#hadesA','#hadesB','#hadesC','#hadesDeck'].includes(location.hash))frame('hades')
 if(location.hash==='#poseidon'||location.hash==='#poseidonPilot')frame('poseidon')

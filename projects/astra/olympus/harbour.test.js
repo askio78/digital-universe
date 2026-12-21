@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {defaults,designs,layoutOf,checkSpace,drill,rackDrive,jointPose,upper,fore,berthSection} from './harbour.js'
-import {harbourModel} from './harbourModel.js'
+import {defaults,designs,layoutOf,checkSpace,drill,rackDrive,jointPose,upper,fore,walkway,flank,shoulder} from './harbour.js'
+import {harbourModel,loopAxis} from './harbourModel.js'
 import {sequence} from './fleet.js'
 
 const initial=defaults(),base=layoutOf(initial),near=(a,b)=>assert.ok(Math.abs(a-b)<1e-5)
@@ -9,8 +9,8 @@ assert.deepEqual(base.map(f=>f.length),[120,105,110])
 assert.equal(initial.mode,'C')
 assert.deepEqual(base.map(f=>f.degrees),[0,30,30])
 const c=checkSpace(base)
-near(c.width,135.980762)
-near(c.between,19.009619)
+near(c.width,157.980762)
+near(c.between,38.160278)
 near(c.ring,31)
 near(c.plant,15.571797)
 globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})}
@@ -70,12 +70,30 @@ assert.deepEqual(sim.pos,[0,0,0])
 assert.equal(sim.queue.length,0)
 console.log(cases,'挂载组合、D 运动采样、三舰顺序释放与回接通过')
 
-// Release through the open throat. The 30 x 16 m rectangular envelope fits
-// inside the liner and moves away from the arch. Allow for inset light strips.
-const {inside,halfAngle}=berthSection
-assert.ok(halfAngle>=90)
-assert.ok(inside-.24>Math.hypot(15,8))
-assert.ok(inside*Math.sin(halfAngle*Math.PI/180)>15)
+// A continuous fixed loop carries the three docks. Sample the side ship's
+// whole departure path in local axes, reserving 4.2 m for the largest frame.
+const curve=loopAxis(),pts=curve.getSpacedPoints(900)
+assert.ok(pts[0].distanceTo(pts.at(-1))<.00001)
+for(const p of pts){
+ assert.ok(Math.hypot(p.y+60,p.z)>28)
+ assert.ok(Math.hypot(Math.max(0,-36-p.y),Math.max(0,44-Math.abs(p.z)))>6.2)
+}
+for(let angle=15;angle<=60;angle++){
+ const [mid,...sides]=layoutOf({...initial,angle,trim:24,lower:14})
+ for(const f of sides){
+  for(const p of pts){
+   const y=p.y-f.lower-f.at[1],z=p.z-f.at[2]
+   const up=y*Math.cos(f.roll)+z*Math.sin(f.roll)
+   const across=z*Math.cos(f.roll)-y*Math.sin(f.roll)
+   assert.ok(Math.hypot(Math.max(0,Math.abs(across)-15),Math.max(0,up-8))>6.2)
+  }
+  const route=walkway(mid,f.s)
+  assert.deepEqual(route.slice(0,shoulder+2),walkway(f,f.s).slice(0,-1))
+  assert.deepEqual(route.at(-1),mid.point(19))
+  assert.equal(route.length,flank.length+2)
+  assert.ok(route.filter(a=>a[1]<-52&&a[1]>-96).every(a=>a[2]*f.s>0))
+ }
+}
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
 let sampleCount=0
 for(const angle of [15,30,45,60])for(const lower of [0,7,14]){
