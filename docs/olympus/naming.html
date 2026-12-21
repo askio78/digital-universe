@@ -19,10 +19,10 @@ h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line)
 @media(max-width:650px){article{grid-template-columns:1fr auto;padding:14px 0;gap:5px}.cols{display:none}article span{grid-column:1/-1;grid-row:2}nav{gap:5px}button{padding:6px 9px}aside{padding:10px 12px}}
 @media print{body{color-scheme:light;background:white}*{color:#142637!important;background:none!important}nav,.bar,footer{display:none}article{break-inside:avoid;padding:7px}article[hidden]{display:grid!important}}
 </style>
-<header><code>OLYMPUS-01　/　1.65</code><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html?rev=165">全舰建造计划 ↗</a></header>
+<header><code>OLYMPUS-01　/　1.66</code><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html?rev=166">全舰建造计划 ↗</a></header>
 <main>
 <h1>全舰命名册</h1>
-<p>奥林匹斯级深空潜航母舰　·　V0.31.0 工程基线</p>
+<p>奥林匹斯级深空潜航母舰　·　V0.32.0 工程基线</p>
 <aside><b>一个名称对应一项职责。</b>　系统名说明谁负责，设施名说明在哪里处理，设备编号指向具体对象。这里同时收录已定名和储备项目，右侧标注建设进度。</aside>
 <div class="bar"><input type="search" id="query" aria-label="检索全舰命名册" placeholder="输入雅典娜、ATHENA、H01 或职责" autocomplete="off"><button id="clear">重置</button><output id="count" aria-live="polite"></output></div>
 <nav aria-label="名称类别">
@@ -38,8 +38,8 @@ h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line)
 <article data-type="system"><b>赫尔墨斯<code>HERMES</code></b><span>导航与远航规划。计算航段、补给点和航程余量。通信另留 IRIS。</span><em>已定名 · 待建</em></article>
 <article data-type="system"><b>阿斯克勒庇俄斯<code>ASCLEPIUS</code></b><span>医疗与长期健康，跟踪医疗物资消耗和补充周期。</span><em>已定名 · 待建</em></article>
 <article data-type="system"><b>波塞冬<code>POSEIDON</code></b><span>全舰流体输送。管理分管、泵阀与旋转接口。水质需求归盖亚，冷却需求归普罗米修斯。</span><i>三维规划已发布</i></article>
-<article data-type="system" data-alias="HAD-01 HAD-02 HAD-03 HAD-04 HAD-05"><b>哈迪斯<code>HADES</code></b><span>废弃物接收、分类、再处理与终端处置。可用材料回库，最终残余物交塔尔塔罗斯封存。</span><em>概念设计</em></article>
-<article data-type="site" data-alias="HADES HAD-05"><b>塔尔塔罗斯<code>TARTARUS</code></b><span>哈迪斯下属终端封存设施。建议区号 HAD-05。位置、容量和隔离边界待规划。</span><em>概念设计</em></article>
+<article data-type="system" data-alias="X02 HAD-01 HAD-02 HAD-03 HAD-04 HAD-05"><b>哈迪斯<code>HADES</code></b><span>废弃物接收、分类、再处理与终端处置。可用材料回库，最终残余物交塔尔塔罗斯封存。</span><em>三维规划</em></article>
+<article data-type="site" data-alias="HADES HAD-05"><b>塔尔塔罗斯<code>TARTARUS</code></b><span>哈迪斯下属终端封存设施。建议区号 HAD-05。可预览 12 与 24 位阵列，位置与容量未定。</span><em>三维规划</em></article>
 <article data-type="site" data-alias="HEPHA"><b>赫菲斯托斯工坊<code>HEPHAESTUS FORGE</code></b><span>创作者使用的总装、改装与资产复用平台。简称 HEPHA，界面始终保留「工坊」后缀。</span><i>已上线</i></article>
 <article data-type="unit"><b>星渊号<code>ASTRA-07</code></b><span>技术验证原型舰。保留原始舰名和舷号。</span><i>原型舰</i></article>
 <article data-type="unit"><b>奥林匹斯号<code>OLYMPUS-01</code></b><span>奥林匹斯级深空潜航母舰。全舰名称和编号用于跨舰识别。</span><i>在建</i></article>
@@ -55,13 +55,13 @@ h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line)
 <p id="empty" hidden>没有匹配条目，可重置后按职责或编号查找。</p>
 <section>
 <h2>编号如何使用</h2>
-<p>舱室沿用 M02、D01、R02，线路沿用 B1、K01。跨专业引用时写全所属对象，例如「船坞 / H01 卷扬机组」与「工蚁 MYR-01 / H01 三指手」。保留模型节点、历史编号和存档键。</p>
+<p>大型挂载暂拟 X01 船坞、X02 哈迪斯。舱室沿用 M02、D01、R02，线路沿用 B1、K01。跨专业引用时写全所属对象，例如「船坞 / H01 卷扬机组」与「工蚁 MYR-01 / H01 三指手」。保留模型节点、历史编号和存档键。</p>
 <p><b>哈迪斯分区提案</b>　HAD-01 接收分类　·　HAD-02 有机处理　·　HAD-03 工业拆解　·　HAD-04 隔离　·　HAD-05 塔尔塔罗斯。封存位可写作 <code>HAD-05/A01</code>。这些位置尚未施工。</p>
 <h2>沿一批浓液看分工</h2>
 <p>以拟建的 M02 至 D01 为例，盖亚记录水量损耗，波塞冬输送可泵送浓液，哈迪斯接收并分离可回收物，塔尔塔罗斯仅封存最终残余物。现阶段 B1 可把密封箱送到 D01 暂存，管输和终端处置尚未接通。</p>
 </section>
 </main>
-<footer><span>档案版 1.65　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/f8ffdfd4dd17ef0bd75cc482a80a92c1be971c8a/docs/olympus/README.md#L32-L46">原始职责表 ↗</a></footer>
+<footer><span>档案版 1.66　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/f8ffdfd4dd17ef0bd75cc482a80a92c1be971c8a/docs/olympus/README.md#L32-L46">原始职责表 ↗</a></footer>
 <script>
 const query=document.querySelector('#query'),tabs=[...document.querySelectorAll('nav button')],rows=[...document.querySelectorAll('article')]
 let type='all'

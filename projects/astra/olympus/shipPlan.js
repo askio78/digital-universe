@@ -1,3 +1,4 @@
+import {hadesPlan} from './hadesPlan.js'
 import * as T from 'three'
 import {pipePlan} from './pipePlan.js'
 import {returnPlan} from './returnPlan.js'
@@ -77,9 +78,9 @@ export function layout(){
 }
 const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
-export function shipPlan(scene,camera,orbit,rings,wake,frame){
+export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
- let study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ let hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
  root.visible=false;scene.add(root)
  const views=[
   ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
@@ -101,7 +102,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
    const g=new T.Group();g.position.x=hub;root.add(g);rotors[hub]=g
   }
   // Reduce the exterior brightness without changing ship materials or exports.
-  const shade=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
+  shade=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
    vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
@@ -120,7 +121,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
     edge=new T.LineSegments(new T.EdgesGeometry(geo),mat)
     edge.computeLineDistances();edge.renderOrder=92;body.add(edge)
    }
-   items.push({id,body,edge,k,planned})
+   items.push({id,body,edge,k,planned,box,hub})
   }
   root.traverse(o=>o.layers.set(12))
   for(const [i,[name,k,pos,up,span,hub,planned]] of views.entries()){
@@ -200,8 +201,9 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   const api={root,rotors,items,camera,orbit,wake,frame}
   if(mode==='returnPlan'&&!study)study=returnPlan(api)
   if(mode==='poseidon'&&!pipes)pipes=pipePlan(api)
-  detail=mode==='returnPlan'?study:mode==='poseidon'?pipes:null
-  for(const plan of [study,pipes])if(plan&&plan!==detail)plan.toggle(false)
+  if(mode==='hades'&&!hades)hades=hadesPlan({...api,shade,mounts})
+  detail=mode==='hades'?hades:mode==='returnPlan'?study:mode==='poseidon'?pipes:null
+  for(const plan of [study,pipes,hades])if(plan&&plan!==detail)plan.toggle(false)
   if(detail){detail.toggle(true);return}
   if(on){local=-1;refresh()}
   else camera.layers.set(0)

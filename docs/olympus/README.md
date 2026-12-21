@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.65　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.66　·　工程基线 ASTRA-07 V2.0
 
-[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +20,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.31.0 已完成波塞冬全舰管网三维规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.32.0 已完成哈迪斯挂载三维比选与波塞冬全舰管网规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -31,7 +31,7 @@
 
 ## 神话命名与七项技术目标
 
-先查[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html)再分配名称。下表保留立项时的七项职责。新增的 POSEIDON（波塞冬）负责流体输送，HADES（哈迪斯）负责废弃物管理。TARTARUS（塔尔塔罗斯）是哈迪斯下属的终端封存设施。后两者仍为概念设计。
+先查[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html)再分配名称。下表保留立项时的七项职责。新增的 POSEIDON（波塞冬）负责流体输送，HADES（哈迪斯）负责废弃物管理。TARTARUS（塔尔塔罗斯）是哈迪斯下属的终端封存设施。后两者已进入三维规划，挂载位置未定。
 
 跨专业引用设备必须写明所属对象。例如，船坞 H01 指卷扬机组，工蚁 H01 指三指手。哈迪斯分区暂拟 HAD-01 至 HAD-05。保留既有模型节点和存档编号。
 
@@ -62,6 +62,23 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.32.0 哈迪斯 · 大型扩展模块挂载比选
+
+[三维比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [三层甲板](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hadesDeck) · [同角度对照图](../../assets/olympus/hades.jpg)
+
+总装 → 规划 → 哈迪斯比选，也可从全舰规划进入。B 为起始视图，未选定施工位置。拖动旋转，滚轮缩放。在同角比选、全舰、俯视、仰视和轴向视图中切换 A / B / C 时保留相机。外壳与分层视图随位置移动，轴向视图仅截取中段 94 m。F2 收放界面，Esc 关面板。
+
+| 方案 | 规划中心 X / Y / Z（m） | D01 至 X02 浓液支管 | 默认配装最近净距 | 取舍 |
+| --- | --- | --- | --- | --- |
+| [A 船坞下叠](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hadesA) | 316 / −30 / +44 | 43.9 m | 4.5 m | 同舷交接。重载向船坞侧集中，需复核坞底维护。 |
+| [B 对舷错层](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hadesB) | 316 / −16 / −60 | 60.1 m | 6.0 m | 压低顶面避让 O2。两舷分开扩展，跨轴支管较长，需复核支架。 |
+| [C 舰腹中挂](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hadesC) | 324 / −30 / 0 | 23.9 m | 3.0 m | 横向居中，向舰尾错开 8 m 避开前下挂件。 |
+
+- 主体名义包络长 40、宽 36、高 22 米。上层 HAD-01 接收分类，中层 HAD-02 有机处理、HAD-03 工业拆解、HAD-04 隔离，下层 HAD-05 塔尔塔罗斯。扩容向下延伸 7 米，由 12 位增至 24 位。分层视图拉开层距，封存详情并列展示两排阵列。
+- 人员、工蚁物流、波塞冬分别显示候选支路。粉色实线引用 B1 与 K01，橙色虚线从 M02 试验段经过 D01 接入 X02。支管长度只计 D01 预留入口到哈迪斯接收接口的折线。
+- 净距用主体与扩容阵列的轴对齐包围盒，对照已建固定空间、船坞和当前 K1 挂件。另查双环回转预留区与信使号直线起降段。2 米检修层为规划留量。横向质量矩按中心增载 1 吨估算，未计算整舰重心。连接件、转弯、检修动作、密封和受力仍需工程复核。
+- 规划模型独立于运行场景和 GLB 导出。未改库存、行走、小地图或已建剖视。确定位置后再建造实体接收区、隔离设施和通行接口。
 
 ### V0.31.0 波塞冬 · 全舰管网三维规划
 
