@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥林匹斯号 · 全舰命名册</title>
+<style>
+:root{color-scheme:dark;--ink:#e8f4fc;--ice:#87e5f3;--dim:#adbfce;--orange:#ffb577;--line:#2b4257}
+*{box-sizing:border-box}body{margin:auto;max-width:1120px;padding:0 4% 30px;background:radial-gradient(ellipse at 76% 0,#113248 0,transparent 46%),#081522;color:var(--ink);font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,footer{padding:20px 0;color:var(--dim);font-size:14px}header{border-bottom:1px solid var(--line)}
+a,small,code{color:var(--ice)}a{text-underline-offset:5px}code,small{font:600 13px/1.6 monospace;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.22;margin:38px 0 12px;letter-spacing:.06em}p{margin:8px 0 16px;color:var(--dim)}
+aside{border-left:3px solid var(--orange);background:#162d3d;padding:14px 18px;margin:22px 0}aside b,em{font-style:normal;color:var(--orange)}
+input,button{font:inherit;font-size:14px;padding:9px 14px;border:1px solid #405971;border-radius:7px;background:#0c1f30;color:var(--ink)}input{flex:1;min-width:150px}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:var(--ice);color:#0b2233}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 18px}output{min-width:4em;text-align:right;color:var(--ice);font-size:14px}
+article,.cols{display:grid;grid-template-columns:31% 1fr 18%;gap:14px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:center}article:hover{background:#102638}
+.cols{font-size:13px;background:#193348;color:#bde9f3;padding-block:9px}article code{display:block;overflow-wrap:anywhere}article span{font-size:15px;color:#c3d5e2}i,em{font-size:13px;font-style:normal;text-align:right}i{color:#8de0bf}
+h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line);padding-bottom:12px}
+[hidden]{display:none!important}
+@media(max-width:650px){article{grid-template-columns:1fr auto;padding:14px 0;gap:5px}.cols{display:none}article span{grid-column:1/-1;grid-row:2}nav{gap:5px}button{padding:6px 9px}aside{padding:10px 12px}}
+@media print{body{color-scheme:light;background:white}*{color:#142637!important;background:none!important}nav,.bar,footer{display:none}article{break-inside:avoid;padding:7px}article[hidden]{display:grid!important}}
+</style>
+<header><code>OLYMPUS-01　/　1.65</code><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html?rev=165">全舰建造计划 ↗</a></header>
+<main>
+<h1>全舰命名册</h1>
+<p>奥林匹斯级深空潜航母舰　·　V0.31.0 工程基线</p>
+<aside><b>一个名称对应一项职责。</b>　系统名说明谁负责，设施名说明在哪里处理，设备编号指向具体对象。这里同时收录已定名和储备项目，右侧标注建设进度。</aside>
+<div class="bar"><input type="search" id="query" aria-label="检索全舰命名册" placeholder="输入雅典娜、ATHENA、H01 或职责" autocomplete="off"><button id="clear">重置</button><output id="count" aria-live="polite"></output></div>
+<nav aria-label="名称类别">
+<button data-type="all" aria-pressed="true">全部</button><button data-type="system">舰载系统</button><button data-type="site">设施与工坊</button><button data-type="unit">舰艇与设备</button><button data-type="reserve">储备与候选</button>
+</nav>
+<div class="cols"><b>中文名 / 代号</b><b>职责与边界</b><b style="text-align:right">状态</b></div>
+<div id="records">
+<article data-type="system"><b>普罗米修斯<code>PROMETHEUS</code></b><span>能源、燃料与热控。动力间已有冷却回路切换，发电和负载预算待建。</span><i>热控试验</i></article>
+<article data-type="system"><b>盖亚<code>GAIA</code></b><span>管理空气、水、食物与生态循环，负责用水需求、回用和净损耗。农业归入生态循环。</span><i>三舱用水试验</i></article>
+<article data-type="system"><b>赫菲斯托斯<code>HEPHAESTUS</code></b><span>舰内制造与维修。接收故障诊断、制作备件、执行更换和复检。</span><i>已有维修巡检</i></article>
+<article data-type="system" data-alias="德墨忒尔"><b>得墨忒耳<code>DEMETER</code></b><span>资源采集与提炼。追踪从采样到入库的产出与损耗。异译「德墨忒尔」只用于检索。</span><i>水冰批次追踪</i></article>
+<article data-type="system" id="athena"><b>雅典娜<code>ATHENA</code></b><span>舰载智能与诊断。记录异常、证据和处置建议。首项计划是追溯供电异常，维修由赫菲斯托斯负责。</span><em>已定名 · 待建</em></article>
+<article data-type="system"><b>赫尔墨斯<code>HERMES</code></b><span>导航与远航规划。计算航段、补给点和航程余量。通信另留 IRIS。</span><em>已定名 · 待建</em></article>
+<article data-type="system"><b>阿斯克勒庇俄斯<code>ASCLEPIUS</code></b><span>医疗与长期健康，跟踪医疗物资消耗和补充周期。</span><em>已定名 · 待建</em></article>
+<article data-type="system"><b>波塞冬<code>POSEIDON</code></b><span>全舰流体输送。管理分管、泵阀与旋转接口。水质需求归盖亚，冷却需求归普罗米修斯。</span><i>三维规划已发布</i></article>
+<article data-type="system" data-alias="HAD-01 HAD-02 HAD-03 HAD-04 HAD-05"><b>哈迪斯<code>HADES</code></b><span>废弃物接收、分类、再处理与终端处置。可用材料回库，最终残余物交塔尔塔罗斯封存。</span><em>概念设计</em></article>
+<article data-type="site" data-alias="HADES HAD-05"><b>塔尔塔罗斯<code>TARTARUS</code></b><span>哈迪斯下属终端封存设施。建议区号 HAD-05。位置、容量和隔离边界待规划。</span><em>概念设计</em></article>
+<article data-type="site" data-alias="HEPHA"><b>赫菲斯托斯工坊<code>HEPHAESTUS FORGE</code></b><span>创作者使用的总装、改装与资产复用平台。简称 HEPHA，界面始终保留「工坊」后缀。</span><i>已上线</i></article>
+<article data-type="unit"><b>星渊号<code>ASTRA-07</code></b><span>技术验证原型舰。保留原始舰名和舷号。</span><i>原型舰</i></article>
+<article data-type="unit"><b>奥林匹斯号<code>OLYMPUS-01</code></b><span>奥林匹斯级深空潜航母舰。全舰名称和编号用于跨舰识别。</span><i>在建</i></article>
+<article data-type="unit"><b>信使号<code>EX-01</code></b><span>舰载探索艇，承担外出采集、返航与卸货任务。</span><i>可操作</i></article>
+<article data-type="unit" data-alias="MYRMIDON"><b>工蚁<code>MYR-01</code></b><span>机器人型号。W01 至 W06 区分作业岗位，H01 三指手、H02 重载夹具属于末端工具。</span><i>已有作业演练</i></article>
+<article data-type="unit"><b>船坞设备位<code>H01 / H02</code></b><span>船坞 H01 为卷扬机组，船坞 H02 为重装预留位。调度或检索时须带上「船坞」。</span><i>静态模型 / 预留</i></article>
+<article data-type="reserve"><b>伊里斯<code>IRIS</code></b><span>通信系统。赫尔墨斯只负责导航和远航规划。</span><em>储备</em></article>
+<article data-type="reserve"><b>阿波罗<code>APOLLO</code></b><span>恒星能源采集，拟作为普罗米修斯的能源来源之一。</span><em>储备</em></article>
+<article data-type="reserve"><b>阿特拉斯<code>ATLAS</code></b><span>舰体结构管理。</span><em>储备</em></article>
+<article data-type="reserve"><b>谟涅摩叙涅<code>MNEMOSYNE</code></b><span>资产档案与历史记录。</span><em>储备</em></article>
+<article data-type="reserve"><b>宙斯<code>ZEUS</code></b><span>舰桥指挥与授权候选。权限边界尚未确定，暂不占用正式系统名额。</span><em>候选</em></article>
+</div>
+<p id="empty" hidden>没有匹配条目，可重置后按职责或编号查找。</p>
+<section>
+<h2>编号如何使用</h2>
+<p>舱室沿用 M02、D01、R02，线路沿用 B1、K01。跨专业引用时写全所属对象，例如「船坞 / H01 卷扬机组」与「工蚁 MYR-01 / H01 三指手」。保留模型节点、历史编号和存档键。</p>
+<p><b>哈迪斯分区提案</b>　HAD-01 接收分类　·　HAD-02 有机处理　·　HAD-03 工业拆解　·　HAD-04 隔离　·　HAD-05 塔尔塔罗斯。封存位可写作 <code>HAD-05/A01</code>。这些位置尚未施工。</p>
+<h2>沿一批浓液看分工</h2>
+<p>以拟建的 M02 至 D01 为例，盖亚记录水量损耗，波塞冬输送可泵送浓液，哈迪斯接收并分离可回收物，塔尔塔罗斯仅封存最终残余物。现阶段 B1 可把密封箱送到 D01 暂存，管输和终端处置尚未接通。</p>
+</section>
+</main>
+<footer><span>档案版 1.65　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/f8ffdfd4dd17ef0bd75cc482a80a92c1be971c8a/docs/olympus/README.md#L32-L46">原始职责表 ↗</a></footer>
+<script>
+const query=document.querySelector('#query'),tabs=[...document.querySelectorAll('nav button')],rows=[...document.querySelectorAll('article')]
+let type='all'
+function filter(){
+ const normalize=t=>t.toLowerCase().replace(/[\s·/\-]/g,'')
+ const words=query.value.trim().split(/\s+/).map(normalize)
+ let total=0
+ for(const row of rows){
+  const text=normalize(row.textContent+(row.dataset.alias||''))
+  row.hidden=!(type==='all'||type===row.dataset.type)||!words.every(w=>text.includes(w))
+  if(!row.hidden)total++
+ }
+ for(const tab of tabs)tab.setAttribute('aria-pressed',tab.dataset.type===type)
+ document.querySelector('#count').textContent=total+' 条'
+ document.querySelector('#empty').hidden=total>0
+}
+query.oninput=filter
+for(const tab of tabs)tab.onclick=()=>{type=tab.dataset.type;filter()}
+document.querySelector('#clear').onclick=()=>{query.value='';type='all';filter();query.focus()}
+filter()
+</script>
+</html>

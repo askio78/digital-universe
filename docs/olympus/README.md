@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.64　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.65　·　工程基线 ASTRA-07 V2.0
 
-[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -30,6 +30,10 @@
 **深空潜航**　设想在长航段合拢船坞，收回作业设备，关闭非必要照明。保留生态环、导航和故障监测，由舰员轮值。抵达目标后再展开探测与工业设施。该模式尚未接入工作台。
 
 ## 神话命名与七项技术目标
+
+先查[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html)再分配名称。下表保留立项时的七项职责。新增的 POSEIDON（波塞冬）负责流体输送，HADES（哈迪斯）负责废弃物管理。TARTARUS（塔尔塔罗斯）是哈迪斯下属的终端封存设施。后两者仍为概念设计。
+
+跨专业引用设备必须写明所属对象。例如，船坞 H01 指卷扬机组，工蚁 H01 指三指手。哈迪斯分区暂拟 HAD-01 至 HAD-05。保留既有模型节点和存档编号。
 
 系统代号按职责分配。得墨忒耳已有水冰批次追踪，盖亚已接入三舱用水试验。其余目标与完整的长期运行验证见全舰建造计划。
 
