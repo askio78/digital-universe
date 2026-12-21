@@ -67,7 +67,7 @@ let stage=4,mode='all',turn=true,awake=0
 function wake(){awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
-const overviewPlan=shipPlan(scene,camera,orbit,rings,wake,frame,mounts)
+const overviewPlan=shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth)
 const proposal=keelPlan(scene,frame,wake)
 const sections=atlas(camera,orbit,wake,hub=>{
  if(!deck){deck=corridor();scene.add(deck.scene);jump(0)}
@@ -76,6 +76,7 @@ const sections=atlas(camera,orbit,wake,hub=>{
 },frame)
 $('seeBuilt').onclick=e=>{e.preventDefault();frame('shipPlan')}
 const shots={
+ fleet:[316,-.5,-1,1,320,240],
  hades:[316,.4,-.85,-1,220,160],
  poseidon:[335,-.62,.52,1,760,356],
  returnPlan:[355,.45,1,.52,285,260],
@@ -102,13 +103,13 @@ function frame(id){
  orbit.update()
  ortho.left=-span*aspect/2;ortho.right=-ortho.left;ortho.top=span/2;ortho.bottom=-span/2
  ortho.position.set(x,0,1400);ortho.lookAt(x,0,0);ortho.updateProjectionMatrix()
- overviewPlan.toggle(['shipPlan','returnPlan','poseidon','hades'].includes(id),id)
+ overviewPlan.toggle(['shipPlan','returnPlan','poseidon','hades','fleet'].includes(id),id)
  sections.toggle(id==='insidePlan')
  measure(id,ortho)
  wake()
 }
 for(let id of Object.keys(shots))$(id).onclick=()=>{
- if(id==='hades'||id==='poseidon'||id==='returnPlan'||id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
+ if(id==='fleet'||id==='hades'||id==='poseidon'||id==='returnPlan'||id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
  if(id==='bow'&&stage<1)build(1)
  if(id==='aft'&&stage<3)build(3)
  frame(id)
@@ -1231,6 +1232,7 @@ function walk(dt){
 window.addEventListener('resize',size)
 build(4);size()
 const updateHud=hud({repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+if(['#fleet','#fleetA','#fleetB','#fleetC','#fleetBay','#fleetKeel'].includes(location.hash)||/^#fleet[ABC][1-7]$/.test(location.hash))frame('fleet')
 if(['#hades','#hadesA','#hadesB','#hadesC','#hadesDeck'].includes(location.hash))frame('hades')
 if(location.hash==='#poseidon'||location.hash==='#poseidonPilot')frame('poseidon')
 if(location.hash==='#returnPlan')frame('returnPlan')

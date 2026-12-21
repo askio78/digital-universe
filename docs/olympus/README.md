@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.66　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.67　·　工程基线 ASTRA-07 V2.0
 
-[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +20,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.32.0 已完成哈迪斯挂载三维比选与波塞冬全舰管网规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.33.0 已加入母港总体布局与舰腹子舰比选，原 D01 保留。已完成哈迪斯挂载三维比选与波塞冬全舰管网规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -62,6 +62,28 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.33.0 母港总体布局与舰腹子舰
+
+[同机位比较三案](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [机库近景](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetBay) · [查看舰腹](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [布局对照](../../assets/olympus/fleet.jpg) · [七种排列](../../assets/olympus/keels.jpg)
+
+总装 → 全舰规划 → 母港布局。先用「轴向」比较 A 水平双舷、B 上置双舷、C 下沉双舷。三案的机库中心高度依次为 0、+33、−33 米。右舷工业模块 X02 随方案分层，另可沿主轴前移或后移 46 米。B 为打开时的参考方案，母港与哈迪斯均待选址。
+
+双舷各布置 6 列单层、6 列双层或 9 列双层机库，每列节距 15 米，按折翼的信使号外形实例化。12、24、36 为双舷规划泊位总数。「机库」可查看艇门、隔层与折翼间距。「远航收纳」关闭艇门、收回登舰廊并保持锁座接合。
+
+| 舰腹排列 | 子舰长度（米） | 占用长 × 宽（米） | 最近舰间距（米） |
+|---|---|---|---|
+| [单座远征](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB1) | 92 | 92 × 30 | — |
+| [纵列双舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB2) | 58 × 2 | 126 × 22 | 10 |
+| [并列双舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB3) | 58 × 2 | 58 × 54 | 10 |
+| [错列双舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB4) | 58 × 2 | 98 × 54 | 10 |
+| [一前三角](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB5) | 64 ＋ 46 × 2 | 119 × 54 | 9 |
+| [双排四舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB6) | 54 × 4 | 122 × 54 | 10 |
+| [中央母座](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetB7) | 92 ＋ 46 × 2 | 92 × 86 | 6 |
+
+在「舰腹」选择排列，再用底部编号选择目标。切到「登舰廊」可看伸缩廊、承力锁座和向外脱离 46 米的顺序。回接按相反顺序演示，切换排列会复位。按 F2 收起界面。可叠加既有船坞、K1、通道与物流，退出即恢复原总装。
+
+净空按主体轴对齐包围盒和单艘向下的直线扫掠估算，2 米为本轮复核参考。24 艘时，A 的机库距 O1 仅 0.5 米，B 的最小主体净距 3.5 米，C 搭配中央母座时仅余 1.5 米。尚未验证接驳支架细部、喷流、重心、检修和多艇同时进出。下挂 K1 的迁移与原 D01 的改造仅在视图中模拟，舱内通行、物流和飞行仍沿用已建工程。
 
 ### V0.32.0 哈迪斯 · 大型扩展模块挂载比选
 

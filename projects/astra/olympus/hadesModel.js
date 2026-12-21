@@ -4,7 +4,7 @@ import {zones,variants,links} from './hades.js'
 const dark=0x233341,iron=0x576978,plate=0x91a0a8,red=0xa33728,hot=0xff9c38,ice=0x7ee5ff,black=0x111e29
 const paints=new Map()
 const V=p=>new T.Vector3(...p)
-function batch(parent){
+export function batch(parent){
  const groups=new Map()
  function put(c,geo,x,y,z,q){
   const g=geo.index?geo.toNonIndexed():geo
@@ -36,7 +36,7 @@ function batch(parent){
    parent.add(new T.Mesh(mergeGeometries(all),paints.get(color)))
   }
  }
- return {slab,box,beam,finish}
+ return {slab,box,beam,put,finish}
 }
 function placard(parent){
  const cv=document.createElement('canvas');cv.width=1024;cv.height=192

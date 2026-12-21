@@ -1,3 +1,4 @@
+import {fleetPlan} from './fleetPlan.js'
 import {hadesPlan} from './hadesPlan.js'
 import * as T from 'three'
 import {pipePlan} from './pipePlan.js'
@@ -78,9 +79,9 @@ export function layout(){
 }
 const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
-export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts){
+export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
- let hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ let fleet,hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
  root.visible=false;scene.add(root)
  const views=[
   ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
@@ -202,8 +203,9 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts){
   if(mode==='returnPlan'&&!study)study=returnPlan(api)
   if(mode==='poseidon'&&!pipes)pipes=pipePlan(api)
   if(mode==='hades'&&!hades)hades=hadesPlan({...api,shade,mounts})
-  detail=mode==='hades'?hades:mode==='returnPlan'?study:mode==='poseidon'?pipes:null
-  for(const plan of [study,pipes,hades])if(plan&&plan!==detail)plan.toggle(false)
+  if(mode==='fleet'&&!fleet)fleet=fleetPlan({...api,shade,mounts,berth})
+  detail=mode==='fleet'?fleet:mode==='hades'?hades:mode==='returnPlan'?study:mode==='poseidon'?pipes:null
+  for(const plan of [study,pipes,hades,fleet])if(plan&&plan!==detail)plan.toggle(false)
   if(detail){detail.toggle(true);return}
   if(on){local=-1;refresh()}
   else camera.layers.set(0)
