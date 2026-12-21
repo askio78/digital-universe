@@ -13,6 +13,9 @@ export function cyclePanel(state,live,source,stock,wake){
  }
  function tab(loop,i){
   if(i!=null)select.value=i
+  state.lineView=''
+  $('crossControls').hidden=true
+  $('crossTab').setAttribute('aria-pressed','false')
   $('returnControls').hidden=true
   $('returnTab').setAttribute('aria-pressed','false')
   $('supplyControls').hidden=loop

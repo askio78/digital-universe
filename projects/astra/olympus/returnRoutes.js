@@ -43,6 +43,8 @@ export function segments(option,source='all'){
  }
  return [...list.values()]
 }
+const commissioned=new Set(segments('B','M02').map(({a,b})=>[a,b].join()))
+export const isBuilt=({a,b})=>commissioned.has([a,b].join())
 export const reservations=[
  ['密封接收间',[...receiver,8,2.6,6]],
  ['环下交接锁',[...joint,1.6,2.5,2.5]],

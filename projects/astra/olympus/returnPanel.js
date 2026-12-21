@@ -6,7 +6,7 @@ export function returnPanel(state,live,rail,monitor,source,stock,wake){
  let queue=[],t=0,rate=1,done=0,status='',last='',book
  const rows=()=>source().rows(),data=()=>source().state
  const tasks=()=>queueFor(rows(),data(),Number(area.value),kind.value)
- const blocked=()=>live.busy||live.processing||monitor.active()||!state.demo&&live.state.order
+ const blocked=()=>live.lineBusy||live.busy||live.processing||monitor.active()||!state.demo&&live.state.order
  function load(){
   book=state.returns=recoveryBook(rows(),data())
   last=''
@@ -35,7 +35,7 @@ export function returnPanel(state,live,rail,monitor,source,stock,wake){
    v.textContent=n===3?'空罐 '+book.empty.length+' 只':book.pending[n][0]+' kg　'+book.pending[n][1]+' 枚'
    el.append(v);return el
   }))
-  $('returnTotal').textContent='已入柜　浓液 '+book.liquid+' kg · 滤芯 '+book.filters+' 枚\n洁净罐　待用 '+book.spare+' 只 · 已复用 '+book.reused+' 只'
+  $('returnTotal').textContent='累计入柜　浓液 '+book.liquid+' kg · 滤芯 '+book.filters+' 枚\n洁净罐　待用 '+book.spare+' 只 · 已复用 '+book.reused+' 只'
   $('returnTrack').disabled=!track
   $('returnTrack').textContent=!job?'派工后可跟随':state.follow?'返回人物':track?'跟随工蚁':'到现场跟随'
   $('returnRate').textContent=rate+'×'

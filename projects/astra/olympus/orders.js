@@ -1,3 +1,4 @@
+import {crossPanel} from './crossPanel.js'
 import {returnPanel} from './returnPanel.js'
 import {cyclePanel} from './cyclePanel.js'
 import {sources,capacity,request,acknowledge,destinations,dispatchPose} from './delivery.js'
@@ -7,12 +8,24 @@ export function orders(live,rail,monitor,wake){
  const training={state:{},rows:()=>demoRows}
  const state={demo:false,levels:[0,0,0],pose:null,follow:false}
  rail.delivery=state
- let display='',loaded
+ let display='',loaded,loadedManifest
  let source=live,job=null,t=0,speed=1,notice='',error=''
  const select=$('sourceTank'),amount=$('litres'),dest=$('sinks')
  const loop=cyclePanel(state,live,()=>source,stock,wake)
  const returns=returnPanel(state,live,rail,monitor,()=>source,stock,wake)
+ const cross=crossPanel(state,live,monitor,()=>source,stock,wake)
+ function openCross(){
+  $('supplyControls').hidden=$('loopControls').hidden=$('returnControls').hidden=true
+  $('crossControls').hidden=false
+  for(const b of $('waterTabs').children)b.setAttribute('aria-pressed',String(b.id==='crossTab'))
+  $('drawer').scrollTop=0
+  cross.show()
+ }
+ $('crossTab').onclick=openCross
  function openReturns(i){
+  state.lineView=''
+  $('crossControls').hidden=true
+  $('crossTab').setAttribute('aria-pressed','false')
   $('supplyControls').hidden=$('loopControls').hidden=true
   $('returnControls').hidden=false
   for(const id of ['loopTab','supplyTab','returnTab'])$(id).setAttribute('aria-pressed',String(id==='returnTab'))
@@ -25,13 +38,13 @@ export function orders(live,rail,monitor,wake){
  destinations.forEach(({code,label},i)=>dest.add(new Option(code+'　'+label,i)))
  dest.value='1'
  function stock(){
-  display='';loaded=all()
+  display='';loaded=all();loadedManifest=source.state.bLine
   const list=sources(all()),id=select.value
   select.replaceChildren(...list.filter(a=>a.kg||a.id===job?.source.id).map(a=>new Option('S0'+a.sector+' · W-0'+(a.i+1)+'　余 '+a.kg+' kg',a.id)))
   if(job)select.value=job.source.id
   else if(list.some(a=>a.id===id&&a.kg))select.value=id
   if(!select.length)select.add(new Option('暂无可用净水',''))
-  loop.load();returns.load()
+  loop.load();returns.load();cross.load()
   $('waterTotal').textContent=list.reduce((s,r)=>s+r.kg,0)+' kg'
   $('waterSource').textContent=state.demo?'配送演练 · 独立库存':'R02 总仓 · 实采净水'
   $('waterPractice').textContent=state.demo?'返回实采':'试用演练库存'
@@ -62,15 +75,17 @@ export function orders(live,rail,monitor,wake){
   $('orderBar').value=pose?.progress||(notice?1:0)
   $('orderStatus').textContent=job?'S0'+job.source.sector+' → '+destinations[job.to].code+'　'+job.kg+' kg · '+(job.signed?'已结算':'已预留')+' · 约 '+Math.ceil((job.end-t)/speed)+' 秒':
    state.demo?'演练仅本页有效，不写实采库存':!live.saved()?'存储不可用，仅本页有效':'接收端锁定后结算，原罐送回货架'
-  $('ordersKey').textContent=live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
+  $('ordersKey').textContent=live.lineBusy?'跨舱回运':live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
  }
  function use(demo,seed=false){
   if(job||live.returning||live.processing||monitor.active())return
   if(seed)demoRows.forEach((r,i)=>{r.sent=[0,0,0];r.sent[i]=10})
-  if(seed==='returns'){
+  if(seed==='cross')training.state.recovered=[0,0,0,0,4,0]
+  if(seed==='returns'||seed==='cross'){
    demoRows[0].sent=[15,0,0]
    training.state.loops=[2,2,4]
   }
+  state.lineView=''
   returns.reset();loop.reset()
   source=demo?training:live;state.demo=live.demo=demo;notice=error='';state.follow=false
   rail.liveStock=source;rail.refreshStock=true
@@ -86,7 +101,7 @@ export function orders(live,rail,monitor,wake){
  }
  $('waterPractice').onclick=()=>{
   const preset=!state.demo&&!$('returnControls').hidden&&!demoRows.some(r=>r.sent)
-  use(!state.demo,preset?'returns':false)
+  use(!state.demo,!state.demo&&!$('crossControls').hidden&&!demoRows.some(r=>r.sent)?'cross':preset?'returns':false)
  }
  $('orderNow').onclick=()=>{
   if(job||live.returning||monitor.active())return
@@ -132,14 +147,14 @@ export function orders(live,rail,monitor,wake){
    }
   }
   // Deposit and restore replace the row array. Signing mutates one row and calls stock above.
-  if(loaded!==all()){
+  if(loaded!==all()||!live.lineBusy&&loadedManifest!==source.state.bLine){
    stock()
    if(rail.liveStock===source)rail.refreshStock=true
   }
-  returns.tick(dt);loop.tick(dt)
+  returns.tick(dt);loop.tick(dt);cross.tick(dt)
   if(job||live.returning||live.processing||!display||!$('orders').hidden)show()
   if(!$('orders').hidden)loop.render()
  }
  stock();show()
- return {state,use,tick,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning},training}
+ return {state,use,tick,openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning},training}
 }

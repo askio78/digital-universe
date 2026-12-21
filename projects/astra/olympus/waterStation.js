@@ -49,8 +49,14 @@ function buildCollector(root,i){
   if(!i)b(steel,x,-1.11,-.158,.734,.938,.609)
  }
  const ports=[0,dx].map((x,j)=>{
-  b(navy,x,h,.32,.872,.91,.379)
-  b(dark,x,h,.522,.506,.446,.019)
+  const feed=i===2&&j
+  if(feed){
+   b(navy,x,h,.107,.872,.91,.052)
+   for(const k of [-1,1])b(navy,x+k*.39,h,.32,.092,.91,.38)
+  }else{
+   b(navy,x,h,.32,.872,.91,.379)
+   b(dark,x,h,.522,.506,.446,.019)
+  }
   for(const k of [-1,1]){
    b(steel,x+k*.294,h,.519,.072,.89,.099)
    b(white,x,h+k*.416,.532,.838,.067,.07)
@@ -67,7 +73,12 @@ function buildCollector(root,i){
   const foot=b(steel,x,h-.23,.52,.23,.058,.23)
   const led=b(j?ice:orange,x,h-.204,.74,.348,.016,.009)
   let last=''
-  return (q,text)=>{
+  return (q,text,line)=>{
+   if(feed&&line){
+    const opening=Math.max(0,Math.min(1,line.t*3,(3.2-line.t)*3))
+    q=.2*opening
+    tray.visible=foot.visible=led.visible=false
+   }else tray.visible=foot.visible=led.visible=true
    const u=Math.min(1,q*5),d=Math.max(0,(q-.2)/.8)
    gate.scale.y=.436*(1-u)+.001;gate.position.y=h+.218*u
    tray.position.z=.31+.52*d;led.position.z=tray.position.z+.216
@@ -98,8 +109,9 @@ function buildCollector(root,i){
  return state=>{
   const p=state?.collect?.i===i?state.collect:null
   const book=state?.returns
-  if(!p&&prev===book)return
-  prev=p?null:book
+  const dispatch=i===2&&state?.line
+  if(!dispatch&&!p&&prev===book)return
+  prev=p||dispatch?null:book
   const x=p?.x??dx
   bot.root.position.set(x,floor,1.45)
   bot.pose({reach:p?.reach||0,grip:p?.grip||0,inset:p?.inset||0,lift:p?.lift||0,
@@ -108,7 +120,8 @@ function buildCollector(root,i){
   ports[0](p?.extend||0,destinations[i].code+'  /  '+q[0]+' kg · '+q[1]+' 枚')
   const totals=book?.counts
   const signed=totals&&(totals[2*i]||totals[2*i+1])
-  ports[1](p?.receive||0,p?.receive?'核对封签':signed?'已收 '+totals[2*i]+' kg · '+totals[2*i+1]+' 枚':'W06  /  隔离柜')
+  const stored=totals?.[2*i]-(i===2?(state?.receipts||[]).reduce((s,n)=>s+n,0):0)
+  ports[1](p?.receive||0,dispatch?'B1 / '+(dispatch.t<3?'出柜':dispatch.t<40?'途中':'返空'):p?.receive?'核对封签':signed?'柜内 '+stored+' kg · '+totals[2*i+1]+' 枚':'W06  /  隔离柜',dispatch)
   parcel.visible=!!p?.visible
   if(!p)return
   parcel.position.set(p.cargoX,h+.095*p.lift,p.cargoZ)

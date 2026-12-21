@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {sources,cabinets,hatch,joint,receiver,route,distance,segments,trunkBox,reservations} from './returnRoutes.js'
+import {sources,cabinets,hatch,joint,receiver,route,distance,segments,trunkBox,reservations,isBuilt} from './returnRoutes.js'
 
 const $=id=>document.getElementById(id)
 const names={M02:'维修间',M01:'分析室',E02:'育苗区'}
@@ -104,7 +104,7 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
   source=code;refresh();focus('line')
  }
  function note(){
-  $('clearanceNote').textContent=shot==='joint'?'青色圆环为交接轨迹。旋转端每圈经过下方固定锁一次，须等对位后移交。':shot==='end'?'D01 处理翼下方拟设 8 × 2.6 × 6 m 密封接收间，独立收箱后再分流。':layers.clearance?'青框为 1.6 m 检修预留宽度。交接锁与穿舱位置仍需校核。':'点标注靠近，拖动旋转，滚轮缩放。流光仅示方向，线路尚未施工。'
+  $('clearanceNote').textContent=shot==='joint'?'青色圆环为交接轨迹。旋转端每圈经过下方固定锁一次，须等对位后移交。':shot==='end'?'D01 处理翼下方已设 8 × 2.6 × 6 m 密封接收间，四个暂存位。':layers.clearance?'青框为 1.6 m 检修预留宽度。交接锁与穿舱位置仍需校核。':'点标注靠近，拖动旋转，滚轮缩放。实线已建，虚线为拟建走向。'
  }
  function refresh(){
   const primary=option==='B',color=colors[option],all=source==='all'
@@ -112,7 +112,7 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
   ui.style.setProperty('--flow',color)
   enabled('routeChoices',option);enabled('routeSources',source)
   for(const b of $('routeLayers').children)b.setAttribute('aria-pressed',layers[b.dataset.layer])
-  $('routeTrade').textContent=primary?'沿 G01 下层独立回运，不占用 K01 车次。新增长轨、下送井和密封接口。':'复用 K01 空车返程，减少专用铺轨。需增加中途装箱锁、错峰调度与清洁联锁。'
+  $('routeTrade').textContent=primary?'沿 G01 下层独立回运，不占用 K01 车次。B1 已开通 M02 封存浓液回运，M01、E02 待接入。':'复用 K01 空车返程，减少专用铺轨。需增加中途装箱锁、错峰调度与清洁联锁。'
   $('routeNumbers').innerHTML=sources.filter(c=>all||c===source).map(c=>{
    const metres=distance(route(option,c)),delta=metres-distance(route(primary?'A':'B',c))
    return '<div class="studyRow">'+c+' '+names[c]+'<span>'+metres.toFixed(1)+' m</span><small>'+(Math.abs(delta)<.05?'等长':(delta>0?'+':'')+delta.toFixed(1)+' m')+'</small></div>'
@@ -133,9 +133,12 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
   }
   $('routeInk').replaceChildren();$('routePins').replaceChildren();paths.length=0;pins.length=0
   path([[316,-5.61,9.65],[431,-5.61,9.65]],pink,false,true)
-  for(const {a,b,rotor} of links)path([a,b],color,rotor)
+  for(const link of links){
+   const built=primary&&isBuilt(link)
+   path([link.a,link.b],built?mint:color,link.rotor,built)
+  }
   for(const code of sources)pin(code+' '+names[code],cabinets[code],all||source===code?mint:'#85a0ae',()=>select(code),code==='E02',code!=='E02')
-  pin('D01 密封接收间',receiver,gold,()=>focus('end'),false,false)
+  pin('D01 密封接收间',receiver,mint,()=>focus('end'),false,false)
   pin('R02 固定交接锁',joint,ice,()=>focus('joint'),false,false)
   pin('K01 物流干线',[379,-5.61,9.65],pink,()=>focus('line'),false,false)
   if(layers.crew)pin('G01 船员外廊',[313,0,-18.5],ice,()=>focus('branch'))
@@ -164,7 +167,7 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
   camera.updateMatrixWorld()
   const angle=rotors[431].rotation.x-Math.PI/2
   const gap=Math.acos(Math.cos(angle))*180/Math.PI
-  const phase=(gap<1?'后环对位窗口':'后环相差 '+gap.toFixed(0)+'°')+'　·　方案 '+option+'　/　待建'
+  const phase=(gap<1?'后环对位窗口':'后环相差 '+gap.toFixed(0)+'°')+(option==='B'?'　·　B1 已通':'　·　A 备选')
   if($('routePhase').textContent!==phase)$('routePhase').textContent=phase
   for(const {back,base,flow,points,rotor} of paths){
    const [a,b]=points.map(p=>project(p,rotor))

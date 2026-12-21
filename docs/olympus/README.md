@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.62　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.63　·　工程基线 ASTRA-07 V2.0
 
-[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +20,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.29.0 提供跨舱回运路线比选。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.30.0 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -59,9 +59,21 @@ OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」�
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
 
+### V0.30.0 B1 跨舱回运线
+
+[单箱演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [实采调度](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLive) · [D01 观察窗](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossWindow) · [实测图](../../assets/olympus/cross-line.jpg)
+
+**操作**　总装 → 工坊 → 跨舱回运，或舰内 → 用水与配送 → 跨舱回运。演练预置 4 kg 浓液，点击「发运一箱」。实采需先让 M02 完成用水、油水分离，再从「工蚁回运」派 W06 运送封存浓液入柜。两种库存分开，演练刷新重置。可暂停、继续，切换 1×、2×、4×。WASD 或拖动返回人物，关面板、F2 和离开现场不会停止作业。
+
+**位置**　选用 B 独立支线。M02 柜下发车，沿 G01 下层到 x = 312 m 下送井，再沿主轴下方至 D01 密封接收间，全长约 72.9 m。处理翼下层巡检廊西侧 B1 标识旁有楼梯，向舰内下行 4.69 m 到观察窗。观察位置与货道隔离。全舰规划以实线标出已建段，剖视新增「B1 接收间」与「B1 回运线」。
+
+**账目**　每箱 1 至 4 kg，接收座按 B1-01 至 04 分配。发车后从 M02 可发量转入在途，第 40 秒落座签收，第 64 秒空车归位。M02 累计入柜量始终等于可发、在途和 D01 已收之和。实采在本地存储可用时每个模拟秒记录一次，暂停立即保存，刷新从最近记录继续。老存档可直接使用。满位禁止发车，已签收物资保持封存。
+
+**范围**　首期仅接入 M02 封存浓液。摄像机采用局部透视展示同一台机械设备，机械动作由工序驱动。其他回收物、M01 与 E02 支线、再处理和接收座腾空均待后续施工。
+
 ### V0.29.0 全舰回运物流三维规划
 
-[打开路线比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#returnPlan) · [查看整舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#shipPlan) · [实机规划图](../../assets/olympus/return-plan.jpg)
+[打开路线比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [查看整舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [实机规划图](../../assets/olympus/return-plan.jpg)
 
 总装 → 规划 → 回运规划。全舰规划顶部也有入口。「整舰」看相对位置，「沿线」看走向，「俯视」看通道交叉，「后环接驳」看旋转端和固定锁，「处理翼」看接收间。点标注或路线设置里的舱号聚焦，Esc 关闭设置，F2 收起界面。窄屏默认合上设置。
 

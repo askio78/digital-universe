@@ -1,3 +1,4 @@
+import {restoreLine} from './crossLine.js'
 import {accounts} from './recycling.js'
 import {totals,request} from './delivery.js'
 import {checkRecovery} from './recovery.js'
@@ -46,6 +47,7 @@ export function decode(raw){
   request(s.r02||[],id,to,kg,s.loops)
   s.order={id,to,kg}
  }
+ if(f.bLine!==undefined)s.bLine=restoreLine(s,f.bLine)
  if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*(s.r02?.length||0))%10||s.water+s.grey>100||s.grey%10||
     s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*(s.r02?.length||0))throw Error()
  return s

@@ -73,7 +73,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    for(const a of [48,186])line(a,93,80,10,'#233647')
    text('O2   /   观景',154,66,white);text('M02   /   维修间',158,120,white)
    line(px(341.14),py(-25.06),3.04*12,2,orange)
-   text('W06',px(340),114,orange,10)
+   text('W06 / B1',px(340),114,orange,10)
    if(collect?.i===2)line(px(344.18+collect.x)-3,py(-25.06)-2,6,6,cyan)
    line(px(344.18)-4,py(-26.51)-3,8,6,cyan);text('循环',px(344.18),85,cyan,10)
    text('← 313 m',51,166);text('387 m →',263,166);text('值班台',164,140,cyan,10)
@@ -110,6 +110,12 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   for(let i=0;i<8;i++)line(62,139+5*i,37,1,orange)
   line(px(-7),py(8.1),2,43,cyan);line(px(-7),py(14.1),66,2,cyan)
   line(143,51,91,2,orange);text('回箱吊机',188,46,orange,10)
+  if(boat.down){
+   line(px(-13),py(8),43,75,'#40566c')
+   line(px(-11),py(16.48),24,15,'#40566c')
+   for(let i=0;i<7;i++)line(62,74+5*i,33,1,orange)
+   line(98,55,3,15,cyan);text('B1 接收',67,48,orange,10)
+  }
   text('楼梯',32,148);text('来料',175,64);text('检疫',205,92);text('加工',243,76)
   text('候船区',274,128);text('巡检',151,157,white)
   locate(px,py,x-316);return

@@ -13,6 +13,8 @@ export const sections=[
  ['船坞上层',316,31,28,52,-1.7,'D01 · 候船区、登艇廊和泊位侧窗'],
  ['信使号',316,46,11,14,-1.7,'EX-01 · 驾驶位、乘客位和储物区'],
  ['货运甲板',320,28,19,31,-5.61,'TK-01 · 升降机、运输轨道和卸货窗'],
+ ['B1 接收间',309.5,10,14,9,-10.3,'D01 密封接收间、四个接收座与西侧观察窗'],
+ ['B1 回运线',326,-9,38,43,-10.3,'M02 → G01 下层 → 下送井 → D01 · 仅货物通行'],
  ['处理翼',310,12,15,15,-5.61,'C01 / Q01 · 卸货臂、三线处理与回箱吊机'],
  ['设备间',333.5,40,11,21,-5.61,'H01 静态卷扬机 · H02 预留场地'],
  ['前挂载舱',268,0,11,19,-1.7,'K1 · A1 与 B1 检修接口'],
@@ -55,8 +57,8 @@ export function atlas(camera,orbit,wake,prepare,exit){
  function choose(i){
   index=i
   const [name,x,z,w,d,y,desc,hub]=sections[i]
-  slider.max=name==='舰桥升降井'?34:name==='设备间'?10:4
-  slider.value=name==='舰桥升降井'?33:name==='设备间'?5:1.7
+  slider.max=name==='B1 回运线'?10:name==='舰桥升降井'?34:name==='设备间'?10:4
+  slider.value=name==='B1 回运线'?9.7:name==='舰桥升降井'?33:name==='设备间'?5:1.7
   $('areaTitle').textContent=name
   $('areaDesc').textContent=desc
   tabs.forEach((el,j)=>el.classList.toggle('on',i===j))
@@ -84,6 +86,7 @@ export function atlas(camera,orbit,wake,prepare,exit){
   const old=renderer.clippingPlanes
   renderer.clippingPlanes=planes
   try{
+   if(sections[index][0].startsWith('B1'))camera.layers.enable(13)
    if(sections[index][0]==='处理翼'){
     camera.layers.enable(8)
     observe(()=>renderer.render(scene,camera))

@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {returnPlan} from './returnPlan.js'
-import {ringPoint,reservations,segments,trunkBox} from './returnRoutes.js'
+import {ringPoint,reservations,segments,trunkBox,isBuilt} from './returnRoutes.js'
 import {proposals} from './keelPlan.js'
 import {rooms} from './habitat.js'
 import {bayX} from './stockWalk.js'
@@ -14,7 +14,7 @@ export const groups=[
  ['居住',0x5797ff,'前环步道、接驳厅与八间单人舱'],
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['船坞',0xff953e,'D01 登艇廊、信使号泊位、设备间及资源处理翼'],
- ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐'],
+ ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 D01 回运封存浓液'],
  ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊']
 ]
 export function layout(){
@@ -68,8 +68,10 @@ export function layout(){
   const arc=bayX(i)
   put('S0'+i,5,[...ringPoint(431,arc,10),4,3.6,3.7],false,431,arc/100)
  }
- for(const [id,box] of reservations)put(id,5,box,true)
- for(const link of segments('B'))put('回运支线',5,trunkBox(link),true,link.rotor?431:0)
+ for(const [id,box] of reservations)put(id,5,box,id==='环下交接锁')
+ for(const link of segments('B'))put(isBuilt(link)?'B1 回运线':'回运支线',5,trunkBox(link),!isBuilt(link),link.rotor?431:0)
+ put('B1 巡检梯',1,[304.5,-6.25,14,3,8.6,9.6])
+ put('B1 观察窗',5,[305.5,-9,9.29,5,2.6,2.65])
  return list
 }
 const $=id=>document.getElementById(id)
@@ -91,7 +93,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   ['信使号泊位',4,[316,0,46],false,40],['候船区',4,[316,0,18],false,51],
   ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],
   ['后挂载舱',6,[364,0,0],false,78],['升降井',0,[100,14,4],false,80],
-  ['回运接收间',5,[312,-9,9.65],false,76,0,true],['后环交接锁',5,[427,-4.25,0],true,60,0,true]]
+  ['B1 接收间',5,[312,-9,9.65],false,58],['后环交接锁',5,[427,-4.25,0],true,60,0,true]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -155,7 +157,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=state==='future'?'回运 B 方案示意 · 选择「回运规划」比较 A / B 路线':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=state==='future'?'M01 和 E02 尚待接入 · M02 → D01 已通车':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }
