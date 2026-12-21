@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥林匹斯号 · 全舰建造计划</title>
+<style>
+:root{color-scheme:dark;--bg:#081522;--layer:#102537;--line:#2a4356;--text:#ecf6fb;--sub:#b2c8d6;--blue:#86e5f5;--gold:#ffb277;--mint:#83e1b9}
+*{box-sizing:border-box}html{scroll-padding-top:66px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}main,nav,footer{width:min(1090px,92%);margin:auto}
+a{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--gold)}p{margin:8px 0;color:var(--sub)}strong{color:var(--text)}
+header{background:#081522f7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}nav,.meta,.row,footer{display:flex;align-items:center;gap:22px}nav{height:55px}nav a{font-size:14px;text-decoration:none;color:var(--sub)}nav b,.mono,.kicker,small{font:600 13px/1.6 ui-monospace,monospace;letter-spacing:1.1px;color:var(--blue)}nav b{margin-right:auto}button{color:var(--sub);background:none;border:1px solid var(--line);border-radius:5px;padding:6px 12px;cursor:pointer}
+.meta{justify-content:space-between;padding-top:42px}.kicker{color:var(--gold)}h1{font-size:clamp(30px,5vw,52px);line-height:1.24;letter-spacing:1px;margin:13px 0}h2{margin:0 0 10px;font-size:clamp(22px,3vw,29px);line-height:1.4}h2 span{font:500 18px ui-monospace,monospace;color:var(--blue);margin-right:15px}h3{font-size:18px;line-height:1.5;margin:0 0 5px}
+.lead{max-width:870px;font-size:17px}.banner{background:var(--layer);margin:24px 0 18px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.path{display:grid;grid-template-columns:repeat(5,1fr)}
+.path div{padding:18px 19px;border-top:3px solid var(--mint);border-right:1px solid var(--line)}.path div:last-child{border-color:var(--gold);border-right:0;background:#2d2928}.path b{display:block;font-size:17px}.path em{font-size:13px;color:var(--sub);font-style:normal}.path small{color:var(--mint);font-weight:400}.path div:last-child small,.accent{color:var(--gold)}.foot{border-top:1px solid var(--line);padding:12px 20px;font-size:14px;color:var(--sub)}
+.row{flex-wrap:wrap;gap:10px 22px;font-size:14px}.primary{background:var(--gold);color:#201812;text-decoration:none;padding:7px 16px;border-radius:5px;font-weight:700}.primary:hover{background:#ffce9c;color:#201812}
+section{margin:42px 0}table{width:100%;border-collapse:collapse;margin:17px 0 0;text-align:left;table-layout:fixed;font-size:15px}th{background:var(--layer);font-weight:500;color:var(--blue);font-size:14px}th,td{padding:13px 15px;vertical-align:top;border-bottom:1px solid var(--line)}td{color:var(--sub)}td:first-child{color:var(--text);font-weight:600}th:first-child{width:20%}th:nth-child(2){width:44%}td a{display:block;font-weight:400;font-size:13px;margin-top:4px}
+aside{border-left:3px solid var(--gold);padding:14px 20px;margin:18px 0;background:var(--layer);color:var(--sub)}
+.steps{list-style:none;padding:0;margin:22px 0;counter-reset:n}.steps li{position:relative;margin-left:18px;padding:0 0 23px 35px;border-left:1px solid var(--line);counter-increment:n}.steps li:before{content:counter(n,decimal-leading-zero);position:absolute;left:-18px;top:-1px;width:35px;text-align:center;font:600 14px/32px monospace;background:var(--layer);color:var(--blue);border:1px solid var(--line);border-radius:5px}.steps li:first-child:before{background:var(--gold);color:var(--bg)}.steps li:last-child{border:0;padding-bottom:0}.steps p{margin:2px 0;font-size:15px}.steps strong{color:var(--mint);padding-right:10px}
+footer{padding:20px 0 35px;border-top:1px solid var(--line);font-size:14px;flex-wrap:wrap}footer span{margin-right:auto;color:var(--sub)}
+@media(max-width:760px){body{font-size:15px}nav{gap:0;justify-content:space-between}nav b,nav button{display:none}nav a{font-size:14px}.meta{padding-top:25px;gap:6px;flex-wrap:wrap}.meta>*{font-size:11px}.lead{font-size:15px}.path{display:block}.path div{padding:10px 12px;display:grid;grid-template-columns:58px 1fr;align-items:center;border:0;border-left:3px solid var(--mint);border-bottom:1px solid var(--line)}.path b{font-size:16px}.path small{grid-row:span 2;font-size:12px}.foot{padding:12px}section{margin:33px 0}h2 span{margin-right:10px}.row{gap:8px 16px}table,tbody,tr,td{display:block}thead{display:none}tr{padding:13px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0;line-height:1.65}td:first-child{font-size:17px}td:first-child a{float:right;font-size:13px}td[data-label]:before{content:attr(data-label);margin-right:9px;font-size:13px;color:var(--blue)}.steps li{padding-left:29px}aside{padding:12px}}
+@media print{*{background:white!important;color:#152837!important;border-color:#abbeca!important}header,.row,button{display:none}body,table,.steps p{font-size:10pt}section{margin:16px 0}h1{font-size:26pt}h2{font-size:16pt}tr,li,aside,.banner{break-inside:avoid}h2,h3{break-after:avoid}.meta{padding:0}.path div{padding:8px}a{text-decoration:none}}
+</style>
+<header><nav aria-label="计划目录"><b>OLYMPUS / 01</b><a href="#now">当前阶段</a><a href="#built">已建工程</a><a href="#next">近期施工</a><a href="#future">远航计划</a><button onclick="window.print()">打印计划</button></nav></header>
+<main>
+<div id="now" class="meta"><span class="kicker">深空潜航母舰　/　建造总览</span><small>V0.28.0　·　2026-12-21</small></div>
+<h1>奥林匹斯号建造计划</h1>
+<p class="lead">目标是在脱离母星补给后，依靠沿途资源维持人员生活、维修设备并再次启航。<strong>当前正在验证舰内资源循环。</strong>水冰已能采回、加工、入库和按需使用。用过的物资已收进各舱隔离柜，下一步要把它们送往集中处理区。</p>
+<div class="banner">
+<div class="path">
+<div><small>01 已通</small><b>外出采集</b><em>信使号 · 无人机</em></div>
+<div><small>02 已通</small><b>加工入库</b><em>D01 → K01 → R02</em></div>
+<div><small>03 已通</small><b>配送与用水</b><em>三舱独立回注</em></div>
+<div><small>04 已通</small><b>分舱回收</b><em>W06 入柜 · W05 收罐</em></div>
+<div><small>05 待建</small><b>跨舱再处理</b><em>隔离柜 → 处理翼</em></div>
+</div>
+<div class="foot"><strong>一批水冰的去向</strong>　取回 20 kg，低温仓留存 4 kg，送去加工的 16 kg 产出 15 kg 净水和 1 kg 残料。各舱的再生水回到本舱，不能再算作一次入库。</div>
+</div>
+<div class="row"><a class="primary" href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#shipPlan">查看全舰三维规划 ↗</a><a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnShop">体验工蚁回运</a><a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#insidePlan">查看已建舱室</a></div>
+<section id="built">
+<h2><span>01</span>已建工程与能力边界</h2>
+<p>“实采”指结果写入浏览器内的正式游戏存档。演练使用独立数据。设备模型、可执行动作和长期运行能力分开记录。</p>
+<table><thead><tr><th>系统与体验入口</th><th>当前能做什么</th><th>还欠哪一步</th></tr></thead><tbody>
+<tr><td>原型与改装<a href="https://askio78.github.io/digital-universe/assets/astra/Keel.html">星渊号改装台 ↗</a></td><td data-label="已建">保留星渊号作技术验证舰。赫菲斯托斯工坊支持分层拆解、K1 试装、配置导入与资产复用。</td><td data-label="待完善">工坊能改装模型。舰内尚不能消耗原料制造、安装并回收备件。</td></tr>
+<tr><td>母舰与动力<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#aft">总装视图 ↗</a></td><td data-label="已建">680 米舰体、双重力环、轴向通道、舰桥和动力检修区已成形。P3 三联主机可点火、调推力、停机冷却并联锁。</td><td data-label="待完善">尚无统一燃料、电力和余热预算。点火尚不能带动母舰完成航段。</td></tr>
+<tr><td>内外通行<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#shipPlan">全舰布局 ↗</a></td><td data-label="已建">双舷气闸可出舰、绕行、跨舷返回。双环运转时可同步接驳，环廊可以绕行。</td><td data-label="待完善">继续校验新增舱段的门、气密、碰撞、接驳和检修净空。全舰舱压与旋转物理尚未模拟。</td></tr>
+<tr><td>龙骨外扩<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#crewWay">进入 G01 ↗</a></td><td data-label="已建">右舷 G01 三段共 156 米，三处连回主轴。M01 可派航，M02 可派巡检臂，O1 看起降，O2 看外甲板巡检。</td><td data-label="待完善">已完成二期主要空间。外甲板还缺损伤定位、领料、换件和复验。</td></tr>
+<tr><td>居住与生态<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#irrigation">育苗试验 ↗</a></td><td data-label="已建">R01 已有 A01 八人单人舱样段、储物柜与休息区。R02 建有示范育苗区、八区总仓及巡检廊。</td><td data-label="待完善">320 人是编制试算。需复核仓储与生态占地、床位、食品、供氧、医疗及疏散。</td></tr>
+<tr><td>船坞与舰载艇<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#dock">进入 D01 ↗</a></td><td data-label="已建">D01 已有泊位、登艇廊、货运甲板、设备间和处理翼。六座信使号可登艇、驾驶、回坞，配三架无人机和六套个人装备。</td><td data-label="待完善">三种地形的折翼与着陆为独立试验。地面出舱、穿戴、步行和连续星地飞行待接通。</td></tr>
+<tr><td>采集与物流<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#voyage">水冰联运 ↗</a></td><td data-label="已建">从采冰、无人机回收、卸货、检疫、加工到 K01 转运和后环入库已贯通。空箱可回送，空车可返程。</td><td data-label="待完善">矿料线与 C 线异常处理仍属演练。需接入实采、固体出库、载货托盘循环和残料清运。</td></tr>
+<tr><td>工蚁与巡检<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#myr">工蚁工坊 ↗</a></td><td data-label="已建">通用上身、五种底盘、表情面屏、机械臂与换装台已可体验。W01 至 W06 分担接货、转运、巡检、取罐和回收。</td><td data-label="待完善">换装与部分底盘仍在试验。搬运由工序驱动，需逐步验证负载、碰撞、故障和多机避让。</td></tr>
+<tr><td>水循环与回运<a href="https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnDesk">实采调度 ↗</a></td><td data-label="已建">总仓按需给 E02、M01、M02 供水。三舱可用水、隔离废水并回注。W06 将浓液和滤芯分趟入柜，W05 收罐后释放货位。</td><td data-label="待完善">浓液、滤芯止于本舱。清洗检漏按时间模拟，空罐复用按库存核算，洁净罐尚未实体回送。</td></tr>
+<tr><td>界面与工程档案<a href="https://askio78.github.io/digital-universe/assets/olympus/returns.jpg">回运实测图 ↗</a></td><td data-label="已建">中文折叠面板、实时读数、地图、三维规划与舱室剖视已统一。作业中可离开跟随镜头，自由走动。</td><td data-label="待完善">继续保持现场、地图和库存一致。个人库存与 K1 方案仍需单独导出，工程备份不含浏览器存档。</td></tr>
+</tbody></table>
+</section>
+<section id="next">
+<h2><span>02</span>近期施工顺序</h2>
+<p>以下为建议排期，尚未开工。先用固定舱室验证单线，再接旋转区域。每一步都有独立的验收条件。</p>
+<aside><strong>下一份交付物　/　跨舱回运三维规划</strong><br>在全舰规划中同时显示三个隔离柜、后环接驳点、K01、D01 处理翼和候选线路。标清已建、拟建、人员通道、装卸位置及检修净空。比对共用干线与独立回运支线，确认后再建模。</aside>
+<ol class="steps">
+<li><h3>从 M02 到 D01，先跑通一箱</h3><p>维修间一次可产生两类回收物。先选一箱封存浓液，追踪柜门解锁、机械交接、运输、接收和返空。</p><p><strong>验收</strong>同一箱货能从两端观察。关面板、离开现场或中途停止都不会重复签收。堵塞时能定位货物。</p></li>
+<li><h3>接入 M01 和 E02，补齐三舱回程</h3><p>把分析室接到固定线路，再验证育苗区穿过旋转接驳的方案。比较进货、回运与人员通行的冲突。</p><p><strong>验收</strong>重力环不停转，船员可同时通行。多舱排队、接收端满载和恢复后，货箱位置与记录一致。</p></li>
+<li><h3>让浓液和滤芯各有去处</h3><p>在处理翼规划分流工位。浓液记录可回收水与剩余物，滤芯按枚拆解并记录可用材料。无法利用的部分继续密封。</p><p><strong>验收</strong>能逐批查到来源、去向和库存变化。水量与耗材分开记账，异常件可隔离而不阻塞正常批次。</p></li>
+<li><h3>补上洁净罐、托盘和残料的实体运输</h3><p>把 W05 清洗座与灌装端连接，增加容器编号、洁污分离和托盘回流。安排 R02 固体残料出库，解除长期占位。</p><p><strong>验收</strong>追踪同一只罐再次灌装、入库和出库。连续多趟后，货位、容器数和实际库存一致。</p></li>
+</ol>
+</section>
+<section id="future">
+<h2><span>03</span>从资源循环到首次独立航行</h2>
+<p>按前置条件安排后续里程碑。跨星系探索是长期目标。首次航行先验证一个可重复的短航段。</p>
+<table><thead><tr><th>里程碑</th><th>建设重点</th><th>完成标志</th></tr></thead><tbody>
+<tr><td>一 · 资源与能源</td><td data-label="建设">得墨忒耳接入矿石实采、固体仓储和按需出库。普罗米修斯同步建立发电、储能、燃料和散热预算。</td><td data-label="验收">一批矿料可入库、领出并追溯损耗。加工、推进与生活负载同时运行时能解释电量和余热变化。</td></tr>
+<tr><td>二 · 制造与维修</td><td data-label="建设">赫菲斯托斯接入制造工单，雅典娜记录故障依据。先复用 M02、O2 和外甲板巡检路线。</td><td data-label="验收">发现一块损坏面板，领料制造备件，由工蚁送达、更换、复检并收回旧件。</td></tr>
+<tr><td>三 · 舰员与生态</td><td data-label="建设">盖亚接入每日水、氧气、食物、作物和废物。阿斯克勒庇俄斯接入医疗与健康。先以 A01 八人样段试住，再评估 320 人方案。</td><td data-label="验收">建议先运行 8 人 7 个模拟日，列出每天的净损耗、补给缺口、应急余量和可持续天数。通过后再扩舱。</td></tr>
+<tr><td>四 · 母舰与地表</td><td data-label="建设">信使号从离坞到地表着陆，接通穿戴、出舱、步行、无人机协作与返航。按实际载具需求评估船坞扩容。</td><td data-label="验收">同一支队伍带装备离舰，完成地面采样，带着样本返回原泊位并交给物流系统。</td></tr>
+<tr><td>五 · 潜航与导航</td><td data-label="建设">赫尔墨斯建立航线、航段和资源余量计算。舰桥联动设备收纳、船坞封闭、能源分配、轮值与故障监测。</td><td data-label="验收">完成一次出发、潜航、抵达、采集补给和再次启航。记录外部补给、库存最低点、故障停机及剩余航程。</td></tr>
+</tbody></table>
+</section>
+<section>
+<h2><span>04</span>贯穿每一期的建造标准</h2>
+<p><strong>空间与互动</strong>　大型扩建先看全舰三维规划。新舱能从相邻已建区域往返，危险区保留观察窗。每次同步剖视、小地图、实体接口与检修净空。</p>
+<p><strong>外形与性能</strong>　保持工业风和清晰轮廓。先定结构与运动，再以小范围样板验证材质、灯光和磨损。桌面优先，按 4 GB 显存设备留余量，手机用于查看进度。</p>
+<p><strong>版本与成本</strong>　每轮集中验收一条可玩的流程，优先复用已有模型。记录测试、存档兼容和仍属演练的功能。源码与在线体验同步到 GitHub，版本工程包和档案备份到 Google Drive。</p>
+</section></main>
+<footer><span>OLYMPUS-01　·　工程基线 312b07a</span><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/README.md">工程档案</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/library/LOG.md">版本记录</a><a href="#now">回到顶部 ↑</a></footer>
+</html>

@@ -1,6 +1,6 @@
 # 数字宇宙 · 长期开发记录
 
-[资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
+[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
 ## 交接摘要
 

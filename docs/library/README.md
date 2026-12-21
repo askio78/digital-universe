@@ -1,6 +1,6 @@
 # 数字宇宙 · 资产总目录
 
-2026-12-21　｜　奥林匹斯号 V0.28.0　｜　[开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
+2026-12-21　｜　奥林匹斯号 V0.28.0　｜　[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
 
 新会话先读本页和开发记录。按模块打开源码，避免一次读取合并后的 HTML、GLB 和所有历史档案。目录编号用于检索，模型和游戏内仍沿用原有编号。
 

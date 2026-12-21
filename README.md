@@ -1,6 +1,6 @@
 # Digital Universe · 三维资产库
 
-[资产总目录](docs/library/README.md) · [长期开发记录](docs/library/LOG.md) · [版本与恢复](docs/library/RECOVERY.md)
+[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产总目录](docs/library/README.md) · [长期开发记录](docs/library/LOG.md) · [版本与恢复](docs/library/RECOVERY.md)
 
 [《数字宇宙 · 世界观与工程档案》第一卷 · 奥林匹斯计划](docs/olympus/README.md)
 
