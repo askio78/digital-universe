@@ -1,3 +1,4 @@
+import {harbourPlan} from './harbourPlan.js'
 import {fleetPlan} from './fleetPlan.js'
 import {hadesPlan} from './hadesPlan.js'
 import * as T from 'three'
@@ -79,9 +80,9 @@ export function layout(){
 }
 const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
-export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth){
+export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
- let fleet,hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ let harbour,fleet,hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
  root.visible=false;scene.add(root)
  const views=[
   ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
@@ -164,6 +165,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth){
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }
+ $('toHarbour').onclick=()=>frame('harbour')
  $('shipReset').onclick=()=>{filter=-1;state='both';shell=true;focus(-1)}
  $('shellPlan').onclick=()=>{shell=!shell;refresh()}
  $('planExit').onclick=()=>frame('all')
@@ -204,8 +206,9 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth){
   if(mode==='poseidon'&&!pipes)pipes=pipePlan(api)
   if(mode==='hades'&&!hades)hades=hadesPlan({...api,shade,mounts})
   if(mode==='fleet'&&!fleet)fleet=fleetPlan({...api,shade,mounts,berth})
-  detail=mode==='fleet'?fleet:mode==='hades'?hades:mode==='returnPlan'?study:mode==='poseidon'?pipes:null
-  for(const plan of [study,pipes,hades,fleet])if(plan&&plan!==detail)plan.toggle(false)
+  if(mode==='harbour'&&!harbour)harbour=harbourPlan({...api,shade,mounts,berth,stages})
+  detail=mode==='harbour'?harbour:mode==='fleet'?fleet:mode==='hades'?hades:mode==='returnPlan'?study:mode==='poseidon'?pipes:null
+  for(const plan of [study,pipes,hades,fleet,harbour])if(plan&&plan!==detail)plan.toggle(false)
   if(detail){detail.toggle(true);return}
   if(on){local=-1;refresh()}
   else camera.layers.set(0)

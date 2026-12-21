@@ -21,7 +21,7 @@ function icon(i){
  })
  return '<svg aria-hidden="true" fill="currentColor" viewBox="-68 -45 136 90">'+marks.join('')+'</svg>'
 }
-function bridges(p,mode,shift){
+export function bridges(p,mode,shift){
  const y=layouts[mode].y
  const b=batch(p)
  for(const s of [-1,1]){
