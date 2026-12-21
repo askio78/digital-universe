@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
-import {defaults,designs,layoutOf,checkSpace,drill} from './harbour.js'
+import {defaults,designs,layoutOf,checkSpace,drill,rackDrive,jointPose,upper,fore,berthSection} from './harbour.js'
 import {harbourModel} from './harbourModel.js'
 import {sequence} from './fleet.js'
 
@@ -69,3 +69,43 @@ sim.start(all);sim.step(.5);sim.reset()
 assert.deepEqual(sim.pos,[0,0,0])
 assert.equal(sim.queue.length,0)
 console.log(cases,'挂载组合、D 运动采样、三舰顺序释放与回接通过')
+
+// Release through the open throat. The 30 x 16 m rectangular envelope fits
+// inside the liner and moves away from the arch. Allow for inset light strips.
+const {inside,halfAngle}=berthSection
+assert.ok(halfAngle>=90)
+assert.ok(inside-.24>Math.hypot(15,8))
+assert.ok(inside*Math.sin(halfAngle*Math.PI/180)>15)
+const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]))
+let sampleCount=0
+for(const angle of [15,30,45,60])for(const lower of [0,7,14]){
+ const cfg={...defaults(),mode:'D',angle,lower},driver=rackDrive(cfg)
+ const exercise=()=>{
+  let prev=layoutOf(cfg)
+  for(let i=0;i<1250&&driver.active();i++){
+   driver.step(1/60)
+   const next=layoutOf(cfg)
+   for(const j of [1,2]){
+    const f=next[j],{base,elbow,tip,a,b}=jointPose(f)
+    near(distance(base,elbow),upper);near(distance(elbow,tip),fore)
+    near(elbow[1],base[1]+upper*Math.cos(a))
+    near(elbow[2],base[2]+upper*Math.sin(a))
+    near(tip[1],elbow[1]+fore*Math.cos(b))
+    near(tip[2],elbow[2]+fore*Math.sin(b))
+    if(driver.transfer>0)near(distance(tip,jointPose(prev[j]).tip),0)
+    assert.ok(distance(tip,jointPose(prev[j]).tip)<.65)
+    sampleCount++
+   }
+   prev=next
+  }
+  assert.ok(!driver.active())
+ }
+ driver.preview();exercise()
+ near(cfg.spread,1);near(driver.transfer,1)
+ driver.change(0);exercise()
+ near(cfg.spread,0);near(driver.transfer,0)
+ driver.change(1);exercise()
+ driver.change(1,60);exercise()
+ near(cfg.angle,60);near(driver.transfer,1)
+}
+console.log(sampleCount,'关节采样通过')

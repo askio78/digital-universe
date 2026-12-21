@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.68　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.69　·　工程基线 ASTRA-07 V2.0
 
-[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [半包覆坞壳](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourShell) · [机械挂架](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +20,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.34.0 已加入三艘百米级子舰的舰腹母港四案比选，双舷机库暂按上置规划。原 D01 保留。已完成哈迪斯挂载三维比选与波塞冬全舰管网规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.35.0 已补建 C 半包覆式弧形母港与 D 三轴可变角度挂架，双舷机库暂按上置规划。原 D01 保留。已完成哈迪斯挂载三维比选与波塞冬全舰管网规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -62,6 +62,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.35.0 舰腹母港 · 半包覆坞壳与机械挂架
+
+[查看 C 方案](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourShell) · [播放 D 方案](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [结构对照图](../../assets/olympus/harbour-structure.jpg)
+
+V0.34.0 中 C 只搭建了上方弧梁，D 使用直杆缩放示意。此次修正保留 A、B 及三舰原有位置。两项设计分别展示，尚未合并或定案。
+
+- C 采用一座共用拱架与三座分体弧形泊位。坞壳沿各舰背部包覆 192°，中舰主体长 76 米，侧舰各长 66 米。内衬、导轨、廊窗和支撑随母港保留。用「隐藏坞壳」比较锁座位置，或依次释放后查看空坞。
+- D 每艘侧舰由前后两组折臂同步托持。每组包含固定长度 20 米与 22 米的两段臂，按肩轴到腕轴的间距解算肘轴位置。腕轴随锁座倾角转动。切换收拢、展开、检修和角度时先收回登舰廊。展开到位并接通后才允许释放。可在「机械臂特写」下观察。
+- 默认 30°。几何检查覆盖标称子舰矩形截面、折臂长度与各档运动采样。面板仍按子舰包围盒与脱离范围读数，未计入新增坞壳与臂架。尚未完成全机构碰撞、受力、喷流或密封验证，通廊不可步行。
 
 ### V0.34.0 舰腹母港 · 百米级子舰
 

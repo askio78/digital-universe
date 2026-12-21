@@ -467,7 +467,12 @@ dialog button:enabled:hover{border-color:var(--ice)}
 #hbRead{display:grid;grid-template-columns:1fr 1fr;background:#132936;border-left:2px solid var(--ice);padding:7px 8px;gap:4px;margin:7px 0 10px;color:#c1d6df}
 #hbRead b{float:right;color:#f9fafc;padding:0 5px}
 #hbStudy .studyFoot .studySet{margin:6px auto 0;width:fit-content}
-#hbModes button{padding:0 17px}
+#hbModes button{padding:0 15px}
+#hbAux #hbAction{color:#ffbc7d;border-color:#986443}
+#hbStudy #hbAux button{height:28px;padding:0 12px}
+#hbStudy #hbAux{padding:4px}
+#hbStudy #hbDriveInfo{font-size:11px;color:#8ee5f0;margin:-3px 0 10px}
+@media(max-height:610px){#hbStudy .studyFoot{bottom:4px}#hbStudy #hbAux{position:absolute;bottom:96px;left:50%;transform:translateX(-50%)}}
 #hbStudy button:disabled{opacity:.42;cursor:default}
 #hbStudy .studyFoot{max-width:100%}
 @media(min-width:961px){#hbStudy.open .studyFoot{left:calc(50% - 161px)}}
@@ -552,6 +557,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
   <label for="hbLower" class="studyRow">整体下移<b id="hbDepth"></b></label>
   <input type="range" id="hbLower" min="0" max="14" step="1" value="0">
   <div class="studySet" id="hbArms" hidden><button>收拢</button><button>展开</button><button>调平检修</button></div>
+  <p id="hbDriveInfo"></p>
   <small>02　净空初查　/　米</small>
   <div id="hbRead"></div>
   <div class="studySet" id="hbLayers"><button>脱离范围</button><button>登舰路线</button><button>标注</button></div>
@@ -562,7 +568,8 @@ dialog button:enabled:hover{border-color:var(--ice)}
   <p id="hbNote"></p>
  </aside>
  <div class="studyFoot">
-  <div class="studySet" id="hbModes"><button>A　三叉</button><button>B　错层</button><button>C　弧形</button><button>D　可变</button></div>
+  <div class="studySet" id="hbAux"><button id="hbFocus">泊位特写</button><button id="hbAction">隐藏坞壳</button></div>
+  <div class="studySet" id="hbModes"><button>A　三叉</button><button>B　错层</button><button>C　半包覆</button><button>D　可变臂</button></div>
   <div class="studySet" id="hbViews"><button>全舰</button><button>中段</button><button>母港</button><button>轴向</button><button>舰腹</button><button>登舰厅</button><button>释放</button></div>
  </div>
 </section>
