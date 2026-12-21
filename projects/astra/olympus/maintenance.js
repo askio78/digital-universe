@@ -9,6 +9,7 @@ export function clearShop(x,z,doors){
  if(z< -27.5)return x>=341.65&&x<=352.35&&z>=-32.74
  if(x<337.55||x>356.45)return false
  if(z> -22.48&&x>341.36&&x<353.62)return false
+ if(x>340.4&&x<344.94&&z< -24.54)return false
  if(z< -25.62&&(x<345.46||x>348.54))return false
  return x<355.58||z> -22.4
 }

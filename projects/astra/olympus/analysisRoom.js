@@ -5,6 +5,7 @@ export const inLab=p=>p.y===0&&p.x>=275&&p.x<=295&&p.z< -20.5&&p.z>=-27.5
 export const atLabScreen=p=>inLab(p)&&Math.abs(p.x-285)<2.9&&p.z<=-22.4
 export function clearLab(x,z,opening){
  if(Math.abs(z+20.5)<=.54)return Math.abs(x-285)+.32<=opening*1.38
+ if(x>284.47&&x<289.41&&z< -24.57)return false
  if(x<275.6||x>294.4||z< -25.68)return false
  if(z> -22.15&&Math.abs(x-285)>1.64)return false
  if(Math.hypot(x-279,z+24)<1.63)return false
@@ -94,7 +95,7 @@ export function analysisRoom(root,b,sign){
  let last=''
  return (rows,stock,state,detail,now)=>{
   crystal.rotation.y=now*.00033
-  const key=[rows.length,rows.at(-1)?.id,stock.stockWater,stock.ice,stock.cargo,state,detail].join('/')
+  const key=[rows.length,rows.filter(r=>r.retired).length,rows.at(-1)?.id,stock.stockWater,stock.ice,stock.cargo,state,detail].join('/')
   if(key===last)return
   last=key
   const {water,waste,counts}=report(rows)
@@ -105,7 +106,7 @@ export function analysisRoom(root,b,sign){
   }
   rect(0,0,1440,450,'#081828')
   text('M01    /    '+(detail?'总仓分布    ·    实采水冰':'任务准备    ·    信使号'),50,65,43,'#edf6fa')
-  text('R02    '+rows.length+' / 48 批',1030,64,35,orange)
+  text('R02    '+rows.filter(r=>!r.retired).length+' / 48 罐',1030,64,35,orange)
   rect(50,94,1340,3,'#38647a')
   if(detail){
    for(let i=0;i<8;i++){

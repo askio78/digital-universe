@@ -13,8 +13,8 @@ export {capacity} from './recycling.js'
 export const totals=rows=>destinations.map((_,i)=>rows.reduce((n,r)=>n+(r.sent?.[i]||0),0))
 export function sources(rows){
  const count=Array(8).fill(0)
- return rows.filter(r=>r.lane===-1).map(row=>{
-  const i=count[row.sector-1]++
+ return rows.filter(r=>r.lane===-1&&!r.retired).map(row=>{
+  const i=row.bin??count[row.sector-1]++
   return {id:row.id,sector:row.sector,i,kg:available(row),slot:socket(row.sector,0,i)}
  })
 }

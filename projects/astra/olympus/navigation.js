@@ -23,7 +23,7 @@ function marker(x,y,a){
  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.stroke();ctx.fill()
  ctx.restore()
 }
-export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
+export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
  // Project one forward step in the same local chart as the player. Map axes
@@ -55,8 +55,11 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    for(const a of [20,183])line(a,118,97,14,'#223345')
    line(119,45,82,5,cyan)
    line(222,65,53,29,'#182f44')
-   line(px(288.66)-4,py(-26.54)-3,8,6,cyan);text('循环',px(288.66),72,cyan,10)
-   text('航前简报',248,84,white);text('任务终端',160,72,cyan)
+   line(px(285.2),py(-25.09),3.46*14,2,orange)
+   text('W06',px(285.2),91,orange,10)
+   if(collect?.i===1)line(px(288.66+collect.x)-3,py(-25.09)-2,6,6,cyan)
+   line(px(288.66)-4,py(-26.54)-3,8,6,cyan);text('循环',px(288.66)+8,68,cyan,10)
+   text('航前简报',248,84,white);text('任务终端',149,69,cyan)
    text('冰体投影',75,89,white);text('G01　/　285 m',160,160,white)
    locate(px,py);return
   }
@@ -69,6 +72,9 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    line(91,132,136,10,'#233647')
    for(const a of [48,186])line(a,93,80,10,'#233647')
    text('O2   /   观景',154,66,white);text('M02   /   维修间',158,120,white)
+   line(px(341.14),py(-25.06),3.04*12,2,orange)
+   text('W06',px(340),114,orange,10)
+   if(collect?.i===2)line(px(344.18+collect.x)-3,py(-25.06)-2,6,6,cyan)
    line(px(344.18)-4,py(-26.51)-3,8,6,cyan);text('循环',px(344.18),85,cyan,10)
    text('← 313 m',51,166);text('387 m →',263,166);text('值班台',164,140,cyan,10)
    locate(px,py);return
@@ -198,7 +204,10 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   line(21,py(108.71),278,1,cyan)
   const pick=rail.delivery?.pose
   line(px(pick?.x||0)-4,py(108.71)-3,8,6,orange)
-  text('W05',px(pick?.x||0),py(108.71)+16,orange,10)
+  text(pick?.i===3?'W05 回罐':'W05',px(pick?.x||0),py(108.71)+16,orange,10)
+  line(px(6.38),py(98.91),22,2,orange)
+  text('W06',px(5.2),179,orange,10)
+  if(collect?.i===0)line(px(4+collect.x)-3,py(98.91)-2,6,6,cyan)
   text('接驳大厅',160,182,white)
   locate(px,py,arc)
   return
@@ -248,7 +257,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   for(let i=0;i<9;i++)line(152,53+11*i,16,1,muted)
   line(82,151,156,17,'#347782')
   line(145,py(rail.offset+4.5)-6,30,12,cyan)
-  if(aft){line(193,153,6,5,cyan);text('E02 循环',234,148,cyan,10)}
+  if(aft){line(193,153,6,5,cyan);text('E02 · W06',248,148,cyan,10);line(196,155,22,2,orange);if(collect?.i===0)line(193+collect.x*9,153,6,6,cyan)}
   text('轴向通道',44,61,muted,11,'left')
   text('接驳舱',185,py(rail.offset+4.5)+(rail.offset>75?-10:16),cyan,11,'left')
   text(aft?'环廊':'A 区',94,183);text('到站大厅',160,183,white);text(aft?'育苗':'环廊',226,183)

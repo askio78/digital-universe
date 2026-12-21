@@ -12,13 +12,31 @@ const slot=(kind,i)=>({
 })
 // One pair per receipt. Counts and masses are derived, never incremented on seek.
 export function shelves(rows,sector,lane){
- const counts=[0,0,0],stored=[]
+ const counts=[0,0,0],stored=[],occupied=new Set()
  for(const row of rows)if(row.sector===sector){
-  for(const kind of [row.lane<0?0:1,2])stored.push(slot(kind,counts[kind]++))
+  if(!row.retired){
+   const kind=row.lane<0?0:1
+   const i=row.bin??counts[kind]
+   stored.push(slot(kind,i));counts[kind]++
+   if(!kind)occupied.add(i)
+  }
+  stored.push(slot(2,counts[2]++))
  }
  const kind=lane<0?0:1
+ let free=0
+ while(occupied.has(free))free++
  return {stored,full:counts[kind]>=6||counts[2]>=12,
-  targets:[slot(kind,counts[kind]),slot(2,counts[2])]}
+  targets:[slot(kind,kind?counts[kind]:free),slot(2,counts[2])]}
+}
+export const waterFull=rows=>Array.from({length:8},(_,i)=>i+1).every(id=>shelves(rows,id,-1).full)
+// Keep each receipt at its original address. A tank returned after receipt N
+// can supply a free bin only to batches N+1 and later.
+export function waterBin(rows,sector){
+ const used=new Set(rows.filter(r=>r.sector===sector&&(!r.retired||r.retired>rows.length)).map(r=>r.bin))
+ let i=0
+ while(used.has(i))i++
+ if(i>=6)throw Error('净水货架已满')
+ return i
 }
 export const available=row=>(row.product/10)-(row.sent?.reduce((n,v)=>n+v,0)||0)
 export function balance(rows){

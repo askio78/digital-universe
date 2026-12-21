@@ -1,6 +1,7 @@
 import {accounts} from './recycling.js'
 import {totals,request} from './delivery.js'
-import {receive} from './warehouse.js'
+import {checkRecovery} from './recovery.js'
+import {receive,waterBin,available} from './warehouse.js'
 import {position,thrust} from './thrust.js'
 import {cycleTime,sealTime} from './transferBay.js'
 // Integer kilograms. Keep one shared inventory per module type, including while detached.
@@ -8,7 +9,7 @@ export const initial=()=>({cargo:0,ice:0,water:0,grey:0,loss:0,total:0})
 // A 20 kg shipping unit is a reusable 4 kg case plus 16 kg from TK-01.
 export function deposit(s,row){
  if(s.ice<16||row.lane!==-1||row.product!==150||typeof row.id!=='string'||row.id.length>64)throw Error('批次无效')
- const rows=s.r02||[],next=receive(rows,row)
+ const rows=s.r02||[],next=receive(rows,{...row,bin:waterBin(rows,row.sector)})
  if(next===rows)throw Error('重复入库')
  s.r02=next;s.ice-=16
 }
@@ -22,18 +23,23 @@ export function decode(raw){
   s[k]=n
  }
  if(f.r02!==undefined){
-  if(!Array.isArray(f.r02)||f.r02.length>48)throw Error()
+  if(!Array.isArray(f.r02)||f.r02.length>96)throw Error()
   s.ice+=16*f.r02.length
-  for(const {id,sector,lane,product,sent} of f.r02){
+  for(const {id,sector,lane,product,sent,retired} of f.r02){
    const row={id,sector,lane,product}
    if(sent!==undefined){
     if(!Array.isArray(sent)||sent.length!==3||sent.some(n=>!Number.isInteger(n)||n<0)||sent.reduce((a,b)=>a+b,0)>15)throw Error('出库记录无效')
     row.sent=sent
    }
+   if(retired!==undefined){
+    if(!Number.isInteger(retired)||retired<=(s.r02?.length||0)||retired>f.r02.length||available(row)!==0)throw Error('空罐签收无效')
+    row.retired=retired
+   }
    deposit(s,row)
   }
  }
- accounts(totals(s.r02||[]),f.loops)
+ const books=accounts(totals(s.r02||[]),f.loops)
+ if(f.recovered!==undefined){checkRecovery(books,f.recovered);s.recovered=f.recovered}
  if(f.loops)s.loops=f.loops
  if(f.order){
   const {id,to,kg}=f.order
@@ -45,7 +51,7 @@ export function decode(raw){
  return s
 }
 // Preserve a canonical order even if an order and a local cycle finish concurrently.
-export const encode=({loops,order,...s})=>JSON.stringify({...s,loops,order,schema:'olympus/water/1'})
+export const encode=({loops,order,recovered,r02,...s})=>JSON.stringify({...s,r02:r02?.map(({bin,...r})=>r),loops,recovered,order,schema:'olympus/water/1'})
 export function operations(s,slots,berthed){
  const tank=slots.includes('TK-01'),rack=slots.includes('FR-02')
  return {

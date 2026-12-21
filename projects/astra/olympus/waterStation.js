@@ -1,3 +1,4 @@
+import {dropX} from './recovery.js'
 import {circuits,stageName,readings} from './recycling.js'
 import * as T from 'three'
 import {handling,myrmidon} from './myrmidon.js'
@@ -28,11 +29,101 @@ function batchFittings(group,animated=[]){
   group.remove(...parts);group.add(mesh)
  }
 }
+// Each receiver has a short floor lane in front of its service plinth.
+// The helper and the two trays share one pose in station-local metres.
+function buildCollector(root,i){
+ const g=new T.Group();root.add(g)
+ const dx=dropX[i],floor=-1.668,h=floor+.57
+ const b=(...p)=>part(g,...p)
+ const dark=0x091724
+ b(navy,dx/2,floor-.034,1.38,Math.abs(dx)+.94,.063,.744)
+ for(const k of [-1,1]){
+  b(steel,dx/2,floor-.014,1.45+k*.215,Math.abs(dx)+.89,.029,.075)
+  b(k>0?orange:ice,dx/2,floor+.002,1.45+k*.278,Math.abs(dx)+.89,.007,.014)
+ }
+ for(let n=0;n<12;n++)b(white,dx*n/11,floor+.005,1.766,.095,.008,.023)
+ // Plinths and rear conduits connect the sealed ports to their worktops.
+ for(const x of [0,dx]){
+  b(steel,x,-1.598,.314,.845,.172,.389)
+  b(navy,x,-.617,.148,.627,.217,.292)
+  if(!i)b(steel,x,-1.11,-.158,.734,.938,.609)
+ }
+ const ports=[0,dx].map((x,j)=>{
+  b(navy,x,h,.32,.872,.91,.379)
+  b(dark,x,h,.522,.506,.446,.019)
+  for(const k of [-1,1]){
+   b(steel,x+k*.294,h,.519,.072,.89,.099)
+   b(white,x,h+k*.416,.532,.838,.067,.07)
+   b(j?ice:orange,x+k*.389,h,.527,.023,.653,.024)
+   for(let a=-1;a<=1;a++)b(steel,x+k*.349,h+a*.105,.544,.064,.016,.031)
+  }
+  const panel=document.createElement('canvas');panel.width=640;panel.height=110
+  const tex=new T.CanvasTexture(panel);tex.colorSpace=T.SRGBColorSpace
+  const screen=new T.Mesh(new T.PlaneGeometry(.526,.091),new T.MeshBasicMaterial({map:tex}))
+  screen.position.set(x,h+.309,.554);g.add(screen)
+  const c=panel.getContext('2d')
+  const gate=b(steel,x,h,.536,.508,.436,.019)
+  const tray=b(white,x,h-.181,.52,.416,.043,.42)
+  const foot=b(steel,x,h-.23,.52,.23,.058,.23)
+  const led=b(j?ice:orange,x,h-.204,.74,.348,.016,.009)
+  let last=''
+  return (q,text)=>{
+   const u=Math.min(1,q*5),d=Math.max(0,(q-.2)/.8)
+   gate.scale.y=.436*(1-u)+.001;gate.position.y=h+.218*u
+   tray.position.z=.31+.52*d;led.position.z=tray.position.z+.216
+   foot.scale.z=.14+.43*d;foot.position.z=.411+.216*d
+   if(last===text)return
+   last=text;c.fillStyle='#061421';c.fillRect(0,0,640,110)
+   c.fillStyle=j?'#90f4fc':'#ffc073';c.font='bold 64px sans-serif'
+   c.textAlign='center';c.fillText(text,320,78,616);tex.needsUpdate=true
+  }
+ })
+ const bot=myrmidon()
+ bot.root.name='W06 / '+destinations[i].code+' 回收工蚁'
+ bot.root.rotation.y=Math.PI;g.add(bot.root)
+ const parcel=new T.Group();g.add(parcel)
+ const box=(...p)=>part(parcel,...p)
+ box(dark,0,0,0,.354,.31,.296)
+ for(const k of [-1,1]){
+  box(white,0,k*.14,0,.368,.036,.314)
+  box(steel,k*.18,0,0,.008,.193,.167)
+  box(orange,k*.136,.149,0,.037,.031,.318)
+ }
+ const bottle=box(orange,0,0,0,.284,.239,.316,drum)
+ const cores=[0,1,2,3].map(()=>box(ice,0,0,.144,.054,.214,.054,drum))
+ const face=box(steel,0,0,.153,.305,.247,.01)
+ const tag=box(orange,0,0,.16,.214,.083,.012)
+ const top=box(orange,0,.162,0,.243,.008,.178)
+ let prev
+ return state=>{
+  const p=state?.collect?.i===i?state.collect:null
+  const book=state?.returns
+  if(!p&&prev===book)return
+  prev=p?null:book
+  const x=p?.x??dx
+  bot.root.position.set(x,floor,1.45)
+  bot.pose({reach:p?.reach||0,grip:p?.grip||0,inset:p?.inset||0,lift:p?.lift||0,
+   scan:p?.grip?0:.46,travel:0,z:15-x,dock:p?0:1,carrying:p?.grip===1})
+  const q=book?.pending[i]||[0,0]
+  ports[0](p?.extend||0,destinations[i].code+'  /  '+q[0]+' kg · '+q[1]+' 枚')
+  const totals=book?.counts
+  const signed=totals&&(totals[2*i]||totals[2*i+1])
+  ports[1](p?.receive||0,p?.receive?'核对封签':signed?'已收 '+totals[2*i]+' kg · '+totals[2*i+1]+' 枚':'W06  /  隔离柜')
+  parcel.visible=!!p?.visible
+  if(!p)return
+  parcel.position.set(p.cargoX,h+.095*p.lift,p.cargoZ)
+  bottle.visible=!p.k
+  cores.forEach((c,j)=>{c.visible=!!p.k&&j<p.qty;c.position.x=.076*(j-(p.qty-1)/2)})
+  face.visible=tag.visible=!p.k
+  top.material=materials.get(p.k?ice:orange)
+ }
+}
 // Compact, sealed work cell between the receiver and the local return cartridge.
 export function station(root,i){
  const {code,x,z,label}=destinations[i],spec=circuits[i]
  const g=new T.Group();g.position.set(x,0,z);root.add(g);g.name=code+' / '+spec.task
  const b=(...p)=>part(g,...p)
+ const runCollector=buildCollector(g,i)
  const dark=0x071824,turquoise=0x199fce,amber=0xf68a34
  b(navy,0,.01,-.065,1,.99,.22)
  if(i){
@@ -120,6 +211,7 @@ export function station(root,i){
  m.position.set(0,.307,.16);g.add(m)
  let last=''
  return state=>{
+  runCollector(state)
   const book=state?.books?.[i],job=state?.jobs?.[i],p=state?.pose
   const {clean:n,grey}=readings(book||{clean:0,grey:0},job),t=job?.progress||0
   const active=p?.to===i&&p.flow>0&&p.flow<1
@@ -168,9 +260,10 @@ export function picker(hall,b,sign){
  const fork=part(hall,steel,0,0,0,.26,.038,.61)
  // The pump draws from above, leaving two floor patrol lanes clear.
  b(navy,0,1.11,109.09,.68,.42,.49)
- sign('W05  /  泵站',0,1.092,108.835,.56)
+ sign('W05  /  清洗泵站',0,1.092,108.835,.63)
  const valve=part(hall,white,0,0,109.09,.105,1,.105,drum)
  const tip=part(hall,orange,0,0,109.09,.172,.06,.172,drum)
+ const wash=part(hall,ice,0,.87,109.09,.408,.024,.408,drum)
  const tank=new T.Group();hall.add(tank)
  const fluid=part(tank,0x248bca,0,0,0,.308,1,.308,drum)
  part(tank,navy,0,0,0,.3,.33,.3,drum)
@@ -185,13 +278,15 @@ export function picker(hall,b,sign){
   bot.root.position.set(0,y,108.71)
   bot.pose({reach:p?.reach||0,grip:p?.grip||0,lift:p?.lift||0,inset:p?.inset||0,scan:0,travel:0,carrying:p?.grip===1,z:parkedZ})
   tray.position.y=y-.026;rail.position.y=(y+1.28)/2;rail.scale.y=1.28-y
-  const end=.825-.278*(p?.sealValve||0)
+  const end=p?.hoist?Math.min(.89,.547+.87*p.hoist):.825-.278*(p?.sealValve||0)
   valve.scale.y=1-end;valve.position.y=(1+end)/2;tip.position.y=end
-  tank.visible=fork.visible=!!p
+  wash.visible=!!p?.clamped
+  tank.visible=!!p&&p.hoist!==1;fork.visible=!!p&&!p.clamped
   if(!p)return
   const a=p.source.slot
   fork.position.set(a.x,a.y-.203,109.98-.65*p.fork)
   tank.position.set(p.grip===1?x:a.x,p.grip===1?p.y+.095*p.lift:a.y,p.z)
+  if(p.clamped)tank.position.set(0,.365+.87*p.hoist,109.09)
   gauge.position.y=-.12+.214*p.level;gauge.visible=p.level>0
   fluid.visible=p.level>0;fluid.scale.y=.294*p.level;fluid.position.y=-.147+fluid.scale.y/2
  }

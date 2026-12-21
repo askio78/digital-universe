@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.59　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.60　·　工程基线 ASTRA-07 V2.0
 
-[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0270#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -54,6 +54,20 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.28.0 工蚁回运与空罐复用
+
+[维修间演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnShop) · [分析室演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnLab) · [育苗区演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnEco) · [总仓空罐](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnTank) · [实采清单](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#returnDesk) · [实测图](../../assets/olympus/returns.jpg)
+
+**操作**　总装台的工程工坊中选择「工蚁回运」，或在舰内打开「用水与配送 → 工蚁回运」。每个演练链接单独初始化，不改实采。选择区域和物品后点「派出工蚁」。全舰模式按育苗区、分析室、维修间、总仓顺序回运。可选 1×、2×、4×，可在本趟完成后停止。靠近作业区时可以跟随，按 WASD 返回人物。跨区继续调度，镜头留在人物所在舱段。按 J 查看实采签收合计。
+
+**W06 舱内回收工蚁**　三个水站各有独立短途工蚁通道、出件托盘和密封隔离柜。橙色浓液箱与蓝色废滤芯盒分趟运输，每趟最多 4 kg 或 4 枚。按每批完成过滤消耗 1 枚滤芯估算，旧存档以已完成过滤批数补记。废滤芯按件统计，不计入水质量。浓液由原舱待运转为本舱隔离柜封存，不增加净水量。
+
+**W05 总仓**　净水耗尽后，工蚁将空罐交给泵站顶部的清洗座。清洗检漏完成后释放净水位，同批残料继续留仓。原罐的配送记录保留，邻位不移动。后续实采入库优先消耗已验收的洁净罐，按货区空位安排水罐。每区 6 个净水位、12 个残料位，残料满区后需改投其他货区。
+
+**结算**　每趟在目的地签收时更新实采存档。刷新或关闭会取消未签收的任务，可重新派工。已收物资不会重复扣减。演练预置 7 趟，共 6 kg 浓液、4 枚滤芯和 1 只空罐。回运与水站作业、总仓配送、入库互锁。走动、收起界面和查看物资不打断回运。
+
+**范围**　W06 本期止于各舱隔离柜。跨舱转送至集中处理线、浓液再处理与滤芯拆解仍待建造。清洗检漏按工序计时，洁净罐复用按库存核算，尚未模拟空罐从总仓送往灌装线的运输。
 
 ### V0.27.0 各舱用水与回收
 

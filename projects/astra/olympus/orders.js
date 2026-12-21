@@ -1,3 +1,4 @@
+import {returnPanel} from './returnPanel.js'
 import {cyclePanel} from './cyclePanel.js'
 import {sources,capacity,request,acknowledge,destinations,dispatchPose} from './delivery.js'
 const $=id=>document.getElementById(id)
@@ -10,6 +11,15 @@ export function orders(live,rail,monitor,wake){
  let source=live,job=null,t=0,speed=1,notice='',error=''
  const select=$('sourceTank'),amount=$('litres'),dest=$('sinks')
  const loop=cyclePanel(state,live,()=>source,stock,wake)
+ const returns=returnPanel(state,live,rail,monitor,()=>source,stock,wake)
+ function openReturns(i){
+  $('supplyControls').hidden=$('loopControls').hidden=true
+  $('returnControls').hidden=false
+  for(const id of ['loopTab','supplyTab','returnTab'])$(id).setAttribute('aria-pressed',String(id==='returnTab'))
+  $('drawer').scrollTop=0
+  returns.open(i)
+ }
+ $('returnTab').onclick=()=>openReturns(rail.atRack?3:rail.localStation??-1)
  const all=()=>source.rows()
  const selected=()=>Number(dest.value)
  destinations.forEach(({code,label},i)=>dest.add(new Option(code+'　'+label,i)))
@@ -21,7 +31,7 @@ export function orders(live,rail,monitor,wake){
   if(job)select.value=job.source.id
   else if(list.some(a=>a.id===id&&a.kg))select.value=id
   if(!select.length)select.add(new Option('暂无可用净水',''))
-  loop.load()
+  loop.load();returns.load()
   $('waterTotal').textContent=list.reduce((s,r)=>s+r.kg,0)+' kg'
   $('waterSource').textContent=state.demo?'配送演练 · 独立库存':'R02 总仓 · 实采净水'
   $('waterPractice').textContent=state.demo?'返回实采':'试用演练库存'
@@ -34,17 +44,17 @@ export function orders(live,rail,monitor,wake){
  }
  function show(){
   const pose=state.pose,i=selected()
-  const changed=[pose?.phase,Math.ceil((job?.end-t)/speed),Math.floor(100*pose?.progress),speed,state.follow,rail.atRack,rail.liveStock===source,monitor.active(),live.processing,state.demo,select.value,i,amount.value,notice,error].join('|')
+  const changed=[pose?.phase,Math.ceil((job?.end-t)/speed),Math.floor(100*pose?.progress),speed,state.follow,rail.atRack,rail.liveStock===source,monitor.active(),live.processing,live.returning,state.demo,select.value,i,amount.value,notice,error].join('|')
   if(changed===display)return
   display=changed
   const limit=Math.min(sources(all()).find(a=>a.id===select.value)?.kg||0,state.books[i].free)
   amount.max=job?15:limit||15
   $('kg').textContent=amount.value+' kg'
-  $('orderNow').disabled=!!job||!limit||!!monitor.active()
-  $('orderNow').textContent=job?'配送中':monitor.active()?'入库作业中':!limit?state.books[i].free===0?(state.books[i].grey?'已预留回注空间':'接收罐已满'):'请先采集入库':state.demo?'开始演练':'确认申领'
+  $('orderNow').disabled=live.returning||!!job||!limit||!!monitor.active()
+  $('orderNow').textContent=live.returning?'工蚁回运中':job?'配送中':monitor.active()?'入库作业中':!limit?state.books[i].free===0?(state.books[i].grey?'已预留回注空间':'接收罐已满'):'请先采集入库':state.demo?'开始演练':'确认申领'
   for(const el of [select,amount,dest,$('waterPractice')])el.disabled=!!job||!!monitor.active()
-  if(live.processing)$('waterPractice').disabled=true
-  $('tracePicker').disabled=!rail.atRack||rail.liveStock!==source
+  if(live.returning||live.processing)$('waterPractice').disabled=true
+  $('tracePicker').disabled=live.returning||!rail.atRack||rail.liveStock!==source
   $('tracePicker').textContent=state.follow?'返回人物':'跟随 W05'
   $('orderSpeed').disabled=!job
   $('orderSpeed').textContent=speed+'×'
@@ -52,12 +62,16 @@ export function orders(live,rail,monitor,wake){
   $('orderBar').value=pose?.progress||(notice?1:0)
   $('orderStatus').textContent=job?'S0'+job.source.sector+' → '+destinations[job.to].code+'　'+job.kg+' kg · '+(job.signed?'已结算':'已预留')+' · 约 '+Math.ceil((job.end-t)/speed)+' 秒':
    state.demo?'演练仅本页有效，不写实采库存':!live.saved()?'存储不可用，仅本页有效':'接收端锁定后结算，原罐送回货架'
-  $('ordersKey').textContent=job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
+  $('ordersKey').textContent=live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
  }
  function use(demo,seed=false){
-  if(job||live.processing||monitor.active())return
+  if(job||live.returning||live.processing||monitor.active())return
   if(seed)demoRows.forEach((r,i)=>{r.sent=[0,0,0];r.sent[i]=10})
-  loop.reset()
+  if(seed==='returns'){
+   demoRows[0].sent=[15,0,0]
+   training.state.loops=[2,2,4]
+  }
+  returns.reset();loop.reset()
   source=demo?training:live;state.demo=live.demo=demo;notice=error='';state.follow=false
   rail.liveStock=source;rail.refreshStock=true
   amount.max=15;amount.value=5;stock();show();wake()
@@ -70,9 +84,12 @@ export function orders(live,rail,monitor,wake){
   rail.liveStock=source;rail.refreshStock=true
   show();wake()
  }
- $('waterPractice').onclick=()=>use(!state.demo)
+ $('waterPractice').onclick=()=>{
+  const preset=!state.demo&&!$('returnControls').hidden&&!demoRows.some(r=>r.sent)
+  use(!state.demo,preset?'returns':false)
+ }
  $('orderNow').onclick=()=>{
-  if(job||monitor.active())return
+  if(job||live.returning||monitor.active())return
   try{
    const order={id:select.value,to:selected(),kg:Number(amount.value)}
    if(!state.demo)live.unchanged()
@@ -89,7 +106,7 @@ export function orders(live,rail,monitor,wake){
   live.refresh();stock();show();wake()
  }
  function tick(dt){
-  if(!rail.atRack)state.follow=false
+  if(!rail.atRack&&!live.returning)state.follow=false
   const pending=live.state.order
   if(!state.demo&&!job&&pending&&!monitor.active()){
    use(false);select.value=pending.id;dest.value=pending.to;amount.max=15;amount.value=pending.kg;start(pending)
@@ -119,10 +136,10 @@ export function orders(live,rail,monitor,wake){
    stock()
    if(rail.liveStock===source)rail.refreshStock=true
   }
-  loop.tick(dt)
-  if(job||live.processing||!display||!$('orders').hidden)show()
+  returns.tick(dt);loop.tick(dt)
+  if(job||live.returning||live.processing||!display||!$('orders').hidden)show()
   if(!$('orders').hidden)loop.render()
  }
  stock();show()
- return {state,use,tick,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing},training}
+ return {state,use,tick,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning},training}
 }

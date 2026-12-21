@@ -1,4 +1,6 @@
 import {destinations as waterStations} from './delivery.js'
+import {dropX} from './recovery.js'
+import {waterFull} from './warehouse.js'
 import {orders} from './orders.js'
 import {observation,above,lobby,platform,aboard as inLift,shaftX} from './lookout.js'
 import {hud} from "./hud.js"
@@ -479,6 +481,11 @@ function visitDepot(live=mission.live.rows().length?mission.live:null){
  }
 }
 $('depotEntry').onclick=()=>visitDepot()
+$('returnEntry').onclick=()=>{
+ visitDepot(mission.live)
+ if($('orders').hidden)$('ordersKey').click()
+ waterRoute.openReturns(-1)
+}
 function beginInbound(i=0){
  $('supplyVisit').click()
  if(!monitor.active()){say('请先回坞断电');return}
@@ -839,7 +846,7 @@ function updateDock(cam){
  }
 }
 function flightBlock(stock,rows){
- return hot()?'主机未冷却':!systems.slots.includes('TK-01')?'缺少 TK-01':rows.length>=48?'净水货位已满':stock.ice>80?'低温仓余量不足':flight.open||flight.hatch||flight.link?'登艇廊双门未闭':flight.phase!=='停泊'||flight.power!=='断电'||!flight.locked?'等待回坞断电':''
+ return hot()?'主机未冷却':!systems.slots.includes('TK-01')?'缺少 TK-01':waterFull(rows)?'净水货位已满':stock.ice>80?'低温仓余量不足':flight.open||flight.hatch||flight.link?'登艇廊双门未闭':flight.phase!=='停泊'||flight.power!=='断电'||!flight.locked?'等待回坞断电':''
 }
 function walk(dt){
  const {cam}=deck
@@ -1005,7 +1012,7 @@ function walk(dt){
   const task=q.manual&&q.id===id
   $('bearing').textContent=Math.abs(localX())<.94?'面向出口':'对准蓝线'
   const latest=rail.goods.at(-1)
-  const marks=latest?.sector===id?' · '+report.slots.slice(-2).map(slot=>slot.name).join(' / '):''
+  const marks=latest?.sector===id?' · '+report.slots.slice(latest.retired?-1:-2).map(slot=>slot.name).join(' / '):''
   $('deckName').textContent='R02　/　'+(rail.liveStock===waterRoute.training?'配送演练':rail.liveStock?'实采':'演练')+'总仓'+(latest?'　最近入库 S0'+latest.sector+marks+' · 绿灯标记':'　暂无入库 · 可启动入库演练')
   $('readout').textContent=report.summary
   $('rackCheck').textContent='巡检 S0'+id+' E'
@@ -1157,6 +1164,7 @@ function walk(dt){
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
  nearWater=waterStations.findIndex(({x,z},i)=>(i?aboardWay():inHall()&&aft())&&Math.hypot((i?person.x:localX())-x,person.z-z)<2.9)
+ rail.localStation=inHall()&&aft()&&!inWarehouse()&&Math.abs(localX())<7.5?0:lab?1:workshop&&person.z>=-27.5?2:-1
  $('waterHere').hidden=nearWater<0
  if(nearWater>=0){
   const station=waterStations[nearWater]
@@ -1166,15 +1174,23 @@ function walk(dt){
  if(waterRoute.active||rail.delivery.demo){
   for(const id of ['runInbound','oreInbound','switchStock','voyage'])$(id).hidden=true
  }
+ const pickup=rail.delivery.collect
+ if(rail.delivery.follow&&pickup&&pickup.i<3&&pickup.i===rail.localStation){
+  const {i,x,k,phase}=pickup,d=waterStations[i],base=d.x+(i?0:431)+x
+  cam.position.set(base-1.21,-.55,d.z+2.66)
+  cam.lookAt(base,-1.16,d.z+1.03)
+  $('readout').textContent=d.code+' · W06　/　'+(k?'废弃滤芯':'封存浓液')
+  $('info').textContent=phase+'　/　WASD 返回人物'
+ }
  if(rail.delivery.follow&&inWarehouse()){
   const p=rail.delivery.pose,u=p?.x||0
   const side=(p?.source.slot.x??0)>0?-1:1
   cam.position.set(431+u+side*1.24,.27,107.23)
   cam.lookAt(431+u,(p?.y??.27)-.12,109)
-  if(p)$('readout').textContent='取罐位 S0'+p.source.sector+' · W-0'+(p.source.i+1)+'　/　申领 '+p.kg+' kg'
+  if(p)$('readout').textContent='取罐位 S0'+p.source.sector+' · W-0'+(p.source.i+1)+(pickup?'　/　空罐回收':'　/　申领 '+p.kg+' kg')
   $('info').textContent='W05 · '+(p?.phase||'泵站待命')+'　/　WASD 返回人物'
  }
- if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?(wing?{wing:true,down:boat.wing.down}:car.lower?{lower:true}:duty?{...flight,remote:true,phase:duty.dock||'停泊'}:flight):null)
+ if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?(wing?{wing:true,down:boat.wing.down}:car.lower?{lower:true}:duty?{...flight,remote:true,phase:duty.dock||'停泊'}:flight):null,rail.delivery.collect)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  if(inDock()&&!windowBay&&person.z>35&&cam.position.distanceToSquared(berth.craft.position)<130)cam.layers.enable(3)
  const cutaway=tailCam&&flight.phase==='就座'
@@ -1224,9 +1240,10 @@ if(['#freightDeck','#liftD01','#works'].includes(location.hash)){
  $('enter').click();visitStop(false,location.hash==='#liftD01'?'lift':'freight')
  if(location.hash==='#works'){person.x=330.35;person.z=42.25;yaw=-1.13;pitch=.19}
 }
-const sampleStation=['#irrigation','#labWash','#toolWash'].indexOf(location.hash)
+const sampleReturn=['#returnEco','#returnLab','#returnShop','#returnTank'].indexOf(location.hash)
+const sampleStation=sampleReturn>=0?sampleReturn:['#irrigation','#labWash','#toolWash'].indexOf(location.hash)
 if(sampleStation>=0||['#delivery','#supplyDesk','#nursery','#labTank','#shopTank'].includes(location.hash)){
- const route=['#nursery','#labTank','#shopTank'][sampleStation]||location.hash
+ const route=['#nursery','#labTank','#shopTank','#supplyDesk'][sampleStation]||location.hash
  if(route==='#labTank'||route==='#shopTank'){
   $('enter').click();gateStop.click()
   person.x=route==='#labTank'?288.66:344.18;person.z=-24;yaw=-Math.PI/2;pitch=0
@@ -1239,11 +1256,18 @@ if(sampleStation>=0||['#delivery','#supplyDesk','#nursery','#labTank','#shopTank
  }
  $('ordersKey').click()
  if(sampleStation>=0){
-  waterRoute.use(true,true)
-  person.z=waterStations[sampleStation].z+1.72
-  waterRoute.openStation(sampleStation)
+  waterRoute.use(true,sampleReturn>=0?'returns':true)
+  if(sampleReturn===3){
+   person.x=429.65;person.z=106;yaw=1.12;pitch=0
+  }else{
+   person.z=waterStations[sampleStation].z+(sampleReturn>=0?3.52:2.06)
+   if(sampleReturn>=0){person.x+=dropX[sampleStation]*.5;pitch=-.36}
+  }
+  if(sampleReturn>=0)waterRoute.openReturns(sampleReturn)
+  else waterRoute.openStation(sampleStation)
  }
 }
+if(location.hash==='#returnDesk')$('returnEntry').click()
 if(location.hash==='#depot'||location.hash==='#voyage')visitDepot()
 if(location.hash==='#training')visitDepot(null)
 if(location.hash==='#inbound'||location.hash==='#inboundOre')beginInbound(Number(location.hash==='#inboundOre'))

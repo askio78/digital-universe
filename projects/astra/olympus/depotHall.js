@@ -172,7 +172,7 @@ export function depotHall(shell,sign){
   }
   for(const {id,kind,index,x,y} of positions){
    if(!ids[id-1].some(s=>s.i===index&&s.kind===kind))continue
-   if(id===last.sector&&ids[id-1].slice(-2).some(s=>s.kind===kind&&s.i===index)){
+   if(id===last.sector&&ids[id-1].slice(last.retired?-1:-2).some(s=>s.kind===kind&&s.i===index)){
     const tag=tags[Number(kind===2)];tag.visible=true;tag.position.set(x,y+.21,109.54)
     if(landed.visible)continue
    }
