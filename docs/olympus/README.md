@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.58　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.59　·　工程基线 ASTRA-07 V2.0
 
-[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0270#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -54,6 +54,26 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.27.0 各舱用水与回收
+
+[育苗区演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0270#irrigation) · [分析室演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0270#labWash) · [维修间演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0270#toolWash) · [实采配送](https://askio78.github.io/digital-universe/assets/olympus/?v=0270#supplyDesk) · [水站实测](../../assets/olympus/recycling.jpg)
+
+**现场操作**　E02 的水站装在后环大厅育苗区入口。M01 与 M02 的水站装在外廊各自房间的工作台上。小地图标有「循环」。靠近后按 Y 或点水站按钮。也可以从右上角「用水与配送」进入「用水回收」，切换舱室远程操作。三个演练入口各自打开独立页面，预设三舱各已签收 10 kg，R02 还剩 15 kg。要在同一轮演练里查看多个舱室，请使用面板切换。
+
+**一批 5 kg 的去向**　以下是本版模拟参数，回收水仅返回本舱接收罐。接收端为待回注水量保留空间。
+
+| 舱室与工序 | 待处理 | 回注净水 | 栽培基质留存 | 封存浓液 |
+| --- | ---: | ---: | ---: | ---: |
+| E02 苗床滴灌、回液净化 | 3 kg | 2 kg | 2 kg | 1 kg |
+| M01 样管冲洗、精滤 | 5 kg | 4 kg | 0 | 1 kg |
+| M02 零件清洗、油水分离 | 5 kg | 3 kg | 0 | 2 kg |
+
+**运行与核账**　点击「运行完整循环」自动完成一批用水和回收。选择「仅用水」会在排水后停下，下一次点击「启动回收」继续。各舱可以并行作业。水站倍速独立于 W05 配送速度。设备和侧栏显示即时液位，物资 J 按完成的工序统计实采账目。累计再生量是累计流量，不能再加到净水库存上。实采签收、用水、回注三者分别结算，出舱走动或收起界面不会中止运行。
+
+**存档**　兼容原 water.v1，未记录用水的旧存档按零次处理。实采每道工序完成后自动保存，刷新会放弃当前未完成工序的进度。已隔离的废水保留，可再启动回收。演练仅当页有效。后台标签页暂停。
+
+**当前范围**　按指令运行，尚无日常定时用水、真实水质或压力求解。浓液记录为本舱封存，尚未接入转运、再加工或废弃流程。基质留存尚未模拟蒸腾回收。FR-02 的水包和灰水仍单独管理。
 
 ### V0.26.1 R02 总仓按需出库与跨区净水配送
 

@@ -1,3 +1,4 @@
+import {circuits,stageName,readings} from './recycling.js'
 import * as T from 'three'
 import {handling,myrmidon} from './myrmidon.js'
 import {destinations,capacity} from './delivery.js'
@@ -10,46 +11,146 @@ function part(g,c,x,y,z,w,h,d,shape=cube){
  const m=new T.Mesh(shape,materials.get(c));g.add(m);m.position.set(x,y,z);m.scale.set(w,h,d)
  return m
 }
-// Wall-mounted receiving tank. The gauge and terminal use signed quantities.
+const bulb=new T.SphereGeometry(.5,12,8)
+// Reuse one draw per geometry/material pair for repeated fixed fittings.
+function batchFittings(group,animated=[]){
+ const sets=new Map()
+ for(const m of group.children){
+  if(!m.isMesh||animated.includes(m))continue
+  const key=m.geometry.id+'/'+m.material.id
+  if(!sets.has(key))sets.set(key,[])
+  sets.get(key).push(m)
+ }
+ for(const parts of sets.values()){
+  if(parts.length<2)continue
+  const mesh=new T.InstancedMesh(parts[0].geometry,parts[0].material,parts.length)
+  parts.forEach((p,j)=>{p.updateMatrix();mesh.setMatrixAt(j,p.matrix)})
+  group.remove(...parts);group.add(mesh)
+ }
+}
+// Compact, sealed work cell between the receiver and the local return cartridge.
 export function station(root,i){
- const {code,x,z,label}=destinations[i]
- const g=new T.Group();g.position.set(x,0,z);root.add(g);g.name=code+' / 净水接收端'
+ const {code,x,z,label}=destinations[i],spec=circuits[i]
+ const g=new T.Group();g.position.set(x,0,z);root.add(g);g.name=code+' / '+spec.task
  const b=(...p)=>part(g,...p)
+ const dark=0x071824,turquoise=0x199fce,amber=0xf68a34
  b(navy,0,.01,-.065,1,.99,.22)
- // M01 and M02 are bolted to the existing worktops.
  if(i){
   const floor=i===1?-.58:-.645
   for(const side of [-1,1])b(steel,side*.38,(floor-.48)/2,0,.094,-.48-floor,.25)
   b(navy,0,floor+.017,0,1.05,.034,.37)
  }
- for(const s of [-1,1]){
-  b(steel,s*.474,.01,.071,.047,.99,.11)
-  b(white,0,.01+s*.488,.035,1.03,.078,.28)
-  b(steel,-.241,.01+s*.321,.14,.339,.09,.339,drum)
- }
- b(orange,0,-.419,.079,.88,.024,.03)
- b(navy,-.241,0,.14,.296,.57,.296,drum)
- const level=b(0x268ed4,-.241,0,.14,.303,1,.303,drum)
  b(steel,-.241,.99,0,.071,1.09,.071,drum)
- const lamp=b(ice,.192,-.27,.073,.384,.023,.03)
- const cv=document.createElement('canvas');cv.width=448;cv.height=380
+ for(const s of [-1,1]){
+  b(steel,s*.474,.01,.104,.047,.99,.168)
+  b(white,0,.01+s*.488,.066,1.03,.078,.35)
+  b(navy,s*.399,-.478,.245,.093,.041,.014)
+  b(steel,s*.399,-.478,.254,.023,.023,.01,drum).rotation.x=Math.PI/2
+ }
+ b(dark,-.145,-.126,.05,.57,.56,.032)
+ b(steel,-.151,-.366,.174,.558,.065,.23)
+ b(steel,-.151,.131,.174,.558,.046,.23)
+ b(ice,-.151,.106,.235,.466,.006,.02)
+ for(const k of [-1,1])b(steel,-.151+k*.272,-.113,.179,.022,.46,.209)
+ // Fresh and spent columns have separate ports and outlet collars.
+ const gauges=[.219,.377].map((u,j)=>{
+  b(dark,u,-.127,.162,.115,.422,.115,drum)
+  for(const s of [-1,1]){
+   b(white,u,-.127+s*.214,.162,.135,.049,.135,drum)
+   b(steel,u,-.127+s*.257,.162,.059,.041,.059,drum)
+  }
+  for(let k=0;k<5;k++)b(white,u-.032,-.29+.081*k,.224,k%2?.02:.035,.005,.005)
+  b(j?orange:ice,u,-.41,.156,.096,.012,.033)
+  return b(j?amber:turquoise,u,0,.162,.119,1,.119,drum)
+ })
+ const rotor=new T.Group();rotor.position.set(-.151,-.301,.177);g.add(rotor)
+ const r=(...p)=>part(rotor,...p)
+ r(navy,0,-.012,0,.416,.047,.156)
+ if(!i){
+  r(0x344d40,0,.013,0,.436,.058,.174)
+  for(const a of [-1,0,1]){
+   const h=a?.129:.184
+   r(0x86bb52,a*.141,h/2+.03,0,.01,h,.01,drum)
+   for(let j=0;j<4;j++){
+    const k=j%2?1:-1
+    const leaf=r(j<2?0x4eb765:0x92dc65,a*.141+.032*k,.071+h*(.18+j*.21),0,.103,.039,.048,bulb)
+    leaf.rotation.z=k*(.38+j*.13)
+   }
+  }
+ }else if(i===1){
+  r(steel,0,.008,0,.405,.036,.153)
+  for(let j=-2;j<=2;j++){
+   const u=j*.081
+   r(white,u,.111,0,.053,.195,.053,drum)
+   r(turquoise,u,.082,0,.055,.094,.055,drum)
+   r(steel,u,.214,0,.066,.022,.066,drum)
+   r(dark,u,.226,0,.044,.005,.044,drum)
+  }
+ }else{
+  // Spindle and bearing tie the rotating part to the rear wall.
+  r(steel,0,.164,-.066,.071,.162,.071,drum).rotation.x=Math.PI/2
+  const gear=new T.Group();rotor.add(gear);gear.position.y=.164
+  for(const [c,d,thick] of [[steel,.275,.067],[dark,.21,.07],[orange,.115,.082],[navy,.06,.088]])
+   part(gear,c,0,0,0,d,thick,d,drum).rotation.x=Math.PI/2
+  for(let j=0;j<12;j++){
+   const a=j*Math.PI/6
+   part(gear,white,.142*Math.sin(a),.142*Math.cos(a),0,.035,.041,.055).rotation.z=-a
+  }
+  batchFittings(gear);rotor.userData.gear=gear
+ }
+ // Five nozzles discharge downwards into a slotted drain behind safety glazing.
+ const drops=new T.Group();g.add(drops)
+ for(let j=-2;j<=2;j++){
+  const u=-.151+j*.081
+  b(steel,u,.078,.182,.036,.058,.036,drum)
+  for(let k=0;k<4;k++)part(drops,ice,u,0,.191,.005,.022,.005)
+ }
+ for(let j=-5;j<=5;j++)b(dark,-.151+j*.042,-.366,.293,.026,.015,.007)
+ const glass=new T.Mesh(cube,new T.MeshBasicMaterial({color:0x8bcfee,transparent:true,opacity:.075,depthWrite:false}))
+ glass.scale.set(.517,.443,.004);glass.position.set(-.151,-.112,.292);g.add(glass)
+ // Service cartridge slides out from the lower rail.
+ b(dark,0,-.425,.243,.877,.044,.047)
+ for(const k of [-1,1])b(orange,k*.424,-.425,.274,.022,.038,.011)
+ const cells=[]
+ for(let j=0;j<12;j++)cells.push(b(ice,.395-.072*j,-.425,.272,.049,.011,.025))
+ batchFittings(g,[...cells,...gauges]);batchFittings(rotor)
+ const cv=document.createElement('canvas');cv.width=960;cv.height=280
  const c=cv.getContext('2d'),map=new T.CanvasTexture(cv);map.colorSpace=T.SRGBColorSpace
- const m=new T.Mesh(new T.PlaneGeometry(.49,.416),new T.MeshBasicMaterial({map}))
- m.position.set(.18,.07,.09);g.add(m)
+ const m=new T.Mesh(new T.PlaneGeometry(.867,.253),new T.MeshBasicMaterial({map}))
+ m.position.set(0,.307,.16);g.add(m)
  let last=''
  return state=>{
-  const n=state?.levels[i]||0,p=state?.pose,active=p?.to===i&&p.flow>0&&p.flow<1
-  const line=active?'接收中':state?.demo?'演练':'净水'
-  const id=n+line
+  const book=state?.books?.[i],job=state?.jobs?.[i],p=state?.pose
+  const {clean:n,grey}=readings(book||{clean:0,grey:0},job),t=job?.progress||0
+  const active=p?.to===i&&p.flow>0&&p.flow<1
+  const line=job?stageName(job):active?'接收中':grey?'待回收':spec.task
+  const id=[n,grey,line,state?.demo,Math.floor(t*60)].join('/')
+  if(!job&&id===last)return
+  const spray=job&&!job.filter&&t>.14&&t<.8
+  const work=Math.min(1,Math.max(0,(t-.14)/.66))
+  const running=!!job&&job.filter
+  drops.visible=!!spray
+  if(spray)drops.children.forEach((d,k)=>d.position.y=.043-((t*11+k*.25+Math.floor(k/4)*.15)%1)*(i===1?.109:.236))
+  if(i===2)rotor.userData.gear.rotation.z=job&&!running?Math.PI*4*work:0
+  for(const [j,h] of [n,grey].entries()){
+   const mesh=gauges[j];mesh.visible=h>.001
+   mesh.scale.y=.384*h/(j?5:capacity);mesh.position.y=-.319+mesh.scale.y/2
+  }
+  cells.forEach((cell,j)=>cell.visible=running&&((j+Math.floor(t*36))%6<3))
   if(id===last)return
   last=id
-  lamp.visible=!!active||n>0
-  level.visible=n>0;level.scale.y=.54*n/capacity;level.position.y=-.27+level.scale.y/2
-  c.fillStyle='#061d2b';c.fillRect(0,0,448,380)
-  c.fillStyle='#a4f4ff';c.font='bold 46px sans-serif';c.fillText(code+'   '+label,20,72)
-  c.fillStyle='white';c.font='bold 87px sans-serif';c.fillText(n+' kg',20,181)
-  c.fillStyle='#375569';c.fillRect(20,220,408,21);c.fillStyle='#60e5ff';c.fillRect(20,220,408*n/capacity,21)
-  c.fillStyle='#ffbc76';c.font='42px sans-serif';c.fillText(line+' / '+capacity+' kg',20,320)
+  c.fillStyle='#061926';c.fillRect(0,0,960,280)
+  c.fillStyle='#a4f4ff';c.font='bold 46px sans-serif';c.fillText(code+'   '+label,24,65)
+  c.fillStyle='#eafaff';c.font='bold 66px sans-serif';c.fillText(line,22,170)
+  c.fillStyle='#66c5dd';c.font='36px sans-serif';c.fillText((state?.demo?'演练':'实采')+'  /  '+spec.filter,24,240)
+  c.font='bold 40px sans-serif'
+  for(const [j,k] of [n,grey].entries()){
+   const a=546+j*207
+   c.fillStyle=j?'#ffb675':'#86efff';c.fillText(j?'废水':'净水',a,70)
+   c.font='bold 54px sans-serif';c.fillText(k+' kg',a,166,182)
+   c.font='bold 40px sans-serif';c.fillRect(a,211,169,8)
+  }
+  if(job){c.fillStyle='#68e8fc';c.fillRect(0,267,960*t,13)}
   map.needsUpdate=true
  }
 }

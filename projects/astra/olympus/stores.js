@@ -1,4 +1,5 @@
 import {balance} from './warehouse.js'
+import {accounts} from './recycling.js'
 import {totals} from './delivery.js'
 import {sortie} from './sortie.js'
 import {recoveryFlight} from './voyage.js'
@@ -103,6 +104,9 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   $('through').disabled=reserved||!berthed()||!slots.includes('TK-01')||(!unloading&&s.ice<16)||n>=48
   $('through').textContent=n>=48?'总仓净水位已满':!berthed()?'联运需回坞断电':!slots.includes('TK-01')?'联运需 TK-01':unloading?'卸货并联运 16 kg 至总仓':s.ice>=16?'低温仓 → 总仓 · 16 kg':'联运需 16 kg 水冰'
   $('liveBook').textContent='R02 实采　'+n+' 批 · 在仓净水 '+balance(live.rows())[0]+' kg · 已配送 '+totals(live.rows()).reduce((a,b)=>a+b,0)+' kg · 残料 '+n+' kg'+(n?'　最近入库 S0'+s.r02.at(-1).sector:'')
+  const books=accounts(totals(live.rows()),s.loops)
+  const sum=k=>books.reduce((n,b)=>n+b[k],0)
+  $('loopBook').textContent='舱内净水 '+sum('clean')+' · 待处理 '+sum('grey')+' · 基质留存 '+sum('held')+' · 封存浓液 '+sum('residue')+' kg　/　累计再生 '+sum('reclaimed')+' kg'
   $('accounts').replaceChildren()
   for(const [id,code,label,cap] of details){
    const item=document.createElement('section')
@@ -118,7 +122,8 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   $('balance').textContent='累计采集 '+s.total+' kg　 /　现存 '+(s.total-s.loss)+' kg　 /　累计损耗 '+s.loss+' kg'
   $('logbook').textContent=message||(!s.total?'前往 D01，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
   $('persist').textContent=saved?'库存自动保存于本浏览器':'本地存储不可用，请导出库存'
-  $('restoreWater').disabled=$('supplyVisitJ').disabled=reserved||!berthed()
+  $('supplyVisitJ').disabled=reserved||!berthed()
+  $('restoreWater').disabled=reserved||!berthed()||live.processing
   if(reserved)$('logbook').textContent=live.demo?'配送演练中 · 在配送面板返回实采后可操作':live.busy||s.order?'实采配送中 · 接收端核量后结算':'实采联运中 · 库存只读，货架锁定后结算'
  }
  function open(){release();render();panel.showModal()}
@@ -148,9 +153,9 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   try{
    if(file.size>16384)throw Error()
    const next=decode(await file.text())
-   if(!berthed()||!panel.open)return
+   if(!berthed()||!panel.open||live.processing||live.busy||live.demo||s.order)return
    if(!confirm('用所选存档替换现有库存？当前累计采集 '+s.total+' kg，存档为 '+next.total+' kg。'))return
-   delete s.r02;delete s.order;Object.assign(s,next);save();render('库存已恢复')
+   delete s.r02;delete s.order;delete s.loops;Object.assign(s,next);save();render('库存已恢复')
   }catch{render('存档格式或物资总量不正确，原库存已保留。')}
  }
  panel.onclose=()=>{release();wake()}

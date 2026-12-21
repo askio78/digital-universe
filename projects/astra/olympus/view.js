@@ -1,3 +1,4 @@
+import {destinations as waterStations} from './delivery.js'
 import {orders} from './orders.js'
 import {observation,above,lobby,platform,aboard as inLift,shaftX} from './lookout.js'
 import {hud} from "./hud.js"
@@ -382,6 +383,12 @@ const monitor=supply(scene,renderer,berth,boat,release,wake,renderReceiving)
 const mission=stores(scene,boat,systems,release,wake,berth,monitor,()=>inside)
 if(mission.live.rows().length)rail.liveStock=mission.live
 const waterRoute=orders(mission.live,rail,monitor,wake)
+let nearWater=-1
+$('waterHere').onclick=()=>{
+ if(nearWater<0)return
+ if($('orders').hidden)$('ordersKey').click()
+ waterRoute.openStation(nearWater)
+}
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
 function resetTail(){tailYaw=tailPitch=0;tailZoom=1}
@@ -640,6 +647,7 @@ window.addEventListener('keydown',e=>{
  if(e.code==='Space')e.preventDefault()
  if(e.key==='Escape'&&$('mapBox').classList.contains('big'))$('mapBox').classList.remove('big')
  else if(e.key==='Escape')$('exit').click()
+ else if(e.code==='KeyY'&&!e.repeat&&nearWater>=0)$('waterHere').click()
  else if(e.code==='KeyM'&&!e.repeat)$('toggleMap').click()
  else if(e.code==='KeyH'&&!e.repeat&&boat.flying())$('panorama').click()
  else if(e.code==='KeyN'&&!e.repeat&&flight.seat===0)$('tailCam').click()
@@ -1148,6 +1156,13 @@ function walk(dt){
  $('mapBox').hidden=!showMap||mission.active()||mission.inspecting()
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
+ nearWater=waterStations.findIndex(({x,z},i)=>(i?aboardWay():inHall()&&aft())&&Math.hypot((i?person.x:localX())-x,person.z-z)<2.9)
+ $('waterHere').hidden=nearWater<0
+ if(nearWater>=0){
+  const station=waterStations[nearWater]
+  $('waterHere').textContent=station.code+' 水站 Y'
+  if(!duty)$('info').textContent=station.code+' · '+station.label+'水站　/　按 Y 查看用水与回收'
+ }
  if(waterRoute.active||rail.delivery.demo){
   for(const id of ['runInbound','oreInbound','switchStock','voyage'])$(id).hidden=true
  }
@@ -1209,8 +1224,9 @@ if(['#freightDeck','#liftD01','#works'].includes(location.hash)){
  $('enter').click();visitStop(false,location.hash==='#liftD01'?'lift':'freight')
  if(location.hash==='#works'){person.x=330.35;person.z=42.25;yaw=-1.13;pitch=.19}
 }
-if(['#delivery','#supplyDesk','#nursery','#labTank','#shopTank'].includes(location.hash)){
- const route=location.hash
+const sampleStation=['#irrigation','#labWash','#toolWash'].indexOf(location.hash)
+if(sampleStation>=0||['#delivery','#supplyDesk','#nursery','#labTank','#shopTank'].includes(location.hash)){
+ const route=['#nursery','#labTank','#shopTank'][sampleStation]||location.hash
  if(route==='#labTank'||route==='#shopTank'){
   $('enter').click();gateStop.click()
   person.x=route==='#labTank'?288.66:344.18;person.z=-24;yaw=-Math.PI/2;pitch=0
@@ -1222,6 +1238,11 @@ if(['#delivery','#supplyDesk','#nursery','#labTank','#shopTank'].includes(locati
   else if(route==='#delivery'||!mission.live.rows().length){person.x=429.65;person.z=106;yaw=1.12;pitch=0}
  }
  $('ordersKey').click()
+ if(sampleStation>=0){
+  waterRoute.use(true,true)
+  person.z=waterStations[sampleStation].z+1.72
+  waterRoute.openStation(sampleStation)
+ }
 }
 if(location.hash==='#depot'||location.hash==='#voyage')visitDepot()
 if(location.hash==='#training')visitDepot(null)

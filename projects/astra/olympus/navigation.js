@@ -55,7 +55,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    for(const a of [20,183])line(a,118,97,14,'#223345')
    line(119,45,82,5,cyan)
    line(222,65,53,29,'#182f44')
-   line(px(288.66)-4,py(-26.54)-3,8,6,cyan);text('水',px(288.66),72,cyan,10)
+   line(px(288.66)-4,py(-26.54)-3,8,6,cyan);text('循环',px(288.66),72,cyan,10)
    text('航前简报',248,84,white);text('任务终端',160,72,cyan)
    text('冰体投影',75,89,white);text('G01　/　285 m',160,160,white)
    locate(px,py);return
@@ -69,7 +69,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
    line(91,132,136,10,'#233647')
    for(const a of [48,186])line(a,93,80,10,'#233647')
    text('O2   /   观景',154,66,white);text('M02   /   维修间',158,120,white)
-   line(px(344.18)-4,py(-26.51)-3,8,6,cyan);text('水',px(344.18),85,cyan,10)
+   line(px(344.18)-4,py(-26.51)-3,8,6,cyan);text('循环',px(344.18),85,cyan,10)
    text('← 313 m',51,166);text('387 m →',263,166);text('值班台',164,140,cyan,10)
    locate(px,py);return
   }
@@ -248,7 +248,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   for(let i=0;i<9;i++)line(152,53+11*i,16,1,muted)
   line(82,151,156,17,'#347782')
   line(145,py(rail.offset+4.5)-6,30,12,cyan)
-  if(aft){line(193,153,6,5,cyan);text('E02 水',218,148,cyan,10)}
+  if(aft){line(193,153,6,5,cyan);text('E02 循环',234,148,cyan,10)}
   text('轴向通道',44,61,muted,11,'left')
   text('接驳舱',185,py(rail.offset+4.5)+(rail.offset>75?-10:16),cyan,11,'left')
   text(aft?'环廊':'A 区',94,183);text('到站大厅',160,183,white);text(aft?'育苗':'环廊',226,183)

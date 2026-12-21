@@ -1,7 +1,7 @@
 import {workHud} from "./workHud.js"
 import {duration} from './maintenance.js'
 const $=id=>document.getElementById(id)
-const titles={orders:'净水配送',camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
+const titles={orders:'舰内水循环',camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
 export function angle(rad){
  return Math.floor((rad*180/Math.PI%360+360)%360)+'°'
 }

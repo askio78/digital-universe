@@ -1,3 +1,4 @@
+import {ledger} from './recycling.js'
 import {socket} from './receiving.js'
 import {ease} from './terrain.js'
 import {available} from './warehouse.js'
@@ -8,7 +9,7 @@ export const destinations=[
  {code:'M01',label:'分析室',x:288.66,z:-26.54,seconds:15},
  {code:'M02',label:'维修间',x:344.18,z:-26.51,seconds:12}
 ]
-export const capacity=30
+export {capacity} from './recycling.js'
 export const totals=rows=>destinations.map((_,i)=>rows.reduce((n,r)=>n+(r.sent?.[i]||0),0))
 export function sources(rows){
  const count=Array(8).fill(0)
@@ -17,21 +18,21 @@ export function sources(rows){
   return {id:row.id,sector:row.sector,i,kg:available(row),slot:socket(row.sector,0,i)}
  })
 }
-export function request(rows,id,to,kg){
+export function request(rows,id,to,kg,steps){
  const source=sources(rows).find(r=>r.id===id)
  if(!source||!Number.isInteger(to)||!destinations[to]||!Number.isInteger(kg)||kg<1||kg>source.kg)throw Error('请检查批次和申领量')
- if(totals(rows)[to]+kg>capacity)throw Error('接收罐余量不足')
+ if(kg>ledger(totals(rows)[to],to,steps?.[to]).free)throw Error('接收罐余量不足')
  const travel=1.3+Math.abs(source.slot.x)/2.45
  const pump=2*travel+5
  const seal=pump+kg*.42+destinations[to].seconds+2
  return {source,to,kg,travel,pump,seal,end:seal+2*travel+5}
 }
-export function acknowledge(rows,job,t){
+export function acknowledge(rows,job,t,steps){
  if(t<job.seal||job.signed)return false
  const {source,to,kg}=job
  const row=rows.find(r=>r.id===source.id)
  if(!row||available(row)!==source.kg)throw Error('来源批次已变更')
- request(rows,source.id,to,kg)
+ request(rows,source.id,to,kg,steps)
  row.sent??=[0,0,0]
  row.sent[to]+=kg
  job.signed=true

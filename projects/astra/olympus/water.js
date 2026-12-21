@@ -1,4 +1,5 @@
-import {capacity,totals,request} from './delivery.js'
+import {accounts} from './recycling.js'
+import {totals,request} from './delivery.js'
 import {receive} from './warehouse.js'
 import {position,thrust} from './thrust.js'
 import {cycleTime,sealTime} from './transferBay.js'
@@ -31,18 +32,20 @@ export function decode(raw){
    }
    deposit(s,row)
   }
-  if(totals(s.r02||[]).some(n=>n>capacity))throw Error('接收罐溢出')
  }
+ accounts(totals(s.r02||[]),f.loops)
+ if(f.loops)s.loops=f.loops
  if(f.order){
   const {id,to,kg}=f.order
-  request(s.r02||[],id,to,kg)
+  request(s.r02||[],id,to,kg,s.loops)
   s.order={id,to,kg}
  }
  if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*(s.r02?.length||0))%10||s.water+s.grey>100||s.grey%10||
     s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*(s.r02?.length||0))throw Error()
  return s
 }
-export const encode=s=>JSON.stringify({...s,schema:'olympus/water/1'})
+// Preserve a canonical order even if an order and a local cycle finish concurrently.
+export const encode=({loops,order,...s})=>JSON.stringify({...s,loops,order,schema:'olympus/water/1'})
 export function operations(s,slots,berthed){
  const tank=slots.includes('TK-01'),rack=slots.includes('FR-02')
  return {
