@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {myrmidon} from './myrmidon.js'
+import {handling,myrmidon} from './myrmidon.js'
 import {destinations,capacity} from './delivery.js'
 
 const navy=0x142633,steel=0x526b81,white=0xb4c5cb,orange=0xff893e,ice=0x77edff
@@ -54,6 +54,8 @@ export function station(root,i){
  }
 }
 export function picker(hall,b,sign){
+ // The rail carries the tray. W05 has no wheel travel relative to it.
+ const parkedZ=handling(0).z
  const bot=myrmidon(),g=new T.Group()
  g.name='W05 / 取罐工蚁';hall.add(g);g.add(bot.root)
  b(navy,0,1.324,108.68,30.67,.149,.295)
@@ -80,7 +82,7 @@ export function picker(hall,b,sign){
   const x=p?.x??0,y=(p?.y??.27)-.57
   g.position.x=x
   bot.root.position.set(0,y,108.71)
-  bot.pose({reach:p?.reach||0,grip:p?.grip||0,lift:p?.lift||0,inset:p?.inset||0,scan:0,travel:0,carrying:p?.grip===1,z:15+x})
+  bot.pose({reach:p?.reach||0,grip:p?.grip||0,lift:p?.lift||0,inset:p?.inset||0,scan:0,travel:0,carrying:p?.grip===1,z:parkedZ})
   tray.position.y=y-.026;rail.position.y=(y+1.28)/2;rail.scale.y=1.28-y
   const end=.825-.278*(p?.sealValve||0)
   valve.scale.y=1-end;valve.position.y=(1+end)/2;tip.position.y=end

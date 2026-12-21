@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.57　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.58　·　工程基线 ASTRA-07 V2.0
 
-[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -55,13 +55,13 @@ OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」�
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
 
-### V0.26.0 R02 总仓按需出库与跨区净水配送
+### V0.26.1 R02 总仓按需出库与跨区净水配送
 
-[总仓演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#delivery) · [实采库存](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#supplyDesk) · [E02 育苗区入口](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#nursery) · [M01 分析室](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#labTank) · [M02 维修间](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#shopTank) · [实测图](../../assets/olympus/delivery.jpg)
+[总仓演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#delivery) · [实采库存](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#supplyDesk) · [E02 育苗区入口](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#nursery) · [M01 分析室](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#labTank) · [M02 维修间](https://askio78.github.io/digital-universe/assets/olympus/?v=0261#shopTank) · [实测图](../../assets/olympus/delivery.jpg)
 
 **首次体验**　进入总仓演练，选择出库罐位和接收端，拖动滑块后点「开始演练」。默认从 S02 给 M01 送 5 kg。可跟随 W05，按 WASD 即回到人物并继续行走。右上角「配送」可再次打开面板，点击倍速可切换 1×、2× 和 4×。Esc 关闭面板，F2 收起或展开界面。配送任务随场景推进，切到后台时暂停。
 
-**设备与线路**　W05 在 R02 巡检廊上方沿轨对位。货位托叉推出蓝罐，工蚁夹持提罐并送到中央泵站。E02 接后环本地支管，M01 与 M02 经辐条、旋转接头和龙骨供水。各端有独立的接收罐、液位和签收屏。接收端核量后，W05 送回原罐。人员沿现有通道往返，后环持续运转。入口链接用于快速定位，打开新页面会重新载入场景。
+**设备与线路**　高架托盘带着 W05 在 R02 巡检廊上方沿轨对位，四只磁吸轮全程驻车。货位托叉推出蓝罐，工蚁夹持提罐并送到中央泵站。E02 接后环本地支管，M01 与 M02 经辐条、旋转接头和龙骨供水。各端有独立的接收罐、液位和签收屏。接收端核量后，W05 送回原罐。人员沿现有通道往返，后环持续运转。入口链接用于快速定位，打开新页面会重新载入场景。
 
 **库存**　演练在 S02、S05、S07 各备 15 kg，不写入实采。「返回实采」使用当前浏览器保存的入库批次。每批 16 kg 水冰可出库 15 kg 净水，1 kg 残料留仓。单次从一只罐中申领整公斤净水，每个接收端容量 30 kg。一次执行一单，预留时锁定库存，接收端签收时同步扣账。物资 J 可查看和导出实采库存。可用本地存储时，刷新后未签收的订单会重新从取罐开始，已签收的保留账目，归位动作不重播。请在一个标签页内操作同一存档。
 
