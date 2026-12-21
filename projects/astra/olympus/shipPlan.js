@@ -1,11 +1,13 @@
 import * as T from 'three'
+import {returnPlan} from './returnPlan.js'
+import {ringPoint,reservations,segments,trunkBox} from './returnRoutes.js'
 import {proposals} from './keelPlan.js'
 import {rooms} from './habitat.js'
 import {bayX} from './stockWalk.js'
 
 // Hull coordinates in metres. The ring deck's walking x is arc length,
 // walking z is the cross-deck coordinate. Do not project the flat atlas.
-export const ringPoint=(hub,arc,cross)=>[hub+cross,-100*Math.sin(arc/100),100*Math.cos(arc/100)]
+export {ringPoint}
 export const groups=[
  ['指挥',0xb4a0ff,'舰桥与 L01 升降井'],
  ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
@@ -66,13 +68,15 @@ export function layout(){
   const arc=bayX(i)
   put('S0'+i,5,[...ringPoint(431,arc,10),4,3.6,3.7],false,431,arc/100)
  }
+ for(const [id,box] of reservations)put(id,5,box,true)
+ for(const link of segments('B'))put('回运支线',5,trunkBox(link),true,link.rotor?431:0)
  return list
 }
 const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
 export function shipPlan(scene,camera,orbit,rings,wake,frame){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
- let active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ let study,routing=false,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
  root.visible=false;scene.add(root)
  const views=[
   ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
@@ -86,7 +90,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   ['资源处理翼',4,[307,-3.8,14],true,50],['重装设备间',4,[333,-2,40],true,44],
   ['信使号泊位',4,[316,0,46],false,40],['候船区',4,[316,0,18],false,51],
   ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],
-  ['后挂载舱',6,[364,0,0],false,78],['升降井',0,[100,14,4],false,80]]
+  ['后挂载舱',6,[364,0,0],false,78],['升降井',0,[100,14,4],false,80],
+  ['回运接收间',5,[312,-9,9.65],false,76,0,true],['后环交接锁',5,[427,-4.25,0],true,60,0,true]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -112,7 +117,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
     edge=new T.LineSegments(new T.EdgesGeometry(geo),mat)
     edge.computeLineDistances();edge.renderOrder=92;body.add(edge)
    }
-   items.push({body,edge,k,planned})
+   items.push({id,body,edge,k,planned})
   }
   root.traverse(o=>o.layers.set(12))
   for(const [i,[name,k,pos,up,span,hub,planned]] of views.entries()){
@@ -150,7 +155,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=state==='future'&&!items.some(o=>o.planned)?'本轮规划已全部接通 · 选择已建查看各舱段':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=state==='future'?'回运 B 方案示意 · 选择「回运规划」比较 A / B 路线':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }
@@ -163,12 +168,13 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
  function update(){
   if(!active)return
   rotors[201].rotation.x=rings[0].rotation.x;rotors[431].rotation.x=rings[1].rotation.x
+  if(routing){study.update();return}
   const placed=[]
   for(const [i,{el,k,pos,up,hub,planned}] of pins.entries()){
    el.hidden=true
    if(filter>=0&&k!==filter)continue
    if(filter<0&&state!=='future'&&i>=8&&i!==12&&i!==15&&(local<0||k!==views[local][1]))continue
-   if(i>=16&&local<0)continue
+   if(i>=16&&local<0&&!planned)continue
    if((state==='future'&&!planned)||(state==='built'&&planned))continue
    v.set(...pos)
    if(hub)v.applyQuaternion(rotors[hub].quaternion)
@@ -184,10 +190,15 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame){
    }
   }
  }
- return {update,toggle(on){
+ return {update,toggle(on,route){
   if(!on&&!active)return
   active=on;root.visible=on;panel.hidden=!on;document.body.classList.toggle('globalPlanning',on)
-  if(on){if(!ready)build();local=-1;refresh()}
+  if(on&&!ready)build()
+  routing=route
+  if(route&&!study)study=returnPlan({root,rotors,items,camera,orbit,wake,frame})
+  study?.toggle(route)
+  if(route)return
+  if(on){local=-1;refresh()}
   else camera.layers.set(0)
  }}
 }

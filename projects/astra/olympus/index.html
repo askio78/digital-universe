@@ -318,6 +318,49 @@ dialog button:enabled:hover{border-color:var(--ice)}
 #loopStats{border-top:1px solid var(--edge);padding-top:8px}
 #drawer #loopMode{margin:0;font-size:11px}
 #destTotals div{border-top:1px solid var(--edge);padding:7px 0}
+#globalPlan.routing>:not(#routeStudy){display:none}
+#routeInk{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#routeInk path{fill:none;stroke-linejoin:round;stroke-linecap:round}
+#routeInk .march{stroke-dasharray:7 10;animation:march 1.35s linear infinite}
+@keyframes march{to{stroke-dashoffset:-34}}
+@media(prefers-reduced-motion:reduce){#routeInk .march{animation:none}}
+#routeStudy{position:absolute;inset:0;--mint:#68ffcf;--gold:#ffbd73;--flow:#ffbc68}
+.studyHead,.studyMenu,#routeDock,.studyFoot{position:absolute}
+.studyHead,.studyMenu{top:var(--g)}
+.studyHead{left:var(--g);padding:8px 13px;border-left:2px solid var(--ice);background:linear-gradient(90deg,#061423dc,transparent)}
+.studyHead strong{display:block;font-size:21px;letter-spacing:2px;font-weight:500;margin:5px 0}
+.studyHead span{font-size:12px;color:#d2e1ed}
+#routeStudy small{color:var(--ice);font-size:11px;letter-spacing:1.5px}
+.studyMenu{right:calc(var(--g) + 106px);display:flex;gap:6px}
+#routeDock,.studyFoot .studySet{border:1px solid var(--edge);background:var(--glass);padding:15px;border-radius:12px;backdrop-filter:blur(12px);pointer-events:auto}
+#routeDock{right:var(--g);top:calc(var(--g) + 58px);width:284px;max-height:calc(100% - var(--g) - 84px);overflow:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.studySet,.studyRow{display:flex;gap:5px;align-items:center}
+.studyRow{justify-content:space-between}
+#routeStudy button{padding:0 9px;white-space:nowrap}
+#routeDock button{flex:1;font-size:12px;padding:0 5px}
+#routeDock #routeClose{flex:none;border:none;font-size:20px;background:transparent;color:var(--ice);height:24px}
+#routeDock .studySet{margin-top:10px}
+#routeDock p{font-size:12px;color:#c2d4e4;line-height:1.72;margin:9px 0 16px}
+#routeDock p:last-child{margin-bottom:0}
+#routeNumbers{margin-top:12px;font-size:12px;line-height:1.95;font-variant-numeric:tabular-nums}
+#routeNumbers span{color:var(--flow)}
+#routeLayers button[aria-pressed=true]{color:var(--ice);background:#153543;border-color:#4b8798}
+.studyFoot{bottom:var(--g);left:50%;transform:translateX(-50%);white-space:nowrap}
+.studyFoot .studySet{padding:5px;justify-content:center}
+.studyLegend{background:#061523d9;padding:6px 10px;border-radius:6px;display:flex;justify-content:center;gap:14px;font-size:12px;margin:0 auto 10px;text-shadow:0 1px 3px #000}
+.studyLegend span:nth-child(1){color:var(--mint)}.studyLegend span:nth-child(2){color:#ff87bc}.studyLegend span:nth-child(3){color:var(--flow)}.studyLegend span:last-child{color:var(--gold)}
+#routePins .shipPin{border-radius:5px;letter-spacing:0;font-size:12px}
+@media(min-width:961px){#routeStudy.open .studyFoot{left:calc(50% - 142px)}}
+@media(max-width:960px){
+ #routeDock{max-height:calc(100% - 150px);top:64px}
+ #routeStudy .studyHead{padding:4px 8px}
+ #routeStudy .studyHead strong{font-size:16px}
+ #routeStudy .studyHead small{display:none}
+ #routeStudy .studyMenu{right:calc(var(--g) + 68px)}
+ #routeStudy button{font-size:11px;padding:0 6px}
+ .studyLegend{font-size:10px;gap:7px}
+}
+@media(max-width:570px){#routeStudy .studyHead{top:58px}#routeStudy .studyMenu{left:var(--g);right:auto}#routePins .shipPin{font-size:10px}}
 </style>
 
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
@@ -326,10 +369,32 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <section><label>剖切高度<input type="range" id="slice" min=".15" step=".05" max="4" value="1.7"><output id="level"></output></label><button id="areaMenu" aria-expanded="false" aria-controls="areaTabs">选择舱室</button><nav id="areaTabs" hidden></nav></section>
 </section>
 <section id="globalPlan" hidden>
+<div id="routeStudy" hidden>
+ <svg id="routeInk" aria-hidden="true"></svg>
+ <div id="routePins"></div>
+ <div class="studyHead"><small>OLYMPUS　 /　物流规划　 01</small><strong>全舰回运物流</strong><span id="routePhase"></span></div>
+ <div class="studyMenu"><button id="routeOpen" aria-controls="routeDock">路线设置</button><button id="routeBack">全舰规划</button></div>
+ <aside id="routeDock">
+  <div class="studyRow"><b>回运方案</b><button id="routeClose" aria-label="关闭路线设置">×</button></div>
+  <div class="studySet" id="routeChoices"><button data-value="A">A　共用干线</button><button data-value="B">B　独立支线</button></div>
+  <p id="routeTrade"></p>
+  <small>隔离柜　 /　选择来源</small>
+  <div class="studySet" id="routeSources"><button data-value="all">全部</button><button data-value="M02">M02</button><button data-value="M01">M01</button><button data-value="E02">E02</button></div>
+  <div id="routeNumbers"></div>
+  <p id="routeInfo"></p>
+  <small>参照图层</small>
+  <div class="studySet" id="routeLayers"><button data-layer="crew">人员通道</button><button data-layer="clearance">检修净空</button><button data-layer="shell">舰壳</button></div>
+  <p id="clearanceNote"></p>
+ </aside>
+ <div class="studyFoot">
+  <div class="studyLegend"><span>● 已建柜</span><span>━ K01 已建</span><span id="routeKey">┄ 拟建回运</span><span>□ 拟建接收间</span></div>
+  <div class="studySet" id="routeShots"><button data-value="ship">整舰</button><button data-value="line">沿线</button><button data-value="top">俯视</button><button data-value="joint">后环接驳</button><button data-value="end">处理翼</button></div>
+ </div>
+</div>
 <div id="shipPins"></div>
 <div class="planTools"><strong><small>OLYMPUS　/　01</small>全舰三维规划</strong>
 <div id="statusPlan"><button data-state="both">全部</button><button data-state="built">已建</button><button data-state="future">待建</button></div>
-<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
+<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="returnPlan">回运规划</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
 <div class="planBar"><div id="planNote"></div><div id="shipKeys"></div></div>
 </section>
 <section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div><a id="seeBuilt" href="#shipPlan">返回全舰三维规划 ↗</a></section>
@@ -344,7 +409,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <aside id="drawer" hidden aria-labelledby="paneTitle">
 <div id="drawerHead"><strong id="paneTitle"></strong><button id="dismiss" aria-label="关闭面板">×</button></div>
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
-<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
+<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
 <section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
 <section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.28.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>

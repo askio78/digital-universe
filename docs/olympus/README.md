@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.61　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.62　·　工程基线 ASTRA-07 V2.0
 
-[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0280#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +20,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.28.0 已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.29.0 提供跨舱回运路线比选。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -58,6 +58,22 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.29.0 全舰回运物流三维规划
+
+[打开路线比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#returnPlan) · [查看整舰](https://askio78.github.io/digital-universe/assets/olympus/?v=0290#shipPlan) · [实机规划图](../../assets/olympus/return-plan.jpg)
+
+总装 → 规划 → 回运规划。全舰规划顶部也有入口。「整舰」看相对位置，「沿线」看走向，「俯视」看通道交叉，「后环接驳」看旋转端和固定锁，「处理翼」看接收间。点标注或路线设置里的舱号聚焦，Esc 关闭设置，F2 收起界面。窄屏默认合上设置。
+
+| 起点 | A 共用 K01 | B 独立支线 |
+|---|---:|---:|
+| M02 维修间 | 72.9 m | 72.9 m |
+| M01 分析室 | 78.6 m | 70.6 m |
+| E02 育苗区 | 233.3 m | 285.7 m |
+
+**规划假设**　按三处 W06 隔离柜至 D01 预留接收间的折线中心估算单程，旋转交接等位期间不计路程。A 从 K01 返程侧转卸，M01 从前方接到转卸点。B 沿 G01 工作间下层合流，专用下送井通往处理翼下方，优先展示 B 供评审。浓液与滤芯分箱。W05 洁净罐属独立的清洁运输，未并入本次回运。
+
+**接口与范围**　以舰轴坐标计，接收间中心 (312, −9, 9.65) m，长高宽 8 × 2.6 × 6 m。后环候选交接面位于 x = 427 m，半径 4.25 m，旋转端每圈经过主轴下方固定锁一次。青框为宽 1.6 m 的检修空间假设。测试仅检查部分体块及主轴径向净空，仍需验证壳体、运动机构、穿舱口、锁止时间和气密。流光表示回运方向。路线及接收间均待建，不写入库存，不改变舱内导航或模型导出。
 
 ### V0.28.0 工蚁回运与空罐复用
 
