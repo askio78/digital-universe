@@ -86,7 +86,10 @@ function lattice(links){
    let x=196+i*12
    // Route the diagonal round the jamb when the starboard gallery crosses it.
    const crossing=j===3&&links.find(a=>Math.abs(a-x-6)<4)
-   if(crossing){
+   if(links.length&&j===0&&x===304){
+    beam(steel,pos(304,12,11),pos(306,12,1),1.6)
+    beam(steel,pos(306,12,1),pos(316,12,-11),1.6)
+   }else if(crossing){
     const y=i%2?11:-11
     beam(steel,pos(x,12,y),pos(x+6,12,-y*.36),1.6)
     beam(steel,pos(x+6,12,-y*.36),pos(x+12,12,-y),1.6)

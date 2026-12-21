@@ -135,7 +135,16 @@ export function dock(ship){
  sign(base,'‹    泊位观察窗',-1.82,.19,32.5,2.84,Math.PI/2)
  // Independent hangar frame with a clear central launch aperture.
  for(const k of [-1,1]){
-  box(base,steel,0,k*6,43,22,.65,31)
+  if(k<0)box(base,steel,0,-6,43,22,.65,31)
+  else{
+   box(base,steel,0,6,32.75,22,.65,10.5)
+   for(const d of [-1,1]){
+    box(base,steel,9*d,6,48.25,4,.65,20.5)
+    box(base,ice,7.12*d,6.38,48.25,.11,.06,20.5)
+   }
+   const pane=new T.Mesh(new T.BoxGeometry(14,.09,20.5),glass.material)
+   pane.position.set(0,6,48.25);base.add(pane)
+  }
   if(k<0)box(base,charcoal,k*10.9,0,43,.62,12,31)
   else{
    box(base,charcoal,10.9,0,29.25,.62,12,3.5)
@@ -144,7 +153,8 @@ export function dock(ship){
   }
   for(const z of [28,34,40,46,52,58]){
    if(k<0||![34,40].includes(z))box(base,white,k*10.9,0,z,1.34,13,1.18)
-   box(base,steel,0,k*6.3,z,22,.55,1.2)
+   if(k<0||z<38)box(base,steel,0,k*6.3,z,22,.55,1.2)
+   else for(const d of [-1,1])box(base,steel,9*d,6.3,z,4,.55,1.2)
    box(base,ice,k*8.9,k*4,z,.17,.17,1.6)
   }
   box(base,gold,k*9.99,0,58,1.4,12,1.2)

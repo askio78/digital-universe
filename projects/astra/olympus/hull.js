@@ -175,12 +175,14 @@ refitLattice(links)
 const passages=[...links].sort((a,b)=>a-b)
 function spine(x,r,length){
  const starts=[x-length/2,x+length/2]
+ for(const t of [307.6,311.4])if(t>starts[0]&&t<starts[1])starts.push(t)
  for(const a of passages)for(const t of [a-1.9,a+1.9])if(t>starts[0]&&t<starts[1])starts.push(t)
  starts.sort((a,b)=>a-b)
  for(const [i,end] of starts.entries())if(i){
   const begin=starts[i-1],mid=(begin+end)/2
   const gap=passages.some(a=>Math.abs(mid-a)<1.9)?Math.asin(2/r):0
-  const skin=new T.CylinderGeometry(r,r,end-begin,48,1,true,P+gap,2*(P-gap))
+  const well=mid>307.6&&mid<311.4
+  const skin=new T.CylinderGeometry(r,r,end-begin,48,1,true,well?-.32:P+gap,well?2*P-(P/2-.32):2*(P-gap))
   put(skin,r===6.2?steel:graphite,mid,0,0).rotation.z=-P/2
  }
 }

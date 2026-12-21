@@ -1,3 +1,4 @@
+import {above,lobby,shaftX} from './lookout.js'
 import {inWay,links,seams} from './crewWay.js'
 import {inLab} from './analysisRoom.js'
 import {bayX,bayAt} from './stockWalk.js'
@@ -28,6 +29,17 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ if(!air.flight&&(above(p)||lobby(p))){
+  text('O1   /   坞顶起降观察台',14,20,white,13,'left')
+  text(y.toFixed(1)+' m',302,20,cyan,12,'right')
+  const px=u=>146+(u-shaftX)*10,py=v=>164-v*2.08
+  line(50,161,220,11,'#345268');line(128,55,36,99,'#385675')
+  line(128,141,36,19,'#287581');line(121,36,120,24,'#23616d')
+  line(121,35,120,2,cyan);line(128,141,36,2,orange)
+  text('O1',218,52,white);text('L02',102,152,white)
+  text('坞顶通道',205,103);text('主轴   309.5 m',159,188)
+  marker(px(x),py(z),yaw);return
+ }
  if(!air.flight&&inWay(p)){
   if(inLab(p)){
    const px=u=>20+14*(u-275),py=v=>42+(v+27.5)*13

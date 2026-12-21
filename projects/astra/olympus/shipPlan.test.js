@@ -16,4 +16,4 @@ for(const arc of [-22.5,0,13.125]){
 }
 assert.equal(by('主轴')[0].box[3],432)
 assert.equal(by('K01')[0].box[3],115)
-assert.ok(by('观景平台').every(o=>o.planned))
+for(const name of ['L02','坞顶通道','O1'])assert.equal(by(name)[0].planned,false)

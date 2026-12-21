@@ -11,6 +11,14 @@ export function yard(base,box,sign,add){
    const loop=[[x-c,h],[-x+c,h],[-x,h-c],[-x,c-h],[c-x,-h],[x-c,-h],[x,c-h],[x,h-c]].map(([u,v])=>[u,v,z])
    if(last)for(let i=0;i<8;i++){
     const j=(i+1)%8
+    // Keep both shoulders of the upper shell around the sealed skylight.
+    if(i===0&&Math.min(z,last[0][2])>=34){
+     for(const a of [0,1]){
+      const left=[a?-7:7,...last[a].slice(1)],right=[a?-7:7,...loop[a].slice(1)]
+      vertices.push(...last[a],...left,...loop[a],...loop[a],...left,...right)
+     }
+     continue
+    }
     vertices.push(...last[i],...last[j],...loop[i],...loop[i],...last[j],...loop[j])
    }
    last=loop
@@ -19,9 +27,9 @@ export function yard(base,box,sign,add){
   geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
   geo.computeVertexNormals();add(base,color,geo,0,0,0)
  }
- shell(steel,[8,9,6.6,2],[20,17,8,3],[29,23,9.4,3],[51,23,9.4,3],[57,13,8,2])
+ shell(steel,[8,9,6.6,2],[20,17,8,3],[29,23,9.4,3],[38,23,9.4,3],[51,23,9.4,3],[57,13,8,2])
  shell(white,[15,14,7.6,2.4],[27,22,9.3,3],[30,23.4,9.7,3])
- for(const [a,z] of [[30.6,39],[40,50.6]]){
+ for(const [a,z] of [[30.6,37.5],[40,50.6]]){
   shell(white,[a,23,9.4,3],[a+.5,23.6,10,3],[z-.5,23.6,10,3],[z,23,9.4,3])
  }
  shell(dark,[51,23,9.4,3],[52,22,9.3,3],[57.5,13,8,2],[59,13,8,2],[59,9,5.8,1],[57,9,5.8,1])
@@ -40,7 +48,7 @@ export function yard(base,box,sign,add){
   b(ice,11.6*k,4,60.08,.28,1.25,.1)
   for(let i=0;i<3;i++)b(ice,k*(16+i*1.8),0,56.1-i*1.1,.25,5,.27)
  }
- sign(base,'D01   /   OLYMPUS',0,7.02,60.08,8.7,0)
+ sign(base,'D01',8,7.02,60.08,1.55,0)
  // Protected walkway. The common deck ends at the TK-01 interface.
  b(steel,5,-5.78,28.1,10,.34,27.8)
  b(dark,6.57,-2.05,28.1,6.84,.21,27.8)

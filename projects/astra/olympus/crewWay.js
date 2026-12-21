@@ -1,3 +1,4 @@
+import {lookout} from './lookout.js'
 import {maintenance,hatches,clearShop} from './maintenance.js'
 import * as T from 'three'
 import {analysisRoom,clearLab} from './analysisRoom.js'
@@ -142,6 +143,7 @@ export function buildWay(){
    })
   }))
  }
+ const syncRoof=lookout(root,b,sign,glass)
  const syncLab=analysisRoom(root,b,sign)
  const syncShop=maintenance(root,b,sign,glass)
  for(const [c,ms] of batch){
@@ -150,7 +152,7 @@ export function buildWay(){
   ms.forEach((m,i)=>mesh.setMatrixAt(i,m));root.add(mesh)
  }
  root.traverse(o=>o.layers.enable(1))
- return {root,syncShop,syncLab,sync(open,bulk){
+ return {root,syncRoof,syncShop,syncLab,sync(open,bulk){
   shutters.forEach((g,i)=>g.scale.y=Math.max(.01,1-bulk[i]))
   leaves.forEach((pair,i)=>pair.forEach((m,k)=>m.position.x=links[i>>1]+(2*k-1)*(.54+1.09*open[i])))
  }}
