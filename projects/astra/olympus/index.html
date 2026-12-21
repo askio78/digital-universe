@@ -290,7 +290,17 @@ dialog button:enabled:hover{border-color:var(--ice)}
  #planet>section:last-child{overflow:auto;max-height:45vh}
  #atlas #areaTabs button{font-size:11px}
 }
+#drawer #orders{grid-template-columns:1fr;font-size:13px;gap:10px}
+#orders label{display:grid;grid-template-columns:72px 1fr;align-items:center;color:#bbd1dd}
+#orders select{min-width:0;width:100%;color:#eefaff;background:#12293b;border:1px solid var(--edge);padding:8px;border-radius:5px}
+#orders input,#orders progress{width:100%;grid-column:1/-1;accent-color:var(--ice);height:7px;margin:10px 0 5px}
+#orders output{color:var(--ice);float:right;text-align:right}
+#orderStock,#orderFlow{background:#142c3f;padding:12px;border-left:2px solid var(--ice)}
+#orderFlow p{color:#bad1df;font-size:12px}
+#orders .row{display:grid;grid-template-columns:2fr 1fr}
+#destTotals div{border-top:1px solid var(--edge);padding:7px 0}
 </style>
+
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
 <section hidden id="atlas">
 <div><h2>已建舱室　/　<b id="areaTitle"></b><span id="areaDesc"></span></h2><button id="overhead">俯视</button><button id="recenter">复位</button><button id="seePlan">扩建规划</button><button id="closeAtlas">返回总装</button></div>
@@ -317,10 +327,21 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
 <section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
 <section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
-<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.25.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.26.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
 <section id="travel" hidden><small>通道层 · 站点直达</small><nav id="stations"></nav></section>
 <section id="craftTools" hidden><small id="craftState"></small><button hidden id="tailCam"></button><button hidden id="panorama"></button><button hidden id="lamp"></button><button hidden id="limit"></button><button hidden id="lap">绕舰巡航</button><button hidden id="bayCam">无人机舱 U</button></section>
+<section id="orders" hidden>
+<div id="orderStock"><span id="waterSource"></span><output id="waterTotal"></output></div>
+<label>出库罐位<select id="sourceTank"></select></label>
+<label>接收端<select id="sinks"></select></label>
+<label>申领量 <output id="kg"></output><input type="range" id="litres" min="1" max="15" value="5"></label>
+<button id="orderNow" class="on"></button>
+<div id="orderFlow"><strong id="orderPhase"></strong><progress id="orderBar" max="1"></progress><p id="orderStatus"></p></div>
+<div class="row"><button id="tracePicker">跟随 W05</button><button id="orderSpeed">1×</button></div>
+<small>接收罐 · 已签收</small><div id="destTotals"></div>
+<button id="waterPractice"></button>
+</section>
 <section id="live" hidden>
 <small>主推进　/　P3</small><div>当前输出 <output id="powerNow"></output></div><progress max="100" id="powerBar"></progress>
 <div>前重力环 <output id="frontNow"></output></div><div>后重力环 <output id="rearNow"></output></div>
@@ -336,7 +357,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <div id="jobLine"><div id="jobFill"></div></div>
 <div class="row"><button id="toDock">船坞观景窗</button><button id="toFreight">货运层</button><button id="toWing">处理翼</button><button id="toStock">后环总仓</button><button id="followJob">跟踪</button><button id="jobSpeed">1×</button><button id="jobDismiss" hidden>收起</button></div>
 </section>
-<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="travelKey" data-pane="travel">站点</button><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
+<div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="travelKey" data-pane="travel">站点</button><button id="ordersKey" data-pane="orders">配送</button><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
 <button id="mapBox" aria-label="放大或缩小导航地图"><canvas id="radar" width="960" height="588"></canvas></button>
 <div id="route"><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="surfaceGo">地表起降 G</button><button hidden class="on" id="prospect"></button><button hidden id="leaveSite">结束作业</button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="perspective">驾驶视角 V</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button class="on" hidden id="roofRide">乘梯 R</button><button hidden id="watchBoat">注视信使号 T</button><button hidden id="shield">防护窗 E</button><button id="labView" hidden>总仓分布 E</button><button class="on" hidden id="dispatchArm">派出巡检臂 E</button><button hidden id="deckLift">乘梯 R</button><button class="on" hidden id="voyage">实采联运</button><button hidden id="runInbound">水冰演练</button><button hidden id="oreInbound">矿石演练</button><button hidden id="switchStock"></button><button hidden class="on" id="rackCheck">巡检 E</button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button hidden data-pane="craftTools" id="moreCraft">艇载控制</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
 </aside>

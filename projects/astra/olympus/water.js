@@ -1,3 +1,4 @@
+import {capacity,totals,request} from './delivery.js'
 import {receive} from './warehouse.js'
 import {position,thrust} from './thrust.js'
 import {cycleTime,sealTime} from './transferBay.js'
@@ -22,7 +23,20 @@ export function decode(raw){
  if(f.r02!==undefined){
   if(!Array.isArray(f.r02)||f.r02.length>48)throw Error()
   s.ice+=16*f.r02.length
-  for(const {id,sector,lane,product} of f.r02)deposit(s,{id,sector,lane,product})
+  for(const {id,sector,lane,product,sent} of f.r02){
+   const row={id,sector,lane,product}
+   if(sent!==undefined){
+    if(!Array.isArray(sent)||sent.length!==3||sent.some(n=>!Number.isInteger(n)||n<0)||sent.reduce((a,b)=>a+b,0)>15)throw Error('出库记录无效')
+    row.sent=sent
+   }
+   deposit(s,row)
+  }
+  if(totals(s.r02||[]).some(n=>n>capacity))throw Error('接收罐溢出')
+ }
+ if(f.order){
+  const {id,to,kg}=f.order
+  request(s.r02||[],id,to,kg)
+  s.order={id,to,kg}
  }
  if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*(s.r02?.length||0))%10||s.water+s.grey>100||s.grey%10||
     s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*(s.r02?.length||0))throw Error()

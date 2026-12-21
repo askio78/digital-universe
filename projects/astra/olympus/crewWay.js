@@ -1,3 +1,5 @@
+import {station} from './waterStation.js'
+import {destinations} from './delivery.js'
 import {lookout} from './lookout.js'
 import {maintenance,hatches,clearShop} from './maintenance.js'
 import * as T from 'three'
@@ -143,6 +145,14 @@ export function buildWay(){
    })
   }))
  }
+ // Fixed service run above the pressure ceiling. The swivel is on R02.
+ b(steel,431,2.24,-13.27,.114,.114,26.54)
+ b(steel,359.83,2.24,-26.54,142.34,.114,.114)
+ const receivers=[1,2].map(i=>{
+  const {x,z}=destinations[i]
+  b(steel,x,1.86,z,.071,.85,.071)
+  return station(root,i)
+ })
  const syncRoof=lookout(root,b,sign,glass)
  const syncLab=analysisRoom(root,b,sign)
  const syncShop=maintenance(root,b,sign,glass)
@@ -152,7 +162,7 @@ export function buildWay(){
   ms.forEach((m,i)=>mesh.setMatrixAt(i,m));root.add(mesh)
  }
  root.traverse(o=>o.layers.enable(1))
- return {root,syncRoof,syncShop,syncLab,sync(open,bulk){
+ return {root,water:s=>receivers.forEach(fn=>fn(s)),syncRoof,syncShop,syncLab,sync(open,bulk){
   shutters.forEach((g,i)=>g.scale.y=Math.max(.01,1-bulk[i]))
   leaves.forEach((pair,i)=>pair.forEach((m,k)=>m.position.x=links[i>>1]+(2*k-1)*(.54+1.09*open[i])))
  }}

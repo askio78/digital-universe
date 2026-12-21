@@ -94,7 +94,7 @@ export function analysisRoom(root,b,sign){
  let last=''
  return (rows,stock,state,detail,now)=>{
   crystal.rotation.y=now*.00033
-  const key=[rows.length,rows.at(-1)?.id,stock.ice,stock.cargo,state,detail].join('/')
+  const key=[rows.length,rows.at(-1)?.id,stock.stockWater,stock.ice,stock.cargo,state,detail].join('/')
   if(key===last)return
   last=key
   const {water,waste,counts}=report(rows)

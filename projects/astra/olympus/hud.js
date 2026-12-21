@@ -1,7 +1,7 @@
 import {workHud} from "./workHud.js"
 import {duration} from './maintenance.js'
 const $=id=>document.getElementById(id)
-const titles={camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
+const titles={orders:'净水配送',camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
 export function angle(rad){
  return Math.floor((rad*180/Math.PI%360+360)%360)+'°'
 }
@@ -36,7 +36,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled,release}
   const btn=event.target.closest('button')
   if(!btn||btn.disabled)return
   if(btn.dataset.link)$(btn.dataset.link).click()
-  if(btn.id!=='spin')show()
+  if(btn.id!=='spin'&&pane!=='orders')show()
  })
  document.addEventListener('pointerdown',e=>{
   if(pane&&!e.target.closest('#drawer,[data-pane]'))show()
@@ -69,7 +69,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled,release}
   text('scanTime',q.progress===1?'本轮完成 · 可在 M02 或 O2 重新派工':repair.active?'当前进度 '+Math.floor(q.progress*100)+'%':'前往 M02 或 O2 按 E 派工')
   text('shipNow',$('duty').hidden?flight.phase+' · '+flight.power:$('jobText').textContent)
   text('holdNow',stock.cargo+' kg 在艇 · '+stock.ice+' kg 低温仓')
-  text('stockNow',stock.rows+' 批 · 净水 '+stock.rows*15+' kg')
+  text('stockNow',stock.rows+' 批 · 净水 '+stock.stockWater+' kg')
  }
  show()
  return now=>{
@@ -80,7 +80,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled,release}
   const noTools=!body.classList.contains('inside')||!$('craftTools').querySelector('button:not([hidden])')
   if($('moreCraft').hidden!==noTools)$('moreCraft').hidden=noTools
   if($('travelKey').hidden!==hide)$('travelKey').hidden=hide
-  if(pane&&(special()||pane==='craftTools'&&noTools||$('stores').open||pane==='travel'&&(!body.classList.contains('inside')||hide)))show()
+  if(pane&&(pane==='orders'&&!body.classList.contains('inside')||special()||pane==='craftTools'&&noTools||$('stores').open||pane==='travel'&&(!body.classList.contains('inside')||hide)))show()
   else refresh()
  }
 }

@@ -1,3 +1,5 @@
+import {station,picker} from './waterStation.js'
+import {sources} from './delivery.js'
 import {socket,approach} from './receiving.js'
 import {ease} from './terrain.js'
 import * as T from 'three'
@@ -99,6 +101,14 @@ export function depotHall(shell,sign){
    title('R02   /   物资循环',x,.42,103.34,1.8,0)
   }
  }
+ const collect=picker(hall,b,title),eco=station(hall,0)
+ b(steel,0,1.315,109.09,.11,.84,.11)
+ b(steel,1.88,1.664,109.09,3.78,.094,.094)
+ b(steel,3.76,1.664,103.27,.094,.094,11.64)
+ b(steel,3.76,1.96,97.46,.089,.66,.089)
+ b(steel,3.76,2.24,48.73,.1,.1,97.46)
+ b(steel,1.88,2.24,0,3.8,.1,.1)
+ for(let i=0;i<6;i++)b(i%2?steel:orange,0,2.24-.06*i,0,.33,.061,.33)
  const positions=[]
  for(let id=1;id<=8;id++){
   const center=bayX(id)
@@ -137,7 +147,8 @@ export function depotHall(shell,sign){
  // Preserve the actual arriving meshes at the latch. Older stock uses
  // the instanced representation, so draw calls do not grow per delivery.
  const landed=new T.Group();hall.add(landed)
- function update(rows,job){
+ function update(rows,job,delivery){
+  const water=sources(rows),moving=delivery?.pose?.source
   if(job?.receipt&&job.receipt.id!==landed.name){
    landed.clear();landed.name=job.receipt.id
    hall.updateWorldMatrix(true,false)
@@ -149,7 +160,7 @@ export function depotHall(shell,sign){
     item.traverse(m=>m.layers.set(1));landed.add(item)
    }
   }
-  landed.visible=!!landed.name&&rows.at(-1)?.id===landed.name
+  landed.visible=!moving&&!rows.at(-1)?.sent&&!!landed.name&&rows.at(-1)?.id===landed.name
   tags.forEach(m=>m.visible=false)
   const last=rows.at(-1)
   const ids=Array.from({length:8},(_,i)=>bayReport(rows,i+1).slots)
@@ -166,9 +177,11 @@ export function depotHall(shell,sign){
     if(landed.visible)continue
    }
    if(!kind){
-    put(0x368ab5,x,y-.01,109.98,.309,.35,.309,tanks)
+    if(moving?.sector===id&&moving.i===index)continue
+    const kg=water.find(w=>w.sector===id&&w.i===index)?.kg||0
+    put(kg?0x368ab5:dark,x,y-.01,109.98,.309,.35,.309,tanks)
     for(const side of [-1,1])put(white,x,y-.01+side*.164,109.98,.34,.047,.34,tanks)
-    put(cyan,x,y+.094,109.98,.316,.026,.316,tanks)
+    put(kg?cyan:orange,x,y-.12+.214*kg/15,109.98,.316,.026,.316,tanks)
    }else{
     put(kind===1?0xb6a184:orange,x,y-.01,109.98,.41,.345,.405)
     for(const side of [-1,1])put(dark,x+side*.147,y-.01,109.976,.041,.374,.433)
@@ -210,8 +223,9 @@ export function depotHall(shell,sign){
   if(!hall.visible){loaded=false;return}
   for(const {door,s:k} of doors)door.position.x=k*(.66+s.gate*1.30)
   if(!present){loaded=false;return}
+  eco(s.delivery);collect(s.delivery?.pose)
   if(!loaded||s.refreshStock){
-   s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods,job);loaded=true;s.refreshStock=false
+   s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods,job,s.delivery);loaded=true;s.refreshStock=false
   }
   s.patrols=bots.map(step=>step(s,dt));s.scanBay=0
  }

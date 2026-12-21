@@ -1,0 +1,121 @@
+import {sources,totals,capacity,request,acknowledge,destinations,dispatchPose} from './delivery.js'
+const $=id=>document.getElementById(id)
+export function orders(live,rail,monitor,wake){
+ const demoRows=[2,5,7].map(sector=>({sector,id:'training-'+sector,lane:-1,product:150}))
+ const training={rows:()=>demoRows}
+ const state={demo:false,levels:[0,0,0],pose:null,follow:false}
+ rail.delivery=state
+ let display='',loaded
+ let source=live,job=null,t=0,speed=1,notice='',error=''
+ const select=$('sourceTank'),amount=$('litres'),dest=$('sinks')
+ const all=()=>source.rows()
+ const selected=()=>Number(dest.value)
+ destinations.forEach(({code,label},i)=>dest.add(new Option(code+'　'+label,i)))
+ dest.value='1'
+ function stock(){
+  display='';loaded=all()
+  const list=sources(all()),id=select.value
+  select.replaceChildren(...list.filter(a=>a.kg||a.id===job?.source.id).map(a=>new Option('S0'+a.sector+' · W-0'+(a.i+1)+'　余 '+a.kg+' kg',a.id)))
+  if(job)select.value=job.source.id
+  else if(list.some(a=>a.id===id&&a.kg))select.value=id
+  if(!select.length)select.add(new Option('暂无可用净水',''))
+  state.levels=totals(all())
+  $('waterTotal').textContent=list.reduce((s,r)=>s+r.kg,0)+' kg'
+  $('waterSource').textContent=state.demo?'配送演练 · 独立库存':'R02 总仓 · 实采净水'
+  $('waterPractice').textContent=state.demo?'返回实采':'试用演练库存'
+  $('destTotals').replaceChildren(...destinations.map(({code,label},i)=>{
+   const line=document.createElement('div')
+   line.textContent=code+'　'+label
+   const n=document.createElement('output');n.textContent=state.levels[i]+' / '+capacity+' kg';line.append(n)
+   return line
+  }))
+ }
+ function show(){
+  const pose=state.pose,i=selected()
+  const changed=[pose?.phase,Math.ceil((job?.end-t)/speed),Math.floor(100*pose?.progress),speed,state.follow,rail.atRack,rail.liveStock===source,monitor.active(),state.demo,select.value,i,amount.value,notice,error].join('|')
+  if(changed===display)return
+  display=changed
+  const limit=Math.min(sources(all()).find(a=>a.id===select.value)?.kg||0,capacity-state.levels[i])
+  amount.max=job?15:limit||15
+  $('kg').textContent=amount.value+' kg'
+  $('orderNow').disabled=!!job||!limit||!!monitor.active()
+  $('orderNow').textContent=job?'配送中':monitor.active()?'入库作业中':!limit?state.levels[i]>=capacity?'接收罐已满':'请先采集入库':state.demo?'开始演练':'确认申领'
+  for(const el of [select,amount,dest,$('waterPractice')])el.disabled=!!job||!!monitor.active()
+  $('tracePicker').disabled=!rail.atRack||rail.liveStock!==source
+  $('tracePicker').textContent=state.follow?'返回人物':'跟随 W05'
+  $('orderSpeed').disabled=!job
+  $('orderSpeed').textContent=speed+'×'
+  $('orderPhase').textContent=error||pose?.phase||notice||'等待申领'
+  $('orderBar').value=pose?.progress||(notice?1:0)
+  $('orderStatus').textContent=job?'S0'+job.source.sector+' → '+destinations[job.to].code+'　'+job.kg+' kg · '+(job.signed?'已结算':'已预留')+' · 约 '+Math.ceil((job.end-t)/speed)+' 秒':
+   state.demo?'演练仅本页有效，不写实采库存':!live.saved()?'存储不可用，仅本页有效':'接收端锁定后结算，原罐送回货架'
+  $('ordersKey').textContent=job?'配送 '+Math.floor(100*pose.progress)+'%':'配送'
+ }
+ function use(demo){
+  if(job||monitor.active())return
+  source=demo?training:live;state.demo=live.demo=demo;notice=error='';state.follow=false
+  rail.liveStock=source;rail.refreshStock=true
+  amount.max=15;amount.value=5;stock();show();wake()
+ }
+ function start(order){
+  const {id,to,kg}=order
+  job=request(all(),id,to,kg);t=0;speed=1;error=notice=''
+  state.pose=dispatchPose(job,t)
+  live.busy=true
+  rail.liveStock=source;rail.refreshStock=true
+  show();wake()
+ }
+ $('waterPractice').onclick=()=>use(!state.demo)
+ $('orderNow').onclick=()=>{
+  if(job||monitor.active())return
+  try{
+   const order={id:select.value,to:selected(),kg:Number(amount.value)}
+   if(!state.demo)live.unchanged()
+   start(order)
+   if(!state.demo){live.state.order=order;live.write()}
+   state.follow=rail.atRack
+  }catch(e){error=e.message;show()}
+ }
+ $('orderSpeed').onclick=()=>{speed=speed===1?2:speed===2?4:1;show()}
+ $('tracePicker').onclick=()=>{state.follow=!state.follow;show();wake()}
+ for(const el of [select,amount,dest])el.oninput=()=>{notice='';show()}
+ function stop(){
+  job=state.pose=null;state.follow=false;live.busy=false;rail.refreshStock=true;speed=1
+  live.refresh();stock();show();wake()
+ }
+ function tick(dt){
+  if(!rail.atRack)state.follow=false
+  const pending=live.state.order
+  if(!job&&pending&&!monitor.active()){
+   use(false);select.value=pending.id;dest.value=pending.to;amount.max=15;amount.value=pending.kg;start(pending)
+  }
+  if(job){
+   t=Math.min(job.end,t+dt*speed)
+   state.pose=dispatchPose(job,t)
+   if(!job.signed&&t>=job.seal){
+    try{
+     if(!state.demo)live.unchanged()
+     acknowledge(all(),job,t)
+     if(!state.demo){delete live.state.order;live.write()}
+     stock()
+    }catch(e){
+     error=e.message
+     delete live.state.order
+     stop();return
+    }
+   }
+   if(t===job.end){
+    notice=destinations[job.to].code+' 已签收 '+job.kg+' kg · 原罐归位'
+    stop();return
+   }
+  }
+  // Deposit and restore replace the row array. Signing mutates one row and calls stock above.
+  if(loaded!==all()){
+   stock()
+   if(rail.liveStock===source)rail.refreshStock=true
+  }
+  if(job||!$('orders').hidden)show()
+ }
+ stock();show()
+ return {state,use,tick,get active(){return !!job},training}
+}

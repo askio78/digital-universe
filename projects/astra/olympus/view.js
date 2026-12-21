@@ -1,3 +1,4 @@
+import {orders} from './orders.js'
 import {observation,above,lobby,platform,aboard as inLift,shaftX} from './lookout.js'
 import {hud} from "./hud.js"
 import {shipPlan} from './shipPlan.js'
@@ -380,6 +381,7 @@ function renderReceiving(job,cam,dt){
 const monitor=supply(scene,renderer,berth,boat,release,wake,renderReceiving)
 const mission=stores(scene,boat,systems,release,wake,berth,monitor,()=>inside)
 if(mission.live.rows().length)rail.liveStock=mission.live
+const waterRoute=orders(mission.live,rail,monitor,wake)
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
 function resetTail(){tailYaw=tailPitch=0;tailZoom=1}
@@ -448,6 +450,7 @@ $('enter').onclick=()=>{
  if(first)jump(0);else wake()
 }
 function focusReceipt(live){
+ if(rail.delivery.demo)live=waterRoute.training
  rail.liveStock=live
  const rows=live?live.rows():readDepot(),row=rows.at(-1)
  rail.refreshStock=true
@@ -509,7 +512,7 @@ function visitStop(stock,dest){
  car.lower=dest==='freight';car.depth=car.lower?drop:0
  if(stock){
   const id=monitor.duty()?.sector||mission.live.rows().at(-1)?.sector||5
-  rail.liveStock=mission.live;rail.refreshStock=true
+  rail.liveStock=rail.delivery.demo?waterRoute.training:mission.live;rail.refreshStock=true
   person.x=431+bayX(id);person.z=106.09;yaw=Math.PI/2;pitch=-.085
  }else{
   person.x=325.3;person.z=37.1;yaw=2.32;pitch=-.045
@@ -531,6 +534,7 @@ $('exit').onclick=()=>{
  if(car.moving||skyLift.moving)return
  if(monitor.duty()){say('航次执行中 · 可在舰内走动或查看跟踪镜头');return}
  if(!mission.cancel('exit'))return
+ if(rail.delivery.demo&&!waterRoute.active)waterRoute.use(false)
  circuit=null;scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside','flight')
  orbit.enabled=!['side','measure','hatch'].includes(mode)
@@ -669,7 +673,7 @@ canvas.onpointerdown=e=>{
 canvas.onlostpointercapture=()=>drag=null
 canvas.onpointermove=e=>{
  if(!drag)return
- skyLift.track=false;approach=false
+ rail.delivery.follow=false;skyLift.track=false;approach=false
  if(tailCam&&(boat.flying()||flight.phase==='就座')){
   tailYaw=clamp(tailYaw-(e.clientX-drag[0])*.006,-1.32,1.32)
   tailPitch=clamp(tailPitch+(e.clientY-drag[1])*.006,-1,1)
@@ -833,6 +837,7 @@ function walk(dt){
  const {cam}=deck
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
  const dist=seated?0:dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?4.5:1.4)/Math.max(1,Math.hypot(f,r))
+ if(f||r)rail.delivery.follow=false
  if(approach){
   if(person.y!==TOP||lift.inside()||r||f<0||seated)approach=false
   else if(f>0){
@@ -993,7 +998,7 @@ function walk(dt){
   $('bearing').textContent=Math.abs(localX())<.94?'面向出口':'对准蓝线'
   const latest=rail.goods.at(-1)
   const marks=latest?.sector===id?' · '+report.slots.slice(-2).map(slot=>slot.name).join(' / '):''
-  $('deckName').textContent='R02　/　'+(rail.liveStock?'实采':'演练')+'总仓'+(latest?'　最近入库 S0'+latest.sector+marks+' · 绿灯标记':'　暂无入库 · 可启动入库演练')
+  $('deckName').textContent='R02　/　'+(rail.liveStock===waterRoute.training?'配送演练':rail.liveStock?'实采':'演练')+'总仓'+(latest?'　最近入库 S0'+latest.sector+marks+' · 绿灯标记':'　暂无入库 · 可启动入库演练')
   $('readout').textContent=report.summary
   $('rackCheck').textContent='巡检 S0'+id+' E'
   $('info').textContent=task?(q.done?'巡检完成 · '+([0,1,2].map(k=>report.slots.filter(s=>s.kind===k)).filter(a=>a.length).map(a=>a[0].name+(a.length>1?' 至 '+a.at(-1).name:'')).join('　')||'本区空置'):q.scan>=0?'正在扫描货架':'工蚁前往 S0'+id):'蓝色净水 · 金色精矿 · 橙色残料　沿蓝线返回大厅'
@@ -1143,6 +1148,17 @@ function walk(dt){
  $('mapBox').hidden=!showMap||mission.active()||mission.inspecting()
  $('toggleMap').hidden=false
  $('toggleMap').classList.toggle('on',showMap)
+ if(waterRoute.active||rail.delivery.demo){
+  for(const id of ['runInbound','oreInbound','switchStock','voyage'])$(id).hidden=true
+ }
+ if(rail.delivery.follow&&inWarehouse()){
+  const p=rail.delivery.pose,u=p?.x||0
+  const side=(p?.source.slot.x??0)>0?-1:1
+  cam.position.set(431+u+side*1.24,.27,107.23)
+  cam.lookAt(431+u,(p?.y??.27)-.12,109)
+  if(p)$('readout').textContent='取罐位 S0'+p.source.sector+' · W-0'+(p.source.i+1)+'　/　申领 '+p.kg+' kg'
+  $('info').textContent='W05 · '+(p?.phase||'泵站待命')+'　/　WASD 返回人物'
+ }
  if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?(wing?{wing:true,down:boat.wing.down}:car.lower?{lower:true}:duty?{...flight,remote:true,phase:duty.dock||'停泊'}:flight):null)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  if(inDock()&&!windowBay&&person.z>35&&cam.position.distanceToSquared(berth.craft.position)<130)cam.layers.enable(3)
@@ -1193,6 +1209,20 @@ if(['#freightDeck','#liftD01','#works'].includes(location.hash)){
  $('enter').click();visitStop(false,location.hash==='#liftD01'?'lift':'freight')
  if(location.hash==='#works'){person.x=330.35;person.z=42.25;yaw=-1.13;pitch=.19}
 }
+if(['#delivery','#supplyDesk','#nursery','#labTank','#shopTank'].includes(location.hash)){
+ const route=location.hash
+ if(route==='#labTank'||route==='#shopTank'){
+  $('enter').click();gateStop.click()
+  person.x=route==='#labTank'?288.66:344.18;person.z=-24;yaw=-Math.PI/2;pitch=0
+  $('sinks').value=route==='#labTank'?'1':'2'
+ }else{
+  visitDepot()
+  waterRoute.use(route==='#delivery')
+  if(route==='#nursery'){person.x=435;person.z=100;yaw=-Math.PI/2;pitch=0;$('sinks').value='0'}
+  else if(route==='#delivery'||!mission.live.rows().length){person.x=429.65;person.z=106;yaw=1.12;pitch=0}
+ }
+ $('ordersKey').click()
+}
 if(location.hash==='#depot'||location.hash==='#voyage')visitDepot()
 if(location.hash==='#training')visitDepot(null)
 if(location.hash==='#inbound'||location.hash==='#inboundOre')beginInbound(Number(location.hash==='#inboundOre'))
@@ -1220,7 +1250,12 @@ function ringStatus(){
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-tick)/1000);tick=now
- if(!document.hidden)updateHud(now)
+ if(!document.hidden){
+  rail.atRack=inside&&inWarehouse()
+  if(!inside&&rail.delivery.demo&&!waterRoute.active)waterRoute.use(false)
+  waterRoute.tick(dt);crewHall.water(rail.delivery)
+  updateHud(now)
+ }
  if(!document.hidden&&repair.active){
   repair.tick(dt)
   if(!inside||monitor.active()&&!monitor.walking())crewHall.syncShop(way.doors,repair.pose)
@@ -1259,7 +1294,7 @@ function animate(now){
   skyLift.cover+=clamp(Number(skyLift.closed)-skyLift.cover,-dt*.65,dt*.65)
   crewHall.syncRoof(skyLift)
  }
- const servicing=skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
+ const servicing=waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake)){
    const job=monitor.walking()&&rail.receiving
    if(!job)walk(dt)
