@@ -5,7 +5,7 @@ import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
 const $=id=>document.getElementById(id)
 const key='olympus.water.v1'
-export function stores(scene,boat,systems,release,wake,berth,monitor){
+export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
  const field=iceField(scene),panel=$('stores')
  let saved=true
@@ -49,7 +49,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
    open();return
   }
   if(f.open||f.hatch||f.link){open();render('请先关闭登艇廊双门');return}
-  if(s.cargo){monitor.beginDuty();through(true);return}
+  if(s.cargo){through();return}
   // The remote helm never occupies a player seat or consumes walking input.
   const helm=sortie({x:316,y:0,z:0})
   const remote=expedition(helm.s,s)
@@ -59,20 +59,34 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
    const result=pilot.step(dt)
    field(remote.m,!result.done&&result.field)
    return result
-  },()=>pilot.recall(),()=>through(true),helm.s)
+  },()=>pilot.recall(),through,helm.s)
  }
  $('voyage').onclick=fly
  function launch(rate=2){monitor.start(s,null,6);monitor.run(0,live,rate)}
  $('through').onclick=()=>through()
- function through(follow=false){
-  if(!berthed()||!systems.slots.includes('TK-01'))return
-  if(s.cargo&&!operations(s,systems.slots,true).unload){
-   panel.close()
-   monitor.start(s,rate=>{
-    if(process(s,'unload',systems.slots,berthed())){save();launch(rate)}
-    else open()
-   },0,follow)
-  }else if(s.ice>=16){panel.close();launch()}
+ // In the ship the cargo job owns the freight equipment, never the crew camera.
+ // Keep the standalone assembly viewer usable without a walking scene.
+ function startJob(){
+  panel.close()
+  if(inside()&&!monitor.duty())monitor.beginDuty()
+ }
+ function unload(deliver,message){
+  startJob()
+  monitor.start(s,rate=>{
+   const ok=process(s,'unload',systems.slots,berthed())
+   if(ok){
+    save()
+    if(deliver){launch(rate);return}
+   }
+   const result=ok?message:'接收失败，样品留在艇上'
+   if(monitor.duty()){monitor.finishDuty(result,ok);if(panel.open)render()}
+   else {open();render(result)}
+  })
+ }
+ function through(){
+  if(!berthed()||!systems.slots.includes('TK-01')||live.rows().length>=48)return
+  if(s.cargo&&!operations(s,systems.slots,true).unload)unload(true)
+  else if(s.ice>=16){startJob();launch()}
  }
  function render(message=''){
   const reserved=monitor.duty(),slots=systems.slots,blocked=operations(s,slots,berthed())
@@ -109,11 +123,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor){
  for(const [id,,,message] of steps)$(id).onclick=()=>{
   if(id==='unload'){
    if(operations(s,systems.slots,berthed()).unload)return
-   panel.close()
-   monitor.start(s,()=>{
-    if(process(s,id,systems.slots,berthed()))save()
-    open();render(s.cargo?'接收失败，样品留在艇上':message)
-   })
+   unload(false,message)
   }else if(process(s,id,systems.slots,berthed())){save();render(message)}
  }
  $('exportWater').onclick=()=>{

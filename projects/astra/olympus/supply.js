@@ -40,13 +40,13 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('jobDismiss').hidden=true
   $('duty').hidden=false
  }
- function finishDuty(label){
+ function finishDuty(label,completed=false){
   if(!duty)return
   follow(false)
   $('jobText').textContent=label
   $('toDock').classList.remove('on');$('toStock').classList.remove('on')
   $('toStock').textContent=duty.receipt?'总仓 S0'+duty.receipt.sector:'后环总仓'
-  $('jobFill').style.width=duty.receipt?'100%':'0%'
+  $('jobFill').style.width=completed||duty.receipt?'100%':'0%'
   $('jobDismiss').hidden=false
   $('followJob').hidden=$('jobSpeed').hidden=true
   $('runEnd').hidden=false
@@ -157,7 +157,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   for(const b of $('kitPick').children)b.classList.remove('on')
   t=0;mode=pages[i]
   for(const [j,b] of [...$('supplyNav').children].entries())b.classList.toggle('on',i===j)
-  berth.update({...boat.s,storage:1})
+  berth.update(duty?boat.s:{...boat.s,storage:1})
   bay.update(0,!!inventory.cargo)
   depot.move(route(0));depot.stock(inventory.ice)
  }
@@ -166,9 +166,9 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   b.textContent=name;b.onclick=()=>{if(!commit)tab(i)}
   $('supplyNav').append(b)
  })
- function start(s,finish=null,page=0,follow=false){
+ function start(s,finish=null,page=0){
   if(mode)return
-  tracking=follow
+  tracking=!!duty&&!!finish
   if(!duty)release()
   inventory=s;commit=finish
   previous=[base.visible,craft.visible];base.visible=craft.visible=true
@@ -284,5 +284,5 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('jobSpeed').disabled=!!duty.receipt||(!sortie&&!commit&&$('runSpeed').disabled&&!duty.paused)
  }
  return {fly,run:cell.run,start,close,draw:tick,active:()=>!!mode,
-  observe:cell.observe,beginDuty,finishDuty,follow,walking,duty:()=>duty,link:()=>cell.link()}
+  inFlight:()=>!!sortie,observe:cell.observe,beginDuty,finishDuty,follow,walking,duty:()=>duty,link:()=>cell.link()}
 }

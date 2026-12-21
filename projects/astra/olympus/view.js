@@ -378,7 +378,7 @@ function renderReceiving(job,cam,dt){
  }
 }
 const monitor=supply(scene,renderer,berth,boat,release,wake,renderReceiving)
-const mission=stores(scene,boat,systems,release,wake,berth,monitor)
+const mission=stores(scene,boat,systems,release,wake,berth,monitor,()=>inside)
 if(mission.live.rows().length)rail.liveStock=mission.live
 let cockpit=false,tailCam=false,panorama=false
 let tailYaw=0,tailPitch=0,tailZoom=1
@@ -424,8 +424,8 @@ $('stow').onclick=()=>{if(inDock()&&!car.lower&&!gallery(person)&&!boat.pilot()&
 $('otherSeat').onclick=()=>{if(inDock()&&!boat.pilot()&&boat.row()>=0)board(1)}
 $('board').onclick=()=>board(0)
 function board(side){
- if(monitor.duty())return
  if(!inDock())return
+ if(monitor.duty()&&(monitor.inFlight()||!boat.doorway()))return
  if(hot()&&flight.phase==='就座'){say('请先在舰尾停机并等待冷却');return}
  if(boat.flying()&&!mission.cancel('board'))return
  boat.action(hot(),side)
@@ -620,6 +620,7 @@ window.addEventListener('keydown',e=>{
   $('mapBox').classList.remove('big');release();return
  }
  if(onFloor&&!['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight','KeyM'].includes(e.code))return
+ if(monitor.duty()?.follow&&['KeyW','KeyA','KeyS','KeyD'].includes(e.code))monitor.follow(false)
  if(monitor.active()&&!onFloor&&!monitor.walking()){
   e.preventDefault()
   if(e.code==='Escape')monitor.duty()?monitor.follow(false):monitor.close()
@@ -746,7 +747,7 @@ function updateDock(cam){
  $('supply').hidden=$('drive').hidden=!seated
  $('lamp').hidden=s.seat!==0
  $('supply').textContent=powered?'断电 P':'通电 P'
- $('supply').disabled=driveOn
+ $('supply').disabled=driveOn||!!monitor.duty()
  $('drive').textContent=driveOn?'停机 I':'启动推进 I'
  $('drive').disabled=['断电','通电','停机'].includes(s.power)||(!driveOn&&hot())
  $('lamp').textContent='照明 · '+s.light+' L'
@@ -770,7 +771,7 @@ function updateDock(cam){
  if(!piloting){
   if(inDock()&&Math.sin(yaw)<-.4)$('info').textContent='沿橙线返回轴向通道'
   if(door)$('info').textContent=person.z>39.28&&person.z<40.48?'门槛保护 · 请继续前行':boat.passage()?'双门已开 · 通行后可按 E 关闭':s.open?'正在依次开门':s.link||s.hatch?'正在关闭':'按 E 开启廊门与艇门'
-  if(person.z>=40.5&&person.z<43.5)$('info').textContent='舱外服 · 生命保障背包 · 野外设备　/　C 操作 S01'
+  if(!door&&person.z>=40.5&&person.z<43.5)$('info').textContent='舱外服 · 生命保障背包 · 野外设备　/　C 操作 S01'
   else if(person.z>=43.5&&Math.sin(yaw)>=-.4)$('info').textContent=row===0?'E 主驾驶 · B 副驾驶':'沿过道前往驾驶舱 · E / B 选择座位'
   return
  }
@@ -874,8 +875,8 @@ function walk(dt){
  else if(aboardWay()||!person.y&&Math.abs(person.x-nearest(person.x))<2&&person.z<=0&&dz<0)way.move(person,dx,dz)
  else if(dockNear()){
   car.step(dt)
-  boat.walk(dx,dz,monitor.walking())
-  if(!monitor.walking()){
+  boat.walk(dx,dz,monitor.inFlight())
+  if(!monitor.inFlight()){
    if(mission.active())mission.tick(dt)
    else boat.step(dt,f,r+slide,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')))
    berth.update(flight)
@@ -1033,11 +1034,13 @@ function walk(dt){
  updateDock(cam)
  if(!duty)mission.update(cam)
  else{
-  for(const id of ['board','bayCam','prospect','leaveSite','otherSeat','stow'])$(id).hidden=true
+  $('board').hidden=monitor.inFlight()||!inDock()||!boat.doorway()
+  for(const id of ['bayCam','prospect','leaveSite','otherSeat','stow'])$(id).hidden=true
   $('exit').hidden=true
   $('ringDrive').disabled=aft()&&drive[1]
   $('toStock').textContent=duty.sector?'总仓 S0'+duty.sector:'后环总仓'
-  if(inDock())$('info').textContent='登艇廊已联锁 · 由 32 米处进入侧面观景窗'
+  if(inDock()&&monitor.inFlight())$('info').textContent='登艇廊已联锁 · 由 32 米处进入侧面观景窗'
+  if(inDock()&&!monitor.inFlight()&&(boat.pilot()||boat.row()>=0))$('info').textContent=boat.pilot()?'货运作业中 · 按 F 离席后可步行':'货运作业中 · 可步行至尾门按 E 离艇'
   if(inWarehouse()&&duty.sector)$('info').textContent='本批送往 S0'+duty.sector+'　·　'+(bayAt(localX())===duty.sector?'已在目标货架前':'可沿橙线步行前往')
  }
  if(!lock.outside()&&!person.y&&Math.abs(x-nearest(x))<1.75&&Math.abs(z)<=1.2){
