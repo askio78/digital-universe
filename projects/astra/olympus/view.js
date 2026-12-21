@@ -1097,7 +1097,7 @@ function walk(dt){
   scene.fog.density=.012
   $('deckName').textContent='D01　 /　资源处理翼'
   $('readout').textContent=person.x<306&&person.z>19.5?'巡检梯':boat.wing.down?person.z<14.15?'C01 来料交接':'Q01 检疫 · A / B 加工 · C 隔离':'上层联络廊'
-  $('info').textContent=boat.wing.down?'沿玻璃转角看卸货臂 · 沿橙线经楼梯返回':'沿橙线至尽头，左转下楼到巡检廊'
+  $('info').textContent=boat.wing.down?'沿玻璃转角看卸货臂与上方回箱吊机':'沿橙线至尽头，左转下楼到巡检廊'
  }else if(inDock()&&!car.lower&&person.z>14&&person.z<22){
   $('info').textContent='面对信使号，向右转入资源处理翼'
  }else if(windowBay){
@@ -1287,7 +1287,11 @@ if(location.hash==='#face'){$('antVisit').click();$('portrait').click()}
 if(location.hash==='#forge'){$('antVisit').click();$('forgeOpen').click()}
 if(location.hash==='#arms'){$('antVisit').click();$('wave').click();document.querySelector('[data-group=gestures]').click()}
 if(location.hash==='#cargo'){$('supplyVisit').click();$('supplyNav').lastElementChild.click()}
-if(['#qc','#isolate','#ice','#ore','#waterRun','#oreRun','#keel','#keelOre','#sync','#syncOre','#warehouse','#warehouseOre'].includes(location.hash)){
+$('returnDemo').onclick=()=>{
+ $('supplyVisit').click();$('supplyNav').lastElementChild.click()
+ $('qcNext').dataset.route='#backhaul';$('qcNext').click()
+}
+if(['#backhaul','#returnCar','#backhaulOre','#qc','#isolate','#ice','#ore','#waterRun','#oreRun','#keel','#keelOre','#sync','#syncOre','#warehouse','#warehouseOre'].includes(location.hash)){
  $('supplyVisit').click();$('supplyNav').lastElementChild.click()
  $('qcNext').dataset.route=location.hash;$('qcNext').click()
 }

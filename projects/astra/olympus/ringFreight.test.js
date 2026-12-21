@@ -36,7 +36,8 @@ for(const [i,k] of [-1,1].entries()){
   near(v.y,i?.102:.05)
   near(local(bin,q).x,k*(q.cargo-.33+.235));near(v.z,-2.18*q.depth)
   near(local(tray,q).x,k*(q.cargo+.33))
-  near(cell.crate.position.z,origin)
+  if(t<=87.6)near(cell.crate.position.z,origin)
+  if(t>=92.8)near(cell.crate.position.z,0)
   return q
  }
  for(let n=0;n<=(acceptedAt-79)*60;n++){

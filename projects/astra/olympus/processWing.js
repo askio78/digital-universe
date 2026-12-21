@@ -105,9 +105,9 @@ export function processWing(base,box,sign){
  }
  sign(base,'C   /   隔离',-3.45,-3.52,5.52,1.8,0)
  sign(base,'A   /   水冰',-1.47,-3.52,5.52,1.51,0)
- b(steel,-1.26,-3.38,11.87,1.82,.39,.14)
- b(steel,-1.26,-2.72,11.87,.08,1.1,.08)
- sign(base,'B   /   矿物',-1.26,-3.41,11.99,1.72,0)
+ b(steel,-1.26,-3.38,12.96,1.82,.39,.14)
+ b(steel,-1.26,-2.72,12.96,.08,1.1,.08)
+ sign(base,'B   /   矿物',-1.26,-3.41,13.08,1.72,0)
  // Local instrument consoles and maintenance bays along the solid partition.
  for(const z of [20.6,23.86]){
   b(steel,-2.92,-5.08,z,.56,1.06,2.6)

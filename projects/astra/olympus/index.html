@@ -239,7 +239,7 @@ body.folded #workToggle{display:none}
 #workHead #workClose{height:30px;width:30px;padding:0;font-size:19px}
 #workDock .row,#workDock #kitPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #workDock small{display:block;grid-column:1/-1;color:var(--ice);margin:8px 0;letter-spacing:.6px}
-#workDock :is(#antModes,#handTools .row,#runBar .row,#voyagePanel .row){grid-template-columns:repeat(3,minmax(0,1fr))}
+#workDock :is(#antModes,#handTools .row,#runBar .row,#returnViews,#voyagePanel .row){grid-template-columns:repeat(3,minmax(0,1fr))}
 #workDock :is(#antModes,#kitPick) button,#workDock button{height:34px;padding:0 4px;font-size:13px}
 #workDock :is(#nudge,#forgeOpen,#portrait){width:100%;grid-column:1/-1}
 #workDock #nudge{margin-top:8px}
@@ -317,7 +317,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
 <section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
 <section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
-<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.24.2</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="resources">物资循环</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.25.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
 <section id="travel" hidden><small>通道层 · 站点直达</small><nav id="stations"></nav></section>
 <section id="craftTools" hidden><small id="craftState"></small><button hidden id="tailCam"></button><button hidden id="panorama"></button><button hidden id="lamp"></button><button hidden id="limit"></button><button hidden id="lap">绕舰巡航</button><button hidden id="bayCam">无人机舱 U</button></section>
@@ -412,6 +412,8 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <button id="qcNext" hidden style="width:100%;margin-bottom:8px" class="on">进入 Q01 检疫舱</button>
 <div hidden id="qcControls">
 <div class="row" id="qcSamples" style="margin-bottom:8px"></div>
+<div class="row" id="returnViews" hidden style="margin-bottom:8px"><button>接驳舱</button><button>回箱吊机</button><button>空车</button></div>
+<button id="replayReturn" hidden style="width:100%;margin-bottom:6px">重播返程</button>
 <div id="railMap" hidden style="margin:10px 0;padding:0 8px;font-size:11px;color:#acd2de">
 <div style="display:flex;justify-content:space-between"><span>D01 · 316 m</span><span id="railMark"></span><span>R02 · 431 m</span></div>
 <div style="background:#3a5362;height:4px;margin-top:7px"><div id="railTrace" style="background:#6ee3ff;height:4px;position:relative"><b style="position:absolute;right:-4px;top:-3px;width:9px;height:10px;background:#ff974d;border-radius:2px"></b></div></div>

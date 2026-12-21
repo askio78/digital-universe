@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.55　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.56　·　工程基线 ASTRA-07 V2.0
 
-[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0242#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+[全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0250#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -54,6 +54,16 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.25.0 物流返程 · D01 回箱吊机与 K01 空车
+
+[水冰线](https://askio78.github.io/digital-universe/assets/olympus/?v=0250#backhaul) · [矿料线](https://askio78.github.io/digital-universe/assets/olympus/?v=0250#backhaulOre) · [空车](https://askio78.github.io/digital-universe/assets/olympus/?v=0250#returnCar) · [处理翼来料窗](https://askio78.github.io/digital-universe/assets/olympus/?v=0250#intake) · [实测图](../../assets/olympus/backhaul.jpg)
+
+从总装的工坊菜单选择「回箱与空车」，可直接观察返程段。操作面板可切换接驳舱、回箱吊机与空车，拖动进度条检查交接，抵达外环站后可重播。单独观看和重播本段不写入库存。舰内从 D01 候船区经处理翼巡检梯下楼，沿玻璃转角抵达来料窗。启动实采联运后可以留在现场，或在同步入环时点「跟踪」切换镜头。WASD 返回人物控制。
+
+吊机跨在处理翼既有设备上方，沿舰轴约 310–316 米运行。以检疫开始为零点，79 秒时双盘已由后环固定台签收。吊机从 A 或 B 线提走同一只 4 kg 空箱，箱底升至 1.82 米，转正后沿顶轨送到装载位，95.8 秒松锁完毕，102 秒吊机复位。后环接驳舱内闸在 82.7 秒关闭，83 秒空车开始原轨返回，101 秒停稳。115 米行程与双盘入环同步，后环持续旋转。
+
+机械联锁与轨迹由共同的工序时钟驱动，未引入自由摆动和碰撞求解。水冰样品筒继续进入 TK-01，实采只在货架签收后入账。矿料线仍为演练。载货托盘的循环补给、按需出库和跨区调拨待建。
 
 ### V0.24.2 小地图朝向校准
 

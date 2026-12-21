@@ -101,6 +101,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat){
   line(px(-13),py(19.6),45,55,'#475363')
   for(let i=0;i<8;i++)line(62,139+5*i,37,1,orange)
   line(px(-7),py(8.1),2,43,cyan);line(px(-7),py(14.1),66,2,cyan)
+  line(143,51,91,2,orange);text('回箱吊机',188,46,orange,10)
   text('楼梯',32,148);text('来料',175,64);text('检疫',205,92);text('加工',243,76)
   text('候船区',274,128);text('巡检',151,157,white)
   locate(px,py,x-316);return

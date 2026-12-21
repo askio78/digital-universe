@@ -67,8 +67,9 @@ export function dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan
    })
   }
  })
- const updateDeck=(k,d,loads)=>{
-  line.pose(k,d.rail)
+ const updateDeck=(k,d,loads,back)=>{
+  line.pose(k,back?.car||d.rail)
+  if(back?.grab===1||back?.parked)d.jobs[2].received=false
   lanes.forEach((update,i)=>update(k===2*i-1?d:null,loads))
   runner.root.position.set(d.robot,0,station-.62)
   runner.pose(d.arm)

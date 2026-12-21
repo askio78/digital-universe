@@ -1,5 +1,6 @@
+import {backhaul,gantry} from './backhaul.js'
 import {freightLift} from './ringFreight.js'
-import {origin,length} from './keel.js'
+import {origin,length,unloaded} from './keel.js'
 import {dispatchDeck} from './dispatch.js'
 import {refineries} from './refining.js'
 import {isolation} from './isolation.js'
@@ -142,6 +143,7 @@ export function cargoCell(){
  })
  const bot=myrmidon();root.add(bot.root);bot.root.rotation.y=-Math.PI/2
  const scan=quarantine({root,box,node,label,metal,grey,ink,white,orange,cyan})
+ const crane=gantry({root,node,box,label,ink,metal,white,orange,cyan})
  const deliver=dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan,orange})
  const lift=freightLift({root,rotor:deliver.rotor,node,box,disc,label,grey,white,metal,ink,orange,cyan,end:origin-length})
  const refine=refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,orange})
@@ -149,6 +151,11 @@ export function cargoCell(){
  const empty=node(crate,'空箱')
  label(empty,'TARE  4kg',0,.012,.1832,.189,.051)
  const tare={...standard,massKg:standard.tareKg}
+ function payload(fraction){
+  empty.visible=fraction===0
+  tag.visible=fraction===1
+  crate.userData.physics=empty.visible?tare:tag.visible?standard:{...tare,massKg:4+16*fraction}
+ }
  function pose(t,elapsed=0,sample=samples[0],decision="",queue=[],mode='',cycle=0,last='',rows=[],joined=false){
   const q=transfer(t)
   turn.rotation.y=q.yaw;first.rotation.z=q.pitch;second.rotation.z=q.elbow
@@ -157,19 +164,24 @@ export function cargoCell(){
   for(const hook of hooks)hook.getObjectByName('吊锁指示灯').material=mats.get(q.lock===1?cyan:ink)
   const state=check(t>=finish?elapsed:0,sample,decision,queue.length)
   route(state,queue,mode,cycle,last)
-  empty.visible=state.mill.fill===1
-  tag.visible=!empty.visible
-  crate.userData.physics=empty.visible?tare:standard
+  payload(1-state.mill.fill)
   const loads=[]
   refine(state.mill,loads)
   scan(state);if(t>=finish)q.qc=state
   const d=state.mill.delivery,job=d.jobs[2]
-  deliver.pose(state.mill.lane,d,loads)
+  const back=backhaul(state.mill.time,state.mill.lane)
+  crane(back)
+  if(state.mill.time>=unloaded)state.back=back
+  deliver.pose(state.mill.lane,d,loads,state.back)
   state.lift=lift(state.mill.time,state.mill.lane,loads,rows,joined)
   if(joined)state.lift.loads=loads
   carrier.position.set(state.x,0,state.z-1.22*d.tray)
   crate.rotation.y=carrier.rotation.y=Math.PI/2*d.turn
   if(t>=finish)q.crate.set(d.turn===1?job.x:state.x,job.y,carrier.position.z-job.arm.inset)
+  if(state.back){
+   q.crate.set(back.boxX,back.boxY,back.boxZ)
+   crate.rotation.y=back.angle
+  }
   crate.position.copy(q.crate)
   bot.root.position.set(.62,0,-1.5*q.robot.travel);bot.pose(q.robot)
   lamps.forEach((l,i)=>l.material=mats.get(t<[1.5,5.9,finish][i]?grey:cyan))
@@ -177,5 +189,5 @@ export function cargoCell(){
  }
  pose(0)
  root.traverse(o=>o.layers.set(8))
- return {root,pose,tick:deliver.tick,tool,crate,bot,hooks}
+ return {root,pose,payload,tick:deliver.tick,tool,crate,bot,hooks}
 }

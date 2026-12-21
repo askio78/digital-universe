@@ -274,6 +274,10 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('toDock').classList.toggle('on',!!sortie&&!!duty.returning)
   $('toStock').classList.toggle('on',!!duty.sector)
   $('jobText').textContent=(duty.paused?'已暂停 · ':'')+duty.stage+(duty.sector?'　→ S0'+duty.sector:'')
+  if(!sortie&&duty.backhaul?.car){
+   const p=duty.backhaul
+   $('jobText').textContent+=' · 回箱 '+p.phase+' · 空车距 D01 '+p.car.distance.toFixed(0)+' m'
+  }
   if(sortie&&!duty.returning&&duty.seconds>=45&&duty.seconds<66&&duty.dock==='自由飞行'){
    $('jobText').textContent+=' · 即将返航'
    $('toDock').classList.add('on')
