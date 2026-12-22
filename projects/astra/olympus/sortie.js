@@ -13,7 +13,7 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export const gallery=p=>p.y===0&&p.x>DOCK+1.95&&p.x<DOCK+10&&p.z>=30&&p.z<=50
-export function sortie(p){
+export function sortie(p,portRadius=()=>0){
  const pulse=trim(),car=cargoDeck(),wing=inspection()
  const inWing=()=>p.y===0&&!car.lower&&wing.inside(p.x-DOCK,p.z)
  const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
@@ -161,7 +161,7 @@ export function sortie(p){
     const height=s.r*Math.sin(angle)+lift*d
     const depth=s.r*Math.cos(angle)-forward*d
     s.a=s.bank+Math.atan2(height,depth)
-    s.r=clamp(Math.hypot(height,depth),145,480)
+    s.r=clamp(Math.hypot(height,depth),Math.max(145,portRadius()+12),480)
     s.x=clamp(s.x+strafe*d,-65,745)
     break
    }

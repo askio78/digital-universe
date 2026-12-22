@@ -23,16 +23,16 @@ function cycleDoor(c,dt){
  }
 }
 // Conservative swept volumes protect the rotating spokes and interchangeable K1 modules.
-export function clearance(x){
+export function clearance(x,harbour=0){
  if(x< -3||x>683)return 0
  if(Math.abs(x-201)<=16||Math.abs(x-431)<=16)return 109
  if(x>=148&&x<185)return 36
  if(x<148)return x<60?25:54
  if(x>447)return 66
- if(x>301&&x<331)return 70
+ if(Math.abs(x-316)<=64)return Math.max(70,harbour)
  return 70
 }
-export function airlock(p){
+export function airlock(p,portRadius=()=>0){
  const chambers={1:chamber(),'-1':chamber()}
  const s={height:0,auto:false,flight:false,side:1,target:1,leg:'',blocked:false,site:0,tour:false}
  for(const key of ['inner','outer','pressure','mode'])Object.defineProperty(s,key,{get:()=>chambers[s.side][key]})
@@ -86,17 +86,17 @@ export function airlock(p){
   s.target*=-1
  }
  function guide(dt){
-  const radius=Math.hypot(p.z,s.height)
+  const radius=Math.hypot(p.z,s.height),transit=Math.max(125,portRadius())
   const theta=Math.atan2(s.height,p.z)
   const goal=s.target===1?0:(theta<0?-Math.PI:Math.PI)
   const gap=goal-theta
   const stride=(distance)=>dt*clamp(distance*1.6,3,54)
   function radial(r,a){p.z=r*Math.cos(a);s.height=r*Math.sin(a)}
   if(s.tour){
-   const [label,x,r]=sites[s.site]
+   const [label,x,target]=sites[s.site],r=Math.max(target,clearance(x,portRadius()))
    s.leg='前往'+label
    if(Math.abs(p.x-x)>.01){
-    if(radius<125)radial(Math.min(125,radius+dt*32),theta)
+    if(radius<transit)radial(Math.min(transit,radius+dt*32),theta)
     else p.x=approach(p.x,x,stride(Math.abs(p.x-x)))
    }else{
     radial(approach(radius,r,stride(Math.abs(r-radius))),theta)
@@ -104,9 +104,9 @@ export function airlock(p){
    }
    return
   }
-  if(Math.abs(p.x-PORT)>.01&&radius<125){
+  if(Math.abs(p.x-PORT)>.01&&radius<transit){
    s.leg='远离舰体'
-   radial(Math.min(125,radius+dt*32),theta)
+   radial(Math.min(transit,radius+dt*32),theta)
   }else if(Math.abs(p.x-PORT)>.01){
    s.leg='沿舰轴返航'
    p.x=approach(p.x,PORT,stride(Math.abs(p.x-PORT)))
@@ -125,6 +125,7 @@ export function airlock(p){
  function fly(dt,axes,boost){
   s.blocked=false
   if(s.auto){v.fill(0);guide(dt);return}
+  const keep=portRadius()
   const k=(boost?54:2.6)/Math.max(1,Math.hypot(...axes))
   for(let i=0;i<3;i++){
    v[i]+=(axes[i]*k-v[i])*(1-Math.exp(-dt*5))
@@ -133,10 +134,10 @@ export function airlock(p){
   const n=Math.max(1,Math.ceil(dt*Math.hypot(...v)/.25))
   for(let i=0;i<n;i++){
    const x=clamp(p.x+v[0]*dt/n,-240,920)
-   if(Math.hypot(p.z,s.height)>=clearance(x))p.x=x
+   if(Math.hypot(p.z,s.height)>=clearance(x,keep))p.x=x
    else {s.blocked=true;v[0]=0}
    const h=clamp(s.height+v[1]*dt/n,-520,520),z=clamp(p.z+v[2]*dt/n,-520,520)
-   const r=Math.hypot(z,h),limit=clearance(p.x)
+   const r=Math.hypot(z,h),limit=clearance(p.x,keep)
    if(r<limit){
     if(Math.abs(p.x-PORT)<.46&&Math.abs(h)<.18&&Math.sign(z)===s.target&&chambers[s.target].mode==='vacuum'){
      p.z=z;enter();return

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {fittings} from './portTransit.js'
 
 // Section boxes in hull metres. Ring rooms use the walking deck's tangent frame.
 // name, centre x/z, horizontal extents, floor, description, optional radial hub
@@ -28,19 +29,37 @@ export const sections=[
  ['坞顶通道',309.5,28,6,53,13.3,'L02 升降机 · 46 米上层廊道'],
  ['O1 起降台',313,55,13,9,13.3,'D01 坞顶 · 密封观察窗、玻璃地板与防护板']
 ]
-export function atlas(camera,orbit,wake,prepare,exit){
+export function portSections(fit=fittings(),drop=()=>0){
+ const areas=[
+  ['L03 主轴入口',318,-3,9,11,-1.7,'主轴 318 米 · 右舷入口，向下接短颈检修层与弧顶接驳厅'],
+  ['短颈检修层',316,-1.8,31,11,fit.sites.service[1]-1.7,'L03 · 前后承力架检修点，B1 密封货道从上方通过'],
+  ['弧顶接驳厅',324.4,0,23,11,fit.sites.hall[1]-1.7,'沿左右弧轨到达两舷及中央泊位'],
+  ['左舷登舰廊',316,49.5,8,32,fit.sites.port[1]-1.7,'左舷站 · 25 米步行通廊，通往行星登陆舰'],
+  ['右舷登舰廊',316,-49.5,8,32,fit.sites.starboard[1]-1.7,'右舷站 · 25 米步行通廊，通往工程资源舰'],
+  ['中央泊位',324.4,0,23,11,fit.sites.lower[1]-1.7,'弧底上抬 '+fit.rise+' 米 · 两侧环轨均可到达']
+ ]
+ for(const f of fit.fleet){
+  const [x,y,z]=f.at
+  areas.push([['探索舰','登陆舰','资源舰'][f.i]+'接收舱',x+6,z,18,9,y-1.7-drop(f.i),f.name+' · 接收舱随舰移动，后续功能舱预留'])
+ }
+ return areas
+}
+export function atlas(camera,orbit,wake,prepare,exit,ops){
+ const portIndex=sections.length
+ const areas=sections.concat(portSections())
+ const refresh=()=>areas.splice(portIndex,areas.length-portIndex,...portSections(ops?.s.fit,i=>ops?.stroke(i).drop||0))
  const $=id=>document.getElementById(id)
  const panel=$('atlas'),slider=$('slice'),tabs=[]
  let index=0,planes=[],top=false
  function trim(){
-  const [,x,z,w,d,y]=sections[index],height=+slider.value
+  const [,x,z,w,d,y]=areas[index],height=+slider.value
   const plane=(a,b,c,k)=>new T.Plane(new T.Vector3(a,b,c),k)
   planes=[plane(0,-1,0,y+height),plane(0,1,0,.52-y),plane(1,0,0,w/2-x),plane(-1,0,0,w/2+x),plane(0,0,1,d/2-z),plane(0,0,-1,d/2+z)]
   $('level').textContent=height.toFixed(1)+' m'
   wake()
  }
  function aim(){
-  const [name,x,z,w,d,y]=sections[index],shaft=name==='舰桥升降井'
+  const [name,x,z,w,d,y]=areas[index],shaft=name==='舰桥升降井'
   const a=innerWidth/innerHeight,portrait=a<1
   const long=d>w*1.55&&!portrait
   const width=long?d:w,depth=long?w:d
@@ -56,7 +75,8 @@ export function atlas(camera,orbit,wake,prepare,exit){
  }
  function choose(i){
   index=i
-  const [name,x,z,w,d,y,desc,hub]=sections[i]
+  if(i>=portIndex)refresh()
+  const [name,x,z,w,d,y,desc,hub]=areas[i]
   slider.max=name==='B1 回运线'?10:name==='舰桥升降井'?34:name==='设备间'?10:4
   slider.value=name==='B1 回运线'?9.7:name==='舰桥升降井'?33:name==='设备间'?5:1.7
   $('areaTitle').textContent=name
@@ -65,7 +85,7 @@ export function atlas(camera,orbit,wake,prepare,exit){
   prepare(hub)
   trim();aim()
  }
- sections.forEach(([name],i)=>{
+ areas.forEach(([name],i)=>{
   const b=document.createElement('button')
   b.textContent=name;b.onclick=()=>choose(i)
   $('areaTabs').append(b);tabs.push(b)
@@ -75,7 +95,7 @@ export function atlas(camera,orbit,wake,prepare,exit){
  $('recenter').onclick=()=>choose(index)
  $('closeAtlas').onclick=()=>exit('mid')
  $('seePlan').onclick=()=>exit('keelPlan')
- return {toggle(on){
+ return {port(){choose(portIndex+1);tabs[index].scrollIntoView({block:'nearest',inline:'nearest'})},toggle(on){
   const was=!panel.hidden
   document.body.classList.toggle('sectioning',on);panel.hidden=!on
   if(!on&&!was)return
@@ -83,11 +103,21 @@ export function atlas(camera,orbit,wake,prepare,exit){
   camera.layers.set(on?1:0)
   if(on){if(!was)choose(index);else aim()}
  },draw(renderer,scene,observe){
+  const craft=index-portIndex-6
+  if(craft>=0&&ops){
+   const y=ops.s.fit.fleet[craft].at[1]-1.7-ops.stroke(craft).drop
+   const shift=y-areas[index][5]
+   if(shift){
+    areas[index][5]=y;orbit.target.y+=shift;camera.position.y+=shift;trim()
+   }
+  }
   const old=renderer.clippingPlanes
   renderer.clippingPlanes=planes
   try{
-   if(sections[index][0].startsWith('B1'))camera.layers.enable(13)
-   if(sections[index][0]==='处理翼'){
+   if(index===portIndex)camera.layers.enable(17)
+   if(index>portIndex)camera.layers.set(17)
+   if(areas[index][0].startsWith('B1'))camera.layers.enable(13)
+   if(areas[index][0]==='处理翼'){
     camera.layers.enable(8)
     observe(()=>renderer.render(scene,camera))
    }else renderer.render(scene,camera)

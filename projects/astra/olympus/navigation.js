@@ -159,7 +159,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
    line(167,119,57,13,'#348c97');line(212,128,12,43,'#348c97')
-   text('↑ G01',122,35,cyan);text('观景廊',253,132,cyan,11)
+   text('↑ G01',116,35,cyan);text('↑ L03',205,35,orange);text('观景廊',253,132,cyan,11)
    text('轴向通道',77,63);text('候船区',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('登艇廊',220,110);text(boat.remote?'泊位':'驾驶舱',78,163)
    line(230,121,18,10,orange);text('货运梯',273,130)
    locate(u=>160+(u-316)*7,v=>43+v*2.55)
@@ -339,7 +339,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'D01':'K1',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'D01 · L03':'K1',Math.max(33,Math.min(287,b)),113,muted)
   }
   locate(px,v=>80+v*3.2)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
@@ -352,4 +352,72 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   text(['升降','气闸','前环','前舱','后舱','后环','动力'][i],ax(a),182,muted,10)
  }
  line(ax(Math.max(96,x))-2,149,4,20,orange)
+}
+
+// Top-down station plans at rest. In transit the end elevation is taken from
+// the same arc as the passenger car, including the current refit and release.
+export function portChart(p,yaw,ops){
+ const {stop,trip,fit,checks}=ops.s,{sites}=fit
+ ctx.setTransform(3,0,0,3,0,0)
+ ctx.clearRect(0,0,320,196)
+ const zone={axis:'主轴入口',service:'检修层',hall:'弧顶接驳厅',port:'左舷登舰廊',starboard:'右舷登舰廊',lower:'中央泊位',
+  ship0:'探索舰接收舱',ship1:'登陆舰接收舱',ship2:'资源舰接收舱'}
+ text('L03   /   '+(trip?'接驳舱位置':zone[stop]),14,20,white,13,'left')
+ text('Y '+p.y.toFixed(1)+' m',304,20,cyan,11,'right')
+ const blue='#33536c',lit='#237380'
+ if(trip){
+  const x=z=>160-z*1.8,y=v=>36-v*1.54
+  line(104,33,112,6,blue)
+  line(157,37,6,41,cyan)
+  ctx.beginPath()
+  for(const {y:v,z} of fit.rail.getSpacedPoints(100))ctx.lineTo(x(z),y(v))
+  ctx.lineWidth=5;ctx.strokeStyle=cyan;ctx.stroke()
+  for(const f of fit.fleet){
+   const [,deck,z]=f.at
+   line(159,y(-47)-2,-1.8*z,4,blue)
+   line(x(z)-2,y(deck+19),4,22,ops.berthed(f.i)?cyan:blue)
+   line(x(z)-21,y(deck)-6,42,12,ops.berthed(f.i)?lit:blue)
+   text(['中央','左舷','右舷'][f.i],x(z),y(deck)+20,white)
+  }
+  text('主轴',222,40,white,11,'left');text('检修层',148,65,muted,11,'right')
+  ctx.beginPath();ctx.arc(x(p.z),y(p.y),5.3,0,2*Math.PI);ctx.fillStyle=orange;ctx.fill()
+  return
+ }
+ const [u,,v]=sites[stop]
+ let a,b,k
+ if(stop==='service'){
+  k=9.7;a=179;b=145
+  line(a-14.45*k,b-2.4*k,24.9*k,4.8*k,blue)
+  line(a-12,b-59,24,43,lit)
+  for(const [j,t] of [[0,a-14*k],[1,a+10*k]]){
+   line(t-6,b-18,12,36,checks[j]?cyan:orange)
+   text((j?'后':'前')+'架 · '+(checks[j]?'已检':'待检'),t+(j?-14:14),100,checks[j]?cyan:orange)
+  }
+  text('L03',a,75,white);text('B1 密封货道在上方',160,48,muted)
+ }else if(stop==='axis'){
+  a=178;b=145;k=20
+  line(12,b-24,296,48,blue);line(a-22,b-99,44,99,lit)
+  line(a-28,b-116,56,55,lit);line(a-22,b-47,44,2,orange)
+  text('舰首',16,113,cyan,10,'left');text('舰尾',304,113,cyan,10,'right')
+  text('G01 ↑',78,149,white);text('↓ D01',138,186,white);text('L03  母港',221,56,white,11,'left')
+  text('右舷 318 m',221,76,muted,11,'left')
+ }else if(stop==='port'||stop==='starboard'){
+  const s=stop==='port'?1:-1
+  k=9.8;a=160-12.5*k*s;b=98
+  line(35,b-21,250,42,blue)
+  for(const [t,label] of [[a,'环轨站'],[320-a,'登舰梯']]){
+   line(t-14,b-15,28,30,lit);text(label,t,61,white)
+  }
+  text('沿廊道步行 25 米',160,151);text(ops.status(s>0?1:2),320-a,151,cyan)
+  marker(a+(p.z-v)*k,b-(p.x-u)*k,yaw-Math.PI/2);return
+ }else{
+  const reception=stop.startsWith('ship')
+  a=46;b=102;k=reception?17:13
+  line(a,b-14,53,28,lit);line(a-17,b-17,34,34,lit)
+  line(a+k*2.5,b-46,203,92,blue)
+  text(reception?'登舰梯':'接驳舱',a,b+38,white);text(reception?'内舱封闭':'观察窗',197,46,cyan)
+  text('舱门',a+2.8*k,169)
+ }
+ const north=stop==='axis'||stop==='service'?0:v
+ marker(a+(p.x-u)*k,b+(p.z-north)*k,yaw)
 }

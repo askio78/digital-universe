@@ -12,7 +12,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled,release}
  const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
  let pane='',last=0
  const updateWork=workHud()
- const special=()=>body.matches('.planning,.sectioning,.globalPlanning,.surface')
+ const special=()=>body.matches('.planning,.sectioning,.globalPlanning,.portMode,.surface')
  function show(next=''){
   if(pane)$(pane).hidden=true
   pane=next

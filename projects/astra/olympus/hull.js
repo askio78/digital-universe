@@ -1,5 +1,6 @@
 import {buildWay,links} from './crewWay.js'
 import {dock} from './dock.js'
+import {installedHarbour} from './harbourModel.js'
 import {buildDrives} from './nozzles.js'
 import {X,Z,TOP} from './lift.js'
 import * as T from 'three'
@@ -171,18 +172,33 @@ for(let s of sides){
  plate.position.set(103,6,s*32.45);plate.rotation.y=s<0?P:0;fore.add(plate)
 }
 section('02 · 阿特拉斯 / 轴向通道与承力节点')
-refitLattice(links)
+refitLattice(links,true)
 const passages=[...links].sort((a,b)=>a-b)
 function spine(x,r,length){
  const starts=[x-length/2,x+length/2]
- for(const t of [307.6,311.4])if(t>starts[0]&&t<starts[1])starts.push(t)
+ for(const t of [307.6,309.6,311.4,314.4,315.5,320.5])if(t>starts[0]&&t<starts[1])starts.push(t)
  for(const a of passages)for(const t of [a-1.9,a+1.9])if(t>starts[0]&&t<starts[1])starts.push(t)
  starts.sort((a,b)=>a-b)
  for(const [i,end] of starts.entries())if(i){
   const begin=starts[i-1],mid=(begin+end)/2
   const gap=passages.some(a=>Math.abs(mid-a)<1.9)?Math.asin(2/r):0
   const well=mid>307.6&&mid<311.4
-  const skin=new T.CylinderGeometry(r,r,end-begin,48,1,true,well?-.32:P+gap,well?2*P-(P/2-.32):2*(P-gap))
+  // Starboard ventral opening for L03. Leave the O1 and G01 apertures intact.
+  const portLift=mid>315.5&&mid<320.5
+  const start=portLift?P+.36:well?-.32:P+gap
+  const span=portLift?P-.36+(r>7?.72:1.83):well?2*P-(P/2-.32):2*(P-gap)
+  const recess=mid>309.6&&mid<314.4
+  const skin=new T.CylinderGeometry(r,r,end-begin,48,recess?10:1,true,start,span)
+  // The web directly above the sealed rail is recessed by 0.24 m. Keep
+  // both edges tangent to the regular tube and leave the G01 seam untouched.
+  if(recess){
+   const a=skin.attributes.position
+   for(let k=0;k<a.count;k++)if(a.getX(k)>5.65){
+    const t=T.MathUtils.smoothstep(Math.abs(mid+a.getY(k)-312),1.26,2.4)
+    a.setX(k,a.getX(k)-(a.getX(k)-5.65)*.45*(1-t))
+   }
+   skin.computeVertexNormals()
+  }
   put(skin,r===6.2?steel:graphite,mid,0,0).rotation.z=-P/2
  }
 }
@@ -197,6 +213,11 @@ for(let x of [175,227,405,457]){
 for(let x=232;x<402;x+=12){
  spine(x,7.6,2)
  for(let s of sides){
+  if(x===316){
+   box(graphite,x,7.55,s*13,2.2,9.9,1.2)
+   if(s>0)box(graphite,x,-1.35,13,2.2,7.9,1.2)
+   continue
+  }
   if(s<0&&passages.some(a=>Math.abs(a-x)<3)){
    for(const d of sides)box(graphite,x,7.3*d,-13,2.2,10.4,1.2)
    continue
@@ -206,8 +227,16 @@ for(let x=232;x<402;x+=12){
  }
 }
 for(const s of sides)for(const j of sides){
- tube(steel,316,1.3,180,12*j,12*s)
- tube(copper,316,.85,180,9*j,13*s)
+ if(j>0){
+  tube(steel,316,1.3,180,12,12*s)
+  tube(copper,316,.85,180,9,13*s)
+ }else{
+  // Continuous lower stringers skirt the cargo/inspection bay on both sides.
+  for(const [c,r,y,z,outer] of [[copper,.85,-9,13,10.2],[steel,1.3,-12,12,12]]){
+   const p=[[226,y,z*s],[292,y,z*s],[300,-14,outer*s],[324,-14,outer*s],[336,y,z*s],[406,y,z*s]]
+   for(let n=1;n<p.length;n++)strut(c,p[n-1],p[n],r)
+  }
+ }
 }
 bake()
 const core=group
@@ -311,4 +340,5 @@ export const stages=[
 export const mounts=ports.map(p=>{
  const m=new T.Group;m.position.copy(p.at);m.rotation.x=p.s<0?P:0;m.name='K1 '+p.id;ship.add(m);return m
 })
-stages.push(mounts)
+export const homePort=installedHarbour(ship)
+stages.push([...mounts,homePort.world])

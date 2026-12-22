@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奥林匹斯号 · 舰体总装</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奥林匹斯号 V0.37.0 · 舰体总装</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e5eef8;background:#04080f;font:14px system-ui,sans-serif;--orange:#ffa46a;--edge:#adc9e53b;--muted:#a1b6cb;--g:clamp(18px,3vw,64px);overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0}#sky{opacity:.52}#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
 header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer{position:absolute;left:var(--g);right:var(--g);justify-content:space-between;pointer-events:none}header{top:var(--g);align-items:flex-start}footer{bottom:var(--g);align-items:flex-end}button,nav,.panel{pointer-events:auto}
@@ -451,6 +451,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 @media(max-height:485px){#hDock{top:52px;max-height:calc(100% - 64px)}}
 #globalPlan.harbour>:not(#hbStudy){display:none}
 #hbStudy{position:absolute;inset:0}
+#hbStudy .studyHead{background:linear-gradient(90deg,#061423eb 72%,#061423ae);border-radius:0 8px 8px 0}
 #hbStudy small{font-size:11px;color:var(--ice);letter-spacing:1.5px}
 #hbStudy button{white-space:nowrap;font-size:12px;padding:0 10px}
 #hbDock{position:absolute;right:var(--g);top:calc(var(--g) + 48px);width:min(305px,94%);max-height:calc(100% - 65px - var(--g));font-size:12px;line-height:1.6;padding:14px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--glass);backdrop-filter:blur(12px);pointer-events:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
@@ -472,21 +473,31 @@ dialog button:enabled:hover{border-color:var(--ice)}
 #hbStudy #hbAux button{height:28px;padding:0 12px}
 #hbStudy #hbAux{padding:4px}
 #hbStudy #hbDriveInfo{font-size:11px;color:#8ee5f0;margin:-3px 0 10px}
+#hbStudy #hbHeight{color:#b8d3e0;margin:6px 0 9px;font-variant-numeric:tabular-nums}
+#hbStudy #hbRise button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:#14202c;font-weight:650}
+#hbStudy #hbLink{color:var(--ice)}
+#hbStudy #hbLink[aria-pressed=true]{color:var(--orange);border-color:var(--orange)}
+#hbStudy #hbAux #hbLink{min-width:74px}
 @media(max-height:610px){#hbStudy .studyFoot{bottom:4px}#hbStudy #hbAux{position:absolute;bottom:96px;left:50%;transform:translateX(-50%)}}
 #hbStudy button:disabled{opacity:.42;cursor:default}
 #hbStudy .studyFoot{max-width:100%}
 @media(min-width:961px){#hbStudy.open .studyFoot{left:calc(50% - 161px)}}
 @media(max-width:960px){
  #hbDock{z-index:3;top:60px;max-height:calc(100% - 188px)}
- #hbStudy .studyMenu{right:calc(var(--g) + 68px)}
  #hbStudy .studyHead{padding:4px 8px}
  #hbStudy .studyHead strong{font-size:16px}
  #hbStudy .studyHead small{display:none}
  #hbStudy button{font-size:11px;padding:0 6px}
 }
+@media(max-width:760px){#hbStudy .studyMenu{right:calc(var(--g) + 68px)}}
 @media(max-width:570px){
  #hbStudy .studyMenu{left:var(--g);right:auto}
  #hbStudy .studyHead{top:52px}
+ #hbStudy.open .studyHead{visibility:hidden}
+ #hbStudy #hbAux button{padding:0 6px}
+ #hbStudy #hbAux #hbLink{min-width:54px}
+ #hbStudy #hbModes button{padding:0 7px}
+ #hbStudy #hbDock{max-width:calc(100% - 2 * var(--g))}
  #hbStudy #hbViews{gap:2px}
  #hbStudy #hbViews button{padding:0 5px;font-size:10px}
  #hbStudy #hbPins button{font-size:10px;padding:0 4px}
@@ -535,6 +546,69 @@ dialog button:enabled:hover{border-color:var(--ice)}
 #fPins .shipPin{padding:0 4px;font-size:10px}
 }
 @media(max-height:520px){#fDock{top:52px;max-height:calc(100% - 64px)}}
+/* Installed belly port. The habitat and the comparison study have separate controls. */
+body.portMode :is(header,footer,#propulsion,#telemetry){display:none}
+body.folded #portView{visibility:hidden}
+#portView{position:absolute;inset:0;pointer-events:none}
+#portView button{height:35px;padding:0 12px;font-size:13px}
+#portView button:disabled{opacity:.44;cursor:default}
+#portView button[aria-pressed=true],#pcToggle[aria-expanded=true]{background:#154254;border-color:#5996a9;color:#b2f6ff}
+#portView .studyHead{background:linear-gradient(100deg,#061423f0,#061423b2);border-radius:0 9px 9px 0}
+#portView .studyHead small,#pcPanel small{font-size:11px;color:var(--ice)}
+#pcPanel{position:absolute;right:var(--g);top:calc(var(--g) + 52px);max-height:calc(100% - 2 * var(--g) - 54px);width:min(294px,calc(100% - 2 * var(--g)));padding:16px;overflow:auto;overscroll-behavior:contain;pointer-events:auto;border:1px solid var(--edge);background:var(--glass);border-radius:12px;backdrop-filter:blur(14px);scrollbar-width:thin}
+#pcPanel .studyRow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#portView #pcClose{font-size:20px;padding:0;width:26px;height:26px;color:var(--ice);background:none;border:0}
+#pcShips{display:grid;gap:6px;margin:11px 0}
+#portView #pcShips button{height:56px;display:grid;grid-template-columns:32px auto auto;align-items:center;text-align:left;padding:0 10px;border-left:3px solid var(--id);line-height:1.6}
+#pcShips button span:first-child{font:16px ui-monospace,monospace;color:var(--id)}
+#pcShips small{display:block;letter-spacing:0;color:#b7c9d8}
+#pcShips output{letter-spacing:0;font-size:11px;text-align:right;color:#c7e3ee}
+#pcPanel p,#pcPanel output:not(#pcShips output){display:block;font-size:12px;line-height:1.6;letter-spacing:0;color:#c0d9e5;margin:8px 0}
+#pcPanel #pcRead,#pcPanel #pcB1{color:var(--ice);background:#061725;border-radius:5px;padding:7px 9px;font-variant-numeric:tabular-nums}
+#pcPanel .studyRow button{flex:1}
+#pcPanel details{border-top:1px solid var(--edge);margin-top:14px;padding:13px 0 2px}
+#pcPanel summary{font-size:13px;cursor:pointer;color:var(--ice)}
+#pcPanel summary span{display:block;color:#b7c9d8;margin:6px 0 3px 17px;font-size:12px}
+#pcPanel #pcKits button{font-size:12px;padding:0 6px}
+#pcPanel #pcApply{width:100%;color:#ffbc7d;border-color:#986443}
+#pcPanel #pcCheck{color:#ffbd81}
+#pcPanel .pcMore{border-top:1px solid var(--edge);margin-top:11px;padding-top:11px}
+#pcCheers{position:absolute;bottom:var(--g);left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:8px}
+#pcCheers .studySet{display:flex;gap:4px;padding:5px;pointer-events:auto;border-radius:10px;background:var(--glass);border:1px solid var(--edge)}
+#pcCheers .studySet button{border-color:transparent;background:transparent}
+#pcCheers .studySet button:hover{color:var(--ice)}
+#pcCheers .studySet #pcEnter{background:var(--orange);color:#162333;padding-inline:17px}
+#pcMarks span{position:absolute;pointer-events:none;color:#9de7f7;border:1px solid #799caa73;background:#061421ec;transform:translateY(-50%);border-radius:5px;padding:5px 9px;font-size:12px;white-space:nowrap}
+#pcMarks i{position:absolute;height:1px;background:currentColor;top:50%;transform-origin:left}
+#pcMarks i:after{content:'';position:absolute;right:-3px;top:-2px;border-radius:50%;width:5px;height:5px;background:currentColor;box-shadow:0 0 0 2px #0b1726}
+@media(max-width:703px){#pcMarks span{padding:4px 6px;font-size:10px}#portView.expanded #pcMarks{display:none}}
+#pcTravel{display:contents}
+#pcPanel #pcB1{font-size:11px;line-height:1.5;letter-spacing:.03em}
+#pcPanel #pcB1.running{color:#ffce94}
+#pcPanel .studyRow button#pcClose{flex:0 0 26px}
+#portC{color:var(--ice)}
+@media(max-width:703px){#portView.expanded :is(#pcCheers,.studyHead){visibility:hidden}}
+@media(min-width:704px){#portView.expanded #pcCheers{left:calc(50% - 161px)}}
+@media(max-width:939px){
+ #pcPanel{z-index:4}
+ #portView .studyHead strong{font-size:17px}
+ #portView .studyHead small{display:none}
+ #portView button{font-size:12px;padding-inline:8px}
+ #pcCheers{bottom:13px}
+}
+@media(max-width:760px){#portView .studyMenu{right:calc(var(--g) + 66px)}}
+@media(max-width:620px){
+ #portView .studyMenu{right:auto;left:var(--g)}
+ #portView .studyHead{top:calc(var(--g) + 52px);padding:5px 10px}
+ #portView.expanded :is(.studyHead,#pcCheers){display:none}
+ #pcPanel{width:calc(100% - 2 * var(--g))}
+ #pcCheers .studySet{gap:2px}
+ #pcCheers .studySet button{padding:0 6px;font-size:11px}
+ #pcCheers #pcViews button{padding:0 5px}
+ #pcCheers{max-width:100%}
+ #portView .studyHead strong{font-size:16px}
+}
+@media(max-height:500px){#portView .studyHead small{display:none}#pcCheers{bottom:5px;gap:3px}#pcCheers .studySet button{height:27px}}
 </style>
 
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
@@ -542,20 +616,54 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <div><h2>已建舱室　/　<b id="areaTitle"></b><span id="areaDesc"></span></h2><button id="overhead">俯视</button><button id="recenter">复位</button><button id="seePlan">扩建规划</button><button id="closeAtlas">返回总装</button></div>
 <section><label>剖切高度<input type="range" id="slice" min=".15" step=".05" max="4" value="1.7"><output id="level"></output></label><button id="areaMenu" aria-expanded="false" aria-controls="areaTabs">选择舱室</button><nav id="areaTabs" hidden></nav></section>
 </section>
+<section id="portView" hidden aria-label="舰腹母港 C">
+ <div class="studyHead"><small>OLYMPUS　/　C　·　舰腹母港</small><strong id="pcTitle"></strong><span id="pcState"></span></div>
+ <div class="studyMenu"><button id="pcToggle" aria-controls="pcPanel">泊位调度</button><button id="pcExit">返回总装</button></div>
+ <div id="pcMarks" aria-hidden="true" hidden></div>
+ <aside id="pcPanel" aria-label="泊位与改装">
+  <div class="studyRow"><small>01　泊位调度</small><button id="pcClose" aria-label="关闭泊位调度">×</button></div>
+  <div id="pcShips" role="group" aria-label="选择子舰"></div>
+  <output id="pcRead"></output>
+  <div class="studyRow"><button id="pcSingle" class="on">脱离</button><button id="pcAll">依次释放</button></div>
+  <p id="pcNote"></p>
+  <details id="pcRefit">
+   <summary>02　弧底改装<span id="pcDepth"></span></summary>
+   <p>保留双肩和三座标准接口，调换下弧段。上抬量相对 V0.36.0。</p>
+   <div class="studyRow" id="pcKits"></div>
+   <p id="pcKitStatus"></p>
+   <div class="studyRow"><button id="pcApply">应用换装</button><button id="pcExport" title="导出当前外部结构与三舰位置">导出母港 GLB</button></div>
+  </details>
+  <div class="pcMore studyRow"><small>03　短颈</small><small id="pcCheck"></small></div>
+  <p>前后承力架 · 交叉加强筋<br>从主轴 318 米处乘 L03 到检修层。</p>
+  <output id="pcB1"></output>
+  <div class="studyRow"><button id="pcPlan">全舰规划</button><button id="pcSection">剖视</button><button id="pcCompare">比选</button></div>
+ </aside>
+ <div id="pcCheers">
+  <div class="studySet"><button id="pcTrace">登舰路线</button><button id="pcEnter" class="on">从主轴登舰　→</button></div>
+  <div class="studySet" id="pcViews" role="group" aria-label="母港视角"><button>港区</button><button>正视</button><button>短颈与 B1</button><button>接驳</button><button>全舰</button></div>
+ </div>
+</section>
 <section id="globalPlan" hidden>
 <section id="hbStudy" hidden aria-label="舰腹母港规划">
  <div class="studyHead"><small>OLYMPUS–01　 /　百米级舰艇泊位</small><strong id="hbTitle"></strong><span id="hbPhase"></span></div>
- <div class="studyMenu"><button id="hbOpen" aria-controls="hbDock">母港参数</button><button id="hbBack">全舰规划</button></div>
+ <div class="studyMenu"><button id="hbOpen" aria-controls="hbDock">母港参数</button><button id="hbBuilt">母港实景</button><button id="hbBack">全舰规划</button></div>
  <div id="hbPins"></div>
  <aside id="hbDock">
   <div class="studyRow"><small>01　挂载几何</small><button id="hbClose" aria-label="关闭参数">×</button></div>
   <p id="hbInfo"></p>
+  <div id="hbLevel" hidden>
+   <div class="studyRow"><span>弧底上抬</span><b>侧舰 0° · 中央居中</b></div>
+   <div class="studySet" id="hbRise" role="group" aria-label="相对原弧底的上抬量"></div>
+   <p id="hbHeight" aria-live="polite"></p>
+  </div>
+  <div id="hbAdjust">
   <div class="studyRow"><span>两侧横滚角</span><b id="hbDeg"></b></div>
   <div class="studySet" id="hbTilt"><button>15°</button><button>30°</button><button>45°</button><button>60°</button></div>
   <label for="hbTrim" class="studyRow">中央舰纵移<b id="hbOffset"></b></label>
   <input type="range" id="hbTrim" min="-24" max="24" step="2" value="0">
   <label for="hbLower" class="studyRow">整体下移<b id="hbDepth"></b></label>
   <input type="range" id="hbLower" min="0" max="14" step="1" value="0">
+  </div>
   <div class="studySet" id="hbArms" hidden><button>收拢</button><button>展开</button><button>调平检修</button></div>
   <p id="hbDriveInfo"></p>
   <small>02　净空初查　/　米</small>
@@ -568,14 +676,14 @@ dialog button:enabled:hover{border-color:var(--ice)}
   <p id="hbNote"></p>
  </aside>
  <div class="studyFoot">
-  <div class="studySet" id="hbAux"><button id="hbFocus">舰尾正视</button><button id="hbAction">隐藏外甲</button><button id="hbTrace">登舰路线</button></div>
-  <div class="studySet" id="hbModes"><button>A　三叉</button><button>B　错层</button><button>C　半包覆</button><button>D　可变臂</button></div>
+  <div class="studySet" id="hbAux"><button id="hbFocus">舰尾正视</button><button id="hbLink" hidden>侧接特写</button><button id="hbAction">隐藏外甲</button><button id="hbTrace">登舰路线</button></div>
+  <div class="studySet" id="hbModes"><button>A　三叉</button><button>B　错层</button><button>C　水平双肩</button><button>D　可变臂</button></div>
   <div class="studySet" id="hbViews"><button>全舰</button><button>中段</button><button>母港</button><button>轴向</button><button>舰腹</button><button>登舰厅</button><button>释放</button></div>
  </div>
 </section>
 <section id="fStudy" hidden aria-label="母舰总体布局比选">
  <div class="studyHead"><small>OLYMPUS–01　/　总体设计评审</small><strong>双舷母港 · 舰腹挂载</strong><span id="fPhase"></span></div>
- <div class="studyMenu"><button id="fOpen" aria-controls="fDock">布局面板</button><button id="toHarbour">舰腹母港</button><button id="fBack">全舰规划</button></div>
+ <div class="studyMenu"><button id="fOpen" aria-controls="fDock">布局面板</button><button id="toHarbour">挂架比选</button><button id="fBack">全舰规划</button></div>
  <div id="fPins"></div>
  <aside id="fDock">
   <div class="studyRow"><small>01　舰腹子舰排列</small><button id="fClose" aria-label="关闭面板">×</button></div>
@@ -668,7 +776,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <div id="shipPins"></div>
 <div class="planTools"><strong><small>OLYMPUS　/　01</small>全舰三维规划</strong>
 <div id="statusPlan"><button data-state="both">全部</button><button data-state="built">已建</button><button data-state="future">待建</button></div>
-<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="harbour">舰腹母港</button><button id="fleet">母港布局</button><button id="hades">哈迪斯比选</button><button id="poseidon">波塞冬管网</button><button id="returnPlan">回运规划</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
+<button id="shellPlan">隐藏舰壳</button><button id="shipReset">全舰复位</button><button id="livePortPlan">母港实景</button><button id="harbour">挂架比选</button><button id="fleet">母港布局</button><button id="hades">哈迪斯比选</button><button id="poseidon">波塞冬管网</button><button id="returnPlan">回运规划</button><button id="detailKeel">龙骨规划</button><button id="planExit">返回总装</button></div>
 <div class="planBar"><div id="planNote"></div><div id="shipKeys"></div></div>
 </section>
 <section id="proposal" hidden><button>返回总装</button><strong></strong><p></p><div></div><a id="seeBuilt" href="#shipPlan">返回全舰三维规划 ↗</a></section>
@@ -677,15 +785,15 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <nav class="rail"><button data-pane="camera">视角</button><button data-pane="plans">规划</button><button data-pane="access">登舰</button><button data-pane="tools">工坊</button></nav>
 </header>
 <footer><button data-pane="build" id="assembly"><span id="stage"></span><span id="details"></span></button>
-<div class="row"><button id="shipPlan">全舰规划</button><button id="enter" class="on">进入舰内</button></div></footer>
+<div class="row"><button id="portC">舰腹母港</button><button id="shipPlan">全舰规划</button><button id="enter" class="on">进入舰内</button></div></footer>
 <input id="file" hidden type="file" accept=".json">
 <div id="quick"><button id="workToggle" title="切换操作面板 · Esc 关闭" hidden aria-controls="workDock">操作</button><button id="telemetry" data-pane="live"><i></i>舰况</button><button id="fold" title="收起界面 F2" aria-expanded="true">收起 <kbd>F2</kbd></button></div>
 <aside id="drawer" hidden aria-labelledby="paneTitle">
 <div id="drawerHead"><strong id="paneTitle"></strong><button id="dismiss" aria-label="关闭面板">×</button></div>
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">船坞</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
-<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button data-link="harbour">舰腹母港</button><button data-link="fleet">母港布局</button><button data-link="hades">哈迪斯比选</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
-<section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="dockEntry">D01 船坞</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
-<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.33.0</small><button id="outfit">K1 配装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
+<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button data-link="portC">舰腹母港</button><button data-link="harbour">挂架比选</button><button data-link="fleet">母港布局</button><button data-link="hades">哈迪斯比选</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
+<section id="access" hidden><small>母舰入口</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="dockEntry">D01 船坞</button><button id="portEntry">L03 舰腹母港</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.37.0</small><button id="outfit">K1 配装</button><button id="portKit">母港改装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
 <section id="travel" hidden><small>通道层 · 站点直达</small><nav id="stations"></nav></section>
 <section id="craftTools" hidden><small id="craftState"></small><button hidden id="tailCam"></button><button hidden id="panorama"></button><button hidden id="lamp"></button><button hidden id="limit"></button><button hidden id="lap">绕舰巡航</button><button hidden id="bayCam">无人机舱 U</button></section>
@@ -744,7 +852,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 </section>
 <div id="top"><section><small id="deckName">奥林匹斯号　 /　轴向通道</small><small id="ringStatus" hidden></small><div id="readout"></div><span id="info"></span></section><section class="row"><button id="travelKey" data-pane="travel">站点</button><button id="ordersKey" data-pane="orders">用水与配送</button><button id="inventory">物资 J</button><button id="toggleMap">地图 M</button><button id="exit">总装视图</button></section></div>
 <button id="mapBox" aria-label="放大或缩小导航地图"><canvas id="radar" width="960" height="588"></canvas></button>
-<div id="route"><div class="row" id="walk"><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="surfaceGo">地表起降 G</button><button hidden class="on" id="prospect"></button><button hidden id="leaveSite">结束作业</button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="perspective">驾驶视角 V</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button class="on" hidden id="roofRide">乘梯 R</button><button hidden id="watchBoat">注视信使号 T</button><button hidden id="shield">防护窗 E</button><button id="labView" hidden>总仓分布 E</button><button class="on" hidden id="dispatchArm">派出巡检臂 E</button><button hidden id="deckLift">乘梯 R</button><button class="on" hidden id="voyage">实采联运</button><button hidden id="runInbound">水冰演练</button><button hidden id="oreInbound">矿石演练</button><button hidden id="switchStock"></button><button id="waterHere" hidden>舱内水站 Y</button><button hidden class="on" id="rackCheck">巡检 E</button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button hidden data-pane="craftTools" id="moreCraft">艇载控制</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
+<div id="route"><div class="row" id="walk"><span id="pcTravel" hidden><button class="on"></button><button></button><button></button><button></button><button></button></span><button id="cycle" class="on" hidden>开启内门 E</button><button id="tour" hidden>检修航点</button><button id="destination" hidden>切换目标 T</button><button id="home" hidden>辅助返舱 R</button><button id="look" hidden>回望母舰</button><button id="up" hidden>升</button><button id="down" hidden>降</button><button id="face" hidden>面向舰首</button><button id="locate" hidden>朝向升降口</button><button class="on" id="seat" hidden>入座 F</button><button id="control" hidden>启动双环 G</button><button class="on" id="door">开门 E</button><button class="on" id="ride" hidden>上行 R</button><button hidden id="supply"></button><button hidden id="drive"></button><button hidden id="surfaceGo">地表起降 G</button><button hidden class="on" id="prospect"></button><button hidden id="leaveSite">结束作业</button><button hidden id="board" class="on"></button><button hidden id="otherSeat"></button><button hidden id="stow">储物柜 C</button><button hidden id="perspective">驾驶视角 V</button><button hidden id="disembark">离席下艇 F</button><button hidden id="tunnel">面向检修廊</button><button id="inspect" hidden class="on"></button><button hidden id="ringDrive"></button><button class="on" hidden id="roofRide">乘梯 R</button><button hidden id="watchBoat">注视信使号 T</button><button hidden id="shield">防护窗 E</button><button id="labView" hidden>总仓分布 E</button><button class="on" hidden id="dispatchArm">派出巡检臂 E</button><button hidden id="deckLift">乘梯 R</button><button class="on" hidden id="voyage">实采联运</button><button hidden id="runInbound">水冰演练</button><button hidden id="oreInbound">矿石演练</button><button hidden id="switchStock"></button><button id="waterHere" hidden>舱内水站 Y</button><button hidden class="on" id="rackCheck">巡检 E</button><button hidden id="circuit">绕环巡览</button><button hidden id="bearing">面向 A 区</button><button hidden id="lights">夜间照明 L</button><button hidden id="locker">储物柜 E</button><button hidden id="slideLeft">左移 A</button><button hidden id="slideRight">右移 D</button><button hidden data-pane="craftTools" id="moreCraft">艇载控制</button><button id="back">后退</button><button id="forward">前进</button><button id="reverse">转身</button></div><small id="guide">拖动环视　WASD 移动　Shift 加速　Esc 返回　·　站点直达仅限通道层，A01 住舱已开放</small></div>
 </aside>
 <dialog id="stores">
 <form method="dialog"><button>关闭</button></form>
@@ -761,7 +869,7 @@ dialog button:enabled:hover{border-color:var(--ice)}
 <div class="row"><button id="exportWater">导出库存</button><button id="restoreWater">导入库存</button><input type="file" id="waterFile" accept=".json" hidden><span id="persist"></span></div>
 </dialog>
 <dialog id="fitting"><form method="dialog"><button>关闭</button></form>
-<small>赫菲斯托斯工坊　 /　K1</small><h2>挂载与检修通路</h2>
+<small>赫菲斯托斯工坊　 /　K1</small><h2>挂载与检修通路</h2><p>K1 腹部 B1、B2 装低温储罐或集装货架时，转接座将挂件向相邻重力环方向移 7.5 米。</p>
 <p>卸下模块会封闭对应入口。检修廊内有人时，需先退回轴向通道。</p>
 <section id="slots"></section><p id="blocked" role="status"></p>
 <button id="applyFit" class="on">应用到本次总装</button> <button id="exportFit">导出当前方案</button></dialog>

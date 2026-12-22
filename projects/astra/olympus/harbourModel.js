@@ -1,9 +1,10 @@
 import * as T from 'three'
+import {buildNeck} from './portStructure.js'
 import {group,childHull,bayModel,messenger} from './fleetModel.js'
 import {batch,armour} from './hadesModel.js'
 import {bridges} from './fleetPlan.js'
 import {plant,bays,sequence} from './fleet.js'
-import {vessels,upper,fore,jointPose,flank,shoulder} from './harbour.js'
+import {vessels,upper,fore,jointPose,arcProfile,shoulder,railDepth,designs} from './harbour.js'
 const ink=0x182633,blue=0x354b60,iron=0x657784,silver=0xa2b3ba,ivory=0xd2d6ce,rust=0xd65920,ice=0x7ee5ff,hot=0xff9c38
 const vec=p=>new T.Vector3(...p),axis=new T.Vector3(0,1,0)
 const pivot=(b,x,y,z,r)=>{
@@ -13,12 +14,71 @@ const pivot=(b,x,y,z,r)=>{
 }
 // The port is hollow through its axis. The upper and lower legs meet at
 // each shoulder even when all three ships, locks and sleeves are absent.
-export function loopAxis(){
+export function loopAxis(rise){
+ const flank=arcProfile(rise)
  return new T.CatmullRomCurve3([...flank,...flank.slice(1,-1).reverse().map(([z,y])=>[-z,y])].map(([z,y])=>new T.Vector3(0,y,z)),true)
 }
-function loopFrame(parent){
+// Two cantilevers run from the fore/aft hoops to the two lock stations.
+// The gallery has a separate pressure shell, not a third load-bearing link.
+function shoulderBridge(b,p,profile,[,length,side]){
+ const [start,y]=profile[shoulder],end=designs.C[2],span=end-start
+ const z=d=>side*d,mid=z((start+end)/2),offset=length*.17
+ for(const k of [-1,1]){
+  const rootX=316+19*k,x=316+offset*k
+  const chord=(c,y1,y2,width,depth)=>b.beam(c,[rootX,y1,z(start)],[x,y2,z(end)],width,depth)
+  chord(blue,y,y,4.35,4.7)
+  chord(iron,y-2,y-2,4.8,1.3)
+  chord(silver,y+2,y+2,4.8,1.45)
+  // Lower triangulation transfers the lock loads into the descending arc.
+  const [foot,h]=profile[shoulder+2]
+  b.beam(iron,[rootX,h,z(foot)],[x,y-.25,z(end-2)],3.45,2.55)
+  b.beam(ink,[rootX+1.73*k,h,z(foot)],[x+1.73*k,y-.25,z(end-2)],.22,1.04)
+  b.slab(blue,rootX,h,z(foot),5.4,4.1,6,1)
+  pivot(b,rootX,h,z(foot),2.25)
+  for(const t of [.22,.44]){
+   const station=start+t*span,along=(station-foot)/(end-2-foot)
+   const braceY=h+(y-.25-h)*along
+   b.box(iron,rootX+(x-rootX)*along,(y+braceY)/2,z(station),2.9,y-braceY,1.35)
+  }
+  // A beveled saddle sits directly over the retracting lock.
+  b.slab(iron,x,y,z(end),7.35,6.7,9.8,1.55)
+  b.slab(ink,x,y-3.5,z(end),6.8,1.6,8.9,1.25)
+  b.slab(rust,x,y-4.2,z(end),6.95,.44,8.93,1.3)
+  b.slab(silver,x,y+3.43,z(end),7,1.1,9.35,1.45)
+  pivot(b,x+1.28*k,y,z(end),2.58)
+  for(let i=0;i<3;i++){
+   const t=(i+.5)/3,u=rootX+(x-rootX)*t,w=z(start+span*t)
+   p.slab(i===0?iron:ivory,u,y+2.28,w,5.2,1.62,span/3-.24,.65)
+   p.box(i===1?rust:blue,u+2.21*k,y,w,.46,2.5,span/3-.6)
+   p.box(i===1?hot:ice,u+2.48*k,y+.15,w,.09,.32,span/3-1.5)
+  }
+  for(let i=-2;i<=2;i++)p.box(ink,x+i*.88,y+4.02,z(end),.38,.15,4.3)
+ }
+ // Transverse pressurised gallery and its landing on the docking spine.
+ b.slab(blue,316,y,mid,6.6,5.35,span+1,1)
+ b.slab(iron,316,y-2.35,mid,7,1.25,span,1)
+ b.slab(silver,316,y+2.46,mid,7,1.12,span,1)
+ for(const k of [-1,1])for(let i=0;i<7;i++){
+  const w=z(start+4.5+i*2.66)
+  b.box(ink,316+3.32*k,y+.2,w,.2,2.6,2.55)
+  b.box(ice,316+3.46*k,y+.25,w,.12,1.31,2.01)
+ }
+ for(const w of [start+2,start+span/2,end-3]){
+  b.slab(ink,316,y,z(w),7.7,6.45,.93,.3)
+  b.box(hot,316,y+3.28,z(w),5.45,.17,.48)
+ }
+ b.slab(iron,316,y,z(end),8,6.5,8,1.4)
+ b.slab(blue,316,y+2.86,z(end),7.1,1.65,7.2,1.2)
+ for(const k of [-1,1]){
+  b.slab(ink,316+k*9.6,y,z(end),13.2,4.5,6.22,1.35)
+  b.slab(iron,316+k*9.6,y+2.16,z(end),11.95,1.02,6.3,.84)
+  b.box(ice,316+k*9.6,y+.16,z(end+3.15),9.2,.39,.12)
+  p.box(rust,316+k*9.6,y+2.79,z(end),8.7,.28,1.45)
+ }
+}
+function loopFrame(parent,rise){
  const g=group(parent),skin=group(g),b=batch(g),p=batch(skin)
- const line=loopAxis()
+ const line=loopAxis(rise),flank=arcProfile(rise),bottom=-railDepth(rise)
  const ring=Array.from({length:201},(_,i)=>{
   const pt=line.getPointAt(i/200),t=line.getTangentAt(i/200)
   return d=>[-pt.z+t.y*d,pt.y+t.z*d]
@@ -58,33 +118,39 @@ function loopFrame(parent){
   b.put(blue,new T.CylinderGeometry(r,r,43.5,16).rotateZ(Math.PI/2),316,y,s*z)
   for(const k of [-1,1])pivot(b,316+k*20.1,y,s*z,r)
  }
- b.slab(iron,316,-28,0,49,7.8,16,3.5)
- b.slab(ink,316,-28,0,49.5,3.3,16.3,3)
- for(const k of [-1,1])for(let j=-3;j<=3;j++)b.box(ice,316+24.83*k,-28,j*1.47,.21,1.14,1.05)
- // The centre dock travels fore/aft on rails carried by the bottom bridge.
- b.slab(blue,316,-93,0,59,6.4,16,3)
- for(const s of [-1,1]){
-  b.slab(iron,316,-93,s*4.8,96,4,3.3,1)
-  b.box(rust,316,-93,s*6.48,92,.9,.16)
-  b.box(ice,316,-95.06,s*4.8,85,.16,.5)
+ b.slab(iron,316,-28,0,44,7.8,16,3.5)
+ b.slab(ink,316,-28,0,44.5,3.3,16.3,3)
+ for(const k of [-1,1])for(let j=-3;j<=3;j++)b.box(ice,316+22.33*k,-28,j*1.47,.21,1.14,1.05)
+ // Keep each shoulder, the central guide and the outer skin separately
+ // addressable in GLB. The two load hoops remain one continuous assembly.
+ for(const v of vessels.slice(1)){
+  const attachment=group(g),side=batch(attachment)
+  attachment.name=(v[2]>0?'左':'右')+'舷双梁与登舰廊'
+  shoulderBridge(side,p,flank,v)
+  side.finish()
  }
+ const keel=group(g),base=batch(keel)
+ keel.name='中央泊位导轨'
+ base.slab(blue,316,bottom,0,59,6.4,16,3)
+ for(const s of [-1,1]){
+  base.slab(iron,316,bottom,s*4.8,61,4,3.3,1)
+  base.box(rust,316,bottom,s*6.48,57,.9,.16)
+  base.box(ice,316,bottom-2.06,s*4.8,51,.16,.5)
+ }
+ base.finish()
  b.finish();p.finish()
  return {g,skin}
 }
-function station(parent,mode){
+function station(parent,mode,rise,sharedNeck){
  const g=group(parent),b=batch(g)
  if(mode==='C'){
-  const frame=loopFrame(g)
-  // Sliding neck below the keel. No support crosses the open centre.
-  b.slab(iron,316,-15,0,31,12,14,2.5)
-  b.slab(blue,316,-17,0,32,3,15,2)
-  for(const s of [-1,1])b.box(hot,316+s*16.1,-17,0,.3,.5,10)
-  const stays=[-1,0,1].map(k=>telescopic(g,k===0))
-  g.userData.sync=(lower,open)=>{
-   frame.g.position.y=-lower;frame.skin.visible=!open
-   stays.forEach((set,i)=>set([316+12*(i-1),-18,0],[316+17*(i-1),-28-lower,0]))
-  }
-  b.finish();return g
+  const frame=loopFrame(g,rise)
+  frame.g.name='双肩弧形框架'
+  frame.skin.name='可拆外甲'
+  if(sharedNeck)g.add(sharedNeck)
+  else buildNeck(g)
+  g.userData.sync=open=>{frame.skin.visible=!open}
+  return g
  }
  // The lift core, axial concourse and its fore/aft sliding berth.
  b.slab(blue,316,-17,0,17,15,14,2)
@@ -136,7 +202,7 @@ function station(parent,mode){
  b.finish()
  return g
 }
-const anchors={A:[16,-31],B:[38,-36],C:flank[shoulder],D:[21,-36]}
+const anchors={A:[16,-31],B:[38,-36],D:[21,-36]}
 function telescopic(p,main){
  const g=group(p),b=batch(g),w=main?4.8:3.4
  b.box(main?blue:iron,0,.5,0,w,.99,w)
@@ -242,19 +308,49 @@ function rotaryRack(parent,f){
   for(const link of links)link(m,j)
  }
 }
-function cradle(parent,v){
+// The pads travel with each ship. Both feet retract into their saddles as
+// rigid units, with sliding pistons. The central passenger sleeve is separate.
+function sideLocks(carrier,shell,d){
+ const pads=group(shell),feet=group(carrier),a=batch(pads),b=batch(feet)
+ pads.name='舰背承接板';feet.name='前后锁脚'
+ for(const k of [-1,1]){
+  const x=d*k
+  a.slab(blue,x,7.34,0,7.6,.82,8.8,1.3)
+  a.box(ice,x+3.81*k,7.35,0,.08,.24,3.1)
+  b.slab(ink,x,8.1,0,6.65,.7,8.55,1.15)
+  b.slab(rust,x,8.84,0,6.56,.82,8.15,1)
+  b.slab(iron,x,9.57,0,5.75,.7,7.28,1.1)
+  b.box(ice,x+3.3*k,8.8,0,.11,.27,4.7)
+  b.box(blue,x,12.52,0,2.6,5.5,2.15)
+  for(const j of [-1,1]){
+   b.put(silver,new T.CylinderGeometry(.84,.84,5.56,12),x,12.53,2.31*j)
+   b.put(ink,new T.CylinderGeometry(1.21,1.21,.56,12),x,10.11,2.31*j)
+   b.put(hot,new T.CylinderGeometry(1.23,1.23,.15,12),x,10.4,2.31*j)
+  }
+ }
+ a.finish();b.finish()
+ return (on,lock)=>{
+  pads.visible=feet.visible=on
+  feet.position.y=4.1*(1-lock)
+ }
+}
+function cradle(parent,v,installed=false){
  const carrier=group(parent),shell=group(carrier),crown=group(carrier)
+ carrier.name=v[0]+'泊位';shell.name=v[0];crown.name='中央锁座'
  ship(shell,v)
- const rack=v[2]?rotaryRack(parent,v):null
+ if(installed)shell.traverse(o=>o.layers.enable(18))
+ const rack=v[2]&&!installed?rotaryRack(parent,v):null
  const struts=group(parent)
  const standard=group(struts)
- const arms=[-1,0,1].map(k=>telescopic(k?standard:struts,!k))
+ const arms=installed?[]:[-1,0,1].map(k=>telescopic(k?standard:struts,!k))
  const stage=group(carrier),b=batch(stage)
+ stage.name='中央承接座'
  const d=v[1]*.17
+ const locks=v[2]?sideLocks(carrier,shell,d):null
  b.slab(ink,0,18.5,0,d*2+8,3,7,1.5)
  b.box(silver,0,19.9,0,d*2+6,.8,6.2)
  const sleeve=group(carrier),t=batch(sleeve)
- sleeve.position.y=17
+ sleeve.name='伸缩登舰廊'
  t.box(blue,0,-4.85,0,4.8,9.7,4.8)
  for(let j=1;j<=6;j++)t.box(j===6?rust:silver,0,-j*1.5,0,5.2,.55,5.2)
  t.finish()
@@ -272,18 +368,50 @@ function cradle(parent,v){
  return (m,mode,pos,transfer)=>{
   const {s,point,roll,at}=m
   const geared=mode==='D'&&s
-  struts.visible=mode!=='C'||!!s
+  struts.visible=mode!=='C'
   standard.visible=!geared
   if(rack)rack(m,geared)
   carrier.position.set(...at);carrier.rotation.x=roll
-  const [z,y]=anchors[mode],top=point(19)
-  arms.forEach((set,j)=>{
-   const k=j-1
-   set(s?[316+(mode==="C"?19:22)*k,mode==="C"?y-m.lower:y,z*s]:[316+21*k,-26,0],[at[0]+k*d,top[1],top[2]])
-  })
+  if(struts.visible){
+   const [z,y]=anchors[mode],top=point(19)
+   arms.forEach((set,j)=>{
+    const k=j-1
+    set(s?[316+22*k,y,z*s]:[316+21*k,-26,0],[at[0]+k*d,top[1],top[2]])
+   })
+  }
   const {drop,sleeve:reach,lock}=sequence(pos)
+  const useFeet=mode==='C'&&!!s
+  stage.visible=crown.visible=!useFeet
+  if(locks)locks(useFeet,lock)
+  sleeve.position.y=mode==='C'?17.2:17
   shell.position.y=-drop;sleeve.scale.y=.05+.95*reach*(s?transfer:1);crown.scale.y=.22+.78*lock
  }
+}
+// Operational hardware lives on the actual ship. The alternatives use a separate
+// planning world and cannot reset locks, the current lift or the service deck.
+export function installedHarbour(ship){
+ const world=group(ship),frames=new Map()
+ world.name='舰腹母港 C'
+ const units=vessels.map(v=>cradle(world,v,true))
+ const support=buildNeck(world)
+ let active
+ function sync(fleet,pos){
+  const rise=fleet[0].rise
+  if(!frames.has(rise)){
+   const frame=station(world,'C',rise,support)
+   frame.name='母港 C'+rise
+   frames.set(rise,frame)
+   world.traverse(o=>o.layers.enable(15))
+   support.traverse(o=>o.layers.enable(16))
+  }
+  if(active!==frames.get(rise)){
+   if(active)active.visible=false
+   active=frames.get(rise);active.visible=true
+   if(support.parent!==active)active.add(support)
+  }
+  fleet.forEach((m,i)=>units[i](m,'C',pos[i],1))
+ }
+ return {world,sync}
 }
 export function harbourModel(root,craft){
  const world=group(root),ports={},fill=new T.DirectionalLight(0xe4efff,1.64)
@@ -295,12 +423,14 @@ export function harbourModel(root,craft){
  for(const bay of bays('B',24))bayModel(outskirts,bay,ex)
  const units=vessels.map(v=>cradle(world,v))
  function update(plan,mode,pos,open=false,transfer=1){
-  if(!ports[mode]){
-   ports[mode]=station(world,mode)
+  const id=mode==='C'?'C'+plan[0].rise:mode
+  if(!ports[id]){
+   ports[id]=station(world,mode,plan[0].rise)
+   ports[id].name='母港 '+id
    world.traverse(o=>o.layers.set(12))
   }
-  for(const [key,g] of Object.entries(ports))g.visible=key===mode
-  ports[mode].userData.sync?.(plan[0].lower,open)
+  for(const [key,g] of Object.entries(ports))g.visible=key===id
+  ports[id].userData.sync?.(open)
   plan.forEach((m,i)=>units[i](m,mode,pos[i],transfer))
  }
  return {world,update,outskirts}

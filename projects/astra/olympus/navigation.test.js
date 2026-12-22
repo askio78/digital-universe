@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {TOP} from './lift.js'
+import {portTransit} from './portTransit.js'
 import {power} from './engineering.js'
 
 // Read the actual Canvas arrow transform without a WebGL renderer.
@@ -9,7 +10,7 @@ const ctx=new Proxy({
  rotate(a){pin.a=a}
 },{get:(obj,key)=>obj[key]??(()=>{})})
 globalThis.document={querySelector:()=>({getContext:()=>ctx})}
-const {chart}=await import('./navigation.js')
+const {chart,portChart}=await import('./navigation.js')
 delete globalThis.document
 
 const front={hub:201,shift:0,offset:90},aft={...front,hub:431}
@@ -35,5 +36,25 @@ for(const [x,z,{y=0,air={side:Math.sign(z)},rail,station=-1,boat}={}] of cases){
   const dx=forward.x-p.x,dy=forward.y-p.y
   assert.ok(dx*c+dy*s>0&&Math.abs(dy*c-dx*s)<1e-5*Math.hypot(dx,dy),'forward '+[x,z,yaw])
   assert.ok((right.y-p.y)*c-(right.x-p.x)*s>0,'right '+[x,z,yaw])
+ }
+}
+
+// Both the displayed heading and starboard motion must agree at every station.
+const point={x:318,y:0,z:0},ops=portTransit(point)
+for(const [stop,[x,y,z]] of Object.entries(ops.s.fit.sites)){
+ if(stop.startsWith('dock'))continue
+ ops.s.stop=stop
+ for(const yaw of [0,Math.PI/2,-1.23]){
+  const at=(distance,angle)=>{
+   pin=null
+   Object.assign(point,{x:x+distance*Math.cos(angle),y,z:z+distance*Math.sin(angle)})
+   portChart(point,yaw,ops)
+   return pin
+  }
+  const p=at(0,yaw),q=at(.1,yaw),r=at(.1,yaw+Math.PI/2)
+  assert.ok(p.x>10&&p.y>22&&p.x<310&&p.y<186,stop)
+  const c=Math.cos(p.a),s=Math.sin(p.a)
+  assert.ok((q.x-p.x)*c+(q.y-p.y)*s>0,stop)
+  assert.ok((r.y-p.y)*c-(r.x-p.x)*s>0,stop)
  }
 }

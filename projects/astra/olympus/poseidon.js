@@ -14,6 +14,7 @@ export const media=[
 ]
 export const labs=destinations.map(({x,z},i)=>i?[x,.2,z]:ringPoint(431,x,z-100))
 export const pump=[440.09,1.12,100],pilotEnd=[317.4,-8.9,4.8]
+export const pilotValve=[pilotEnd[0],pilotEnd[1],2.8]
 export const collarX=(hub,k)=>hub+5.1+.62*k
 export const rotary=[0,1,2,4]
 export const radius=5.8
@@ -34,9 +35,10 @@ export function pipeNetwork(){
  add(0,[feed,[eco[0],2.24,97.46],eco],431,'live')
  add(0,[[431,2.24,0],[431,2.24,-26.54],[shop[0],2.24,-26.54],[lab[0],2.24,-26.54],lab],0,'live')
  add(0,[[shop[0],2.24,-26.54],shop],0,'live')
- // A separate riser and transverse pipe skirt the B1 downshaft at x=312.
- const tee=[317.4,-6.9,-23.6]
- add(3,[shop,[344.18,-2.8,-26.51],[344.18,-2.8,-23.6],[344.18,-6.9,-23.6],tee,[317.4,-6.9,pilotEnd[2]],pilotEnd],0,'pilot')
+ // Reserved pilot pipe only. Pass between L03 and the aft saddle, then
+ // return to the original inlet and valve. B1 box transport has its own rig.
+ const tee=[322.5,-6.9,-23.6]
+ add(3,[shop,[344.18,-2.8,-26.51],[344.18,-2.8,-23.6],[344.18,-6.9,-23.6],tee,[tee[0],-6.9,-6.8],[tee[0],pilotEnd[1],-6.8],[tee[0],pilotEnd[1],1.4],[317.4,pilotEnd[1],1.4],pilotEnd],0,'pilot')
  add(3,[lab,[288.66,-2.8,-26.54],[288.66,-2.8,-23.6],[288.66,-6.9,-23.6],tee])
  const grey=[320.6,-8.9,4.1],clean=[322.6,-8.9,3.1]
  // Fixed axial buses meet the inner face of separate rotary channels.

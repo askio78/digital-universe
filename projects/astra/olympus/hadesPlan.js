@@ -137,7 +137,7 @@ export function hadesPlan({root,items,camera,orbit,wake,frame,mounts,shade}){
  }
  function refresh(){
   const {name,at,note}=variants[id],open=exploded(),all=shot==='decks'
-  const {rings,flight,service,installed}=review(id,expanded,items,k1)
+  const {rings,flight,service,installed,harbour}=review(id,expanded,items,k1)
   camera.near=1;camera.far=6000;camera.updateProjectionMatrix()
   camera.layers.set(12);if(!open)camera.layers.enable(0)
   light.visible=sun.visible=open
@@ -155,7 +155,7 @@ export function hadesPlan({root,items,camera,orbit,wake,frame,mounts,shade}){
   guard.visible=!open&&visible.flight;common.visible=!open
   cargo.visible=visible.cargo;pipe.visible=visible.pipe
   for(const {body,k,id:code,planned} of items){
-   body.visible=!open&&!planned&&(k===1&&visible.crew||k===5&&visible.cargo||visible.safe&&['M01','M02','O2','设备间','检疫加工','泊位'].includes(code))
+   body.visible=!open&&!planned&&(visible.safe&&k===7||k===1&&visible.crew||k===5&&visible.cargo||visible.safe&&['M01','M02','O2','设备间','检疫加工','泊位'].includes(code))
    body.material.opacity=.32;body.renderOrder=93
   }
   for(const b of $('hOptions').children)b.classList.toggle('on',b.dataset.opt===id)
@@ -171,7 +171,7 @@ export function hadesPlan({root,items,camera,orbit,wake,frame,mounts,shade}){
   $('hValues').textContent=open?(all?'上层　接收分类与控制\n中层　有机处理、工业拆解与隔离\n底层　塔尔塔罗斯 · '+(expanded?24:12)+' 位':zones.filter(a=>a[3]===index()).map(a=>a[0]+'　'+a[4]).join('\n')):
    '重力环预留区　'+margin(rings)+'　/　起降 '+margin(flight)+'\n最近净距　'+margin(service)+'　/　检修预留 2 m\nK1 挂件　'+(Number.isFinite(installed)?margin(installed):'未装载')
   $('hExplain').textContent=open?'仅展示分区与封存位，尚未开放通行。切换联合图层可返回舰体。':
-   (service<2?'检修余量不足，需复核挂件。':'')+'仅粗查舱体包围盒，支架、管路待复核。虚线为拟建接口。'
+   (harbour<2?'与舰腹母港 C 的检修空间冲突，需重新布置。':service<2?'检修余量不足，需复核挂件。':'')+'仅粗查舱体包围盒，支架、管路待复核。虚线为拟建接口。'
   $('hDeck').textContent=open?'返回挂载比选　↗':'展开三层甲板　↗'
   labels();wake()
  }

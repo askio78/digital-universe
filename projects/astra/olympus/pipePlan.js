@@ -2,7 +2,7 @@ import * as T from 'three'
 import {Line2} from 'three/addons/lines/Line2.js'
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
-import {media,pipeNetwork,labs,pilotEnd,pump,radius,rotary,collarX} from './poseidon.js'
+import {media,pipeNetwork,labs,pilotEnd,pilotValve,pump,radius,rotary,collarX} from './poseidon.js'
 import {points as b1} from './crossLine.js'
 
 const $=id=>document.getElementById(id),V=a=>new T.Vector3(...a)
@@ -104,7 +104,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   edge.position.set(...p);edge.renderOrder=107;g.add(edge)
   symbols.push({parts:[g],k,planned:true})
  }
- for(const [x,y,z] of [[343,-6.9,-23.6],[317.4,-6.9,2.8]]){
+ for(const [x,y,z] of [[343,-6.9,-23.6],pilotValve]){
   const g=new T.Group();parents[0].add(g)
   g.position.set(x,y,z)
   if(x===317.4)g.rotation.y=Math.PI/2
@@ -212,7 +212,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
    if(namedPipe(3)&&!live){
     pin('D01 浓液入口',pilotEnd,amber,'plant',false)
     pin('M02 油水分离',shop,amber,'trial')
-    pin('隔离阀',[317.4,-6.9,2.8],amber,'plant')
+    pin('隔离阀',pilotValve,amber,'plant')
    }
    if(visibility.cargo){
     pin('B1 接收间',b1.at(-1),rose,'plant',false)

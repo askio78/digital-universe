@@ -1,0 +1,197 @@
+import * as T from 'three'
+import {arcProfile,defaults,drill,ease,layoutOf,neck,riseOptions,shaftPath,shoulder} from './harbour.js'
+import {loopAxis} from './harbourModel.js'
+import {sequence} from './fleet.js'
+
+// Stable socket names, never derived from translated UI labels or from camera position.
+export const memoryKey='olympus.harbour.c.v1'
+export const berthNames=['中央','左舷','右舷']
+export const transfers=['lower','port','starboard']
+export const titles={axis:'主轴入口',service:'短颈检修层',hall:'弧顶接驳厅',lower:'中央泊位',port:'左舷站',starboard:'右舷站',
+ dock1:'左舷登舰梯',dock2:'右舷登舰梯',ship0:'探索舰接收舱',ship1:'登陆舰接收舱',ship2:'资源舰接收舱'}
+export const short={axis:'返回主轴',service:'检修层',hall:'接驳厅',lower:'中央泊位',port:'左舷站',starboard:'右舷站',
+ dock1:'返回左舷廊',dock2:'返回右舷廊',ship0:'登探索舰',ship1:'登登陆舰',ship2:'登资源舰'}
+const half=Math.PI/2,carSize=1.19
+export const exits={axis:half,service:half,hall:0,lower:0,port:half,starboard:-half,dock1:-half,dock2:half,ship0:0,ship1:0,ship2:0}
+const next={
+ axis:['hall','service'],service:['hall','axis'],hall:['lower','port','starboard','service','axis'],
+ port:['lower','hall'],starboard:['lower','hall'],lower:['ship0','port','starboard','hall'],
+ dock1:['ship1'],dock2:['ship2'],ship0:['lower'],ship1:['dock1'],ship2:['dock2']
+}
+const here=(p,c)=>Math.abs(p.y-c[1])<.001&&Math.abs(p.x-c[0])<=carSize&&Math.abs(p.z-c[2])<=carSize
+export function fittings(rise=defaults().rise){
+ const fleet=layoutOf({...defaults(),rise}),[axis,service]=shaftPath(),rail=loopAxis(rise)
+ const sites={axis,service,hall:[316,-28,0],lower:fleet[0].point(19)}
+ for(const f of fleet){
+  sites['ship'+f.i]=f.at.slice()
+  if(f.s){
+   sites[transfers[f.i]]=[316,-47,37*f.s]
+   sites['dock'+f.i]=f.point(19)
+  }
+ }
+ // A level cabin on the two curved tracks. Direct hall ↔ lower follows the
+ // port arc. The starboard half remains available from the starboard station.
+ const t=shoulder/(2*(arcProfile(rise).length-1))
+ const turns={hall:0,port:t,lower:.5,starboard:1-t}
+ function track(start,end){
+  let curve
+  if(start in turns&&end in turns){
+   let a=turns[start],b=turns[end]
+   if(a===0&&b>.5)a=1
+   if(b===0&&a>.5)b=1
+   curve=new T.Curve()
+   curve.getPoint=u=>{
+    const at=rail.getPoint(a+(b-a)*u)
+    at.x=sites.hall[0]
+    return at
+   }
+  }else{
+   curve=new T.CurvePath()
+   const route=[sites[start]]
+   if([start,end].includes('axis')&&[start,end].includes('hall'))route.push(sites.service)
+   route.push(sites[end])
+   for(let i=1;i<route.length;i++)curve.add(new T.LineCurve3(new T.Vector3(...route[i-1]),new T.Vector3(...route[i])))
+  }
+  return curve
+ }
+ return {fleet,sites,rise,rail,track}
+}
+const shutter=.68
+export function portTransit(person,rise,changed=()=>{}){
+ const s={fit:fittings(rise),stop:'axis',trip:null,checks:[false,false],heading:null}
+ const sim=drill()
+ const sync=()=>changed(s.fit,sim.pos)
+ const near=()=>person.y===0&&Math.abs(person.x-neck.shaft[0])<1.73&&person.z>=-6.06&&person.z<=1.2
+ const inside=()=>!!s.trip||s.stop!=='axis'||near()&&person.z< -1.2
+ const active=()=>!!s.trip||sim.queue.length>0
+ const visiting=()=>s.stop.startsWith('ship')?+s.stop.at(-1):-1
+ const berthed=i=>!sim.queue.includes(i)&&sim.pos[i]===0
+ const available=()=>!active()&&!inside()&&sim.pos.every(v=>!v)
+ function refit(value){
+  if(!riseOptions.includes(value)||!available())return false
+  if(value===s.fit.rise)return true
+  s.fit=fittings(value)
+  s.checks.fill(false);sync()
+  return true
+ }
+ function blocking(i){
+  if(sim.queue.length)return '正在执行泊位操作'
+  if(visiting()===i||s.trip?.end==='ship'+i||s.trip?.start==='ship'+i)return '登舰梯或接收舱有人'
+  if(i&&s.stop===transfers[i]&&Math.abs(person.z)>59.45)return '请退出登舰梯，回到通廊'
+  return ''
+ }
+ function dispatch(indices){
+  if(!indices.length||indices.some(i=>!Number.isInteger(i)||i<0||i>2||blocking(i)))return false
+  sim.start([...new Set(indices)])
+  return true
+ }
+ function status(i){
+  if(sim.queue[0]===i)return sim.state().split(' · ')[1]
+  if(sim.queue.includes(i))return '等待调度'
+  return sim.pos[i]?'已脱离':'已锁定'
+ }
+ // The main shuttle stays at the shoulder while a passenger takes a side lift.
+ function carAt(i){
+  let stop=i?'dock'+i:s.stop
+  if(!i&&visiting()>0)stop=transfers[visiting()]
+  if(i&&visiting()===i)stop=s.stop
+  const t=s.trip
+  if(t&&t.car===i){
+   stop=t.elapsed<t.duration/2?t.start:t.end
+   return {at:t.at,stop,open:t.open}
+  }
+  return {at:s.fit.sites[stop],stop,open:i&&!berthed(i)?0:1}
+ }
+ function aboard(){
+  if(s.trip)return null
+  for(const i of [0,1,2]){
+   const {at,stop,open}=carAt(i)
+   if(open===1&&here(person,at))return stop
+  }
+  return null
+ }
+ function choices(){
+  const stop=aboard()
+  if(!stop)return []
+  return next[stop].map(dest=>({dest,label:short[dest],blocked:dest.startsWith('ship')&&!berthed(+dest.at(-1))}))
+ }
+ function ride(end){
+  const start=aboard()
+  if(!start||!choices().some(o=>o.dest===end&&!o.blocked))return false
+  const dock=[start,end].find(x=>x.startsWith('dock'))
+  const path=s.fit.track(start,end),at=s.fit.sites[start].slice()
+  const duration=2*shutter+Math.max(2.4,path.getLength()/9)
+  s.trip={start,end,car:dock?+dock.at(-1):0,path,duration,elapsed:0,open:1,at,offset:[person.x-at[0],person.z-at[2]]}
+  return true
+ }
+ function advance(dt){
+  if(sim.queue.length){sim.step(dt);sync()}
+  const t=s.trip
+  if(!t)return
+  t.elapsed=Math.min(t.duration,t.elapsed+dt)
+  const travel=(t.elapsed-shutter)/(t.duration-2*shutter)
+  t.open=1-ease(Math.min(t.elapsed,t.duration-t.elapsed)/shutter)
+  t.at=t.path.getPointAt(ease(travel)).toArray()
+  if(t.elapsed>=t.duration){
+   s.stop=t.end.startsWith('dock')?transfers[t.car]:t.end
+   t.at=s.fit.sites[t.end].slice();s.trip=null
+   s.heading=exits[t.end]
+  }
+  // Bring the passenger gently to the central handhold while the doors are shut.
+  const grip=1-ease(travel)
+  person.x=t.at[0]+t.offset[0]*grip;person.y=person.target=t.at[1];person.z=t.at[2]+t.offset[1]*grip
+ }
+ function walkable(x,z){
+  const name=s.stop,[u,,v]=s.fit.sites[name],a=x-u,b=z-v
+  const narrow=Math.abs(a)<=.77
+  if(name==='axis'&&z>=-1.2)return z<=1.2
+  if(Math.abs(a)<=carSize&&Math.abs(b)<=carSize)return true
+  if(name==='axis')return narrow&&b>0&&z<=-1.2
+  if(name==='service'){
+   if(b<0)return false
+   if(z< -1.94)return narrow
+   return x>=304&&x<=328&&z<=1.9
+  }
+  if(name==='port'||name==='starboard'){
+   const out=b*(name==='port'?1:-1)
+   if(out<0||out>25+carSize)return false
+   if(out<2.5)return narrow
+   if(out<=22.45)return Math.abs(a)<=1.9
+   if(!berthed(name==='port'?1:2))return false
+   return out<25-carSize?narrow:Math.abs(a)<=carSize
+  }
+  if(a<0)return false
+  if(a<2.65)return Math.abs(b)<=.77
+  if(name==='hall'||name==='lower')return a<=17.86&&Math.abs(b)<=3.29
+  return a<=13.42&&Math.abs(b)<=2.42
+ }
+ function walk(dx,dz){
+  if(s.trip)return
+  const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.04))
+  for(let j=0;j<n;j++){
+   if(walkable(person.x+dx/n,person.z))person.x+=dx/n
+   if(walkable(person.x,person.z+dz/n))person.z+=dz/n
+  }
+ }
+ function servicePoint(){
+  return s.trip||s.stop!=='service'?-1:person.x<305.55?0:person.x>326.45?1:-1
+ }
+ function inspect(){
+  const index=servicePoint()
+  if(index<0)return false
+  s.checks[index]=true;return true
+ }
+ function stroke(i){return sequence(sim.pos[i])}
+ // Reserve each ship's entire motion until its lock operation has finished.
+ // This radius is used only by free flight, not by D01's protected launch leg.
+ function safeRadius(){
+  let r=0
+  for(const {i,box:[,y,z,,h,w]} of s.fit.fleet){
+   const drop=sim.queue.includes(i)?46:stroke(i).drop
+   r=Math.max(r,Math.hypot(-y+drop+h/2,Math.abs(z)+w/2))
+  }
+  return Math.ceil(r+3)
+ }
+ sync()
+ return {s,sim,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,servicePoint,status,stroke,safeRadius}
+}

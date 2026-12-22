@@ -1,3 +1,5 @@
+import {neck,arcProfile} from './harbour.js'
+import {fittings} from './portTransit.js'
 import {harbourPlan} from './harbourPlan.js'
 import {fleetPlan} from './fleetPlan.js'
 import {hadesPlan} from './hadesPlan.js'
@@ -19,9 +21,33 @@ export const groups=[
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['船坞',0xff953e,'D01 登艇廊、信使号泊位、设备间及资源处理翼'],
  ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 D01 回运封存浓液'],
- ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊']
+ ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊'],
+ ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨与三个泊位']
 ]
-export function layout(){
+// Use the station datums and shoulder profile of the actual passenger loop.
+export function portBlocks(fit=fittings()){
+ const blocks=[]
+ const put=(id,box,angle=0,vessel=-1)=>blocks.push({id,k:7,box,hub:0,angle,planned:false,vessel})
+ for(const [i,x] of neck.legs.entries())put(i?'后承力架':'前承力架',[x,-16.4,0,5,22,8.4])
+ put('L03',[318,neck.shopY/2,-4.4,4.8,-neck.shopY,4.8])
+ put('短颈检修层',[316,neck.shopY,0,28,4.4,5.8])
+ put('弧顶升降段',[317,(neck.shopY-28)/2,-2.2,5,5,12.4],Math.atan2(28+neck.shopY,4.4))
+ const arc=arcProfile(fit.rise)
+ for(const s of [-1,1]){
+  for(let j=1;j<arc.length;j++){
+   const [a,b]=arc[j-1],[c,d]=arc[j]
+   put('母港弧轨',[316,(b+d)/2,s*(a+c)/2,44.6,5.6,Math.hypot(c-a,d-b)],Math.atan2(b-d,s*(c-a)))
+  }
+  put(s>0?'左舷登舰廊':'右舷登舰廊',[316,-47,s*49.5,5,4.7,25])
+ }
+ for(const f of fit.fleet){
+  const [x,y,z]=f.at
+  put('登舰梯',[x,y+13.5,z,4.8,11,4.8],0,3+f.i)
+  put(f.name,f.box.slice(),0,f.i)
+ }
+ return blocks
+}
+export function layout(fit){
  const list=[]
  const put=(id,k,box,planned=false,hub=0,angle=0)=>list.push({id,k,box,planned,hub,angle})
  put('舰桥',0,[90.5,30,0,23,3.8,18])
@@ -76,14 +102,38 @@ export function layout(){
  for(const link of segments('B'))put(isBuilt(link)?'B1 回运线':'回运支线',5,trunkBox(link),!isBuilt(link),link.rotor?431:0)
  put('B1 巡检梯',1,[304.5,-6.25,14,3,8.6,9.6])
  put('B1 观察窗',5,[305.5,-9,9.29,5,2.6,2.65])
- return list
+ return list.concat(portBlocks(fit))
 }
 const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
-export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages){
+export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages,portOps){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
  let harbour,fleet,hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
  root.visible=false;scene.add(root)
+ const blocks=[]
+ let fitted
+ function syncPort(){
+  const fit=portOps?.s.fit
+  if(!fit)return
+  if(fit!==fitted){
+   fitted=fit
+   portBlocks(fit).forEach(({box,angle},i)=>{
+    const item=blocks[i],{body,original}=item
+    body.scale.set(...box.slice(3).map((n,j)=>n/original[j]))
+    body.position.set(...box.slice(0,3));body.rotation.x=angle
+    item.box=box;item.angle=angle
+   })
+  }
+  for(const {body,box,vessel} of blocks){
+   if(vessel<0)continue
+   const {drop,sleeve}=portOps.stroke(vessel%3)
+   if(vessel<3)body.position.y=box[1]-drop
+   else{
+    body.scale.y=.12+.88*sleeve
+    body.position.y=box[1]+box[4]*(1-body.scale.y)/2
+   }
+  }
+ }
  const views=[
   ['舰桥',0,[91,30,0],true,74],['双舷气闸',1,[161,0,16],false,100],
   ['R01 居住环',2,[201,0,0],true,274],['G01 外廊',1,[313,0,-18.5],true,130],
@@ -97,7 +147,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   ['信使号泊位',4,[316,0,46],false,40],['候船区',4,[316,0,18],false,51],
   ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],
   ['后挂载舱',6,[364,0,0],false,78],['升降井',0,[100,14,4],false,80],
-  ['B1 接收间',5,[312,-9,9.65],false,58],['后环交接锁',5,[427,-4.25,0],true,60,0,true]]
+  ['B1 接收间',5,[312,-9,9.65],false,58],['后环交接锁',5,[427,-4.25,0],true,60,0,true],
+  ['舰腹母港 C',7,[316,-47,0],false,223]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -109,7 +160,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned} of layout()){
+  for(const {id,k,box,hub,angle,planned,vessel} of layout(portOps?.s.fit)){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}
@@ -123,7 +174,9 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
     edge=new T.LineSegments(new T.EdgesGeometry(geo),mat)
     edge.computeLineDistances();edge.renderOrder=92;body.add(edge)
    }
-   items.push({id,body,edge,k,planned,box,hub})
+   const item={id,body,edge,k,planned,box,hub,angle}
+   items.push(item)
+   if(k===7)blocks.push(Object.assign(item,{vessel,original:box.slice(3)}))
   }
   root.traverse(o=>o.layers.set(12))
   for(const [i,[name,k,pos,up,span,hub,planned]] of views.entries()){
@@ -175,13 +228,14 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
  function update(){
   if(!active)return
   rotors[201].rotation.x=rings[0].rotation.x;rotors[431].rotation.x=rings[1].rotation.x
+  syncPort()
   if(detail){detail.update();return}
   const placed=[]
   for(const [i,{el,k,pos,up,hub,planned}] of pins.entries()){
    el.hidden=true
    if(filter>=0&&k!==filter)continue
-   if(filter<0&&state!=='future'&&i>=8&&i!==12&&i!==15&&(local<0||k!==views[local][1]))continue
-   if(i>=16&&local<0&&!planned)continue
+   if(filter<0&&state!=='future'&&k!==7&&i>=8&&i!==12&&i!==15&&(local<0||k!==views[local][1]))continue
+   if(i>=16&&local<0&&!planned&&k!==7)continue
    if((state==='future'&&!planned)||(state==='built'&&planned))continue
    v.set(...pos)
    if(hub)v.applyQuaternion(rotors[hub].quaternion)
@@ -201,6 +255,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   if(!on&&!active)return
   active=on;root.visible=on;panel.hidden=!on;document.body.classList.toggle('globalPlanning',on)
   if(on&&!ready)build()
+  if(on)syncPort()
   const api={root,rotors,items,camera,orbit,wake,frame}
   if(mode==='returnPlan'&&!study)study=returnPlan(api)
   if(mode==='poseidon'&&!pipes)pipes=pipePlan(api)

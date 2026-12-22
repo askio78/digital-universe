@@ -1,31 +1,52 @@
 // Ship axes in metres. +x aft, +y dorsal, +z port. A positive side rolls inward at its roof.
 import {gap,sweeps} from './hades.js'
 import {bays,plant,sequence} from './fleet.js'
+// V0.36.0 reference: lower gallery at -93 m, central ship 19 m below it.
+export const riseOptions=[18,24,30],defaultRise=24
+export const railDepth=rise=>93-rise
+export const dockHeight=19
+export const shoulder=7
+// Interface datums for the installed C port, measured from the ship's main axis.
+export const neck=Object.freeze({top:-13.35,legs:[303.75,328],shaft:[318,0,-4.4],shopY:-16.65})
+export const shaftPath=()=>[neck.shaft.slice(),[neck.shaft[0],neck.shopY,neck.shaft[2]]]
+export function arcProfile(rise=defaultRise){
+ const drop=railDepth(rise)-47
+ return [
+  [0,-28],[17,-28],[23,-28.3],[28,-29.5],[32,-32],[35,-36],[36.7,-41],[37,-47],
+  ...[[36.1,.22],[33,.44],[26,.68],[18,.87],[11,.97],[6,1],[0,1]].map(([z,t])=>[z,-47-drop*t])
+ ]
+}
 export const designs={
  A:['三叉放射','三组斜撑从中央接驳厅分开，侧舰沿各自腹向脱离。',44,64,74],
  B:['倒三角错层','三艘保持水平，中央低 24 米。可前移中央舰，比较登舰口错位。',38,57,81],
- C:['半包覆式弧形母港','上拱连接龙骨，两侧泊位向下斜收，共同承托中央舰。中间留空。',62,66,112],
+ C:['水平双肩弧形母港','两侧舰水平停靠。每侧前后两道梁承托锁座，登舰廊从中间接入。',62,66,railDepth(defaultRise)+dockHeight],
  D:['可变角度机械挂架','每侧两组刚性折臂同步承托。肩轴摆动、肘轴开合，腕轴调整锁座角度。',59,70,78]
 }
 export const vessels=[
  ['远征探索舰',120,0,0xff9c38],['行星登陆舰',105,1,0x7ee5ff],['工程资源舰',110,-1,0x96e4ae]
 ]
-export const defaults=()=>({mode:'C',angle:30,trim:0,lower:0,spread:1})
+export const defaults=(mode='C')=>({mode,angle:mode==='C'||mode==='B'?0:30,trim:0,lower:0,spread:1,rise:defaultRise})
 export const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
-export function layoutOf({mode,angle,trim,lower,spread}){
+export function layoutOf({mode,angle,trim,lower,spread,rise=defaultRise}){
  const [,,z,depth,mid]=designs[mode],mobile=mode==='D'
+ const fixed=mode==='C'
+ if(fixed){
+  if(!riseOptions.includes(rise))throw RangeError('弧底高度超出评审档位')
+  trim=lower=0
+ }
  const travel=mobile?ease(spread):1
- const degrees=mode==='B'?0:mobile?(12+(angle-12)*travel)*(1-ease(spread-1)):angle
+ const degrees=fixed||mode==='B'?0:mobile?(12+(angle-12)*travel)*(1-ease(spread-1)):angle
+ const centre=fixed?railDepth(rise)+dockHeight:mid
  return vessels.map(([name,length,s,color],i)=>{
-  const roll=-s*degrees*Math.PI/180
-  const x=316+(s?0:trim),y=-(s?depth-(1-travel)*9:mid)-lower
+  const roll=s&&degrees?-s*degrees*Math.PI/180:0
+  const x=316+(s?0:trim),y=-(s?depth-(1-travel)*9:centre)-lower
   const at=[x,y,s*(z-(1-travel)*23)]
   const up=[0,Math.cos(roll),Math.sin(roll)]
   const point=d=>at.map((v,j)=>v+up[j]*d)
   const a=Math.abs(up[1]),b=Math.abs(up[2])
   const box=[...at,length,16*a+30*b,30*a+16*b]
   const lane=[...point(-23),length,box[4]+46*a,box[5]+46*b]
-  return {i,name,color,at,s,roll,point,box,lane,length,lower,degrees:s?degrees:0}
+  return {i,name,color,at,s,roll,point,box,lane,length,lower,rise,degrees:s?degrees:0}
  })
 }
 export function checkSpace(fleet){
@@ -37,7 +58,7 @@ export function checkSpace(fleet){
  const lanes=paths.map((b,i)=>low([b],[...others,...hulls.filter((_,j)=>i!==j)]))
  return {width,between,lanes,ring:low(paths,sweeps),plant:low(paths,[plant('B')]),bay:low(paths,others.slice(3))}
 }
-// State belongs only to the planning scene. One lock is serviced at a time.
+// Each installation or study has its own state. One lock is serviced at a time.
 export function drill(){
  const pos=[0,0,0],queue=[]
  let direction=0
@@ -79,16 +100,12 @@ export function jointPose(f){
 }
 // One transverse pressure loop. Starboard is the reflection of port.
 // Distances along the centreline also drive the boarding overlay.
-export const flank=[
- [0,-28],[18,-28],[26,-28.4],[31,-30.1],[34.4,-33.4],[37,-39],
- [39.6,-47],[40,-54],[39,-60],[35,-68],[26,-78],[17,-87],[11,-91.5],[6,-93],[0,-93]
-]
-export const shoulder=7
 export function walkway(f,side){
- const pts=flank.slice(0,f.s?shoulder+1:flank.length)
- const path=[[316,0,0],...pts.map(([z,y])=>[316,y-f.lower,z*side])]
- if(!f.s&&f.at[0]!==316)path.push([f.at[0],-93-f.lower,0])
- if(f.s)path.push(f.point(19))
+ const flank=arcProfile(f.rise)
+ const pts=f.s?flank.slice(0,shoulder+1):flank
+ // The access shaft passes aft of the B1 transverse return line at X=312.
+ const path=[...shaftPath(),...pts.map(([z,y])=>[316,y,z?z*side:0])]
+ if(f.s)path.push(f.point(dockHeight))
  return path
 }
 

@@ -29,7 +29,12 @@ for(const id of Object.keys(variants)){
  assert.deepEqual(bounds(id,false),[boxes[0]])
  assert.equal(gap(...boxes),0)
  for(const expanded of [true,false]){
-  const r=review(id,expanded,layout(),hardware)
+  // Preserve the baseline before fitting C, then verify the two new conflicts.
+  const r=review(id,expanded,layout().filter(o=>o.k!==7),hardware)
+  const fitted=review(id,expanded,layout(),hardware)
+  if(id==='B')assert.ok(fitted.service>2&&fitted.harbour>2)
+  else assert.equal(fitted.service,0)
+  assert.equal(fitted.service,Math.min(r.service,fitted.harbour))
   assert.ok(r.service>2&&r.flight>2&&r.rings>2,JSON.stringify(r))
   assert.equal(review(id,expanded,layout(),[boxes[0]]).service,0)
  }

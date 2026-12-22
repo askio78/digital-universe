@@ -75,15 +75,40 @@ for(const s of sides){
  for(let x=0;x<10;x++)box(black,53,15.4,s*(1+x),7,.5,.56).rotation.z=.29
 }
 module('中央龙骨')
-function lattice(links){
+function lattice(links,harbour=false){
  if(!links.length)cyl(dark,316,5,288)
  for(let j=0;j<4;j++){
   let a=j*H
   function pos(x,r,z){return [x,r*Math.cos(a)-z*Math.sin(a),r*Math.sin(a)+z*Math.cos(a)]}
-  box(steel,...pos(316,12,12),252,2.6,2.6,a)
-  box(bronze,...pos(316,11,8),252,1.6,1.6,a)
+  if(harbour&&(j===1||j===2)){
+   // Carry both lower chords under B1 and the D01 receiving cell. Route
+   // the thinner stringer inboard, clear of the starboard passenger shaft.
+   const s=j===1?1:-1
+   for(const [c,y,z,y2,z2,w] of [[steel,-12,12*s,-14,12*s,2.6],[bronze,j===1?-8:-11,j===1?11:-8,-13.75,9.85*s,1.6]]){
+    const p=[[190,y,z],[292,y,z],[300,y2,z2],[324,y2,z2],[336,y,z],[442,y,z]]
+    for(let n=1;n<p.length;n++)beam(c,p[n-1],p[n],w)
+   }
+  }else{
+   box(steel,...pos(316,12,12),252,2.6,2.6,a)
+   box(bronze,...pos(316,11,8),252,1.6,1.6,a)
+  }
   for(let i=0;i<20;i++){
    let x=196+i*12
+   if(harbour&&(x===304||x===316)&&j>0){
+    // Split the two affected bays. Carry side loads above the G01 doorway
+    // and B1 transverse track. The replacement floor ties sit at the saddles.
+    if(j===2){
+     const station=x===304?303.75:328
+     box(dark,station,-11.8,0,1.8,1.65,23.9)
+     for(const s of sides)beam(steel,[station,-11.75,s*5.3],[station+(x===304?5:-5),-14,s*10.25],1.25)
+    }else{
+     const z=j===1?12:-12
+     beam(steel,[x,5,z],[x+6,11.6,z],1.5)
+     beam(steel,[x+6,11.6,z],[x+12,5,z],1.5)
+     if(x===316)box(dark,x,8.4,z,2,7.4,3)
+    }
+    continue
+   }
    // Route the diagonal round the jamb when the starboard gallery crosses it.
    const crossing=j===3&&links.find(a=>Math.abs(a-x-6)<4)
    if(links.length&&j===0&&x===304){
@@ -102,11 +127,11 @@ function lattice(links){
 }
 lattice([])
 // Olympus supplies its own pressure tube. Leave the original K1 workbench intact.
-export function refitLattice(links){
+export function refitLattice(links,harbour=false){
  const previous=unit
  unit=ship.getObjectByName('中央龙骨')
  unit.clear()
- lattice(links)
+ lattice(links,harbour)
  batch(unit)
  unit=previous
 }

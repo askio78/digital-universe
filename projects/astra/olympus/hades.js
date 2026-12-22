@@ -29,9 +29,16 @@ export function gap(a,b){
 export function review(id,expand,items,k1){
  const boxes=bounds(id,expand)
  const min=others=>Math.min(...boxes.flatMap(b=>others.map(o=>gap(b,o))))
- const fixed=items.filter(o=>!o.hub&&!o.planned).map(o=>o.box)
+ // The current installation includes oriented arc segments. Use conservative
+ // hull-aligned bounds for that envelope, also reported separately in the study.
+ const built=items.filter(o=>!o.hub&&!o.planned)
+ const fixed=built.filter(o=>o.k!==7).map(o=>o.box)
+ const port=built.filter(o=>o.k===7).map(({box,angle=0})=>{
+  const [x,y,z,w,h,d]=box,s=Math.abs(Math.sin(angle)),c=Math.abs(Math.cos(angle))
+  return [x,y,z,w,h*c+d*s,d*c+h*s]
+ })
  const installed=min(k1)
- return {rings:min(sweeps),flight:min([corridor]),service:min([...fixed,dockZone,...k1]),installed}
+ return {rings:min(sweeps),flight:min([corridor]),service:min([...fixed,dockZone,...k1,...port]),installed,harbour:min(port)}
 }
 // Schematic branch centre lines. Stop the common services at their roof sockets.
 export function links(id){
