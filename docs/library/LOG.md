@@ -225,7 +225,8 @@ MYR-01 已接入 D01 低温仓。增设磁轨、充电座、独立检视、动�
 - 从 main 4e8d0c9 接续 C 水平评审。保留中空共用框和居中探索舰，三舰水平。采用双侧承力短颈、交叉肋、可拆外甲、两端巡检位及 18、24、30 米三档弧底。默认 24 米。
 - L03 接入主轴。两侧经过 25 米通廊，中央由两侧弧轨抵达。三舰接收舱、乘车、站台门、调度、改装和人员联锁投入运行。全舰规划、剖视、小地图、静态分组 GLB 与 [工程说明](../olympus/port-c.md) 同步。
 - B1 路径、时序与库存格式保留，局部重排龙骨支撑。K1 腹挂的两款长设备采用 7.5 米偏置转接座。波塞冬拟建试验管绕开 L03，哈迪斯 A、C 候选标出母港冲突。上置机库和独立子舰任务仍为规划。
-- 63 个测试文件通过。额外验证三档模型、60 Hz 四座回运采样、封存浓液签收与刷新恢复、舱外避让、窄屏、F2、换装存储和 GLB 节点。使用本地工程包交付。远端与云盘另行核验。
+- 63 个测试文件通过。额外验证三档模型、60 Hz 四座回运采样、封存浓液签收与刷新恢复、舱外避让、窄屏、F2、换装存储和 GLB 节点。功能提交 `f59ee26`。Git 标签 `v0.37.0` 记录发布快照，`v0.36.0` 保留上版交接基线。
+- [V0.37.0 母港验收](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portC) · [短颈与 B1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portNeck) · [L03 登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portWalk) · [V0.36.0 原始评审](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.36.0/#harbourLoop)。Drive 按版本追加归档，工程包和私有校验记录存放在 08。
 
 ## 下一阶段建议，尚未实现
 

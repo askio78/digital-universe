@@ -1,6 +1,10 @@
 # 奥林匹斯号 · V0.37.0 舰腹母港 C
 
-2026-12-22　从 GitHub 主线 4e8d0c9（功能版 V0.36.0）接续，在本地分支 `build/olympus-c-port` 建造。此处记录工作区版本。发布及云盘归档状态以实际远端为准。
+2026-12-22　母港 C 进入实舰验收。功能提交 `f59ee26`，接续 V0.36.0 交接基线 `4e8d0c9`。Git 标签 `v0.37.0` 与 `v0.36.0` 分别保留本次发布和上版交接状态。
+
+[V0.37.0 母港验收](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portC) · [短颈与 B1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portNeck) · [L03 登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portWalk) · [V0.36.0 原始评审](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.36.0/#harbourLoop)
+
+固定版本使用独立路径。下方相对链接随主线更新，网页地址中的查询参数只用于刷新缓存。两版共享同一站点的浏览器存储，测试旧版库存前请先导出个人存档。
 
 [母港实景](assets/olympus/index.html#portC) · [舰尾正视](assets/olympus/index.html#portFront) · [短颈与 B1](assets/olympus/index.html#portNeck) · [L03 登舰](assets/olympus/index.html#portWalk) · [剖视](assets/olympus/index.html#portSection) · [施工与验收记录](docs/olympus/port-c.md)
 
