@@ -122,11 +122,11 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   }
   line(px(347)-12,34,24,20,'#246374');text('O2',px(347),48,white)
   text('舰首',33,72);text('舰尾',285,72)
-  text('主轴',87,169,white);text('D01 ↓',165,189,cyan)
+  text('主轴',87,169,white);text('LC-01 ↓',165,189,cyan)
   locate(px,py);return
  }
  if(boat?.wing){
-  text('D01   /   资源处理翼',12,19,white,13,'left')
+  text('LC-01   /   资源处理翼',12,19,white,13,'left')
   text(boat.down?'下层巡检廊':'上层联络廊',304,19,cyan,12,'right')
   const px=u=>253+15*u,py=v=>33+(v-5)*7
   line(px(-13),py(16.3),137,23,boat.down?'#213747':'#497681')
@@ -143,11 +143,11 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    line(98,55,3,15,cyan);text('B1 接收',67,48,orange,10)
   }
   text('楼梯',32,148);text('来料',175,64);text('检疫',205,92);text('加工',243,76)
-  text('候船区',274,128);text('巡检',151,157,white)
+  text('调度厅',274,128);text('巡检',151,157,white)
   locate(px,py,x-316);return
  }
  if(boat?.lower){
-  text('D01   /   货运甲板',12,19,white,13,'left')
+  text('LC-01   /   货运甲板',12,19,white,13,'left')
   const px=u=>64+9*u,py=v=>37+(v-14)*4
   line(64,43,6,105,cyan);line(64,144,18,4,orange)
   line(93,38,61,111,'#344b5c');line(94,38,2,111,cyan)
@@ -186,7 +186,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
    line(167,119,57,13,'#348c97');line(212,128,12,43,'#348c97')
    text('↑ G01',116,35,cyan);text('↑ L03',205,35,orange);text('观景廊',253,132,cyan,11)
-   text('轴向通道',77,63);text('候船区',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('货务廊',220,110);text('密封接收',78,163)
+   text('轴向通道',77,63);text('调度厅',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('货务廊',220,110);text('密封接收',78,163)
    line(230,121,18,10,orange);text('货运梯',273,130)
    locate(u=>160+(u-316)*7,v=>43+v*2.55)
   }
@@ -365,7 +365,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    if(b<13||b>307)continue
    line(b-6,73,12,a===PORT?58:24,a===X||a===PORT?'#428ea3':'#547184')
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
-   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'D01 · L03':'K1',Math.max(33,Math.min(287,b)),113,muted)
+   text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'LC-01 · L03':'K1',Math.max(33,Math.min(287,b)),113,muted)
   }
   locate(px,v=>80+v*3.2)
   text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
@@ -425,7 +425,7 @@ export function portChart(p,yaw,ops){
   line(12,b-24,296,48,blue);line(a-22,b-99,44,99,lit)
   line(a-28,b-116,56,55,lit);line(a-22,b-47,44,2,orange)
   text('舰首',16,113,cyan,10,'left');text('舰尾',304,113,cyan,10,'right')
-  text('G01 ↑',78,149,white);text('↓ D01',138,186,white);text('L03  母港',221,56,white,11,'left')
+  text('G01 ↑',78,149,white);text('↓ LC-01',138,186,white);text('L03  母港',221,56,white,11,'left')
   text('右舷 318 m',221,76,muted,11,'left')
  }else if(stop==='port'||stop==='starboard'){
   const s=stop==='port'?1:-1

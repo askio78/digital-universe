@@ -13,4 +13,4 @@ for(let i=0;i<=completion*60;i++){
  if(q.fill){assert.equal(q.sample.z,16.5);assert.equal(q.sample.y,-5.04);assert(!q.robot.grip)}
 }
 assert.equal(route(completion).fill,1)
-console.log('D01 freight: pressure, clearance, handoff, route and fill OK')
+console.log('LC-01 freight: pressure, clearance, handoff, route and fill OK')

@@ -637,7 +637,7 @@ body.folded #hangarView{visibility:hidden}
 #hangarView :is(small,b),#returnSlots small{color:#8ae2ec;font-size:11px;letter-spacing:1.2px}
 .hHeading,.hLine,.hKey{display:flex;align-items:center;justify-content:space-between}
 .hHeading{margin-bottom:5px;font-size:17px}
-#hangarView #hClose,#returnSlots #hReturnClose{font-size:21px;color:var(--ice);border:0;background:none;width:27px;height:28px;padding:0}
+#hangarView #hCollapse,#returnSlots #hReturnClose{font-size:21px;color:var(--ice);border:0;background:none;width:27px;height:28px;padding:0}
 .hLine{font-size:12px;line-height:2.1;color:#c1d5df}
 .hLine strong{font-size:13px;color:#e8f6ff}
 .hDivider{height:1px;background:#91cfde38;margin:13px 0}
@@ -912,7 +912,7 @@ body.folded #hangarView{visibility:hidden}
 <div id="htitle"><small>OLYMPUS-01　 /　 B</small><strong>上置双舷机库</strong><span id="hSubtitle"></span></div>
 <nav id="hmenu"><button id="hToggle">调度台</button><button id="hExit">返回全舰</button></nav>
 <section id="hPanel">
-<div class="hHeading"><strong>泊位调度</strong><button id="hClose" aria-label="收起调度台">×</button></div>
+<div class="hHeading"><strong>泊位调度</strong><button id="hCollapse" aria-label="收起调度台">×</button></div>
 <div class="hLine"><span>EX-01　信使号</span><b id="hCurrent"></b></div>
 <div class="hLine"><span>返航预约</span><b id="hTarget"></b></div>
 <div id="hGrid"></div>

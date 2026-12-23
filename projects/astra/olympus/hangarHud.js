@@ -140,7 +140,7 @@ export function hangarHud({boat,model,frame,camera,orbit,focus,enter,board,wake,
  modal.addEventListener('close',()=>{release();wake()})
  $('abortReturn').onclick=()=>{if(boat.waveOff())wake()}
  $('hToggle').onclick=()=>collapse(!panel.hidden)
- $('hClose').onclick=()=>collapse(true)
+ $('hCollapse').onclick=()=>collapse(true)
  $('hExit').onclick=()=>frame('all')
  for(const key of $('hCams').children)key.onclick=()=>see(key.dataset.hshot)
  $('hReserve').onclick=()=>{if(desk.request(b,f.phase))tell('已保留 '+b.id+'。到达后自动接廊并复压。')}
@@ -162,7 +162,7 @@ export function hangarHud({boat,model,frame,camera,orbit,focus,enter,board,wake,
  $('hBoard').onclick=()=>{frame('all');board()}
  window.addEventListener('keydown',e=>{
   if(!active||modal.open||document.body.classList.contains('folded'))return
-  if(e.key==='Escape'){e.preventDefault();frame('all')}
+  if(e.key==='Escape'){e.preventDefault();if(!panel.hidden)collapse(true);else frame('all')}
  })
  const mutation=new MutationObserver(()=>{if(active)place()})
  mutation.observe(document.body,{attributes:true,attributeFilter:['class']})

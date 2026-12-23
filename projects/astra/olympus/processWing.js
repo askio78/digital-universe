@@ -57,7 +57,7 @@ export function processWing(base,box,sign){
  }
  b(steel,-11.5,-5.73,26.36,3,.24,1.92)
  sign(base,'←    Q01  /  检疫巡检',-11.5,-3.97,27.25,2.64)
- sign(base,'返回候船区    ↑',-11.5,-.24,16.42,2.62,0)
+ sign(base,'返回调度厅    ↑',-11.5,-.24,16.42,2.62,0)
  // Two sealed viewing fronts, separated from the sweep of the transfer arm.
  b(steel,-6.3,-5.735,20.73,7.4,.25,13.22)
  b(ink,-6.3,-2.025,20.73,7.4,.16,13.22)
@@ -109,7 +109,7 @@ export function processWing(base,box,sign){
   b(grey,-2.75,-3.8,18+i*1.72,.23,3.55,.22)
  }
  sign(base,'↑    来料臂    /    C01',-8.4,-3.77,8.27,2.35,0)
- sign(base,'上层候船区    /    由右侧楼梯返回',-6.3,-3.9,27.24,5.2)
+ sign(base,'上层调度厅    /    由右侧楼梯返回',-6.3,-3.9,27.24,5.2)
  sign(base,'Q01   /   密封观察廊',-4.84,-2.56,14.29,3.38,0)
  // The production machines themselves belong to the shared cargo cell.
  b(steel,-4.1,-6.24,10.16,12.1,.36,9.88)

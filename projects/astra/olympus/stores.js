@@ -60,7 +60,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
  const empty=[]
  const live={
   refresh(){if(panel.open)render()},
-  rows:()=>s.r02||empty,state:s,write,unchanged,saved:log.available,
+  rows:()=>s.r02||empty,state:s,write,unchanged,saved:log.available,saving:log.busy,
   commit(row){
    if(!berthed()||!systems.slots.includes('TK-01'))throw Error('低温仓离线')
    unchanged()
@@ -142,7 +142,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
    b.innerHTML=label+'<span>'+(blocked[id]||qty)+'</span>'
   }
   $('balance').textContent='累计采集 '+s.total+' kg　 /　现存 '+(s.total-s.loss)+' kg　 /　累计损耗 '+s.loss+' kg'
-  $('logbook').textContent=message||(!s.total?'前往 D01，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
+  $('logbook').textContent=message||(!s.total?'前往上置机库，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
   $('persist').textContent=log.message()||'库存自动保存于本浏览器'
   $('supplyVisitJ').disabled=reserved||!berthed()
   $('restoreWater').disabled=reserved||!berthed()||live.processing

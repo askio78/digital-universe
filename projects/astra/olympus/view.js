@@ -399,7 +399,7 @@ $('flightLift').onclick=()=>{if(climb.ride(person.y?0:levels[0])){release();wake
 $('levelSwitch').onclick=()=>{if(climb.ride(otherLevel())){release();wake()}}
 function dockEntry(){
  if(!inside)$('enter').click()
- if(inPassage()||skyLift.moving||car.moving||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||portOps.inside()||seated||monitor.duty()){
+ if(inPassage()||skyLift.moving||car.moving||climb.inside()||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||portOps.inside()||seated||monitor.duty()){
   say('请在主轴通道、信使号停泊后进入');return
  }
  release();rail.delivery.lineView='';rail.delivery.follow=false
@@ -884,7 +884,7 @@ function updateDock(cam){
   return
  }
  $('deckName').textContent=s.berth.id+'　/　'+hangarLabel(s.berth.d)+'机库　·　'+(s.berth.tier?'上层':'下层')
- $('readout').textContent=piloting?'EX-01  信使　·　'+s.phase:z<14?'候船区入口':z<22?'候船区':z<40?'登艇廊':z<43.5?'装备舱':z<46.7?'乘员舱':'信使号驾驶舱'
+ $('readout').textContent=piloting?'EX-01  信使　·　'+s.phase:z<14?'机库入口':z<22?'候船厅':z<40?'登艇廊':z<43.5?'装备舱':z<46.7?'乘员舱':'信使号驾驶舱'
  $('info').textContent=z<45.2?'沿橙线直行至驾驶位 · Shift 加速':'按 E 入座 · 转身可步行返回'
  $('board').textContent=free?'辅助回坞 R':seated?'申请离舰 E':door?(s.open?'关闭双门 E':'开启双门 E'):row>=0?seats[row].name+' E':''
  $('lap').textContent=s.phase==='绕舰巡航'?'停止巡航':'绕舰巡航'
@@ -1209,14 +1209,14 @@ function walk(dt){
  }else if(aboardWay()&&z< -16.5&&x>321&&x<343){
   $('info').textContent='339.5 米处转向外窗进入 M02 · 313 米返回主轴'
  }
- const liftHere=inDock()&&car.inside(person.x-DOCK,person.z)
+ const liftHere=inDock()&&!climb.inside()&&car.inside(person.x-DOCK,person.z)
  $('deckLift').hidden=!liftHere
  $('deckLift').textContent=car.moving?'运行中':car.lower?'升至观景廊 R':'下至货运层 R'
  if(!onHangar(person)&&(liftHere||car.lower||inDock()&&person.x>=326)){
   scene.fog.density=.009
   $('stow').hidden=true
   $('deckName').textContent='LC-01　/　'+(liftHere||!car.lower?'货运升降机':person.x>329?'侧翼设备间':'密封货运观察廊')
-  $('readout').textContent=liftHere||!car.lower?'下降深度 '+car.depth.toFixed(2)+' 米':person.x>329?'H01 卷扬机 · H02 重装预留':person.z<21?'TK-01 低温接收':person.z>36?'EX-01 艇腹卸货':'独立货运轨道'
+  $('readout').textContent=liftHere||!car.lower?'下降深度 '+car.depth.toFixed(2)+' 米':person.x>329?'H01 卷扬机 · H02 重装预留':person.z<21?'TK-01 低温接收':person.z>36?'LC-01 转接井':'独立货运轨道'
   $('info').textContent=liftHere?car.moving?'舱门联锁 · 请稍候':'R 乘梯 · 朝舱门走出':!car.lower?'走入升降机按 R':person.x>329?'从侧壁橙线返回货运廊':'沿窗至 TK-01 · 对面为升降机与设备间'
  }else if(wing){
   scene.fog.density=.012
@@ -1228,10 +1228,10 @@ function walk(dt){
    $('info').textContent='隔窗观察 LC-01 · 用水与配送 → 跨舱回运'
   }
  }else if(inDock()&&!car.lower&&person.z>14&&person.z<22){
-  $('info').textContent='面对信使号，向右转入资源处理翼'
+  $('info').textContent='面向货运廊，向右转入处理翼 · J 物资'
  }else if(windowBay){
   scene.fog.density=.006
-  $('readout').textContent='D01　·　泊位观景窗'
+  $('readout').textContent='LC-01　·　转接井观察窗'
   $('info').textContent=person.z>35?'沿橙线返回 · 观景廊尽头右转入梯':'沿青灯至侧窗 · 直行入梯按 R'
   $('stow').hidden=true
  }else if(inDock()&&person.z>=28&&person.z<35.5)$('info').textContent='沿青色灯带进入侧面观景窗'
@@ -1257,13 +1257,15 @@ function walk(dt){
    $('voyage').disabled=!!blocked
    $('voyage').textContent=blocked||(stock.cargo?'卸货并联运':'派出信使号')
    $('shield').textContent=skyLift.closed?'开启防护窗 E':'关闭防护窗 E'
-   $('watchBoat').textContent=skyLift.track?'自由观察 T':'注视信使号 T'
+   $('watchBoat').textContent=skyLift.track?'返回观察台 T':'机库镜头 T'
    $('readout').textContent=(duty?.dock||'泊位锁定')+'　·　艇距 '+range.toFixed(1)+' m'
-   $('info').textContent=skyLift.closed?'防护窗已闭合 · 按 E 开启':'下方为 D01 泊位 · T 注视 · 拖动恢复自由视角'
+   $('info').textContent=skyLift.closed?'防护窗已闭合 · 按 E 开启':'左舷机库在上方 · T 查看信使号接力镜头'
    if(skyLift.track){
-    const a=Math.atan2(pos.z-z,pos.x-x)
-    yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))
-    pitch=Math.atan2(pos.y-cam.position.y,Math.hypot(pos.z-z,pos.x-x))
+    // A relay camera is needed when the keel or a closed gate blocks O1.
+    const docked=Math.hypot(pos.y,pos.z)<102
+    if(docked)cam.position.copy(berth.craft.localToWorld(v(6.86,3.21,11.73)))
+    else cam.position.copy(pos).add(v(-16,11,Math.sign(pos.z||1)*19))
+    $('info').textContent='O1 视频中继 · 拖动或按 T 返回观察台'
     cam.lookAt(pos)
    }
   }
@@ -1356,7 +1358,7 @@ function walk(dt){
 function portEntry(){
  if(!inside)$('enter').click()
  if(portOps.inside())return
- if(inPassage()||skyLift.moving||car.moving||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||seated){
+ if(inPassage()||skyLift.moving||car.moving||climb.inside()||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||seated){
   say('请先回到主轴通道');return
  }
  release();rail.delivery.lineView='';rail.delivery.follow=false

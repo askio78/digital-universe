@@ -1,11 +1,14 @@
 import {cargoView} from "./cargoView.js"
 import * as T from 'three'
 import {robotView} from './robotView.js'
-import {route,completion,arrival} from './freight.js'
+import {handoff,segments} from './hangarCargo.js'
+import {route,arrival} from './freight.js'
 import {DOCK,seats} from './sortie.js'
 const $=id=>document.getElementById(id)
 export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
- const {bay,depot,base,craft}=berth
+ const {bay,depot,base,craft,trunk,hangars}=berth
+ const local=(x,y,z)=>craft.localToWorld(new T.Vector3(x,y,z))
+ const standby=route(0)
  const cam=new T.PerspectiveCamera(52,1,.025,150)
  for(const obj of [depot.root,bay.tube,bay.freight,bay.capsule,...scene.children.filter(o=>o.isLight)])
   obj.traverse(m=>m.layers.enable(6))
@@ -70,7 +73,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('supplyNav').hidden=$('endSupply').hidden=true
   $('voyagePanel').hidden=false
   $('recallFlight').textContent='安全召回'
-  eye.set(DOCK+8,-1,39);aim.set(DOCK,0,46)
+  eye.copy(local(6.93,2.69,-9.8));aim.copy(local(0,-.73,-2.2))
  }
  $('flightSpeed').onclick=()=>{rate=rate===1?2:rate===2?4:1;$('flightSpeed').textContent=rate+'×'}
  $('flightPause').onclick=()=>{pause=!pause;$('flightPause').textContent=pause?'继续':'暂停'}
@@ -82,7 +85,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
  function track(dt){
   const f=sortie.flight
   const n=pause?1:rate
-  const oldZ=craft.position.z
+  const prior=craft.position.clone()
   if(!pause)duty.seconds+=dt*n
   let q
   for(let i=0;i<n;i++)q=sortie.step(pause?0:dt)
@@ -93,21 +96,24 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
    else finishDuty(inventory.cargo?'已召回 · 20 kg 水冰留在艇上':'已召回 · 信使号停泊')
    return
   }
-  berth.update(f)
-  eye.z+=craft.position.z-oldZ;aim.z+=craft.position.z-oldZ
+  berth.update(f,boat.desk)
+  const drift=craft.position.clone().sub(prior)
+  eye.add(drift);aim.add(drift)
   const state=bay.update(q.time,!!inventory.cargo)
   bay.cover.visible=!(q.time>17.5)
   duty.returning=!q.recall&&['返航','进坞','锁定','接廊'].includes(f.phase)
-  duty.dock=f.locked?'泊位锁定':f.phase
-  duty.stage='信使号 · '+(q.time?state.stage:q.phase)
+  duty.dock=f.locked?f.berth.id+' 锁定':f.phase
+  duty.stage='信使号 '+f.berth.id+' · '+(q.time?state.stage:q.phase)
   duty.progress=Math.min(.32,duty.seconds/254)
   duty.paused=pause;duty.speed=rate
-  const local=(x,y,z)=>craft.localToWorld(new T.Vector3(x,y,z))
   let target=craft.position.clone(),camera=target.clone().add(new T.Vector3(15,7,-21))
-  const docked=f.r<65
-  if(docked)camera=target.clone().add(new T.Vector3(7,-1.4,-7))
+  const docked=f.r<99
+  if(docked){
+   camera=local(6.91,2.69,-9.8)
+   target=local(0,-.73,-2.2)
+  }
   if(f.returned&&f.locked){
-   camera.set(DOCK+6.62,-3.27,42.21);target.set(DOCK+1.92,-3.45,41.04)
+   camera=local(6.62,-3.27,-3.79);target=local(1.92,-3.45,-4.96)
   }
   if(q.phase==='扫描'){
    camera.set(338,11,465);target.set(316,1,501)
@@ -128,7 +134,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('cargoLabel').textContent='S01　/　信使号 · 自动实采'
   $('supplyTitle').textContent=q.time?state.stage:q.phase
   $('supplyNote').textContent='I–01　·　艇载 '+inventory.cargo+' kg　/　目标 R02 总仓'
-  $('voyageState').textContent=q.recall?'安全返航':q.time?'无人机作业':f.locked?'船坞联锁':'远程跟踪'
+  $('voyageState').textContent=q.recall?'安全返航':q.time?'无人机作业':f.locked?'机库联锁':'远程跟踪'
   const fog=scene.fog;scene.fog=null
   try{renderer.render(scene,cam)}finally{scene.fog=fog}
  }
@@ -159,7 +165,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   for(const [j,b] of [...$('supplyNav').children].entries())b.classList.toggle('on',i===j)
   berth.update(duty?boat.s:{...boat.s,storage:1})
   bay.update(0,!!inventory.cargo)
-  depot.move(route(0));depot.stock(inventory.ice)
+  trunk.move();depot.move(route(0));depot.stock(inventory.ice)
  }
  pages.forEach((name,i)=>{
   const b=document.createElement('button')
@@ -171,7 +177,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   tracking=!!duty&&!!finish
   if(!duty)release()
   inventory=s;commit=finish
-  previous=[base.visible,craft.visible];base.visible=craft.visible=true
+  previous=[base.visible,craft.visible,hangars.world.visible];base.visible=craft.visible=hangars.world.visible=true
   document.body.classList.toggle('surface',!walking())
   $('cargoView').hidden=walking()
   $('supplyNav').hidden=$('endSupply').hidden=!!commit
@@ -186,8 +192,8 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   cell.reset(false)
   kits.reset();mode='';bay.cover.visible=true
   berth.update(boat.s);bay.update(0,!!inventory.cargo)
-  depot.move(route(0));depot.stock(inventory.ice)
-  ;[base.visible,craft.visible]=previous
+  trunk.move();depot.move(route(0));depot.stock(inventory.ice)
+  ;[base.visible,craft.visible,hangars.world.visible]=previous
   document.body.classList.remove('surface')
   $('cargoView').hidden=true;if(!duty)release();wake()
  }
@@ -199,8 +205,13 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   const i=pages.indexOf(mode)
   let title=mode,info=''
   function view(x,y,z,a,b,c){
-   cam.position.set(DOCK+x,y,z)
-   cam.lookAt(DOCK+a,b,c)
+   if(i<=2||i===4&&t<9.3){
+    cam.position.copy(local(x,y,z-46))
+    cam.lookAt(local(a,b,c-46))
+   }else{
+    cam.position.set(DOCK+x,y,z)
+    cam.lookAt(DOCK+a,b,c)
+   }
   }
   cam.aspect=innerWidth/innerHeight;cam.fov=cam.aspect<1?84:i<=1?70:i===2?40:i===5?48:52
   cam.up.set(0,1,0);cam.far=i===6?Math.max(480,350*innerHeight/innerWidth):150
@@ -218,34 +229,43 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
    info='I–03 照明　 /　I–01 采样　 /　I–02 测绘　·　共用非增压机库'
   }else if(i===3){
    view(5.1,-3.21,20,-.9,-4.23,18)
-   info='候船区下层　 /　水冰 '+inventory.ice+' kg　 /　100 kg　·　每格 10 kg'
+   info='LC-01 货运层　 /　水冰 '+inventory.ice+' kg　 /　100 kg　·　每格 10 kg'
   }else if(i===5){
    [title,info]=robot.draw(cam,dt)
   }else if(i===6){
    [title,info]=cell.draw(cam,dt)
   }else{
-   const q=route(t)
-   title=(commit?'实际卸货':'演示 · 不计入库存')+'　/　'+q.stage
-   info='S01　→　LC-01 货运层　→　低温仓　·　气闸 '+Math.round(q.pressure)+' kPa'
-   if(t>=arrival)info='MYR–01　·　20 kg　/　'+(t<24.35?'货运车 → 接收座':t<27.5?'低温仓接收中':'接收完毕 · 确认归位')
+   const berthId=boat.s.berth
+   const move=handoff(berthId,t),q=move.freight,clock=move.time
+   title=(commit?'实际卸货':'演示 · 不计入库存')+'　/　'+move.stage
+   info=berthId.id+'　→　LC-01　→　TK-01　·　气闸 '+Math.round(q.pressure)+' kPa'
+   if(clock>=arrival)info='W01　·　20 kg　/　'+(clock<24.35?'货运车 → 接收座':clock<27.5?'低温仓接收中':'接收完毕 · 确认归位')
    bay.inner.position.z=-4.96+.62*q.inner
    bay.outer.position.z=-4.96+.62*q.outer
    bay.freight.position.z=-4.96+.61*q.hatch
-   bay.capsule.position.set(q.sample.x,q.sample.y,q.sample.z-46)
-   depot.move(q)
+   bay.capsule.position.copy(craft.worldToLocal(new T.Vector3(...move.at)))
+   trunk.move(move,berthId)
+   depot.move(t<9.3?standby:q)
    depot.stock((commit?inventory.ice:0)+20*q.fill)
    if(t<9.3)view(6.62,-3.27,42.21,1.92,-3.45,41.04)
-   else if(t<15.6)view(q.x+2.51,-3.42,q.z+2.25,q.x,-4.97,q.z-.71)
-   else if(t<16)view(2.2,-3.43,19.6,.12,-5.04,17)
-   else if(t<25)view(.87,-4.52,q.robot.z+1.58,.345,-5.18,q.robot.z)
+   else if(move.transport){
+    const [x,y,z]=move.at
+    cam.position.set(x+1.07,y+1.32,z+1.36)
+    cam.lookAt(x,y,z)
+    info=berthId.id+'  →  LC-01　/　密封转运　·　标高 '+y.toFixed(1)+' m'
+   }
+   else if(clock<15.6)view(q.x+2.51,-3.42,q.z+2.25,q.x,-4.97,q.z-.71)
+   else if(clock<16)view(2.2,-3.43,19.6,.12,-5.04,17)
+   else if(clock<25)view(.87,-4.52,q.robot.z+1.58,.345,-5.18,q.robot.z)
    else view(4.15,-2.97,19.6,-.82,-4.27,17)
-   if(tracking){
-    const blend=1-Math.exp(-dt*5)
+   if(tracking&&!move.transport){
+    const blend=1-Math.exp(-dt*7)
     eye.lerp(cam.position,blend)
     aim.lerp(new T.Vector3(0,0,-3).applyQuaternion(cam.quaternion).add(cam.position),blend)
     cam.position.copy(eye);cam.lookAt(aim)
    }
-   if(t>=completion){
+   if(tracking&&move.transport){eye.copy(cam.position);aim.set(...move.at)}
+   if(t>=move.duration){
     if(commit){const finish=commit;commit=null;close();finish(tracking?rate:2);return}
     tab(3)
    }
@@ -261,7 +281,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
     $('visitReceipt').hidden=true
     if(s.warning){close();finishDuty(s.warning);return}
    }else{
-    duty.dock='停泊';duty.stage=title;duty.progress=.32+.12*t/completion;duty.speed=rate
+    duty.dock='停泊';duty.stage=title;duty.progress=.32+.12*t/segments(boat.s.berth).duration;duty.speed=rate
    }
    if(walking())return
   }

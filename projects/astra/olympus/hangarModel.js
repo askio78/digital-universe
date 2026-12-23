@@ -103,7 +103,7 @@ function bayFrame(p,b){
   p.box(ice,x+k*1.78,y,46.78*d,.12,3.83,.14)
   p.box(slate,x+k*7.74,y,46.51*d,1.08,11.25,1.17)
  }
- p.box(ink,x,y-3.86,46.28*d,4.8,3.84,.64)
+ p.box(ink,x,y-3.15,46.28*d,4.8,2.42,.64)
  p.box(ink,x,y+3.86,46.28*d,4.8,3.84,.64)
  for(const i of [-1,1])p.box(black,x,y+5.98*i,73.14*d,16.2,.67,1.3)
  for(const j of [-1,1])p.box(steel,x,y+5.83*j,73.76*d,16.1,.4,.56)

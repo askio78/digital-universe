@@ -113,13 +113,14 @@ export function lookout(root,b,sign,glass){
   }
  }
  // A sealed, load-bearing viewing floor and an exterior sliding shield.
- b(dark,313,16.91,55,12,.24,6)
+ b(glass,313,16.91,55,12,.14,6)
+ for(const u of [310,316])b(steel,u,16.89,55,.17,.2,6.1)
  b(steel,314.97,15,52,8.06,3.7,.2)
  b(steel,307.53,15,52,1.06,3.7,.2)
  b(dark,x,16.47,52,3.1,.59,.28)
  sign('O1   /   坞顶观察台',x,16.47,51.84,2.86,Math.PI)
  sign('L02   /   升降机',x,16.47,52.16,2.75)
- sign('O1    /    D01 起降航道',315,15.48,52.12,4.12)
+ sign('O1    /    机库监视站',315,15.48,52.12,4.12)
  b(glass,313,13.21,55,11.93,.16,6)
  b(glass,313,15,57.97,12,3.66,.07)
  for(const k of [-1,1]){

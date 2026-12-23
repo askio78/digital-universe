@@ -1,56 +1,8 @@
 import * as T from 'three'
 
-export function yard(base,box,sign,add,shellRoot){
+export function yard(base,box,sign,add){
  const dark=0x172532,steel=0x526475,white=0xcbd1cc,amber=0xf27532,ice=0x89ebff
- let owner=shellRoot
- const b=(...args)=>box(owner,...args)
- // Hollow chamfered sections. Keep the launch bore and the longitudinal keel clear.
- function shell(color,...sections){
-  const vertices=[]
-  let last
-  for(const [z,x,h,c] of sections){
-   const loop=[[x-c,h],[-x+c,h],[-x,h-c],[-x,c-h],[c-x,-h],[x-c,-h],[x,c-h],[x,h-c]].map(([u,v])=>[u,v,z])
-   if(last)for(let i=0;i<8;i++){
-    const j=(i+1)%8
-    // Keep both shoulders of the upper shell around the sealed skylight.
-    if(i===0&&Math.min(z,last[0][2])>=34){
-     for(const a of [0,1]){
-      const left=[a?-7:7,...last[a].slice(1)],right=[a?-7:7,...loop[a].slice(1)]
-      vertices.push(...last[a],...left,...loop[a],...loop[a],...left,...right)
-     }
-     continue
-    }
-    vertices.push(...last[i],...last[j],...loop[i],...loop[i],...last[j],...loop[j])
-   }
-   last=loop
-  }
-  const geo=new T.BufferGeometry()
-  geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
-  geo.computeVertexNormals();add(shellRoot,color,geo,0,0,0)
- }
- shell(steel,[8,9,6.6,2],[20,17,8,3],[29,23,9.4,3],[38,23,9.4,3],[51,23,9.4,3],[57,13,8,2])
- shell(white,[15,14,7.6,2.4],[27,22,9.3,3],[30,23.4,9.7,3])
- for(const [a,z] of [[30.6,37.5],[40,50.6]]){
-  shell(white,[a,23,9.4,3],[a+.5,23.6,10,3],[z-.5,23.6,10,3],[z,23,9.4,3])
- }
- shell(dark,[51,23,9.4,3],[52,22,9.3,3],[57.5,13,8,2],[59,13,8,2],[59,9,5.8,1],[57,9,5.8,1])
- shell(white,[56,15.6,8.6,2.3],[58.8,14,8.6,2.3],[60,12.8,7.9,2],[60,10.4,6.2,1.35])
- shell(steel,[60,10.4,6.2,1.35],[59,9,5.8,1])
- shell(ice,[59.4,9.61,6.01,1.15],[59.5,9.75,6.05,1.18])
- for(const k of [-1,1]){
-  b(dark,14*k,10,37,5,.24,24)
-  b(steel,14*k,10.25,37,4.4,.42,22)
-  b(amber,14*k,10.49,46,4.4,.08,2)
-  for(let z=29;z<41;z+=1.2)b(dark,k*14,10.49,z,3.4,.14,.72)
-  b(dark,23.55*k,0,40,.4,4.1,20)
-  b(ice,23.8*k,1.45,40,.1,.16,18)
-  b(amber,23.82*k,-.55,47,.12,1.65,3)
-  b(amber,11.6*k,0,60.02,2.2,5,.09)
-  b(ice,11.6*k,4,60.08,.28,1.25,.1)
-  for(let i=0;i<3;i++)b(ice,k*(16+i*1.8),0,56.1-i*1.1,.25,5,.27)
- }
- sign(shellRoot,'D01',8,7.02,60.08,1.55,0)
- owner=base
+ const b=(...args)=>box(base,...args)
  // Protected walkway. The common deck ends at the TK-01 interface.
  b(steel,5,-5.78,28.1,10,.34,27.8)
  b(dark,6.57,-2.05,28.1,6.84,.21,27.8)
@@ -77,7 +29,7 @@ export function yard(base,box,sign,add,shellRoot){
   }
  }
  sign(base,'TK-01    /    低温接收',6.6,-3.82,14.38,4,0)
- sign(base,'EX-01    /    艇腹卸货',6.6,-3.82,41.85,4)
+ sign(base,'LC-01    /    转接井',6.6,-3.82,41.85,4)
  sign(base,'货运升降机   /   LC-01',9.84,1.38,32.5,2.85,-Math.PI/2)
  sign(base,'返回观景廊   /   LC-01',9.84,-2.61,32.5,2.85,-Math.PI/2)
  // Elevator, two landing shutters and a travelling cabin.
