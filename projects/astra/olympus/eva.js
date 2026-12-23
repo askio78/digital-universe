@@ -32,7 +32,7 @@ export function clearance(x,harbour=0){
  if(Math.abs(x-316)<=64)return Math.max(70,harbour)
  return 70
 }
-export function airlock(p,portRadius=()=>0){
+export function airlock(p,portRadius=()=>0,blocked=()=>false){
  const chambers={1:chamber(),'-1':chamber()}
  const s={height:0,auto:false,flight:false,side:1,target:1,leg:'',blocked:false,site:0,tour:false}
  for(const key of ['inner','outer','pressure','mode'])Object.defineProperty(s,key,{get:()=>chambers[s.side][key]})
@@ -40,12 +40,16 @@ export function airlock(p,portRadius=()=>0){
  const near=()=>s.flight||(!p.y&&!p.target&&Math.abs(p.x-PORT)<3)
  const outside=()=>s.flight
  const moving=()=>s.auto||v.some(Math.abs)||Object.values(chambers).some(c=>!['ready','entry','vacuum'].includes(c.mode))
+ // Keep ignition inhibited throughout depressurization and repressurization,
+ // even when the exterior camera or another vestibule is selected.
+ const exposed=()=>s.flight||s.auto||Object.values(chambers).some(c=>
+  c.outer>0||c.pressure<101||!['ready','entry','admit','shut'].includes(c.mode))
  function action(){
   if(!near()||s.auto||s.flight)return
   const c=chambers[s.side],z=p.z*s.side
   if(z>=INNER-3&&z<INNER-.5&&c.mode==='ready')c.mode='admit'
   else if(z>INNER+.5&&z<OUTER-.5){
-   if(c.mode==='entry')c.mode='sealIn'
+   if(c.mode==='entry'&&!blocked())c.mode='sealIn'
    else if(c.mode==='vacuum')c.mode='sealOut'
   }
  }
@@ -148,5 +152,5 @@ export function airlock(p,portRadius=()=>0){
    }else{p.z=z;s.height=h}
   }
  }
- return {s,chambers,near,outside,action,moving,cycle,walk,fly,select,stop}
+ return {s,chambers,near,outside,exposed,action,moving,cycle,walk,fly,select,stop}
 }

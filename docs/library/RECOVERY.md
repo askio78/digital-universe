@@ -32,7 +32,7 @@ for testfile in projects/astra/olympus/*.test.js; do node "$testfile"; done
 set -e
 zipfile="../Olympus-$(git rev-parse --short HEAD).zip"
 test ! -e "$zipfile"
-git archive -o "$zipfile" HEAD projects/astra assets/astra assets/olympus docs/olympus docs/library LICENSE LICENSE-ASSETS.md README.md projects/youlin/licenses
+git archive -o "$zipfile" HEAD projects/astra assets/astra assets/olympus docs/olympus docs/library LICENSE LICENSE-ASSETS.md README.md HANDOFF.md projects/youlin/licenses
 unzip -tq "$zipfile"
 sha256sum "$zipfile"
 ```

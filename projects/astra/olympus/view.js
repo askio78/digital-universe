@@ -231,7 +231,7 @@ const localX=()=>person.x-rail.hub+rail.shift
 const onDeck=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
 let circuit=null
 const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
-const lock=airlock(person,portOps.safeRadius),air=lock.s
+const lock=airlock(person,portOps.safeRadius,()=>hot()||!!monitor.duty()||boat.pilot()),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
 for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19])m.layers.enable(layer)
@@ -286,8 +286,9 @@ $('exportFit').onclick=()=>{
 const inService=()=>!lock.outside()&&eng.occupied(person)>=0
 const inDriveHall=()=>!lock.outside()&&inTunnel(person)
 const hot=()=>engineState.phase!=='待机'
+const ignitionBlocked=()=>!!portOps.sim.queue.length||!!monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
 $('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
-$('ignite').onclick=()=>{motor.toggle(!!portOps.sim.queue.length||!!monitor.duty()||inDriveHall()||lock.outside()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电')));if(engineState.phase==='预热')checked=0;wake()}
+$('ignite').onclick=()=>{motor.toggle(ignitionBlocked());if(engineState.phase==='预热')checked=0;wake()}
 $('tunnel').onclick=()=>{
  if(inDriveHall())yaw=Math.PI
  else yaw=Math.atan2(8-person.z,526.66-person.x)
@@ -300,7 +301,7 @@ function enginePanel(){
  const show=inside?(onBridge(person)||powerRoom):mode==='aft'&&stage>=3
  if(panel.hidden===show)panel.hidden=!show
  if(!show)return
- const blocked=!!portOps.sim.queue.length||!!monitor.duty()||inDriveHall()||lock.outside()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
+ const blocked=ignitionBlocked()
  const key=[s.phase,s.target,Math.round(s.output),Math.round(s.heat*100),blocked,systems.loop].join('/')
  if(key===panelKey)return
  panelKey=key
@@ -740,9 +741,10 @@ function updatePort(){
  const admit=z>=INNER-3&&z<INNER-.5&&air.mode==='ready'
  const outbound=d*Math.sin(yaw)>0
  const vacuumHint=outbound?'外门已开 · 向前出舱，按 E 复压回舰':'按 E 关闭外门并复压，或继续舱外活动'
- const entryHint=outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
+ const entryHint=hot()?'主机热态 · 禁止泄压，请沿内门返回':monitor.duty()||boat.pilot()?'信使号作业中 · 暂停出舱':outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
  const canCycle=!out&&!air.auto&&inLock&&['entry','vacuum'].includes(air.mode)
  $('cycle').hidden=!near||out||!(admit||canCycle)
+ $('cycle').disabled=canCycle&&air.mode==='entry'&&(hot()||!!monitor.duty()||boat.pilot())
  $('cycle').textContent=admit?'开启内门 E':air.mode==='entry'?'泄压出舱 E':'复压回舰 E'
  for(const id of ['look','home','up','down'])$(id).hidden=!out
  $('tour').hidden=!out||(air.auto&&!air.tour)
@@ -1420,6 +1422,17 @@ function animate(now){
   if(!inside||monitor.active()&&!monitor.walking())crewHall.syncShop(way.doors,repair.pose)
   if(!repair.active)wake()
  }
+ // Advance ship systems once per simulation frame, independently of the camera.
+ if(!document.hidden){
+  motor.tick(dt)
+  plumes(dt,engineState,inside||stage>=3)
+  enginePanel()
+  if(inside||stage>=2){
+   advanceRings(rings,dt,drive[0],drive[1])
+   if(!inside&&rail.moving)tram.step(dt,0,0,true,ringAngle())
+   else if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
+  }
+ }
  if(monitor.walking()&&!document.hidden){
   monitor.draw(dt)
   const link=monitor.link()
@@ -1430,24 +1443,10 @@ function animate(now){
   }
   rail.receiving=job
  }else if(monitor.active()){
-  if(!document.hidden){
-   advanceRings(rings,dt,drive[0],drive[1])
-   if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
-   monitor.draw(dt)
-  }
+  if(!document.hidden)monitor.draw(dt)
   return
  }
  if(landing.alive()){if(!document.hidden)landing.draw(dt);return}
- if(!document.hidden&&(inside||stage>=2)){
-  advanceRings(rings,dt,drive[0],drive[1])
-  if(!inside&&rail.moving)tram.step(dt,0,0,true,ringAngle())
-  else if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
- }
- if(!document.hidden){
-  motor.tick(dt)
-  plumes(dt,engineState,inside||stage>=3)
-  enginePanel()
- }
  if(inside)ringStatus()
  if(!document.hidden){
   skyLift.cover+=clamp(Number(skyLift.closed)-skyLift.cover,-dt*.65,dt*.65)

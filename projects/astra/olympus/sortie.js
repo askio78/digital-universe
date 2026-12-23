@@ -32,6 +32,8 @@ export function sortie(p,portRadius=()=>0){
  function walk(dx,dz,reserved=false){
   if(pilot()||car.moving)return
   const valid=(x,z)=>{
+   // The axial corridor spans the approach to the lower processing wing.
+   if(!wing.down&&!car.lower&&Math.abs(z)<=1.2)return true
    if(car.lower||x>DOCK+9.55)return car.canWalk(x-DOCK,z)
    if(x<DOCK-3.35||wing.down)return wing.walkable(x-DOCK,z)
    const a=Math.abs(x-DOCK)

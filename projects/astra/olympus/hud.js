@@ -8,7 +8,7 @@ export function angle(rad){
 export function scanReport(q){
  return q.phase+'　'+q.count+' / 3　·　'+(q.progress>=1?'已归位':q.progress?'剩余约 '+Math.ceil(duration*(1-q.progress))+' 秒':'预计 '+duration+' 秒')
 }
-export function hud({repair,engine,drive,rings,mission,flight,assembled,release}){
+export function hud({repair,engine,drive,rings,mission,flight,assembled}){
  const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
  let pane='',last=0
  const updateWork=workHud()
@@ -42,7 +42,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled,release}
   if(pane&&!e.target.closest('#drawer,[data-pane]'))show()
  },true)
  function fold(){
-  show();release()
+  show()
   const off=body.classList.toggle('folded')
   $('fold').innerHTML=(off?'展开':'收起')+' <kbd>F2</kbd>'
   $('fold').title=(off?'展开':'收起')+'界面 F2'

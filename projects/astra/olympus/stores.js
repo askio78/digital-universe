@@ -8,22 +8,33 @@ import {recoveryFlight} from './voyage.js'
 import {deposit,initial,operations,process,encode,decode,expedition} from './water.js'
 import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
+import {journal,stockKey} from './inventoryJournal.js'
 const $=id=>document.getElementById(id)
-const key='olympus.water.v1'
 export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
  const field=iceField(scene),panel=$('stores')
- let saved=true
- try{const raw=localStorage.getItem(key);if(raw)Object.assign(s,decode(raw))}catch{saved=false}
+ const log=journal(raw=>Object.assign(s,decode(raw)),message=>{
+  $('persist').textContent=message
+  $('inventory').title=message
+  $('inventory').classList.add('stockWarning')
+  cargo();wake()
+ })
+ globalThis.addEventListener?.('beforeunload',e=>{
+  if(log.busy()){e.preventDefault();e.returnValue=true}
+ })
+ globalThis.addEventListener?.('storage',e=>{
+  if(e.key===null||e.key===stockKey){
+   log.check()
+   if(panel.open)render()
+  }
+ })
  function write(){
-  if(saved)try{localStorage.setItem(key,encode(s))}catch{saved=false}
+  const ok=log.write(encode(s))
   if(panel.open)render()
-  return saved
+  return ok
  }
  function unchanged(){
-  if(!saved)return
-  const raw=localStorage.getItem(key)
-  if(raw&&encode(decode(raw))!==encode(s))throw Error('库存已变更，请刷新')
+  if(!log.check()&&log.conflict())throw Error(log.message())
  }
  function save(){
   write();cargo()
@@ -31,7 +42,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
  function cargo(){
   berth.depot.stock(s.ice)
   berth.bay.update(0,!!s.cargo)
-  $('inventory').textContent=s.cargo?'样品 20 kg · 物资 J':'物资 J'
+  $('inventory').textContent=!log.available()?'库存待导出 J':s.cargo?'样品 20 kg · 物资 J':'物资 J'
  }
  cargo()
  const berthed=()=>f.locked&&f.power==='断电'&&['停泊','就座'].includes(f.phase)
@@ -49,14 +60,15 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
  const empty=[]
  const live={
   refresh(){if(panel.open)render()},
-  rows:()=>s.r02||empty,state:s,write,unchanged,saved:()=>saved,
+  rows:()=>s.r02||empty,state:s,write,unchanged,saved:log.available,
   commit(row){
    if(!berthed()||!systems.slots.includes('TK-01'))throw Error('低温仓离线')
    unchanged()
-   deposit(s,row);save();return saved
+   deposit(s,row);save();return log.available()
   }
  }
  function fly(){
+  try{unchanged()}catch{open();return}
   if(live.demo||live.returning||live.busy||s.order||monitor.active()||!berthed()||f.phase!=='停泊'||!systems.slots.includes('TK-01')||waterFull(live.rows())||s.ice>80){
    open();return
   }
@@ -96,12 +108,14 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   })
  }
  function through(){
+  try{unchanged()}catch{open();return}
   if(live.returning||live.busy||live.demo||s.order||!berthed()||!systems.slots.includes('TK-01')||waterFull(live.rows()))return
   if(s.cargo&&!operations(s,systems.slots,true).unload)unload(true)
   else if(s.ice>=16){startJob();launch()}
  }
  function render(message=''){
-  const reserved=monitor.duty()||live.demo||live.returning||live.busy||s.order,slots=systems.slots,blocked=operations(s,slots,berthed())
+  const stale=log.conflict()
+  const reserved=stale||monitor.duty()||live.demo||live.returning||live.busy||s.order,slots=systems.slots,blocked=operations(s,slots,berthed())
   const n=live.rows().length,unloading=s.cargo&&!blocked.unload
   $('through').disabled=reserved||!berthed()||!slots.includes('TK-01')||(!unloading&&s.ice<16)||waterFull(live.rows())
   $('through').textContent=waterFull(live.rows())?'总仓净水位已满':!berthed()?'联运需回坞断电':!slots.includes('TK-01')?'联运需 TK-01':unloading?'卸货并联运 16 kg 至总仓':s.ice>=16?'低温仓 → 总仓 · 16 kg':'联运需 16 kg 水冰'
@@ -127,12 +141,13 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   }
   $('balance').textContent='累计采集 '+s.total+' kg　 /　现存 '+(s.total-s.loss)+' kg　 /　累计损耗 '+s.loss+' kg'
   $('logbook').textContent=message||(!s.total?'前往 D01，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
-  $('persist').textContent=saved?'库存自动保存于本浏览器':'本地存储不可用，请导出库存'
+  $('persist').textContent=log.message()||'库存自动保存于本浏览器'
   $('supplyVisitJ').disabled=reserved||!berthed()
   $('restoreWater').disabled=reserved||!berthed()||live.processing
-  if(reserved)$('logbook').textContent=live.returning?'工蚁回运中 · 每趟签收后更新库存':live.demo?'配送演练中 · 在配送面板返回实采后可操作':live.busy||s.order?'实采配送中 · 接收端核量后结算':'实采联运中 · 库存只读，货架锁定后结算'
+  if(stale)$('logbook').textContent='库存冲突 · 已锁定本页实采写入'
+  else if(reserved)$('logbook').textContent=live.returning?'工蚁回运中 · 每趟签收后更新库存':live.demo?'配送演练中 · 在配送面板返回实采后可操作':live.busy||s.order?'实采配送中 · 接收端核量后结算':'实采联运中 · 库存只读，货架锁定后结算'
  }
- function open(){release();render();panel.showModal()}
+ function open(){release();log.check();render();panel.showModal()}
  $('supplyVisit').onclick=$('supplyVisitJ').onclick=()=>{
   if(live.returning||live.busy||live.demo||s.order){open();return}
   if(!berthed())return
@@ -142,6 +157,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
  $('antVisit').onclick=()=>{if(berthed())monitor.start(s,null,5)}
  $('inventory').onclick=$('resources').onclick=open
  for(const [id,,,message] of steps)$(id).onclick=()=>{
+  try{unchanged()}catch(e){render(e.message);return}
   if(id==='unload'){
    if(operations(s,systems.slots,berthed()).unload)return
    unload(false,message)
@@ -160,7 +176,9 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
    if(file.size>32768)throw Error()
    const next=decode(await file.text())
    if(!berthed()||!panel.open||live.processing||live.returning||live.busy||live.demo||s.order)return
+   try{unchanged()}catch(e){render(e.message);return}
    if(!confirm('用所选存档替换现有库存？当前累计采集 '+s.total+' kg，存档为 '+next.total+' kg。'))return
+   try{unchanged()}catch(e){render(e.message);return}
    delete s.r02;delete s.order;delete s.loops;delete s.recovered;delete s.bLine;Object.assign(s,next);save();render('库存已恢复')
   }catch{render('存档格式或物资总量不正确，原库存已保留。')}
  }
