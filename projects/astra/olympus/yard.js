@@ -1,8 +1,9 @@
 import * as T from 'three'
 
-export function yard(base,box,sign,add){
+export function yard(base,box,sign,add,shellRoot){
  const dark=0x172532,steel=0x526475,white=0xcbd1cc,amber=0xf27532,ice=0x89ebff
- const b=(...args)=>box(base,...args)
+ let owner=shellRoot
+ const b=(...args)=>box(owner,...args)
  // Hollow chamfered sections. Keep the launch bore and the longitudinal keel clear.
  function shell(color,...sections){
   const vertices=[]
@@ -25,7 +26,7 @@ export function yard(base,box,sign,add){
   }
   const geo=new T.BufferGeometry()
   geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
-  geo.computeVertexNormals();add(base,color,geo,0,0,0)
+  geo.computeVertexNormals();add(shellRoot,color,geo,0,0,0)
  }
  shell(steel,[8,9,6.6,2],[20,17,8,3],[29,23,9.4,3],[38,23,9.4,3],[51,23,9.4,3],[57,13,8,2])
  shell(white,[15,14,7.6,2.4],[27,22,9.3,3],[30,23.4,9.7,3])
@@ -48,7 +49,8 @@ export function yard(base,box,sign,add){
   b(ice,11.6*k,4,60.08,.28,1.25,.1)
   for(let i=0;i<3;i++)b(ice,k*(16+i*1.8),0,56.1-i*1.1,.25,5,.27)
  }
- sign(base,'D01',8,7.02,60.08,1.55,0)
+ sign(shellRoot,'D01',8,7.02,60.08,1.55,0)
+ owner=base
  // Protected walkway. The common deck ends at the TK-01 interface.
  b(steel,5,-5.78,28.1,10,.34,27.8)
  b(dark,6.57,-2.05,28.1,6.84,.21,27.8)
@@ -76,11 +78,11 @@ export function yard(base,box,sign,add){
  }
  sign(base,'TK-01    /    低温接收',6.6,-3.82,14.38,4,0)
  sign(base,'EX-01    /    艇腹卸货',6.6,-3.82,41.85,4)
- sign(base,'货运升降机   /   D01',9.84,1.38,32.5,2.85,-Math.PI/2)
- sign(base,'返回观景廊   /   D01',9.84,-2.61,32.5,2.85,-Math.PI/2)
+ sign(base,'货运升降机   /   LC-01',9.84,1.38,32.5,2.85,-Math.PI/2)
+ sign(base,'返回观景廊   /   LC-01',9.84,-2.61,32.5,2.85,-Math.PI/2)
  // Elevator, two landing shutters and a travelling cabin.
  const car=new T.Group(),doors=[]
- base.add(car);car.name='D01 / 货运升降机'
+ base.add(car);car.name='LC-01 / 货运升降机'
  b(dark,13,-1.94,32.5,.23,8,3.1)
  for(const y of [-1.7,-5.61]){
   b(steel,10.03,y-.13,32.5,.34,.26,3)
@@ -98,7 +100,7 @@ export function yard(base,box,sign,add){
   box(car,ice,12.68,-.09,32.5+k*1.2,.13,2.75,.05)
  }
  box(car,steel,12.81,-.1,32.5,.13,3.14,2.8)
- sign(car,'D01   /   乘梯 R',12.72,-.14,32.5,2.16,-Math.PI/2)
+ sign(car,'LC-01   /   乘梯 R',12.72,-.14,32.5,2.16,-Math.PI/2)
  // Starboard wall of the gallery opens into a double-height service hall.
  b(steel,16,-5.78,40,12,.34,20)
  b(steel,17.6,4,40,9,.32,20)

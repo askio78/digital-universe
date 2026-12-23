@@ -35,7 +35,7 @@ export function transfer(t){
 }
 
 export function cargoCell(){
- const root=new T.Group();root.name='D01 / 标准货箱交接单元'
+ const root=new T.Group();root.name='LC-01 / 标准货箱交接单元'
  const white=0xdce0d8,ink=0x101e2b,grey=0x485a6b,metal=0x889aa5,orange=0xfb7626,cyan=0x67e9ff
  const mats=new Map(),geo=new Map()
  function part(g,c,p,key,make){

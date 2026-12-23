@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {engineering,bays,power,thermal} from './engineering.js'
 const e=engineering(),s=e.s
+assert.deepEqual(s.slots,['TK-01','FR-02',null,null])
 for(let i=0;i<4;i++){
  const {x,d}=bays[i],p={x,z:0,y:0}
  const config=s.slots.slice();config[i]=null

@@ -1,4 +1,4 @@
-// Coordinates relative to the D01 centreline. The pressure window is at x=3.2.
+// Coordinates relative to the LC-01 centreline. The pressure window is at x=3.2.
 export const drop=3.91
 export function cargoDeck(){
  const car={depth:0,lower:false,moving:false,time:0,gate:1}

@@ -104,7 +104,7 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
   source=code;refresh();focus('line')
  }
  function note(){
-  $('clearanceNote').textContent=shot==='joint'?'青色圆环为交接轨迹。旋转端每圈经过下方固定锁一次，须等对位后移交。':shot==='end'?'D01 处理翼下方已设 8 × 2.6 × 6 m 密封接收间，四个暂存位。':layers.clearance?'青框为 1.6 m 检修预留宽度。交接锁与穿舱位置仍需校核。':'点标注靠近，拖动旋转，滚轮缩放。实线已建，虚线为拟建走向。'
+  $('clearanceNote').textContent=shot==='joint'?'青色圆环为交接轨迹。旋转端每圈经过下方固定锁一次，须等对位后移交。':shot==='end'?'LC-01 处理翼下方已设 8 × 2.6 × 6 m 密封接收间，四个暂存位。':layers.clearance?'青框为 1.6 m 检修预留宽度。交接锁与穿舱位置仍需校核。':'点标注靠近，拖动旋转，滚轮缩放。实线已建，虚线为拟建走向。'
  }
  function refresh(){
   const primary=option==='B',color=colors[option],all=source==='all'
@@ -117,7 +117,7 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
    const metres=distance(route(option,c)),delta=metres-distance(route(primary?'A':'B',c))
    return '<div class="studyRow">'+c+' '+names[c]+'<span>'+metres.toFixed(1)+' m</span><small>'+(Math.abs(delta)<.05?'等长':(delta>0?'+':'')+delta.toFixed(1)+' m')+'</small></div>'
   }).join('')
-  $('routeInfo').textContent='至 D01 的单程估算 · 末列为相对另一方案的差值。'+(source==='E02'?'环上货箱需等下方交接锁对齐。':'浓液、废滤芯分箱回运。')
+  $('routeInfo').textContent='至 LC-01 的单程估算 · 末列为相对另一方案的差值。'+(source==='E02'?'环上货箱需等下方交接锁对齐。':'浓液、废滤芯分箱回运。')
   note()
   camera.layers.set(12);if(layers.shell)camera.layers.enable(0)
   for(const {id,body,edge,k,planned} of items){
@@ -138,7 +138,7 @@ export function returnPlan({root,rotors,items,camera,orbit,wake,frame}){
    path([link.a,link.b],built?mint:color,link.rotor,built)
   }
   for(const code of sources)pin(code+' '+names[code],cabinets[code],all||source===code?mint:'#85a0ae',()=>select(code),code==='E02',code!=='E02')
-  pin('D01 密封接收间',receiver,mint,()=>focus('end'),false,false)
+  pin('LC-01 密封接收间',receiver,mint,()=>focus('end'),false,false)
   pin('R02 固定交接锁',joint,ice,()=>focus('joint'),false,false)
   pin('K01 物流干线',[379,-5.61,9.65],pink,()=>focus('line'),false,false)
   if(layers.crew)pin('G01 船员外廊',[313,0,-18.5],ice,()=>focus('branch'))

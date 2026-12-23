@@ -210,7 +210,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   }
   if(shot==='plant'||shot==='trial'){
    if(namedPipe(3)&&!live){
-    pin('D01 浓液入口',pilotEnd,amber,'plant',false)
+    pin('LC-01 浓液入口',pilotEnd,amber,'plant',false)
     pin('M02 油水分离',shop,amber,'trial')
     pin('隔离阀',pilotValve,amber,'plant')
    }
@@ -243,7 +243,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
    pin('M01 分析室',lab,ice,'spine')
    if(choice!==3)pin('E02 育苗区',eco,ice,'pump',true,431)
   }
-  if(!live&&(namedPipe(1)||namedPipe(2)||namedPipe(3)))pin('D01 处理翼',pilotEnd,amber,'plant',false)
+  if(!live&&(namedPipe(1)||namedPipe(2)||namedPipe(3)))pin('LC-01 处理翼',pilotEnd,amber,'plant',false)
  }
  function refresh(){
   const hub=shot==='front'?201:shot==='rear'?431:0,joint=hub!==0
@@ -279,7 +279,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   $('pipeMetric').textContent=joint?'R '+radius+' m':choice===3?'试验段 '+trial.length.toFixed(1)+' m':stageNames[stage]
   $('pipeDesc').textContent=joint?'固定环槽与旋转集管同轴，分设净水、再生水、废水和供氧接口。主轴中心保留人员通道。':
    stage==='live'?'W05 供水路径示意。环上支路随 R02 转动，轴心交接以蓝色圆环表示。':
-   choice===3?'M02 → D01 沿 G01 下方布管，两端设隔离阀。仅 B1 箱运已通。可叠加粉色物流线对照。':
+   choice===3?'M02 → LC-01 沿 G01 下方布管，两端设隔离阀。仅 B1 箱运已通。可叠加粉色物流线对照。':
    media[choice]?.[2]||(stage==='plan'?'仅显示拟建管线和预留接口。选择单一介质或切换到试验段查看布置。':'蓝色实线为 W05 供水路径。其余管网按功能分层，优先验证浓液试验段。点选介质可单独查看。')
   $('pipeNote').textContent=visibility.space?'半透明外圈预留 1.3 m 检修宽度，穿舱孔与设备净空仍需复核。':'拖动旋转，滚轮缩放。光点仅示流向，未计算压力与流量。'
   labels();wake()

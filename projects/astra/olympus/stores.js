@@ -125,7 +125,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   const returns=recoveryBook(live.rows(),s)
   $('returnBook').textContent='工蚁已收　浓液 '+returns.liquid+' kg · 滤芯 '+returns.filters+' 枚 · 空罐 '+returns.tanks+' 只（已复用 '+returns.reused+' 只）'
   const line=manifest(s)
-  $('returnBook').textContent+='　/　其中 M02 柜 '+line.free+' kg · B1 在途 '+line.transit+' kg · D01 签收 '+line.received+' kg'
+  $('returnBook').textContent+='　/　其中 M02 柜 '+line.free+' kg · B1 在途 '+line.transit+' kg · LC-01 签收 '+line.received+' kg'
   $('loopBook').textContent='舱内净水 '+sum('clean')+' · 待处理 '+sum('grey')+' · 基质留存 '+sum('held')+' · 舱内待运浓液 '+(sum('residue')-returns.liquid)+' kg　/　累计再生 '+sum('reclaimed')+' kg'
   $('accounts').replaceChildren()
   for(const [id,code,label,cap] of details){

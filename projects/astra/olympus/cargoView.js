@@ -117,7 +117,7 @@ export function cargoView(scene){
   if(arrived())queue.push(sample)
   sample=item;decision='';elapsed=0;time=finish;qc=true;playing=false;detail=false
   zoom=1;yaw=-.83;pitch=.31
-  $('cargoLabel').textContent='D01　/　Q01 检疫与分类试验'
+  $('cargoLabel').textContent='LC-01　/　Q01 检疫与分类试验'
   controls()
  }
  samples.forEach((item,i)=>{
@@ -200,12 +200,12 @@ export function cargoView(scene){
   $('loadView').disabled=!!mode||overview||!!watch
   $('loadView').classList.toggle('on',detail)
   if(qc){
-   $('cargoLabel').textContent=inbound()||shelving()?'R02　/　后环总仓':radial()?'R02　/　货运接驳':hauling()?'K01　/　龙骨物流干线':'D01　/　Q01 检疫与分类试验'
+   $('cargoLabel').textContent=inbound()||shelving()?'R02　/　后环总仓':radial()?'R02　/　货运接驳':hauling()?'K01　/　龙骨物流干线':'LC-01　/　Q01 检疫与分类试验'
    const q=status(),pending=elapsed===review&&!decision
    $('qcDecide').hidden=!pending||!!mode
    $('qcHold').disabled=count()>=slots.length
    $('railMap').hidden=!hauling()||shelving()||inbound()
-   $('railMap').firstElementChild.firstElementChild.textContent=radial()?'轴心':'D01 · 316 m'
+   $('railMap').firstElementChild.firstElementChild.textContent=radial()?'轴心':'LC-01 · 316 m'
    $('railMap').firstElementChild.lastElementChild.textContent=radial()?'后环 · 100 m':'R02 · 431 m'
    if(radial())$('loadView').textContent=detail?'全景':shelving()?'跟随成品':'跟随接驳舱'
    if(hauling())slider.setAttribute('aria-label',shelving()?'总仓分仓进度':radial()?'后环接驳演练进度':'龙骨干线演练进度')
@@ -260,7 +260,7 @@ export function cargoView(scene){
   diagram.visible=locator.visible=false;overview=false
   if(cell)cell.root.visible=on
   if(on){
-   $('cargoLabel').textContent='D01　/　标准货箱交接试验'
+   $('cargoLabel').textContent='LC-01　/　标准货箱交接试验'
    zoom=1;yaw=.24;pitch=.31;controls()
   }
  }
@@ -329,7 +329,7 @@ export function cargoView(scene){
    const bytes=await new GLTFExporter().parseAsync(cell.root.clone(),{binary:true})
    const link=document.createElement('a')
    link.href=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}))
-   link.download=shelving()?'R02-Warehouse.glb':radial()?'R02-Cargo.glb':hauling()?'D01-K01.glb':'D01-Q01.glb';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+   link.download=shelving()?'R02-Warehouse.glb':radial()?'R02-Cargo.glb':hauling()?'LC-01-K01.glb':'LC-01-Q01.glb';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),10000)
   }catch{button.textContent='重试导出'}finally{button.disabled=false}
  }
  function nextStage(){
@@ -510,26 +510,26 @@ export function cargoView(scene){
     const mass=[mill.product/10,mill.residue/10,4]
     report.splice(0,5,'W02 工蚁　·　'+s.phase,...names.map((name,i)=>
      name+'　'+mass[i]+' kg　'+(d.jobs[i].received?'已签收':i===d.index?'交接中':'等候')),
-     'D01 交接区　·　尚未入库')
+     'LC-01 交接区　·　尚未入库')
    }
    if(!mode&&hauling()){
     const done=elapsed===unloaded
     $('railMark').textContent='舰轴 '+(DOCK+rail.distance).toFixed(1)+' m'
     $('railTrace').style.width=100*rail.distance/length+'%'
     $('loadStatus').textContent='K01　/　'+rail.phase
-    report.splice(0,5,'D01　→　R02 后环接驳站',
+    report.splice(0,5,'LC-01　→　R02 后环接驳站',
      rail.distance.toFixed(1)+' / '+length+' m　·　'+rail.velocity.toFixed(1)+' m/s',
      (mill.lane<0?'净水 ':'精矿 ')+mill.product/10+' kg　残料 '+mill.residue/10+' kg',
      done?'两盘已签收 · 等待入环':receive()?'请确认接收 · 后环持续旋转':rail.phase,
-     '空箱 4 kg　留在 D01')
+     '空箱 4 kg　留在 LC-01')
    }
    if(watch&&s.back){
     const p=s.back,car=p.car
     const title=watch===1?'C01  /  '+p.phase:'K01  /  '+car.phase
     const pos='舰轴 '+(DOCK+car.distance).toFixed(1)+' m'
-    $('cargoLabel').textContent='D01　/　返程监视'
+    $('cargoLabel').textContent='LC-01　/　返程监视'
     $('railMark').textContent=pos
-    $('railMap').firstElementChild.firstElementChild.textContent='D01'
+    $('railMap').firstElementChild.firstElementChild.textContent='LC-01'
     $('railMap').firstElementChild.lastElementChild.textContent='R02'
     $('railTrace').style.width=100*car.distance/length+'%'
     $('loadStatus').textContent=title
@@ -564,7 +564,7 @@ export function cargoView(scene){
    $('qcReport').textContent=report.join('\n')
    $('qcReport').style.borderColor=elapsed>=5.8&&!sample.seal||decision==='hold'?'#ff804b':'#57cbe8'
    if(!mode&&hauling())return ['K01　/　'+rail.phase,'龙骨物流干线　·　演练不计入库存']
-   if(!mode&&decision==='dispatch')return ['W02　/　'+s.phase,'D01 交接区　·　演练不计入库存']
+   if(!mode&&decision==='dispatch')return ['W02　/　'+s.phase,'LC-01 交接区　·　演练不计入库存']
    return ['C01　/　'+s.phase,(mill.fill===1?'空箱 4 kg':'净载 16 kg')+'　·　演练不计入库存']
   }
   const waiting=time===gate&&!accepted

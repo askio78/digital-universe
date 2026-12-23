@@ -21,7 +21,7 @@ export function freight(base,box,sign){
  function group(name,parent=base){
   const g=new T.Group();g.name=name;parent.add(g);return g
  }
- const root=group('D01 / 低温仓与物流通道')
+ const root=group('LC-01 / 低温仓与物流通道')
  const bot=myrmidon()
  root.add(bot.root);bot.root.rotation.y=-Math.PI/2
  for(const j of [-1,1]){
@@ -61,7 +61,7 @@ export function freight(base,box,sign){
  box(root,dark,-1,-5.68,18,5.6,.14,8.28)
  box(root,metal,-2.04,-4.06,18,.19,3.32,8.26)
  box(root,dark,-1.76,-2.77,18,.45,.56,7.99)
- sign(root,'D01    /    低温仓      ·      TK–01',-1.517,-2.77,18,4.27,Math.PI/2)
+ sign(root,'LC-01    /    低温仓      ·      TK–01',-1.517,-2.77,18,4.27,Math.PI/2)
  box(root,blue,-1.53,-3.086,18,.059,.043,7.82)
  box(root,metal,-.664,-5.257,18,.11,.152,6.5)
  const connector=group('TK-01 / 接收接头',root)

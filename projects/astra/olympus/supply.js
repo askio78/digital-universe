@@ -151,7 +151,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   robot.reset(i===5)
   cell.reset(i===6)
   if(i===5)$('cargoLabel').textContent='MYR–01　/　工蚁 · 模块检视'
-  else if(i!==6)$('cargoLabel').textContent=i<3?'EX–01　/　信使号 · 舱载装备':'D01　/　货运甲板'
+  else if(i!==6)$('cargoLabel').textContent=i<3?'EX–01　/　信使号 · 舱载装备':'LC-01　/　货运甲板'
   kits.reset();picked=-1
   $('kitPick').hidden=i!==0
   for(const b of $('kitPick').children)b.classList.remove('on')
@@ -226,7 +226,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   }else{
    const q=route(t)
    title=(commit?'实际卸货':'演示 · 不计入库存')+'　/　'+q.stage
-   info='S01　→　D01 货运层　→　低温仓　·　气闸 '+Math.round(q.pressure)+' kPa'
+   info='S01　→　LC-01 货运层　→　低温仓　·　气闸 '+Math.round(q.pressure)+' kPa'
    if(t>=arrival)info='MYR–01　·　20 kg　/　'+(t<24.35?'货运车 → 接收座':t<27.5?'低温仓接收中':'接收完毕 · 确认归位')
    bay.inner.position.z=-4.96+.62*q.inner
    bay.outer.position.z=-4.96+.62*q.outer
@@ -276,7 +276,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('jobText').textContent=(duty.paused?'已暂停 · ':'')+duty.stage+(duty.sector?'　→ S0'+duty.sector:'')
   if(!sortie&&duty.backhaul?.car){
    const p=duty.backhaul
-   $('jobText').textContent+=' · 回箱 '+p.phase+' · 空车距 D01 '+p.car.distance.toFixed(0)+' m'
+   $('jobText').textContent+=' · 回箱 '+p.phase+' · 空车距 LC-01 '+p.car.distance.toFixed(0)+' m'
   }
   if(sortie&&!duty.returning&&duty.seconds>=45&&duty.seconds<66&&duty.dock==='自由飞行'){
    $('jobText').textContent+=' · 即将返航'

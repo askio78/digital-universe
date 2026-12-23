@@ -7,7 +7,7 @@ import {slots} from './isolation.js'
 import * as T from 'three'
 import {ease} from './terrain.js'
 
-// Fictional instrument readings for the D01 training station.
+// Fictional instrument readings for the LC-01 training station.
 export const samples=[
  {name:'水冰',seal:true,ice:94,metal:2},
  {name:'矿石',seal:true,ice:3,metal:76},

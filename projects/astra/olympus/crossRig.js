@@ -6,7 +6,7 @@ const ice=0x87eaff,amber=0xffae43,mint=0x55ffcc
 const [cab,foot,bend,base,port]=points
 export function crossRig(scene){
  const rig=new T.Group(),fixed=new T.Group(),geo=new T.BoxGeometry(),mats=new Map()
- rig.name='B1 / M02 → D01';rig.add(fixed);scene.add(rig)
+ rig.name='B1 / M02 → LC-01';rig.add(fixed);scene.add(rig)
  function box(g,c,x,y,z,w,h,d){
   if(!mats.has(c))mats.set(c,[mint,amber,ice].includes(c)?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c,metalness:.22,roughness:.54}))
   const o=new T.Mesh(geo,mats.get(c));o.position.set(x,y,z);o.scale.set(w,h,d);g.add(o);return o
@@ -44,7 +44,7 @@ export function crossRig(scene){
   }
   for(let i=2;i<len-1;i+=6){
    const x=across?312.485:start+i,z=across?start+i:-26.68
-   tag(fixed,'B1   /   '+(across?'D01':'G01')+'   '+String(Math.round(i)).padStart(2,'0'),x,(across?-9:-4.25)+.18,z,.84,across?-Math.PI/2:0)
+   tag(fixed,'B1   /   '+(across?'LC-01':'G01')+'   '+String(Math.round(i)).padStart(2,'0'),x,(across?-9:-4.25)+.18,z,.84,across?-Math.PI/2:0)
   }
  }
  rail(312.52,341.14,false);rail(-25.68,6.65,true)
@@ -60,7 +60,7 @@ export function crossRig(scene){
   tag(fixed,top===cab?'M02    /    B1':'B1    /    02',x,y+.49,z+.56,.83)
   b(steel,x,bottom[1]-.41,z,1.08,.22,1.03)
  }
- // D01 enclosed cell. The inspection glass is on the port-facing short wall.
+ // LC-01 enclosed cell. The inspection glass is on the port-facing short wall.
  const [x,y,z]=port
  b(ink,x,-10.35,z,8,.13,6);b(ink,x,-7.68,z,8,.12,6)
  b(steel,316,y,z,.17,2.6,6);b(ink,x,y,12.66,8,2.6,.12)
@@ -89,7 +89,7 @@ export function crossRig(scene){
   b(ice,315.58,-8.46,7+j*.75,.045,.09,.37)
   b(steel,311.93,-10.23,7.07+j*.74,7.8,.09,.709)
  }
- tag(fixed,'D01    /    密封接收间',315.53,-8.89,9.65,3.55,-Math.PI/2)
+ tag(fixed,'LC-01    /    密封接收间',315.53,-8.89,9.65,3.55,-Math.PI/2)
  for(let i=0;i<6;i++){
   b(steel,308.75+i*1.25,-9,12.52,1.16,2.26,.1)
   b(ice,308.75+i*1.25,-8.04,12.41,.84,.052,.04)

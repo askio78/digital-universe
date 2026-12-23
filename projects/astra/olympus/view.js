@@ -187,6 +187,7 @@ $('file').onchange=async e=>{
   if(f.size>8192)throw Error()
   const {schema,slots}=JSON.parse(await f.text())
   if(schema!=='astra-680/k1'||!Array.isArray(slots)||slots.length!==ports.length||!slots.every((id,i)=>id===null||catalog.get(id)?.type===ports[i].type))throw Error()
+  if(!platformNotice(slots))return
   if(applySlots(slots))say('已载入星渊号 K1 方案，本次预览有效')
   else say('检修廊有人，已拒绝变更对应模块')
  }catch{say('请使用星渊号 V2.0 导出的 K1 配置文件')}
@@ -253,6 +254,10 @@ stops.forEach(([,name],i)=>{
  const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>jump(i)
  $('stations').append(btn)
 })
+function platformNotice(slots){
+ const changes=slots.some((id,i)=>i>=2&&id==='DK-04'&&systems.slots[i]!==id)
+ return !changes||confirm('DK-04 为任务选装平台，腹挂后会遮挡母港中孔。保留 B1 浓液回运线。确认本次装配？')
+}
 function applySlots(slots){
  if(!eng.install(slots,lock.outside()?{x:0,y:0,z:0}:person))return false
  load(systems.slots);build(4);frame('mid')
@@ -268,11 +273,13 @@ const selects=ports.map((port,i)=>{
 })
 $('outfit').onclick=()=>{
  selects.forEach((el,i)=>el.value=systems.slots[i]||'')
- $('blocked').textContent=lock.outside()||!inService()?'':bays[eng.occupied(person)].name+' 有人值守'
+ $('blocked').textContent=lock.outside()||!inService()?'DK-04 可按任务加装 · 常规留空两处腹挂锁座':bays[eng.occupied(person)].name+' 有人值守'
  $('fitting').showModal()
 }
 $('applyFit').onclick=()=>{
- if(!applySlots(selects.map(el=>el.value||null))){
+ const slots=selects.map(el=>el.value||null)
+ if(!platformNotice(slots))return
+ if(!applySlots(slots)){
   $('blocked').textContent='有人正在检修，不能替换或拆除该模块。方案未更改。'
   return
  }
@@ -1151,17 +1158,17 @@ function walk(dt){
  if(liftHere||car.lower||inDock()&&person.x>=326){
   scene.fog.density=.009
   $('stow').hidden=true
-  $('deckName').textContent='D01　/　'+(liftHere||!car.lower?'货运升降机':person.x>329?'侧翼设备间':'密封货运观察廊')
+  $('deckName').textContent='LC-01　/　'+(liftHere||!car.lower?'货运升降机':person.x>329?'侧翼设备间':'密封货运观察廊')
   $('readout').textContent=liftHere||!car.lower?'下降深度 '+car.depth.toFixed(2)+' 米':person.x>329?'H01 卷扬机 · H02 重装预留':person.z<21?'TK-01 低温接收':person.z>36?'EX-01 艇腹卸货':'独立货运轨道'
   $('info').textContent=liftHere?car.moving?'舱门联锁 · 请稍候':'R 乘梯 · 朝舱门走出':!car.lower?'走入升降机按 R':person.x>329?'从侧壁橙线返回货运廊':'沿窗至 TK-01 · 对面为升降机与设备间'
  }else if(wing){
   scene.fog.density=.012
-  $('deckName').textContent='D01　 /　资源处理翼'
+  $('deckName').textContent='LC-01　 /　资源处理翼'
   $('readout').textContent=person.x<306&&person.z>19.5?'巡检梯':boat.wing.down?person.z<14.15?'C01 来料交接':'Q01 检疫 · A / B 加工 · C 隔离':'上层联络廊'
   $('info').textContent=boat.wing.down?'B1 观察窗在巡检廊西侧下层 · 沿橙线下楼':'沿橙线至尽头，左转下楼到巡检廊'
   if(boat.wing.depth>drop){
    $('readout').textContent=boat.wing.depth<8.59?'B1 接收间巡检梯':'B1 密封观察窗　/　已收 '+rail.delivery.receipts.length+' 箱'
-   $('info').textContent='隔窗观察 D01 · 用水与配送 → 跨舱回运'
+   $('info').textContent='隔窗观察 LC-01 · 用水与配送 → 跨舱回运'
   }
  }else if(inDock()&&!car.lower&&person.z>14&&person.z<22){
   $('info').textContent='面对信使号，向右转入资源处理翼'
@@ -1256,9 +1263,9 @@ function walk(dt){
   if(workshop)cam.layers.enable(13)
   if(line.lineView&&!(boat.pilot()||lock.outside()||rail.moving||car.moving)){
    lineRig.follow(cam,line)
-   $('deckName').textContent='B1　/　'+(line.demo?'演练':'实采')+'　·　M02 → D01'
+   $('deckName').textContent='B1　/　'+(line.demo?'演练':'实采')+'　·　M02 → LC-01'
    $('readout').textContent=(line.lineView==='shop'?'发车井':line.lineView==='dock'?'密封接收间':'随车')+'　/　'+(line.line?.phase||'待命')
-   $('info').textContent=(line.line?'B1-0'+(line.line.i+1)+'　·　':'')+'D01 已收 '+line.receipts.length+' 箱　·　WASD 返回人物'
+   $('info').textContent=(line.line?'B1-0'+(line.line.i+1)+'　·　':'')+'LC-01 已收 '+line.receipts.length+' 箱　·　WASD 返回人物'
    renderer.render(scene,cam)
   }else if(wing&&boat.wing.depth>0){
    cam.layers.enable(13)

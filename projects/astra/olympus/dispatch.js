@@ -31,7 +31,7 @@ export function dispatch(t,k){
 }
 
 export function dispatchDeck({root,node,box,disc,label,ink,metal,grey,white,cyan,orange}){
- const deck=node(root,'D01 / 出料交接区')
+ const deck=node(root,'LC-01 / 出料交接区')
  box(deck,ink,0,-.093,-6.03,7.64,.164,1.62)
  for(let i=-6;i<=6;i++)box(deck,0x354659,.584*i,-.009,-6.03,.58,.018,1.61)
  for(const s of [-1,1]){

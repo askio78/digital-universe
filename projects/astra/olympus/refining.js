@@ -15,7 +15,7 @@ export function refining(t,lane,sample){
 
 export function refineries({root,node,box,disc,label,metal,ink,white,grey,cyan,orange}){
  const glass=new T.MeshStandardMaterial({color:0x91dafa,transparent:true,opacity:.21,depthWrite:false})
- const deck=node(root,'D01 / 双线加工平台')
+ const deck=node(root,'LC-01 / 双线加工平台')
  box(deck,ink,0,-.089,-4.68,3.88,.168,1.08)
  const machines=[-1,1].map(k=>{
   const ice=k<0,c=ice?cyan:orange,d=-k

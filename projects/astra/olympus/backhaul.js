@@ -16,11 +16,11 @@ export function backhaul(t,k){
  return {boxX,boxY:.57+(h-.57)*lift,boxZ,angle:turn*Math.PI/2,grab,parked,phase,
   x:boxX*ramp(unloaded,80.5)*(1-ramp(98,101)),z:boxZ+origin*ramp(98,102),
   y:h-(h-.57)*(ramp(80.5,82)-lift-ramp(95.8,98)),
-  car:{...car,lock:0,phase:t<83?'待接驳闸关闭':t<86?'空车出站':t<98?'沿龙骨返程':t<101?'D01 制动':'空车归位'}}
+  car:{...car,lock:0,phase:t<83?'待接驳闸关闭':t<86?'空车出站':t<98?'沿龙骨返程':t<101?'LC-01 制动':'空车归位'}}
 }
 
 export function gantry({root,node,box,label,ink,metal,white,orange,cyan}){
- const frame=node(root,'D01 / C01 回箱吊机')
+ const frame=node(root,'LC-01 / C01 回箱吊机')
  const bridge=node(frame,'移动横梁'),trolley=node(bridge,'横移小车'),head=node(trolley,'吊箱夹具')
  for(const s of [-1,1]){
   box(frame,ink,s*2.72,2.88,-2.92,.14,.19,6.74)

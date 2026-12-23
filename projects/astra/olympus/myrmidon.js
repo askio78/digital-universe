@@ -9,7 +9,7 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {ballDrive,roll,disturb} from './ballDrive.js'
 import {ease} from './terrain.js'
 
-// D01 metres. The trolley stops at 18, the receiving cradle is at 16.5.
+// LC-01 metres. The trolley stops at 18, the receiving cradle is at 16.5.
 // The grippers and sample share the same reference throughout the lift.
 export const cycle=13
 export function handling(t){

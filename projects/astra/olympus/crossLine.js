@@ -5,7 +5,7 @@ const [cab,,foot,bend,base,port]=route('B','M02')
 export const points=[cab,foot,bend,base,port]
 export const span=distance(points)
 export const slot=i=>[310,-9.18,8.15+i]
-const phases=[[0,'M02 · 核对封签'],[1,'隔离柜解锁'],[2,'装箱井下降'],[5,'G01 下层横移'],[14,'下送井换层'],[18,'越过主轴下方'],[28,'D01 密封门对接'],[30,'吊具夹紧'],[31,'垂直起吊'],[33,'横移至接收座'],[36,'落箱锁止'],[39,'复核箱号'],[seal,'已签收 · 空车返航'],[49,'空车提升'],[53,'沿外廊返空'],[61,'空车归柜'],[end,'归位完成']]
+const phases=[[0,'M02 · 核对封签'],[1,'隔离柜解锁'],[2,'装箱井下降'],[5,'G01 下层横移'],[14,'下送井换层'],[18,'越过主轴下方'],[28,'LC-01 密封门对接'],[30,'吊具夹紧'],[31,'垂直起吊'],[33,'横移至接收座'],[36,'落箱锁止'],[39,'复核箱号'],[seal,'已签收 · 空车返航'],[49,'空车提升'],[53,'沿外廊返空'],[61,'空车归柜'],[end,'归位完成']]
 export function manifest(s){
  const {loads=[],trip=null}=s.bLine||{}
  const received=loads.reduce((sum,n)=>sum+n,0)

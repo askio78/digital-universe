@@ -20,7 +20,7 @@ export const groups=[
  ['居住',0x5797ff,'前环步道、接驳厅与八间单人舱'],
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['船坞',0xff953e,'D01 登艇廊、信使号泊位、设备间及资源处理翼'],
- ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 D01 回运封存浓液'],
+ ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 LC-01 回运封存浓液'],
  ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊'],
  ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨与三个泊位']
 ]
@@ -214,7 +214,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=state==='future'?'M01 和 E02 尚待接入 · M02 → D01 已通车':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=state==='future'?'M01 和 E02 尚待接入 · M02 → LC-01 已通车':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }

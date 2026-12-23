@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {drop} from './cargoDeck.js'
 
-// Positions relative to the D01 centre. The observation floor doubles back
+// Positions relative to the LC-01 centre. The observation floor doubles back
 // below the lounge passage. Only the stair landing changes walkable levels.
 export function inspection(){
  const w={down:false,depth:0}
@@ -43,7 +43,7 @@ export function processWing(base,box,sign){
   b(ice,-8.48,1.68,z,8.95,.05,.11)
   b(orange,-8.48,-1.689,z,8.95,.02,.052)
  }
- sign(base,'D01   /   资源处理翼',-12.88,.01,17.95,2.96,Math.PI/2)
+ sign(base,'LC-01   /   资源处理翼',-12.88,.01,17.95,2.96,Math.PI/2)
  sign(base,'巡检梯    ↓',-11.5,1.23,19.65,2.25)
  b(ink,-11.5,1.79,23.48,3,.22,7.8)
  b(steel,-13,-1.94,23.53,.18,7.6,7.86)

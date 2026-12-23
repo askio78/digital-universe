@@ -123,7 +123,7 @@ export function analysisRoom(root,b,sign){
     text(label,x+22,260,31)
     text([stock.cargo,stock.ice,water,waste][i]+' kg',x+22,319,43,'#f4fbff')
    }
-   text('EX–01    →    D01 检疫    →    K01 干线    →    R02 总仓',50,412,34,orange)
+   text('EX–01    →    LC-01 检疫    →    K01 干线    →    R02 总仓',50,412,34,orange)
   }
   tex.needsUpdate=true
  }

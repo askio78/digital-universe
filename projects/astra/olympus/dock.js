@@ -11,7 +11,7 @@ import {cabin} from './cabin.js'
 import {DOCK} from './sortie.js'
 export function dock(ship){
  const base=new T.Group(),craft=new T.Group()
- base.name='D01 / 左舷单泊位';craft.name='EX-01 / 信使'
+ base.name='LC-01 / 舰内物流与检疫';craft.name='EX-01 / 信使'
  base.position.x=DOCK;ship.add(base,craft)
  const charcoal=0x172532,steel=0x526475,white=0xcbd1cc,gold=0xf27532,ice=0x89ebff,mint=0x80ffc8
  const batches=new Map()
@@ -32,14 +32,19 @@ export function dock(ship){
   mesh.position.set(x,y,z);mesh.rotation.y=angle;g.add(mesh)
  }
  // Pressurised link, departure lounge and enclosed gangway.
+ const facility=new T.Group(),legacy=new T.Group()
+ facility.name='LC-01 / 低温接收、加工与回箱'
+ legacy.name='D01 / 过渡期旧泊位'
+ base.add(facility,legacy)
  const passage=new T.Group()
- passage.name='D01 / 固定登艇廊';base.add(passage)
- const shipBase=base
+ passage.name='D01 / 固定登艇廊';legacy.add(passage)
+ const shipBase=facility
  const cores=new T.Group();craft.add(cores);cores.name='EX-01 / 推进器内芯'
+ const gates=[],doors=[],locks=[]
  const sleeve=new T.Group(),clamps=[]
- sleeve.name='D01 / 伸缩登艇廊';base.add(sleeve)
+ sleeve.name='D01 / 伸缩登艇廊';legacy.add(sleeve)
  for(const k of [-1,1]){
-  const jaw=new T.Group();base.add(jaw);clamps.push(jaw)
+  const jaw=new T.Group();legacy.add(jaw);clamps.push(jaw)
   jaw.name='D01 / 泊位锁爪'
   for(const z of [41.7,47.8]){
    if(k===1&&z===41.7){
@@ -133,6 +138,7 @@ export function dock(ship){
  sign(base,'D01    /    泊位观察窗',4.64,1.51,34.87,2.35)
  sign(base,'返回登艇廊    /    D01',4.64,.12,30.09,3.14,0)
  sign(base,'‹    泊位观察窗',-1.82,.19,32.5,2.84,Math.PI/2)
+ {const base=legacy
  // Independent hangar frame with a clear central launch aperture.
  for(const k of [-1,1]){
   if(k<0)box(base,steel,0,-6,43,22,.65,31)
@@ -164,7 +170,7 @@ export function dock(ship){
   box(base,steel,k*3.85,-4.55,46,2.36,2.22,8)
   box(base,ice,k*4.69,-3.46,46,.091,.08,7.7)
  }
- const gates=[],doors=[],locks=[]
+
  for(const k of [-1,1]){
   const gate=new T.Group();base.add(gate);gates.push(gate)
   box(gate,steel,0,0,57,18.6,5.95,.46)
@@ -183,6 +189,7 @@ export function dock(ship){
   box(door,gold,0,.81,-6.15,.98,.12,.06)
   for(let j=0;j<4;j++)box(door,steel,0,-.79+j*.18,-6.16,.83,.08,.07)
   box(door,ice,0,.1,-5.89,.82,.055,.02)
+ }
  }
  // Faceted external canopy. Front faces only so the pilot retains an unobstructed view.
  const canopy=new T.Mesh(new T.BoxGeometry(4.8,2.92,4.1),new T.MeshStandardMaterial({color:0x102839,metalness:.55,roughness:.23,emissive:0x072038}))
@@ -206,7 +213,7 @@ export function dock(ship){
  box(craft,white,0,1.39,-6,2.36,.46,.356)
  box(craft,charcoal,0,1.15,-5.88,2.32,.12,.07)
  sign(craft,'EX   /   01',0,1.47,-6.22,1.84)
- const depot=freight(base,box,sign)
+ const depot=freight(facility,box,sign)
  const bay=belly(craft,box,sign)
  box(craft,steel,0,1.69,-1.4,5,.32,9.4)
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
@@ -222,8 +229,8 @@ export function dock(ship){
   for(const [r,z,c] of [[1.14,-5.95,charcoal],[.98,-6.24,steel],[.76,-6.46,ice]])
    add(c===mint||c===ice?cores:craft,c,new T.CylinderGeometry(r,r,.55,24).rotateX(Math.PI/2),k*3.32,-.4,z)
  }
- processWing(base,box,sign)
- const works=yard(base,box,sign,add)
+ processWing(facility,box,sign)
+ const works=yard(facility,box,sign,add,legacy)
  const frame=airframe(craft,box,add,sign)
  for(const [g,pool] of batches)for(const [color,geos] of pool){
   const lit=color===ice||color===mint
@@ -232,7 +239,7 @@ export function dock(ship){
  }
  for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {works,base,craft,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s){
+ return {works,base,legacy,facility,craft,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s){
   frame.docked(s)
   sleeve.position.z=-3.3*s.retract
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)

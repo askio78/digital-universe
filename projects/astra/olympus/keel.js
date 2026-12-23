@@ -10,7 +10,7 @@ export function haul(t){
  const r=(a,b)=>ease((t-a)/(b-a))
  const u=Math.max(0,Math.min(18,t-57)),v=length/15
  const distance=u<3?v*u*u/6:u<15?v*(u-1.5):length-v*(18-u)**2/6
- const phase=t<56?'双座夹紧':t<57?'发车自检':t<60?'驶离 D01':t<72?'龙骨巡航':t<berth?'进站制动':t===berth?'停稳 · 等待签收':t<76?'对接解锁':t<78.3?'横移卸货':t<unloaded?'接收座锁定':'R02 已签收'
+ const phase=t<56?'双座夹紧':t<57?'发车自检':t<60?'驶离 LC-01':t<72?'龙骨巡航':t<berth?'进站制动':t===berth?'停稳 · 等待签收':t<76?'对接解锁':t<78.3?'横移卸货':t<unloaded?'接收座锁定':'R02 已签收'
  return {distance,velocity:v*Math.min(1,u/3,(18-u)/3),phase,
   lock:r(55,56)-r(75,76),shift:1.76*r(76,78.3),pin:r(78.3,79)-r(79,79.65),
   view:r(55,57),dock:r(71.8,75)}
