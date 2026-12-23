@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {batch} from './hadesModel.js'
-import {commissioned,levels,centres,prefix,label} from './hangars.js'
+import {commissioned,levels,centres,prefix,label,workPose} from './hangars.js'
 
 const white=0xb3c2c9,silver=0x849baa,slate=0x42576a,steel=0x667e90,black=0x142331,
  ink=0x223449,rust=0xde5922,amber=0xff9c38,ice=0x7ee5ff,mint=0x40d8b1,red=0xb52f20
@@ -81,11 +81,60 @@ function floor(p,x,y,z,length,width,k){
   for(let i=-3;i<=3;i++)p.box(ice,x+d*(length/2-1.27),y+.062,z+i*2.9,.14,.035,.87)
  }
 }
+// Identical empty berths share static retracted equipment. The active
+// sleeve and jaws are driven by the live EX-01 sequence in dock.js.
+function emptyClamps(root,set){
+ const g=part(root,'备用位 / 收放锁具',p=>{
+  for(const k of [-1,1]){
+   for(const z of [-3.03,3.03]){
+    p.box(ink,k*6.86,-4.2,z,1.33,1.4,1.26)
+    p.box(steel,k*6.86,-3.18,z,.86,1.4,1)
+    p.box(amber,k*6.47,-2.37,z,1.57,.47,1.09)
+    p.box(ice,k*6.48,-2.35,z-.56,.62,.13,.05)
+    p.box(steel,k*5.73,-2.05,z,.32,.45,.74)
+    p.box(ink,k*5.68,-1.7925,z,.19,.065,.68)
+   }
+   p.box(steel,k*1.77,0,-10.82,.32,3.77,2.58)
+   p.box(steel,0,k*1.83,-10.82,3.59,.22,2.58)
+   p.box(rust,k*1.7,0,-9.46,.29,3.7,.24)
+  }
+  p.box(ink,0,0,-9.64,3.42,3.68,.28)
+  p.box(amber,0,.18,-9.471,2.11,.12,.08)
+ })
+ const source=g.children.slice(),draw=[]
+ for(const mesh of source){
+  const inst=new T.InstancedMesh(mesh.geometry,mesh.material,set.length)
+  inst.frustumCulled=false;g.remove(mesh);g.add(inst);draw.push(inst)
+ }
+ let current
+ const matrix=new T.Matrix4()
+ return f=>{
+  if(f.berth===current)return
+  current=f.berth
+  let n=0
+  for(const q of set)if(q!==current){
+   matrix.makeRotationY(q.d<0?Math.PI:0).setPosition(q.x,q.y,q.z)
+   for(const m of draw)m.setMatrixAt(n,matrix)
+   n++
+  }
+  for(const m of draw){m.count=n;m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere()}
+ }
+}
 function bayFrame(p,b){
  const {x,y,d}=b
  // No centre trestle under the drone doors. Set the feet outside the hatch.
  floor(p,x,y-5.76,60.15*d,16.86,26.9,rust)
  for(const k of [-1,1]){
+  for(const j of [-1,1]){
+   const u=z=>d*(58+j*3.03+z)
+   // Cradles meet the four articulated feet at y − 3.44. Side slides
+   // support the locking arms without spanning the drone/hatch opening.
+   p.box(slate,x+3.34*k,y-4.41,u(0),1.14,1.79,1.21)
+   p.box(amber,x+3.34*k,y-3.54,u(0),1.33,.20,1.37)
+   p.box(steel,x+5.87*k,y-5.22,u(0),3.37,.64,1.47)
+   p.box(ink,x+5.87*k,y-5.50,u(0),3.31,.47,1.18)
+   p.box(rust,x+5.94*k,y-5.17,u(.77),2.47,.11,.13)
+  }
   p.box(black,x+k*6.08,y-5.64,59*d,1.34,.18,19.32)
   for(let i=-5;i<=5;i++)p.box(steel,x+k*6.08,y-5.53,(59+1.68*i)*d,1.24,.081,1.39)
   // Continuous captive rails carry the vehicle through the aperture without firing jets.
@@ -204,7 +253,7 @@ function workshop(root,d){
  const crane=part(g,'H03 / 移动吊架',p=>{
   p.box(rust,0,9.17,0,22,1.25,1.51)
   for(const k of [-1,1]){
-   p.box(steel,10*k,9.67,0,2.35,2.1,2.8)
+   p.box(steel,10*k,9.33,0,2.35,1.47,2.8)
    p.box(ice,k*5.4,8.52,0,7.82,.18,.93)
    p.box(black,k*3,6.7,0,.16,4,.16)
   }
@@ -228,23 +277,52 @@ function workshop(root,d){
   }
   p.box(red,0,3.355,0,.68,.1,2.55);p.box(red,0,3.355,0,2.55,.1,.68)
  })
+ // The wash bridge straddles the lowered rescue pallet, below the crane hook.
+ // Both circuits park behind separate closed barriers during the valve test.
+ part(g,'机务消防 / 双侧独立管汇',p=>{
+  for(const k of [-1,1]){
+   p.box(ink,8.69*k,-11.77,.14,.79,.31,23.42)
+   p.box(amber,8.69*k,-11.57,.14,.22,.11,23.42)
+   p.box(red,15.92*k,6.84,.74,.58,.64,24.72)
+   p.box(red,15.92*k,.15,11.81,.48,13.64,.55)
+   p.box(rust,14.65*k,1.17,11.81,2.34,2.3,1.34)
+   for(const z of [-8,-2,4,10]){
+    p.box(silver,14.14*k,6.84,z,3.11,.43,.49)
+    p.box(red,12.46*k,6.84,z,.62,.98,1.07)
+    p.box(steel,12.46*k,6.09,z,.48,.72,.5)
+   }
+  }
+ })
+ const valves=part(g,'机务消防 / 试验阀组',p=>{
+  for(const k of [-1,1])for(const z of [-8,-2,4,10]){
+   p.box(amber,12.46*k,5.47,z,.86,.51,.81)
+   p.box(ice,12.46*k,5.22,z,.72,.11,.71)
+  }
+ })
+ const stems=part(g,'机务消防 / 阀杆',p=>{
+  for(const k of [-1,1])for(const z of [-8,-2,4,10])p.box(steel,12.46*k,-.5,z,.22,1,.22)
+ })
+ stems.position.y=5.73
  const shower=part(g,'隔离冲洗',p=>{
   for(const k of [-1,1]){
-   p.box(steel,6.42*k,0,0,.96,16,.66)
-   p.box(ice,5.88*k,0,0,.21,15.88,.2)
-   p.box(ice,0,7.89*k,0,12.6,.22,.22)
+   p.box(steel,8.69*k,-3.94,0,.96,15.14,.66)
+   p.box(ice,8.15*k,-3.96,0,.14,15.04,.2)
+   for(let j=0;j<=4;j++)p.box(ink,8.27*k,-10.64+j*3,0,1.17,.34,.78)
   }
+  p.box(steel,0,3.61,0,18.35,.44,.66)
+  p.box(ice,0,3.35,0,16.41,.11,.32)
  })
  const lamp=new T.Mesh(new T.BoxGeometry(6.6,1.67,.26),new T.MeshBasicMaterial({color:mint}))
  lamp.position.set(10.72*sign,0,16.41);g.add(lamp)
  return (w,cut)=>{
   lamp.visible=curtain.visible=!cut
   recovery.visible=w?.task===1||!!w?.dirty
-  shower.visible=w?.task===2
-  const t=w?.task>=0?w.progress:0,u=Math.sin(Math.PI*t)**2
-  shower.position.z=-9.21+18.42*u
-  crane.position.z=-7.7+15.1*u
-  pad.position.y=-10.9+u*(w?.task===1?8.4:w?.task===2?0:4.9)
+  const q=workPose(w)
+  valves.position.y=-1.9*q.valve
+  stems.scale.y=.005-valves.position.y
+  shower.position.z=q.wash
+  crane.position.z=q.crane
+  pad.position.y=q.pad
   lamp.material.color.setHex(!w?.power?ink:w?.dirty?red:w?.task>=0?amber:mint)
  }
 }
@@ -284,6 +362,7 @@ export function hangarModel(ship){
     p.box(slate,x,y,73.49*d,15.92,12.8,1)
   })
   const top=part(root,'可拆防护顶盖',p=>roof(p,d));tops.push(top)
+  gateUpdates.push(emptyClamps(root,set))
   for(const b of set)gateUpdates.push(doors(root,b))
   const updateWork=workshop(root,d)
   workUpdates.push(desk=>updateWork(desk?.shop(d),state.cut))

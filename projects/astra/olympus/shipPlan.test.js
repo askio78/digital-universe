@@ -17,3 +17,28 @@ for(const arc of [-22.5,0,13.125]){
 assert.equal(by('主轴')[0].box[3],432)
 assert.equal(by('K01')[0].box[3],115)
 for(const name of ['L02','坞顶通道','O1'])assert.equal(by(name)[0].planned,false)
+
+// Flight and freight plots are tied to the commissioned coordinates, never
+// to the 24 illustrative placeholders in the superseded hangar proposal.
+import {cells,levels,hoists,prefix,positionOf,serviceBox} from './hangars.js'
+assert.equal(cells.length,16)
+assert.equal(new Set(cells.map(q=>q.id)).size,16)
+for(const b of cells){
+ const a=by(b.id)
+ assert.equal(a.length,1)
+ assert.equal(a[0].planned,false)
+ assert.equal(a[0].k,4)
+ assert.deepEqual(a[0].box.slice(0,3),positionOf(b))
+ assert.equal(by(b.id+' 转运')[0].k,5)
+}
+for(const d of [1,-1]){
+ const id=prefix(d)
+ for(const [i,x] of hoists.entries())assert.equal(by(id+(i?' 备用梯':' 主梯'))[0].box[0],x)
+ assert.deepEqual(by(id+' 通高机务')[0].box,serviceBox(d))
+ assert.equal(by(id+' 人员桥').length,levels.length*hoists.length)
+ assert.equal(by(id+' 货梯').length,1)
+ assert.equal(by(id+' 卸料轨').length,levels.length)
+}
+assert.equal(by('D01').length,0)
+assert.equal(by('LC-01').length,1)
+assert.equal(by('双舷横轨').length,1)

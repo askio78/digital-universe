@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {cells} from './hangars.js'
 import {TOP} from './lift.js'
 import {portTransit} from './portTransit.js'
 import {power} from './engineering.js'
@@ -15,6 +16,7 @@ delete globalThis.document
 
 const front={hub:201,shift:0,offset:90},aft={...front,hub:431}
 const cases=[
+ ...cells.flatMap(berth=>[4.4,43.5,49.1,57,60.1].map(u=>[u===4.4?324.5:berth.x,berth.d*u,{y:berth.y,boat:{berth,locked:true,seat:-1}}])),
  [309.5,12,{y:15}],[313,55,{y:15}],[309.5,0],
  [280,-18],[285,-23],[347,-29],
  [316,17,{boat:{}}],[316,43,{boat:{}}],[309,17,{boat:{wing:true}}],
@@ -32,6 +34,7 @@ for(const [x,z,{y=0,air={side:Math.sign(z)},rail,station=-1,boat}={}] of cases){
    return pin
   }
   const p=sample(0,yaw),c=Math.cos(p.a),s=Math.sin(p.a)
+  assert.ok(p.x>5&&p.x<315&&p.y>28&&p.y<189||!boat?.berth)
   const forward=sample(.001,yaw),right=sample(.001,yaw+Math.PI/2)
   const dx=forward.x-p.x,dy=forward.y-p.y
   assert.ok(dx*c+dy*s>0&&Math.abs(dy*c-dx*s)<1e-5*Math.hypot(dx,dy),'forward '+[x,z,yaw])

@@ -5,14 +5,21 @@ export const hoists=[324.5,303.4],sides=[1,-1],lounge=43.5
 export const label=d=>d>0?'左舷':'右舷'
 export const prefix=d=>d>0?'HL':'HR'
 export const hullSize=[108,29,32] // X,Y,Z
-export const jobs=['吊架自检','救援接收演练','隔离清洁']
+export const jobs=['吊架自检','救援接收演练','隔离清洁','消防自检']
+const workTime=[12,20,16,10]
+export function workPose(w){
+ const task=w?.task??-1,t=task>=0?w.progress:0,u=Math.sin(Math.PI*t)**2
+ const moving=task===0||task===1
+ return {pad:-10.9+(moving?u*(task===1?8.4:4.9):0),crane:-7.7+(moving?15.1*u:0),
+  wash:-10.45+(task===2?20.9*u:0),valve:task===3?u:0}
+}
 export const cells=sides.flatMap(d=>levels.flatMap((y,tier)=>centres.map((x,col)=>{
  const n=tier*4+col+1
  return Object.freeze({id:prefix(d)+'-0'+n,n,d,x,y,z:58*d,tier,col})
 })))
 export const bayAt=id=>cells.find(b=>b.id===id)
 export const mainBay=bayAt('HR-01')
-export const commissioned=[mainBay,bayAt('HL-01')]
+export const commissioned=cells
 export const serviceBox=d=>[282,35,58*d,34,26,32]
 export const positionOf=b=>[b.x,b.y,b.z]
 export const here=p=>p.x>=262&&p.x<=370&&Math.abs(p.z)>1.2&&levels.includes(p.y)
@@ -44,6 +51,7 @@ export function traffic(home=mainBay,online=commissioned){
   if(s.closed.has(b.id))return '隔离'
   if(s.failures.has(b.id))return s.failures.get(b.id)
   if(!b.col&&shop(b.d).task>=0)return '邻位作业'
+  if(!b.col&&shop(b.d).dirty)return '邻位待清洁'
   return ''
  }
  const clear=b=>!reason(b)
@@ -51,7 +59,9 @@ export function traffic(home=mainBay,online=commissioned){
   if(!online.includes(b)||!['停泊','就座','自由飞行','绕舰巡航'].includes(phase))return false
   if(!failure){s.failures.delete(b.id);return true}
   if(!['失电','门故障'].includes(failure)||s.closed.has(b.id))return false
-  const spare=online.find(q=>q!==b&&clear(q))
+  // Prefer the verified departure berth, then the nearest usable landing point.
+  const score=q=>q===s.home?-1:Math.hypot(q.x-b.x,q.y-b.y,q.z-b.z)
+  const spare=online.filter(q=>q!==b&&clear(q)).sort((x,y)=>score(x)-score(y))[0]
   if(!s.parked&&!spare)return false
   s.failures.set(b.id,failure)
   if(b===s.target&&spare)s.target=spare
@@ -77,13 +87,13 @@ export function traffic(home=mainBay,online=commissioned){
  }
  function service(d,task){
   const w=shop(d)
-  if(!w||!s.parked||w.task!==-1||!w.power||!jobs[task]||w.dirty&&task!==2)return false
+  if(!w||!s.parked||w.task!==-1||!w.power||!Number.isInteger(task)||!jobs[task]||w.dirty&&task!==2)return false
   w.task=task;w.progress=0;w.paused=false;return true
  }
  function tick(dt){
   for(const w of workshops){
    if(!w.power||w.paused||w.task<0)continue
-   w.progress=Math.min(1,w.progress+dt/[12,20,16][w.task])
+   w.progress=Math.min(1,w.progress+dt/workTime[w.task])
    if(w.progress>=1){
     w.dirty=w.task===1;w.task=-1;w.cycles++
    }

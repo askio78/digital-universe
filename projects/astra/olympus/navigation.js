@@ -24,7 +24,7 @@ function marker(x,y,a){
  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.stroke();ctx.fill()
  ctx.restore()
 }
-export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect){
+export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect,desk){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
  // Project one forward step in the same local chart as the player. Map axes
@@ -39,7 +39,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
  const d=Math.sign(z)
  const inLift=!air.flight&&Math.abs(z)>1.2&&Math.abs(z)<7&&hoists.some(u=>Math.abs(x-u)<1.85)
  if(inLift||onHangar(p)&&Math.abs(z)<46.55){
-  const px=u=>12+(u-262)*2.73,py=v=>54+v*d*2.5
+  const px=u=>160+(u-316)*2.73*d,py=v=>54+v*d*2.5
   const tier=levels.indexOf(y)
   text(prefix(d)+'   /   '+(inLift?'人员升降井':tier?'上层':'下层'),13,19,white,13,'left')
   text(y.toFixed(1)+' m',302,19,cyan,12,'right')
@@ -49,15 +49,18 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    line(px(u)-5,60,10,11,i?cyan:orange)
    text(i?'备用梯':'主梯',px(u),43,white)
   }
-  line(px(320),137,24,25,'#34767a');line(22,156,276,12,'#3b637f')
-  line(24,169,86,12,'#1b5b63')
-  text('机务',67,179,white,10)
+  line(px(324.5)-12,137,24,25,'#34767a');line(22,156,276,12,'#3b637f')
+  const work=desk?.shop(d),flag=work?.dirty||work?.task>=0
+  line(px(282)-43,169,86,16,flag?'#832d28':'#1b5b63')
+  text(work?.dirty?'机务 · 隔离':work?.task>=0?'机务 · 忙':'通高机务',px(282),181,white,10)
   for(const b of commissioned.filter(q=>q.d===d&&q.tier===Math.max(0,tier))){
-   const current=b===boat?.berth
-   line(px(b.x)-20,169,40,16,current?'#a74819':'#244259')
-   text(b.id,px(b.x),181,current?white:cyan,10)
+   const current=desk?desk.s.parked&&b===desk.s.home:b===boat?.berth
+   const off=desk?.reason(b),reserved=b===desk?.s.target
+   line(px(b.x)-20,169,40,16,off?'#832d28':current?'#a74819':reserved?'#146754':'#244259')
+   text(b.id,px(b.x),181,current||off?white:cyan,10)
   }
-  text('登艇 →',59,144,muted)
+  text(desk?(desk.s.parked?'停靠 '+desk.s.home.id:'返航 '+desk.s.target.id):'登艇廊',px(282),144,muted)
+  text(d>0?'舰首 ←':'→ 舰首',px(282),43,muted)
   locate(px,py)
   return
  }
@@ -169,11 +172,11 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    text('高度 '+Math.round(boat.r*Math.sin(a))+' 米',305,181,cyan,11,'right')
    text('舰轴 '+boat.x.toFixed(0)+' 米',14,181,muted,11,'left')
   }else if(onHangar(p)){
-   line(128,51,64,133,'#244259')
-   line(145,32,30,20,'#344f64')
-   line(145,50,30,3,boat.hatch===1?cyan:orange)
-   text('尾门',97,55);text('乘员舱',84,109);text('驾驶舱',84,164)
-   const py=v=>52+(v+6)*12
+   const py=v=>41+(v+12)*8.9
+   line(128,py(-6),64,90,'#244259')
+   line(145,py(-12),30,54,'#344f64')
+   line(145,py(-6),30,3,boat.hatch===1?cyan:orange)
+   text('廊门',97,61);text('艇门',97,99);text('乘员舱',84,133);text('驾驶舱',84,168)
    seats.forEach(({x,z,name},i)=>{
     line(152+x*13,py(z)-7,16,14,i===boat.seat?orange:'#547185')
     text(name.slice(0,2),160+x*13,py(z)+3,white,9)

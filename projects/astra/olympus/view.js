@@ -90,7 +90,7 @@ const sections=atlas(camera,orbit,wake,hub=>{
  syncCabins()
  if(!above(person)&&!portOps.inside()&&!climb.inside())deck.sync(person);deck.syncEngineering(systems,catalog,hot())
  deck.syncRadial({...rail,hub:hub||201,offset:hub?90:0,inDepot:hub===431,refreshStock:true,liveStock:mission.live,receiving:null},0)
-},frame,portOps)
+},frame,portOps,()=>boat.desk.s.home)
 $('seeBuilt').onclick=e=>{e.preventDefault();frame('shipPlan')}
 const shots={
  hangars:[316,-.3,1,.45,285,192],
@@ -162,7 +162,7 @@ function load(slots){
   if(id)fitModule(mount,i,catalog.get(id))
   mount.traverse(o=>o.layers.enable(18))
  }
- notes[4]='全长 680 米　·　环径 210 米　·　K1 已装 '+slots.filter(Boolean).length+'/4　·　舰腹母港 C'
+ notes[4]='全长 680 米　·　环径 210 米　·　K1 已装 '+slots.filter(Boolean).length+'/4　·　双舷 B　·　母港 C'
 }
 load(systems.slots)
 for(const n of names){
@@ -205,13 +205,17 @@ $('file').onchange=async e=>{
  e.target.value=''
 }
 async function exportAssembly(portOnly){
- if(!portOnly&&boat.pilot()&&!['就座','乘坐'].includes(flight.phase)){say('请先将信使号回收至上置机库');return}
+ if(!portOnly&&(monitor.inFlight()||boat.pilot()&&!['就座','乘坐'].includes(flight.phase))){say('请先将信使号回收至上置机库');return}
  const button=$(portOnly?'pcExport':'save');button.disabled=true
  try{
   const n=stage,copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.37.0',rise,units:'m',berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.38.0',rise,units:'m',berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(!portOnly&&n===4){
+   copy.userData.hangars={plan:'B',standard:boat.desk.online.map(b=>b.id),service:['HL','HR'],
+    vehicle:'EX-01',berth:boat.desk.s.home.id,cargo:'LC-01',levels:[...levels],k1:[...systems.slots]}
+  }
   const buffer=await new GLTFExporter().parseAsync(copy,{binary:true,onlyVisible:true})
   const url=URL.createObjectURL(new Blob([buffer],{type:'model/gltf-binary'}))
   const a=document.createElement('a');a.download=portOnly?'Olympus-C-'+rise+'m.glb':'Olympus-01-stage-'+(n+1)+'.glb';a.href=url;a.click()
@@ -248,7 +252,7 @@ const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
 const lock=airlock(person,portOps.safeRadius,()=>hot()||!!monitor.duty()||boat.pilot()),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
-for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19])m.layers.enable(layer)
+for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20])m.layers.enable(layer)
 let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
@@ -380,13 +384,16 @@ gateStop.onclick=()=>{
  person.x=313;person.z=0;yaw=-Math.PI/2;pitch=0;wake()
 }
 $('stations').append(gateStop)
+function hallShortcut(){
+ return inDock()&&climb.inside()&&[0,...levels].includes(person.y)&&!climb.cars.some(a=>a.trip?.ride)&&!boat.pilot()&&Math.abs(person.z)<45.5
+}
 function visitHangar(d){
  if(!inside)$('enter').click()
- if(!activeSides.includes(d)||inPassage()||skyLift.moving||car.moving||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||portOps.inside()||seated){
+ if(!activeSides.includes(d)||!hallShortcut()&&(inPassage()||skyLift.moving||car.moving||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||portOps.inside()||seated)){
   say('请先回到主轴通道');return
  }
  release();rail.delivery.lineView='';rail.delivery.follow=false
- person.x=hoists[0];person.z=.43*d;yaw=d*Math.PI/2;pitch=0
+ person.y=person.target=0;person.x=hoists[0];person.z=.43*d;yaw=d*Math.PI/2;pitch=0
  syncCabins();wake()
 }
 for(const d of activeSides){
@@ -399,7 +406,8 @@ $('flightLift').onclick=()=>{if(climb.ride(person.y?0:levels[0])){release();wake
 $('levelSwitch').onclick=()=>{if(climb.ride(otherLevel())){release();wake()}}
 function dockEntry(){
  if(!inside)$('enter').click()
- if(inPassage()||skyLift.moving||car.moving||climb.inside()||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||boat.pilot()||portOps.inside()||seated||monitor.duty()){
+ if(boat.pilot()||boat.present()&&Math.abs(person.z)>=45.5)return
+ if(monitor.duty()||!hallShortcut()&&(inPassage()||skyLift.moving||car.moving||climb.inside()||person.y||person.target||tram.active()||aboardWay()||atO1()&&person.z>1.2||inDock()||inService()||portOps.inside()||seated)){
   say('请在主轴通道、信使号停泊后进入');return
  }
  release();rail.delivery.lineView='';rail.delivery.follow=false
@@ -1327,7 +1335,7 @@ function walk(dt){
  if(atPort)portPassenger.sync(cam)
  else $('pcTravel').hidden=true
  if(!$('mapBox').hidden&&atPort)portChart(person,yaw,portOps)
- else if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?(wing?{wing:true,down:boat.wing.down}:car.lower?{lower:true}:duty?{...flight,remote:true,phase:duty.dock||'停泊'}:flight):null,rail.delivery.collect)
+ else if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?(wing?{wing:true,down:boat.wing.down}:car.lower?{lower:true}:duty?{...flight,remote:true,phase:duty.dock||'停泊'}:flight):null,rail.delivery.collect,boat.desk)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
  if(onHangar(person)&&!windowBay&&Math.abs(person.z)>47&&cam.position.distanceToSquared(berth.craft.position)<130)cam.layers.enable(3)
  const cutaway=tailCam&&flight.phase==='就座'
@@ -1376,6 +1384,7 @@ const portDesk=portConsole({
 const portPassenger=passengerPanel({ops:portOps,person,release,wake,look:y=>{yaw=y;pitch=0;wake()}})
 $('pcSection').onclick=()=>{frame('insidePlan');sections.port()}
 $('portEntry').onclick=portEntry
+$('liveHangarPlan').onclick=()=>$('hangars').click()
 $('livePortPlan').onclick=$('hbBuilt').onclick=()=>$('portC').click()
 $('portKit').onclick=()=>{
  $('portC').click()
@@ -1383,7 +1392,8 @@ $('portKit').onclick=()=>{
  if($('pcPanel').hidden)$('pcToggle').click()
 }
 const flightDesk=hangarHud({
- boat,model:berth.hangars,frame,camera,orbit,enter:visitHangar,board:dockEntry,
+ boat,model:berth.hangars,scene,frame,camera,orbit,enter:visitHangar,board:dockEntry,
+ section:b=>{frame('insidePlan');sections.hangar(b)},
  occupied:()=>!!monitor.duty()||mission.active(),release,wake,
  focus(shot){
   for(const o of stages[2])o.visible=!['overview','axial','cargo'].includes(shot)
@@ -1396,6 +1406,7 @@ build(4);size()
 const updateHud=hud({repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
 if(['#portC','#portNeck','#portFront','#portLink','#portRoute'].includes(location.hash))frame('portC')
 if(location.hash==='#portWalk')portEntry()
+if(location.hash==='#hangarDeck'){frame('insidePlan');sections.hangar()}
 if(location.hash==='#portSection')$('pcSection').click()
 if(['#harbour','#harbourA','#harbourB','#harbourC','#harbourD','#harbourEnd','#harbourGate','#harbourShell','#harbourDrive','#harbourLoop','#harbourPath','#harbourLink'].includes(location.hash))frame('harbour')
 if(['#fleet','#fleetA','#fleetB','#fleetC','#fleetBay','#fleetKeel'].includes(location.hash)||/^#fleet[ABC][1-7]$/.test(location.hash))frame('fleet')

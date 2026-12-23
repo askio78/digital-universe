@@ -51,21 +51,36 @@ export function dock(ship){
  const doors=[],locks=[]
  const sleeve=new T.Group(),clamps=[]
  sleeve.name='EX-01 / 伸缩登艇廊';rack.add(sleeve)
+ // The flexible section collapses between two fixed-size doorframes.
+ const bellows=group(sleeve,'折叠密封段'),end=group(sleeve,'接艇框与密封圈')
+ const hinge=36.5,head=38.26,stroke=1.46
  for(const k of [-1,1]){
   const jaw=group(rack,'EX-01 / 分体锁臂');clamps.push(jaw)
-  for(const z of [43.1,48.6]){
+  for(const z of [42.97,49.03]){
    box(jaw,charcoal,k*4.9,-4.2,z,1.33,1.4,1.26)
    box(jaw,steel,k*4.9,-3.18,z,.86,1.4,1)
    box(jaw,gold,k*4.51,-2.37,z,1.57,.47,1.09)
    box(jaw,ice,k*4.52,-2.35,z-.56,.62,.13,.05)
-   box(jaw,steel,k*3.86,-2.05,z,.32,.45,.74)
+   box(jaw,steel,k*3.77,-2.05,z,.32,.45,.74)
+   box(jaw,charcoal,k*3.72,-1.7925,z,.19,.065,.68)
   }
-  box(sleeve,steel,k*1.6,0,39.64,.94,3.75,.35)
-  box(sleeve,gold,k*2.07,0,39.63,.1,3.78,.37)
-  box(sleeve,ice,k*2.135,0,39.63,.04,2.5,.13)
+  box(end,steel,k*1.61,-.19,39.384,.92,3.24,.39)
+  box(end,gold,k*2.07,-.19,39.394,.1,3.24,.39)
+  box(end,ice,k*2.135,0,39.39,.04,2.5,.13)
+  box(end,charcoal,k*1.33,-.16,39.7,.22,3.04,.24)
+  for(let j=0;j<8;j++){
+   const z=hinge+.11+.22*j
+   box(bellows,j%2?charcoal:steel,k*1.93,0,z,.43,3.83,.105)
+   box(bellows,charcoal,0,1.894*k,z,4.14,.25,.105)
+  }
  }
- for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,30,1.94],[30,35.9,1.94],[34,36.5,1.94],[36.5,39.8,1.94]]){
-  const z=(a+b)/2,base=a===36.5?sleeve:a===34?passage:shipBase
+ // The top lip stops at the aft fairing. The floor and side seals seat
+ // against the lower sill and the jambs, each at its own offset.
+ box(end,charcoal,0,1.69,39.42,3.85,.34,.08)
+ box(end,steel,0,1.355,39.666,2.67,.23,.172)
+ box(end,steel,0,-1.82,39.585,3.85,.24,.41)
+ for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,30,1.94],[30,35.9,1.94],[34,hinge,1.94],[hinge,head,1.94],[head,39.38,1.94]]){
+  const z=(a+b)/2,base=a===head?end:a===hinge?bellows:a===34?passage:shipBase
   box(base,steel,0,-1.82,z,2*w,.24,b-a)
   box(base,charcoal,0,1.84,z,2*w,.28,b-a)
   for(const k of [-1,1]){
@@ -96,8 +111,8 @@ export function dock(ship){
   }
   sign(base,'LC-01   /   物资调度',k*3.56,.55,18,4,-k*Math.PI/2)
  }
- for(const [z,t] of [[1.67,'LC-01   /   物流'],[21.8,'货运与检疫   /   01'],[39.5,'EX-01   /   信使']]){
-  const base=z>39?sleeve:shipBase
+ for(const [z,t] of [[1.67,'LC-01   /   物流'],[21.8,'货运与检疫   /   01'],[39.05,'EX-01   /   信使']]){
+  const base=z>39?end:shipBase
   box(base,charcoal,0,1.28,z,4,.85,.2)
   sign(base,t,0,1.26,z-.12,2.92)
  }
@@ -149,7 +164,7 @@ export function dock(ship){
  for(let i=0;i<6;i++)box(base,i%2?gold:ice,-1.28+i*.52,-.18,35.621,.37,.082,.08)
  for(const k of [-1,1]){
   const door=new T.Group();craft.add(door);doors.push(door)
-  const lock=new T.Group();sleeve.add(lock);locks.push(lock)
+  const lock=new T.Group();end.add(lock);locks.push(lock)
   box(lock,steel,0,-.27,39.72,1.16,2.86,.14)
   box(lock,gold,0,.2,39.63,.99,.11,.05)
   sign(lock,k<0?"01  /  登艇":"EX  /  01",0,-.12,39.638,.94)
@@ -188,7 +203,7 @@ export function dock(ship){
  box(craft,white,0,-1.48,4.96,4.96,.74,2.45)
  box(craft,charcoal,0,-.99,4.32,3.38,.44,.91)
  const exhaust=jets(craft,box)
- const instruments=cabin(craft,sleeve,box,sign)
+ const instruments=cabin(craft,end,box,sign)
  sign(craft,'信使   /   EX-01',0,-.94,3.84,2)
  for(const k of [-1,1]){
   box(craft,white,k*1.78,-.1,-6,1.28,3.6,.36)
@@ -207,15 +222,21 @@ export function dock(ship){
   g.add(m)
  }
  for(const g of [base,craft,rack])g.traverse(o=>o.layers.enable(1))
+ // Exterior cargo cutaway uses the live equipment and sample, independent of the cabin camera.
+ for(const g of [depot.root,trunk.root,bay.capsule])g.traverse(o=>o.layers.enable(20))
+ let dispatcher
  const illuminate=cabinLighting(craft)
  return {trunk,access,works,base,logistics,facility,craft,hangars,rack,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s,desk){
   const b=s.berth||mainBay
-  hangars.update(s,desk);access.sync(desk,s)
+  if(desk)dispatcher=desk
+  hangars.update(s,dispatcher);access.sync(dispatcher,s)
   rack.position.set(b.x,b.y,b.z-46*b.d)
   rack.rotation.y=b.d<0?Math.PI:0
-  rack.visible=s.locked||['解锁','开坞','锁定','进坞','离舰'].includes(s.phase)
+  rack.visible=true
   frame.docked(s)
-  sleeve.position.z=-3.3*s.retract
+  end.position.z=-stroke*s.retract
+  bellows.scale.z=1+end.position.z/(head-hinge)
+  bellows.position.z=hinge*(1-bellows.scale.z)
   clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*1.96*s.release)
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))
   craft.rotation.set(-s.bank,s.yaw??Math.PI*T.MathUtils.smoothstep(s.r,76,145),0)
@@ -228,7 +249,10 @@ export function dock(ship){
   exhaust(s,heat)
   illuminate(s.light)
   instruments(s)
-  locks.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.link*1.16))
-  doors.forEach((g,i)=>g.position.x=(i?1:-1)*(.58+s.hatch*1.16))
+  // Each roll-up leaf packs toward the side frame, clear of the boarding path.
+  for(const [pair,travel] of [[locks,s.link],[doors,s.hatch]])pair.forEach((g,i)=>{
+   g.scale.x=1-.94*travel
+   g.position.x=(i?1:-1)*(1.16-.58*g.scale.x)
+  })
  }}
 }
