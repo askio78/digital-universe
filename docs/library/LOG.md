@@ -228,6 +228,17 @@ MYR-01 已接入 D01 低温仓。增设磁轨、充电座、独立检视、动�
 - 63 个测试文件通过。额外验证三档模型、60 Hz 四座回运采样、封存浓液签收与刷新恢复、舱外避让、窄屏、F2、换装存储和 GLB 节点。功能提交 `f59ee26`。Git 标签 `v0.37.0` 记录发布快照，`v0.36.0` 保留上版交接基线。
 - [V0.37.0 母港验收](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portC) · [短颈与 B1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portNeck) · [L03 登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.37.0/#portWalk) · [V0.36.0 原始评审](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.36.0/#harbourLoop)。Drive 按版本追加归档，工程包和私有校验记录存放在 08。
 
+## V0.38.0 · 2026-12-23
+
+[V0.38.0 五页图解验收手册](../../assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](../../assets/olympus/hangar-cell.jpg) · [通高机务间](../../assets/olympus/hangar-shop.jpg) · [货运剖视图](../../assets/olympus/hangar-cargo.jpg)
+
+[V0.38.0 上置双舷机库](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangars) · [B 与 C 舰尾正视](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarFront) · [机库拆盖](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarSection) · [跨舷货运](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarCargo) · [主梯入库](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarWalk) · [登艇](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#dock)
+
+- 从 v0.37.0（8b012b0）接续。1cb5381 修主轴、P3 与气闸、跨页写入、F2 和计时。27807d6 独立 LC-01 并将 DK-04 改为选装。9ec7835 右舷试飞。f5930a5 左舷备降与隔离。1b4e110 迁移货运并撤销单泊位。91a36ed 扩至 16＋2，同步规划、舱室剖视、小地图和导出。详见[六阶段记录](../olympus/twin-hangars.md)。
+- 68 份自动测试通过。另测 896 个折翼位置、74 个收廊位置及 11 个开锁位置。HR-01 起飞、HL-08 回收、机务断复电、自动实采、W05、W06 与 B1 均已复核。20 kg 水冰 = TK-01 4 + 回注 9 + E02 基质 2 + 三站浓液 4 + R02 残料 1。浓液中的 2 kg 由 M02 经 B1 交 LC-01，未重复加总。
+- 保留库存、K1 配装及 C 弧底原格式，旧页须关闭后再写入。仅本地库存和改装设置按各自存档机制保留。机库调度、人员与演练每次重置。个人存档未随工程上传。
+- Git 标签 v0.38.0 对应正式快照，保留 v0.37.0 与 v0.36.0 两条独立页面。每阶段单独保留源码。工程包、模型、离线网页、档案与远端逐项校验结果按[恢复规则](RECOVERY.md)另存私有归档。
+
 ## 下一阶段建议，尚未实现
 
 1. 在现有 C 方案上验证单泊位气密、锁座载荷、喷流与安全脱离。另复核 X02 选址和 B1 接收分类区，待用户确认后施工。

@@ -19,10 +19,10 @@ h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line)
 @media(max-width:650px){article{grid-template-columns:1fr auto;padding:14px 0;gap:5px}.cols{display:none}article span{grid-column:1/-1;grid-row:2}nav{gap:5px}button{padding:6px 9px}aside{padding:10px 12px}}
 @media print{body{color-scheme:light;background:white}*{color:#142637!important;background:none!important}nav,.bar,footer{display:none}article{break-inside:avoid;padding:7px}article[hidden]{display:grid!important}}
 </style>
-<header><code>OLYMPUS-01　/　1.71</code><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html?rev=171">全舰建造计划 ↗</a></header>
+<header><code>OLYMPUS-01　/　1.72</code><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html?rev=172">全舰建造计划 ↗</a></header>
 <main>
 <h1>全舰命名册</h1>
-<p>奥林匹斯级深空潜航母舰　·　V0.37.0 工程基线</p>
+<p>奥林匹斯级深空潜航母舰　·　V0.38.0 工程基线</p>
 <aside><b>一个名称对应一项职责。</b>　系统名说明谁负责，设施名说明在哪里处理，设备编号指向具体对象。这里同时收录已定名和储备项目，右侧标注建设进度。</aside>
 <div class="bar"><input type="search" id="query" aria-label="检索全舰命名册" placeholder="输入雅典娜、ATHENA、H01 或职责" autocomplete="off"><button id="clear">重置</button><output id="count" aria-live="polite"></output></div>
 <nav aria-label="名称类别">
@@ -45,7 +45,10 @@ h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line)
 <article data-type="unit"><b>奥林匹斯号<code>OLYMPUS-01</code></b><span>奥林匹斯级深空潜航母舰。全舰名称和编号用于跨舰识别。</span><i>在建</i></article>
 <article data-type="unit"><b>舰腹母港 C<code>01 / 02 / 03</code></b><span>三舰共用中空弧框。01 中央远征探索舰，02 左舷行星登陆舰，03 右舷工程资源舰。子舰名待定。</span><i>已装配</i></article>
 <article data-type="unit"><b>母港人员接驳<code>L03</code></b><span>主轴 318 米右舷入口、短颈检修层、弧顶接驳厅、弧轨与三个泊位。</span><i>可乘坐</i></article>
-<article data-type="unit"><b>信使号<code>EX-01</code></b><span>舰载探索艇，承担外出采集、返航与卸货任务。</span><i>可操作</i></article>
+<article data-type="unit" data-alias="HL-01 HL-08 HR-01 HR-08 D01 D02"><b>上置双舷机库 B<code>HL / HR</code></b><span>左舷 HL，右舷 HR。每舷 01–04 为下层，05–08 为上层，另有一处通高机务间。原 D01 单泊位退役。</span><i>16＋2</i></article>
+<article data-type="unit" data-alias="物流 B1 M02 TK-01 K01 D01"><b>舰内物流区<code>LC-01</code></b><span>承接旧库的接收、低温仓、检疫、加工和回箱。B1 保留原 M02 回运线和四个接收座。</span><i>已接通</i></article>
+<article data-type="unit" data-alias="K1 B1 B2"><b>小艇对接平台<code>DK-04</code></b><span>K1 任务选装。常规配装卸下，保留锁座和封盖，让出母港中孔。</span><i>可改装</i></article>
+<article data-type="unit"><b>信使号<code>EX-01</code></b><span>一艘六座探索艇，初始停靠 HR-01。保留腹部 D-01 无人机舱和实采卸货能力。</span><i>可操作</i></article>
 <article data-type="unit" data-alias="MYRMIDON"><b>工蚁<code>MYR-01</code></b><span>机器人型号。W01 至 W06 区分作业岗位，H01 三指手、H02 重载夹具属于末端工具。</span><i>已有作业演练</i></article>
 <article data-type="unit"><b>船坞设备位<code>H01 / H02</code></b><span>船坞 H01 为卷扬机组，船坞 H02 为重装预留位。调度或检索时须带上「船坞」。</span><i>静态模型 / 预留</i></article>
 <article data-type="reserve"><b>伊里斯<code>IRIS</code></b><span>通信系统。赫尔墨斯只负责导航和远航规划。</span><em>储备</em></article>
@@ -57,13 +60,13 @@ h2{font-size:20px;margin:32px 0 10px}section{border-bottom:1px solid var(--line)
 <p id="empty" hidden>没有匹配条目，可重置后按职责或编号查找。</p>
 <section>
 <h2>编号如何使用</h2>
-<p>大型挂载暂拟 X01 船坞、X02 哈迪斯。D01 沿用现有左舷船坞编号，D02 为右舷候选机库。舰腹 01 至 03 为母港泊位号。K1 腹挂位 B1、B2 与封存浓液回运线 B1 分属两套编号，引用时注明系统。舱室沿用 M02、D01、R02，线路沿用 B1、K01。跨专业引用时写全所属对象，例如「船坞 / H01 卷扬机组」与「工蚁 MYR-01 / H01 三指手」。保留模型节点、历史编号和存档键。</p>
+<p>双库内部编号为 HL、HR，机务吊架为各自的 H03。D01、D02 成对出现时为早期比选，D01 前缀的静态单元资产保留原编号。X02 哈迪斯仍待定址。舰腹 01 至 03 为母港泊位号。K1 腹挂位 B1、B2 与封存浓液回运线 B1 分属两套编号。跨专业引用时写全所属对象，例如「LC-01 / H01 卷扬机组」与「工蚁 MYR-01 / H01 三指手」。</p>
 <p><b>哈迪斯分区提案</b>　HAD-01 接收分类　·　HAD-02 有机处理　·　HAD-03 工业拆解　·　HAD-04 隔离　·　HAD-05 塔尔塔罗斯。封存位可写作 <code>HAD-05/A01</code>。这些位置尚未施工。</p>
 <h2>沿一批浓液看分工</h2>
-<p>以拟建的 M02 至 D01 为例，盖亚记录水量损耗，波塞冬输送可泵送浓液，哈迪斯接收并分离可回收物，塔尔塔罗斯仅封存最终残余物。现阶段 B1 可把密封箱送到 D01 暂存，管输和终端处置尚未接通。</p>
+<p>以 M02 至 LC-01 的浓液回运为例，盖亚记录水量损耗，波塞冬输送可泵送浓液，哈迪斯接收并分离可回收物，塔尔塔罗斯仅封存最终残余物。现阶段 B1 可把密封箱送到 LC-01 暂存，管输和终端处置尚未接通。</p>
 </section>
 </main>
-<footer><span>档案版 1.71　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/f8ffdfd4dd17ef0bd75cc482a80a92c1be971c8a/docs/olympus/README.md#L32-L46">原始职责表 ↗</a></footer>
+<footer><span>档案版 1.72　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/f8ffdfd4dd17ef0bd75cc482a80a92c1be971c8a/docs/olympus/README.md#L32-L46">原始职责表 ↗</a></footer>
 <script>
 const query=document.querySelector('#query'),tabs=[...document.querySelectorAll('nav button')],rows=[...document.querySelectorAll('article')]
 let type='all'

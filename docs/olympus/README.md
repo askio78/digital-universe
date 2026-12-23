@@ -1,8 +1,10 @@
 # 数字宇宙 · 世界观与工程档案
 
-**第一卷　奥林匹斯计划**　·　档案版 1.71　·　工程基线 ASTRA-07 V2.0
+[V0.38.0 五页图解验收手册](../../assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](../../assets/olympus/hangar-cell.jpg) · [通高机务间](../../assets/olympus/hangar-shop.jpg) · [货运剖视图](../../assets/olympus/hangar-cargo.jpg)
 
-[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [母港 C 施工记录](port-c.md) · [港区实景](../../assets/olympus/index.html#portC) · [检修层与登舰](../../assets/olympus/index.html#portWalk) · [挂架比选](../../assets/olympus/index.html#harbourLoop) · [机械挂架](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
+**第一卷　奥林匹斯计划**　·　档案版 1.72　·　工程基线 ASTRA-07 V2.0
+
+[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [双舷机库施工与验收](twin-hangars.md) · [母港 C 施工记录](port-c.md) · [港区实景](../../assets/olympus/index.html#portC) · [检修层与登舰](../../assets/olympus/index.html#portWalk) · [挂架比选](../../assets/olympus/index.html#harbourLoop) · [机械挂架](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
 **长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
@@ -20,7 +22,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.37.0 已安装 C 共用弧形母港。三舰水平泊靠，L03、检修层、两舷与中央登舰通路已贯通。D 挂架仍属比选，双舷机库暂按上置规划。原 D01 保留。已完成哈迪斯挂载三维比选与波塞冬全舰管网规划。B1 已开通 M02 至 D01 封存浓液回运。已贯通水冰实采、入库、三舱用水与本舱回收。跨区再处理待建，长期目标为独立执行跨星系探索任务 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.38.0 已完成双舷机库 B 和中空弧形母港 C。EX-01 可跨舷回库，LC-01 接收样品与 B1 浓液。 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -62,6 +64,18 @@
 OLYMPUS-01 沿用 680 米全长和直径 210 米的双环。选择「龙骨」查看轴向通道，再依次装上舰首、双环和三联动力舱。最后选择「舾装」查看挂载。可在任一阶段导出当前可见模型。
 
 在星渊号工作台导出 K1 方案后，使用总装台的「导入 K1」预览四个安装位的配置。预览仅在当前页面有效，不会改写原型舰存档。
+
+### V0.38.0 上置双舷 B · 六阶段交接
+
+[V0.38.0 上置双舷机库](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangars) · [B 与 C 舰尾正视](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarFront) · [机库拆盖](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarSection) · [跨舷货运](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarCargo) · [主梯入库](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarWalk) · [登艇](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#dock)
+
+[施工记录和试飞说明](twin-hangars.md) · [机库实景](../../assets/olympus/hangar-overview.jpg) · [双库与三舰](../../assets/olympus/hangar-axial.jpg) · [标准位与通高工位](../../assets/olympus/hangar-section.jpg)
+
+- 现役以本节和交接单为准。原单泊位 D01 已撤销。左舷 HL、右舷 HR 各设四列双层标准位和一座通高机务间。两库均位于 X=262–370，舷向中心 Z=±58，中心高 35 米，层高坐标 28.5 / 41.5 米。X=324.5 主梯、303.4 备用梯分别连接两层。单独保留 L02 和 O1。下舷工业与舰背扩建位置留待评审。
+- 唯一一艘信使号 EX-01 默认在 HR-01。可在 16 位间预约、改降、故障避让。折翼出闸后展开。机务间支持吊架自检、空载救援、清洁与消防阀组自检。实际操控、舱内步行与远程实采共用同一套设备与库存。通高工位专供机务，不能按常驻艇计数。
+- 样品筒由舷侧货梯交给 LC-01，右舷沿标高 19.35 米横轨越过主轴。原低温仓、C01、Q01、处理翼、工蚁与 K01 长途设备继续工作。实采全程以一批 20 kg 水冰核算，M02 的 2 kg 浓液经 B1 原轨签收。舰腹 C 的承力架、检修层、加强筋、三舰水平与三档弧底全部保留。
+- 既有审查图出现 D01、D02、24 艘、侧舰 30° 或前腹平台，均应按版本辨读。双舷总体 B 与舰腹母港 C 是两项相互独立的决策。DK-04 平台与弧框主要为轴向投影遮挡，保留为任务选装。上置双库已经承担常规接驳。
+- X02 实施、独立子舰飞行、24＋2 加长、并发出航与波塞冬实际通液均未启动。下一步先试一座子舰泊位的载荷、压差和喷流。历史记录按原时点保留，旧页体验请使用对应固定版本。
 
 ### V0.37.0 舰腹母港 C · 总装与登舰
 
@@ -841,10 +855,10 @@ V0.5 原始活动范围限定在舰首左舷（V0.6 已扩展），沿舰长方�
 | --- | --- | --- |
 | TK-01 低温储罐 | A1 | 38 吨 |
 | FR-02 集装货架 | A2 | 64 吨 |
-| DK-04 对接平台 | B1 | 52 吨 |
+| DK-04 对接平台 | 星渊号原型 B1，奥林匹斯号 V0.38.0 改为选装 | 52 吨 |
 | RX-03 深空天线 | 库存，B2 留空供试装 | 16 吨 |
 
-当前质量仅统计已安装的附加组件。配置格式为 `astra-680/k1`，顺序为 A1、A2、B1、B2。V0.37.0 腹挂 TK-01 与 FR-02 时由转接座向相邻重力环偏置 7.5 米，两个接口与原点保持不变。更换设备前导出 JSON。修改接口时保留旧编号或提供迁移方式。
+奥林匹斯号默认仅装 TK-01 与 FR-02，两个腹挂位留空。当前质量仅统计已安装的附加组件。配置格式为 `astra-680/k1`，顺序为 A1、A2、B1、B2。V0.37.0 腹挂 TK-01 与 FR-02 时由转接座向相邻重力环偏置 7.5 米，两个接口与原点保持不变。更换设备前导出 JSON。修改接口时保留旧编号或提供迁移方式。
 
 - [工作台构建与存档说明](../../projects/astra/workbench/README.md)
 - [舰体、接口和组件定义](../../projects/astra/workbench/ship.js)
