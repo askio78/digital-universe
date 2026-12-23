@@ -1,4 +1,6 @@
 import {levels,hoists,commissioned,here,label,prefix,clamp,smooth} from './hangars.js'
+// The escape car has less depth to leave a clear gap to the processing wing.
+export const doorSpace=(a,z)=>a?.i?(Math.abs(z)-.34)/.85:Math.abs(z)
 export const decks=[0,...levels]
 export const deckName=y=>y===0?'主轴':y===levels[0]?'下层':'上层'
 export const activeSides=Array.from(new Set(commissioned.map(b=>b.d)))
@@ -9,7 +11,7 @@ export function crewAccess(p,boat){
  const station=()=>Math.abs(p.z)<8.4&&shaft()
  const board=()=>{
   const a=station()
-  return a&&Math.abs(p.z)>=3.36&&Math.abs(p.z)<=5.53&&Math.abs(p.x-a.x)<=1.16&&a.y===p.y&&!a.trip?a:null
+  return a&&doorSpace(a,p.z)>=3.36&&doorSpace(a,p.z)<=5.53&&Math.abs(p.x-a.x)<=1.16&&a.y===p.y&&!a.trip?a:null
  }
  const motion=()=>cars.some(c=>c.trip)
  function travel(a,y,ride){
@@ -21,7 +23,7 @@ export function crewAccess(p,boat){
  function call(){
   const a=station()
   if(!a||!decks.includes(p.y)||a.y===p.y||a.trip)return
-  const z=Math.abs(p.z)
+  const z=doorSpace(a,p.z)
   if(p.y===0?z<2.6:z>6.32)travel(a,p.y,false)
  }
  function tick(dt){
@@ -55,12 +57,12 @@ export function crewAccess(p,boat){
     return a&&Math.abs(x-a.x)<1.32
    }
    if(!a)return false
-   const delta=Math.abs(x-a.x)
-   if(!p.y&&u<2.41)return delta<=1.04
-   if(p.y&&u>6.5)return delta<=1.04
+   const delta=Math.abs(x-a.x),v=doorSpace(a,z)
+   if(!p.y&&v<2.41)return delta<=1.04
+   if(p.y&&v>6.5)return delta<=1.04
    if(a.trip||a.y!==p.y)return false
-   if(u<=3.14)return !p.y&&delta<=.91
-   if(u>=5.79)return p.y&&delta<=.91
+   if(v<=3.14)return !p.y&&delta<=.91
+   if(v>=5.79)return p.y&&delta<=.91
    return delta<=1.24
   }
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.045))
@@ -72,13 +74,14 @@ export function crewAccess(p,boat){
  }
  function description(){
   const a=station(),u=Math.abs(p.z),d=Math.sign(p.z)
+  if(u<.05)return
   const b=boat.desk.s.home,forward=b.x>p.x?'舰尾':'舰首'
   if(!inside()&&!(!p.y&&Math.abs(p.z)<=1.2&&a))return
   if(boat.pilot()||u>46.01)return
   const lift=a&&u<8.4
   const status=lift?a.name:prefix(d)+' · '+deckName(p.y)+' · '+(u<33?'密封连廊':u<41.5?'候船厅':p.x<299?'机务观察廊':'登艇走廊')
   const info=lift?a.trip?(a.trip.ride?'正在前往':'呼梯中 · 请等候')+' '+deckName(a.dest):board()?'R '+(p.y?'返回主轴':'前往下层')+' · 可选择其他楼层':u<2.41?'沿标线进入'+label(d)+'机库电梯':p.y?'向舷外走至候船厅，回程可乘任一梯':'向主轴方向走出':u<41.5?'沿标线往舷外 · 由另一部梯也可返回主轴':
-    !boat.desk.s.parked?'飞行中 · 等待复压，沿青线返回主梯':b.d!==d?'信使号在'+label(b.d)+' · 乘梯回主轴过舷':b.y!==p.y?'信使号在'+deckName(b.y)+' · 主梯 324.5 m，备用梯 304.5 m':
+    !boat.desk.s.parked?'飞行中 · 等待复压，沿青线返回主梯':b.d!==d?'信使号在'+label(b.d)+' · 乘梯回主轴过舷':b.y!==p.y?'信使号在'+deckName(b.y)+' · 主梯 324.5 m，备用梯 303.4 m':
     Math.abs(p.x-b.x)<1.38?'沿橙线向舷外登艇 · 到双门前按 E':b.id+' 朝'+forward+' '+Math.abs(b.x-p.x).toFixed(1)+' m · 主梯 324.5 m'
   return {status,info}
  }

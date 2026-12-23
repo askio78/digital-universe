@@ -122,6 +122,11 @@ export function sortie(p,portRadius=()=>0,desk=traffic()){
   }
  }
  function leave(){if(['就座','乘坐'].includes(s.phase)&&s.locked&&s.power==='断电'){s.seat=-1;set('停泊')}}
+ function waveOff(){
+  if(s.phase!=='返航')return false
+  set('自由飞行')
+  return true
+ }
  function orbit(){
   if(s.phase==='自由飞行'){s.start={offset:Math.atan2(Math.sin(s.bank-s.a),Math.cos(s.bank-s.a)),x:s.x,r:s.r,a:s.a};s.lap=0;set('绕舰巡航')}
   else if(s.phase==='绕舰巡航')set('自由飞行')
@@ -142,6 +147,11 @@ export function sortie(p,portRadius=()=>0,desk=traffic()){
    if(!s.hatch)s.link=move(s.link,0)
   }
   const u=t=>ease(Math.min(s.time/t,1))
+  if(flying())s.gate=Math.max(0,s.gate-dt*.5)
+  if(s.phase==='返航'){
+   const approach=Math.max(0,Math.min(1,1-(s.duration-s.time)/2))
+   s.gate=Math.max(approach,s.gate-dt*.5)
+  }
   switch(s.phase){
    case '就座':
     s.timer+=dt
@@ -164,6 +174,7 @@ export function sortie(p,portRadius=()=>0,desk=traffic()){
     break
    case '离舰':
     Object.assign(s,railPose(s.berth,u(6)))
+    if(s.time>=4)s.gate=1-ease(Math.min(1,(s.time-4)/2))
     if(s.time>=6)set('自由飞行')
     break
    case '绕舰巡航':{
@@ -220,5 +231,5 @@ export function sortie(p,portRadius=()=>0,desk=traffic()){
   }
   thrust(s,prev,dt,manual?[forward,strafe,lift]:null)
  }
- return {desk,local,present,gangway,syncPort,wing,inWing,car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
+ return {desk,local,present,gangway,syncPort,wing,inWing,car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,waveOff,step,walk}
 }

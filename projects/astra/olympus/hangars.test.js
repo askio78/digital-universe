@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {commissioned,mainBay,traffic,levels,hoists,railPose,bayAt,cells,positionOf,foldedWidth,opening} from './hangars.js'
-import {crewAccess,activeSides} from './hangarCrew.js'
+import {crewAccess,activeSides,doorSpace} from './hangarCrew.js'
 import {sortie} from './sortie.js'
 import {position} from './thrust.js'
 assert.equal(new Set(cells.map(b=>b.id)).size,16)
@@ -31,7 +31,7 @@ for(const d of activeSides)for(const level of levels)for(const i of [0,1]){
  z(43.5);assert(Math.abs(p.z*d-43.5)<.01)
  x(282);z(52);assert(Math.abs(p.z)<45.5)
  z(43.5);x(hoists[1-i]);z(4.4)
- assert(Math.abs(p.z)>6.45)
+ assert(doorSpace(access.station(),p.z)>6.45)
  tick(220);z(4.4);assert(access.ride(0))
  tick(220);z(0);assert(!access.inside()&&p.y===0)
 }

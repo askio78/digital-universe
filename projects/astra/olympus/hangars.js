@@ -1,7 +1,7 @@
 // Location data shared by the hull, crew collision map, plots, logistics and flight.
 // +X points aft, +Y dorsal and +Z port. Standard cells face directly outboard.
 export const levels=[28.5,41.5],centres=[307.5,324.5,341.5,358.5]
-export const hoists=[324.5,304.5],sides=[1,-1],lounge=43.5
+export const hoists=[324.5,303.4],sides=[1,-1],lounge=43.5
 export const label=d=>d>0?'左舷':'右舷'
 export const prefix=d=>d>0?'HL':'HR'
 export const hullSize=[108,29,32] // X,Y,Z
@@ -12,7 +12,7 @@ export const cells=sides.flatMap(d=>levels.flatMap((y,tier)=>centres.map((x,col)
 })))
 export const bayAt=id=>cells.find(b=>b.id===id)
 export const mainBay=bayAt('HR-01')
-export const commissioned=[mainBay]
+export const commissioned=[mainBay,bayAt('HL-01')]
 export const serviceBox=d=>[282,35,58*d,34,26,32]
 export const positionOf=b=>[b.x,b.y,b.z]
 export const here=p=>p.x>=262&&p.x<=370&&Math.abs(p.z)>1.2&&levels.includes(p.y)
@@ -37,16 +37,33 @@ export const servicePoint=d=>[282,28.5,d*43.5]
 export function traffic(home=mainBay,online=commissioned){
  if(!online.includes(home))throw Error('初始泊位不在线')
  const workshops=sides.map(d=>({d,task:-1,progress:0,cycles:0,dirty:false,power:true,paused:false}))
- const s={home,target:home,outbound:null,parked:true,closed:new Set(),workshops}
+ const s={home,target:home,outbound:null,parked:true,closed:new Set(),failures:new Map(),workshops}
  const shop=d=>workshops.find(q=>q.d===d)
- const clear=b=>online.includes(b)&&!s.closed.has(b.id)
+ function reason(b){
+  if(!online.includes(b))return '未验收'
+  if(s.closed.has(b.id))return '隔离'
+  if(s.failures.has(b.id))return s.failures.get(b.id)
+  if(!b.col&&shop(b.d).task>=0)return '邻位作业'
+  return ''
+ }
+ const clear=b=>!reason(b)
+ function fault(b,failure,phase='停泊'){
+  if(!online.includes(b)||!['停泊','就座','自由飞行','绕舰巡航'].includes(phase))return false
+  if(!failure){s.failures.delete(b.id);return true}
+  if(!['失电','门故障'].includes(failure)||s.closed.has(b.id))return false
+  const spare=online.find(q=>q!==b&&clear(q))
+  if(!s.parked&&!spare)return false
+  s.failures.set(b.id,failure)
+  if(b===s.target&&spare)s.target=spare
+  return true
+ }
  function request(b,phase='停泊'){
   if(!clear(b)||!['停泊','就座','自由飞行','绕舰巡航'].includes(phase))return false
   if(!s.parked&&!['自由飞行','绕舰巡航'].includes(phase))return false
   s.target=b;return true
  }
  function isolate(b){
-  if(!online.includes(b)||b===s.home||b===s.target||!s.parked)return false
+  if(!online.includes(b)||s.failures.has(b.id)||b===s.home||b===s.target||!s.parked)return false
   if(s.closed.has(b.id))s.closed.delete(b.id)
   else s.closed.add(b.id)
   return true
@@ -60,7 +77,7 @@ export function traffic(home=mainBay,online=commissioned){
  }
  function service(d,task){
   const w=shop(d)
-  if(!w||w.task!==-1||!w.power||!jobs[task]||w.dirty&&task!==2)return false
+  if(!w||!s.parked||w.task!==-1||!w.power||!jobs[task]||w.dirty&&task!==2)return false
   w.task=task;w.progress=0;w.paused=false;return true
  }
  function tick(dt){
@@ -72,5 +89,5 @@ export function traffic(home=mainBay,online=commissioned){
    }
   }
  }
- return {s,online,shop,clear,request,isolate,depart,receive,service,tick}
+ return {s,online,shop,reason,clear,fault,request,isolate,depart,receive,service,tick}
 }

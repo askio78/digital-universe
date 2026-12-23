@@ -12,7 +12,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled}){
  const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
  let pane='',last=0
  const updateWork=workHud()
- const special=()=>body.matches('.planning,.sectioning,.globalPlanning,.portMode,.surface')
+ const special=()=>body.matches('.planning,.sectioning,.globalPlanning,.portMode,.hangarMode,.surface')
  function show(next=''){
   if(pane)$(pane).hidden=true
   pane=next
@@ -67,7 +67,7 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled}){
   text('scanNow',scanReport(q))
   $('scanBar').value=q.progress
   text('scanTime',q.progress===1?'本轮完成 · 可在 M02 或 O2 重新派工':repair.active?'当前进度 '+Math.floor(q.progress*100)+'%':'前往 M02 或 O2 按 E 派工')
-  text('shipNow',$('duty').hidden?flight.phase+' · '+flight.power:$('jobText').textContent)
+  text('shipNow',$('duty').hidden?(flight.berth?.id||'')+' · '+flight.phase+' · '+flight.power:$('jobText').textContent)
   text('holdNow',stock.cargo+' kg 在艇 · '+stock.ice+' kg 低温仓')
   text('stockNow',stock.rows+' 批 · 净水 '+stock.stockWater+' kg')
  }

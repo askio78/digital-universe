@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {batch} from './hadesModel.js'
-import {commissioned,levels,centres,prefix,label,mainBay,positionOf,jobs,smooth} from './hangars.js'
+import {commissioned,levels,centres,prefix,label} from './hangars.js'
 
 const white=0xb3c2c9,silver=0x849baa,slate=0x42576a,steel=0x667e90,black=0x142331,
  ink=0x223449,rust=0xde5922,amber=0xff9c38,ice=0x7ee5ff,mint=0x40d8b1,red=0xb52f20
@@ -66,7 +66,7 @@ function doors(root,b){
  return (f,desk,cut)=>{
   const selected=f.berth===b,occupied=selected&&f.locked
   const u=selected?f.gate:0
-  lamp.material.color.setHex(desk?.s.closed.has(b.id)?red:occupied?amber:b===desk?.s.target?mint:ice)
+  lamp.material.color.setHex(desk?.reason(b)?red:occupied?amber:b===desk?.s.target?mint:ice)
   leaves.forEach((m,i)=>{
    m.visible=!cut&&u<1
    m.scale.y=Math.max(.001,1-u);m.position.y=(i?1:-1)*2.83*(1+u)
@@ -165,16 +165,7 @@ function workshop(root,d){
  const cargo=part(g,'通高舱 · 隔离门与检修坑',p=>{
   for(const [a,b] of [[-12.98,-8.12],[-4.92,4.92],[8.12,12.98]])p.box(black,0,(a+b)/2,-11.89,33.6,b-a,.71)
   for(let j=-2;j<=2;j++)p.box(slate,j*8,0,-11.89,1.21,25.9,.69)
-  p.box(slate,0,0,15.41,33.6,26,.57)
-  for(let i=-5;i<=5;i++){
-   const x=i*2.79
-   p.box(Math.abs(i)===4?rust:ink,x,0,15.88,2.69,24.51,.54)
-   for(let j=-3;j<=3;j++)p.box(steel,x,j*3.2,16.17,2.64,.32,.1)
-  }
   for(const k of [-1,1]){
-   p.box(amber,0,k*11.41,16.26,32,.71,.21)
-   p.box(rust,16*k,0,16,1.26,26.2,.51)
-   p.box(ice,16*k,1,16.33,.22,20,.24)
    p.box(black,k*10,10.89,1,1.27,1.65,25)
    p.box(amber,k*10,11.8,1,.82,.26,24)
    for(const j of [-1,1])p.box(steel,0,k*6.5+j*1.7,-11.47,32,.23,.58)
@@ -191,10 +182,24 @@ function workshop(root,d){
    p.box(ink,0,-12.06,-10+2*j,7.67,.18,1.86)
    p.box(orangePaint(j),0,-11.95,-10+2*j,1.68,.08,.74)
   }
-  p.box(black,-sign*5,0,16.34,19.94,5.1,.24)
+
  })
  function orangePaint(j){return j%2?rust:silver}
- board(cargo,prefix(d)+'  /  '+(d>0?'整备':'救援'),-sign*5,.12,16.49,17.9)
+ const curtain=part(g,'机务隔离门',p=>{
+  p.box(slate,0,0,15.41,33.6,26,.57)
+  for(let i=-5;i<=5;i++){
+   const x=i*2.79
+   p.box(Math.abs(i)===4?rust:ink,x,0,15.88,2.69,24.51,.54)
+   for(let j=-3;j<=3;j++)p.box(steel,x,j*3.2,16.17,2.64,.32,.1)
+  }
+  for(const k of [-1,1]){
+   p.box(amber,0,k*11.41,16.26,32,.71,.21)
+   p.box(rust,16*k,0,16,1.26,26.2,.51)
+   p.box(ice,16*k,1,16.33,.22,20,.24)
+  }
+  p.box(black,-sign*5,0,16.34,19.94,5.1,.24)
+ })
+ board(curtain,prefix(d)+'  /  '+(d>0?'整备':'救援'),-sign*5,.12,16.49,17.9)
  for(const k of [-1,1])pane(g,0,6.5*k,-11.96,33.6,3.23,.13)
  const crane=part(g,'H03 / 移动吊架',p=>{
   p.box(rust,0,9.17,0,22,1.25,1.51)
@@ -212,12 +217,34 @@ function workshop(root,d){
    p.box(black,k*3.65,.61,0,1.15,.58,13.68)
   }
  })
+ const recovery=part(pad,'救援接收 / 空载转运舱',p=>{
+  p.slab(white,0,1.84,0,5.44,2.93,9.25,.55)
+  for(const k of [-1,1]){
+   p.box(rust,0,3.35,2.73*k,4.55,.11,.82)
+   p.box(0x174c69,0,2.14,4.62*k,3.55,1.16,.08)
+   p.box(ink,k*2.75,1.59,0,.23,1.74,6.96)
+   p.box(white,k*2.9,1.53,0,.16,.43,1.54)
+   p.box(white,k*2.9,1.53,0,.16,1.53,.43)
+  }
+  p.box(red,0,3.355,0,.68,.1,2.55);p.box(red,0,3.355,0,2.55,.1,.68)
+ })
+ const shower=part(g,'隔离冲洗',p=>{
+  for(const k of [-1,1]){
+   p.box(steel,6.42*k,0,0,.96,16,.66)
+   p.box(ice,5.88*k,0,0,.21,15.88,.2)
+   p.box(ice,0,7.89*k,0,12.6,.22,.22)
+  }
+ })
  const lamp=new T.Mesh(new T.BoxGeometry(6.6,1.67,.26),new T.MeshBasicMaterial({color:mint}))
  lamp.position.set(10.72*sign,0,16.41);g.add(lamp)
- return w=>{
+ return (w,cut)=>{
+  lamp.visible=curtain.visible=!cut
+  recovery.visible=w?.task===1||!!w?.dirty
+  shower.visible=w?.task===2
   const t=w?.task>=0?w.progress:0,u=Math.sin(Math.PI*t)**2
+  shower.position.z=-9.21+18.42*u
   crane.position.z=-7.7+15.1*u
-  pad.position.y=-10.9+u*(w?.task===1?8.4:4.9)
+  pad.position.y=-10.9+u*(w?.task===1?8.4:w?.task===2?0:4.9)
   lamp.material.color.setHex(!w?.power?ink:w?.dirty?red:w?.task>=0?amber:mint)
  }
 }
@@ -244,7 +271,7 @@ function frameSupports(root,d){
 }
 export function hangarModel(ship){
  const world=group(ship,'B / 上置双舷机库'),structures=[],tops=[],gateUpdates=[],workUpdates=[]
- const state={cut:false,deckOnly:false}
+ const state={cut:false}
  for(const d of [1,-1]){
   const set=commissioned.filter(b=>b.d===d)
   if(!set.length)continue
@@ -259,7 +286,7 @@ export function hangarModel(ship){
   const top=part(root,'可拆防护顶盖',p=>roof(p,d));tops.push(top)
   for(const b of set)gateUpdates.push(doors(root,b))
   const updateWork=workshop(root,d)
-  workUpdates.push(desk=>updateWork(desk?.shop(d)))
+  workUpdates.push(desk=>updateWork(desk?.shop(d),state.cut))
   structures.push({root,beams,body,top,d})
  }
  let last=null,desk=null

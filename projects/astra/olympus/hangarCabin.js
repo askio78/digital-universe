@@ -7,19 +7,22 @@ const face=d=>d>0?Math.PI:0
 function car(root,x,d,i){
  const id=prefix(d)+(i?' / 备用梯':' / 主梯')
  const shaft=group(root,id),z=4.4*d
+ if(i){shaft.scale.z=.85;shaft.position.z=d*.34}
  part(shaft,'压力井 / 固定门座',p=>{
   p.box(steel,x,43.95,z,3.94,.72,4.15)
-  p.box(steel,x,-2.13,z,3.94,.62,4.15)
+  // Low-profile side guides. A separate 48 mm sill remains above the
+  // uninterrupted roof of K01. No lift pit protrudes into the cargo line.
+  p.box(steel,x,-1.806,z,3.94,.048,4.15)
   for(const k of [-1,1]){
-   p.box(blue,x+1.86*k,20.7,z,.25,45.1,4.12)
+   p.box(blue,x+1.86*k,20.75,z,.25,45.08,4.12)
    p.box(silver,x+1.98*k,22,z,.17,42,.9)
    p.box(ochre,x+1.63*k,21.1,z,.12,44.6,.4)
    p.box(white,x+1.49*k,0,2.34*d,1,3.65,.3)
    p.box(i?ice:ochre,x+k*1.07,0,2.12*d,.14,3.48,.14)
    p.box(steel,x+1.68*k,1.16,2.13*d,.38,.76,.19)
-   const walls=k===-1?[[1.765,43.9]]:[[-1.91,26.735],[30.265,39.735],[43.265,43.9]]
+   const walls=k===-1?[[1.765,43.9]]:[[-1.79,26.735],[30.265,39.735],[43.265,43.9]]
    for(const [lo,hi] of walls)p.box(blue,x,(lo+hi)/2,(4.4+k*1.99)*d,3.6,hi-lo,.16)
-   for(const sign of [-1,1])p.box(blue,x+sign*1.53,21,(4.4+k*1.99)*d,.69,45.6,.18)
+   for(const sign of [-1,1])p.box(blue,x+sign*1.53,21.01,(4.4+k*1.99)*d,.69,45.6,.18)
   }
   p.box(navy,x,1.43,2.14*d,3.32,.64,.24)
  })
@@ -42,7 +45,7 @@ function car(root,x,d,i){
  }
  const cabin=part(shaft,'轿厢',p=>{
   for(const k of [-1,1]){
-   p.box(steel,x,1.82*k,z,3.24,.24,3.54)
+   p.box(steel,x,1.736*k,z,3.24,.072,3.54)
    p.box(navy,x+1.54*k,0,z,.16,3.42,3.6)
    p.box(white,x+1.42*k,.11,z,.14,2.73,3.54)
    p.box(ice,x+k,1.66,z,.21,.06,3.48)
@@ -63,7 +66,7 @@ function car(root,x,d,i){
  }
 }
 function branch(hall,d,x,y,i){
- const stripe=i?ice:ochre,z=n=>n*d,end=i?41:33,depth=end-6.36,middle=end-depth/2
+ const stripe=i?ice:ochre,z=n=>n*d,end=i?41:33,depth=end-(i?5.74:6.36),middle=end-depth/2
  part(hall,'人员桥 / '+(i?'撤离':'登艇'),p=>{
   for(const k of [-1,1]){
    p.box(steel,x,y+1.84*k,z(middle),4.03,.28,depth)
@@ -118,7 +121,7 @@ function gallery(hall,d,y){
    p.box(ice,316,y-1.68,z(43.5+k*1.32),100.7,.018,.06)
    p.box(white,316+50.47*k,y,z(43.5),.29,3.72,4.95)
   }
-  for(const [a,b] of [[265.5,302.56],[306.44,319.05],[329.95,366.5]]){
+  for(const [a,b] of [[265.5,301.46],[305.34,319.05],[329.95,366.5]]){
    p.box(silver,(a+b)/2,y,z(41),b-a,3.68,.18)
    p.box(blue,(a+b)/2,y,z(41.11),b-a,.54,.07)
    p.box(ochre,(a+b)/2,y-.64,z(41.12),b-a,.064,.09)
@@ -126,7 +129,7 @@ function gallery(hall,d,y){
   for(let i=0;i<34;i++){
    const u=266+i*3
    p.box(steel,u,y-1.689,z(43.5),.044,.02,4.72)
-   if(!((u>318&&u<331)||(u>301&&u<308)))p.box(blue,u,y,z(41.22),.22,3.7,.32)
+   if(!((u>318&&u<331)||(u>300&&u<307)))p.box(blue,u,y,z(41.22),.22,3.7,.32)
   }
   for(const x of centres){
    if(!set.some(b=>b.x===x))p.box(navy,x,y,z(46),16.9,3.7,.27)
@@ -139,7 +142,7 @@ function gallery(hall,d,y){
    }
   }
  })
- for(const x of hoists)board(hall,x===hoists[0]?'主梯   324.5':'备用梯   304.5',x,y+1.29,z(41.37),3.35,face(-d),'#87ecff')
+ for(const x of hoists)board(hall,x===hoists[0]?'主梯   324.5':'备用梯   303.4',x,y+1.29,z(41.37),3.35,face(-d),'#87ecff')
  for(const b of set){
   board(hall,b.id+'  /  '+deckName(b.y),b.x,y+1.28,z(45.61),3.32,face(d))
   const barrier=part(hall,b.id+' / 隔离屏',p=>{

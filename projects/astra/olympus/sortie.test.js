@@ -8,7 +8,7 @@ function tick(n,...axes){
   b.step(.1,...axes)
   assert(!(s.hatch&&s.gate))
   if(!s.locked){assert.equal(s.retract,1);assert.equal(s.hatch,0)}
-  if(s.r>BERTH){assert.equal(s.gate,1);assert.equal(s.release,1);assert.equal(s.power,'就绪')}
+  if(s.r>BERTH){if(s.r<100)assert.equal(s.gate,1);assert.equal(s.release,1);assert.equal(s.power,'就绪')}
   if(s.retract)assert(!s.link&&!s.hatch&&!s.storage)
   if(s.r<145){assert.equal(s.x,dock.x);if(s.r<93)assert(Math.abs(s.r*Math.sin(s.a)-dock.y)<1e-7)}
  }
