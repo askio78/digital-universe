@@ -12,7 +12,7 @@ for(const action of ['unload','through','voyage','tank']){
  const stock=action==='tank'?{ice:20}:{cargo:20}
  let saved=encode({...initial(),...stock,total:20})
  globalThis.localStorage={getItem:()=>saved,setItem:(_,v)=>saved=v}
- const boat=sortie({x:316,y:0,z:48})
+ const boat=sortie({x:307.5,y:28.5,z:-60.1})
  if(action!=='voyage')boat.action()
  let duty,finish,runs=0
  const monitor={

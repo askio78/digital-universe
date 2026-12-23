@@ -1,3 +1,4 @@
+import {hoists} from './hangars.js'
 import {buildWay,links} from './crewWay.js'
 import {dock} from './dock.js'
 import {installedHarbour} from './harbourModel.js'
@@ -176,7 +177,7 @@ refitLattice(links,true)
 const passages=[...links].sort((a,b)=>a-b)
 function spine(x,r,length){
  const starts=[x-length/2,x+length/2]
- for(const t of [307.6,309.6,311.4,314.4,315.5,320.5])if(t>starts[0]&&t<starts[1])starts.push(t)
+ for(const t of [...hoists.flatMap(u=>[u-2.13,u+2.13]),307.6,309.6,311.4,314.4,315.5,320.5])if(t>starts[0]&&t<starts[1])starts.push(t)
  for(const a of passages)for(const t of [a-1.9,a+1.9])if(t>starts[0]&&t<starts[1])starts.push(t)
  starts.sort((a,b)=>a-b)
  for(const [i,end] of starts.entries())if(i){
@@ -185,8 +186,9 @@ function spine(x,r,length){
   const well=mid>307.6&&mid<311.4
   // Starboard ventral opening for L03. Leave the O1 and G01 apertures intact.
   const portLift=mid>315.5&&mid<320.5
-  const start=portLift?P+.36:well?-.32:P+gap
-  const span=portLift?P-.36+(r>7?.72:1.83):well?2*P-(P/2-.32):2*(P-gap)
+  const dorsal=hoists.some(x=>Math.abs(mid-x)<2.13)
+  const start=dorsal?0:portLift?P+.36:well?-.32:P+gap
+  const span=dorsal?P:portLift?P-.36+(r>7?.72:1.83):well?2*P-(P/2-.32):2*(P-gap)
   const recess=mid>309.6&&mid<314.4
   const skin=new T.CylinderGeometry(r,r,end-begin,48,recess?10:1,true,start,span)
   // The web directly above the sealed rail is recessed by 0.24 m. Keep
@@ -203,6 +205,10 @@ function spine(x,r,length){
  }
 }
 spine(316,6.2,302)
+for(const x of hoists){
+ box(steel,x,5.97,0,4.26,.48,4.87)
+ for(const k of [-1,1])box(graphite,x+2.034*k,3.11,0,.26,6.32,12.45)
+}
 for(const a of passages)for(const k of sides){
  box(graphite,a,2.56*k,-12,6.2,1,3.7)
  box(rust,a+2.18*k,0,-14,.44,4.2,.68)
@@ -335,10 +341,10 @@ ship.add(crewHall.root)
 export const berth=dock(ship)
 export const stages=[
  [ship.getObjectByName('中央龙骨'),core,...ports.map(p=>ship.getObjectByName(p.id))],
- [fore,well,crewHall.root,berth.base,berth.craft],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
+ [fore,well,crewHall.root,berth.base],[stators,...rings],[ship.getObjectByName('动力舱'),stern,...jets.map((_,i)=>ship.getObjectByName('推进器 '+(i+1)))]
 ]
 export const mounts=ports.map(p=>{
  const m=new T.Group;m.position.copy(p.at);m.rotation.x=p.s<0?P:0;m.name='K1 '+p.id;ship.add(m);return m
 })
 export const homePort=installedHarbour(ship)
-stages.push([...mounts,homePort.world])
+stages.push([...mounts,homePort.world,berth.hangars.world,berth.craft])

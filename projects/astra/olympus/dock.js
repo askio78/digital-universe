@@ -1,3 +1,4 @@
+import {crewModel} from './hangarCabin.js'
 import {processWing} from './processWing.js'
 import {yard} from './yard.js'
 import {freight} from './freight.js'
@@ -9,6 +10,8 @@ import {belly} from './belly.js'
 import {jets} from './jets.js'
 import {cabin} from './cabin.js'
 import {DOCK} from './sortie.js'
+import {hangarModel,group} from './hangarModel.js'
+import {mainBay} from './hangars.js'
 export function dock(ship){
  const base=new T.Group(),craft=new T.Group()
  base.name='LC-01 / 舰内物流与检疫';craft.name='EX-01 / 信使'
@@ -36,34 +39,30 @@ export function dock(ship){
  facility.name='LC-01 / 低温接收、加工与回箱'
  legacy.name='D01 / 过渡期旧泊位'
  base.add(facility,legacy)
+ const hangars=hangarModel(ship),access=crewModel(hangars.world)
+ const rack=group(hangars.world,'EX-01 / 活动接驳与锁具')
  const passage=new T.Group()
- passage.name='D01 / 固定登艇廊';legacy.add(passage)
+ passage.name='EX-01 / 密封连廊';rack.add(passage)
  const shipBase=facility
  const cores=new T.Group();craft.add(cores);cores.name='EX-01 / 推进器内芯'
  const gates=[],doors=[],locks=[]
  const sleeve=new T.Group(),clamps=[]
- sleeve.name='D01 / 伸缩登艇廊';legacy.add(sleeve)
+ sleeve.name='EX-01 / 伸缩登艇廊';rack.add(sleeve)
  for(const k of [-1,1]){
-  const jaw=new T.Group();legacy.add(jaw);clamps.push(jaw)
-  jaw.name='D01 / 泊位锁爪'
-  for(const z of [41.7,47.8]){
-   if(k===1&&z===41.7){
-    box(base,steel,4.8,-2.16,z,3.2,.42,1.5)
-    box(jaw,charcoal,4.62,-2.48,z,.64,.56,1.07)
-   }else{
-    box(base,steel,k*4.8,-4.48,z,3.2,1,1.5)
-    box(jaw,charcoal,k*4.62,-2.9,z,.64,2.5,1.07)
-   }
-   box(jaw,gold,k*4.52,-1.71,z,.78,1.06,1.26)
-   box(jaw,ice,k*4.52,-1.55,z-.65,.62,.13,.05)
-   box(jaw,steel,k*4,-1.85,z,.39,.34,.87)
+  const jaw=group(rack,'EX-01 / 分体锁臂');clamps.push(jaw)
+  for(const z of [43.1,48.6]){
+   box(jaw,charcoal,k*4.9,-4.2,z,1.33,1.4,1.26)
+   box(jaw,steel,k*4.9,-3.18,z,.86,1.4,1)
+   box(jaw,gold,k*4.51,-2.37,z,1.57,.47,1.09)
+   box(jaw,ice,k*4.52,-2.35,z-.56,.62,.13,.05)
+   box(jaw,steel,k*3.86,-2.05,z,.32,.45,.74)
   }
   box(sleeve,steel,k*1.6,0,39.64,.94,3.75,.35)
   box(sleeve,gold,k*2.07,0,39.63,.1,3.78,.37)
   box(sleeve,ice,k*2.135,0,39.63,.04,2.5,.13)
  }
- for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,30,1.94],[30,35,1.94],[35,36.5,1.94],[36.5,39.8,1.94]]){
-  const z=(a+b)/2,base=a===36.5?sleeve:a>=22?passage:shipBase
+ for(const [a,b,w] of [[1.5,14,2],[14,22,4],[22,30,1.94],[30,35,1.94],[34,36.5,1.94],[36.5,39.8,1.94]]){
+  const z=(a+b)/2,base=a===36.5?sleeve:a===34?passage:shipBase
   box(base,steel,0,-1.82,z,2*w,.24,b-a)
   box(base,charcoal,0,1.84,z,2*w,.28,b-a)
   for(const k of [-1,1]){
@@ -183,7 +182,7 @@ export function dock(ship){
   box(lock,steel,0,-.27,39.72,1.16,2.86,.14)
   box(lock,gold,0,.2,39.63,.99,.11,.05)
   sign(lock,k<0?"01  /  登艇":"EX  /  01",0,-.12,39.638,.94)
-  sign(door,k<0?"01  /  离艇":"D01  /  返回",0,-.12,-5.888,.94,0)
+  sign(door,k<0?"01  /  离艇":"返回机库",0,-.12,-5.888,.94,0)
   box(door,steel,0,-.27,-6,1.16,2.86,.17)
   box(door,charcoal,0,-.14,-6.1,.97,2.23,.07)
   box(door,gold,0,.81,-6.15,.98,.12,.06)
@@ -237,15 +236,20 @@ export function dock(ship){
   const m=new T.Mesh(mergeGeometries(geos),new T.MeshStandardMaterial({color,side:T.DoubleSide,metalness:.28,roughness:.53,emissive:lit?color:color===charcoal?0x09101b:0x151b20,emissiveIntensity:lit?1.3:.55}))
   g.add(m)
  }
- for(const g of [base,craft])g.traverse(o=>o.layers.enable(1))
+ for(const g of [base,craft,rack])g.traverse(o=>o.layers.enable(1))
  const illuminate=cabinLighting(craft)
- return {works,base,legacy,facility,craft,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s){
+ return {access,works,base,legacy,facility,craft,hangars,rack,bay,depot,kits:instruments.kits,frame,passage,sleeve,controls:instruments.controls,update(s,desk){
+  const b=s.berth||mainBay
+  hangars.update(s,desk);access.sync(desk,s)
+  rack.position.set(b.x,b.y,b.z-46*b.d)
+  rack.rotation.y=b.d<0?Math.PI:0
+  rack.visible=s.locked||['解锁','开坞','锁定','进坞','离舰'].includes(s.phase)
   frame.docked(s)
   sleeve.position.z=-3.3*s.retract
-  clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*2*s.release)
+  clamps.forEach((jaw,i)=>jaw.position.x=(i?1:-1)*1.96*s.release)
   craft.position.set(s.x,s.r*Math.sin(s.a),s.r*Math.cos(s.a))
-  craft.rotation.set(-s.bank,Math.PI*T.MathUtils.smoothstep(s.r,76,145),0)
-  gates.forEach((g,i)=>{g.visible=s.gate<1;g.scale.y=1-s.gate;g.position.y=(i?1:-1)*(3+3*s.gate)})
+  craft.rotation.set(-s.bank,s.yaw??Math.PI*T.MathUtils.smoothstep(s.r,76,145),0)
+  gates.forEach((g,i)=>{g.position.y=(i?1:-1)*3})
   const glow=s.power==='就绪'?1:s.power==='预热'?Math.min(1,s.timer/3):s.power==='停机'?Math.max(0,s.coolFrom*(1-s.timer/1.8)):0
   const heat=glow*(.16+.84*Math.min(1,s.output[0]*2))
   cores.children.forEach(m=>{

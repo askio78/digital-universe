@@ -10,7 +10,7 @@ import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
 import {journal,stockKey} from './inventoryJournal.js'
 const $=id=>document.getElementById(id)
-export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
+export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outboundBlock=()=>''){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
  const field=iceField(scene),panel=$('stores')
  const log=journal(raw=>Object.assign(s,decode(raw)),message=>{
@@ -74,13 +74,15 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside){
   }
   if(f.open||f.hatch||f.link){open();render('请先关闭登艇廊双门');return}
   if(s.cargo){through();return}
+  if(outboundBlock()){open();render(outboundBlock());return}
   // The remote helm never occupies a player seat or consumes walking input.
-  const helm=sortie({x:316,y:0,z:0})
+  const helm=sortie({x:316,y:0,z:0},undefined,boat.desk)
   const remote=expedition(helm.s,s)
   const pilot=recoveryFlight(helm,remote,save)
   monitor.beginDuty()
   monitor.fly(s,dt=>{
    const result=pilot.step(dt)
+   if(result.done)boat.syncPort()
    field(remote.m,!result.done&&result.field)
    return result
   },()=>pilot.recall(),through,helm.s)

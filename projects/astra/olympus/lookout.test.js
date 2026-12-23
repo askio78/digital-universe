@@ -36,9 +36,9 @@ for(let i=0;i<1500;i++){
  const f=mission.step(.1),s=boat.s
  if(['离舰','进坞'].includes(s.phase)&&s.r<70){
   assert.equal(s.gate,1)
-  assert.equal(s.x,316)
-  assert.equal(s.r*Math.sin(s.a),0)
-  assert.ok(roof-2>6.6)
+  assert.equal(s.x,s.berth.x)
+  assert.ok(Math.abs(s.r*Math.sin(s.a)-s.berth.y)<1e-7)
+  assert.ok(s.berth.y-4.51>roof+2)
   seen.add(s.phase)
  }
  if(f.done)break

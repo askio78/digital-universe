@@ -28,7 +28,7 @@ walk(0,-p.z)
 assert(Math.abs(p.z)<.05)
 const prior={...p}
 let result
-for(let i=0;i<1000;i++){
+for(let i=0;i<1500;i++){
  result=run.step(.1)
  if(result.done)break
 }

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
-import {sortie,DOCK,BERTH} from './sortie.js'
-const p={x:DOCK,y:0,z:-1.1},b=sortie(p),s=b.s
+import {sortie} from './sortie.js'
+import {traffic,bayAt} from './hangars.js'
+const dock=bayAt('HL-01'),p={x:dock.x,y:dock.y,z:43.5}
+const b=sortie(p,()=>0,traffic(dock,[dock])),s=b.s,BERTH=s.r
 function tick(n,...axes){
  for(let i=0;i<n;i++){
   b.step(.1,...axes)
@@ -8,16 +10,16 @@ function tick(n,...axes){
   if(!s.locked){assert.equal(s.retract,1);assert.equal(s.hatch,0)}
   if(s.r>BERTH){assert.equal(s.gate,1);assert.equal(s.release,1);assert.equal(s.power,'就绪')}
   if(s.retract)assert(!s.link&&!s.hatch&&!s.storage)
-  if(s.r<145){assert.equal(s.x,DOCK);assert.equal(Math.abs(s.a),0)}
+  if(s.r<145){assert.equal(s.x,dock.x);if(s.r<93)assert(Math.abs(s.r*Math.sin(s.a)-dock.y)<1e-7)}
  }
 }
 b.action();assert(!b.pilot())
-b.walk(0,60);assert(p.z<=38.42&&p.z>38)
+b.walk(0,60);assert(p.z<=50.42&&p.z>50)
 b.action();tick(5);assert(s.link>0&&!s.hatch)
-b.walk(0,4);assert(p.z<=38.42)
+b.walk(0,4);assert(p.z<=50.42)
 tick(12);b.walk(0,1.5);b.action();assert(b.passage())
-b.walk(0,42.75-p.z);b.action();assert(!b.pilot()&&b.row()===-1)
-for(const [row,z] of [[2,44.25],[4,45.75],[0,48.1]]){
+b.walk(0,54.75-p.z);b.action();assert(!b.pilot()&&b.row()===-1)
+for(const [row,z] of [[2,56.25],[4,57.75],[0,60.1]]){
  b.walk(0,z-p.z)
  for(const side of [0,1]){
   b.action(false,side);assert.equal(s.seat,row+side)
@@ -70,6 +72,6 @@ for(const mode of ['manual','lap','abort']){
  b.control('drive');tick(19);b.control('supply')
  b.leave();assert(!b.pilot())
 }
-b.walk(0,-56);assert(p.z>=41.3&&p.z<41.4)
-b.action();tick(16);b.walk(0,-56);assert(!b.active());assert(p.z>=-1.2)
-console.log('D01 boarding, hot inhibit, flight limits, takeover, return and door sequencing OK')
+b.walk(0,-56);assert(p.z>=53.3&&p.z<53.4)
+b.action();tick(16);b.walk(0,-56);assert(!b.present()||!b.doorway());assert(p.z>=41.5&&p.z<41.6)
+console.log('HL boarding, hot inhibit, flight limits, takeover, return and door sequencing OK')

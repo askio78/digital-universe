@@ -6,7 +6,7 @@ for(const abort of ['initial','outbound','drone','sealed','never']){
  const s=initial(),boat=sortie({x:431,z:106,y:0}),trip=expedition(boat.s,s)
  let saves=0,called=false,result
  const flight=recoveryFlight(boat,trip,()=>saves++)
- for(let i=0;i<1300;i++){
+ for(let i=0;i<1800;i++){
   if(!called&&(abort==='initial'||abort==='outbound'&&boat.s.phase==='离舰'||
     abort==='drone'&&result?.time>6||abort==='sealed'&&result?.time>12)){
    flight.recall();called=true

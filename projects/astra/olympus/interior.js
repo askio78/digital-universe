@@ -1,3 +1,5 @@
+import {hoists} from './hangars.js'
+import {activeSides} from './hangarCrew.js'
 import {service} from './service.js'
 import {radial} from './radial.js'
 import {X,Z,TOP} from './lift.js'
@@ -9,7 +11,7 @@ export const stops=[
  [364,'后部挂载舱','上下锁座连接 A2 和 B2'],
  [431,'后环转接舱','固定轴承座 · 转接至后重力环'],
  [524,'动力检修区','冷却总管通向三联动力舱'],
- [316,'D01 船坞','沿灯带直行至信使号']
+ [316,'LC-01 物流','低温接收与资源处理 · 货运梯及密封观察廊']
 ]
 // Independent interior layer in hull coordinates, x measured from nose, in metres.
 export function corridor(){
@@ -56,8 +58,12 @@ export function corridor(){
  for(const s of [-1,1]){
   box(dark,312,1.84*s,0,432,.12,4.6)
   for(const [a,b] of s<0?[[96,159],[163,243.2],[246.8,264],[272,311.2],[314.8,316.1],[319.9,360],[368,385.2],[388.8,528]]:[[96,98],[102,159],[163,199],[203,264],[272,307.7],[311.3,312],[320,360],[368,429],[433,520]]){
-   box(dark,(a+b)/2,0,2.26*s,b-a,3.7,.12)
-   box(edge,(a+b)/2,0,2.15*s,b-a,.055,.07)
+   let pieces=[[a,b]]
+   if(activeSides.includes(s))for(const x of hoists)pieces=pieces.flatMap(([lo,hi])=>lo<x&&x<hi?[[lo,x-1.17],[x+1.17,hi]]:[[lo,hi]])
+   for(const [lo,hi] of pieces){
+    box(dark,(lo+hi)/2,0,2.26*s,hi-lo,3.7,.12)
+    box(edge,(lo+hi)/2,0,2.15*s,hi-lo,.055,.07)
+   }
   }
   box(orange,312,-1.69,1.17*s,432,.012,.055)
   box(edge,s<0?312:315,-1.68,1.54*s,s<0?432:426,.09,.5)
@@ -66,7 +72,7 @@ export function corridor(){
   box(edge,x,-1.75,0,3.96,.1,2.8)
   box(dark,x,1.7,0,3.95,.17,1.6)
   for(const s of [-1,1]){
-   if((s<0&&[242,246,310,314,318,386,390].includes(x))||(s===1&&Math.abs(x-316)<4||s===1&&[306,310].includes(x))||Math.abs(x-268)<4||Math.abs(x-364)<4||(s===1&&x>=520)){
+   if((activeSides.includes(s)&&hoists.some(u=>Math.abs(x-u)<3.5))||(s<0&&[242,246,310,314,318,386,390].includes(x))||(s===1&&Math.abs(x-316)<4||s===1&&[306,310].includes(x))||Math.abs(x-268)<4||Math.abs(x-364)<4||(s===1&&x>=520)){
     box(white,x,1.72,s*1.04,3.92,.15,.92)
     box(light,x,1.62,s*.66,3.31,.07,.18)
     continue

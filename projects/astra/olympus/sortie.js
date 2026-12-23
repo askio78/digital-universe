@@ -2,7 +2,8 @@ import {inspection} from './processWing.js'
 import {cargoDeck} from './cargoDeck.js'
 import {trim} from './pulse.js'
 import {position,thrust} from './thrust.js'
-export const DOCK=316,BERTH=46
+import {traffic,railPose,here,atBay,toLocal} from './hangars.js'
+export const DOCK=316 // LC-01 cargo datum
 export const seats=[
  {name:'01 主驾驶',x:1.22,z:2.08,angle:0},
  {name:'02 副驾驶',x:-1.22,z:2.08,angle:0},
@@ -13,18 +14,40 @@ export const seats=[
 const tau=Math.PI*2,clamp=(x,a,b)=>Math.min(b,Math.max(a,x))
 const ease=t=>t*t*(3-2*t)
 export const gallery=p=>p.y===0&&p.x>DOCK+1.95&&p.x<DOCK+10&&p.z>=30&&p.z<=50
-export function sortie(p,portRadius=()=>0){
+export function sortie(p,portRadius=()=>0,desk=traffic()){
  const pulse=trim(),car=cargoDeck(),wing=inspection()
  const inWing=()=>p.y===0&&!car.lower&&wing.inside(p.x-DOCK,p.z)
- const s={phase:'停泊',x:DOCK,r:BERTH,a:0,bank:0,limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
- const near=()=>p.y===0&&(car.lower||inWing()||gallery(p)||car.canWalk(p.x-DOCK,p.z)||car.moving||Math.abs(p.x-DOCK)<7)
- const active=()=>near()&&p.z>1.2
+ const s={phase:'停泊',berth:desk.s.home,...railPose(desk.s.home,0),limit:.6,output:[0,0],reverse:0,side:0,lift:0,steer:0,thrust:0,power:'断电',timer:0,light:'待机',retract:0,release:0,returned:false,seat:-1,storage:0,stow:0,open:false,link:0,hatch:0,gate:0,time:0,lap:0,locked:true}
+ const near=()=>here(p)||p.y===0&&(car.lower||inWing()||gallery(p)||car.canWalk(p.x-DOCK,p.z)||car.moving||Math.abs(p.x-DOCK)<7)
+ const active=()=>here(p)||near()&&p.z>1.2
+ const local=()=>toLocal(p,s.berth)
+ const present=()=>atBay(p,s.berth)&&s.locked&&desk.s.parked
  const passage=()=>s.open&&s.link===1&&s.hatch===1
- const doorway=()=>!car.lower&&!gallery(p)&&active()&&p.z>=36.6&&p.z<41.8
- const row=()=>car.lower||gallery(p)?-1:p.z>=47.15?0:p.z>=43.5&&p.z<46.5?2+2*clamp(Math.round((p.z-44.25)/1.5),0,1):-1
+ const doorway=()=>present()&&local().z>=-9.4&&local().z< -4.2
+ function row(){
+  if(!present())return -1
+  const {z}=local()
+  return z>=1.15?0:z>=-2.5&&z<.5?2+2*clamp(Math.round((z+1.75)/1.5),0,1):-1
+ }
  function door(){
-  if(!doorway()||pilot()||!s.locked||p.z>39.28&&p.z<40.48)return
+  const {z}=local()
+  if(!doorway()||pilot()||z> -6.72&&z< -5.52)return
   s.open=!s.open
+ }
+ // Once the personnel spine ends, movement follows the selected craft's local frame.
+ function gangway(x,z,reserved){
+  const a=Math.abs(x-s.berth.x),u=z*s.berth.d-58
+  if(!desk.s.parked||!s.locked||s.berth.y!==p.y||reserved||u< -12)return false
+  if(u<=-7.58)return a<=1.42
+  if(u< -4.7&&!passage()&&Math.abs(u+6.14)<Math.abs(local().z+6.14))return false
+  if(u< -4.2)return a<=.73
+  if(u< .23)return a<=.79
+  return u<=2.36&&a<=.41
+ }
+ function syncPort(){
+  if(pilot())return
+  s.berth=desk.s.home
+  Object.assign(s,railPose(s.berth,0))
  }
  const pilot=()=>s.phase!=='停泊'
  const flying=()=>s.phase==='自由飞行'||s.phase==='绕舰巡航'
@@ -32,6 +55,7 @@ export function sortie(p,portRadius=()=>0){
  function walk(dx,dz,reserved=false){
   if(pilot()||car.moving)return
   const valid=(x,z)=>{
+   if(here(p))return Math.abs(z)>=41.5&&Math.abs(z)<=46&&Math.abs(x-s.berth.x)<1.5||gangway(x,z,reserved)
    // The axial corridor spans the approach to the lower processing wing.
    if(!wing.down&&!car.lower&&Math.abs(z)<=1.2)return true
    if(car.lower||x>DOCK+9.55)return car.canWalk(x-DOCK,z)
@@ -43,18 +67,13 @@ export function sortie(p,portRadius=()=>0){
    if(z<22)return a<=3.35
    if(z>=30.42&&z<=34.25&&x>=DOCK&&x<=DOCK+9.55)return true
    if(z>=33&&z<=49.48&&x>=DOCK+7.78&&x<=DOCK+9.55)return true
-   if(reserved&&z>35.55)return false
-   if(z<=38.42)return a<=1.42
-   if(z>38.42&&z<41.3&&!passage()&&Math.abs(z-39.86)<Math.abs(p.z-39.86))return false
-   if(z<41.8)return a<=.73
-   if(z<46.23)return a<=.79
-   return z<=48.36&&a<=.41
+   return z<=35.55&&a<=1.42
   }
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.05))
   for(let i=0;i<n;i++){
    if(valid(p.x+dx/n,p.z))p.x+=dx/n
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
-   wing.sync(p.x-DOCK,p.z)
+   if(!here(p))wing.sync(p.x-DOCK,p.z)
   }
  }
  const seated=()=>s.phase==='就座'
@@ -82,7 +101,7 @@ export function sortie(p,portRadius=()=>0){
     power('停机')
    }
   }
-  if(id==='launch'&&s.power==='就绪'&&!hot)set('收廊')
+  if(id==='launch'&&s.power==='就绪'&&!hot&&!s.link&&!s.hatch&&!s.storage&&desk.depart())set('收廊')
  }
  function action(hot=false,side=0){
   if(!pilot()&&doorway())return door()
@@ -92,9 +111,13 @@ export function sortie(p,portRadius=()=>0){
   }
   else if(seated())control('launch',hot)
   else if(flying()){
-   s.start={offset:Math.atan2(Math.sin(s.bank-s.a),Math.cos(s.bank-s.a)),x:s.x,r:s.r,a:s.a%tau}
-   if(Math.abs(s.start.a)>Math.PI)s.start.a-=Math.sign(s.start.a)*tau
-   s.duration=Math.max(4,Math.abs(s.start.a)*6,Math.abs(s.x-DOCK)/46,Math.abs(s.r-180)/46)
+   const destination=desk.s.target
+   if(!desk.clear(destination))return
+   const finalAngle=destination.d>0?0:Math.PI
+   const delta=Math.atan2(Math.sin(s.a-finalAngle),Math.cos(s.a-finalAngle))
+   s.start={offset:Math.atan2(Math.sin(s.bank-s.a),Math.cos(s.bank-s.a)),x:s.x,r:s.r,a:finalAngle+delta,finalAngle}
+   s.duration=Math.max(4,Math.abs(delta)*6,Math.abs(s.x-destination.x)/46,Math.abs(s.r-180)/46)
+   s.berth=destination
    set('返航')
   }
  }
@@ -140,7 +163,7 @@ export function sortie(p,portRadius=()=>0){
     if(s.gate===1)set('离舰')
     break
    case '离舰':
-    s.r=BERTH+(180-BERTH)*u(6)
+    Object.assign(s,railPose(s.berth,u(6)))
     if(s.time>=6)set('自由飞行')
     break
    case '绕舰巡航':{
@@ -169,14 +192,14 @@ export function sortie(p,portRadius=()=>0){
    }
    case '返航':{
     const t=u(s.duration)
-    s.x=s.start.x+(DOCK-s.start.x)*t;s.a=s.start.a*(1-t)
-    s.bank=(s.start.a+s.start.offset)*(1-t)
+    s.x=s.start.x+(s.berth.x-s.start.x)*t;s.a=s.start.a+(s.start.finalAngle-s.start.a)*t
+    s.bank=s.a+s.start.offset*(1-t)
     s.r=s.start.r+(180-s.start.r)*t
     if(t===1)set('进坞')
     break
    }
    case '进坞':
-    s.r=180-(180-BERTH)*u(7)
+    Object.assign(s,railPose(s.berth,1-u(7)))
     if(s.time>=7)set('锁定')
     break
    case '锁定':
@@ -189,9 +212,13 @@ export function sortie(p,portRadius=()=>0){
     break
    case '锁定复压':
     s.gate=1-u(2)
-    if(s.time>=3.3){s.returned=true;set('就座')}
+    if(s.time>=3.3){
+     s.returned=true;desk.receive();set('就座')
+     // A seated crew member travels in the craft. Remote dispatch has no passenger.
+     if(here(p))Object.assign(p,{x:s.berth.x,y:s.berth.y,target:s.berth.y,z:s.berth.d*60.1})
+    }
   }
   thrust(s,prev,dt,manual?[forward,strafe,lift]:null)
  }
- return {wing,inWing,car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
+ return {desk,local,present,gangway,syncPort,wing,inWing,car,s,control,passage,doorway,row,near,active,pilot,flying,action,leave,orbit,step,walk}
 }

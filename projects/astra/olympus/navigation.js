@@ -7,7 +7,8 @@ import {radius} from './loop.js'
 import {rooms} from './habitat.js'
 import {TOP,X,Z,furniture} from './lift.js'
 import {nameOf,PORT,INNER,OUTER} from './eva.js'
-import {seats,DOCK,BERTH} from './sortie.js'
+import {here as onHangar,hoists,levels,prefix,commissioned} from './hangars.js'
+import {seats} from './sortie.js'
 import {stops} from './interior.js'
 
 const canvas=document.querySelector('#radar'),ctx=canvas.getContext('2d')
@@ -35,6 +36,31 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
  const bridge=y===TOP,rising=y>0&&!bridge,port=!bridge&&!rising&&Math.abs(x-PORT)<6
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
+ const d=Math.sign(z)
+ const inLift=!air.flight&&Math.abs(z)>1.2&&Math.abs(z)<7&&hoists.some(u=>Math.abs(x-u)<1.85)
+ if(inLift||onHangar(p)&&Math.abs(z)<46.55){
+  const px=u=>12+(u-262)*2.73,py=v=>54+v*d*2.5
+  const tier=levels.indexOf(y)
+  text(prefix(d)+'   /   '+(inLift?'人员升降井':tier?'上层':'下层'),13,19,white,13,'left')
+  text(y.toFixed(1)+' m',302,19,cyan,12,'right')
+  line(29,48,260,9,'#46657a')
+  for(const [i,u] of hoists.entries()){
+   line(px(u)-6,58,12,104,'#3b637f')
+   line(px(u)-5,60,10,11,i?cyan:orange)
+   text(i?'备用梯':'主梯',px(u),43,white)
+  }
+  line(px(320),137,24,25,'#34767a');line(22,156,276,12,'#3b637f')
+  line(24,169,86,12,'#1b5b63')
+  text('机务',67,179,white,10)
+  for(const b of commissioned.filter(q=>q.d===d&&q.tier===Math.max(0,tier))){
+   const current=b===boat?.berth
+   line(px(b.x)-20,169,40,16,current?'#a74819':'#244259')
+   text(b.id,px(b.x),181,current?white:cyan,10)
+  }
+  text('登艇 →',59,144,muted)
+  locate(px,py)
+  return
+ }
  if(!air.flight&&(above(p)||lobby(p))){
   text('O1   /   坞顶起降观察台',14,20,white,13,'left')
   text(y.toFixed(1)+' m',302,20,cyan,12,'right')
@@ -132,9 +158,9 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   locate(px,py,x-316);return
  }
  if(boat){
-  text('D01   /   信使',12,19,white,13,'left')
+  text(onHangar(p)?boat.berth.id+'   /   信使':'LC-01   /   物流',12,19,white,13,'left')
   text(boat.phase,307,19,cyan,12,'right')
-  if(boat.r>60&&!boat.remote){
+  if(!boat.locked&&boat.r>60&&!boat.remote){
    const a=boat.a,r=boat.r*.145
    ctx.strokeStyle='#426073';ctx.lineWidth=2
    ctx.beginPath();ctx.arc(160,103,21,0,2*Math.PI);ctx.stroke()
@@ -142,7 +168,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    marker(160+r*Math.cos(a),103-r*Math.sin(a),Math.PI-boat.bank)
    text('高度 '+Math.round(boat.r*Math.sin(a))+' 米',305,181,cyan,11,'right')
    text('舰轴 '+boat.x.toFixed(0)+' 米',14,181,muted,11,'left')
-  }else if(z>38&&x<DOCK+2){
+  }else if(onHangar(p)){
    line(128,51,64,133,'#244259')
    line(145,32,30,20,'#344f64')
    line(145,50,30,3,boat.hatch===1?cyan:orange)
@@ -154,13 +180,13 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    })
    const chair=seats[boat.seat]
    if(chair)text(chair.name,254,121,cyan)
-   else locate(u=>160+(u-DOCK)*13,py,x,z-BERTH)
+   else locate(u=>160+(u-boat.berth.x)*13*boat.berth.d,v=>py(v*boat.berth.d-58))
   }else{
    line(28,39,264,7,'#46657a');line(152,44,16,131,'#3b637f')
    line(125,78,70,20,'#34767a');line(128,142,64,34,'#327381')
    line(167,119,57,13,'#348c97');line(212,128,12,43,'#348c97')
    text('↑ G01',116,35,cyan);text('↑ L03',205,35,orange);text('观景廊',253,132,cyan,11)
-   text('轴向通道',77,63);text('候船区',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('登艇廊',220,110);text(boat.remote?'泊位':'驾驶舱',78,163)
+   text('轴向通道',77,63);text('候船区',145,109);line(69,85,58,9,cyan);text('处理翼',66,75,cyan);text('货务廊',220,110);text('密封接收',78,163)
    line(230,121,18,10,orange);text('货运梯',273,130)
    locate(u=>160+(u-316)*7,v=>43+v*2.55)
   }
