@@ -1,3 +1,4 @@
+import {passagePlot} from './passagePlot.js'
 import {cells,hoists,levels,prefix,positionOf,serviceBox} from './hangars.js'
 import {neck,arcProfile} from './harbour.js'
 import {fittings} from './portTransit.js'
@@ -125,9 +126,10 @@ export function layout(fit){
 }
 const $=id=>document.getElementById(id)
 const color=c=>'#'+c.toString(16).padStart(6,'0')
-export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages,portOps){
+export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages,portOps,readRoutes){
  const root=new T.Group(),panel=$('globalPlan'),rotors={},items=[],pins=[],keys=[]
  let harbour,fleet,hades,shade,study,pipes,detail,active=false,filter=-1,state='both',shell=true,ready=false,local=-1
+ const paths=passagePlot(root,rotors,readRoutes)
  root.visible=false;scene.add(root)
  const blocks=[]
  let fitted
@@ -221,6 +223,9 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   orbit.update();refresh()
  }
  function refresh(){
+  const crew=state==='crew'
+  paths.show(crew)
+  $('crewStart').hidden=!crew
   keys.forEach((b,i)=>{
    b.disabled=state==='future'&&!items.some(o=>o.planned&&o.k===i)
    if(b.disabled&&filter===i)filter=-1
@@ -228,36 +233,43 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   for(const {body,edge,k,planned} of items){
    const on=filter<0||filter===k
    body.visible=state==='both'||planned===(state==='future')
-   body.material.opacity=on?(planned?.14:.79):.048
+   body.material.opacity=crew?(on?.21:.035):on?(planned?.14:.79):.048
    body.renderOrder=on?90:86
-   if(edge)edge.material.opacity=on?1:.07
+   if(edge)edge.material.opacity=crew?(on?.3:.05):on?1:.07
   }
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=state==='future'?'M01 和 E02 尚待接入 · M02 → LC-01 已通车':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'M01 和 E02 尚待接入 · M02 → LC-01 已通车':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }
+ const more=$('otherPlans')
+ document.addEventListener('pointerdown',e=>{if(more.open&&!more.contains(e.target))more.open=false})
+ window.addEventListener('keydown',e=>{
+  if(more.open&&e.key==='Escape'){e.stopImmediatePropagation();more.open=false}
+ },true)
+ more.addEventListener('click',e=>{if(e.target.closest('button'))more.open=false})
  $('toHarbour').onclick=()=>frame('harbour')
  $('shipReset').onclick=()=>{filter=-1;state='both';shell=true;focus(-1)}
  $('shellPlan').onclick=()=>{shell=!shell;refresh()}
  $('planExit').onclick=()=>frame('all')
  $('detailKeel').onclick=()=>frame('keelPlan')
- for(const b of $('statusPlan').children)b.onclick=()=>{state=b.dataset.state;refresh()}
+ for(const b of $('statusPlan').children)b.onclick=()=>{state=b.dataset.state;if(state==='crew')filter=-1;refresh()}
  const v=new T.Vector3()
  function update(){
   if(!active)return
   rotors[201].rotation.x=rings[0].rotation.x;rotors[431].rotation.x=rings[1].rotation.x
   syncPort()
   if(detail){detail.update();return}
+  paths.update()
   const placed=[]
   for(const [i,{el,k,pos,up,hub,planned}] of pins.entries()){
    el.hidden=true
    if(filter>=0&&k!==filter)continue
    if(filter<0&&state!=='future'&&k!==7&&i>=8&&i!==12&&i!==15&&(local<0||k!==views[local][1]))continue
    if(i>=16&&local<0&&!planned&&k!==7&&k!==filter)continue
-   if((state==='future'&&!planned)||(state==='built'&&planned))continue
+   if((state==='future'&&!planned)||(state!=='future'&&state!=='both'&&planned))continue
    v.set(...pos)
    if(hub)v.applyQuaternion(rotors[hub].quaternion)
    v.project(camera)
@@ -274,6 +286,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
  }
  return {update,toggle(on,mode){
   if(!on&&!active)return
+  more.open=false
   active=on;root.visible=on;panel.hidden=!on;document.body.classList.toggle('globalPlanning',on)
   if(on&&!ready)build()
   if(on)syncPort()
@@ -285,6 +298,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   if(mode==='harbour'&&!harbour)harbour=harbourPlan({...api,shade,mounts,berth,stages})
   detail=mode==='harbour'?harbour:mode==='fleet'?fleet:mode==='hades'?hades:mode==='returnPlan'?study:mode==='poseidon'?pipes:null
   for(const plan of [study,pipes,hades,fleet,harbour])if(plan&&plan!==detail)plan.toggle(false)
+  if(!on||detail)paths.show(false)
   if(detail){detail.toggle(true);return}
   if(on){local=-1;refresh()}
   else camera.layers.set(0)

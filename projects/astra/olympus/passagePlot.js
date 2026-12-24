@@ -1,0 +1,101 @@
+import * as T from 'three'
+import {ringPoint} from './returnRoutes.js'
+import {drop} from './cargoDeck.js'
+import {levels} from './hangars.js'
+import {TOP} from './lift.js'
+import {roof} from './lookout.js'
+import {restriction} from './pathfinder.js'
+
+// Sections with cargo machinery point to the protected crew side.
+export const sectionStops={
+ 'G01 外廊':'g313','舰桥':'bridge','主轴':'ax316','双舷气闸':'P01',
+ '前环居住':'room1','后环总仓':'depot','生态环廊':'R02-arc','物流调度厅':'LC-01',
+ '信使号':'gangway','货运甲板':'freight','B1 接收间':'B1','B1 回运线':'B1',
+ '处理翼':'Q01','设备间':'H01','前挂载舱':'KA1','后挂载舱':'KA2','动力检修':'engine',
+ '舰桥升降井':'ax100','环舱接驳':'R01','维修工作间':'M02','O2 观景台':'O2',
+ 'M01 分析室':'M01','坞顶通道':'O1','O1 起降台':'O1','HL 下层':'HL-01','HL 上层':'HL-05',
+ 'HR 下层':'HR-01','HR 上层':'HR-05','机库双梯':'HRlift0','双舷转运':'window',
+ 'L03 主轴入口':'pc-axis','短颈检修层':'service','弧顶接驳厅':'hall',
+ '左舷登舰廊':'port','右舷登舰廊':'starboard','中央泊位':'lower',
+ '探索舰接收舱':'ship0','登陆舰接收舱':'ship1','资源舰接收舱':'ship2'
+}
+export const hubOf=p=>p.plane==='R01'?201:p.plane==='R02'?431:0
+export function worldPoint(p,fit){
+ const {plane,x,z}=p,hub=hubOf(p)
+ if(hub)return z<97&&x===hub?[hub,0,z]:ringPoint(hub,x-hub,z-100)
+ let y=0
+ if(plane==='bridge')y=TOP
+ else if(plane==='roof')y=roof
+ else if(plane==='freight')y=-drop
+ else if(plane==='process')y=-drop-(p.id==='B1'?4.69:0)
+ else if(plane.startsWith('port-'))y=fit.sites[plane.slice(5)][1]
+ else if(/^H[LR]/.test(plane))y=levels.find(y=>plane.endsWith(String(y)))
+ return [x,y,z]
+}
+export function passageLines(map){
+ const lines=[]
+ for(const a of map.nodes.values())for(const {to:b,kind,cost} of a.edges){
+  if(a.id>=b.id)continue
+  const hub=hubOf(a)||hubOf(b)
+  let points=[worldPoint(a,map.fit),worldPoint(b,map.fit)]
+  if(kind==='port'){
+   const curve=map.fit.track(a.id.slice(3),b.id.slice(3))
+   points=curve.getPoints(60).map(p=>p.toArray())
+  }else if(hub&&kind==='walk'&&a.x!==b.x){
+   const count=Math.ceil(cost/3)
+   points=Array.from({length:count+1},(_,i)=>worldPoint({...a,x:a.x+(b.x-a.x)*i/count},map.fit))
+  }
+  lines.push({a,b,points,hub,kind})
+ }
+ return lines
+}
+
+// One batch per reference frame and colour. These layers belong to the plan
+// only, never to the hull, exports, collision scene or personal navigation.
+export function passagePlot(root,rotors,read){
+ const objects=[]
+ let key='',enabled=false
+ function clear(){
+  for(const obj of objects){obj.removeFromParent();obj.geometry.dispose();obj.material.dispose()}
+  objects.length=0
+ }
+ function show(on){
+  enabled=on
+  for(const obj of objects)obj.visible=on
+  if(on)update()
+ }
+ function update(){
+  if(!enabled)return
+  const {map,state}=read()
+  const blocked=map.places.filter(n=>restriction(n.id,state)).map(n=>n.id)
+  const token=[map.fit.rise,map.home.id,...blocked].join('/')
+  if(token===key)return
+  key=token;clear()
+  const bins=new Map()
+  function add(hub,color,dots,xyz){
+   const id=[hub,color,dots].join('/')
+   if(!bins.has(id))bins.set(id,{hub,color,dots,points:[]})
+   bins.get(id).points.push(xyz[0]-hub,xyz[1],xyz[2])
+  }
+  const limited=n=>blocked.includes(n.id)||n.id.startsWith('pc-ship')&&blocked.includes(n.id.slice(3))
+  for(const {a,b,hub,kind,points} of passageLines(map)){
+   const color=limited(a)||limited(b)?0xff806d:kind==='walk'?0x65edff:0xffb25b
+   for(let j=1;j<points.length;j++){
+    add(hub,color,false,points[j-1])
+    add(hub,color,false,points[j])
+   }
+  }
+  for(const p of map.places)add(hubOf(p),limited(p)?0xff806d:p.type==='观察'?0xffdd89:0xe3ffff,true,worldPoint(p,map.fit))
+  for(const {hub,color,dots,points} of bins.values()){
+   const geometry=new T.BufferGeometry()
+   geometry.setAttribute('position',new T.Float32BufferAttribute(points,3))
+   const opts={color,depthTest:false,depthWrite:false,transparent:true,toneMapped:false}
+   const obj=dots?new T.Points(geometry,new T.PointsMaterial({...opts,size:4,sizeAttenuation:false})):
+    new T.LineSegments(geometry,new T.LineBasicMaterial(opts))
+   obj.layers.set(12);obj.renderOrder=dots?108:107
+   ;(hub?rotors[hub]:root).add(obj)
+   objects.push(obj)
+  }
+ }
+ return {show,update}
+}

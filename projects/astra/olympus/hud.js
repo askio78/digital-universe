@@ -37,7 +37,7 @@ export function hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine,drive
   const btn=event.target.closest('button')
   if(!btn||btn.disabled)return
   if(btn.dataset.link)$(btn.dataset.link).click()
-  if(btn.id!=='spin'&&pane!=='orders')show()
+  if(btn.id!=='spin'&&pane!=='orders'&&!btn.hasAttribute('data-stay'))show()
  })
  document.addEventListener('pointerdown',e=>{
   if(pane&&!e.target.closest('#drawer,[data-pane]'))show()
@@ -88,7 +88,7 @@ export function hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine,drive
   if(now-last<120)return
   last=now
   updateWork()
-  const hide=$('stations').hidden
+  const hide=flight.phase!=='停泊'
   const noTools=!body.classList.contains('inside')||!$('craftTools').querySelector('button:not([hidden])')
   if($('moreCraft').hidden!==noTools)$('moreCraft').hidden=noTools
   if($('travelKey').hidden!==hide)$('travelKey').hidden=hide

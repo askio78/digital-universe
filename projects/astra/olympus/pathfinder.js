@@ -48,7 +48,7 @@ export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
  else if(levels.includes(p.y))plane=deckId(Math.sign(p.z),p.y)
  else if(boat.car.lower)plane='freight'
  else if(boat.inWing()){
-  if(x<=305.55&&p.z>=19.1||x<=305.55&&!boat.wing.down&&p.z>18)plane='stairs'
+  if(x<=305.55&&(p.z>=19.1||!boat.wing.down&&p.z>18.035)&&(x<304.535||p.z<26.315))plane='stairs'
   else if(boat.wing.down)plane='process'
  }
  return {plane,x,z:p.z}

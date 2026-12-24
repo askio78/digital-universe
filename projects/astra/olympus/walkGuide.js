@@ -1,0 +1,132 @@
+import {passages,gap} from './passages.js'
+import {floorPosition,pathsTo,itinerary,nextLeg,changeName,direction,restriction,movement} from './pathfinder.js'
+import {PORT} from './eva.js'
+import {levels} from './hangars.js'
+
+// A guide can request the same rides, open ordinary doors, or suggest a
+// walking vector. All motion is resolved by the existing collision handlers.
+// It cannot write a position, force a lock, or command a vessel.
+export function walkGuide(s){
+ const {person,portOps,boat,lock,lift,lookout,tram,climb}=s
+ let assisted=false,map,path,walking=false,last,stall=0,note='',previous='ax100',lastVisit='ax100'
+ const visited=new Set()
+ function current(){
+  if(map?.home!==boat.desk.s.home||map?.fit!==portOps.s.fit){
+   map=passages(portOps.s.fit,boat.desk.s.home)
+   if(path)path=pathsTo(map,path.end.id)
+  }
+  return map
+ }
+ function stop(reason=''){
+  if(assisted&&lock.outside()&&lock.s.auto&&Math.hypot(person.z,lock.s.height)>=36)lock.stop()
+  assisted=false;walking=false;last=null;stall=0;note=reason
+ }
+ function select(id){
+  stop()
+  if(!id){path=null;return}
+  const graph=current()
+  const target=graph.nodes.get(id)
+  if(!target?.name)return
+  if(id!==lastVisit)previous=lastVisit
+  path=pathsTo(graph,id)
+ }
+ function toggle(){
+  if(!path)return
+  if(walking)stop()
+  else{
+   s.prepare()
+   walking=true;note=''
+  }
+ }
+ function arrive(){
+  const {id,tip}=path.end
+  stop()
+  visited.add(id);lastVisit=id
+  return {arrived:true,hint:tip,left:0}
+ }
+ function view(){
+  if(!path)return
+  const graph=current()
+  const id=path.end.id
+  const block=restriction(id,s)
+  if(block)return {block,hint:block}
+  if(s.seated())return {block:true,hint:'按 F 离开舰长席后继续'}
+  if(boat.pilot())return {block:true,hint:'停泊并断电后按 F 离席'}
+  const waiting=movement(s)
+  if(waiting)return {hint:waiting,wait:true}
+  const p=floorPosition(s)
+  if(p.plane==='eva'){
+   if(id.endsWith('-out')&&lock.s.side===(id==='P01-out'?1:-1))return arrive()
+   return {eva:true,hint:lock.s.auto?lock.s.leg||'正在返航':'按 T 选择气闸，R 沿安全航线返舱'}
+  }
+  const next=nextLeg(graph,path,p)
+  if(!next)return {block:true,hint:'请返回当前走廊的标线'}
+  const {leg,left,anchor}=next
+  if(!leg)return arrive()
+  if(leg.kind!=='walk')return {leg,hint:changeName(leg),left,anchor}
+  const {to}=leg
+  const req={leg,p,left,anchor,angle:Math.atan2(to.z-p.z,to.x-p.x),
+   hint:direction(p,to)+' · '+Math.ceil(gap(p,to))+' m'}
+  const u=Math.abs(p.z)
+  if(Math.abs(p.x-PORT)<1.2&&u>22.9){
+   const outward=to.z*Math.sign(p.z)>u,mode=lock.s.mode
+   if(outward&&u>=23&&u<25.5&&mode==='ready')return {...req,action:'admit',hint:'E 开启内门'}
+   if(u>27.1&&u<33.8&&(outward&&mode==='entry'||!outward&&mode==='vacuum')){
+    return {...req,confirm:true,hint:outward?'请按 E 确认泄压出舱':'请按 E 关闭外门并复压'}
+   }
+   if(!['ready','vacuum','entry'].includes(mode))return {...req,wait:true,hint:'气闸联锁中 · 等待开门'}
+  }
+  if(lift.near()&&Math.max(p.z,to.z)>3&&Math.min(p.z,to.z)<1.3&&person.open<1)
+   return {...req,action:'door',hint:'E 打开 L01 舱门'}
+  if(boat.doorway()&&!boat.passage()&&(u<52&&Math.abs(to.z)>52||u>52&&Math.abs(to.z)<52))
+   return {...req,action:'board',hint:'E 打开信使号双门'}
+  if(climb.station()?.trip)return {...req,wait:true,hint:'已呼叫机库梯 · 等候到站'}
+  if(note)req.hint=note
+  return req
+ }
+ function ride({kind,to}){
+  if(kind==='lift')lift.ride()
+  if(kind==='port')portOps.ride(to.id.slice(3))
+  if(kind==='hangar')climb.ride(to.plane==='axis'?0:levels.find(y=>to.plane.endsWith(String(y))))
+  if(kind==='ring')tram.ride()
+  if(kind==='car')boat.car.start(person.x-316,person.z)
+  if(kind==='roof')lookout.ride(person)
+ }
+ function drive(dt){
+  if(!walking)return
+  const step=view()
+  if(!step||step.arrived||step.block){stop();return}
+  if(!step.eva)assisted=false
+  if(step.eva){
+   if(!lock.s.auto){
+    const target=path.end.id
+    if(target==='P01'&&lock.s.target<0||target==='S01'&&lock.s.target>0)lock.select()
+    lock.s.auto=true;assisted=true
+   }
+   return
+  }
+  if(step.confirm||step.wait){last=null;stall=0;return}
+  if(step.action){
+   if(step.action==='door'&&!person.want)lift.door()
+   if(step.action==='admit')lock.action()
+   if(step.action==='board'&&!boat.s.open&&boat.doorway())boat.action()
+   return
+  }
+  if(step.leg.kind!=='walk'){ride(step.leg);return}
+  const {p,leg,angle}=step
+  if(last&&last.plane===p.plane&&gap(p,last)<1e-5)stall+=dt
+  else stall=0
+  if(stall>2.5){stop('通道受阻 · 请退回标线后继续');return}
+  last=p
+  const stride=Math.min(gap(p,leg.to),dt*4.5)
+  return {dx:stride*Math.cos(angle),dz:stride*Math.sin(angle),angle}
+ }
+ function outline(){
+  const step=view()
+  if(!step?.anchor)return []
+  const legs=itinerary(path,step.anchor)
+  return legs.filter(e=>e.kind!=='walk').map(changeName)
+ }
+ return {current,select,toggle,stop,drive,view,outline,visited,
+  get previous(){return previous},get target(){return path?.end},get walking(){return walking}}
+}
