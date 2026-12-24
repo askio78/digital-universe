@@ -268,9 +268,14 @@ $('file').onchange=async e=>{
  }catch{say('请使用星渊号 V2.0 导出的 K1 配置文件')}
  e.target.value=''
 }
+let exportView=null
 async function exportAssembly(portOnly){
+ if(exportView!==null)return
  if(!portOnly&&(monitor.inFlight()||boat.pilot()&&!['就座','乘坐'].includes(flight.phase))){say('请先将信使号回收至上置机库');return}
- const button=$(portOnly?'pcExport':'save');button.disabled=true
+ const button=$(portOnly?'pcExport':'save'),title=button.textContent
+ exportView=mode
+ $('save').disabled=$('pcExport').disabled=true
+ button.textContent='生成 GLB…'
  try{
   const n=stage
   if(!portOnly&&n>=3)pmWall.sync(grid)
@@ -319,7 +324,10 @@ async function exportAssembly(portOnly){
   const url=URL.createObjectURL(new Blob([buffer],{type:'model/gltf-binary'}))
   const a=document.createElement('a');a.download=portOnly?'Olympus-C-'+rise+'m.glb':'Olympus-01-stage-'+(n+1)+'.glb';a.href=url;a.click()
   setTimeout(()=>URL.revokeObjectURL(url),10000);say(portOnly?'已导出母港外部结构与三舰快照':'已导出当前总装阶段')
- }catch{say('导出失败，请重新打开页面再试')}finally{button.disabled=false}
+ }catch{say('导出失败，请重新打开页面再试')}finally{
+  $('save').disabled=$('pcExport').disabled=false
+  button.textContent=title;exportView=null;wake()
+ }
 }
 $('pcExport').onclick=()=>exportAssembly(true)
 $('save').onclick=()=>exportAssembly(false)
@@ -1809,7 +1817,7 @@ function animate(now){
  }
  if(landing.alive()){landing.draw(dt);return}
  if(inside){ringStatus();nav.refresh(now,yaw)}
- const servicing=xport.moving()||lift.calling()||pressure.busy()||backup.moving()||pm.at()||guide.walking||arrivalLook||climb.motion()||waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
+ const servicing=!!intake.inspection||xport.moving()||lift.calling()||pressure.busy()||backup.moving()||pm.at()||guide.walking||arrivalLook||climb.motion()||waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||redraw){
    const job=monitor.walking()&&rail.receiving
    if(!job)walk(dt)
@@ -1822,7 +1830,11 @@ function animate(now){
   }
   return
  }
- if(mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&!redraw)return
+ // Leave the preview frame up while the cloned model's canvas textures
+ // are encoded. Continuous software draws can starve canvas.toBlob.
+ // Simulation, workstations and crew movement above keep running.
+ if(exportView===mode)return
+ if(!intake.inspection&&mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&!redraw)return
  command.update(lift.cabin(),turn,rings,drive,thermal(systems),driveText(engineState),grid)
  if(orbit.enabled)orbit.update(dt)
  pm.draw()

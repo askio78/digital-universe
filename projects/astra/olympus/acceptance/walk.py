@@ -947,7 +947,7 @@ def accept(page, test):
     assert result["repair"] == 3 and result["patrols"][0] == {"id": 4, "done": True}
     assert result["scans"] > 10 and result["pressure"] == 101
     assert result["locker"] == 1 and result["xyz"][1] == 0
-    print("PASS 102 default destinations, S04, M02, EVA and return to L01")
+    print(f"PASS {len(STOPS)} default destinations, S04, M02, EVA and return to L01")
 
     click("#exit")
     click("#outfit")

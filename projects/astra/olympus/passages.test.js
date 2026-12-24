@@ -62,4 +62,4 @@ for(const {from,to,planes} of g.segments){
  const instr=nextLeg(g,pathsTo(g,to.id),mid)
  assert.ok(gap(to,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
 }
-console.log('104 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
+console.log(g.places.length+' destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
