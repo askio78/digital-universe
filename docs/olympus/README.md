@@ -1,5 +1,7 @@
 # 数字宇宙 · 世界观与工程档案
 
+[V0.42.0 · 舱压与隔离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure) · [走向 HR-08](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#walk/HR-08) · [工作点传送](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#stations) · [全舰通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#crewRoutes) · [六页现场手册](../../assets/olympus/Olympus-V042-Guide.pdf) · [分区撤离记录](pressure.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [计划、路线与复测表](Olympus-V042-Plan.xlsx)
+
 [V0.41.0 · 普罗米修斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#prometheus) · [步行去 PM-01](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/grid) · [乘梯去 PM-E](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/emergency) · [三维通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#crewRoutes) · [六页图解](../../assets/olympus/Olympus-V041-Guide.pdf) · [失电与恢复](../../docs/olympus/prometheus.md) · [开发计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [功率试算与复验表](../../docs/olympus/Olympus-V041-Plan.xlsx)
 
 [V0.40.0 · 01 泊位安全台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.40.0/#berth01) · [从 L01 去现场](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.40.0/#walk/safety01) · [三维人员通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.40.0/#crewRoutes) · [五页图解](../../assets/olympus/Olympus-V040-Guide.pdf) · [试验说明](../../docs/olympus/berth-01.md) · [在线建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [计划、通路与试载表](../../docs/olympus/Olympus-V040-Plan.xlsx)
@@ -8,7 +10,7 @@
 
 [V0.38.0 五页图解验收手册](../../assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](../../assets/olympus/hangar-cell.jpg) · [通高机务间](../../assets/olympus/hangar-shop.jpg) · [货运剖视图](../../assets/olympus/hangar-cargo.jpg)
 
-**第一卷　奥林匹斯计划**　·　档案版 1.75　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.76　·　工程基线 ASTRA-07 V2.0
 
 [全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [双舷机库施工与验收](twin-hangars.md) · [母港 C 施工记录](port-c.md) · [港区实景](../../assets/olympus/index.html#portC) · [检修层与登舰](../../assets/olympus/index.html#portWalk) · [挂架比选](../../assets/olympus/index.html#harbourLoop) · [机械挂架](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -30,7 +32,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.41.0 接入双机发电、储能、散热与应急供电。上置双舷 B、舰腹母港 C、双环和 LC-01 同舰运行。 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.42.0 接通分区双闸、应急通道和工作点传送。上置双舷 B、舰腹母港 C、双环和 LC-01 同舰运行。 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -62,6 +64,17 @@
 ## 奥林匹斯号 · 工程版本记录
 
 **阅读提示**　当前阶段以页首建造计划为准。下文保留各版交付时的限制与建议，其中的“下一步”指当时的计划。带 versions 目录的链接指向指定版本。未固定目录的历史链接打开现行构建。
+
+### V0.42.0 舱压、隔离与应急通道 · 2026-12-24
+
+[逐区实测与复通](pressure.md) · [右舷上层现场](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#walk/HR-08) · [全舰损管台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure) · [功能模块目录](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#stations)
+
+[![右舷上层双闸与现场损管](../../assets/olympus/pressure-overview.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure)
+
+- 19 个人员气密区、20 组双闸。AX 两端可撤，G01 绕行。两舷各有主梯、备用梯，舰桥新增 L01-B，主轴设置 DC-01、DC-02 集结站。单区失压或烟气会隔离本区并锁定相关动作，其余按供电与安全条件运转。三部主梯可分别模拟故障。
+- 个人应急氧 900 秒。储气架 DC-G1 / G2 各 6,000 标准 m³。生命保障支路在损管时增载至多 0.36 MW。保留 DC-X1、X2 改装位置。补气、气密复检与人工开闸共用实际设备和全舰时钟。参数用于游戏。
+- 10 个导航分组共 104 项，默认 102 项可实走，KB1、KB2 换装后复验。N 检索，K 沿实体路线通行。传送另行选择，默认关闭，可选 100 项，出舰须走气闸。故障期间锁定。46 个剖视接入原地引路。
+- 85 个测试文件和 11 组浏览器验收通过。HR2 失压、主梯故障、主电停机时，备用梯撤到前站用时 54.4 舰秒。舱压与演练记录仅保留在当前会话。未模拟多区串联破损、多人疏散或完整生命保障。
 
 ### V0.41.0 普罗米修斯能源与散热 · 2026-12-24
 
@@ -911,7 +924,7 @@ V0.5 原始活动范围限定在舰首左舷（V0.6 已扩展），沿舰长方�
 
 ## 后续研发建议
 
-V0.41.0 已接通普罗米修斯与中央 01 等现役设施。建议 V0.42 先验证单区失压、隔离、主梯故障与应急撤离，再结合现役 B1 复核哈迪斯安装空间。完整排期、前置条件和验收目标见[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html)。以下保留专项研究方向。
+V0.42.0 已完成单区失压、备用通道和应急供电联调。建议 V0.43 结合现役 B1、双舷机库、母港 C 与人员气密边界复核哈迪斯 X02 和 HAD-01 安装空间。完整排期、前置条件和验收目标见[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html)。以下保留专项研究方向。
 
 1. **扩展水循环试验。** 接入乘员编制与净化能耗，保留库存和累计损耗校验。
 2. **逐件增加可复用资产。** 太阳能翼、散热器和通信设备分别验证安装、收纳、工作状态和供能需求。用同一三维模型导出正交视图检查干涉。

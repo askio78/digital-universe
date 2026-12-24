@@ -1,5 +1,7 @@
 # 普罗米修斯 · 能源与散热
 
+> V0.42.0 现役更新见[舱压与隔离](pressure.md)。损管泵与故障处理按状态给生命保障增加 0 至 0.36 MW。应急梯计入交通支路。机务和检修臂隔离时取消该动件的作业功耗。主电跳闸后 HR2 仍可撤到 DC-01，保留原黑启动流程。下文为 V0.41.0 联调基线。
+
 OLYMPUS-01　·　V0.41.0　·　2026-12-24
 
 [三维动力舱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#prometheus) · [步行去配电台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/grid) · [乘梯到舰桥](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/emergency) · [六页图解](../../assets/olympus/Olympus-V041-Guide.pdf) · [计划、通路与功率试算](Olympus-V041-Plan.xlsx)

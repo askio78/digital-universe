@@ -40,10 +40,17 @@ sha256sum "$zipfile"
 ## 从空环境恢复
 
 - **体验**　打开对应版本的 HTML。GLB 是静态导出，不包含飞行、操作与库存逻辑。
-- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.41.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
+- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.42.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
 - **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。此包不含 Git 历史、依赖目录或全库校验表。
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
+
+## V0.42.0 舱压、隔离与应急通道复验
+
+- 基线 v0.41.0（fd4fec9），运行源码 dadf5c6。保留 v0.36.0 至 v0.41.0 的标签、固定页和历史备份。工程包在 08，另有六阶段源码、独立校验记录。使用发布标签或 ZIP 交付版恢复，先核对 ZIP 注释提交号、大小和 SHA-256。
+- 空目录按上文重建。校验 85 个源码测试文件，执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。共 11 组浏览器测试。可单独用 --pressure 或 --pads 复核[分区](../olympus/pressure.md)和[导航](../olympus/continuous-access.md)。正式浏览器检查 #pressure、#stations、#walk/HR-08、#crewRoutes 与原有入口。固定版本与主入口网页字节应一致。
+- 对照[现场手册](../../assets/olympus/Olympus-V042-Guide.pdf)验全舰 102 ＋ 2 项、HR 上层主梯和主电故障下的撤离、G01 两端绕行、舱压复通、三档母港、B1 签收和分区外作业。整舰 GLB 核验 104 个目的地、19 区状态和 24 组闸组件，母港独立模型单查四组。
+- 00 保存手册、[计划、试算和复验表](../olympus/Olympus-V042-Plan.xlsx)、工程档案、规范、交接、日志与目录，03 保存网页、模型和实景图。舱压、应急瓶、主梯故障与传送开关不进个人存档。值班 JSON 供核查，无法载入。切换版本前另存个人库存、K1 与弧高，关闭其他写入页。
 
 ## V0.41.0 普罗米修斯复验
 

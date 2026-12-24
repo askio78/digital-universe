@@ -20,6 +20,10 @@
 
 先查[支路和恢复顺序](../../../docs/olympus/prometheus.md)。新增用电设备用 powerSpec.js 登记额定量、优先级与热量去向，powerLink.js 按实际作业采样，prometheus.js 随 shipWatch.js 推进。不得按镜头或面板独立发电、冷却、推进或补算离线收益。断电保进度、复电不重复结算，危险动作须人工确认。复验 PM-01 与 PM-E 双站、双舷失电返舱、余热、黑启动、01 与 B1。保留 PM-X1、X2 净空与检修通道，3 MW 仅为共用试载。
 
+## 分区气密与工作点
+
+改动前查[分区和撤离表](../../../docs/olympus/pressure.md)。按 pressureSpec.js 实际步行面定义安全边界。pressure.js 由 shipWatch.js 驱动，pressureBoundary.js 与 damageOps.js 共用门禁和设备联锁。复验主电中断下的受损区双闸、三部主梯与备用通道、主轴两端和 G01 绕行、人员安全后维修复压与人工复通。保留 DC-X1、X2。工作点跟随 passages.js 路网，用 jumpPads.js 选安全落点，默认关闭且故障锁定。使用传送不能替代实体通行。专项复测可用 walk.py 的 --pressure 和 --pads，发布仍跑 --operations。
+
 ## 统一界面标准
 
 - 总装与舰内沿用 V0.21.0 的深色半透明面板、冰蓝信息和橙色主操作。复用 index.html 的 --glass、--ice、--orange、--edge、--g 和现有控件。全舰规划保留各功能层的识别色。
