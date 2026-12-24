@@ -1,5 +1,13 @@
 import {hangarZone,stationAt} from './pressureSpec.js'
+import {hangarBlock} from './pressureBoundary.js'
 import {movement} from './pathfinder.js'
+
+// These are equipment interlocks, independent of whether an operator has
+// opened a console. The centre and each of the side ships have separate holds.
+export function connectSafety(dc,boat,portOps){
+ boat.desk.s.pressureBlock=b=>hangarBlock(dc,b)
+ portOps.s.pressureBlock=i=>/^C/.test(dc.s.id)&&(i==null||dc.s.id==='C'+(i+1))?'母港分区隔离':''
+}
 
 // Procedures at either damage-control post and on the remote console use
 // identical checks. A committed passenger or cargo transit may finish.

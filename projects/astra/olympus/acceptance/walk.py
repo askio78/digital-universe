@@ -2,7 +2,7 @@
 
 Use Python 3 and Playwright with Chromium or set CHROMIUM to an installed
 browser executable. Add --operations to repeat the cross-deck flight, field
-service, berth interlocks, power plant and water chain from new save files. Run after npm ci in projects/astra. No project files are
+service, berth interlocks, power plant, damage control, jump pads and water chain from new save files. Run after npm ci in projects/astra. No project files are
 written, and the browser receives no network responses except this build.
 """
 from pathlib import Path
@@ -29,17 +29,18 @@ id => {
  check(dist(start.xyz,q.read().xyz)<1e-6&&q.read().selected===id,'selection moved the crew')
  q.tick()
  if($('course').dataset.flag!=='arrived')$('routeGo').click()
- let maxWalk=0
+ let maxWalk=0,minZ=Infinity
  for(let n=0;n<3500;n++){
   const before=q.read()
   check(before.ready&&!$('allowJump').checked,'left ship mode')
   if($('course').dataset.flag==='arrived'&&!before.active){
    check(before.visited.includes(id),'arrival missing')
-   return {id,seconds:before.clock-start.clock,maxWalk}
+   return {id,seconds:before.clock-start.clock,maxWalk,minZ}
   }
   if($('courseNote').textContent.startsWith('请按 E'))$('cycle').click()
   q.tick()
   const after=q.read()
+  minZ=Math.min(minZ,after.xyz[2])
   const d=dist(before.xyz,after.xyz)
   if(!before.riding&&!after.riding&&!before.eva&&!after.eva){
    maxWalk=Math.max(d,maxWalk)
@@ -50,6 +51,63 @@ id => {
  check(false,'no arrival: '+$('courseNote').textContent)
 }
 """
+EVACUATE = r"""
+id=>{
+ const q=checkShip, first=q.read(),seen=new Set(),cars=new Set()
+ let backup=false,maxStep=0
+ for(let i=0;i<2400;i++){
+  const t=q.transit(),p=q.read()
+  for(const c of t.locks){
+   if(c.a&&c.b)throw Error('both gates open: '+id)
+   seen.add(c.mode)
+   if(c.a&&(c.pressure<100.69||c.smoke>=.005||c.pressure*c.oxygen<19.5))throw Error('unsafe release')
+  }
+  if(t.car)cars.add(t.car)
+  if(t.backup)backup=true
+  if(!p.active){
+   if(!t.masked&&course.dataset.flag==='arrived'&&['enter','clean','exit'].every(k=>seen.has(k)))
+    return {arrival:p.selected,seconds:Math.round((p.clock-first.clock)*10)/10,cars:[...cars],backup,maxStep}
+   if(i>4)break
+  }
+  q.tick()
+  const after=q.read(),d=Math.hypot(...after.xyz.map((x,j)=>x-p.xyz[j]))
+  if(!after.riding&&!p.riding)maxStep=Math.max(maxStep,d)
+  if(maxStep>.45001||d>4)throw Error('displacement '+id+' '+d)
+ }
+ throw Error(id+' '+courseNote.innerText+' '+JSON.stringify(q.transit()))
+}
+"""
+PADS = r"""
+()=>{
+ const q=checkShip,$=id=>document.getElementById(id),points=q.points()
+ const ok=[],off=[]
+ for(const n of points){
+  if($('travel').hidden)$('travelKey').click()
+  q.tick();q.tick()
+  const b=document.querySelector('[data-pad="'+n.id+'"]')
+  if(b.disabled){off.push(n.id);continue}
+  const dest=['EX-01','equipment'].includes(n.id)?points.find(k=>k.id==='gangway'):n
+  b.click();q.tick();q.tick()
+  const p=q.transit().at
+  const dz=/lift|rescue|pc-axis/.test(n.id)?Math.sign(n.z)*.91:dest.z
+  if(p.plane!==dest.plane||Math.hypot(p.x-dest.x,p.z-dz)>.001||q.read().visited.length)
+   throw Error(n.id+' '+JSON.stringify(p))
+  ok.push(n.id)
+ }
+ return {ok,off}
+}
+"""
+JUMP = r"""
+id=>{
+ if(travel.hidden)travelKey.click()
+ if(!allowJump.checked)allowJump.click()
+ routeFind.value=id;routeFind.dispatchEvent(new Event('input'))
+ const b=document.querySelector('[data-pad="'+id+'"]')
+ if(b.disabled)throw Error(b.title)
+ b.click();checkShip.tick()
+}
+"""
+
 STOPS = (
     "rescueLift bridge emergency bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
     + [f"room{i}" for i in range(1, 9)]
@@ -82,8 +140,9 @@ def accept(page, test):
     def walk(place):
         result = page.evaluate(WALK, place)
         print(place, round(result["seconds"], 1), "s", flush=True)
+        return result
 
-    page.goto("https://olympus.invalid/#aboard")
+    page.goto("https://olympus.invalid/" + ("#stations" if test == "pads" else "#aboard"))
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
     assert len(places) == 104 and places == set(STOPS) | {"KB1", "KB2"}
@@ -132,6 +191,159 @@ def accept(page, test):
         assert abs(q["balanceMJ"]) < .00001
         tap("Escape")
         assert page.is_hidden("#pmDock") and read()["ready"]
+
+    if test == "pressure":
+        def fault_state():
+            return page.evaluate("checkShip.damage()")
+
+        def snapshot():
+            q = fault_state()
+            return next(z for z in q["zones"] if z["id"] == q["active"])
+
+        def cycle():
+            assert page.is_visible("#dcDock") and page.is_enabled("#dcRepair")
+            click("#dcRepair", 45)
+            assert page.is_hidden("#dcUnseal")
+            advance(165)
+            assert snapshot()["phase"] == "ready" and page.is_visible("#dcUnseal")
+            click("#dcUnseal")
+            assert snapshot()["phase"] == "ready"
+            click("#dcUnseal", 11)
+            q = fault_state()
+            assert not q["active"] and abs(q["balanceM3"]) < 1e-5
+            assert all(z["phase"] == "normal" and z["p"] == 101 for z in q["zones"])
+            if q["lifts"]:
+                click('[data-dc-tab="1"]')
+                for k in q["lifts"]:
+                    click('[data-dc-lift="'+k+'"]', 52)
+                assert not fault_state()["lifts"]
+            click('[data-dc-tab="2"]')
+            click("#dcRefill")
+            assert fault_state()["gasM3"] == 12000
+            tap("Escape")
+            assert page.is_hidden("#dcDock") and read()["ready"]
+
+        zones = [
+            ("HR2","HR-08"), ("HR1","HR-04"), ("HL2","HL-08"), ("HL1","HL-04"),
+            ("BR","bridge"), ("P01","P01"), ("S01","S01"), ("R01","room8"),
+            ("R02","rack2"), ("M01","labWater"), ("M02","O2"), ("O1","O1"),
+            ("LC","B1"), ("C0","hall"), ("C1","safety01"), ("C2","ship1"),
+            ("C3","ship2"), ("PM","grid"), ("AX","ax350"),
+        ]
+        assert {z["id"] for z in fault_state()["zones"]} == {z for z, _ in zones}
+        for n, (zone, start) in enumerate(zones):
+            walk(start)
+            if zone == "M02":
+                tap("e")
+                assert read()["survey"]
+            tap("o")
+            assert page.input_value("#dcZone") == zone and page.is_enabled("#dcStart"), zone
+            fire = zone in ("M02", "HL2", "S01")
+            click('[data-dc-kind="'+("fire" if fire else "leak")+'"]')
+            click("#dcStart")
+            assert not fault_state()["active"]
+            click("#dcStart", 15)
+            q = fault_state()
+            assert q["active"] == zone and q["masked"]
+            assert all(z["p"] == 101 for z in q["zones"] if z["id"] != zone)
+            assert page.is_hidden("#dcRepair")
+            if zone == "HR2":
+                tap("F2", 24)
+                assert page.is_hidden("#dcDock") and snapshot()["p"] < 90
+                tap("F2")
+                assert page.is_visible("#dcDock")
+                tap("Escape")
+                trip()
+                tap("Escape")
+                tap("o")
+                assert not any(energy()["sets"])
+            if zone == "M02":
+                scans = read()["scans"]
+                advance(380)
+                assert read()["survey"] and not read()["repair"] and read()["scans"] > scans
+            if fire:
+                assert snapshot()["smoke"] > 0
+            else:
+                assert snapshot()["p"] < 100
+            click("#dcEscape", 0)
+            result = page.evaluate(EVACUATE, zone)
+            assert result["arrival"] in ("ax100","dc1","dc2"), result
+            if zone.startswith(("HL","HR")):
+                assert result["cars"] == [zone[:2] + " 备用梯"], result
+            if zone == "BR":
+                assert result["backup"]
+            q = fault_state()
+            assert not q["masked"] and q["rescued"] == n + 1 and q["overdue"] == 0
+            assert abs(q["balanceM3"]) < 1e-5 and q["oxygenSeconds"] > 600
+            if zone == "AX":
+                if result["arrival"] == "dc2":
+                    assert walk("dc1")["minZ"] < -18
+                assert walk("dc2")["minZ"] < -18
+            advance(29)
+            if zone == "HR2":
+                assert energy()["auxMW"] > 0
+                restore()
+            tap("e" if read()["selected"] in ("dc1","dc2") else "o")
+            cycle()
+            print("EVAC", zone, result, flush=True)
+        assert read()["repair"] == 3
+        # A high-speed manual exit in the opposite direction. The same outside
+        # barrier must stop a sustained attempt to walk back through door A.
+        walk("dc1")
+        walk("ax350")
+        tap("o")
+        click('[data-dc-kind="leak"]')
+        click("#dcStart")
+        click("#dcStart", 25)
+        tap("Escape")
+        page.keyboard.down("Shift")
+        page.keyboard.down("w")
+        advance(127)
+        page.keyboard.up("w")
+        assert read()["xyz"][0] > 359.55 and not fault_state()["masked"], read()
+        page.keyboard.down("s")
+        advance(130)
+        page.keyboard.up("s")
+        page.keyboard.up("Shift")
+        assert 359.55 <= read()["xyz"][0] <= 359.62, read()
+        walk("dc2")
+        tap("e")
+        cycle()
+        assert fault_state()["rescued"] == fault_state()["cycles"] == 20
+        print("PASS 19 crew zones, two-way AX, physical alternate paths, F2, HR2 on E, smoke, manual isolation and reset")
+        return
+
+    if test == "pads":
+        assert page.is_visible("#travel") and not page.is_checked("#allowJump")
+        click("#allowJump")
+        actual = page.evaluate(PADS)
+        assert set(actual["off"]) == {"KB1", "KB2", "P01-out", "S01-out"}
+        assert len(actual["ok"]) == 100
+        for ident in "HR-08 bridge ship1 R02-arc O1 B1 freight EX-01 P01 rescueLift room8 P3".split():
+            page.evaluate(JUMP, ident)
+            assert not read()["visited"]
+            click("#allowJump")
+            walk("ax100")
+        page.evaluate(JUMP, "HR-08")
+        tap("o")
+        click("#dcStart")
+        click("#dcStart", 19)
+        tap("Escape")
+        before = read()["xyz"]
+        tap("n")
+        assert page.is_disabled('[data-pad="dc1"]') and "锁定" in page.inner_text("#jumpNotice")
+        click('[data-pad="dc1"]')
+        assert read()["xyz"] == before
+        tap("Escape")
+        tap("o")
+        click("#dcEscape", 0)
+        page.evaluate(EVACUATE, "HR2")
+        page.reload()
+        advance(4)
+        assert not page.is_checked("#allowJump") and not page.evaluate("checkShip.damage().active")
+        print("PASS 100 inspection destinations, disabled locks and EVA, 12 physical returns, no incident bypass or session carry-over")
+        return
+
 
     if test == "energy":
         walk("emergency")
@@ -588,9 +800,13 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            tests = ["pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
             if "--energy" in sys.argv:
                 tests = ["energy"]
+            if "--pressure" in sys.argv:
+                tests = ["pressure", "pads"]
+            if "--pads" in sys.argv:
+                tests = ["pads"]
             for test in tests:
                 page = browser.new_page(viewport={"width": 1152, "height": 736})
                 page.on("pageerror", lambda e: errors.append(str(e)))

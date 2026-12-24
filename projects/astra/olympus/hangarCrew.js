@@ -54,7 +54,7 @@ export function crewAccess(p,boat,dc){
    if(!activeSides.includes(Math.sign(z)))return false
    if(here(p)&&u>=41.5){
     if(u<=45.48)return x>=266.15&&x<=365.45
-    if(boat.desk.s.pressureBlock?.(boat.s.berth))return false
+    if(boat.desk?.s.pressureBlock?.(boat.s.berth))return false
     if(u<46.01)return Math.abs(x-boat.s.berth.x)<=1.42&&boat.present()&&!reserved
     return boat.gangway(x,z,reserved)
    }

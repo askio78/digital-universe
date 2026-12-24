@@ -3,6 +3,7 @@
 export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way,repair,motor,waterRoute,monitor,mission,pressure,backup}){
  const p=lift.s,cover=lookout.s,d=boat.desk.s,flight=boat.s
  const water=waterRoute.loads?.()||{},cargo=monitor?.cargoLoad?.()||0
+ const isolated=pressure?.zone()
  const active=portOps.sim.queue[0],central=active===0
  return {
   damage:pressure?.load()||0,phase:motor.s.phase,output:motor.s.output,
@@ -14,6 +15,7 @@ export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way
   port:active!=null&&(!central||!portOps.central.s.held),central,
   cargo,line:water.line||0,delivery:water.delivery||0,
   water:(water.processing||0)+Number(!!mission?.batch?.()),
-  shops:d.workshops.filter(w=>w.task>=0&&w.power&&!w.paused).length,repair:repair.active
+  shops:d.workshops.filter(w=>w.task>=0&&w.power&&!w.paused&&(!isolated?.side||isolated.d!==w.d)).length,
+  repair:repair.active&&isolated?.id!=='M02'
  }
 }

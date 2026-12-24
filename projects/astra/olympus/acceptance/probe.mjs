@@ -27,6 +27,9 @@ window.checkShip={
   motor:engineState.phase,cargo:monitor.duty()?.progress,load:monitor.cargoLoad()}),
  berth:()=>portOps.central.snapshot(),
  damage:()=>pressure.snapshot(),
+ transit:()=>({at:position(),masked:pressure.s.masked,locks:pressure.state()?.gates,
+  backup:!!backup.s.trip?.ride,car:climb.cars.find(c=>c.trip?.ride)?.name}),
+ points:()=>guide.current().places.map(({id,x,z,plane})=>({id,x,z,plane})),
  saving:()=>mission.live.saving(),
  targets:()=>guide.current().places.map(p=>p.id),
  tick(ms=100){now+=ms;animate(now)}

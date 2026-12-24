@@ -2,18 +2,18 @@ import {cabinKPa as P,oxygen as O,compartments,qAt,crossAt,refuge,inThroat,inBuf
  activeGate,exitFor,gateTolerance as R,liftNames,capacity} from './pressureSpec.js'
 
 // Local isothermal gas model. Volumes are measured at 101 kPa, with an
-// explicit feed bottle, exhaust meter and independent 9 m³ escape locks.
+// explicit feed bottles, exhaust meter and independent lock volumes.
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d)
 const snap=a=>Math.abs(a)<1e-9?0:a
-const lockVolume=9
+const lockVolume=g=>g.length*g.width*2.7 // effective clear height between sill and header
 const kindName={leak:'局部失压',fire:'火警烟气',isolate:'预防隔离'}
 export const phaseNames={normal:'气密正常',seal:'关闭隔离闸',leak:'失压隔离',fire:'火警隔离',isolate:'预防隔离',
  repair:'封堵检修',fight:'灭火排烟',fill:'补气复压',test:'保压检漏',ready:'等待人工复通',opening:'解除隔离'}
 export const lockNames={shut:'双门封闭',match:'内侧均压',enter:'进入缓冲舱',standby:'等待再次接近',close:'关闭区侧闸',
  clean:'换气复压',exit:'向安全区撤离',reset:'封闭外闸',open:'正常通行'}
 export const cleanAir=(p,frac,smoke)=>Math.abs(P-p)<=.3&&frac*p>=19.5&&frac*p<=23.5&&smoke<.005
-function chamber(){
- return {a:1,b:1,pressure:P,smoke:0,oxygen:O,mode:'open'}
+function chamber(geom){
+ return {volume:lockVolume(geom),a:1,b:1,pressure:P,smoke:0,oxygen:O,mode:'open'}
 }
 const fresh=z=>({id:z.id,p:P,frac:O,smoke:0,temp:293,phase:'normal',timer:0,kind:'',gates:z.gates.map(chamber),primary:1})
 
@@ -38,7 +38,7 @@ export function pressure(fit){
  }
  function balance(){
   const t=state()
-  const empty=t?(P-t.p)/P*zone().volume+t.gates.reduce((n,g)=>n+(P-g.pressure)/P*lockVolume,0):0
+  const empty=t?(P-t.p)/P*zone().volume+t.gates.reduce((n,g)=>n+(P-g.pressure)/P*g.volume,0):0
   return capacity+s.external-s.gas+empty-s.exhaust
  }
  function blocked(id,p){
@@ -47,7 +47,7 @@ export function pressure(fit){
   if(s.id)return '请先完成 '+s.id+' 的隔离与复通'
   if(!s.powered)return '须先恢复保安电源'
   if(s.mask<600)return '个人氧不足 10 分钟 · 请先换瓶'
-  if(s.gas<z.volume+60)return '储气不足 · 请先更换气瓶组'
+  if(s.gas<z.volume+2*z.gates.reduce((n,g)=>n+lockVolume(g),0)+60)return '储气不足 · 请先更换气瓶组'
   if(p&&(inBuffer(z,p,R+.13)||z.primary&&inThroat(z.primary,p,.84)))return '门槛有人 · 请离开双门缓冲区'
   return ''
  }
@@ -122,24 +122,28 @@ export function pressure(fit){
   const occupied=active&&inThroat(geom,p,R)
   // The lock continues to breathe with the damaged side until B seats.
   if(g.b&&!g.a){
-   g.pressure=fill(g.pressure,t.p,lockVolume,54,dt)
+   g.pressure=fill(g.pressure,t.p,g.volume,54,dt)
    g.smoke=t.smoke;g.oxygen=t.frac
   }
+  if(!s.powered)return
   const open=(k,on)=>g[k]=approach(g[k],Number(on),dt*1.65)
   const safe=()=>cleanAir(g.pressure,g.oxygen,g.smoke)
   switch(g.mode){
    case 'shut':
+    // On a two-ended segment the unused, pre-equalized lock must also
+    // purge after the occupant leaves by the opposite end.
+    if(!s.masked&&(g.smoke||g.oxygen!==O||g.pressure<P-1e-7)){g.mode='clean';break}
     if(aligned&&s.masked&&q>=geom.length&&q<geom.length+2.55)g.mode='match'
     break
    case 'match':
     if(g.a)break
-    g.pressure=fill(g.pressure,t.p,lockVolume,54,dt)
+    g.pressure=fill(g.pressure,t.p,g.volume,54,dt)
     g.smoke=t.smoke;g.oxygen=t.frac
     if(Math.abs(g.pressure-t.p)<.05)g.mode='enter'
     break
    case 'enter':
     if(g.a)break
-    g.pressure=fill(g.pressure,t.p,lockVolume,54,dt)
+    g.pressure=fill(g.pressure,t.p,g.volume,54,dt)
     g.smoke=t.smoke;g.oxygen=t.frac
     open('b',true)
     if(occupied&&q<geom.length-R-.05&&q>=0)g.mode='close'
@@ -156,10 +160,10 @@ export function pressure(fit){
     break
    case 'clean':
     if(g.b)break
-    g.pressure=fill(g.pressure,P,lockVolume,29,dt)
+    g.pressure=fill(g.pressure,P,g.volume,29,dt)
     if(g.smoke||g.oxygen!==O){
      const next=approach(g.smoke,0,dt*.62)
-     s.exhaust+=admit((g.smoke-next)*lockVolume)
+     s.exhaust+=admit((g.smoke-next)*g.volume)
      g.smoke=next;g.oxygen=approach(g.oxygen,O,dt*.03)
     }
     if(safe()&&g.pressure>P-1e-7&&g.smoke===0&&g.oxygen===O)g.mode=occupied?'exit':'shut'
@@ -243,7 +247,7 @@ export function pressure(fit){
     }
    }
   }
-  if(powered&&!['seal','opening'].includes(t.phase)){
+  if(!['seal','opening'].includes(t.phase)){
    for(const [i,g] of z.gates.entries())cycle(t.gates[i],g,t,p,dt,p?.plane===g.plane&&g===activeGate(z,p))
   }
   if(s.time>=sample){

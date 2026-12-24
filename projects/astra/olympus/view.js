@@ -49,10 +49,10 @@ import {jumpHold} from './jumpPads.js'
 import {pressureRig,inspectionLayer} from './pressureRig.js'
 import {damagePanel} from './damagePanel.js'
 import {stationAt,reserve,banks} from './pressureSpec.js'
-import {damageOps} from './damageOps.js'
+import {damageOps,connectSafety} from './damageOps.js'
 import {rescueRail} from './rescueRail.js'
 import {rescueLift} from './rescueLift.js'
-import {clipMotion,chamberHint,hangarBlock} from './pressureBoundary.js'
+import {clipMotion,chamberHint} from './pressureBoundary.js'
 import {floorPosition} from './pathfinder.js'
 import {liftState,onBridge,TOP,X} from './lift.js'
 import * as T from 'three'
@@ -100,7 +100,6 @@ scene.add(emergencyRail.root)
 const pressure=damageControl(portOps.s.fit)
 const rig=pressureRig(pressure,emergencyRail)
 scene.add(rig.root,rig.inspection.root)
-portOps.s.pressureBlock=i=>/^C/.test(pressure.s.id)&&(i==null||pressure.s.id==='C'+(i+1))?'母港分区隔离':''
 let portRooms
 function syncCabins(){
  if(!portRooms)portRooms=portCabins(scene,portOps)
@@ -305,7 +304,7 @@ $('save').onclick=()=>exportAssembly(false)
 const boat=sortie(person,portOps.safeRadius),flight=boat.s,car=boat.car
 berth.works.sync(car)
 const climb=crewAccess(person,boat,pressure)
-boat.desk.s.pressureBlock=b=>hangarBlock(pressure,b)
+connectSafety(pressure,boat,portOps)
 berth.access.move(climb.cars)
 const way=walkway(),repair=inspectionRun()
 crewHall.syncShop(way.doors,repair.pose)

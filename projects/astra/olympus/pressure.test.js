@@ -98,3 +98,32 @@ const w=demands({damage:1,lift:true,doors:true,lock:true,recovery:true,rings:2})
 assert.ok(w.crew+w.life+w.pump+ratings.startMW<ratings.auxMW)
 assert.ok(reserve.every(r=>Math.abs(r.z)-r.size[2]/2>1.8))
 console.log(runs+' 条双闸循环 · 气量守恒、单向撤离、氧气烟气、断电检修与人工复通通过')
+
+// An approach to one end of AX can be abandoned after B fully opens.
+// The second exit must work and both locks must be clean before reopening.
+for(const kind of ['fire','leak']){
+ const dc=pressure(fittings())
+ const [a,b]=dc.zone('AX').gates
+ const p=place(a,a.length+1)
+ assert.ok(dc.isolate('AX',kind,p))
+ dc.advance(10,p)
+ const t=dc.state()
+ assert.equal(t.gates[0].b,1)
+ dc.advance(4,p,false)
+ near(t.gates[0].pressure,t.p)
+ Object.assign(p,place(b,b.length+1))
+ dc.advance(4,p)
+ assert.ok(t.gates[0].mode==='shut'&&t.gates[1].b===1)
+ for(let j=0;j<155&&dc.s.masked;j++){
+  walk(dc,b,p,-.28);dc.advance(.1,p)
+ }
+ assert.ok(!dc.s.masked&&!dc.repair(p))
+ dc.advance(6,p)
+ assert.ok(t.gates.every(c=>c.mode==='shut'&&!c.smoke&&Math.abs(c.pressure-101)<1e-6))
+ assert.ok(dc.repair(p))
+ dc.advance(25,p)
+ assert.ok(dc.unseal(p))
+ dc.advance(1,p)
+ near(dc.balance(),0)
+}
+console.log('主轴双端改道、断电跟压与弃用缓冲舱清舱通过')
