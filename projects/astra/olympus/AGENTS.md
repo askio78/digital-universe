@@ -22,3 +22,5 @@
 ## 项目交接
 
 重要版本发布时同步核对仓库根目录的 HANDOFF.md，更新工程基线、已确认设计、待评审事项与体验链接。
+
+每个新增或改装的功能区均需更新 passages.js、人员路线和验收覆盖。详情见[通行与离岗复测](../../../docs/olympus/continuous-access.md)。在仓库根目录运行全套 *.test.js，再执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。保留既有实体通路、停用理由、现场与离岗证据。按[恢复规则](../../../docs/library/RECOVERY.md)分项提交并同步日志、工程包和校验结果。

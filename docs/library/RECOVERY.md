@@ -40,10 +40,18 @@ sha256sum "$zipfile"
 ## 从空环境恢复
 
 - **体验**　打开对应版本的 HTML。GLB 是静态导出，不包含飞行、操作与库存逻辑。
-- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.38.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
+- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.39.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
 - **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。此包不含 Git 历史、依赖目录或全库校验表。
-- **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
+- **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
+
+## 从 V0.39.0 开始的一体化验收
+
+- v0.39.0 的回退基线是 v0.38.0（98bf9cb）。保留 v0.36.0、v0.37.0 与 v0.38.0 的原标签、网页版和云盘包。旧页面本身不会升级，跨版本前先关闭其他写入页。
+- 独立恢复时记录 Node.js 与浏览器环境，确认锁文件可安装。按[复测说明](../olympus/continuous-access.md)在仓库根目录执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。脚本使用 Python Playwright 和 Chromium，需要时用环境变量 `CHROMIUM` 指定系统浏览器。核对无直达的 95 处、另配 2 处、三档弧高、跨舷改降、现场机务与一批 20 kg 的交接。
+- 正式页面另测 N、K、E、WASD、F2、三维人员路线、剖视引路和模型导出。检查 [Excel 计划表](../olympus/Olympus-V039-Plan.xlsx) 各版本任务、待复验栏与路线入口。整舰 GLB 应含 97 条人员位置记录。仅加载生产网页时不能带有浏览器测试探针。
+- 阶段包解开后检查 `stages/PHASES.md`、`stages/CHECKPOINTS.sha256` 与每个源码 ZIP 的注释提交号。阶段 ZIP 不含发布素材或依赖。恢复完整体验使用 08 的正式工程 ZIP。云盘中的手册可直接查阅，独立网页与工程档案的相对路径请在工程包中打开。
+- 本版新增路网、巡检计数、快捷开关、人员和机务状态均不写入个人库存。库存仍用 `olympus.water.v1`，配装与弧高仍用 `astra-680/k1` 和 `olympus.harbour.c.v1`。备份代码和 GLB 不会备份本机进度。
 
 ## V0.38.0 及后续施工
 

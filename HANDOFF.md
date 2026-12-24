@@ -1,10 +1,19 @@
-# 奥林匹斯号 · V0.38.0 上置双舷机库与舰腹母港
+# 奥林匹斯号 · V0.39.0 全舰一体化与无缝通行
 
 > **最高原则，自 V0.39.0 开始适用**　建造一艘完整、可生活和远航的母舰。关闭快捷传送，用同一名舰员经气闸自由出入，沿实体路线往返每个已开放功能区。人员离开、切换镜头或关闭面板后，各系统继续按舰上时间和安全联锁运行。后续所有施工均须按[全舰设计规范](docs/olympus/design-standard.md)验收。
 
-[V0.38.0 五页图解验收手册](assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](assets/olympus/hangar-cell.jpg) · [通高机务间](assets/olympus/hangar-shop.jpg) · [货运剖视图](assets/olympus/hangar-cargo.jpg)
+[V0.39.0 舰内导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.39.0/#aboard) · [三维人员通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.39.0/#crewRoutes) · [五页图解验收手册](assets/olympus/Olympus-V039-Guide.pdf) · [在线开发计划表](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [下载计划与通行清单](docs/olympus/Olympus-V039-Plan.xlsx) · [操作和复测](docs/olympus/continuous-access.md)
 
-2026-12-23　基线 [v0.37.0](https://github.com/askio78/digital-universe/tree/v0.37.0)（8b012b0）。舰长批准六阶段改装。功能提交 91a36ed，正式快照使用标签 v0.38.0。下次先核对远端 main、标签和工作区，保留本地尚未发布的成果。
+2026-12-24　基线 [v0.38.0](https://github.com/askio78/digital-universe/tree/v0.38.0)（98bf9cb）。舰长批准将全舰一体化定为最高原则。运行源码提交 41773da，正式快照使用 [v0.39.0](https://github.com/askio78/digital-universe/tree/v0.39.0)。下一次先核对远端 main、标签、本地工作区和可恢复工程包，保留尚未发布的改动。
+
+## 从同一名舰员开始
+
+- 从 [L01](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.39.0/#aboard) 进入，N 搜索，K 沿线走和换乘，WASD 接手，M 地图。E 确认气闸泄压或复压，舱外 T 选舷、R 辅助返航。先选 [左舷出舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.39.0/#walk/P01-out)，再去 [01 接收舱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.39.0/#walk/ship0) 或 [B1 接收窗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.39.0/#walk/B1)。这些链接从主轴开始，作业中请留在原页用 N 选站。
+- 共 10 分区、97 处。标准冷态、船艇回接时默认开放 95 处，K1 腹挂 KB1、KB2 在装配后另验。危险区开放到安全观察窗或操作台。39 个舱室剖视画面可从原地引路。旧版看样入口和站点直达不计通行验收。
+- 两舷四处人员操作位对应两间通高机务间。M02 与 LC-01 现场可查 B1。舰况显示时间、双闸压力、机务、巡检、航次与存量。换舱、出舱、切换镜头或收起面板后系统继续工作。暂停、断电、待确认和安全联锁仍生效。隐藏、休眠、关页期间不累计离线产量。
+- 沿用 [V0.38.0 双舷图解手册](assets/olympus/Olympus-V038-Guide.pdf) 的飞行和库位操作。交接时先读[设计规范](docs/olympus/design-standard.md)，查[现役通路清单](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#directory)及[各阶段前置条件](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule)。
+
+## 旧版验收入口
 
 [舰尾看双舷 B 与舰腹 C](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarFront) · [双舷机库](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangars) · [右舷主梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarWalk) · [信使号登艇](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#dock) · [货运剖视](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#hangarCargo) · [全舰规划](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.38.0/#shipPlan)
 
@@ -23,7 +32,20 @@
 - 舰腹 C 是连续的中空弧框，短颈接上拱，双肩承侧舰，下弧汇入中央泊位，中孔贯通。原始草图中的 30° 侧倾已取消。01 远征探索舰 120 米居中，02 左舷行星登陆舰 105 米、03 右舷工程资源舰 110 米均水平。保留两侧双梁与独立登舰廊。禁止把历史示意直接套回现役模型。弧底相对最初草案默认上抬 24 米，仍可换 18、24、30 米三档。三舰可收廊、解锁、下移 46 米并回接，接收舱开放。
 - 保留 M02 → LC-01 的 B1 密封箱回运轨道。短颈用两组承力架跨过原线，检修层、加强筋和快拆接口都在。主轴 X=318 右舷乘 L03，沿弧轨到三座泊位。K1 腹挂的 B1、B2 属于独立编号。默认 TK-01、FR-02 在 A1、A2，腹挂留空。DK-04 改为任务选装，原锁座、封盖、工坊模型和改装能力保留。旧配置带平台时先提示中孔遮挡，不静默替换。TK-01 与 FR-02 腹挂沿用 7.5 米偏置座。
 
-## 本次改动与数据
+## V0.39.0 施工与复验
+
+| 阶段 | Git 提交或版本 | 检查点 |
+|---|---|---|
+| 1 | 79aecec | 工程档案、规范、建造细则和交接单共用最高原则 |
+| 2 | cff169f | 舰上计时独立于镜头，两台总仓巡检工蚁离岗继续并保留记录 |
+| 3 | 7291bf5 | 分层通路、换乘、离泊联锁、三档弧高与 EX-01 位置更新 |
+| 4 | a74311f | 舰内导航、全舰三维人员通路、剖视引路和 GLB 位置信息 |
+| 5 | 41773da | 现场机务、B1、95＋2 处通行、跨舷回库和实采验收脚本 |
+| 6 | v0.39.0 | 档案、计划、图解、发布物与独立恢复。阶段提交见开发日志 |
+
+同一人从 L01 走完 95 处再返回，另装两处 K1 腹挂。三档母港可登三舰接收舱并返回。实艇从 HR-01 飞到 HL-08，沿左舷上层下艇后返回原住舱。M01 现场派航后可到 M02 等待入库，20 kg 分为 4 kg 留冰、15 kg 净水、1 kg 残料。三舱各取水 5 kg，本批 B1 暂停和恢复后只签收一箱 2 kg。
+
+## V0.38.0 基线与存档
 
 | 阶段 | Git 提交 | 检查点 |
 |---|---|---|
@@ -38,12 +60,14 @@
 
 ## 下一步
 
+[开发计划与复测表](docs/olympus/Olympus-V039-Plan.xlsx) 按条件排期。建议 V0.40 先做中央 01 泊位的安全评审，再验证能源与余热、舱压与应急退路，之后接入下舷工业、资源、维修、生态、医务、子舰与远航。后续版本仍属提案，大型布局须先确认。
+
 1. 用一座子舰泊位完成载荷、压差、喷流与 46 米脱离验证，先核实再扩展内舱。三舰尚无独立驾驶、任务结算或完整生命支持。
 2. 双舷的机务演练不模拟真实灭火、损伤和检疫处置。多艇并行、增加实艇和扩至 24＋2 均待单独评审。保留下舷工业和舰背扩展空间。
 3. 哈迪斯 X02 的 A、C 与母港空间冲突。B 只通过初筛，须按双舷现状复核再定址。波塞冬 M02 至 LC-01 试验管只在规划中，未通液。不得与 B1 重复扣料。
 
 ## 构建与交付
 
-源码在 `projects/astra/olympus`。Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。从仓库根目录执行 `for t in projects/astra/olympus/*.test.js; do node "$t" || exit 1; done`。本版 68 个测试文件。用 WebGL 2 浏览器检查上面的入口、实采 20 kg、B1、人员往返和 GLB 导出。回归须使用隔离存档。
+源码在 `projects/astra/olympus`。Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。从仓库根目录执行 `for t in projects/astra/olympus/*.test.js; do node "$t" || exit 1; done`。本版 72 个测试文件。Python Playwright 和 Chromium 就绪后执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。用 WebGL 2 浏览器检查上面的入口、实采 20 kg、B1、人员往返和 GLB 导出。回归须使用隔离存档。
 
 每次改动前保存可回退基线，分项提交并写日志。发布按 [恢复方法](docs/library/RECOVERY.md) 新增 Git 标签、固定网页和 Google Drive 00、03、08 三处相应档案，核对字节数、SHA-256、线上入口和独立解压重建。旧快照保留。个人库存、凭据、私有备份地址与临时预览链接不进公开仓库。
