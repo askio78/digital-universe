@@ -55,12 +55,12 @@ export function demands(v={}){
  }
 }
 export const servicePoints=Object.freeze({
- grid:{x:522.94,y:0,z:8,role:'PM-01 配电台'},
+ grid:{x:523.3,y:0,z:8,role:'PM-01 配电台'},
  emergency:{x:87,y:30,z:2.65,role:'PM-E 舰桥应急席'}
 })
 export function powerStation(p){
  for(const [id,q] of Object.entries(servicePoints)){
-  if(p.y===q.y&&Math.hypot(p.x-q.x,p.z-q.z)<.82)return id
+  if(p.y===q.y&&Math.hypot(p.x-q.x,p.z-q.z)<.64)return id
  }
  return ''
 }

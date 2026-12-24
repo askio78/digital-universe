@@ -128,6 +128,13 @@ export function powerDeck(){
    cyl(iron,567.7,Y,11*d,1.98,.72)
    cyl(sets[d===1?0:1],566.61,Y,11*d,1.76,.32)
   }
+  // Bulkhead sockets mate with the ship distribution trunks. LED strips
+  // remain visible in the equipment cutaway with the outer skin hidden.
+  box(iron,521.34,-4,0,2.6,2.34,4.4)
+  for(const d of sides){
+   box(steel,520.31,-4,1.05*d,.62,2.12,1.96)
+   box(bus,521.25,-2.78,1.05*d,1.67,.12,.26)
+  }
   for(const x of [549,557,565]){
    box(iron,x,Y,0,6,3.54,4.46)
    for(let i=0;i<4;i++)box(steel,x-2.1+i*1.38,Y+1.85,0,1.26,.21,3.7)
@@ -223,10 +230,17 @@ export function powerDeck(){
     const k=x===540?545:561
     run(copper,.7,[k,-9,14.6*d],[k,-9,17.6*d],[x,-9,19.3*d])
     run(iron,1.04,[x,-9,24*d],[x,-9,27*d],[x,y,31*d],[x,y,41*d])
+    // Only the real socket circumference is visible in the cutaway.
+    // The header itself belongs to the original port/starboard radiator.
+    for(const [z,m,r] of [[38.72,copper,1.57],[39.12,steel,1.98],[39.51,night,1.71]])
+     link(m,[x,y,(z-.21)*d],[x,y,(z+.21)*d],r)
     for(const z of [32,34,38])link(z===34?bank:steel,[x,y,(z-.29)*d],[x,y,(z+.29)*d],1.22)
    }
    // Emergency loop on dedicated low rails tied into both ventral arrays.
    run(copper,.53,[534,-10,d],[534,-13.7,3*d],[530,-14,6*d],[530,-14,22*d],[534,-11.8,29*d],[534,-14.1,37*d])
+   box(iron,534,-13.91,36.65*d,4.8,2.02,3.26)
+   box(steel,534,-12.83,36.65*d,4.3,.2,2.84)
+   box(loops[2],534,-12.7,36.65*d,2.91,.08,.52)
    link(loops[2],[534,-11.8,29*d],[534,-13,33*d],.6)
   })
  }
