@@ -1,0 +1,109 @@
+import {gap,deckId,cabinPlane} from './passages.js'
+import {roof} from './lookout.js'
+import {TOP} from './lift.js'
+import {levels} from './hangars.js'
+import {short} from './portTransit.js'
+
+// Dijkstra runs once per destination and physical configuration. A moving
+// crew member joins the nearest *walkable segment*, never a node on another
+// floor. The returned instructions have no access to position setters.
+export function pathsTo(graph,id){
+ const end=graph.nodes.get(id)
+ if(!end)return
+ const costs=new Map([[end,0]]),via=new Map(),open=new Set([end])
+ while(open.size){
+  let node
+  for(const n of open)if(!node||costs.get(n)<costs.get(node))node=n
+  open.delete(node)
+  for(const {to,kind,cost} of node.edges){
+   const d=cost+costs.get(node)
+   if(d>=(costs.get(to)??Infinity))continue
+   costs.set(to,d)
+   via.set(to,{to:node,kind,cost})
+   open.add(to)
+  }
+ }
+ return {end,costs,via}
+}
+export function itinerary(path,node){
+ const steps=[]
+ while(node!==path.end){
+  const leg=path.via.get(node)
+  if(!leg)throw Error('路段未接通 '+node.id)
+  steps.push(leg)
+  node=leg.to
+ }
+ return steps
+}
+export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
+ if(lock.outside())return {plane:'eva',x:p.x,z:p.z}
+ const stop=portOps.s.stop
+ let x=p.x,plane='axis'
+ if(portOps.inside())plane=cabinPlane(stop)
+ else if(rail.offset===90){
+  plane=rail.hub===431?'R02':'R01'
+  x+=rail.shift
+ }else if(p.y===TOP)plane='bridge'
+ else if(p.y===roof&&skyLift.height===roof)plane='roof'
+ else if(levels.includes(p.y))plane=deckId(Math.sign(p.z),p.y)
+ else if(boat.car.lower)plane='freight'
+ else if(boat.inWing()){
+  if(x<=305.55&&p.z>=19.1||x<=305.55&&!boat.wing.down&&p.z>18)plane='stairs'
+  else if(boat.wing.down)plane='process'
+ }
+ return {plane,x,z:p.z}
+}
+const EPS=.035
+export function nextLeg(graph,path,p){
+ let near=Infinity,left=Infinity,anchor,turn
+ for(const {from:a,to:b,planes} of graph.segments){
+  if(!planes.includes(p.plane))continue
+  const dx=b.x-a.x,dz=b.z-a.z
+  const t=Math.min(1,Math.max(0,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz)))
+  const foot={x:a.x+dx*t,z:a.z+dz*t}
+  const d=gap(foot,p)
+  if(d>near+.001)continue
+  for(const node of [a,b]){
+   const cost=d+gap(node,foot)+path.costs.get(node)
+   if(d<near-.001||cost<left){
+    near=d;left=cost;anchor=node;turn=foot
+   }
+  }
+ }
+ if(!anchor)return null
+ const follow=path.via.get(anchor)
+ const leg=near>EPS?{kind:'walk',to:turn}:gap(anchor,p)>EPS?{kind:'walk',to:anchor}:follow
+ return {anchor,leg,left,near}
+}
+
+export function restriction(id,{systems,boat,portOps,hot,monitor}){
+ const k=['KA1','KA2','KB1','KB2'].indexOf(id)
+ if(k>=0&&!systems.slots[k])return '锁座空置 · 舱门封闭'
+ if(id==='P3'&&hot())return '须先在动力间停机并冷却'
+ if(/^ship[012]$/.test(id)&&!portOps.berthed(Number(id.at(-1))))return '离泊或调度中 · 请等待回接'
+ if(['EX-01','gangway','equipment'].includes(id)&&(!boat.desk.s.parked||!boat.s.locked||monitor.inFlight()))return '信使号作业中 · 请等待停稳复压'
+ if(id.endsWith('-out')&&(hot()||monitor.duty()||boat.pilot()))return '出舱联锁 · 请等候主机冷却或航次结束'
+ return ''
+}
+export function changeName(leg){
+ const {kind,to}=leg
+ if(kind==='port')return 'L03 · '+short[to.id.slice(3)]
+ if(kind==='hangar')return to.plane==='axis'?'机库梯回主轴':'机库梯至'+(to.plane.endsWith(String(levels[0]))?'下层':'上层')
+ return ({lift:'L01 舰桥升降机',ring:'重力环接驳舱',roof:'L02 坞顶梯',car:'货运观察梯'})[kind]||''
+}
+export function movement(state){
+ const {person,rail,skyLift,portOps,boat,climb}=state
+ if(portOps.s.trip)return '母港接驳中'
+ if(rail.moving)return rail.syncing?'同步辐条中':'环站接驳中'
+ if(skyLift.moving)return 'L02 升降中'
+ if(climb.cars.some(c=>c.trip?.ride))return '机库梯运行中'
+ if(boat.car.moving)return '货运观察梯运行中'
+ if(person.y!==person.target)return 'L01 升降中'
+ return ''
+}
+export function direction(p,to){
+ const dx=to.x-p.x,dz=to.z-p.z
+ if(p.plane==='R01'||p.plane==='R02')
+  return Math.abs(dx)>Math.abs(dz)?dx>0?'沿环廊正向':'沿环廊反向':dz>0?'向环外侧':'向环心'
+ return Math.abs(dx)>Math.abs(dz)?dx>0?'向舰尾':'向舰首':dz>0?'向左舷':'向右舷'
+}

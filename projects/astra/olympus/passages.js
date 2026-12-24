@@ -1,0 +1,191 @@
+import {X,Z,TOP} from './lift.js'
+import {PORT} from './eva.js'
+import {rooms} from './habitat.js'
+import {HUB,TRAVEL} from './transfer.js'
+import {bayX} from './stockWalk.js'
+import {bays} from './engineering.js'
+import {links} from './crewWay.js'
+import {shaftX,roof} from './lookout.js'
+import {drop} from './cargoDeck.js'
+import {hoists,levels,lounge,commissioned,mainBay,prefix,label} from './hangars.js'
+import {fittings} from './portTransit.js'
+
+// Metres in each real walking plane. The two rings use their unrolled deck
+// coordinate. Only an explicit transport or stair edge can change planes.
+export const groups=['指挥与主轴','双舷气闸','前环居住','后环生态与总仓','外廊与观测','物流与处理','左舷机库','右舷机库','舰腹母港','动力与挂载']
+export const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
+export const deckId=(d,y)=>prefix(d)+y
+export const cabinPlane=stop=>stop==='axis'?'axis':'port-'+stop
+export function passages(fit=fittings(),home=mainBay){
+ const nodes=new Map(),segments=[],places=[]
+ function add(id,x,z,plane='axis'){
+  if(nodes.has(id))throw Error('重复站点 '+id)
+  nodes.set(id,{id,x,z,plane,edges:[]})
+  return id
+ }
+ const byId=id=>nodes.get(id)
+ function place(group,id,name,tip='',type='现场'){
+  const node=byId(id)
+  Object.assign(node,{group,name,tip,type})
+  places.push(node)
+  return id
+ }
+ function link(a,b,kind='walk',length,planes){
+  const from=byId(a),to=byId(b)
+  const cost=length??gap(from,to)
+  if(!cost)throw Error('无效通路 '+a+' / '+b)
+  from.edges.push({to,kind,cost});to.edges.push({to:from,kind,cost})
+  if(kind==='walk')segments.push({from,to,planes:planes||[from.plane]})
+ }
+ function line(...ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i])}
+ const axis=x=>'ax'+x
+ const hall=[X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
+ line(...hall.map(x=>add(axis(x),x,0)))
+ place(0,axis(X),'主轴 · L01','舰桥升降机前，向舰尾通往各站')
+ place(0,axis(316),'中段 · 316 m','左舷 LC-01，右舷邻近 G01 和 L03')
+ link(axis(X),add('l01',X,Z))
+ link('l01',add('bridgeCar',X,Z,'bridge'),'lift',TOP)
+ line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,2.65,'bridge'),add('bow',81,2.65,'bridge'))
+ place(0,'bridge','舰桥 · 舰长席','F 入座或离席，G 控制双环')
+ place(0,'bow','舰首观察窗','穿过仪表与中央投影之间的走道','观察')
+ for(const d of [1,-1]){
+  const id=d===1?'P01':'S01'
+  line(axis(PORT),add(id,PORT,24.4*d),add(id+'-lock',PORT,30.2*d),add(id+'-out',PORT,36.08*d))
+  place(1,id,id+' · '+label(d)+'气闸','E 开内门，进入气闸后再次按 E 抽气')
+  place(1,id+'-out',label(d)+'出舰','抽气须本人确认。舱外按 T 换舷，R 返航','出舱')
+ }
+ for(const [i,x] of [HUB,431].entries()){
+  const id=i?'R02':'R01',cab=id+'-car'
+  link(axis(x),add(id+'-base',x,4.5))
+  link(id+'-base',add(cab,x,TRAVEL+4.5,id),'ring',TRAVEL)
+  link(cab,add(id,x,100,id))
+  place(2+i,id,id+(i?' · 生态大厅':' · 居住大厅'),'可绕环巡览或原路乘车返回')
+  if(i)link(id,add('E02',x+4,100,id))
+  line(i?'E02':id,add(id+'-arc',x+32,100,id),add(id+'-far',x+Math.PI*100,100,id))
+  place(2+i,id+'-arc',id+' · 环廊','可沿环廊继续步行一周')
+  if(!i){
+   const doors=rooms.slice(0,4).map((room,j)=>add('door'+j,x+room.x,100,id))
+   line(id,...doors,add('foreArc',x-32,100,id),add('foreFar',x-Math.PI*100,100,id))
+   for(const r of rooms){
+    const room=add('room'+r.id,x+r.x,100+r.side*3.1,id)
+    link(doors[(r.id-1)%4],room)
+    place(2,room,'A01 · 0'+r.id+' 号住舱','E 开关个人柜，L 切换照明')
+   }
+  }else{
+   line(id,add('aftArc',x-32,100,id),add('aftFar',x-Math.PI*100,100,id))
+   place(3,'E02','E02 · 育苗水站','Y 查看育苗与用水，隔窗观察 W06')
+   link(id,add('depot',x,106,id))
+   place(3,'depot','R02 · 总仓入口','观察 W05 回罐，现场派航和入库')
+   const racks=Array.from({length:8},(_,j)=>add('rack'+(j+1),x+bayX(j+1),106,id))
+   line(...racks.slice(0,4),'depot',...racks.slice(4))
+   racks.forEach((r,j)=>place(3,r,'总仓 · S0'+(j+1)+' 货区','E 指派巡检，离开后可在舰况查看结果'))
+  }
+ }
+ for(const x of links)link(axis(x),add('g'+x,x,-18.5))
+ line('g245',add('labDoor',285,-18.5),'g313',add('shopDoor',339.5,-18.5),'g387')
+ for(const [i,x] of [245,313,387].entries())place(4,'g'+x,'G01 · '+['前','中','后'][i]+'段 '+x+' m','双门自动互锁，可从三条支路返回')
+ line('labDoor',add('M01',285,-24.12),add('labWater',288.66,-24.12))
+ place(4,'M01','M01 · 样本分析','E 查看数据，可派出信使号')
+ place(4,'labWater','M01 · 清洗水站','Y 查看用水及回收')
+ line('shopDoor',add('M02',339.5,-23.95),add('shopWater',344.18,-23.95),add('shopTurn',347,-23.95),add('O2',347,-31))
+ place(4,'M02','M02 · 工程维修','E 派出巡检臂')
+ place(4,'shopWater','M02 · 工具水站','Y 查看用水与回收，可调度 B1 箱运')
+ place(4,'O2','O2 · 外甲板观察','E 巡检三处装甲板，舰况显示进度','观察')
+ link(axis(shaftX),add('roofBase',shaftX,4.35))
+ link('roofBase',add('roofTop',shaftX,4.35,'roof'),'roof',roof)
+ link('roofTop',add('O1',shaftX,55.4,'roof'))
+ place(4,'O1','O1 · 坞顶观察','E 防护窗，T 跟踪信使号','观察')
+
+ // The processing aisle doubles back under its own entrance. The B1 window
+ // is reachable only via the far end of the stair and a second descent.
+ line(axis(316),add('LC-01',316,18),add('lounge',316,32.5),add('galleryDoor',324.65,32.5),add('freightCar',327.45,32.5))
+ link('galleryDoor',add('window',324.65,39))
+ place(5,'LC-01','LC-01 · 调度厅','沿青色灯带走向观察窗和货运梯')
+ place(5,'window','LC-01 · 转接井观察','从人员侧查看货箱与接收井','观察')
+ line('LC-01',add('landing',304.5,18))
+ link('landing',add('turn',304.5,26.35,'process'),'walk',undefined,['stairs'])
+ line('turn',add('aisle',307.6,26.35,'process'),add('Q01',307.6,21,'process'),add('junction',307.6,17.55,'process'),add('C01',307.6,10.3,'process'))
+ line('junction',add('ramp',304.5,17.55,'process'),add('B1',304.5,9.42,'process'))
+ place(5,'Q01','Q01 · 检疫加工窗','隔窗观察 A、B 加工及 C 隔离','观察')
+ place(5,'C01','C01 · 来料交接窗','隔窗观察来料与分流','观察')
+ place(5,'B1','B1 · 密封接收窗','观察 M02 回运箱，保留两侧检修空间','观察')
+ link('freightCar',add('cargoCar',327.45,32.5,'freight'),'car',drop)
+ line('cargoCar',add('cargoRail',321.25,32.5,'freight'),add('cold',321.25,18,'freight'))
+ line('cargoRail',add('freight',321.25,38.1,'freight'),add('H01',332,38.1,'freight'))
+ place(5,'cargoRail','独立货运轨道','沿密封廊查看货运轨道','观察')
+ place(5,'freight','LC-01 · 货运层','从密封侧查看样品转接','观察')
+ place(5,'cold','TK-01 · 低温接收窗','查看低温接收端，K1 前检修廊可验锁座','观察')
+ place(5,'H01','H01 · 卷扬设备间','H02 仍为预留位','观察')
+ for(const d of [1,-1]){
+  const tag=prefix(d),group=d>0?6:7
+  for(const [j,x] of hoists.entries()){
+   const base=tag+'lift'+j
+   link(axis(x),add(base,x,4.4*d))
+   place(group,base,tag+(j?' · 备用梯':' · 主梯'),'可在主轴、下层和上层之间换乘')
+   const cars=levels.map(y=>{
+    const level=deckId(d,y),lift=add(level+'car'+j,x,4.4*d,level)
+    link(base,lift,'hangar',y)
+    return lift
+   })
+   link(...cars,'hangar',levels[1]-levels[0])
+  }
+  for(const [i,y] of levels.entries()){
+   const level=deckId(d,y),name=tag+(i?' 上层':' 下层')
+   const entries=commissioned.filter(b=>b.d===d&&b.y===y)
+   const bays=entries.map(b=>add(b.id,b.x,lounge*d,level))
+   const wait=add(level+'wait',hoists[0],37*d,level)
+   line(level+'car0',wait,bays[1])
+   const exit=add(level+'exit',hoists[1],lounge*d,level)
+   link(level+'car1',exit)
+   line(add(level+'shop',282,lounge*d,level),exit,...bays)
+   place(group,wait,name+' · 候船厅','两部人员梯均可返回主轴')
+   place(group,level+'shop',name+' · 通高机务','密封廊外为机务作业区','观察')
+   for(const b of entries)place(group,b.id,b.id+' · '+(i?'上层':'下层')+'泊位','在密封廊查看泊位，实艇停稳后可登艇','观察')
+  }
+ }
+ const at=deckId(home.d,home.y)
+ line(home.id,add('gangway',home.x,home.d*49.1,at),add('equipment',home.x,home.d*54.3,at),add('EX-01',home.x,home.d*60,at))
+ place(home.d>0?6:7,'gangway','EX-01 · 登艇廊','E 开关双门 · 当前 '+home.id)
+ place(home.d>0?6:7,'equipment','EX-01 · 装备柜','C 开关储物柜，原路返回母舰')
+ place(home.d>0?6:7,'EX-01','EX-01 · 驾驶位','E 入座，断电后按 F 离席')
+ const point=(stop,id=stop,dx=0,dz=0)=>{
+  const [x,,z]=fit.sites[stop]
+  return add(id,x+dx,z+dz,cabinPlane(stop))
+ }
+ for(const stop of Object.keys(fit.sites))point(stop,'pc-'+stop)
+ link(axis(318),'pc-axis')
+ place(8,'pc-axis','L03 · 母港入口','前往双侧短颈或弧顶接驳厅')
+ for(const [a,b] of [['axis','service'],['axis','hall'],['service','hall'],['hall','lower'],['hall','port'],['hall','starboard'],['port','lower'],['starboard','lower'],['lower','ship0'],['dock1','ship1'],['dock2','ship2']]){
+  link('pc-'+a,'pc-'+b,'port',fit.track(a,b).getLength())
+ }
+ link('pc-service',point('service','service',0,4.4))
+ place(8,'service','短颈 · 检修层','沿横向走道检查两组承力架')
+ for(const [i,dx] of [-13.35,9.15].entries()){
+  const id=point('service','check'+i,dx,4.4)
+  link('service',id)
+  place(8,id,(i?'后':'前')+'承力架 · 检修点','E 核对加强筋和检修座')
+ }
+ for(const [s,name] of [['hall','弧顶接驳厅'],['lower','中央泊位']]){
+  link('pc-'+s,point(s,s,6))
+  place(8,s,name,'原路回到接驳舱可换乘')
+ }
+ for(const [i,s,d] of [[1,'port',1],[2,'starboard',-1]]){
+  line('pc-'+s,point(s,s,0,12*d),'pc-dock'+i)
+  place(8,s,label(d)+'登舰廊','沿水平通廊前往登舰梯')
+ }
+ for(const [i,name] of ['01 探索舰','02 登陆舰','03 资源舰'].entries()){
+  const s='ship'+i
+  link('pc-'+s,point(s,s,5))
+  place(8,s,name+' · 接收舱','接收舱开放，内舱封闭。原路回登舰梯')
+ }
+ for(const b of bays.slice(0,4)){
+  link(axis(b.x),add('K'+b.name,b.x,7.2*b.d))
+  place(9,'K'+b.name,'K1 · '+b.name+' 检修','E 核对已安装的锁座')
+ }
+ line(axis(524),add('engine',524,8),add('cool',524,11))
+ link('engine',add('P3',612,8))
+ place(9,'engine','动力间 · 主机控制','热态时检修廊自动锁定')
+ place(9,'cool','动力间 · 冷却总管','E 切换冷却回路')
+ place(9,'P3','P3 · 三联主机检修','E 逐台检查，人员在廊内时锁定点火')
+ return {nodes,segments,places,fit,home}
+}
