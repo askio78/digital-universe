@@ -1,3 +1,4 @@
+import {equipment} from './powerDeck.js'
 import {passagePlot} from './passagePlot.js'
 import {cells,hoists,levels,prefix,positionOf,serviceBox} from './hangars.js'
 import {neck,arcProfile} from './harbour.js'
@@ -23,7 +24,7 @@ export const groups=[
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['机库',0xff953e,'HL / HR 各八个标准位、一处通高工位，主梯与备用梯连接上下两层。原单泊位退役，独立货运区为 LC-01。'],
  ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 LC-01 回运封存浓液'],
- ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊'],
+ ['工程',0xffd65e,'M01 分析室、M02 维修间、K1、P3、PM-01 配电台与普罗米修斯双机。PM-X1 / X2 虚线框为扩建净空'],
  ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨、01 安全台与三个泊位']
 ]
 // Use the station datums and shoulder profile of the actual passenger loop.
@@ -93,6 +94,7 @@ export function layout(fit){
  }
  put('双舷横轨',5,[317.92,19.35,0,1.56,1.5,77.6])
  put('LC-01 转接井',5,[317.92,7.15,41.04,1.56,24.39,1.62])
+ for(const [id,box,planned] of equipment)put(id,6,box,planned)
  put('动力间',6,[524,0,6.3,5,3.8,13])
  put('动力检修',6,[570,0,8,88,3.6,3.4])
  for(const hub of [201,431]){
@@ -172,7 +174,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   ['B1 接收间',5,[312,-9,9.65],false,58],['后环交接锁',5,[427,-4.25,0],true,60,0,true],
   ['舰腹母港 C',7,[316,-47,0],false,223],
   ['LC-01 物流区',5,[316,0,28],false,92],['机库主梯',1,[324.5,24,4.4],true,98],
-  ['双舷货梯',5,[317.92,26,-38.8],false,129],['通高机务间',4,[282,35,58],true,69]]
+  ['双舷货梯',5,[317.92,26,-38.8],false,129],['通高机务间',4,[282,35,58],true,69],
+  ['普罗米修斯',6,[558,-9,0],false,118],['PM-X 扩建位',6,[593,-9,11],false,47,0,true]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -241,7 +244,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'M01 和 E02 尚待接入 · M02 → LC-01 已通车':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'回运待接 M01 和 E02 · PM-X1 / X2 待装机，共用 3 MW 试载接口':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }

@@ -1,3 +1,4 @@
+import {powerDeck} from './powerDeck.js'
 import {hoists} from './hangars.js'
 import {buildWay,links} from './crewWay.js'
 import {dock} from './dock.js'
@@ -326,6 +327,9 @@ export const driveMaterials=buildDrives(ship,jets)
 export {jets}
 bake()
 const stern=group
+export const powerPlant=powerDeck()
+stern.add(powerPlant.root)
+export const emergencyStrips=new T.MeshBasicMaterial({color:0x324b59,toneMapped:false})
 // A/B status strips on the two outer radiator banks.
 export const radiator=[1,-1].map(side=>{
  const mat=new T.MeshBasicMaterial({color:0x29404a})
@@ -333,6 +337,9 @@ export const radiator=[1,-1].map(side=>{
   const strip=new T.Mesh(new T.BoxGeometry(18,1.35,.28),mat)
   strip.position.set(515+k*23,-18,46.22*side)
   stern.add(strip)
+  const backup=new T.Mesh(new T.BoxGeometry(18,.44,.28),emergencyStrips)
+  backup.position.set(515+k*23,-19.38,46.22*side)
+  stern.add(backup)
  }
  return mat
 })

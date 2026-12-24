@@ -8,6 +8,7 @@ written, and the browser receives no network responses except this build.
 from pathlib import Path
 from subprocess import check_output
 import os
+import shutil
 import sys
 from playwright.sync_api import sync_playwright
 
@@ -50,7 +51,7 @@ id => {
 }
 """
 STOPS = (
-    "bridge bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
+    "bridge emergency bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
     + [f"room{i}" for i in range(1, 9)]
     + "g245 M01 labWater g313 M02 shopWater O2 g387 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
     + "pc-axis service check0 check1 hall port ship1 lower safety01 ship0 starboard ship2".split()
@@ -60,7 +61,7 @@ for side in ("HL", "HR"):
         STOPS += [f"{side}lift{i}", f"{side}{height}wait", f"{side}{height}shop"]
         STOPS += [f"{side}-0{4*i+j+1}" for j in range(4)]
 STOPS += "gangway equipment EX-01 KA2 E02 R02-arc R02 depot".split()
-STOPS += [f"rack{i}" for i in range(1, 9)] + ["cool", "engine", "P3", "ax100"]
+STOPS += [f"rack{i}" for i in range(1, 9)] + ["cool", "engine", "grid", "P3", "ax100"]
 
 
 def accept(page, test):
@@ -85,7 +86,7 @@ def accept(page, test):
     page.goto("https://olympus.invalid/#aboard")
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
-    assert len(places) == 98 and places == set(STOPS) | {"KB1", "KB2"}
+    assert len(places) == 100 and places == set(STOPS) | {"KB1", "KB2"}
     def berth():
         return page.evaluate("checkShip.berth()")
 
@@ -372,7 +373,7 @@ def accept(page, test):
     assert result["repair"] == 3 and result["patrols"][0] == {"id": 4, "done": True}
     assert result["scans"] > 10 and result["pressure"] == 101
     assert result["locker"] == 1 and result["xyz"][1] == 0
-    print("PASS 96 default destinations, S04, M02, EVA and return to L01")
+    print("PASS 98 default destinations, S04, M02, EVA and return to L01")
 
     click("#exit")
     click("#outfit")
@@ -411,7 +412,7 @@ def accept(page, test):
 
 if __name__ == "__main__":
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM"), headless=True,
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium"), headless=True,
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:

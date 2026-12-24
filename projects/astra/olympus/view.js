@@ -48,7 +48,8 @@ import {liftState,onBridge,TOP,X} from './lift.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
-import {crewHall,well,ship,homePort,stages,rings,ports,library,mounts,radiator,driveMaterials,jets,berth} from './hull.js'
+import {equipment,plantLayer,loopLamp} from './powerDeck.js'
+import {powerPlant,emergencyStrips,crewHall,well,ship,homePort,stages,rings,ports,library,mounts,radiator,driveMaterials,jets,berth} from './hull.js'
 import '../workbench/space.js'
 import {corridor,stops} from './interior.js'
 const $=id=>document.getElementById(id),v=(...a)=>new T.Vector3(...a)
@@ -94,7 +95,7 @@ const proposal=keelPlan(scene,frame,wake)
 const sections=atlas(camera,orbit,wake,hub=>{
  if(!deck){deck=corridor();scene.add(deck.scene);spawn()}
  syncCabins()
- if(!above(person)&&!portOps.inside()&&!climb.inside())deck.sync(person);deck.syncEngineering(systems,catalog,hot())
+ if(!above(person)&&!portOps.inside()&&!climb.inside())deck.sync(person);deck.syncEngineering(systems,catalog,hot(),grid)
  deck.syncRadial({...rail,hub:hub||201,offset:hub?90:0,inDepot:hub===431,refreshStock:true,liveStock:mission.live,receiving:null},0)
 },frame,portOps,()=>boat.desk.s.home)
 $('areaRoute').onclick=()=>{
@@ -167,8 +168,10 @@ const names=['龙骨','舰首','双环','动力','舾装']
 const notes=['中央通道与桁架 · 四个 K1 安装位','前向观测台 · 双侧对接口','固定轴承座 · 四向转接通道','三联推进器 · 散热总管与推力架','']
 const catalog=new Map(library.map(m=>[m.id,m]))
 const grid=prometheus(),eng=engineering(grid),systems=eng.s
-function syncRadiators(){
- radiator.forEach((m,i)=>m.color.setHex(i===systems.loop?0x60ecff:0x29404a))
+function syncRadiators(dt=0){
+ powerPlant.sync(grid,dt)
+ radiator.forEach((m,i)=>m.color.setHex(loopLamp(grid,i)))
+ emergencyStrips.color.setHex(loopLamp(grid,2))
 }
 syncRadiators()
 function load(slots){
@@ -231,8 +234,9 @@ async function exportAssembly(portOnly){
   const n=stage,copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.40.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.41.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(!portOnly&&n===4){
+   copy.userData.prometheus={...grid.snapshot(),equipment,datum:'centre x,y,z then length,height,width (m)'}
    copy.userData.hangars={plan:'B',standard:boat.desk.online.map(b=>b.id),service:['HL','HR'],
     vehicle:'EX-01',berth:boat.desk.s.home.id,cargo:'LC-01',levels:[...levels],k1:[...systems.slots]}
    copy.userData.personnel={units:'m',axes:['aft','dorsal','port'],points:guide.current().places.map(p=>({id:p.id,name:p.name,type:p.type,plane:p.plane,x:p.x,z:p.z}))}
@@ -274,7 +278,7 @@ const evaHold=()=>!grid.main()||!grid.powered('crew')||hot()||!!monitor.duty()||
 const lock=airlock(person,portOps.safeRadius,evaHold),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
-for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21])m.layers.enable(layer)
+for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21,plantLayer])m.layers.enable(layer)
 // Legacy deep links can select a starting scene while the page is loading.
 // From then on the default is continuous travel, including job shortcuts.
 let loadingEntry=true
@@ -1096,7 +1100,7 @@ function walk(dt){
  else lift.step(0,dx,dz)
  rail.inDepot=aft()&&rail.offset===90&&person.z>=97.15&&Math.abs(localX())<18
  deck.syncRadial(rail,dt)
- deck.syncEngineering(systems,catalog,hot())
+ deck.syncEngineering(systems,catalog,hot(),grid)
  passage.update(lock.chambers[1])
  starboard.update(lock.chambers[-1])
  cam.layers.set(1)
@@ -1108,7 +1112,7 @@ function walk(dt){
  if(!above(person)&&!portOps.inside()&&!climb.inside())deck.sync(person)
  const {x,y,z,open,want,target}=person
  const upper=y===TOP,aboard=onBridge(person)
- command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))
+ command.update(person,turn,rings,drive,thermal(systems),driveText(engineState),grid)
  scene.fog.density=inPassage()?.00045:upper?.006:.036
  if(seated)cam.position.set(90.92,TOP-.46,0)
  else cam.position.set(x+rail.shift,y+air.height-.05-car.depth-boat.wing.depth,z)
@@ -1629,6 +1633,7 @@ function simulate(dt){
  rail.atRack=inside&&inWarehouse()
  if(!inside&&rail.delivery.demo&&!waterRoute.active)waterRoute.use(false)
  watch.advance(dt)
+ syncRadiators(dt)
  advanceCraft(dt)
  if(servicing&&!monitor.inFlight())berth.hangars.update(flight,boat.desk)
  if(liftMoving)berth.access.move(climb.cars)
@@ -1678,7 +1683,7 @@ function animate(now){
   return
  }
  if(!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&now>awake)return
- command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))
+ command.update(person,turn,rings,drive,thermal(systems),driveText(engineState),grid)
  if(orbit.enabled)orbit.update(dt)
  overviewPlan.update()
  portDesk.update()

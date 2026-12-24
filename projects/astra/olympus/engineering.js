@@ -8,6 +8,7 @@ export const power=4
 export const inTunnel=p=>p.y===0&&p.x>526.14&&p.z>=6.65&&p.z<=9.35
 export function engineering(grid){
  const s={slots:['TK-01','FR-02',null,null],tested:Array(4).fill(false),loop:0}
+ if(grid)Object.defineProperty(s,'thermal',{get:()=>!grid.main()?'E 应急散热':grid.s.assist?'冷却 A+B 并联':null})
  if(grid)Object.defineProperty(s,'loop',{get:()=>grid.s.lead,set:v=>grid.select(v),enumerable:true})
  const available=i=>i===power||!!s.slots[i]
  const near=p=>p.z< -10?-1:inTunnel(p)?power:p.y===0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7):-1
@@ -43,4 +44,4 @@ export function engineering(grid){
  return {s,near,occupied,step,install,act,available}
 }
 export const loopName=s=>s.loop?'B':'A'
-export const thermal=s=>'冷却 '+loopName(s)+' 路运行'
+export const thermal=s=>s.thermal||'冷却 '+loopName(s)+' 路运行'

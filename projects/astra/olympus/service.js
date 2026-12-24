@@ -1,3 +1,5 @@
+import {powerScreen} from './powerScreen.js'
+import {loopLamp} from './powerDeck.js'
 import {serviceDrive} from './serviceDrive.js'
 import * as T from 'three'
 import {bays,power,thermal} from './engineering.js'
@@ -5,7 +7,7 @@ export function service(scene,box,label){
  const dark=0x111d2c,steel=0x465b6b,light=0xe4fbff,orange=0xf87a36,blue=0x6dd8ff
  const cylinder=new T.CylinderGeometry(1,1,1,20),cube=new T.BoxGeometry()
  const live=[0,1].map(()=>new T.MeshBasicMaterial())
- const gate=serviceDrive(scene,box,label)
+ const gate=serviceDrive(scene,box,label),readout=powerScreen(scene,box)
  const stations=bays.map(({x,d,name},i)=>{
   const engine=i===power,end=engine?14:10,angle=d>0?Math.PI:0
   const block=(c,u,y,z,w,h,l)=>box(c,x+u,y,z*d,w,h,l)
@@ -38,15 +40,15 @@ export function service(scene,box,label){
    block(light,k*.79,.84,4,.09,.06,3.8)
    block(blue,k*.83,-1.684,(end+1)/2,.04,.01,end-2)
    for(let z=6;z<end;z+=2){
-    if(engine&&k===1&&z===8)continue
+    if(engine&&z===8)continue
     block(dark,k*2.52,0,z,.22,3.5,.19)
     block(light,k*1.55,1.52,z+.8,.16,.08,1.6)
    }
    const mat=engine?live[k<0?0:1]:paint(0x4695ae)
-   const pipe=part(cylinder,mat,k*2.37,engine&&k===1?1.24:-.28,(end+5.8)/2,.116,end-5.8,.116)
+   const pipe=part(cylinder,mat,k*2.37,engine?1.24:-.28,(end+5.8)/2,.116,end-5.8,.116)
    pipe.rotation.x=Math.PI/2
    for(let z=6.7;z<end-1.5;z+=1.5){
-    if(engine&&k===1&&z<10.5)continue
+    if(engine&&z<10.5)continue
     block(0x8199a7,k*2.51,.42,z,.14,1.25,1.34)
     block(orange,k*2.41,.59,z,.08,.06,.92)
     block(dark,k*2.39,-.25,z,.45,.44,.19)
@@ -77,10 +79,12 @@ export function service(scene,box,label){
   const closed=screen(1.84,-.08,1.55)
   screen(end-1.08,-.12,1.94)
   let last
-  return (s,catalog)=>{
+  return (s,catalog,grid)=>{
    const model=catalog.get(s.slots[i]),open=engine||!!model
    const title=engine?thermal(s):model?.title||'空位封闭'
-   const key=title+s.tested[i]
+   const standby=engine&&grid&&!grid.main()?'前往 PM-01 配电台':engine&&grid&&grid.pumps()<2?'单路可用 · 检查配电台':
+    s.thermal?'双路协同':s.loop?'A 路待命':'B 路待命'
+   const key=title+s.tested[i]+(engine?standby:'')
    if(key===last)return
    last=key
    gate.visible=closed.visible=!open
@@ -90,13 +94,14 @@ export function service(scene,box,label){
    ctx.fillText(engine?'普罗米修斯   /   热控':name+'   /   '+(model?.id||'K1'),384,84)
    ctx.font='bold 76px sans-serif';ctx.fillStyle='#deefff';ctx.fillText(title,384,204)
    ctx.fillStyle='#72e1d2';ctx.font='44px sans-serif'
-   ctx.fillText(engine?(s.loop?'A 路待命':'B 路待命'):!open?'请先安装模块':s.tested[i]?'锁座自检通过':'按 E 检查锁座',384,313)
+   ctx.fillText(engine?standby:!open?'请先安装模块':s.tested[i]?'锁座自检通过':'按 E 检查锁座',384,313)
    map.needsUpdate=true
   }
  })
- return (s,catalog,locked)=>{
+ return (s,catalog,locked,grid)=>{
+  readout(grid)
   gate(locked)
-  live.forEach((m,i)=>m.color.setHex(s.loop===i?0x56e8f3:0x344858))
-  stations.forEach(update=>update(s,catalog))
+  live.forEach((m,i)=>m.color.setHex(grid?loopLamp(grid,i):s.loop===i?0x56e8f3:0x344858))
+  stations.forEach(update=>update(s,catalog,grid))
  }
 }

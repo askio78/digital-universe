@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {servicePoints,powerStation} from './powerSpec.js'
 import {passages,gap} from './passages.js'
 import {pathsTo,itinerary,nextLeg,changeName,restriction} from './pathfinder.js'
 import {fittings} from './portTransit.js'
@@ -7,7 +8,12 @@ import {riseOptions} from './harbour.js'
 
 for(const height of riseOptions)for(const bay of commissioned){
  const graph=passages(fittings(height),bay)
- assert.equal(graph.places.length,98)
+ assert.equal(graph.places.length,100)
+ for(const [id,p] of Object.entries(servicePoints)){
+  const {x,z,plane}=graph.nodes.get(id)
+  assert.equal(powerStation({x,z,y:plane==='bridge'?30:0}),id)
+  assert.equal(powerStation({...p,y:p.y+1}),'')
+ }
  assert.equal(new Set(graph.places.map(p=>p.id)).size,graph.places.length)
  assert.equal(graph.nodes.get('EX-01').x,bay.x)
  assert.equal(graph.nodes.get('EX-01').z,60*bay.d)
@@ -56,4 +62,4 @@ for(const {from,to,planes} of g.segments){
  const instr=nextLeg(g,pathsTo(g,to.id),mid)
  assert.ok(gap(to,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
 }
-console.log('98 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
+console.log('100 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')

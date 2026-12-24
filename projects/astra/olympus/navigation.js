@@ -217,7 +217,10 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    text(bay.name,118,y+4,white,12,'right')
    text(engine?'冷却面板':open?catalog.get(open).title:'空位封闭',193,y+4,open?cyan:orange,12,'left')
   }
-  if(engine){line(175,117,118,10,'#40697b');text('主机检修廊 →',243,109,cyan)}
+  if(engine){
+   line(175,117,118,10,'#40697b');text('主机检修廊 →',243,109,cyan)
+   line(137,113,5,17,orange);text('PM-01 配电',128,125,orange,11,'right')
+  }
   locate(u=>160+(u-bays[station].x)*9,v=>origin+v*scale)
   return
  }
@@ -334,6 +337,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   line(px(79),py(-9),2,96,cyan)
   for(const [a,b,l,w] of furniture)line(px(a-l/2),py(b-w/2),6*l,5.35*w,b?muted:cyan)
   text('舷窗',82,85,cyan,11,'right');text('舰长席',160,70)
+  line(px(86),py(4),12,3,orange);text('PM-E',136,124,orange,11)
   text('L01',241,110,cyan,'11','left')
   locate(px,py)
  }else if(rising){

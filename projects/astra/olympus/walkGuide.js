@@ -17,6 +17,7 @@ export function faceStop(target){
  return ({safety01:[0,0],B1:[.09,-.14],C01:[-.24,-.32],Q01:[.05,-.2],window:[2.32,-.09],
   M01:[-Math.PI/2,.055],labWater:[-Math.PI/2,-.21],M02:[-.115,-.09],shopWater:[-Math.PI/2,-.21],
   E02:[-Math.PI/2,-.11],O2:[-Math.PI/2,-.21],O1:[Math.PI/2,.05],
+  grid:[Math.PI,-.06],emergency:[Math.PI/2,-.1],cool:[Math.PI/2,-.06],
   bridge:[Math.PI,-.14],bow:[Math.PI,.01],H01:[Math.PI/2,-.18]})[id]
 }
 export function walkGuide(s){

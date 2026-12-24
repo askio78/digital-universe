@@ -1,3 +1,4 @@
+import {servicePoints} from './powerSpec.js'
 import {X,Z,TOP} from './lift.js'
 import {PORT} from './eva.js'
 import {rooms} from './habitat.js'
@@ -45,8 +46,9 @@ export function passages(fit=fittings(),home=mainBay){
  place(0,axis(316),'中段 · 316 m','左舷 LC-01，右舷邻近 G01 和 L03')
  link(axis(X),add('l01',X,Z))
  link('l01',add('bridgeCar',X,Z,'bridge'),'lift',TOP)
- line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,2.65,'bridge'),add('bow',81,2.65,'bridge'))
+ line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,2.65,'bridge'),add('emergency',servicePoints.emergency.x,servicePoints.emergency.z,'bridge'),add('bow',81,2.65,'bridge'))
  place(0,'bridge','舰桥 · 舰长席','F 入座或离席，G 控制双环')
+ place(0,'emergency','PM-E · 舰桥应急席','E 监控应急供电、执行黑启动')
  place(0,'bow','舰首观察窗','穿过仪表与中央投影之间的走道','观察')
  for(const d of [1,-1]){
   const id=d===1?'P01':'S01'
@@ -185,6 +187,8 @@ export function passages(fit=fittings(),home=mainBay){
   place(9,'K'+b.name,'K1 · '+b.name+' 检修','E 核对已安装的锁座')
  }
  line(axis(524),add('engine',524,8),add('cool',524,11))
+ link('engine',add('grid',servicePoints.grid.x,servicePoints.grid.z))
+ place(9,'grid','PM-01 · 普罗米修斯配电台','E 操作电源、支路与热控')
  link('engine',add('P3',612,8))
  place(9,'engine','动力间 · 主机控制','热态时检修廊自动锁定')
  place(9,'cool','动力间 · 冷却总管','E 切换冷却回路')
