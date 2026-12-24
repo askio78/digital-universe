@@ -217,7 +217,9 @@ export function prometheus(){
    s.effort-s.vented-s.exhaust-(s.temperature-R.inletK)*R.heatCapacity
  }
  function snapshot(){
-  return {mode:'simulation',bus:bus(),ratings:{...R},sets:[...s.online],loops:[...s.coolers],lead:bankNames[s.lead],
+  return {mode:'simulation',shipSeconds:s.time,bus:bus(),restoredThrough:s.level,isolated:[...s.isolated],
+   trips:s.trips,starts:s.starts,fuelUsedMJ:s.fuelUsed,auxUsedMJ:s.auxUsed,providedMJ:s.provided,
+   deliveredMJ:s.delivered,ventedMJ:s.vented,ratings:{...R},sets:[...s.online],loops:[...s.coolers],lead:bankNames[s.lead],
    batteryMJ:s.battery,upsMJ:s.ups,fuelMJ:s.fuel,reserveMJ:s.auxFuel,heatMJ:s.exhaust,temperatureK:s.temperature,
    mainMW:s.generated,auxMW:s.aux,externalMW:s.shore,batteryMW:s.buffer,requestedMW:s.demand,deliveredMW:s.draw,
    heatMW:s.heat,rejectionMW:[...s.banks],balanceMJ:balance(),feeds:branches.map(({id})=>({id,...s.feeds[id]}))}

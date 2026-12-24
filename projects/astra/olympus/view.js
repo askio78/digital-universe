@@ -48,6 +48,7 @@ import {liftState,onBridge,TOP,X} from './lift.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
+import {powerScreen} from './powerScreen.js'
 import {powerDesk} from './powerPanel.js'
 import {equipment,plantLayer,loopLamp} from './powerDeck.js'
 import {powerPlant,emergencyStrips,crewHall,well,ship,homePort,stages,rings,ports,library,mounts,radiator,driveMaterials,jets,berth} from './hull.js'
@@ -172,6 +173,8 @@ const names=['龙骨','舰首','双环','动力','舾装']
 const notes=['中央通道与桁架 · 四个 K1 安装位','前向观测台 · 双侧对接口','固定轴承座 · 四向转接通道','三联推进器 · 散热总管与推力架','']
 const catalog=new Map(library.map(m=>[m.id,m]))
 const grid=prometheus(),eng=engineering(grid),systems=eng.s
+const pmWall=powerScreen()
+ship.add(pmWall.root);stages[3].push(pmWall.root)
 function syncRadiators(dt=0){
  powerPlant.sync(grid,dt)
  radiator.forEach((m,i)=>m.color.setHex(loopLamp(grid,i)))
@@ -240,16 +243,29 @@ async function exportAssembly(portOnly){
  if(!portOnly&&(monitor.inFlight()||boat.pilot()&&!['就座','乘坐'].includes(flight.phase))){say('请先将信使号回收至上置机库');return}
  const button=$(portOnly?'pcExport':'save');button.disabled=true
  try{
-  const n=stage,copy=(portOnly?homePort.world:ship).clone()
+  const n=stage
+  if(!portOnly&&n>=3)pmWall.sync(grid)
+  const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
   if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.41.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(!portOnly&&n===4){
+   const seat=command.emergency.clone()
+   seat.position.y+=command.room.position.y
+   copy.add(seat)
    copy.userData.prometheus={...grid.snapshot(),equipment,datum:'centre x,y,z then length,height,width (m)'}
    copy.userData.hangars={plan:'B',standard:boat.desk.online.map(b=>b.id),service:['HL','HR'],
     vehicle:'EX-01',berth:boat.desk.s.home.id,cargo:'LC-01',levels:[...levels],k1:[...systems.slots]}
    copy.userData.personnel={units:'m',axes:['aft','dorsal','port'],points:guide.current().places.map(p=>({id:p.id,name:p.name,type:p.type,plane:p.plane,x:p.x,z:p.z}))}
   }
+  // Convert the M01 specimen's legacy Phong gloss on the cloned mesh
+  // only. glTF supports PBR, and otherwise falls back to fully matte.
+  copy.traverse(o=>{
+   const m=o.material
+   if(!m?.isMeshPhongMaterial)return
+   o.material=new T.MeshStandardMaterial({color:m.color,emissive:m.emissive,transparent:m.transparent,
+    opacity:m.opacity,flatShading:m.flatShading,side:m.side,metalness:0,roughness:(2/(m.shininess+2))**.25})
+  })
   const buffer=await new GLTFExporter().parseAsync(copy,{binary:true,onlyVisible:true})
   const url=URL.createObjectURL(new Blob([buffer],{type:'model/gltf-binary'}))
   const a=document.createElement('a');a.download=portOnly?'Olympus-C-'+rise+'m.glb':'Olympus-01-stage-'+(n+1)+'.glb';a.href=url;a.click()
@@ -1433,11 +1449,11 @@ function walk(dt){
   if(portOps.inside()){cam.far=340;cam.updateProjectionMatrix()}
  }
  if(atPort)portPassenger.sync(cam)
+ else $('pcTravel').hidden=true
  if(localPM){
   $('info').textContent=localPM==='grid'?'E 操作 PM-01 配电台 · 对面为 P3 检修廊':'E 操作 PM-E 应急席 · 沿走道返回 L01'
   $('readout').textContent=grid.bus()+'　·　'+grid.s.draw.toFixed(2)+' MW　·　'+grid.s.temperature.toFixed(1)+' K'
  }
- else $('pcTravel').hidden=true
  if(!$('mapBox').hidden&&atPort)portChart(person,yaw,portOps)
  else if(!$('mapBox').hidden)chart(person,yaw,air,seated,atRing()?rail:null,station,systems,catalog,dockNear()?(wing?{wing:true,down:boat.wing.down}:car.lower?{lower:true}:duty?{...flight,remote:true,phase:duty.dock||'停泊'}:flight):null,rail.delivery.collect,boat.desk)
  Array.from($('stations').children).forEach((btn,k)=>btn.classList.toggle('on',k===i))
@@ -1657,6 +1673,7 @@ function simulate(dt){
  if(!inside&&rail.delivery.demo&&!waterRoute.active)waterRoute.use(false)
  watch.advance(dt)
  syncRadiators(dt)
+ if(inside||mode==='insidePlan')pmWall.sync(grid)
  advanceCraft(dt)
  if(servicing&&!monitor.inFlight())berth.hangars.update(flight,boat.desk)
  if(liftMoving)berth.access.move(climb.cars)

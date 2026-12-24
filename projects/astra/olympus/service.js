@@ -1,4 +1,3 @@
-import {powerScreen} from './powerScreen.js'
 import {loopLamp} from './powerDeck.js'
 import {serviceDrive} from './serviceDrive.js'
 import * as T from 'three'
@@ -7,7 +6,7 @@ export function service(scene,box,label){
  const dark=0x111d2c,steel=0x465b6b,light=0xe4fbff,orange=0xf87a36,blue=0x6dd8ff
  const cylinder=new T.CylinderGeometry(1,1,1,20),cube=new T.BoxGeometry()
  const live=[0,1].map(()=>new T.MeshBasicMaterial())
- const gate=serviceDrive(scene,box,label),readout=powerScreen(scene,box)
+ const gate=serviceDrive(scene,box,label)
  const stations=bays.map(({x,d,name},i)=>{
   const engine=i===power,end=engine?14:10,angle=d>0?Math.PI:0
   const block=(c,u,y,z,w,h,l)=>box(c,x+u,y,z*d,w,h,l)
@@ -99,7 +98,6 @@ export function service(scene,box,label){
   }
  })
  return (s,catalog,locked,grid)=>{
-  readout(grid)
   gate(locked)
   live.forEach((m,i)=>m.color.setHex(grid?loopLamp(grid,i):s.loop===i?0x56e8f3:0x344858))
   stations.forEach(update=>update(s,catalog,grid))

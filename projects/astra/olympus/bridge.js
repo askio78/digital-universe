@@ -90,8 +90,10 @@ export function bridge(scene){
  const doors=[-1,1].map(()=>block(steel,100,-.55,1.46,.9,2.3,.12))
  display('指挥甲板   02',100,.2,-8.78,0,4.6)()
  display('舰桥   /   L01',97.86,.2,4.5,-Math.PI/2,3.4)()
- const monitors=[]
+ const monitors=[],emergency=new T.Group()
+ emergency.name='PM-E · 舰桥应急席';room.add(emergency)
  for(const [i,[x,z,l,w]] of furniture.entries()){
+  const base=room.children.length
   block(ink,x,-1.36,z,l*.82,.67,w*.82)
   block(steel,x,-1.06,z,l,.12,w)
   if(!i){
@@ -112,6 +114,8 @@ export function bridge(scene){
    monitors.push(display(['航行   待命','航向   保持','动力   待机','双环   静止'][i-2],x,-.23,z-Math.sign(z)*.1,z<0?0:Math.PI,3.28,-.26))
    for(let j=-6;j<=6;j++)block(j%4?ice:amber,x+j*.24,-.475,z-Math.sign(z)*.48,.15,.04,.08)
   }
+  // Keep the complete PM-E console in its own named exportable assembly.
+  if(x===87&&z>0)emergency.add(...room.children.slice(base))
  }
  monitors.forEach(draw=>draw())
  const status=display('',86.99,-.92,0,Math.PI/2,1.66,-.16)
@@ -137,7 +141,7 @@ export function bridge(scene){
  }
  room.traverse(o=>o.layers.enable(1))
  let last
- return {room,update(s,turn,rings,drive,cooling,thrust,grid){
+ return {room,emergency,update(s,turn,rings,drive,cooling,thrust,grid){
   doors.forEach((m,i)=>m.position.x=100+(i?1:-1)*(.45+(s.y===TOP?s.open:0)*.9))
   const mode=drive.every(Boolean)?'双环运行':turn?(drive[0]?'前环运行':'后环运行'):'双环静止'
   const key=mode+cooling+thrust+(grid?grid.bus()+grid.s.draw.toFixed(1):'')

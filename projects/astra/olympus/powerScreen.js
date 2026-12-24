@@ -3,7 +3,13 @@ import {servicePoints,ratings as R} from './powerSpec.js'
 
 // Recessed into the front bulkhead, flush behind the crew collision plane.
 // One texture for the local readout. The remote desk reads the same grid.
-export function powerScreen(scene,box){
+export function powerScreen(){
+ const root=new T.Group(),cube=new T.BoxGeometry()
+ root.name='PM-01 · 动力配电台'
+ const box=(color,x,y,z,w,h,l)=>{
+  const m=new T.Mesh(cube,new T.MeshBasicMaterial({color}))
+  m.position.set(x,y,z);m.scale.set(w,h,l);root.add(m)
+ }
  const z=servicePoints.grid.z
  box(0x142433,521.56,-.08,z,.34,1.51,2.54)
  box(0x4e6072,521.74,-.08,z,.12,1.35,2.38)
@@ -17,9 +23,10 @@ export function powerScreen(scene,box){
  map.colorSpace=T.SRGBColorSpace
  const screen=new T.Mesh(new T.PlaneGeometry(2.19,1.095),new T.MeshBasicMaterial({map,toneMapped:false}))
  screen.position.set(521.82,-.08,z);screen.rotation.y=Math.PI/2
- scene.add(screen)
+ root.add(screen)
+ root.traverse(o=>o.layers.set(1))
  let lastKey
- return grid=>{
+ function sync(grid){
   if(!grid)return
   const s=grid.s,name=grid.bus(),watts=s.draw.toFixed(2),kelvin=Math.round(s.temperature)
   const pct=Math.floor(100*(grid.main()?s.battery/R.batteryMJ:s.ups/R.upsMJ))
@@ -49,4 +56,5 @@ export function powerScreen(scene,box){
   text('[ E ]    配电台      ·      能源    /    支路    /    热控',79,426,36,amber)
   map.needsUpdate=true
  }
+ return {root,sync}
 }

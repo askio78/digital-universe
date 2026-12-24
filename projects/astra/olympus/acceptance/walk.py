@@ -2,7 +2,7 @@
 
 Use Python 3 and Playwright with Chromium or set CHROMIUM to an installed
 browser executable. Add --operations to repeat the cross-deck flight, field
-service, berth interlocks and water chain from new save files. Run after npm ci in projects/astra. No project files are
+service, berth interlocks, power plant and water chain from new save files. Run after npm ci in projects/astra. No project files are
 written, and the browser receives no network responses except this build.
 """
 from pathlib import Path
@@ -94,6 +94,129 @@ def accept(page, test):
         page.select_option("#btFault", value)
         advance()
 
+    def energy():
+        return page.evaluate("checkShip.energy()")
+
+    def panel():
+        if page.is_hidden("#pmDock"):
+            click("#telemetry", 0)
+            click("#pmRemote")
+        assert page.is_visible("#pmDock")
+
+    def trip():
+        panel()
+        click('[data-pm-tab="0"]')
+        click("#pmTrip")
+        assert energy()["sets"].count(True) >= 1
+        click("#pmTrip")
+        q = energy()
+        assert not any(q["sets"]) and q["upsMJ"] < 48 and q["auxMW"] == 0
+        assert all(f["actual"] > 0 for f in q["feeds"][:3])
+        assert all(f["actual"] == 0 for f in q["feeds"][3:])
+
+    def restore():
+        panel()
+        click("#pmBlack", 48)
+        assert energy()["bus"] == "黑启动" and page.is_disabled("#pmBlack")
+        advance(4)
+        q = energy()
+        assert q["sets"] == [True, False] and q["level"] == 1
+        assert q["feeds"][4]["actual"] and not q["feeds"][7]["actual"]
+        advance(20)
+        q = energy()
+        assert all(q["sets"]) and q["level"] == 2 and q["feeds"][7]["actual"]
+        assert q["feeds"][9]["block"]
+        advance(22)
+        q = energy()
+        assert q["bus"] == "双机并网" and q["level"] == 3
+        assert abs(q["balanceMJ"]) < .00001
+        tap("Escape")
+        assert page.is_hidden("#pmDock") and read()["ready"]
+
+    if test == "energy":
+        walk("emergency")
+        tap("e")
+        assert "PM-E" in page.inner_text("#pmWhere")
+        click('[data-pm-tab="2"]')
+        click("#pmLead1")
+        assert energy()["lead"] == "B"
+        click('[data-pm-tab="1"]')
+        click("#pmCut-bench")
+        click("#pmCut-spare")
+        start = energy()
+        assert start["deliveredMW"] > 11
+        tap("F2", 25)
+        assert page.is_hidden("#pmDock")
+        tap("F2")
+        assert page.is_visible("#pmDock")
+        tap("Escape")
+        walk("grid")
+        load = energy()
+        assert load["temperatureK"] > start["temperatureK"] and load["fuelMJ"] < start["fuelMJ"]
+        assert load["feeds"][-1]["actual"] == 3 and load["feeds"][-2]["actual"] == 6
+        tap("e")
+        assert "PM-01" in page.inner_text("#pmWhere")
+        click('[data-pm-tab="2"]')
+        click("#pmFault1")
+        assert energy()["lead"] == "A" and energy()["rejectionMW"][0] > 0
+        click("#pmFault0")
+        assert all(energy()["sets"])
+        click("#pmFault0")
+        assert not any(energy()["sets"]) and page.is_disabled("#pmBlack")
+        tap("Escape", 33)
+        assert energy()["auxMW"] > 0 and energy()["rejectionMW"][2] > 0
+        tap("n")
+        assert page.is_disabled('[data-destination="P01-out"]')
+        click("#dismiss")
+        walk("emergency")
+        assert not any(energy()["sets"]) and energy()["auxMW"] > 0
+        tap("e")
+        click("#pmFix")
+        click("#pmFault0")
+        click("#pmFault1")
+        restore()
+        for gate in ("P01-out", "S01-out"):
+            walk(gate)
+            assert read()["eva"]
+            trip()
+            tap("Escape", 30)
+            walk("ax100")
+            assert not read()["eva"] and read()["pressure"] == 101
+            restore()
+        q = energy()
+        assert q["starts"] == 3 and q["trips"] == 3 and q["deliveredMW"] < 6
+        print("PASS PM-E → PM-01 → PM-E, dual pump trip, protected L01, both EVA returns and 3 black starts")
+
+        click("#exit")
+        click("#prometheus")
+        click('[data-pm-tab="2"]')
+        click("#pmDrive summary")
+        page.locator("#throttle").press("End")
+        click("#ignite", 150)
+        assert energy()["motor"] == "运行"
+        click('[data-pm-tab="1"]')
+        click("#pmCut-bench")
+        click("#pmCut-spare")
+        assert energy()["deliveredMW"] > 22 and min(energy()["rejectionMW"][:2]) > 0
+        tap("F2")
+        for _ in range(100):
+            advance(10)
+            if energy()["bus"] == "热保护":
+                break
+        assert energy()["bus"] == "热保护"
+        tap("F2")
+        advance(550)
+        q = energy()
+        assert q["motor"] == "待机" and q["bus"] == "双机并网"
+        assert q["temperatureK"] < 443 and abs(q["balanceMJ"]) < .00001
+        tap("Escape")
+        assert page.is_visible("#pmStudy") and page.is_hidden("#pmDock")
+        tap("Escape")
+        assert page.is_hidden("#pmStudy")
+        print("PASS P3 at 100%, 6+3 MW load, both loops, thermal trip, passive cooldown and no auto ignition")
+        return
+
+
     if test == "berth":
         walk("ship0")
         crew = read()["xyz"]
@@ -106,6 +229,7 @@ def accept(page, test):
         assert read()["ready"] and read()["xyz"] == crew and read()["selected"] == "safety01"
         walk("safety01")
         crew = read()["xyz"]
+        assert page.is_visible("#pcTravel") and page.is_hidden("#pmLocal")
         tap("e")
         assert page.is_visible("#berthPanel")
         click("#btConfig summary")
@@ -130,6 +254,20 @@ def accept(page, test):
         assert berth()["boarding"] and read()["xyz"] == crew
         click("#btStart", 125)
         assert 0 < berth()["dropM"] < 46
+        tap("Escape")
+        trip()
+        position = berth()["dropM"]
+        assert berth()["held"] and not berth()["boarding"]
+        advance(35)
+        assert position == berth()["dropM"]
+        restore()
+        assert berth()["held"] and position == berth()["dropM"]
+        tap("e")
+        assert "断电" in page.inner_text("#btMessage")
+        click("#btClear")
+        assert berth()["held"]
+        click("#btPause")
+        assert not berth()["held"] and berth()["dropM"] > position
         tap("Escape")
         assert read()["ready"] and page.is_hidden("#berthPanel")
         tap("n")
@@ -170,7 +308,7 @@ def accept(page, test):
         click("#btClose")
         walk("ship0")
         walk("ax100")
-        print("PASS 01 interlocks, occupancy, clearance, leaks, offset, jam, abort, unattended return, crew back at L01")
+        print("PASS 01 power loss, manual reset, interlocks, occupancy, clearance, leaks, offset, jam, abort, unattended return, crew back at L01")
         return
 
     if test == "flight":
@@ -210,6 +348,14 @@ def accept(page, test):
         advance(10)
         click("#shopControls")
         click('[data-service="1"]', 22)
+        click("#dismiss")
+        trip()
+        stopped = shop(1)["progress"]
+        advance(30)
+        assert 0 < stopped < 1 and stopped == shop(1)["progress"]
+        restore()
+        assert stopped < shop(1)["progress"] < 1
+        click("#shopControls")
         click("#localPower")
         held = shop(1)["progress"]
         advance(40)
@@ -268,11 +414,24 @@ def accept(page, test):
         tap("F2", 14)
         tap("F2")
         before = read()["xyz"]
+        interrupted = False
         for _ in range(240):
             advance(17)
+            if not interrupted and energy()["load"] > 0:
+                panel()
+                click('[data-pm-tab="1"]')
+                click("#pmCut-cargo")
+                hold = energy()["cargo"]
+                advance(28)
+                assert hold == energy()["cargo"]
+                assert energy()["feeds"][5]["actual"] == 0
+                click("#pmCut-cargo")
+                tap("Escape")
+                assert energy()["cargo"] > hold
+                interrupted = True
             if not read()["duty"]:
                 break
-        assert not read()["duty"] and before == read()["xyz"]
+        assert interrupted and not read()["duty"] and before == read()["xyz"]
         saved = inventory()
         assert saved["ice"] == 4 and saved["total"] == 20 and saved["cargo"] == 0
         assert len(saved["r02"]) == 1 and saved["r02"][0]["product"] == 150
@@ -314,7 +473,20 @@ def accept(page, test):
         saved = inventory()
         assert saved["recovered"] == [1, 1, 1, 1, 2, 1]
         assert saved["r02"][0]["retired"] == 1
-        click("#crossStart", 90)
+        click("#crossStart", 75)
+        click("#dismiss", 0)
+        panel()
+        click('[data-pm-tab="1"]')
+        click("#pmCut-line")
+        held = inventory()["bLine"]
+        assert energy()["feeds"][4]["block"] and not energy()["feeds"][3]["block"]
+        advance(30)
+        assert inventory()["bLine"] == held and held["trip"]["t"] > 0
+        click("#pmCut-line", 5)
+        tap("Escape")
+        assert inventory()["bLine"]["trip"]["t"] > held["trip"]["t"]
+        click("#ordersKey")
+        click("#crossTab")
         click("#crossStart", 35)
         paused = inventory()
         assert paused["bLine"]["trip"]["paused"]
@@ -353,7 +525,7 @@ def accept(page, test):
         page.reload()
         advance(20)
         assert inventory() == saved
-        print("PASS 20 kg, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload")
+        print("PASS 20 kg, transfer and B1 power holds, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload")
         return
 
     for place in STOPS:
@@ -416,7 +588,9 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            tests = ["energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            if "--energy" in sys.argv:
+                tests = ["energy"]
             for test in tests:
                 page = browser.new_page(viewport={"width": 1152, "height": 736})
                 page.on("pageerror", lambda e: errors.append(str(e)))

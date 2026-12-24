@@ -23,6 +23,8 @@ window.checkShip={
   shop:boat.desk.s.workshops.map(({d,progress,dirty,cycles})=>({d,progress,dirty,cycles})),
   duty:monitor.duty()?.stage||'',walking:monitor.walking(),survey:repair.active
  }),
+ energy:()=>({...grid.snapshot(),starts:grid.s.starts,trips:grid.s.trips,level:grid.s.level,
+  motor:engineState.phase,cargo:monitor.duty()?.progress,load:monitor.cargoLoad()}),
  berth:()=>portOps.central.snapshot(),
  saving:()=>mission.live.saving(),
  targets:()=>guide.current().places.map(p=>p.id),
