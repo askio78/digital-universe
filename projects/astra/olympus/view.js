@@ -45,6 +45,7 @@ import {airlock,sites,nameOf,PORT,INNER,OUTER} from './eva.js'
 import {port} from './port.js'
 import {bridge,sky} from './bridge.js'
 import {pressure as damageControl} from './pressure.js'
+import {jumpHold} from './jumpPads.js'
 import {damageOps} from './damageOps.js'
 import {rescueRail} from './rescueRail.js'
 import {rescueLift} from './rescueLift.js'
@@ -319,7 +320,7 @@ for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,1
 // Legacy deep links can select a starting scene while the page is loading.
 // From then on the default is continuous travel, including job shortcuts.
 let loadingEntry=true
-const quick=()=>loadingEntry||!pressure.busy()&&$('allowJump').checked
+const quick=()=>loadingEntry||$('allowJump').checked&&!jumpHold(trafficState)
 function usedShortcut(){
  if(!loadingEntry)nav.markQuick()
 }
@@ -549,7 +550,6 @@ function renderReceiving(job,cam,dt){
   if(!remoteRail&&job.t>=114.15&&!job.warning&&!job.h.plan.full){
    if(!onFloor){
     onFloor=true
-    person.x=431+bayX(job.h.spoke);person.z=106.09;rail.shift=0
     yaw=Math.PI/2;pitch=-Math.atan(.085);release()
     document.body.classList.remove('surface');$('cargoView').hidden=true
    }
@@ -698,8 +698,8 @@ $('cargoView').addEventListener('stored',({detail})=>{
   $('visitReceipt').onclick=()=>monitor.close()
   return
  }
- monitor.close()
- visitDepot(detail.live)
+ $('visitReceipt').textContent='查看本次入库 · S0'+detail.row.sector
+ $('visitReceipt').onclick=()=>{monitor.close();visitDepot(detail.live)}
 })
 window.addEventListener('storage',()=>{rail.refreshStock=true;wake()})
 // Explicit shortcuts, never called on a flight or delivery event.
@@ -1553,7 +1553,7 @@ build(4);size()
 const position=()=>floorPosition(trafficState)
 const watch=shipWatch({pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
- pressure,backup,position,grid,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
+ pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
  prepare(){
   arrivalLook=null;release();circuit=null;approach=skyLift.track=rail.delivery.follow=false;rail.delivery.lineView=''
@@ -1563,7 +1563,14 @@ const trafficState={
 const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()=>inside,wake})
 const guide=walkGuide(trafficState)
 const damage=damageOps(trafficState,guide,()=>{if(!inside)$('enter').click()})
-const nav=travelPanel(guide,trafficState,wake,quick)
+const nav=travelPanel(guide,trafficState,wake,quick,({block,site},dest)=>{
+ if(block){say(block);return}
+ syncCabins()
+ ;[yaw,pitch]=site.look
+ arrivalLook=null
+ if(site.plane==='R02')rail.liveStock=rail.delivery.demo?waterRoute.training:mission.live
+ say('已传送 · '+(site.id===dest.id?dest.name:'EX-01 登艇廊')+(site.label==='传送'?'':' · '+site.label))
+})
 const updateHud=hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
 if(location.hash==='#prometheus')frame('prometheus')
 if(['#berth01','#portC','#portNeck','#portFront','#portLink','#portRoute'].includes(location.hash))frame('portC')
@@ -1778,8 +1785,9 @@ if(['#backhaul','#returnCar','#backhaulOre','#qc','#isolate','#ice','#ore','#wat
 
 loadingEntry=false
 if(inside&&location.hash&&!location.hash.startsWith('#walk/')&&location.hash!=='#aboard')nav.markQuick()
-if(location.hash==='#aboard'||location.hash.startsWith('#walk/')){
+if(['#aboard','#stations'].includes(location.hash)||location.hash.startsWith('#walk/')){
  $('enter').click()
- if(location.hash==='#aboard')$('travelKey').click()
+ if(location.hash==='#stations'){yaw=.08;pitch=0;$('travelKey').click();$('padsAll').click()}
+ else if(location.hash==='#aboard')$('travelKey').click()
  else chooseRoute(location.hash.slice(6))
 }

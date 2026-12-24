@@ -706,7 +706,21 @@ body.folded #hangarView{visibility:hidden}
 #quickSettings summary{cursor:pointer;padding:8px 0}
 #quickSettings label{display:flex;align-items:center;gap:6px;padding-bottom:6px;color:var(--orange)}
 #allowJump{width:15px;height:15px;accent-color:var(--orange)}
+#padMode{display:flex;align-items:center;gap:7px;color:#d1ebf2;font-size:12px;cursor:pointer;padding:2px 0}
+#padMode small{margin-left:auto;font-size:11px;color:#8fb4c6}
+#drawer #padsAll{height:32px;min-width:55px;padding:0 8px;font-size:12px;color:var(--ice)}
+#jumpNotice{font-size:12px;line-height:1.55;margin:0;color:#9cbccc}
+#travel:has(#allowJump:checked) #jumpNotice{color:#ffc491}
 #quickSettings:not(:has(#allowJump:checked)) #stations{display:none}
+#travel:not(:has(#allowJump:checked)) #quickSettings{display:none}
+.walkRow{display:flex;align-items:stretch;min-width:0;gap:5px}
+.walkRow[hidden],#drawer #walkDestinations button[hidden]{display:none}
+#walkDestinations.pads{grid-template-columns:minmax(0,1fr)}
+#drawer #walkDestinations .walkRow [data-destination]{min-width:0;flex:1;overflow-wrap:anywhere}
+#drawer #walkDestinations .walkRow [data-pad]{width:62px;align-items:center;justify-content:center;background:#47291c;border-color:#eb954f98;color:#ffbd87;font-weight:600}
+#drawer #walkDestinations .walkRow [data-pad]:hover{background:#713d20}
+#drawer #walkDestinations .walkRow [data-pad]:disabled{opacity:.65;background:#132532;border-color:#263f4b;color:#99a6b5}
+#drawer #walkDestinations .walkRow button:focus-visible{outline:2px solid var(--ice);outline-offset:-3px}
 #course{pointer-events:auto;max-width:100%;gap:12px;border:1px solid var(--edge);background:rgba(6,19,31,.95);box-shadow:0 5px 24px #0004;padding:9px 12px;border-radius:9px;text-align:left}
 #vector:after{content:attr(data-sign);font-size:19px;font-weight:600}
 #vector{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#85e8f6;border:1px solid #69d7ff77;background:#183345}
@@ -1226,11 +1240,12 @@ body.pmOpen #pmStudy{--pm-r:calc(var(--pm-w) + 2 * var(--g))}
   <div><b id="routeFrom"></b><span id="routeTo"></span></div>
   <p id="routeVia"></p>
  </div>
- <div id="routeFilter"><select id="routeGroup" aria-label="筛选区域"></select><input id="routeFind" type="search" autocomplete="off" maxlength="36" placeholder="查找舱室或编号" aria-label="查找舱室或编号"></div>
+ <label id="padMode"><input type="checkbox" autocomplete="off" id="allowJump">启用工作点传送<small>仅本次会话</small></label>
+ <p id="jumpNotice"></p>
+ <div id="routeFilter"><button type="button" data-stay id="padsAll">全部</button><select id="routeGroup" aria-label="筛选区域"></select><input id="routeFind" type="search" autocomplete="off" maxlength="36" placeholder="查找舱室或编号" aria-label="查找舱室或编号"></div>
  <div id="walkDestinations"></div><p id="noStops" hidden>没有匹配项，试试功能名或舱室编号。</p>
- <p id="travelHelp">选择目的地查看方向。K 沿线行走，WASD 接手。气闸泄压与复压需手动确认。</p>
- <details id="quickSettings"><summary>可选快捷入口</summary>
- <label><input type="checkbox" autocomplete="off" id="allowJump"> 启用站点直达 · 仅本次会话</label>
+ <p id="travelHelp">出入舰需本人操作气闸。隔离和主梯故障期间传送停用。</p>
+ <details id="quickSettings"><summary>主轴快捷入口</summary>
  <p>仅供看样。使用直达后，本次通行不计入连续验收。</p>
  <nav id="stations"></nav></details>
 </section>

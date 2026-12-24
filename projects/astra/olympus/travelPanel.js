@@ -1,3 +1,4 @@
+import {jumpSite,jumpTo,jumpHold,padBlock} from './jumpPads.js'
 import {groups,gap} from './passages.js'
 import {restriction,changeName} from './pathfinder.js'
 import {levels} from './hangars.js'
@@ -5,7 +6,7 @@ import {levels} from './hangars.js'
 const $=id=>document.getElementById(id)
 const text=(el,t)=>{if(el.textContent!==t)el.textContent=t}
 const mark=(el,x,y)=>el.setAttribute('transform','translate('+x+' '+y+')')
-const shortList=['bridge','grid','emergency','room1','P01-out','S01','EX-01','safety01','ship0','M02','depot','B1','P3','M01','O1','O2','LC-01','pc-axis']
+const shortList=['dc1','dc2','rescueLift','bridge','grid','emergency','room1','P01-out','S01','EX-01','safety01','ship0','M02','depot','B1','P3','M01','O1','O2','LC-01','pc-axis']
 const code=p=>p.name.replaceAll(' ','').replaceAll('·','').toLowerCase()
 function nearestNow(s){
  const {person:p,rail,lock,portOps,boat}=s
@@ -29,7 +30,7 @@ function targetMark(t,s){
   s.portOps.s.fit.sites[t.plane.slice(5)][1]:deck||0
  return marker(t.x,height,t.plane)
 }
-export function travelPanel(g,s,wake,quick){
+export function travelPanel(g,s,wake,quick,arrived){
  const panel=$('travel'),course=$('course'),find=$('routeFind'),group=$('routeGroup'),list=$('walkDestinations')
  let last=-200,graph,clean=true
  $('allowJump').checked=false
@@ -38,11 +39,11 @@ export function travelPanel(g,s,wake,quick){
  function filter(){
   const term=find.value.toLowerCase().replace(/[\s·]/g,'')
   let shown=0
-  for(const [p,b] of options){
+  for(const [p,{b,pad,row}] of options){
    const visible=term?(code(p)+' '+p.id.toLowerCase()+' '+p.tip.toLowerCase()).includes(term):
     group.value==='-1'?shortList.includes(p.id):Number(group.value)===groups.length||p.group===Number(group.value)
-   b.hidden=!visible
-   b.style.order=group.value==='-1'&&!term?String(shortList.indexOf(p.id)):''
+   row.hidden=b.hidden=!visible
+   row.style.order=group.value==='-1'&&!term?String(shortList.indexOf(p.id)):''
    if(visible)shown++
   }
   $('noStops').hidden=shown>0
@@ -57,19 +58,32 @@ export function travelPanel(g,s,wake,quick){
    b.append(document.createTextNode(p.name),document.createElement('span'))
    b.title=p.tip
    b.onclick=()=>{g.select(p.id);wake()}
-   list.append(b);options.set(p,b)
+   const row=document.createElement('div'),pad=document.createElement('button')
+   row.className='walkRow'
+   const site=jumpSite(graph,p.id)
+   pad.type='button';pad.dataset.pad=p.id
+   pad.textContent=site?.label||'气闸'
+   pad.setAttribute('aria-label',(site?.label||'经气闸')+' · '+p.name)
+   pad.onclick=()=>{
+    g.current()
+    const result=jumpTo(s,p.id,quick())
+    if(!result.block)markQuick()
+    arrived(result,p);wake()
+   }
+   row.append(b,pad);list.append(row);options.set(p,{b,pad,row})
   }
   filter()
  }
  find.addEventListener('input',filter)
  find.addEventListener('keydown',e=>{
   if(e.code==='Enter'&&!e.isComposing){
-   const choices=list.querySelectorAll('button:not([hidden]):not(:disabled)')
+   const choices=list.querySelectorAll('[data-destination]:not([hidden]):not(:disabled)')
    if(choices.length===1)choices[0].click()
   }
  })
  group.addEventListener('input',()=>{find.value='';filter()})
- $('allowJump').onchange=()=>{g.select();wake()}
+ $('allowJump').onchange=()=>{menu();wake()}
+ $('padsAll').onclick=()=>{find.value='';group.value=String(groups.length);filter();menu();wake()}
  $('routeGo').onclick=()=>{g.toggle();wake()}
  $('routeOff').onclick=()=>{g.select();wake()}
  $('walkReturn').onclick=()=>{g.select(g.previous);wake()}
@@ -77,13 +91,19 @@ export function travelPanel(g,s,wake,quick){
   if(graph!==g.current())populate()
   const t=g.target
   const mode=$('routeMode')
-  text(mode,quick()?'站点直达已开启':clean?'连续通行 · 直达关闭':'已用快捷入口')
+  const enabled=$('allowJump').checked,hold=enabled?jumpHold(s):''
+  list.classList.toggle('pads',enabled)
+  text(mode,!clean?'已用传送 · 本次不计连续验收':hold?'传送已锁定':enabled?'可选工作点传送':'连续通行 · 传送关闭')
+  text($('jumpNotice'),hold||(enabled?'点舱名沿线走，点右侧传送。梯前和门前需自行进入。':'选择舱名查看路线。K 沿线行走，WASD 随时接手。'))
   mode.classList.toggle('warn',quick()||!clean)
   text($('routeVisited'),'本次已到 '+g.visited.size+' 处')
-  for(const [p,b] of options){
+  for(const [p,{b,pad,row}] of options){
    const block=restriction(p.id,s)
+   const reject=enabled?padBlock(s,p.id,hold):''
+   pad.hidden=!enabled;pad.disabled=!enabled||!!reject
+   pad.title=reject||'传送至 '+p.name
    const visited=g.visited.has(p.id)
-   const label=block||(visited?'已到达 · ':'')+p.type
+   const label=block||(enabled&&!hold&&reject?reject:(visited?'已到达 · ':'')+p.type)
    text(b.firstElementChild,label)
    b.disabled=!!block;b.classList.toggle('visited',visited)
    if(b.getAttribute('aria-current')!==String(t===p))b.setAttribute('aria-current',String(t===p))
@@ -138,5 +158,6 @@ export function travelPanel(g,s,wake,quick){
  }
  $('travelKey').addEventListener('click',menu)
  populate()
- return {refresh,markQuick(){clean=false;g.visited.clear();g.select()}}
+ function markQuick(){clean=false;g.visited.clear();g.select()}
+ return {refresh,markQuick}
 }
