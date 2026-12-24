@@ -80,7 +80,7 @@ function wake(){awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
 const lift=liftState(),person=lift.s
-const portOps=portTransit(person,savedRise(),(fit,pos)=>homePort.sync(fit.fleet,pos))
+const portOps=portTransit(person,savedRise(),(fit,pos,unit)=>homePort.sync(fit.fleet,pos,unit))
 let portRooms
 function syncCabins(){
  if(!portRooms)portRooms=portCabins(scene,portOps)
@@ -176,6 +176,11 @@ function load(slots){
   if(id)fitModule(mount,i,catalog.get(id))
   mount.traverse(o=>o.layers.enable(18))
  }
+ portOps.modules(mounts.filter(m=>m.children.length).map(m=>{
+  m.updateWorldMatrix(true,true)
+  const bounds=new T.Box3().setFromObject(m,true)
+  return {name:m.name,box:[...bounds.getCenter(new T.Vector3()).toArray(),...bounds.getSize(new T.Vector3()).toArray()]}
+ }))
  notes[4]='全长 680 米　·　环径 210 米　·　K1 已装 '+slots.filter(Boolean).length+'/4　·　双舷 B　·　母港 C'
 }
 load(systems.slots)
@@ -264,7 +269,7 @@ const localX=()=>person.x-rail.hub+rail.shift
 const onDeck=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
 let circuit=null
 const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
-const lock=airlock(person,portOps.safeRadius,()=>hot()||!!monitor.duty()||boat.pilot()),air=lock.s
+const lock=airlock(person,portOps.safeRadius,()=>hot()||!!monitor.duty()||boat.pilot()||!!portOps.sim.queue.length),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
 for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20])m.layers.enable(layer)
@@ -310,6 +315,7 @@ function platformNotice(slots){
  return !changes||confirm('DK-04 为任务选装平台，腹挂后会遮挡母港中孔。保留 B1 浓液回运线。确认本次装配？')
 }
 function applySlots(slots){
+ if(portOps.sim.queue.length){say('母港调度中 · 请待泊位停稳后配装');return false}
  if(!eng.install(slots,lock.outside()?{x:0,y:0,z:0}:person))return false
  load(systems.slots);build(4);frame('mid')
  return true
@@ -859,10 +865,10 @@ function updatePort(){
  const admit=z>=INNER-3&&z<INNER-.5&&air.mode==='ready'
  const outbound=d*Math.sin(yaw)>0
  const vacuumHint=outbound?'外门已开 · 向前出舱，按 E 复压回舰':'按 E 关闭外门并复压，或继续舱外活动'
- const entryHint=hot()?'主机热态 · 禁止泄压，请沿内门返回':monitor.duty()||boat.pilot()?'信使号作业中 · 暂停出舱':outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
+ const entryHint=portOps.sim.queue.length?'母港调度中 · 等待泊位停稳':hot()?'主机热态 · 禁止泄压，请沿内门返回':monitor.duty()||boat.pilot()?'信使号作业中 · 暂停出舱':outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
  const canCycle=!out&&!air.auto&&inLock&&['entry','vacuum'].includes(air.mode)
  $('cycle').hidden=!near||out||!(admit||canCycle)
- $('cycle').disabled=canCycle&&air.mode==='entry'&&(hot()||!!monitor.duty()||boat.pilot())
+ $('cycle').disabled=canCycle&&air.mode==='entry'&&(hot()||!!monitor.duty()||boat.pilot()||!!portOps.sim.queue.length)
  $('cycle').textContent=admit?'开启内门 E':air.mode==='entry'?'泄压出舱 E':'复压回舰 E'
  for(const id of ['look','home','up','down'])$(id).hidden=!out
  $('tour').hidden=!out||(air.auto&&!air.tour)
@@ -1442,10 +1448,12 @@ function portEntry(){
 }
 const portStop=document.createElement('button')
 portStop.textContent='L03 母港';portStop.onclick=portEntry;$('stations').append(portStop)
+const harbourHold=()=>hot()?'请先停机并等待主机冷却':boat.pilot()||monitor.duty()?'信使号作业中':lock.exposed()?'气闸作业中':''
+portOps.setGuard(harbourHold)
 const portDesk=portConsole({
  ops:portOps,scene,camera,orbit,frame,wake,say,enter:portEntry,delivery:rail.delivery,
  paused:()=>(rail.delivery.demo?waterRoute.training:mission.live).state.bLine?.trip?.paused,
- hold:()=>hot()?'请先停机并等待主机冷却':boat.pilot()||monitor.duty()?'信使号作业中':lock.exposed()?'气闸作业中':'',
+ hold:harbourHold,
  refit:()=>portRooms?.sync()
 })
 const portPassenger=passengerPanel({ops:portOps,person,release,wake,look:y=>{yaw=y;pitch=0;wake()}})

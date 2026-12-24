@@ -38,7 +38,7 @@ function ride(end){
  assert.equal(port.carAt(car).open,1)
 }
 function clearQueue(){
- for(let t=0;port.sim.queue.length&&t<800;t++){
+ for(let t=0;port.sim.queue.length&&t<1400;t++){
   port.advance(.037)
   for(let i=0;i<3;i++){
    const {drop,sleeve,lock}=port.stroke(i)
@@ -94,10 +94,16 @@ for(const rise of riseOptions){
   assert.equal(port.dispatch([0]),false)
   move(16,0);assert.ok(p.x>329)
   move(-16,0);ride('lower')
+  assert.equal(port.dispatch([0]),false,'接驳舱内禁止释放 01')
+  move(6,0)
   assert.ok(port.dispatch([0]))
+  move(-6,0)
   assert.equal(port.ride('ship0'),false);clearQueue()
   assert.equal(port.ride('ship0'),false)
-  assert.ok(port.dispatch([0]));clearQueue()
+  assert.equal(port.dispatch([0]),false,'接驳舱内禁止回接 01')
+  move(6,0)
+  assert.ok(port.dispatch([0]))
+  move(-6,0);clearQueue()
   ride('hall')
  }
  ride('lower');ride('starboard');ride('hall')

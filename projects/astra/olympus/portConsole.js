@@ -2,7 +2,6 @@ import * as T from 'three'
 import {riseOptions} from './harbour.js'
 import {titles,berthNames,transfers,memoryKey} from './portTransit.js'
 import {limit} from './crossLine.js'
-import {sequence} from './fleet.js'
 const $=id=>document.getElementById(id),pc=id=>$('pc'+id)
 const update=(el,text)=>{if(el.textContent!==text)el.textContent=text}
 const selected=(el,on)=>el.setAttribute('aria-pressed',String(on))
@@ -45,7 +44,7 @@ function pathways(scene,ops){
    })
    last=fit
   }
-  legs.forEach((m,i)=>{m.scale.y=1.8+9.7*sequence(ops.sim.pos[i]).sleeve})
+  legs.forEach((m,i)=>{m.scale.y=1.8+9.7*ops.stroke(i).sleeve})
  }
 }
 

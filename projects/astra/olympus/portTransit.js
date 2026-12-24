@@ -2,6 +2,8 @@ import * as T from 'three'
 import {arcProfile,defaults,drill,ease,layoutOf,neck,riseOptions,shaftPath,shoulder} from './harbour.js'
 import {loopAxis} from './harbourModel.js'
 import {sequence} from './fleet.js'
+import {centralBerth,phases} from './berthControl.js'
+import {travel01} from './berthSpec.js'
 
 // Stable socket names, never derived from translated UI labels or from camera position.
 export const memoryKey='olympus.harbour.c.v1'
@@ -59,34 +61,69 @@ export function fittings(rise=defaults().rise){
 const shutter=.68
 export function portTransit(person,rise,changed=()=>{}){
  const s={fit:fittings(rise),stop:'axis',trip:null,checks:[false,false],heading:null}
- const sim=drill()
- const sync=()=>changed(s.fit,sim.pos)
+ const side=drill(),central=centralBerth(s.fit),unit=central.s
+ let guard=()=>''
+ const sim={queue:side.queue,pos:side.pos,state:()=>side.queue[0]===0?'01 · '+status(0):side.state()}
+ const sync=()=>changed(s.fit,sim.pos,unit)
+ const setGuard=check=>{guard=check}
+ function modules(list){
+  if(sim.queue.length)return false
+  central.setup(s.fit,list)
+  return true
+ }
  const near=()=>person.y===0&&Math.abs(person.x-neck.shaft[0])<1.73&&person.z>=-6.06&&person.z<=1.2
  const inside=()=>!!s.trip||s.stop!=='axis'||near()&&person.z< -1.2
  const active=()=>!!s.trip||sim.queue.length>0
  const visiting=()=>s.stop.startsWith('ship')?+s.stop.at(-1):-1
- const berthed=i=>!sim.queue.includes(i)&&sim.pos[i]===0
- const available=()=>!active()&&!inside()&&sim.pos.every(v=>!v)
+ const berthed=i=>!sim.queue.includes(i)&&(i===0?central.docked():sim.pos[i]===0)
+ const available=()=>!active()&&!inside()&&sim.pos.every(v=>!v)&&central.docked()&&!guard()
  function refit(value){
   if(!riseOptions.includes(value)||!available())return false
   if(value===s.fit.rise)return true
-  s.fit=fittings(value)
+  s.fit=fittings(value);central.setup(s.fit)
   s.checks.fill(false);sync()
   return true
  }
- function blocking(i){
-  if(sim.queue.length)return '正在执行泊位操作'
+ function occupied(i){
   if(visiting()===i||s.trip?.end==='ship'+i||s.trip?.start==='ship'+i)return '登舰梯或接收舱有人'
   if(i&&s.stop===transfers[i]&&Math.abs(person.z)>59.45)return '请退出登舰梯，回到通廊'
   return ''
  }
+ function blocking(i){
+  if(sim.queue.length)return '正在执行泊位操作'
+  if(i===0&&aboard()==='lower')return '请先走出接驳舱，到 01 安全台'
+  return guard()||occupied(i)||(i===0?central.reason():'')
+ }
+ function startHead(){
+  if(sim.queue[0]!==0)return
+  if(!central.start())sim.queue.length=0
+ }
  function dispatch(indices){
   if(!indices.length||indices.some(i=>!Number.isInteger(i)||i<0||i>2||blocking(i)))return false
-  sim.start([...new Set(indices)])
-  return true
+  side.start([...new Set(indices)])
+  startHead();sync()
+  return sim.queue.length>0
+ }
+ function configure(force,trim,fault){
+  return !sim.queue.length&&central.configure(force,trim,fault)
+ }
+ function command(id){
+  if(sim.queue[0]!==0)return false
+  const block=guard()||occupied(0)
+  if(id==='pause')return central.pause()
+  if(id==='resume')return central.resume(block)
+  if(id==='clear')return central.clear(block)
+  if(id==='abort'&&central.abort(block)){
+   sim.queue.splice(1)
+   return true
+  }
+  return false
  }
  function status(i){
-  if(sim.queue[0]===i)return sim.state().split(' · ')[1]
+  if(sim.queue[0]===i){
+   if(i===0)return unit.alarm?'联锁停机':unit.held?'已暂停':phases[unit.phase]
+   return side.state().split(' · ')[1]
+  }
   if(sim.queue.includes(i))return '等待调度'
   return sim.pos[i]?'已脱离':'已锁定'
  }
@@ -125,7 +162,22 @@ export function portTransit(person,rise,changed=()=>{}){
   return true
  }
  function advance(dt){
-  if(sim.queue.length){sim.step(dt);sync()}
+  if(!Number.isFinite(dt)||dt<=0)return
+  if(sim.queue.length){
+   if(sim.queue[0]===0){
+    central.advance(dt,guard()||occupied(0))
+    // Legacy normalized position for the queue. Actual poses come from
+    // independent encoders. Only completion can release the next ship.
+    sim.pos[0]=unit.rail ? .4+.6*unit.rail : .22*(1-unit.sleeve)+.18*(1-Math.min(unit.fore,unit.aft))
+    if(!central.active()){
+     sim.pos[0]=Number(central.away())
+     sim.queue.shift()
+    }
+   }else{
+    side.step(dt);startHead()
+   }
+   sync()
+  }
   const t=s.trip
   if(!t)return
   t.elapsed=Math.min(t.duration,t.elapsed+dt)
@@ -181,17 +233,20 @@ export function portTransit(person,rise,changed=()=>{}){
   if(index<0)return false
   s.checks[index]=true;return true
  }
- function stroke(i){return sequence(sim.pos[i])}
+ function stroke(i){
+  if(i!==0)return sequence(sim.pos[i])
+  return {drop:central.drop(),sleeve:unit.sleeve,lock:Math.min(unit.fore,unit.aft),fore:unit.fore,aft:unit.aft}
+ }
  // Reserve each ship's entire motion until its lock operation has finished.
  // This radius is used only by free flight, not by D01's protected launch leg.
  function safeRadius(){
   let r=0
   for(const {i,box:[,y,z,,h,w]} of s.fit.fleet){
-   const drop=sim.queue.includes(i)?46:stroke(i).drop
+   const drop=sim.queue.includes(i)?travel01:stroke(i).drop
    r=Math.max(r,Math.hypot(-y+drop+h/2,Math.abs(z)+w/2))
   }
   return Math.ceil(r+3)
  }
  sync()
- return {s,sim,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,servicePoint,status,stroke,safeRadius}
+ return {s,sim,central,configure,command,setGuard,modules,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,servicePoint,status,stroke,safeRadius}
 }

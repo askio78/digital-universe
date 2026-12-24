@@ -57,11 +57,13 @@ for(const rise of [...riseOptions,24]){
   assert.ok(hull.layers.isEnabled(18))
   const at=volume(hull)
   assert.ok(operations.dispatch([f.i]))
-  for(let j=0;j<52;j++)operations.advance(.1)
+  for(let j=0;j<310&&operations.sim.queue.length;j++)operations.advance(.1)
+  assert.equal(operations.sim.queue.length,0)
   const shift=volume(hull).min.sub(at.min)
   assert.ok(shift.distanceTo(new T.Vector3(0,-46,0))<1e-5)
   assert.ok(operations.dispatch([f.i]))
-  for(let j=0;j<52;j++)operations.advance(.1)
+  for(let j=0;j<310&&operations.sim.queue.length;j++)operations.advance(.1)
+  assert.equal(operations.sim.queue.length,0)
   assert.deepEqual(volume(hull),at)
  }
 }

@@ -80,8 +80,10 @@ export function restriction(id,{systems,boat,portOps,hot,monitor}){
  const k=['KA1','KA2','KB1','KB2'].indexOf(id)
  if(k>=0&&!systems.slots[k])return '锁座空置 · 舱门封闭'
  if(id==='P3'&&hot())return '须先在动力间停机并冷却'
+ if(id==='ship0'&&portOps.central&&!portOps.berthed(0))return '01 '+portOps.status(0)+' · 请等待双锁和气密复检'
  if(/^ship[012]$/.test(id)&&!portOps.berthed(Number(id.at(-1))))return '离泊或调度中 · 请等待回接'
  if(['EX-01','gangway','equipment'].includes(id)&&(!boat.desk.s.parked||!boat.s.locked||monitor.inFlight()))return '信使号作业中 · 请等待停稳复压'
+ if(id.endsWith('-out')&&portOps?.sim?.queue.length)return '母港调度中 · 暂停出舱'
  if(id.endsWith('-out')&&(hot()||monitor.duty()||boat.pilot()))return '出舱联锁 · 请等候主机冷却或航次结束'
  return ''
 }
