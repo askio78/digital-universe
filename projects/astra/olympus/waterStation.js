@@ -120,7 +120,7 @@ function buildCollector(root,i){
   ports[0](p?.extend||0,destinations[i].code+'  /  '+q[0]+' kg · '+q[1]+' 枚')
   const totals=book?.counts
   const signed=totals&&(totals[2*i]||totals[2*i+1])
-  const stored=totals?.[2*i]-(i===2?(state?.receipts||[]).reduce((s,n)=>s+n,0):0)
+  const stored=totals?.[2*i]-(i===2?(state?.accepted??(state?.receipts||[]).reduce((s,n)=>s+n,0)):0)
   ports[1](p?.receive||0,dispatch?'B1 / '+(dispatch.t<3?'出柜':dispatch.t<40?'途中':'返空'):p?.receive?'核对封签':signed?'柜内 '+stored+' kg · '+totals[2*i+1]+' 枚':'W06  /  隔离柜',dispatch)
   parcel.visible=!!p?.visible
   if(!p)return

@@ -1,8 +1,9 @@
-// The old V1 JSON is also consumed by frozen Pages builds. Keep the exact schema.
+// Once a real side transfer starts, fork V2 atomically, preserving V1 for archived builds.
 // Recheck the last accepted bytes UNDER the origin lock, not when opening a panel.
 export const stockKey='olympus.water.v1'
+export const intakeKey='olympus.water.v2'
 export function journal(read,notice,storage=()=>globalThis.localStorage,locks=globalThis.navigator?.locks){
- let expected=null,pending=null,writing=false,reason=''
+ let expected=null,pending=null,writing=false,reason='',key=stockKey,promote=false
  function fail(message){
   pending=null
   if(!reason){reason=message;notice(message)}
@@ -11,19 +12,23 @@ export function journal(read,notice,storage=()=>globalThis.localStorage,locks=gl
  const conflict='另一页面已更新库存。本页停止写入，请先导出本页进度，再刷新。'
  const offline='本地存储不可用。本页进度仍可导出。'
  try{
-  expected=storage().getItem(stockKey)
+  expected=storage().getItem(intakeKey)
+  if(expected!==null)key=intakeKey
+  else expected=storage().getItem(stockKey)
   if(expected!==null)read(expected)
  }catch{reason='存储不可用或原存档异常。已保护原档，本页进度请单独导出。'}
  function check(){
   if(reason)return false
-  try{return storage().getItem(stockKey)===expected||fail(conflict)}
+  try{return storage().getItem(key)===expected&&(key===intakeKey||storage().getItem(intakeKey)===null)||fail(conflict)}
   catch{return fail(offline)}
  }
  function commit(){
   if(pending===null||!check())return
   const next=pending;pending=null
   try{
-   storage().setItem(stockKey,next)
+   const target=promote?intakeKey:key
+   storage().setItem(target,next)
+   key=target
    expected=next
    check()
   }catch{fail(offline)}
@@ -38,10 +43,11 @@ export function journal(read,notice,storage=()=>globalThis.localStorage,locks=gl
     .catch(()=>fail(offline)).finally(()=>{writing=false;flush()})
   }catch{writing=false;fail(offline)}
  }
- function write(next){
+ function write(next,extended=false){
   if(!check())return false
+  promote=promote||extended
   pending=next;flush()
   return !reason
  }
- return {check,write,conflict:()=>reason===conflict,available:()=>!reason,message:()=>reason,busy:()=>pending!==null}
+ return {check,write,extended:()=>key===intakeKey||promote,conflict:()=>reason===conflict,available:()=>!reason,message:()=>reason,busy:()=>pending!==null}
 }

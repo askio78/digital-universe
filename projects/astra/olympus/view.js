@@ -1391,7 +1391,7 @@ function walk(dt){
   $('readout').textContent=person.x<306&&person.z>19.5?'巡检梯':boat.wing.down?person.z<14.15?'C01 来料交接':'Q01 检疫 · A / B 加工 · C 隔离':'上层联络廊'
   $('info').textContent=boat.wing.down?'B1 观察窗在巡检廊西侧下层 · 沿橙线下楼':'沿橙线至尽头，左转下楼到巡检廊'
   if(boat.wing.depth>drop){
-   $('readout').textContent=boat.wing.depth<8.59?'B1 接收间巡检梯':'B1 密封观察窗　/　已收 '+rail.delivery.receipts.length+' 箱'
+   $('readout').textContent=boat.wing.depth<8.59?'B1 接收间巡检梯':'B1 密封观察窗　/　已收 '+rail.delivery.receipts.filter(Boolean).length+' 箱'
    $('info').textContent='隔窗观察 LC-01 · 用水与配送 → 跨舱回运'
   }
  }else if(inDock()&&!car.lower&&person.z>14&&person.z<22){

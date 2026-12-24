@@ -8,7 +8,7 @@ import {recoveryFlight} from './voyage.js'
 import {deposit,initial,operations,process,encode,decode,expedition} from './water.js'
 import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
-import {journal,stockKey} from './inventoryJournal.js'
+import {journal,stockKey,intakeKey} from './inventoryJournal.js'
 const $=id=>document.getElementById(id)
 export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outboundBlock=()=>'',grid){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
@@ -23,13 +23,13 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   if(log.busy()){e.preventDefault();e.returnValue=true}
  })
  globalThis.addEventListener?.('storage',e=>{
-  if(e.key===null||e.key===stockKey){
+  if(e.key===null||e.key===stockKey||e.key===intakeKey){
    log.check()
    if(panel.open)render()
   }
  })
  function write(){
-  const ok=log.write(encode(s))
+  const ok=log.write(encode(s),!!s.bLine?.had)
   if(panel.open)render()
   return ok
  }
@@ -128,7 +128,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   const returns=recoveryBook(live.rows(),s)
   $('returnBook').textContent='工蚁已收　浓液 '+returns.liquid+' kg · 滤芯 '+returns.filters+' 枚 · 空罐 '+returns.tanks+' 只（已复用 '+returns.reused+' 只）'
   const line=manifest(s)
-  $('returnBook').textContent+='　/　其中 M02 柜 '+line.free+' kg · B1 在途 '+line.transit+' kg · LC-01 签收 '+line.received+' kg'
+  $('returnBook').textContent+='　/　其中 M02 柜 '+line.free+' kg · B1 在途 '+line.transit+' kg · LC-01 在座 '+line.received+' kg · X02 在轨 '+line.moving+' kg · 已暂存 '+line.held+' kg'
   $('loopBook').textContent='舱内净水 '+sum('clean')+' · 待处理 '+sum('grey')+' · 基质留存 '+sum('held')+' · 舱内待运浓液 '+(sum('residue')-returns.liquid)+' kg　/　累计再生 '+sum('reclaimed')+' kg'
   $('accounts').replaceChildren()
   for(const [id,code,label,cap] of details){
@@ -144,9 +144,9 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   }
   $('balance').textContent='累计采集 '+s.total+' kg　 /　现存 '+(s.total-s.loss)+' kg　 /　累计损耗 '+s.loss+' kg'
   $('logbook').textContent=message||(!s.total?'前往上置机库，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
-  $('persist').textContent=log.message()||'库存自动保存于本浏览器'
+  $('persist').textContent=log.message()||(log.extended()?'当前使用 V2 库存 · 旧版 V1 独立保留，切勿叠加':'库存自动保存于本浏览器')
   $('supplyVisitJ').disabled=reserved||!berthed()
-  $('restoreWater').disabled=reserved||!berthed()||live.processing
+  $('restoreWater').disabled=reserved||!berthed()||live.processing||!!s.bLine?.had?.job
   if(batch)$('logbook').textContent=batchText()
   else if(stale)$('logbook').textContent='库存冲突 · 已锁定本页实采写入'
   else if(reserved)$('logbook').textContent=live.returning?'工蚁回运中 · 每趟签收后更新库存':live.demo?'配送演练中 · 在配送面板返回实采后可操作':live.busy||s.order?'实采配送中 · 接收端核量后结算':'实采联运中 · 库存只读，货架锁定后结算'
@@ -206,7 +206,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   try{
    if(file.size>32768)throw Error()
    const next=decode(await file.text())
-   if(batch||!berthed()||!panel.open||live.processing||live.returning||live.busy||live.demo||s.order)return
+   if(batch||s.bLine?.had?.job||!berthed()||!panel.open||live.processing||live.returning||live.busy||live.demo||s.order)return
    try{unchanged()}catch(e){render(e.message);return}
    if(!confirm('用所选存档替换现有库存？当前累计采集 '+s.total+' kg，存档为 '+next.total+' kg。'))return
    try{unchanged()}catch(e){render(e.message);return}

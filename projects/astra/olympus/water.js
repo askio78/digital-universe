@@ -16,7 +16,7 @@ export function deposit(s,row){
 }
 export function decode(raw){
  const f=JSON.parse(raw)
- if(f?.schema!=='olympus/water/1')throw Error()
+ if(f?.schema!==(f?.bLine?.had!==undefined?'olympus/water/2':'olympus/water/1'))throw Error('不支持的库存格式')
  const s=initial()
  for(const k of Object.keys(s)){
   const n=f[k]
@@ -53,7 +53,7 @@ export function decode(raw){
  return s
 }
 // Preserve a canonical order even if an order and a local cycle finish concurrently.
-export const encode=({loops,order,recovered,r02,...s})=>JSON.stringify({...s,r02:r02?.map(({bin,...r})=>r),loops,recovered,order,schema:'olympus/water/1'})
+export const encode=({loops,order,recovered,r02,...s})=>JSON.stringify({...s,r02:r02?.map(({bin,...r})=>r),loops,recovered,order,schema:s.bLine?.had?'olympus/water/2':'olympus/water/1'})
 export function operations(s,slots,berthed){
  const tank=slots.includes('TK-01'),rack=slots.includes('FR-02')
  return {

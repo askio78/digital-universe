@@ -43,7 +43,7 @@ export function serviceReport(w){
 // has no renderer, visibility, room, UI panel or scene-graph dependencies.
 // Passenger movement remains in the normal collision controllers.
 export function shipWatch(devices){
- const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,pressure,backup,position,grid=prometheus()}=devices
+ const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,pressure,backup,intake,position,grid=prometheus()}=devices
  const has=grid.powered
  const person=lift.s,warehouse=warehouseWatch(rail)
  let seconds=0
@@ -65,6 +65,7 @@ export function shipWatch(devices){
   if(portOps.active())portOps.advance(dt,transit,grid.held('port'))
   mission?.utility?.(has('water')?dt:0)
   waterRoute.tick(dt,grid)
+  intake?.advance(dt)
   if(!transit)return
   lock.cycle(dt)
   if(backup?.moving())backup.tick(dt)

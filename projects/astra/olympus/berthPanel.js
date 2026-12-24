@@ -98,7 +98,7 @@ export function berthPanel({ops,delivery,paused,wake,close}){
   el('Clear').hidden=!s.alarm
   el('Abort').hidden=!run||!out||!s.held||!!s.alarm
   const {line,demo,receipts}=delivery
-  set('Line','B1 '+(demo?'演练':'实采')+' · '+(line?(delivery.lineHold?'失电':paused()?'暂停':line.phase):'待命')+' '+receipts.length+'/'+limit)
+  set('Line','B1 '+(demo?'演练':'实采')+' · '+(line?(delivery.lineHold?'失电':paused()?'暂停':line.phase):'待命')+' '+receipts.filter(Boolean).length+'/'+limit)
   el('Line').classList.toggle('running',!!line)
   set('Total','上抬 '+ops.s.fit.rise+' m')
   for(const node of controls)node.disabled=!!ops.sim.queue.length

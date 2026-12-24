@@ -66,7 +66,7 @@ export function orders(live,rail,monitor,wake){
   $('orderNow').disabled=live.returning||!!job||!limit||!!monitor.active()
   $('orderNow').textContent=live.returning?'工蚁回运中':job?'配送中':monitor.active()?'入库作业中':!limit?state.books[i].free===0?(state.books[i].grey?'已预留回注空间':'接收罐已满'):'请先采集入库':state.demo?'开始演练':'确认申领'
   for(const el of [select,amount,dest,$('waterPractice')])el.disabled=!!job||!!monitor.active()
-  if(live.returning||live.processing)$('waterPractice').disabled=true
+  if(live.returning||live.processing||source.state.bLine?.had?.job)$('waterPractice').disabled=true
   $('tracePicker').disabled=live.returning||!rail.atRack||rail.liveStock!==source
   $('tracePicker').textContent=state.follow?'返回人物':'跟随 W05'
   $('orderSpeed').disabled=!job
@@ -78,7 +78,15 @@ export function orders(live,rail,monitor,wake){
   $('ordersKey').textContent=live.lineBusy?'跨舱回运':live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
  }
  function use(demo,seed=false){
-  if(job||live.returning||live.processing||monitor.active())return
+  if(job||live.returning||live.processing||monitor.active()||source.state.bLine?.had?.job)return false
+  if(seed==='hades'&&(!demo||training.state.bLine?.had?.job))return false
+  if(seed==='hades'){
+   // Isolated instructor fixture. Three shipments, ten completed M02
+   // filtration cycles and four already-signed parcels. Never seed live stock.
+   demoRows.forEach(r=>{r.sent=[0,0,15]})
+   training.state={recovered:[0,0,0,0,20,0],loops:[0,0,20],bLine:{loads:[4,4,4,4]}}
+   seed=false
+  }
   if(seed)demoRows.forEach((r,i)=>{r.sent=[0,0,0];r.sent[i]=10})
   if(seed==='cross')training.state.recovered=[0,0,0,0,4,0]
   if(seed==='returns'||seed==='cross'){
@@ -89,7 +97,7 @@ export function orders(live,rail,monitor,wake){
   returns.reset();loop.reset()
   source=demo?training:live;state.demo=live.demo=demo;notice=error='';state.follow=false
   rail.liveStock=source;rail.refreshStock=true
-  amount.max=15;amount.value=5;stock();show();wake()
+  amount.max=15;amount.value=5;stock();show();wake();return true
  }
  function start(order){
   const {id,to,kg}=order
@@ -169,5 +177,5 @@ export function orders(live,rail,monitor,wake){
   if(!$('orders').hidden)loop.render()
  }
  stock();show()
- return {state,use,tick,loads,openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning},training}
+ return {state,use,tick,loads,sendCross:cross.send,syncIntake(){cross.load();display='';show()},openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning||!!source.state.bLine?.had?.job},training}
 }

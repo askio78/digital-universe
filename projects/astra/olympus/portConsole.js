@@ -198,7 +198,7 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
   }else update(pc('State'),busy?sim.state():shot===2?'双侧承力架　/　检修层 −16.65 m':'锁定 '+ready+' / 3　·　弧底上抬 '+fit.rise+' m')
   const {line,receipts,demo}=delivery
   const phase=line?(paused()?'暂停 · ':'')+line.phase:'待命'
-  update(pc('B1'),'B1 '+(demo?'演练':'实采')+'　'+phase+'　'+receipts.length+' / '+limit+' 箱')
+  update(pc('B1'),'B1 '+(demo?'演练':'实采')+'　'+phase+'　'+receipts.filter(Boolean).length+' / '+limit+' 箱')
   pc('B1').classList.toggle('running',!!line)
   update(pc('Enter'),ops.inside()?'返回接驳区　→':'从主轴登舰　→')
   const j=busy?sim.queue[0]:chosen

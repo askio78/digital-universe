@@ -1,3 +1,4 @@
+import {tally,receipt,restoreIntake,dockBusy,freeSeat,posted} from './hadesLedger.js'
 import {route,distance} from './returnRoutes.js'
 
 export const limit=4,seal=40,end=64
@@ -10,7 +11,9 @@ export function manifest(s){
  const {loads=[],trip=null}=s.bLine||{}
  const received=loads.reduce((sum,n)=>sum+n,0)
  const transit=trip&&trip.t<seal?trip.kg:0
- return {loads,trip,received,transit,free:(s.recovered?.[4]||0)-received-transit}
+ const q=tally(s.bLine),accepted=received+q.held+q.moving
+ const seat=trip&&trip.t>=seal?posted(s.bLine).at(-1).seat:freeSeat(s.bLine)
+ return {loads,trip,received,transit,accepted,seat,...q,free:(s.recovered?.[4]||0)-accepted-transit}
 }
 export function restoreLine(s,line){
  const valid=q=>Number.isInteger(q)&&q>=1&&q<=4
@@ -22,13 +25,15 @@ export function restoreLine(s,line){
    (t<seal?next.loads.length===limit:next.loads.at(-1)!==kg))throw Error('跨舱任务无效')
   next.trip={t,kg,paused}
  }
+ if(line.had!==undefined)next.had=restoreIntake(next,line.had)
  if(manifest({...s,bLine:next}).free<0)throw Error('跨舱签收超出 M02 入柜量')
  return next
 }
 export function launch(s){
  const {trip,free,loads}=manifest(s)
+ if(dockBusy(s.bLine))throw Error('侧取机构工作中 · 请等密封门复位')
  if(trip||s.order||free<1||loads.length>=limit)throw Error('请检查库存与接收座')
- return {loads,trip:{t:0,kg:Math.min(4,free),paused:false}}
+ return {...s.bLine,loads,trip:{t:0,kg:Math.min(4,free),paused:false}}
 }
 // One atomic inventory snapshot at the handoff. Signed loads include
 // the last parcel during the empty trip, so reload cannot post it twice.
@@ -36,6 +41,7 @@ export function advance(line,t){
  const {trip,loads}=line
  if(!trip||trip.paused||t<=trip.t)return line
  const next={loads:trip.t<seal&&t>=seal?[...loads,trip.kg]:loads}
+ if(line.had)next.had=next.loads!==loads?receipt(line):line.had
  if(t<end)next.trip={...trip,t}
  return next
 }
