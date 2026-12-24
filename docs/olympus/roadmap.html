@@ -23,13 +23,18 @@ footer{padding:20px 0 35px;border-top:1px solid var(--line);font-size:14px;flex-
 details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;border:1px solid var(--line)}summary{color:var(--blue);cursor:pointer;font-weight:600}details table{margin-top:12px}details tr[hidden]{display:none!important}details a{font-size:15px!important}.tag{color:var(--mint);font-size:13px} .lead strong{color:var(--gold)}
 @media(max-width:760px){nav a{font-size:13px}.maplink span{display:none}.planlist td:first-child{display:flex;align-items:center;gap:11px;flex-wrap:wrap}.planlist td:first-child small,.planlist .status{margin:0}.filters input{width:100%}.filters select{flex:auto}.filters output{text-align:left}details{padding:11px}details td:first-child a{float:none}details td:first-child small{display:inline}.filters{gap:7px}}
 @media print{.maplink,details,.filters{display:none}.planlist{font-size:9.5pt}.planlist td{padding:8px}#schedule{break-before:page}}
+#crew{scroll-margin-top:12px}#crew .row{margin-top:16px}#crew .eyebrow{color:var(--mint);font-size:14px}#crew aside{margin:12px 0 16px}#crew table td:first-child small{display:block}
+@media(max-width:960px){nav{gap:12px}nav b{display:none}nav a{white-space:nowrap}}
+@media(max-width:760px){nav{gap:6px;justify-content:space-between}}
+@media(max-width:530px){nav{height:62px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0}nav a{line-height:30px}html{scroll-padding-top:72px}}
+@media print{#crew{break-before:page}#crew td,#crew th{padding:6px 8px}#crew table{font-size:9pt}#crew p,#crew aside{font-size:9.5pt;line-height:1.5}}
 </style>
-<header><nav aria-label="计划目录"><b>OLYMPUS / 01</b><a href="#now">当前阶段</a><a href="#built">已建工程</a><a href="#schedule">开发计划表</a><a href="#next">近期施工</a><a href="#future">远航计划</a><button onclick="window.print()">打印计划</button></nav></header>
+<header><nav aria-label="计划目录"><b>OLYMPUS / 01</b><a href="#now">当前阶段</a><a href="#built">已建工程</a><a href="#schedule">开发计划表</a><a href="#crew">船员与空间</a><a href="#next">近期施工</a><a href="#future">远航计划</a><button onclick="window.print()">打印计划</button></nav></header>
 <main>
-<div id="now" class="meta"><span class="kicker">深空潜航母舰　/　建造总览</span><small>V0.42.0　·　2026-12-24</small></div>
+<div id="now" class="meta"><span class="kicker">深空潜航母舰　/　建造总览</span><small>现役 V0.42.0　·　档案 1.77　·　2026-12-24</small></div>
 <h1>奥林匹斯号建造计划</h1>
 <p class="lead"><strong>最高原则是全舰一体化与无缝通行。</strong> 关闭快捷传送，同一名舰员可以出舰、换舷回舱，再沿走廊和接驳设施往返每个已开放功能区。人员离岗后，各系统仍按舰上时间与联锁运行。远航的目标是脱离母星补给，依靠沿途资源维持生活、修复设备并再次启航。</p>
-<div class="row" style="margin-top:20px"><a class="primary" href="../../assets/olympus/versions/v0.42.0/#pressure">分区损管 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/HR-08">去 HR-08 演练 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#stations">工作点与传送 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#prometheus">普罗米修斯 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/grid">步行去 PM-01 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/emergency">乘梯去 PM-E ↗</a><a href="../../assets/olympus/versions/v0.42.0/#berth01">01 泊位安全台 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#aboard">舰内导航 ↗</a><a href="#schedule">15 项开发计划 ↓</a><a href="#directory">查找通行路线 ↓</a><a download href="Olympus-V042-Plan.xlsx">下载计划与复测表 · XLSX</a><a href="https://github.com/askio78/digital-universe/blob/v0.42.0/docs/olympus/continuous-access.md">通行说明 ↗</a><a href="../../assets/olympus/Olympus-V042-Guide.pdf">撤离演练手册 ↗</a></div>
+<div class="row" style="margin-top:20px"><a class="primary" href="../../assets/olympus/versions/v0.42.0/#pressure">分区损管 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/HR-08">去 HR-08 演练 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#stations">工作点与传送 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#prometheus">普罗米修斯 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/grid">步行去 PM-01 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/emergency">乘梯去 PM-E ↗</a><a href="../../assets/olympus/versions/v0.42.0/#berth01">01 泊位安全台 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#aboard">舰内导航 ↗</a><a href="#schedule">15 项开发计划 ↓</a><a href="#directory">查找通行路线 ↓</a><a href="#crew">V0.48.0 船员入驻 ↓</a><a download href="Olympus-Plan-1.77.xlsx">下载计划与预留表 · XLSX</a><a href="https://github.com/askio78/digital-universe/blob/v0.42.0/docs/olympus/continuous-access.md">通行说明 ↗</a><a href="../../assets/olympus/Olympus-V042-Guide.pdf">撤离演练手册 ↗</a></div>
 <a class="maplink" href="../../assets/olympus/versions/v0.42.0/#crewRoutes"><img src="../../assets/olympus/pressure-routes.jpg" width="1440" height="900" alt="全舰三维规划，从舰桥经主轴、双环、上置机库到舰腹母港的人员通路"><span>旋转查看人员通路 ↗</span></a>
 <aside><strong>V0.42.0 可体验</strong>　10 个导航分组，102 个默认目的地，另有 2 个选装检修位。按 N 找目的地，按 K 沿路走，WASD 随时接手，气闸的泄压和复压需按 E 确认。危险设备在密封侧观察，子舰开放到接收舱。关闭或休眠网页期间不累计产量。</aside>
 <aside><strong>HR2 撤离演练</strong>　先沿线前往 HR-08，抵达后按 O，模拟局部失压及右舷主梯停用，确认后选择引导撤离。沿备用梯回到前集结站，在站前按 E 维修复压。导航里的传送默认关闭，故障期间锁定。</aside>
@@ -171,7 +176,7 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 </div>
 <div class="foot"><strong>一批水冰的去向</strong>　取回 20 kg，低温仓留存 4 kg，送去加工的 16 kg 产出 15 kg 净水和 1 kg 残料。各舱的再生水回到本舱，不能再算作一次入库。</div>
 </div>
-<div class="row"><a class="primary" href="../../assets/olympus/versions/v0.42.0/#hangars">双舷调度台 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#hangarFront">双库与母港 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#hangarCargo">双舷货运 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#portC">母港实景 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#portNeck">短颈与 B1 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/pc-axis">L03 登舰 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#portRoute">登舰路线 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#harbourDrive">机械臂演示 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#fleet">历史布局比选 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#fleetKeel">查看舰腹排列 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#hades">比较哈迪斯三案 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#poseidon">查看波塞冬全舰管网 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#shipPlan">查看全舰三维规划 ↗</a><a href="https://askio78.github.io/digital-universe/docs/olympus/naming.html?rev=176">全舰命名册 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#returnShop">体验工蚁回运</a><a href="../../assets/olympus/versions/v0.42.0/#insidePlan">查看已建舱室</a></div>
+<div class="row"><a class="primary" href="../../assets/olympus/versions/v0.42.0/#hangars">双舷调度台 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#hangarFront">双库与母港 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#hangarCargo">双舷货运 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#portC">母港实景 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#portNeck">短颈与 B1 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/pc-axis">L03 登舰 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#portRoute">登舰路线 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#harbourDrive">机械臂演示 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#fleet">历史布局比选 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#fleetKeel">查看舰腹排列 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#hades">比较哈迪斯三案 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#poseidon">查看波塞冬全舰管网 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#shipPlan">查看全舰三维规划 ↗</a><a href="https://askio78.github.io/digital-universe/docs/olympus/naming.html?rev=177">全舰命名册 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#returnShop">体验工蚁回运</a><a href="../../assets/olympus/versions/v0.42.0/#insidePlan">查看已建舱室</a></div>
 <section id="built">
 <h2><span>01</span>已建工程与能力边界</h2>
 <p>“实采”指结果写入浏览器内的正式游戏存档。演练使用独立数据。设备模型、可执行动作和长期运行能力分开记录。</p>
@@ -183,7 +188,7 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 <tr><td>母舰与动力<a href="../../assets/olympus/versions/v0.42.0/#aft">总装视图 ↗</a></td><td data-label="已建">680 米舰体、双重力环、轴向通道、舰桥和动力检修区已成形。P3 三联主机可点火、调推力、停机冷却并联锁。</td><td data-label="待完善">P3 已计入用电和余热，仍为静态试车。待核定推进剂、推力与航程。</td></tr>
 <tr><td>内外通行<a href="../../assets/olympus/versions/v0.42.0/#shipPlan">全舰布局 ↗</a></td><td data-label="已建">双舷气闸可出舰、绕行、跨舷返回。双环运转时可同步接驳，环廊可以绕行。</td><td data-label="待完善">继续校验新增舱段的门、气密、碰撞、接驳和检修净空。单区舱压已实装，跨区流场与旋转物理待完善。</td></tr>
 <tr><td>龙骨外扩<a href="../../assets/olympus/versions/v0.42.0/#crewWay">进入 G01 ↗</a></td><td data-label="已建">右舷 G01 三段共 156 米，三处连回主轴。M01 可派航，M02 可派巡检臂，O1 看起降，O2 看外甲板巡检。</td><td data-label="待完善">已完成二期主要空间。外甲板还缺损伤定位、领料、换件和复验。</td></tr>
-<tr><td>居住与生态<a href="../../assets/olympus/versions/v0.42.0/#irrigation">育苗试验 ↗</a></td><td data-label="已建">R01 已有 A01 八人单人舱样段、储物柜与休息区。R02 建有示范育苗区、八区总仓及巡检廊。</td><td data-label="待完善">320 人是编制试算。需复核仓储与生态占地、床位、食品、供氧、医疗及疏散。</td></tr>
+<tr><td>居住与生态<a href="../../assets/olympus/versions/v0.42.0/#irrigation">育苗试验 ↗</a></td><td data-label="已建">R01 已有 A01 八人单人舱样段、储物柜与休息区。R02 建有示范育苗区、八区总仓及巡检廊。</td><td data-label="待完善">V0.48.0 船员正式加入。A02、公共生活区和多人保障待建。320 人仅供远期容量试算。</td></tr>
 <tr><td>上置双舷机库 B<a href="../../assets/olympus/versions/v0.42.0/#hangars">调度台 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#dock">登艇 ↗</a></td><td data-label="已建">每舷 8 位和 1 个通高工位，主梯、备用梯、密封廊与货梯分开。唯一一艘六座信使号可实飞、改降或自动实采，保留三架无人机和六套个人装备。</td><td data-label="待完善">当前单艇顺序放行。救援、清洁与消防自检属于演练。多艇调度、真实损伤与检疫处置待设计。地表试降仍独立运行。</td></tr>
 <tr><td>采集与物流<a href="../../assets/olympus/versions/v0.42.0/#voyage">水冰联运 ↗</a></td><td data-label="已建">从采冰、无人机回收、卸货、检疫、加工到 K01 转运和后环入库已贯通。空箱可回送，空车可返程。</td><td data-label="待完善">矿料线与 C 线异常处理仍属演练。需接入实采、固体出库、载货托盘循环和残料清运。</td></tr>
 <tr><td>工蚁与巡检<a href="../../assets/olympus/versions/v0.42.0/#myr">工蚁工坊 ↗</a></td><td data-label="已建">通用上身、五种底盘、表情面屏、机械臂与换装台已可体验。W01 至 W06 分担接货、转运、巡检、取罐和回收。</td><td data-label="待完善">换装与部分底盘仍在试验。搬运由工序驱动，需逐步验证负载、碰撞、故障和多机避让。</td></tr>
@@ -197,26 +202,45 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 </tbody></table>
 </section>
 <section id="schedule"><h2><span>02</span>从舰内通行到独立远航</h2>
-<p>以下为建议版本顺序。每项先通过前置试验，再开始下一项。涉及新布局时先评审三维模型，未验收的版本号和范围可以调整。<a href="Olympus-V042-Plan.xlsx" download>下载可填写的开发计划表 ↗</a></p>
-<table class="planlist"><thead><tr><th>建议版本与任务</th><th>交付范围与前置条件</th><th>完成标志与待确认事项</th></tr></thead><tbody>
+<p>舰长已确认 <a href="#crew">V0.48.0 正式加入船员</a>。从 V0.43 起逐期核对工作和生活空间。其余排期按前置试验调整，新布局先评审三维模型。<a href="Olympus-Plan-1.77.xlsx" download>开发计划与船员预留表 ↗</a> · <a href="Olympus-V042-Plan.xlsx" download>V0.42.0 原始复测表 ↗</a></p>
+<table class="planlist"><thead><tr><th>版本与任务</th><th>交付范围与前置条件</th><th>完成标志与待确认事项</th></tr></thead><tbody>
 <tr><td><small>V0.39.0</small>全舰通行与离岗运行<br><span class="status">已验证</span></td><td data-label="交付">接通现役舱段、双舷出入、现场机务和全舰导航。各区共用舰上时间。<em>前置　V0.38.0</em></td><td data-label="验收">关闭直达，走完 95 处并返回。换装后再验 2 处。人员离开时追踪同一批 20 kg 水冰至签收。<em>现役范围已验证。子舰开放到接收舱。</em></td></tr>
 <tr><td><small>V0.40.0</small>母港 C · 中央 01<br><span class="status">已验证</span></td><td data-label="交付">中央远征探索舰接入可拆双锁、双闸、五节廊和 L03 安全台。核对两级试载、压力及双喷口预测。<em>前置　V0.39.0</em></td><td data-label="验收">三档冷移 46 m，关闸、清空、收廊和卸载后才释放。B1 在回接时唯一签收，复检后可登舰。<em>有效会话内的冷态模拟。保留原线和改装接口，02 与 03 暂维持原调度。</em></td></tr>
 <tr><td><small>V0.41.0</small>普罗米修斯 · 能源与散热<br><span class="status">已验证</span></td><td data-label="交付">两台主机组、两级储能、独立应急机及 A/B/E 散热。12 条支路按优先级调度，PM-01 与舰桥共用读数。<em>前置　V0.40.0</em></td><td data-label="验收">PM-E 与 PM-01 步行往返。主电失效后两舷可返舱，失电保进度，分级复电后 01 须手动复位。<em>游戏额定值。两个空位各 9 × 8 × 8 m，共用 3 MW 试载。P3 只做静态试车。</em></td></tr>
 <tr><td><small>V0.42.0</small>舱压、隔离与应急通道<br><span class="status">已验证</span></td><td data-label="交付">19 个人员气密区、20 组缓冲双闸、两座集结站与 L01-B 应急梯。工作点可独立启用传送。<em>前置　V0.41.0</em></td><td data-label="验收">关闭传送，逐区撤离。HR-08 模拟失压、主梯故障与主电失效，经备用梯到 DC-01。未受影响区域保持作业，复通须人工开闸。<em>单分区演练。保留 DC-X1、X2，主轴受阻走 G01。传送不能替代验收。</em></td></tr>
-<tr><td><small>V0.43</small>哈迪斯 X02 与 HAD-01<br><span class="status">待评审</span></td><td data-label="交付">在双舷 B、母港 C、LC-01、O2 和 K1 现状下重新比选。定址后先建密封接收、分流和检修位。<em>前置　V0.42.0</em></td><td data-label="验收">从主轴抵达清洁侧，隔窗查箱。危险来料密封转交，停机时原 B1 能安全等待。<em>A、C 已有干涉，B 仅初筛。定址须先确认三维方案。</em></td></tr>
-<tr><td><small>V0.44</small>波塞冬 · 固定试验管<br><span class="status">规划</span></td><td data-label="交付">复核 M02 → LC-01 约 67.2 m 试验段。只接可泵送浓液，同一批次在管路与现役 B1 间互斥。<em>前置　V0.43 接收端</em></td><td data-label="验收">在 M02 派送后走到 LC-01 核对一次签收。断电、堵塞和重试时追踪余液与库存守恒。<em>不动 B1 走向。未通过试压前继续用密封箱。</em></td></tr>
-<tr><td><small>V0.45</small>洁污分流与旋转接口<br><span class="status">规划</span></td><td data-label="交付">先接 M01 固定分管，再接 R02 上的 E02 旋转接头。补上 W05 洁净罐回送、托盘和残料出口。<em>前置　V0.44</em></td><td data-label="验收">重力环保持转动，乘接驳舱往返。断流后隔离，罐体编号、清洗、复用和余料有账可查。<em>滤芯按件、液体按量。净水端不得接收污染物。</em></td></tr>
-<tr><td><small>V0.46</small>得墨忒耳 · 矿石与残料<br><span class="status">规划</span></td><td data-label="交付">复用 EX-01、C01、Q01、K01、R02 和工蚁。打开矿石实采及固体出库，分解废滤芯。<em>前置　V0.43–45</em></td><td data-label="验收">离开卸料窗后核对一批矿石的精矿、尾料和损耗。满仓拒收，恢复后只入账一次。<em>保持演练与实采隔离，先验单批再并行。</em></td></tr>
-<tr><td><small>V0.47</small>赫菲斯托斯与雅典娜<br><span class="status">规划</span></td><td data-label="交付">在 M02 与 O2 复用巡检和检修机制，接入可追溯故障、领料、制造、装配及旧件回收。<em>前置　V0.41、46</em></td><td data-label="验收">从住舱接警，经主轴到工坊领件，修复一块装甲板。离开后制造继续，工单可追溯。<em>先做一个故障和一种备件。诊断需有传感器依据。</em></td></tr>
-<tr><td><small>V0.48</small>盖亚与舰员日常<br><span class="status">规划</span></td><td data-label="交付">以 A01 八间样舱、R02 育苗和现有用水为起点，接入空气、饮水、餐食、卫生、休息和废物。<em>前置　V0.41–45</em></td><td data-label="验收">按一班舰员记录逐日投入、回收、净损耗与缺口。离开生态环后生长和消耗继续。<em>先做小编制试住。320 人是研究假设。</em></td></tr>
-<tr><td><small>V0.49</small>阿斯克勒庇俄斯与轮值<br><span class="status">规划</span></td><td data-label="交付">先评审医务和隔离舱，接通担架通道、急救、健康、医材、轮班及撤离路线。<em>前置　V0.42、48</em></td><td data-label="验收">从机库护送伤员到医务区再回住舱。换班后治疗和保障持续，医材短缺有可执行处置。<em>有通道、资源和应急冗余后再扩编。</em></td></tr>
+<tr><td><small>V0.43</small>哈迪斯 X02 与 HAD-01<br><span class="status">待评审</span></td><td data-label="交付">在双舷 B、母港 C、LC-01、O2 和 K1 现状下重新比选。定址后先建密封接收、分流和检修位。<em>前置　V0.42.0</em></td><td data-label="验收">从主轴抵达清洁侧，隔窗查箱。危险来料密封转交，停机时原 B1 能安全等待。<em>A、C 已有干涉，B 仅初筛。定址须先确认三维方案。预留清洁侧交班位。</em></td></tr>
+<tr><td><small>V0.44</small>波塞冬 · 固定试验管<br><span class="status">规划</span></td><td data-label="交付">复核 M02 → LC-01 约 67.2 m 试验段。只接可泵送浓液，同一批次在管路与现役 B1 间互斥。<em>前置　V0.43 接收端</em></td><td data-label="验收">在 M02 派送后走到 LC-01 核对一次签收。断电、堵塞和重试时追踪余液与库存守恒。<em>不动 B1 走向。未通过试压前继续用密封箱。预留阀组检修面。</em></td></tr>
+<tr><td><small>V0.45</small>洁污分流与旋转接口<br><span class="status">规划</span></td><td data-label="交付">先接 M01 固定分管，再接 R02 上的 E02 旋转接头。补上 W05 洁净罐回送、托盘和残料出口。<em>前置　V0.44</em></td><td data-label="验收">重力环保持转动，乘接驳舱往返。断流后隔离，罐体编号、清洗、复用和余料有账可查。<em>滤芯按件、液体按量。净水端不得接收污染物。预留生活给排水接口。</em></td></tr>
+<tr><td><small>V0.46</small>得墨忒耳 · 矿石与残料<br><span class="status">规划</span></td><td data-label="交付">复用 EX-01、C01、Q01、K01、R02 和工蚁。打开矿石实采及固体出库，分解废滤芯。<em>前置　V0.43–45</em></td><td data-label="验收">离开卸料窗后核对一批矿石的精矿、尾料和损耗。满仓拒收，恢复后只入账一次。<em>保持演练与实采隔离，先验单批再并行。分开餐食补给与废物回收。</em></td></tr>
+<tr><td><small>V0.47</small>赫菲斯托斯与雅典娜<br><span class="status">规划</span></td><td data-label="交付">在 M02 与 O2 复用巡检和检修机制，接入可追溯故障、领料、制造、装配及旧件回收。<em>前置　V0.41、46</em></td><td data-label="验收">从住舱接警，经主轴到工坊领件，修复一块装甲板。离开后制造继续，工单可追溯。<em>先做一个故障和一种备件。诊断需有传感器依据。留出换装和交班位。</em></td></tr>
+<tr><td><small>V0.48.0</small>盖亚与舰员日常<br><span class="status">已定排期</span></td><td data-label="交付">船员正式加入。以 A01、R02 和现有用水为起点，接入值勤、空气、饮水、餐食、卫生、休息和废物回收。<em>前置　V0.41–45，复核 V0.43–47 预留</em></td><td data-label="验收">关闭传送，从住舱到岗并返回。8 人连续试住 7 个模拟日，按日核对净损耗和缺口。离开后生长和消耗继续。<em>拟先上舰 4 名船员。A02 待评审，320 人仅供远期研究。</em></td></tr>
+<tr><td><small>V0.49</small>阿斯克勒庇俄斯与轮值<br><span class="status">规划</span></td><td data-label="交付">评审医务和隔离舱，接通担架通道、急救、健康、医材、轮班及撤离路线。<em>前置　V0.42、V0.48.0</em></td><td data-label="验收">从机库护送伤员到医务区再回住舱。换班后治疗和保障持续，医材短缺有处置办法。演练多人撤离并清点。<em>床位、生活保障和应急冗余通过后，按 12 名船员、三班轮值规划。舰长另计。</em></td></tr>
 <tr><td><small>V0.50</small>双舷机务与地表往返<br><span class="status">规划</span></td><td data-label="交付">把信使号装备、穿戴、气闸、登艇、离坞、着陆、地表步行、无人机和返航接成一次任务。<em>前置　V0.42、47、49</em></td><td data-label="验收">从住舱出发，跨舷备降并回到同一住舱。母舰作业持续，带回样品只结算一次。<em>先用现役 16＋2 和一艘实艇。扩容到 24＋2 另评审。</em></td></tr>
 <tr><td><small>V0.51–53</small>三艘子舰逐舰接通<br><span class="status">规划</span></td><td data-label="交付">01 远征探索、02 行星登陆、03 工程资源依次接通内舱、能源、生命支持、驾驶、任务与回港。<em>前置　V0.40、42、50</em></td><td data-label="验收">每艘均从母舰走入、出航、回接、均压、离舰回主轴。母舰与子舰分别耗用资源，交接可对账。<em>每次只做一艘。保留水平侧舰、居中 01、独立登舰廊及检修净空。</em></td></tr>
 <tr><td><small>V0.54–55</small>赫尔墨斯与母舰航行<br><span class="status">规划</span></td><td data-label="交付">接通母舰运动、航线、通信、燃料、收纳、船坞封闭、轮值和故障监测。试航先用一个短航段。<em>前置　V0.41–53</em></td><td data-label="验收">在母舰运动中从舰桥走到后环并返回。抵达后展开设备，返程余量可核算，异常可中止。<em>先校验全舰与外部世界坐标连续，禁止借场景切换重置状态。</em></td></tr>
 <tr><td><small>远航验收</small>脱离母星补给的重复远航<br><span class="status">规划</span></td><td data-label="交付">逐步延长潜航，演练采集、生产、维修、医疗、人员轮替、突发故障和跨星系再次启航。<em>前置　全部前置达标</em></td><td data-label="验收">记录时长、编制、初始储备、外援次数、损耗、停机及安全返航余量。无母星补给完成两段连续航行。<em>建议以连续两段为首个验收样例。未给定寿命与最终编制。</em></td></tr>
 </tbody></table></section>
+<section id="crew" aria-labelledby="crew-title">
+<h2 id="crew-title"><span>03</span>船员入驻与空间预留</h2>
+<p class="eyebrow">入驻排期已确认　·　现役 V0.42.0 仍为单人通行</p>
+<aside><strong>V0.48.0 正式加入船员</strong>　拟先由 4 名船员和舰长入住前环 A01，再按含舰长 8 人连续试住 7 个模拟日。目标编制为 12 名船员加舰长，共 13 人。A02 和公共设施需要先评审，具备生活保障与多人应急能力后再扩编。</aside>
+<p><strong>人员与服装</strong>　男女各 6 名，舰桥指挥、工程动力、航空机务、资源物流、生态科研、医疗损管各 2 名。男女款共用胸章、姓名牌和编号，肩部以部门文字和颜色识别。按场景配值勤服、检修工装、舱外加压服和休闲服。</p>
+<p><strong>跟随一名船员验收</strong>　从自己的房间出发，乘 R01 去上班，接单、操作、交班，再用餐、洗漱和休息。全程走实体通路，候梯、过闸和改道遵守联锁。离开镜头后核对工单、作物生长及资源消耗。模拟失压和主梯停用，按人核对氧气、撤离和集合。</p>
+<div class="row"><a class="primary" download href="Olympus-Plan-1.77.xlsx">下载船员预留表 · 第 8 页签</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/README.md#船员入驻与空间预留">编制与船员服 ↗</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/design-standard.md#船员空间预留">空间验收规范 ↗</a><a href="../../assets/olympus/versions/v0.42.0/#walk/room1">实走现役 A01 ↗</a></div>
+<table aria-label="船员工作和生活空间分期预留"><thead><tr><th>阶段与位置</th><th>施工时预留</th><th>复核与验收</th></tr></thead><tbody>
+<tr><td><small>V0.43</small>哈迪斯</td><td data-label="预留">在 HAD-01 清洁侧留查箱、换装、交班和隔窗操作位，另留密封检修与人员退路。</td><td data-label="复核">从主轴到岗再返回。封箱停运或开检修门时，人员不穿越 B1、L03 和母港短颈检修层。</td></tr>
+<tr><td><small>V0.44</small>固定试验管</td><td data-label="预留">M02 与 LC-01 两端留阀组操作、取样、拆换工具及人员绕行空间。</td><td data-label="复核">阀件抽出后通路仍畅通。管段隔离时可从安全侧操作，不改 B1 走向。</td></tr>
+<tr><td><small>V0.45</small>洁污与双环</td><td data-label="预留">复核 M01、R02 / E02 接头。为 R01 厨房、卫浴和洗衣预留洁净供水、排污及检修接口。</td><td data-label="复核">查清洁侧与污物回收路线，标出候车区和旋转扫掠范围，重力环运转时仍能通行。</td></tr>
+<tr><td><small>V0.46</small>采集与仓储</td><td data-label="预留">卸料窗、检验台、工蚁交接区人货分开。为餐食补给、固体废物和污染滤芯分别留位。</td><td data-label="复核">满仓或托盘回送时仍能安全取样、交接和退回主轴。补给路线不穿污染区。</td></tr>
+<tr><td><small>V0.47</small>工坊与维修</td><td data-label="预留">为 M02、O2 留交班台、工具柜、穿装备和部件拆装位。核对住舱至工坊的来回路线。</td><td data-label="复核">实走领件、维修与旧件回收路线。留出担架转弯和备用退路，记录工位冲突。</td></tr>
+<tr><td><small>V0.48.0</small>船员与盖亚</td><td data-label="预留">先评审男女样员与船员服。A01 试住，接入厨房餐厅、卫浴洗衣、休息、空气和废物回收。</td><td data-label="复核">首批拟为 4 名船员和舰长。满员试验按 8 人连续 7 个模拟日，核对消耗、回收和缺口。</td></tr>
+<tr><td><small>扩舱评审</small>前环 R01</td><td data-label="预留">保留 A01，拟新增 A02 八间单人舱。公共与医务空间单列，核算电热、通风和给排水。</td><td data-label="复核">三维确认后再建。合计 16 床，12 名船员与舰长共 13 人，余 3 床。先验生活保障和疏散。</td></tr>
+<tr><td><small>V0.49</small>医疗与轮值</td><td data-label="预留">评审医务、隔离和担架通道，留急救、医材和交班位。按三班、每班 4 人规划。</td><td data-label="复核">从机库护送到医务区再回住舱。换班后保障持续，主梯故障时经备用通道逐人清点。</td></tr>
+</tbody></table>
+<p>每期记录位置、净尺寸、服务人数、接口和退路。未测量的空间保持待核。V0.43–47 先做单人实走与空间复核，船员上舰后再验证多人同时工作和生活。</p>
+</section>
 <section id="next">
-<h2><span>03</span>近期施工与接口</h2>
+<h2><span>04</span>近期施工与接口</h2>
 <p>沿用已建通路和物流线。01、普罗米修斯与分区损管已联调。下阶段建议重审哈迪斯与下舷工业位置。</p>
 <aside><strong>已交付　/　<a href="../../assets/olympus/versions/v0.42.0/#returnPlan">跨舱回运三维规划 ↗</a></strong><br>三处隔离柜、后环接驳点和 LC-01 密封接收间已在同一视图中标出。可比较共用 K01 和独立回运支线。已采用 B 方案，M02 段完工。</aside>
 <ol class="steps">
@@ -234,21 +258,21 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 </ol>
 </section>
 <section id="future">
-<h2><span>04</span>从资源循环到首次独立航行</h2>
+<h2><span>05</span>从资源循环到首次独立航行</h2>
 <p>按前置条件安排后续里程碑。跨星系探索是长期目标。首次航行先验证一个可重复的短航段。</p>
 <table><thead><tr><th>里程碑</th><th>建设重点</th><th>完成标志</th></tr></thead><tbody>
 <tr><td>一 · 资源与能源</td><td data-label="建设">得墨忒耳接入矿石实采、固体仓储和按需出库。将真实生产用电接入普罗米修斯，复核持续散热与主备燃料。</td><td data-label="验收">一批矿料可入库、领出并追溯损耗。加工、推进与生活负载同时运行时能解释电量和余热变化。</td></tr>
 <tr><td>二 · 制造与维修</td><td data-label="建设">赫菲斯托斯接入制造工单，雅典娜记录故障依据。先复用 M02、O2 和外甲板巡检路线。</td><td data-label="验收">发现一块损坏面板，领料制造备件，由工蚁送达、更换、复检并收回旧件。</td></tr>
-<tr><td>三 · 舰员与生态</td><td data-label="建设">盖亚接入每日水、氧气、食物、作物和废物。阿斯克勒庇俄斯接入医疗与健康。先以 A01 八人样段试住，再评估 320 人方案。</td><td data-label="验收">建议先运行 8 人 7 个模拟日，列出每天的净损耗、补给缺口、应急余量和可持续天数。通过后再扩舱。</td></tr>
+<tr><td>三 · 舰员与生态</td><td data-label="建设">盖亚接入每日水、氧气、食物、作物和废物。阿斯克勒庇俄斯接入医疗与健康。V0.48.0 先用 A01 试住，扩舱评审后按 12 名船员与舰长规划。</td><td data-label="验收">含舰长 8 人试住 7 个模拟日，列出每天的净损耗、补给缺口、应急余量和可持续天数。通过后再扩舱。</td></tr>
 <tr><td>四 · 母舰与地表</td><td data-label="建设">信使号从离坞到地表着陆，接通穿戴、出舱、步行、无人机协作与返航。按实际载具需求评估船坞扩容。</td><td data-label="验收">同一支队伍带装备离舰，完成地面采样，带着样本返回原泊位并交给物流系统。</td></tr>
 <tr><td>五 · 潜航与导航</td><td data-label="建设">赫尔墨斯建立航线、航段和资源余量计算。舰桥联动设备收纳、船坞封闭、能源分配、轮值与故障监测。</td><td data-label="验收">完成一次出发、潜航、抵达、采集补给和再次启航。记录外部补给、库存最低点、故障停机及剩余航程。</td></tr>
 </tbody></table>
 </section>
 <section>
-<h2><span>05</span>贯穿每一期的建造标准</h2>
+<h2><span>06</span>贯穿每一期的建造标准</h2>
 <p><strong>最高原则</strong>　新增或改装后，关闭工作点传送，让同一名舰员出入母舰、往返现场。换区、关面板与换镜头后同一份作业持续推进。核对联锁、库存与安全退路。</p>
 <p><strong>命名与编号</strong>　新系统先查全舰命名册。雅典娜负责智能与诊断，赫菲斯托斯负责制造与维修。分区与设备的编号应写明所属对象。</p>
-<p><strong>空间与互动</strong>　大型扩建先看全舰三维规划。新舱能从相邻已建区域往返，危险区保留观察窗。每次同步剖视、小地图、实体接口与检修净空。</p>
+<p><strong>空间与互动</strong>　大型扩建先看全舰三维规划。按<a href="#crew">船员预留表</a>留出工位、生活设施和应急退路。新舱能从相邻已建区域往返，危险区保留观察窗。每次同步剖视、小地图、实体接口与检修净空。</p>
 <p><strong>外形与性能</strong>　保持工业风和清晰轮廓。先定结构与运动，再以小范围样板验证材质、灯光和磨损。桌面优先，按 4 GB 显存设备留余量，手机用于查看进度。</p>
 <p><strong>版本与成本</strong>　每轮集中验收一条可玩的流程，优先复用已有模型。记录测试、存档兼容和仍属演练的功能。源码与在线体验同步到 GitHub，版本工程包和档案备份到 Google Drive。</p>
 </section></main>
