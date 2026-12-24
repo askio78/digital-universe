@@ -24,8 +24,9 @@ import {propulsion,driveText} from './propulsion.js'
 import {exhaust} from './nozzles.js'
 import {engineering,bays,power,thermal,inTunnel} from './engineering.js'
 import {gravity,length as circumference} from './loop.js'
-import {advanceRings,carrier,speed} from './rotation.js'
-import {advanceDoors,locker} from './locker.js'
+import {speed} from './rotation.js'
+import {shipWatch} from './shipWatch.js'
+import {locker} from './locker.js'
 import {roomAt} from './habitat.js'
 import {transfer,HUB} from './transfer.js'
 import {chart,portChart} from './navigation.js'
@@ -972,7 +973,6 @@ function walk(dt){
    yaw+=clamp(delta,-dt*5,dt*5)
   }
  }
- lock.cycle(dt)
  const forward=f*Math.cos(yaw)-r*Math.sin(yaw),lateral=f*Math.sin(yaw)+r*Math.cos(yaw)
  let dx=dist*forward,dz=dist*lateral
  if(circuit&&(f||r||!onDeck()))circuit=null
@@ -1003,23 +1003,15 @@ function walk(dt){
   }
  }else if(lock.near())lock.walk(dx,dz)
  else if(portOps.inside()||portOps.near()&&dz<0)portOps.walk(dx,dz)
- else if(atO1()&&(above(person)||person.z>1.2||skyLift.moving||dz>0))lookout.step(person,dt,dx,dz)
+ else if(atO1()&&(above(person)||person.z>1.2||skyLift.moving||dz>0))lookout.step(person,0,dx,dz)
  else if(aboardWay()||!person.y&&Math.abs(person.x-nearest(person.x))<2&&person.z<=0&&dz<0)way.move(person,dx,dz)
  else if(dockNear()||climb.handles(dz)){
-  car.step(dt)
   if(climb.handles(dz))climb.step(dx,dz,monitor.inFlight())
   else boat.walk(dx,dz,monitor.inFlight())
-  if(!monitor.inFlight()){
-   if(mission.active())mission.tick(dt)
-   else boat.step(dt,f,r+slide,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')))
-   berth.update(flight,boat.desk)
-  }
  }
- else if(atRing())tram.step(dt,dx,dz,true,ringAngle())
+ else if(atRing())tram.step(0,dx,dz,true,ringAngle())
  else if(eng.near(person)>=0)eng.step(person,dx,dz,hot())
- else lift.step(dt,dx,dz)
- if(!atRing()&&rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
- rail.animating=advanceDoors(rail,dt)
+ else lift.step(0,dx,dz)
  rail.inDepot=aft()&&rail.offset===90&&person.z>=97.15&&Math.abs(localX())<18
  deck.syncRadial(rail,dt)
  deck.syncEngineering(systems,catalog,hot())
@@ -1029,7 +1021,7 @@ function walk(dt){
  if(onFloor||monitor.walking()&&rail.receiving&&!rail.receiving.receipt&&rail.inDepot)cam.layers.enable(8)
  if(lock.outside()||(inPassage()&&air.outer>0))cam.layers.enable(0)
  else cam.layers.disable(0)
- way.tick(person,dt);crewHall.sync(way.open,way.bulk);crewHall.syncShop(way.doors,repair.pose)
+ crewHall.sync(way.open,way.bulk)
  berth.works.sync(car)
  if(!above(person)&&!portOps.inside()&&!climb.inside())deck.sync(person)
  const {x,y,z,open,want,target}=person
@@ -1403,7 +1395,8 @@ const flightDesk=hangarHud({
 $('hangarEntry').onclick=()=>visitHangar(boat.desk.s.home.d)
 window.addEventListener('resize',size)
 build(4);size()
-const updateHud=hud({repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+const watch=shipWatch({rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const updateHud=hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
 if(['#portC','#portNeck','#portFront','#portLink','#portRoute'].includes(location.hash))frame('portC')
 if(location.hash==='#portWalk')portEntry()
 if(location.hash==='#hangarDeck'){frame('insidePlan');sections.hangar()}
@@ -1515,39 +1508,43 @@ function ringStatus(){
  const value=(aft()?'　·　后环':'　·　前环')+mode+' '+degrees+'°'+(rail.offset===90?'　'+gravity(run?speed:0).toFixed(2)+' g':'')
  if(status.textContent!==value)status.textContent=value
 }
+// The remote helm and a locally piloted EX-01 must never both advance.
+function advanceCraft(dt){
+ if(monitor.inFlight()||landing.alive())return
+ const input=inside&&(!monitor.active()||monitor.walking())&&!mission.paused()
+ if(mission.active())mission.tick(dt)
+ else if(boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)){
+  const axis=(a,b)=>Number(keys.has(a))-Number(keys.has(b))
+  if(input&&boat.pilot())boat.step(dt,held+axis('KeyW','KeyS'),slide+axis('KeyD','KeyA'),vertical+axis('Space','KeyQ'))
+  else boat.step(dt)
+ }else return
+ berth.update(flight,boat.desk)
+}
+function simulate(dt){
+ const liftMoving=climb.motion(),portMoving=portOps.active(),survey=repair.active
+ const servicing=boat.desk.s.workshops.some(w=>w.task>=0&&w.power&&!w.paused)
+ rail.atRack=inside&&inWarehouse()
+ if(!inside&&rail.delivery.demo&&!waterRoute.active)waterRoute.use(false)
+ watch.advance(dt)
+ advanceCraft(dt)
+ if(servicing&&!monitor.inFlight())berth.hangars.update(flight,boat.desk)
+ if(liftMoving)berth.access.move(climb.cars)
+ if(portMoving)portRooms?.sync()
+ if(liftMoving||portMoving||servicing||survey&&!repair.active)wake()
+ if(survey||inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)
+ if(lock.outside()&&air.auto&&(!inside||monitor.active()&&!monitor.walking()))lock.fly(dt,[0,0,0],false)
+ lineRig.sync(rail.delivery);crewHall.water(rail.delivery)
+ crewHall.syncRoof(skyLift)
+ plumes(dt,engineState,inside||stage>=3)
+ enginePanel()
+}
 function animate(now){
  requestAnimationFrame(animate)
- const dt=Math.min(.1,(now-tick)/1000);tick=now
- if(!document.hidden){
-  if(boat.desk.s.workshops.some(w=>w.task>=0&&w.power)){
-   boat.desk.tick(dt)
-   if(!monitor.inFlight())berth.hangars.update(flight,boat.desk)
-   wake()
-  }
-  if(climb.motion()){climb.tick(dt);berth.access.move(climb.cars);wake()}
-  if(portOps.active()){portOps.advance(dt);portRooms?.sync();wake()}
-  rail.atRack=inside&&inWarehouse()
-  if(!inside&&rail.delivery.demo&&!waterRoute.active)waterRoute.use(false)
-  waterRoute.tick(dt);lineRig.sync(rail.delivery);crewHall.water(rail.delivery)
-  updateHud(now)
- }
- if(!document.hidden&&repair.active){
-  repair.tick(dt)
-  if(!inside||monitor.active()&&!monitor.walking())crewHall.syncShop(way.doors,repair.pose)
-  if(!repair.active)wake()
- }
- // Advance ship systems once per simulation frame, independently of the camera.
- if(!document.hidden){
-  motor.tick(dt)
-  plumes(dt,engineState,inside||stage>=3)
-  enginePanel()
-  if(inside||stage>=2){
-   advanceRings(rings,dt,drive[0],drive[1])
-   if(!inside&&rail.moving)tram.step(dt,0,0,true,ringAngle())
-   else if(rail.offset===90&&rail.returning)carrier(rail,ringAngle())
-  }
- }
- if(monitor.walking()&&!document.hidden){
+ const dt=Math.max(0,Math.min(.1,(now-tick)/1000));tick=now
+ if(document.hidden)return
+ simulate(dt)
+ updateHud(now)
+ if(monitor.walking()){
   monitor.draw(dt)
   const link=monitor.link()
   const job=link&&!link.keel?link:null
@@ -1557,17 +1554,13 @@ function animate(now){
   }
   rail.receiving=job
  }else if(monitor.active()){
-  if(!document.hidden)monitor.draw(dt)
+  monitor.draw(dt)
   return
  }
- if(landing.alive()){if(!document.hidden)landing.draw(dt);return}
+ if(landing.alive()){landing.draw(dt);return}
  if(inside)ringStatus()
- if(!document.hidden){
-  skyLift.cover+=clamp(Number(skyLift.closed)-skyLift.cover,-dt*.65,dt*.65)
-  crewHall.syncRoof(skyLift)
- }
  const servicing=climb.motion()||waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
- if(inside){if(!document.hidden&&(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake)){
+ if(inside){if((servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake)){
    const job=monitor.walking()&&rail.receiving
    if(!job)walk(dt)
    else{
@@ -1579,7 +1572,7 @@ function animate(now){
   }
   return
  }
- if(document.hidden||(!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&now>awake))return
+ if((!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&now>awake))return
  command.update(person,turn,rings,drive,thermal(systems),driveText(engineState))
  if(orbit.enabled)orbit.update(dt)
  overviewPlan.update()

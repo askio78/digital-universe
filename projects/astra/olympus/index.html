@@ -905,9 +905,14 @@ body.folded #hangarView{visibility:hidden}
 <button id="waterPractice"></button>
 </section>
 <section id="live" hidden>
+<div>舰上时间 <output id="shipTime"></output></div><p id="lockNow"></p>
 <small>主推进　/　P3</small><div>当前输出 <output id="powerNow"></output></div><progress max="100" id="powerBar"></progress>
 <div>前重力环 <output id="frontNow"></output></div><div>后重力环 <output id="rearNow"></output></div>
 <small>外甲板巡检　/　O2</small><div id="scanNow"></div><progress max="1" id="scanBar"></progress><div id="scanTime"></div>
+<small>总仓连续巡检　/　R02</small><div>本次会话 <output id="patrolTotal"></output></div>
+<p id="patrolNow" style="white-space:pre-line"></p>
+<small>机务与泊位　/　B · C</small><p id="workNow" style="white-space:pre-line"></p><p id="portNow"></p>
+<div>水循环 <output id="waterNow"></output></div>
 <small>信使号　/　EX-01</small><p id="shipNow"></p>
 <div>水冰样品 <output id="holdNow"></output></div><div>实采总仓 <output id="stockNow"></output></div>
 <button data-link="resources">查看物资循环 →</button></section>

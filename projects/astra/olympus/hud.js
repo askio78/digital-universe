@@ -1,4 +1,5 @@
 import {workHud} from "./workHud.js"
+import {serviceReport,shipTime} from './shipWatch.js'
 import {duration} from './maintenance.js'
 const $=id=>document.getElementById(id)
 const titles={orders:'舰内水循环',camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
@@ -8,7 +9,7 @@ export function angle(rad){
 export function scanReport(q){
  return q.phase+'　'+q.count+' / 3　·　'+(q.progress>=1?'已归位':q.progress?'剩余约 '+Math.ceil(duration*(1-q.progress))+' 秒':'预计 '+duration+' 秒')
 }
-export function hud({repair,engine,drive,rings,mission,flight,assembled}){
+export function hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine,drive,rings,mission,flight,assembled}){
  const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
  let pane='',last=0
  const updateWork=workHud()
@@ -64,6 +65,17 @@ export function hud({repair,engine,drive,rings,mission,flight,assembled}){
   text('powerNow',parts<3?'未装配':engine.phase+' · '+Math.round(engine.output)+'%')
   $('powerBar').value=parts<3?0:engine.output
   rings.forEach((r,i)=>text(i?'rearNow':'frontNow',parts<2?'未装配':(drive[i]?(i?'反转':'正转'):'暂停')+' · '+angle(r.rotation.x)))
+  text('shipTime',shipTime(watch.seconds))
+  text('lockNow',[1,-1].map(d=>(d===1?'P01':'S01')+' '+Math.round(lock.chambers[d].pressure)+' kPa').join(' · '))
+  text('workNow',boat.desk.s.workshops.map(serviceReport).join('\n'))
+  text('portNow',[0,1,2].map(i=>'0'+(i+1)+' '+portOps.status(i)).join(' · '))
+  text('waterNow',(rail.delivery.demo?'演练':'实采')+' · '+(waterRoute.active?'有工单':'待命'))
+  text('patrolTotal',watch.warehouse.scans+' 区次')
+  text('patrolNow',rail.patrols.map((b,i)=>{
+   const record=watch.warehouse.reports[i]
+   return 'S0'+b.id+' '+(b.done?'已核对':b.scan>=0?'扫描中':'行进中')+
+    (record?' · 指派 S0'+record.id+(record.done?' 已完成':' 执行中'):'')
+  }).join('\n'))
   text('scanNow',scanReport(q))
   $('scanBar').value=q.progress
   text('scanTime',q.progress===1?'本轮完成 · 可在 M02 或 O2 重新派工':repair.active?'当前进度 '+Math.floor(q.progress*100)+'%':'前往 M02 或 O2 按 E 派工')

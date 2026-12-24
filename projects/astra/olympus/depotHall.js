@@ -4,7 +4,7 @@ import {socket,approach} from './receiving.js'
 import {ease} from './terrain.js'
 import * as T from 'three'
 import {myrmidon,handling} from './myrmidon.js'
-import {bayX,bayReport,patrol,readDepot} from './stockWalk.js'
+import {bayX,bayReport,readDepot} from './stockWalk.js'
 
 export function depotHall(shell,sign){
  const hall=new T.Group()
@@ -200,10 +200,8 @@ export function depotHall(shell,sign){
   unit.root.name='W0'+(3+i)+' / 仓位巡检'
   const emitter=part(unit.root,cyan,0,.415,-.15,.18,.068,.088,true)
   const beam=part(hall,cyan,0,0,109.581,3.45,.018,.012,true)
-  const route=patrol(i)
-  return (s,dt)=>{
-   if(s.scanBay){route.call(s.scanBay)}
-   const q=route.step(dt),active=q.scan>=0
+  return s=>{
+   const q=s.patrols[i],active=q.scan>=0
    unit.root.position.set(q.x,-1.673,109.07)
    unit.pose({...handling(0),scan:1,dock:0,z:15+q.x})
    unit.head.rotation.x=active?-.12:.046
@@ -227,6 +225,6 @@ export function depotHall(shell,sign){
   if(!loaded||s.refreshStock){
    s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods,job,s.delivery);loaded=true;s.refreshStock=false
   }
-  s.patrols=bots.map(step=>step(s,dt));s.scanBay=0
+  for(const draw of bots)draw(s)
  }
 }
