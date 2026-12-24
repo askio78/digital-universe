@@ -2,7 +2,7 @@
 
 Use Python 3 and Playwright with Chromium or set CHROMIUM to an installed
 browser executable. Add --operations to repeat the cross-deck flight, field
-service, berth interlocks, power plant, damage control, jump pads and water chain from new save files. Run after npm ci in projects/astra. No project files are
+service, berth interlocks, power plant, damage control, jump pads, HAD-01 and the water chain from new save files. Run after npm ci in projects/astra. No project files are
 written, and the browser receives no network responses except this build.
 """
 from pathlib import Path
@@ -143,7 +143,7 @@ def accept(page, test):
         print(place, round(result["seconds"], 1), "s", flush=True)
         return result
 
-    page.goto("https://olympus.invalid/" + ("#stations" if test == "pads" else "#aboard"))
+    page.goto("https://olympus.invalid/" + {"pads": "#stations", "intake": "#hades"}.get(test, "#aboard"))
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
     assert len(places) == 112 and places == set(STOPS) | {"KB1", "KB2"}
@@ -192,6 +192,130 @@ def accept(page, test):
         assert abs(q["balanceMJ"]) < .00001
         tap("Escape")
         assert page.is_hidden("#pmDock") and read()["ready"]
+
+    if test == "intake":
+        def had():
+            return page.evaluate("checkShip.hades()")
+
+        def tab(i):
+            click('[data-hx-tab="'+str(i)+'"]')
+
+        def job():
+            return had()["job"]
+
+        def conserved():
+            q = had()
+            assert sum(q[k] for k in ["free", "transit", "received", "moving", "held"]) == 20, q
+
+        click("#hxDemo")
+        assert had()["demo"] and had()["received"] == 16 and had()["free"] == 4
+        tab(1)
+        click("#hxAccept")
+        tab(0)
+        assert page.is_disabled("#hxStart")
+        tab(1)
+        click("#hxAccept")
+        click('[data-hx-case="2"]')
+        assert not had()["load"]["safe"]
+        tab(0)
+        assert page.is_disabled("#hxStart")
+        tab(1)
+        click('[data-hx-case="0"]')
+        tab(0)
+        click('[data-hx-seat="2"]')
+        click('[data-hx-lane="Q"]')
+        click("#hxStart", 36)
+        assert job()["id"] == 3 and job()["lane"] == "Q"
+        assert page.is_disabled("#hxB1Send") and page.is_disabled("#hxReal")
+        tab(1)
+        click("#hxPower")
+        click("#hxPower", 40)
+        assert job()["hold"] == "power" and job()["t"] < 5
+        frozen = job()
+        click("#hxPower", 40)
+        assert job() == frozen
+        tab(0)
+        click("#hxStart", 30)
+        assert had()["received"] == 12 and had()["moving"] == 4
+        conserved()
+        tab(1)
+        click("#hxAlarm", 20)
+        assert job()["hold"] == "seal"
+        tab(0)
+        assert page.is_disabled("#hxStart")
+        tab(1)
+        click("#hxAlarm")
+        tab(0)
+        click("#hxStart")
+        tap("F2", 60)
+        tap("F2")
+        assert job()["t"] > 12 and not job()["hold"]
+        click("#hxB1Send")
+        assert had()["trip"] and had()["seat"] == 2 and had()["transit"] == 4
+        conserved()
+        click("#hxWalk")
+        assert read()["active"] and read()["selected"] == "had1"
+        advance(950)
+        q = had()
+        assert read()["ready"] and not read()["active"] and "had1" in read()["visited"]
+        assert not q.get("job") and not q["trip"] and q["received"] == 16 and q["held"] == 4
+        assert q["line"]["had"]["seats"][-1] == {"id": 5, "seat": 2}
+        assert q["store"] == [{"id": 3, "kg": 4, "lane": "Q", "index": 0}]
+        conserved()
+        tap("e")
+        assert page.is_visible("#hxDock")
+        click('[data-hx-lane="I"]')
+        click('[data-hx-seat="2"]')
+        click("#hxStart", 67)
+        assert job()["id"] == 5 and had()["moving"] == 4
+        tap("Escape")
+        walk("room1")
+        assert not had().get("job") and had()["held"] == 8 and had()["industrial"] == 1
+        walk("had2")
+        tap("e")
+        tab(2)
+        assert "20 / 20 kg" in page.inner_text("#hxBalance")
+        assert "B1-005" in page.inner_text("#hxRows")
+        assert page.evaluate("localStorage.getItem('olympus.water.v2')") is None
+        conserved()
+        tap("Escape")
+        walk("hadService")
+        tap("e")
+        assert page.is_visible("#hxCheck")
+        tab(0)
+        click("#hxRestock")
+        click("#hxRestock")
+        click("#hxStart", 550)
+        click("#hxB1Send", 283)
+        assert had()["transit"] == 4
+        tab(1)
+        click("#hxCheck", 39)
+        assert 0 < had()["tool"]["dy"] < .84
+        click("#hxPower")
+        click("#hxPower", 125)
+        q = had()
+        assert q["inspection"]["hold"] == "power" and q["received"] == 16 and q["transit"] == 0
+        click("#hxPower", 12)
+        assert had()["tool"] == q["tool"]
+        click("#hxCheck", 25)
+        assert had()["tool"]["dy"] == .84
+        tap("Escape")
+        walk("had1")
+        advance(220)
+        assert not had()["inspection"] and had()["checks"] == 1 and not had()["trip"]
+        conserved()
+        tap("e")
+        click("#hxStart", 133)
+        tab(1)
+        click("#hxDamage")
+        assert page.is_visible("#dcDock") and page.input_value("#dcZone") == "HAD"
+        click("#dcStart")
+        click("#dcStart", 40)
+        assert job()["hold"] == "access" and had()["moving"] == 4
+        conserved()
+        print("PASS dry pull through B1 seal, branch hold, recovery, HAD pressure interlock")
+        print("PASS HAD-01 lockout, blackout, seal, 03→Q01, new 05→I01, concurrent B1, 20 kg, off duty, V2 untouched")
+        return
 
     if test == "x02":
         for place in "HX-A had1 hadService had2 hadShift hadGear shelter HX-B M02 room1 had1".split():
@@ -768,6 +892,41 @@ def accept(page, test):
         page.reload()
         advance(20)
         assert inventory() == saved
+        def second():
+            page.wait_for_function("!checkShip.saving()")
+            return page.evaluate("JSON.parse(localStorage.getItem('olympus.water.v2'))")
+
+        walk("had1")
+        tap("e")
+        assert page.is_visible("#hxDock")
+        assert second() is None and not page.evaluate("checkShip.hades().demo")
+        click("#hxStart")
+        assert "确认实采" in page.inner_text("#hxStart")
+        assert second() is None
+        click("#hxStart", 88)
+        v2 = second()
+        on_rail = v2["bLine"]["had"]["job"]
+        assert on_rail["kg"] == 2 and 7 <= on_rail["t"] < 10
+        assert v2["bLine"]["loads"] == [] and inventory() == saved
+        page.reload()
+        advance(35)
+        recovered = second()["bLine"]["had"]["job"]
+        assert recovered == {**on_rail, "hold": "restart"}
+        walk("had2")
+        tap("e")
+        assert "复通" in page.inner_text("#hxStart")
+        click("#hxStart")
+        tap("Escape")
+        walk("room1")
+        final = second()
+        posted = final["bLine"]["had"]
+        assert posted == {"seats": [], "store": [{"id": 1, "kg": 2, "lane": "I", "index": 0}]}
+        assert {k: v for k,v in final.items() if k not in ("bLine","schema","version")} == {
+            k: v for k,v in saved.items() if k not in ("bLine","schema","version")}
+        page.reload()
+        advance(130)
+        assert second() == final and inventory() == saved
+        print("PASS live 2 kg B1-001 in HAD-01, V1 retained, V2 rail brake, manual restart, off duty, reload once")
         print("PASS 20 kg, transfer and B1 power holds, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload")
         return
 
@@ -831,7 +990,11 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["x02", "pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            tests = ["intake", "x02", "pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            if "--water" in sys.argv:
+                tests = ["water"]
+            if "--intake" in sys.argv:
+                tests = ["intake"]
             if "--x02" in sys.argv:
                 tests = ["x02"]
             if "--energy" in sys.argv:

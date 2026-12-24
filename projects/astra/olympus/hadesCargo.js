@@ -1,6 +1,6 @@
 import {manifest,restoreLine} from './crossLine.js'
 import {beginIntake,forward,latch,startBlock,loadAt,tally,clearAt,releaseAt,completeAt,serial} from './hadesLedger.js'
-import {cantilever,intakePose,pointFor} from './hadesSpec.js'
+import {cantilever,intakePose,pointFor,inspectPose,serviceEnd} from './hadesSpec.js'
 
 export const stops={operator:'人工制动',power:'供电中断',seal:'密封报警',access:'舱区隔离',load:'承载超限',restart:'读档复核',conflict:'库存另页变更 · 请导出并刷新'}
 const risk=['HAD','G01','LC','LC01','M02']
@@ -8,6 +8,7 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
  const data=()=>orders.state.demo?orders.training.state:live.state
  const line=()=>data().bLine
  const job=()=>line()?.had?.job
+ let inspection=null,checks=0
  let known,error='',alarm=false,accept=true,trial={},elapsed=0
  const events=[]
  const record=text=>{
@@ -45,6 +46,7 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
   known=job()
  }
  function block(seat,lane){
+  if(inspection)return '输出盒正在检修'
   if(!accept)return '已拒收 · 原座保留'
   const invalid=startBlock(line(),seat,lane)
   if(invalid)return invalid
@@ -61,6 +63,11 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
   }catch(e){return fail(e)}
  }
  function brake(reason='operator'){
+  if(inspection&&!inspection.hold){
+   inspection={...inspection,hold:reason}
+   record('空轨自检 · '+stops[reason]);wake()
+   return true
+  }
   if(!job()||job().hold)return false
   try{
    commit(latch(line(),reason))
@@ -69,6 +76,11 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
   }catch(e){return fail(e)}
  }
  function resume(){
+  if(inspection?.hold&&!cause()){
+   inspection={...inspection,hold:''}
+   record('双闸封堵已核对 · 恢复空轨自检');wake()
+   return true
+  }
   if(!job()?.hold||cause())return false
   try{
    // Re-validate the actual serial, supporting seat and reserved cassette
@@ -79,12 +91,32 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
    return true
   }catch(e){return fail(e)}
  }
+ // The dry service cycle moves only the inner seal cartridge, behind
+ // closed shutters. No inventory changes and no reservation on the old rail.
+ function inspect(){
+  if(inspection||job()||cause())return false
+  inspection={t:0,hold:''}
+  record('空轨自检 · 双端隔离');wake()
+  return true
+ }
  function advance(dt){
   if(!Number.isFinite(dt)||dt<=0)return
   elapsed+=dt
   try{
    if(error)return
    restore()
+   if(inspection){
+    if(inspection.hold)return
+    const stop=cause()
+    if(stop){brake(stop);return}
+    const t=inspection.t+dt
+    if(t+1e-9<serviceEnd)inspection={t,hold:''}
+    else{
+     inspection=null;checks++
+     record('空轨自检 · 已回座并复测');wake()
+    }
+    return
+   }
    const j=job()
    if(!j||j.hold)return
    const fault=cause()
@@ -109,22 +141,23 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
  function setTrial(v){
   cantilever(v)
   trial={...v}
-  if(job()&&!causeSafe())brake('load')
+  if((job()||inspection)&&!causeSafe())brake('load')
   record(loadReport().safe?'试载在限值内':'试载超限 · 禁止接箱')
   wake()
  }
  const causeSafe=()=>loadReport(job()&&job().t<releaseAt?job().kg:0).safe
  function load(){
+  if(inspection)return inspection.hold?0:.18
   const j=job()
   if(!j||error||j.hold)return 0
   return j.t<clearAt?.36:j.t<35?.54:j.t<43?.42:.32
  }
  function snapshot(){
   const q=manifest(data()),j=q.job
-  return {demo:orders.state.demo,line:line(),...q,pose:j?intakePose(j):null,
+  return {checks,inspection,tool:inspection?inspectPose(inspection.t):null,demo:orders.state.demo,line:line(),...q,pose:j?intakePose(j):null,
    why:error||stops[cause()]||'',alarm,accept,load:loadReport(),events,trial,
    slots:q.store.map(p=>({...p,at:pointFor(p)}))}
  }
- return {start,brake,resume,block,load,advance,job,data,line,sealTest,authorize,setTrial,loadReport,snapshot,events,
+ return {inspect,get inspection(){return inspection},start,brake,resume,block,load,advance,job,data,line,sealTest,authorize,setTrial,loadReport,snapshot,events,
   get error(){return error},get alarm(){return alarm},get accept(){return accept}}
 }

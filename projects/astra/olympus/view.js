@@ -277,7 +277,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.42.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.43.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()

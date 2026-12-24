@@ -16,7 +16,7 @@ export const cleanAir=(p,frac,smoke)=>Math.abs(P-p)<=.3&&frac*p>=19.5&&frac*p<=2
 function chamber(geom){
  return {volume:lockVolume(geom),a:1,b:1,pressure:P,smoke:0,oxygen:O,mode:'open'}
 }
-const fresh=z=>({id:z.id,p:P,frac:O,smoke:0,temp:293,phase:'normal',timer:0,kind:'',gates:z.gates.map(chamber),primary:1})
+const fresh=z=>({id:z.id,p:P,frac:O,smoke:0,temp:293,phase:'normal',timer:0,kind:'',gates:z.gates.map(g=>z.id==='G01'?{...chamber(g),a:0,b:0}:chamber(g)),primary:1})
 
 export function pressure(fit){
  let zones=compartments(fit)
@@ -231,7 +231,13 @@ export function pressure(fit){
    const opening=t.phase==='opening'
    const v=approach(t.primary,Number(opening),dt*1.6)
    t.primary=v
-   for(const g of t.gates){g.a=opening?v:Math.min(g.a,v);g.b=v}
+   // G01 normally runs as interlocked proximity doors. On hand-back
+   // leave both closed for crewWay to operate one at a time.
+   for(const g of t.gates){
+    const release=t.id==='G01'?0:v
+    g.a=opening?release:Math.min(g.a,v)
+    g.b=opening?release:Math.min(g.b,v)
+   }
    if(v===Number(opening)){
     if(opening){
      if(s.shelter.active){

@@ -13,7 +13,7 @@ const solids=[
 ]
 export const inShelter=p=>p?.plane==='hades'&&inBox(p.x,p.z,floor.refuge,-.60)
 export const station=p=>p.y!==apron?'':inShelter({...p,plane:'hades'})?'shelter':
- Math.hypot(p.x-311.56,p.z+45.35)<1.18?'service':
+ Math.hypot(p.x-311.56,p.z+47.48)<1.18?'service':
  lifts.some(x=>near(x,p.x,1.36))&&near(p.z,-51.24,1.05)?'work':''
 export const carAt=(x,r=1.1)=>lifts.findIndex(u=>near(x,u,r))
 export function deckClear(x,z,arrived){
@@ -78,12 +78,12 @@ export function transitHints(p,xport,pressure,intake,scene){
  const $=id=>document.getElementById(id)
  $('deckName').textContent='X02　/　哈迪斯　·　'+(hx?hx.id+' 人员井':'HAD-01 清洁廊')
  $('readout').textContent=hx?hx.id+'　·　'+hx.y.toFixed(1)+' m　/　'+(hx.trip?hx.trip.ride?'升降中':'呼梯中':'停层'):
-  'HAD-01　·　'+pressure.state('HAD').p.toFixed(1)+' kPa　·　'+(intake.job()?'箱轨作业中':'密封接收')
+  'HAD-01　·　'+pressure.state('HAD').p.toFixed(1)+' kPa　·　'+(intake.job()?'箱轨作业中':intake.inspection?'检修自检':'密封接收')
  $('door').hidden=$('deckLift').hidden=true
  $('ride').hidden=!xport.aboard()
  $('ride').textContent=p.y?'上行 G01　R':'下行 X02　R'
  $('ride').disabled=!!hx&&!!xport.reason(hx)
  $('info').textContent=hx?xport.reason(hx)||(hx.trip?'请等候轿厢停稳':xport.aboard()?'R 乘梯 · 从开门侧离开':'沿灯带候梯，停稳后进舱'):
-  desk==='shelter'?'四人避难位 · O 处置隔离、确认信标':desk?'E 操作 HAD-01 · 向窗外观察密封箱轨':'沿双线到达查箱与复核台 · 密封窗外禁止进入'
+  desk==='shelter'?'四人避难位 · O 处置隔离、确认信标':desk==='service'?'E 远程检修 LC-01 侧取盒 · 绿色框内保持空闲':desk?'E 操作 HAD-01 · 向窗外观察密封箱轨':'沿双线到达查箱与复核台 · 密封窗外禁止进入'
  scene.fog.density=.014
 }

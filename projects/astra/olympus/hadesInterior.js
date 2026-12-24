@@ -162,7 +162,8 @@ export function cleanRoom(parent){
   sign(room,'WAIT',x-2.62,f+.12,-45.74,1.39,.44,0,'#f4b16b',true)
   return sign(room,i?'HAD-01    复核':'HAD-01    接收',x-.23,-9.404,-52.466,1.25,.381,0,col)
  })
- sign(room,'检修净区',311.56,f+.137,-45.44,2.07,.59,0,'#7beed5',true)
+ sign(room,'检修净区',311.56,f+.137,-45.44,2.07,.59,Math.PI,'#7beed5',true)
+ const service=sign(room,'LC-01',310.249,-9.14,-45.11,2.17,.795,half,'#ffb359')
  sign(room,'X02    /    密封下送',308.82,-8.85,-46.456,2.09,.41,Math.PI)
  sign(room,'HAD-01    /    交班',325.5,-8.62,-42.902,3.05,.56,Math.PI)
  sign(room,'工具柜     /     PPE',331.88,-7.94,-52.14,3,.48)
@@ -189,6 +190,9 @@ export function cleanRoom(parent){
   const {job:j,pose:p,industrial,quarantine,received}=info
   displays[0]('HAD-01    /    '+(info.demo?'演练':'实采'),j?serial(j.id)+'   '+(j.hold?'制动':p.phase):'LC-01   '+received+' kg    ·    E 操作',j?Math.floor(p.fraction*100)/100:received/16)
   displays[1]('I    '+industrial+'/6       Q    '+quarantine+'/6',j?laneTitle[j.lane]+'   '+(j.index+1)+' 位':'暂存 '+info.held+' kg   ·   E 复核',(industrial+quarantine)/12)
+  const t=info.inspection
+  service('LC-01   /   侧取检修',t?(t.hold?'制动保位':info.tool.phase)+'    '+info.tool.dy.toFixed(2)+' m':
+   j?'箱轨占用    /    检修锁定':info.alarm?'报警    /    检修锁定':'回座    /    E 检查双闸',info.tool?.fraction||0)
   const a=air.s.shelter
   beacon(a.beacon?'信标已发   ·   04':'HX-S   /   避难通信',Math.floor(a.air)+' s    '+a.battery.toFixed(2)+' MJ',a.air/1800,a.expired?'#ff7155':'#7beed5')
  }
@@ -209,8 +213,10 @@ export function personnel(parent,xport,dc){
     b.box(silver,x+d*1.684,-4.5,upper,.032,12.34,.83)
     b.box(steel,x,-4.5+d*6.19,upper,3.38,.22,3)
     b.box(navy,x+d*1.53,-9,-32.75,.24,3.39,18.5)
-    b.box(steel,x,-9+d*1.715,-32.75,3.18,.17,18.5)
-    b.box(d<0?ink:silver,x,-9+d*1.793,-32.75,2.61,.019,18.5)
+    if(d<0){
+     b.box(steel,x,-9-1.715,-32.75,3.18,.17,18.5)
+     b.box(ink,x,-9-1.793,-32.75,2.61,.019,18.5)
+    }
     for(const z of [upper-1.452,upper+1.452]){
      b.box(steel,x+d*1.439,-4.5,z,.36,12.58,.094)
      b.box(tint,x+d*1.325,-4.5,z,.082,12.3,.1)
@@ -235,12 +241,21 @@ export function personnel(parent,xport,dc){
     for(const d of [-1,1]){
      b.box(door?rust:steel,x+d*1.615,-9,z,.17,3.6,.32)
      b.box(tint,x+d*1.658,-8.75,z-.92,.05,.36,1.08)
-     b.box(door?rust:steel,x,-9+d*1.72,z,3.4,.16,.32)
+     if(d<0)b.box(door?rust:steel,x,-9-1.72,z,3.4,.16,.32)
     }
-    b.box(tint,x,-7.21,z-.92,.16,.02,.93)
    }
   })
   layer(well,0,1,wellLayer,outerLayer)
+  // The cutaway omits only this roof. Keep both 9 m shafts intact.
+  layer(part(hull,id+' 廊顶',b=>{
+   b.box(steel,x,-9+1.715,-32.75,3.18,.17,18.5)
+   b.box(silver,x,-9+1.793,-32.75,2.61,.019,18.5)
+   for(let n=0;n<8;n++){
+    const z=-24.01-2.38*n,door=lockLevels.some(u=>Math.abs(z-u)<.6)
+    b.box(door?rust:steel,x,-9+1.72,z,3.4,.16,.32)
+    b.box(tint,x,-7.21,z-.92,.16,.02,.93)
+   }
+  }),0,1,outerLayer)
   const cab=part(inner,id+' 轿厢',b=>{
    for(const d of [-1,1]){
     b.box(steel,x+1.31*d,0,upper,.117,3.3,2.54)
@@ -277,12 +292,17 @@ export function personnel(parent,xport,dc){
    sign(inner,id+(i?'     备用井':'     接收主井'),x,y+1.44,z+.175*d,2.53,.397,f,txt)
    sign(inner,d>0?'G01      ↑':'HAD-01      ↓',x,y+1.43,z-.16*d,2.14,.365,f+Math.PI,txt)
   }
-  part(inner,id+' 疏散廊',b=>{
+  layer(part(root,id+' 廊顶灯带',b=>{
    for(let j=0;j<8;j++){
     const z=-24.60-j*2.3
     b.box(white,x,-7.389,z,2.7,.11,2.263)
     b.box(navy,x,-7.468,z,.88,.06,2.24)
     b.box(tint,x,-7.511,z,.36,.041,1.97)
+   }
+  }),1)
+  part(inner,id+' 疏散廊',b=>{
+   for(let j=0;j<8;j++){
+    const z=-24.60-j*2.3
     b.box(0x4b667b,x,-10.551,z,2.73,.08,2.27)
     for(const d of [-1,1]){
      b.box(silver,x+d*1.412,-8.91,z,.11,3.01,2.26)

@@ -1,7 +1,7 @@
 import * as T from 'three'
 import {ink,navy,steel,white,ice,gold,rust,jade,silver,group,part,housing,truss} from '../reviews/hades-043/structure.js'
 import {cleanRoom,personnel,sign,layer,deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
-import {rail,internal,pointFor,lockDoors,legs} from './hadesSpec.js'
+import {rail,internal,pointFor,lockDoors,legs,serviceOrigin,serviceStroke} from './hadesSpec.js'
 import {releaseAt} from './hadesLedger.js'
 import {slot} from './crossLine.js'
 
@@ -92,10 +92,24 @@ function tube(parent,name,path){
 function receiver(p){
  const frame=part(p,'侧取 / 原四座收回导槽',b=>{
   for(const d of [-1,1]){
-   b.box(steel,308.9,-9.18+d*.324,9.068,.772,.066,4.83)
-   b.box(navy,308.563,-9.18+d*.216,9.15,.085,.17,4.55)
+   if(d<0)b.box(steel,308.9,-9.18+d*.324,9.068,.772,.066,4.83)
+   else{
+    b.box(steel,308.9,-8.856,6.7465,.772,.066,.187)
+    b.box(steel,308.847,-8.856,7.055,.666,.066,.43)
+    b.box(steel,308.9,-8.856,9.3765,.772,.066,4.213)
+   }
+   b.box(navy,308.563,-9.18+d*.286,9.15,.071,.041,4.55)
    b.box(d>0?gold:ice,308.535,-9.18+d*.284,9.16,.04,.026,4.54)
-   b.box(rust,308.9+d*.345,-9.18,6.99,.076,.67,.637)
+   if(d<0)b.box(rust,308.9+d*.345,-9.18,6.99,.076,.67,.637)
+   else{
+    b.box(rust,309.245,-9.18,6.755,.076,.67,.17)
+    b.box(navy,309.245,-8.01,7.055,.137,.05,.456)
+    for(const k of [-1,1]){
+     b.box(steel,309.245,-9.18+serviceStroke/2,7.055+k*.216,.092,serviceStroke+.602,.014)
+     b.box(gold,309.299,-9.18+serviceStroke/2,7.055+k*.216,.021,serviceStroke+.586,.013)
+     if(k<0)b.box(ink,309.245,-9.466,7.055,.079,.009,.422)
+    }
+   }
    b.box(ink,308.9+d*.377,-9.18,6.706,.026,.697,.099)
   }
   for(let j=0;j<=4;j++){
@@ -110,12 +124,25 @@ function receiver(p){
    b.box(rust,309.222,-8.867,z,.27,.062,.66)
   }
  })
- const label=sign(frame,'HAD-01     /     04',308.50,-9.394,9.56,1.59,.164,-Math.PI/2,'#ffb453')
+ const label=sign(frame,'HAD-01     /     04',308.50,-9.50,9.56,1.41,.116,-Math.PI/2,'#ffb453')
  const glass=new T.Mesh(new T.BoxGeometry(.018,.55,4.06),new T.MeshBasicMaterial({color:ice,opacity:.095,transparent:true,depthWrite:false}))
  glass.position.set(308.537,-9.18,9.47);frame.add(glass)
  return {frame,label}
 }
 function mechanisms(p){
+ // Slide only the wall cartridge out of the sealed lock. The independent
+ // screw and stops are inside LC-01, out of the B1 hoist and crew paths.
+ const pack=part(p,'LC-01 / 可拆密封件',b=>{
+  b.box(rust,0,0,0,.076,.56,.414)
+  b.box(navy,.044,0,0,.018,.49,.357)
+  b.box(silver,.07,0,0,.037,.394,.256)
+  for(const d of [-1,1]){
+   b.box(ink,d*.027,0,d*.182,.059,.485,.023)
+   b.box(gold,.092,d*.137,0,.023,.049,.22)
+   b.box(ice,.09,d*.062,0,.018,.014,.13)
+  }
+ })
+ pack.position.set(...serviceOrigin)
  const groupA=group(p,'四座侧取执行器')
  const arms=[0,1,2,3].map(i=>{
   const [x,y,z]=slot(i)
@@ -189,6 +216,7 @@ function mechanisms(p){
  const beam=solid(p,steel,316,-8.14,-61.73,.44,1.09,.33)
  const picker=solid(p,rust,316,-8.08,-62.75,.16,1,.16)
  return q=>{
+  pack.position.y=serviceOrigin[1]+(q.tool?.dy||0)
   for(const update of arms)update(q)
   for(const update of leaves)update(q)
   const t=q.job?.t??-1
@@ -251,7 +279,7 @@ export function buildHades(ship,line,xport,air,rig){
  let lastQ
  function sync(controller,state){
   const j=controller.job(),stored=controller.line()?.had?.store
-  const changed=!lastQ||lastQ.job!==j||lastQ.line!==controller.line()||(stored&&lastQ.store!==stored)||
+  const changed=!lastQ||lastQ.inspection!==controller.inspection||lastQ.job!==j||lastQ.line!==controller.line()||(stored&&lastQ.store!==stored)||
    lastQ.accept!==controller.accept||lastQ.demo!==state.demo||lastQ.alarm!==controller.alarm
   const q=changed?controller.snapshot():lastQ
   const hiddenSeat=j&&j.t>=3&&j.t<releaseAt?j.seat:-1

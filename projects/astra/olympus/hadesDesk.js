@@ -3,7 +3,7 @@ import {station} from './hadesTransit.js'
 import {loadAt,serial,laneTitle,posted,dockBusy,capacity,completeAt} from './hadesLedger.js'
 import {stops} from './hadesCargo.js'
 import {shipTime} from './shipWatch.js'
-import {proof} from './hadesSpec.js'
+import {proof,serviceEnd,serviceStroke} from './hadesSpec.js'
 const $=id=>document.getElementById(id)
 const put=(el,t)=>{if(el.textContent!==t)el.textContent=t}
 const text=(id,t)=>put($(id),t)
@@ -110,6 +110,12 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
   orders.state.lineView=''
   notify(!intake.line()?.trip?'请检查配送、W06 及 B1 剩余库存。':'')
  }
+ $('hxCheck').onclick=()=>{
+  const t=intake.inspection
+  if(t)t.hold?intake.resume():intake.brake()
+  else if(intake.inspect()&&active)view.select('trace')
+  confirm='';notify()
+ }
  $('hxAccept').onclick=()=>{intake.authorize();notify()}
  $('hxAlarm').onclick=()=>{intake.sealTest();notify()}
  $('hxPower').onclick=()=>{
@@ -126,7 +132,7 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
   const q=intake.snapshot()
   const data={version:'0.43.0',station:'HAD-01',units:'kg, ship seconds, kN, kN m',demo:q.demo,
    mass:{m02:q.free,b1:q.transit,seated:q.received,rail:q.moving,held:q.held,total:(intake.data().recovered||[])[4]||0},
-   boxes:q.line||{loads:[]},carriage:q.pose,sealAlarm:q.alarm,pressure:dc.state('HAD').p,emergency:dc.s.shelter,
+   boxes:q.line||{loads:[]},carriage:q.pose,inspection:q.inspection,checks:q.checks,sealAlarm:q.alarm,pressure:dc.state('HAD').p,emergency:dc.s.shelter,
    feeder:grid.s.feeds.hades,assumptions:{...proof,...q.trial},check:q.load,events:q.events}
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
@@ -162,6 +168,11 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
  }
  function safety(q){
   const d=q.pose?.doors||[0,0,0,0],load=q.load,res=dc.s.shelter
+  const t=q.inspection
+  text('hxTool',t?(t.hold?stops[t.hold]:q.tool.phase):q.job?'转交占用':q.checks?'复测通过 × '+q.checks:'密封件已回座')
+  text('hxCheckNote',t?fix(t.t)+' / '+serviceEnd+' s　·　抽出 '+fix(q.tool.dy,2)+' / '+fix(serviceStroke,2)+' m\n双闸封堵，禁止接箱。B1 独立运行。':'双闸封闭后，在 LC-01 内向上抽出 0.84 m，复位后检漏。仅检查侧取密封件，保留原座。')
+  text('hxCheck',t?t.hold?'核对并恢复检修':'制动保位':'空轨抽换自检 · 12 s')
+  $('hxCheck').disabled=!!q.job||!!q.why&&(!t||!!t.hold)
   text('hxLock',q.alarm?'密封报警':q.pose?.test?'检漏 '+Math.round(100*q.pose.test)+'%':'两端互锁')
   text('hxDoors','输出盒　'+closed(d[0])+' / '+closed(d[1])+'　　 接收室　'+closed(d[2])+' / '+closed(d[3])+'\nHAD-01　'+fix(dc.state('HAD').p)+' kPa　　 G01　'+fix(dc.state('G01').p)+' kPa')
   text('hxAccept',intake.accept?'暂停新收':'恢复接收')
@@ -206,7 +217,7 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
   text('hxCargo','M02 可发 '+q.free+' kg　·　B1 在途 '+q.transit+' kg\nHAD-01 在轨 '+q.moving+' kg　·　暂存 '+q.held+' kg')
   $('hxB1Send').disabled=!trip&&(dockBusy(line)||noRoom||!q.free||!!grid.held('line')||!!live.returning||!!live.busy||!!live.processing)
   text('hxB1Send',trip?(trip.paused?'继续 B1':'暂停 B1'):dockBusy(line)?'密封输出盒占用':noRoom?'四座已满 · 先取走一箱':q.free?'由 M02 补发 '+Math.min(q.free,4)+' kg':'M02 等待浓液入柜')
-  const busy=orders.active||live.busy
+  const busy=orders.active||live.busy||!!q.inspection
   $('hxDemo').disabled=!!busy||q.demo
   $('hxReal').disabled=!!busy||!q.demo
   $('hxRestock').hidden=!q.demo
@@ -227,17 +238,17 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
   const q=intake.snapshot(),j=q.job,mode=q.demo?'演练':'实采'
   if(recent?.job?.id!==j?.id||recent?.demo!==q.demo||recent?.line!==q.line)resetKey()
   recent=q
-  const msg=j?(j.hold?stops[j.hold]:q.pose.phase):q.store.length?'已封存 '+q.store.length+' 箱':q.received?'等待核对':'等待来箱'
+  const msg=q.inspection?q.inspection.hold?stops[q.inspection.hold]:q.tool.phase:j?(j.hold?stops[j.hold]:q.pose.phase):q.store.length?'已封存 '+q.store.length+' 箱':q.received?'等待核对':'等待来箱'
   text('hxFlag',mode+'　/　'+(q.why?'闭锁':'HAD-01'))
   $('hxFlag').classList.toggle('hxBad',!!q.why)
-  text('hxNote',j?serial(j.id)+'　'+msg+'　·　'+fix(j.t)+' / 54 s':'LC-01　在座 '+q.received+' kg　 /　HAD-01　暂存 '+q.held+' kg　 /　'+fix(dc.state('HAD').p)+' kPa')
+  text('hxNote',q.inspection?'LC-01　'+msg+'　·　'+fix(q.tool.dy,2)+' m　 /　双端封堵':j?serial(j.id)+'　'+msg+'　·　'+fix(j.t)+' / 54 s':'LC-01　在座 '+q.received+' kg　 /　HAD-01　暂存 '+q.held+' kg　 /　'+fix(dc.state('HAD').p)+' kPa')
   if(!open())return
   text('hxSource',q.demo?'演练　/　独立库存':live.saved()?'实采　/　本地保存':'实采　/　请导出库存')
   text('hxPhase',msg)
   $('hxPhase').classList.toggle('hxBad',!!j?.hold||!!q.why)
-  text('hxTime',j?fix(j.t)+' / 54 s':grid.held('hades')||'二级供电')
-  $('hxBar').value=j?.t??(q.store.length?completeAt:0)
-  text('hxState',j?serial(j.id)+'　'+j.kg+' kg　·　'+laneTitle[j.lane]+' '+(j.index+1)+' 位':q.why||(!q.accept?'暂停新箱接收':q.store.length?serial(q.store.at(-1).id)+' 已锁位 · '+q.held+' kg 暂存':q.demo?'选定下方任一座位进行侧取':'B1 原座签收后，密封箱分流至工业或隔离暂存位。'))
+  text('hxTime',q.inspection?fix(q.inspection.t)+' / 12 s':j?fix(j.t)+' / 54 s':grid.held('hades')||'二级供电')
+  $('hxBar').value=q.tool?q.tool.fraction*completeAt:j?.t??(q.store.length?completeAt:0)
+  text('hxState',q.inspection?'侧取盒检修　·　安全页可制动与复通':j?serial(j.id)+'　'+j.kg+' kg　·　'+laneTitle[j.lane]+' '+(j.index+1)+' 位':q.why||(!q.accept?'暂停新箱接收':q.store.length?serial(q.store.at(-1).id)+' 已锁位 · '+q.held+' kg 暂存':q.demo?'选定下方任一座位进行侧取':'B1 原座签收后，密封箱分流至工业或隔离暂存位。'))
   if(tab===0)transfer(q)
   if(tab===1)safety(q)
   if(tab===2)ledger(q,intake.data().recovered?.[4]||0)

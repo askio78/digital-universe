@@ -98,7 +98,12 @@ export function restoreIntake(line,had){
   check(m2(seat)&&Number.isFinite(t)&&t>=0&&t<completeAt&&
    ['','operator','power','seal','access','load','restart'].includes(hold))
   if(t<clearAt)check(!line.trip)
-  if(t>=releaseAt)add(unit.id)
+  if(t>=releaseAt){
+   add(unit.id)
+   // Before the outer gate shuts B1 cannot have refilled this seat.
+   const reuse=seats.find(r=>r.seat===seat)
+   if(reuse)check(t>=clearAt&&reuse.id>unit.id)
+  }
   else check(seats.some((r,i)=>r.seat===seat&&r.id===unit.id&&line.loads[i]===unit.kg))
   h.job={seat,...unit,t,hold}
  }

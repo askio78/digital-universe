@@ -16,9 +16,9 @@ const shots={
   note:'蓝色清洁廊　·　橙色工业浓液　·　紫色异常隔离　·　绿色有机预留',
   pins:[['有机预留',[304,-7.4,-69.55],38],['工业浓液',[316,-7.4,-69.55],38],['异常隔离',[328,-7.4,-69.55],38],
    ['接收双闸',[308.82,-9,-59],26],['清洁侧',[317.12,-9.35,-49.15],23],['四人避难',[329.85,-8.1,-45.76],45]]},
- wells:{name:'HX-A / HX-B · 人员接驳',target:[311,-9,-31.25],dir:[.54,1,.56],span:[33.3,23.6],layers:[wellLayer],
+ wells:{name:'HX-A / HX-B · 人员接驳',target:[311,-6.1,-30.75],dir:[.95,.81,.66],span:[34.6,27.4],layers:[wellLayer],
   note:'自 G01 下降 9 m　·　两路双闸　·　G01 全段隔离时两井均停用',
-  pins:[['HX-A 主井',[304.5,-8.35,-22],29],['HX-B 备用井',[317.12,-8.35,-22],29],['接收层',[317.12,-8,-41.78],38]]},
+  pins:[['HX-A 主井',[304.5,1.74,-22],29],['HX-B 备用井',[317.12,1.74,-22],29],['接收层',[317.12,-8,-41.78],38]]},
  dock:{name:'LC-01 · 原座侧取',target:[309.85,-9.17,9.54],dir:[.21,1,.315],span:[6.8,6.8],layers:[13,14],
   note:'检视剖切　·　四个原座　·　B1 第 40 秒签收　·　第 64 秒归位　·　侧壁可拆输出盒',pins:[]},
  trace:{name:'密封箱轨 · 跟箱',target:[308.82,-10.1,-32],dir:[1,.55,.46],span:[3.8,2.62],layers:[trackLayer,13,14],
@@ -87,19 +87,24 @@ export function hadesView(camera,orbit,controller,wake){
   aperture()
   if(sizeKey!==[innerWidth,innerHeight,margin,folded].join('/'))fit()
   if(mode==='trace'||mode==='dock'){
+   const tool=mode==='trace'&&q.tool
    const t=q.job?.t??0
    // Inspect seats from inside the original wall, never through the
    // roof. Keep a stable follow offset as the parcel changes level.
-   const next=mode==='dock'?vector([309.63,-9.18,9.65]):
+   const next=tool?vector([309.28,-8.74,7.055]):mode==='dock'?vector([309.63,-9.18,9.65]):
     vector(q.pose?.box||(q.store.length?pointFor(q.store.at(-1)):slot(selection)))
-   const key=mode==='dock'?'dock':q.job?t<6.4?'pick':t<14?'output':t<29.5?'route':t<40.5?'under':'hall':q.store.length?'hall':'pick'
+   const key=tool?'service':mode==='dock'?'dock':q.job?t<6.4?'pick':t<14?'output':t<29.5?'route':t<40.5?'under':'hall':q.store.length?'hall':'pick'
    if(key!==followKey){
-    const dirs={dock:[-.77,1.17,.045],pick:[.65,1.05,.42],output:[-.87,.16,.31],route:[.95,.24,.48],under:[1.2,.29,.42],hall:[-.68,.87,.91]}
+    if(mode==='trace'){
+     $('hxName').textContent=key==='service'?'LC-01 · 密封件抽换':shots.trace.name
+     $('hxLegend').textContent=key==='service'?'双端封堵　·　向上抽出 0.84 m　·　不占 B1 吊具行程':shots.trace.note
+    }
+    const dirs={service:[1.5,.32,.78],dock:[-.77,1.17,.045],pick:[.65,1.05,.42],output:[-.87,.16,.31],route:[.95,.24,.48],under:[1.2,.29,.42],hall:[-.68,.87,.91]}
     orbit.target.copy(next)
-    const dist=key==='dock'?Math.max(5.1,5.1*innerHeight/(innerWidth-margin-28)):key==='pick'?2.12:key==='hall'?3.45:2.54
+    const dist=key==='dock'?Math.max(5.1,5.1*innerHeight/(innerWidth-margin-28)):key==='service'?2.57:key==='pick'?2.12:key==='hall'?3.45:2.54
     camera.position.copy(next).addScaledVector(vector(dirs[key]).normalize(),dist*(key!=='dock'&&innerWidth<550?1.45:1))
     camera.layers.set(key==='hall'?deckLayer:trackLayer)
-    if(['pick','dock'].includes(key)){camera.layers.enable(13);camera.layers.enable(14)}
+    if(['pick','dock','service'].includes(key)){camera.layers.enable(13);camera.layers.enable(14)}
     camera.fov=51
     camera.updateProjectionMatrix()
     followKey=key
@@ -134,7 +139,7 @@ export function hadesView(camera,orbit,controller,wake){
    const dir=camera.position.clone().sub(focus).normalize()
    cut.setFromNormalAndCoplanarPoint(dir.clone().negate(),focus.clone().addScaledVector(dir,.356))
    renderer.clippingPlanes=[cut]
-  }else if(mode==='wells')renderer.clippingPlanes=[new T.Plane(new T.Vector3(0,-1,0),-8.29)]
+  }
   try{renderer.render(scene,camera)}finally{renderer.clippingPlanes=old}
  }
  return {draw,render,select,toggle,fit,mode:()=>mode,selectSeat:i=>{selection=i}}

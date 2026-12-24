@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import {hadesTransit} from './hadesTransit.js'
 import {hadesCargo} from './hadesCargo.js'
 import {buildHades} from './hadesRig.js'
-import {intakePose,lifts,pointFor} from './hadesSpec.js'
+import {intakePose,lifts,pointFor,serviceStroke} from './hadesSpec.js'
 import {crossRig} from './crossRig.js'
 import {pressure} from './pressure.js'
 import {fittings} from './portTransit.js'
+import {pose} from './crossLine.js'
 import {occupied} from './hadesLedger.js'
 const pen=new Proxy({},{get:(o,k)=>o[k]||(()=>{})})
 globalThis.document={createElement:()=>({getContext:()=>pen})}
@@ -40,6 +41,33 @@ for(const part of [line.fixed,model.frame,model.shell,model.hall.room,model.hall
  model.route.getObjectByName('接收锁室及护缘'),model.gallery.root])inspect(part)
 // Continuous swept volume for each straight movement. The casing is
 // 416 × 342.5 × 340 mm incl. catches. Use the full bounding volume.
+// Verify the maintenance swept volume and not just the two end poses.
+const pack=model.route.getObjectByName('LC-01 / 可拆密封件')
+const box=new T.Box3().setFromObject(pack,true)
+const stowed=pack.position.y
+box.max.y+=serviceStroke
+assert.ok(ctl.inspect()&&!ctl.start(0,'I'))
+ctl.advance(5.5);sync()
+assert.equal(pack.position.y,stowed+serviceStroke)
+assert.equal(ctl.load(),.18)
+ctl.advance(7);sync()
+assert.equal(pack.position.y,stowed)
+assert.equal(ctl.snapshot().checks,1)
+for(const {tri,bounds,id} of shapes)if(box.intersectsBox(bounds)){
+ assert.ok(!box.intersectsTriangle(tri),'seal cartridge vs '+id+' '+bounds.min.toArray().join('/'))
+}
+// The B1 trolley can pass, deliver and return in any phase of inspection.
+const moving=line.rig.children.filter(o=>o!==line.fixed&&!o.isLight)
+for(let i=0;i<4;i++)for(let k=0;k<=400;k++){
+ const t=26+.05*k
+ line.sync({line:pose(t,i),receipts:[4,4,4,4]})
+ for(const o of moving)if(o.visible){
+  const other=new T.Box3().setFromObject(o,true)
+  assert.ok(!box.intersectsBox(other),'B1 vs cartridge seat '+i+' t='+t+' '+o.name)
+ }
+}
+sync()
+inspect(pack)
 const extent=new T.Vector3(.208,.17125,.17)
 const errors=new Map()
 function sweep(a,b,cage=false){

@@ -65,7 +65,7 @@ if(active){
  x.sync(intake,{receipts:[2]})
  mesh('B',x.shell,x.hall.room,x.hall.roof)
  mesh('guide',x.external)
- mesh('outlet',x.outlet,x.route.getObjectByName('四座侧取执行器'))
+ mesh('outlet',x.outlet,x.route.getObjectByName('四座侧取执行器'),x.route.getObjectByName('LC-01 / 可拆密封件'))
  mesh('support',x.frame)
  mesh('people',x.gallery.root,...controls.entries.filter(e=>e.id==='HAD').map(e=>e.parent))
  mesh('B1',line)

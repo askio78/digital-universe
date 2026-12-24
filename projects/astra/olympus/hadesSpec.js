@@ -47,6 +47,15 @@ export function intakePose(job){
   test:Math.max(linear(t,9.5,10)-Number(t>=10),linear(t,37,40)-Number(t>=40),0)}
 }
 
+// In-cell extraction of the output-side seal pack. Both isolation
+// shutters remain mechanically shut for this entire no-cargo inspection.
+export const serviceOrigin=[309.245,-9.18,7.055],serviceStroke=.84,serviceEnd=12
+export function inspectPose(t){
+ const dy=serviceStroke*(smooth(linear(t,2,5))-smooth(linear(t,7,10)))
+ const phase=t<2?'双闸封堵':t<5?'向上抽出':t<7?'检查密封件':t<10?'回座锁紧':'复位检漏'
+ return {dy,phase,fraction:t/serviceEnd}
+}
+
 // Configurable quasi-static simulator inputs. Never inherit the central
 // vessel's proof ratings or present a design load as a measured vessel mass.
 export const proof=Object.freeze({mass:300,parent:50000,trim:0,accel:1,factor:1.5,add:0,
