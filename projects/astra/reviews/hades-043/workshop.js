@@ -32,14 +32,18 @@ function consoleAt(p,b,x,y,z){
  lamp(p,ice,x,y+1.3,z-.16,1.62,.42,.07)
  for(let i=0;i<4;i++)b.box(i===0?gold:steel,x-.68+i*.47,y+1.016,z+.12,.3,.045,.22)
 }
-export function intake(p) {
+// Keep the archived planning prop intact. The installed model replaces
+// the dummy consignments, figures and solid deck with live equipment.
+export function intake(p,live=false) {
  const g=group(p,'HAD-01 · 接收与清洁值班区')
  const f=-10.7
  part(g,'接收层',b=>{
-  b.slab(navy,316,f-.46,-60,39.45,.82,35.65,4.9)
-  b.slab(silver,316,f-.083,-60,39.2,.16,35.3,4.91)
-  b.slab(0x496b82,316,f,-48.35,34.6,.12,11.2,2.95)
-  b.slab(0x634331,316,f,-65.5,36.8,.12,22.25,4.52)
+  if(!live){
+   b.slab(navy,316,f-.46,-60,39.45,.82,35.65,4.9)
+   b.slab(silver,316,f-.083,-60,39.2,.16,35.3,4.91)
+   b.slab(0x496b82,316,f,-48.35,34.6,.12,11.2,2.95)
+   b.slab(0x634331,316,f,-65.5,36.8,.12,22.25,4.52)
+  }
   for(let i=0;i<23;i++){
    const x=300.6+1.4*i
    for(const z of [-50.4,-48.04])b.box(ice,x,f+.091,z,1.29,.022,.078)
@@ -53,14 +57,14 @@ export function intake(p) {
   }
   // Clear the 2.56 m personnel portals and separate penetrations for
   // the sealed guide and future capped pipe. Keep a low guard elsewhere.
-  for(const [a,c] of [[301.7,302.91],[306.09,308.17],[309.47,315.53],[318.71,321.95],[323.05,330.3]]){
+  if(!live)for(const [a,c] of [[301.7,302.91],[306.09,308.17],[309.47,315.53],[318.71,321.95],[323.05,330.3]]){
    b.box(steel,(a+c)/2,f+.4,-42.48,c-a,.9,.35)
   }
   // Windows on the one continuous pressure partition.
   b.box(navy,316,f+.48,-54,38.16,.92,.32)
   b.box(white,316,f+3.1,-54,38.16,.37,.34)
-  for(let i=0;i<=10;i++){
-   const x=297.06+i*3.789
+  for(let i=0;i<=(live?9:10);i++){
+   const x=live?297.06+i*4.21:297.06+i*3.789
    b.box(steel,x,f+1.6,-54,.22,3.2,.37)
    b.box(gold,x,f+1.09,-53.8,.136,.13,.1)
   }
@@ -75,8 +79,18 @@ export function intake(p) {
   }
   for(const [i,x] of [304.5,317.12].entries()){
    b.box(navy,x,f+.1,-51.72,2.4,.09,2.2)
-   consoleAt(g,b,x,f+.14,-52.48)
-   worker(b,x,f+.16,-51.43,i?rust:white)
+   if(!live)consoleAt(g,b,x,f+.14,-52.48)
+   else{
+    b.slab(navy,x,f+.53,-52.48,2.1,.89,.8,.13)
+    b.box(silver,x,f+1,-52.48,2.18,.092,.91)
+    b.box(ink,x-.23,f+1.29,-52.55,1.35,.437,.148)
+    b.box(steel,x+.749,f+1.11,-52.51,.43,.115,.44)
+    for(let j=0;j<6;j++){
+     b.box(j===0?gold:j===5?ice:steel,x-.78+.206*j,f+1.09,-52.19,.154,.047,.156)
+     b.box(j<2?jade:ice,x+.621+.051*j,f+1.175,-52.47,.035,.038,.15)
+    }
+   }
+   if(!live)worker(b,x,f+.16,-51.43,i?rust:white)
   }
   // 4 x 3 m shift handover, and tools/change station on the aft side.
   b.box(steel,325.5,f+.1,-45.59,4,.09,3)
@@ -101,18 +115,18 @@ export function intake(p) {
   }
   b.box(jade,rx,f+.12,rz-1.71,2,.035,.13)
   // The clean side retains a level route over the sealed passage.
-  b.slab(ink,308.82,f+1.66,-44.78,2.75,3.35,3.18,.48)
+  if(!live)b.slab(ink,308.82,f+1.66,-44.78,2.75,3.35,3.18,.48)
   b.slab(rust,308.82,f+3.38,-44.78,2.16,.18,2.66,.27)
   b.slab(ink,308.82,f+3.52,-44.78,1.13,.16,1.74,.21)
   b.slab(navy,322.5,f+.76,-44,1.18,1.5,1.58,.15)
   b.box(0xc485f0,322.5,f+1.54,-44,1.03,.16,.38)
-  b.slab(steel,308.82,f+.86,-58.65,3.35,1.74,4.14,.5)
-  for(const z of [-57.63,-59.63]){
+  if(!live)b.slab(steel,308.82,f+.86,-58.65,3.35,1.74,4.14,.5)
+  if(!live)for(const z of [-57.63,-59.63]){
    b.box(ink,308.82,f+1.74,z,3.2,.2,.39)
    b.box(gold,308.82,f+1.84,z,2.97,.1,.19)
   }
-  b.box(ink,316,f+.68,-62.75,30,1.31,3.05)
-  for(let i=0;i<31;i++)b.box(steel,301.9+i*.94,f+1.39,-62.75,.48,.14,2.78)
+  b.box(ink,316,f+(live?.77:.68),-62.75,30,live?1.55:1.31,3.05)
+  for(let i=0;i<31;i++)b.box(steel,301.9+i*.94,f+(live?1.60:1.39),-62.75,.48,.14,2.78)
   for(const d of [-1,1])b.box(rust,316,f+1.39,-62.75+d*1.32,29.9,.22,.16)
   // Space allocated for future processing equipment below.
   for(const [n,x] of [304,316,328].entries()){
@@ -128,13 +142,13 @@ export function intake(p) {
    }
    for(const d of [-1,1])b.box(c,x+d*4.91,f+.09,-68.34,.12,.05,10.38)
   }
-  for(const x of [304.3,308.82,314.1,320.1]){
+  if(!live)for(const x of [304.3,308.82,314.1,320.1]){
    b.slab(rust,x,f+1.89,-62.77,1.53,.86,1.46,.13)
    for(const d of [-1,1])b.box(ink,x+d*.5,f+1.99,-62.77,.1,.86,1.5)
   }
  })
- tint(g,0x4ddcfe,316,f+1.968,-54,38,2.12,.14,.33)
- sealed(g,internal,railSize,gold,'下穿清洁走道')
+ tint(g,0x4ddcfe,316,f+1.968,-54,38,2.12,.14,live?.091:.33)
+ if(!live)sealed(g,internal,railSize,gold,'下穿清洁走道')
  return g
 }
 export function layers(p){

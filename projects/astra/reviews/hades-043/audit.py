@@ -6,8 +6,8 @@ import numpy as np
 import json, sys, subprocess as sp, tempfile, itertools
 
 src=Path(__file__).resolve().parent
-def survey(root):
-    sp.run(['node',str(src/'survey.mjs'),str(root)],check=True)
+def survey(root,active=False):
+    sp.run(['node',str(src/'survey.mjs'),str(root)]+(['--live'] if active else []),check=True)
     sp.run(['c++','-std=c++17','-O3','-fPIC','-shared',str(src/'clearance.cpp'),'-o',str(root/'measure.so')],check=True)
     gap=ct.CDLL(str(root/'measure.so')).gap
     vec=np.ctypeslib.ndpointer(dtype='float64',flags=['C_CONTIGUOUS'])
@@ -45,7 +45,7 @@ def survey(root):
     # separated at the plane before the LC-01 cell (wall at Z=6.65).
     b1=mesh('B1')
     main=b1[b1[:,:,2].min(1)<6.32]
-    assert dist('guide','B1')==0 and dist('people','G01')==0
+    assert dist('guide','B1')==0 and dist('people','G01')==0,(dist('guide','B1'),dist('people','G01'))
     assert dist('support','lattice')==0
     assert dist('Boriginal','port24')==0
     assert dist('C','damage')==0
@@ -86,8 +86,9 @@ def survey(root):
     return out
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as t:
-        data=survey(Path(t))
-    target=src/'clearances.json'
+        live='--live' in sys.argv
+        data=survey(Path(t),live)
+    target=(src/'../../olympus/acceptance/hades-clearances.json' if live else src/'clearances.json')
     if '--record' in sys.argv:
         target.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
     else:

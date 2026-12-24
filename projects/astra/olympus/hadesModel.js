@@ -53,12 +53,42 @@ function placard(parent){
   face.position.set(0,11.04*s,1);face.rotation.x=-s*Math.PI/2;if(s<0)face.rotateZ(Math.PI);parent.add(face)
  }
 }
-export function armour(parent){
- const {slab,box,finish}=batch(parent)
- slab(dark,0,0,0,38,20,34,5)
+export function armour(parent,live=false){
+ const {slab,box,put,finish}=batch(parent)
+ if(live)slab(dark,0,-3.34,0,38,13.32,34,5)
+ else slab(dark,0,0,0,38,20,34,5)
  for(const s of [-1,1]){
-  slab(iron,0,s*5.4,0,39.3,7.2,35.4,5.3)
-  slab(red,0,s*8.2,0,39.5,1,35.6,5.3)
+  if(!live||s<0){
+   slab(iron,0,s*5.4,0,39.3,7.2,35.4,5.3)
+   slab(red,0,s*8.2,0,39.5,1,35.6,5.3)
+  }else{
+   // Hollow upper storey. The inboard face receives the two personnel
+   // galleries, the new box rail and an independently blanked sleeve.
+   for(const c of [-1,1]){
+    box(iron,c*19.5,6.19,0,.38,5.71,24.4)
+    box(red,c*19.68,8.2,0,.13,1,24.3)
+    for(const d of [-1,1])for(const [t,y,h,r] of [[iron,6.19,5.71,0],[red,8.2,1,.14]]){
+     const a=new T.Vector3(c*19.5,y,d*12.06),b=new T.Vector3(c*14.05,y,d*17.54)
+     const v=b.clone().sub(a)
+     const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,1,0),-Math.atan2(v.z,v.x))
+     put(t,new T.BoxGeometry(v.length()+.25,h,.33),(a.x+b.x)/2+r*c,y,(a.z+b.z)/2+r*d,q)
+    }
+   }
+   box(iron,0,6.19,-17.55,28.4,5.71,.33)
+   box(red,0,8.2,-17.72,28.4,1,.15)
+   for(const [a,b] of [[-14.18,-13.12],[-9.88,-7.60],[-6.76,-.5],[2.74,6.16],[6.84,14.18]]){
+    box(iron,(a+b)/2,6.19,17.55,b-a,5.71,.33)
+    box(red,(a+b)/2,8.2,17.72,b-a,1,.15)
+   }
+   for(const x of [-11.5,1.12]){
+    box(dark,x,4.26,17.55,3.24,1.84,.34)
+    box(red,x,8.95,17.55,3.24,.27,.36)
+   }
+   box(iron,-7.18,7.75,17.55,.84,2.84,.33)
+   box(iron,-7.18,4.39,17.55,.84,2.1,.33)
+   box(iron,6.5,7.36,17.55,.68,3.58,.33)
+   box(iron,6.5,4.03,17.55,.68,1.37,.33)
+  }
   slab(plate,0,s*9.77,0,36,1.5,33,5)
   slab(dark,0,s*10.58,0,20,.76,25,2)
   for(const k of [-1,1]){
@@ -71,6 +101,7 @@ export function armour(parent){
    box(black,k*19.7,0,s*6,.56,15,5)
    for(let j=-5;j<=5;j++)box(iron,k*19.98,j*1.22,s*6,.09,.5,4.5)
    for(const h of [-1,1]){
+    if(live&&s>0&&h>0&&k<0)continue
     box(plate,11.5*k,h*4.9,s*17.8,3,5,.36)
     box(red,11.5*k,h*4.9,s*18,1.2,5,.06)
     box(hot,k*8,h*1.46,s*17.77,2,.19,.18)

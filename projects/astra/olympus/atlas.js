@@ -37,10 +37,10 @@ export const sections=[
  ...[1,-1].flatMap(d=>levels.map((y,i)=>[prefix(d)+(i?' 上层':' 下层'),316,41*d,110,72,y-5.76,label(d)+'机库 · 4 个标准位、通高机务间、密封候船厅与备用梯'])),
  ['机库双梯',314,0,31,23,-1.7,'主梯 324.5 m · 备用梯 303.4 m · 上下两层各有同层连廊'],
  ['双舷转运',318,0,91,113,-5.61,'样品筒从两侧货梯汇入 LC-01 转接井 · 货物专用'],
- ['动力配电台',524,8,8.5,14,-1.7,'PM-01 · 普罗米修斯配电、热控与备用支路，机组在密封检修廊下方'],
  ['X02 接收层',316,-60,41,37,-10.78,'HAD-01 · 查箱、复核、检修、交班、装备与避难，隔窗观察密封分流'],
  ['X02 双井',310.81,-31,21,29,-10.78,'HX-A 与 HX-B 下降 9 米，双闸分区，两井共用 G01'],
  ['HAD-01 侧取',309.6,-21,8,66,-12.74,'原座旁取箱，密封导轨从清洁侧下穿，设备专用'],
+ ['动力配电台',524,8,8.5,14,-1.7,'PM-01 · 普罗米修斯配电、热控与备用支路，机组在密封检修廊下方'],
  ['舰桥应急席',88,4,10,9,28.3,'PM-E · 独立应急电源监控与黑启动，沿左舷指挥走道抵达']
 ]
 export function portSections(fit=fittings(),drop=()=>0){
@@ -96,8 +96,8 @@ export function atlas(camera,orbit,wake,prepare,exit,ops,berth=()=>mainBay){
    areas[i]=['信使号',b.x,b.z,15,23,b.y-1.7,b.id+' · EX-01 驾驶位、乘客位、储物区与双门']
   }
   const [name,x,z,w,d,y,desc,hub]=areas[i]
-  slider.max=['机库双梯','双舷转运'].includes(name)?47:/^H[LR] /.test(name)?12.35:name==='B1 回运线'?10:['舰桥升降井','舰桥应急井'].includes(name)?34:name==='设备间'?10:4
-  slider.value=['机库双梯','双舷转运'].includes(name)?46:/^H[LR] /.test(name)?6.15:name==='B1 回运线'?9.7:['舰桥升降井','舰桥应急井'].includes(name)?33:name==='设备间'?5:1.7
+  slider.max=name==='X02 双井'?13.5:['机库双梯','双舷转运'].includes(name)?47:/^H[LR] /.test(name)?12.35:name==='B1 回运线'?10:['舰桥升降井','舰桥应急井'].includes(name)?34:name==='设备间'?10:4
+  slider.value=name==='X02 双井'?11.5:name==='X02 接收层'?3.35:name==='HAD-01 侧取'?3.94:['机库双梯','双舷转运'].includes(name)?46:/^H[LR] /.test(name)?6.15:name==='B1 回运线'?9.7:['舰桥升降井','舰桥应急井'].includes(name)?33:name==='设备间'?5:1.7
   $('areaTitle').textContent=name
   $('areaDesc').textContent=desc
   tabs.forEach((el,j)=>el.classList.toggle('on',i===j))

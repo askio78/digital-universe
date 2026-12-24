@@ -83,7 +83,7 @@ export function orders(live,rail,monitor,wake){
   if(seed==='hades'){
    // Isolated instructor fixture. Three shipments, ten completed M02
    // filtration cycles and four already-signed parcels. Never seed live stock.
-   demoRows.forEach(r=>{r.sent=[0,0,15]})
+   demoRows.forEach(r=>{delete r.retired;r.sent=[0,0,15]})
    training.state={recovered:[0,0,0,0,20,0],loops:[0,0,20],bLine:{loads:[4,4,4,4]}}
    seed=false
   }

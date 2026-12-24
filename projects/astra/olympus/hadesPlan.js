@@ -154,8 +154,8 @@ export function hadesPlan({root,items,camera,orbit,wake,frame,mounts,shade}){
   }
   guard.visible=!open&&visible.flight;common.visible=!open
   cargo.visible=visible.cargo;pipe.visible=visible.pipe
-  for(const {body,k,id:code,planned} of items){
-   body.visible=!open&&!planned&&(visible.safe&&k===7||k===1&&visible.crew||k===5&&visible.cargo||visible.safe&&['M01','M02','O2','设备间','检疫加工','泊位'].includes(code))
+  for(const {body,k,id:code,planned,owner} of items){
+   body.visible=owner!=='X02'&&!open&&!planned&&(visible.safe&&k===7||k===1&&visible.crew||k===5&&visible.cargo||visible.safe&&['M01','M02','O2','设备间','检疫加工','泊位'].includes(code))
    body.material.opacity=.32;body.renderOrder=93
   }
   for(const b of $('hOptions').children)b.classList.toggle('on',b.dataset.opt===id)

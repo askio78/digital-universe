@@ -9,10 +9,13 @@ import { pressure } from '../../olympus/pressure.js'
 import { pressureRig } from '../../olympus/pressureRig.js'
 import { rescueRail } from '../../olympus/rescueRail.js'
 import { rescueLift } from '../../olympus/rescueLift.js'
-export function baseline() {
+export function baseline(active=false) {
  const root=new T.Group(),line=new T.Group(),empty={x:100,y:0,z:0}
  const lock=pressure(fittings(24)),emergency=rescueRail(rescueLift(empty)),dc=pressureRig(lock,emergency)
- const transport=crossRig(line)
+ // This study compares against V0.42.0. Exclude the later HAD and
+ // common-gallery lock hardware from its before-installation mesh.
+ for(const e of dc.entries)if(['HAD','G01'].includes(e.id))e.parent.removeFromParent()
+ const transport=crossRig(line,active)
  transport.sync({receipts:[2,0,0,0]}) // review prop only
  const boat=sortie(empty)
  const slots=engineering().s.slots
@@ -31,5 +34,5 @@ export function baseline() {
  berth.update(boat.s,boat.desk)
  arch(24)
  root.add(ship,line,dc.root,emergency.root)
- return {root,ship,stages,homePort,berth,mounts,library,rings,crewHall,line,dc:dc.root,emergency:emergency.root,refit,arch}
+ return {root,ship,lock,transport,controls:dc,stages,homePort,berth,mounts,library,rings,crewHall,line,dc:dc.root,emergency:emergency.root,refit,arch}
 }

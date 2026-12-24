@@ -15,7 +15,8 @@ const {cells,levels,hoists}=await import('../../olympus/hangars.js')
 const {riseOptions}=await import('../../olympus/harbour.js')
 const {layout}=await import('../../olympus/shipPlan.js')
 const {limit,seal}=await import('../../olympus/crossLine.js')
-const {root,stages,homePort,berth,mounts,library,crewHall,line,dc,refit,arch}=baseline()
+const active=process.argv.includes('--live')
+const {root,stages,homePort,berth,mounts,library,crewHall,line,dc,refit,arch,transport,controls,lock}=baseline(active)
 function mesh(name,...groups){
  const data=[],v=new T.Vector3(),mt=new T.Matrix4()
  for(const group of groups){
@@ -52,6 +53,23 @@ for(const id of ['A','B','C']){
  mesh(id+'original',former(null,id))
  mesh(id+'extended',extension(null,id))
 }
+if(active){
+ // Same assembly and static contact exceptions as the flight build.
+ // Newly installed gates belong to HX corridors, not to pre-existing obstacles.
+ const {buildHades}=await import('../../olympus/hadesRig.js')
+ const {hadesTransit}=await import('../../olympus/hadesTransit.js')
+ const {hadesCargo}=await import('../../olympus/hadesCargo.js')
+ const live={state:{bLine:{loads:[2]},recovered:[0,0,0,0,2,0]}}
+ const intake=hadesCargo(live,{state:{demo:false}},{powered:()=>true},lock)
+ const x=buildHades(null,transport,hadesTransit({x:100,y:0,z:0},lock),lock,controls)
+ x.sync(intake,{receipts:[2]})
+ mesh('B',x.shell,x.hall.room,x.hall.roof)
+ mesh('guide',x.external)
+ mesh('outlet',x.outlet,x.route.getObjectByName('四座侧取执行器'))
+ mesh('support',x.frame)
+ mesh('people',x.gallery.root,...controls.entries.filter(e=>e.id==='HAD').map(e=>e.parent))
+ mesh('B1',line)
+}
 boxes('addition',[auxiliary])
 for(const j of [2,3]){
  for(const m of library){
@@ -59,7 +77,7 @@ for(const j of [2,3]){
  }
  refit(j,null)
 }
-const existing=layout()
+const existing=layout().filter(o=>o.owner!=='X02'&&o.id!=='G01 双闸')
 boxes('water',existing.filter(o=>o.id==='净水干管').map(o=>o.box))
 for(const [k,ids] of Object.entries({O2:['O2','外甲板巡检'],L03:['L03','短颈检修层'],window:['B1 观察窗','B1 巡检梯']})){
  boxes(k,existing.filter(o=>ids.includes(o.id)).map(o=>o.box))

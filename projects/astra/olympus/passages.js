@@ -104,7 +104,7 @@ export function passages(fit=fittings(),home=mainBay){
   place(10,id,id+' · '+side+'井入口','走进轿厢后按 R，下降 9 m 到清洁侧')
   link(id,add(id+'-top',x,landing))
   link(id+'-top',deck(id+'-base',x,landing),'hades',-apron+(i?2:0))
-  line(id+'-base',deck(id+'-turn',x),deck(i?'had2':'had1',x,-51.26))
+  line(id+'-base',deck(id+'-turn',x),deck(i?'had2':'had1',x,-50.93))
  }
  const branch=(id,x,z)=>link(deck(id+'-aisle',x),deck(id,x,z))
  branch('hadService',311.56,-45.35)

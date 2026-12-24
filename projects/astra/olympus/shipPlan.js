@@ -138,6 +138,7 @@ export function layout(fit){
  for(const link of segments('B'))put(isBuilt(link)?'B1 回运线':'回运支线',5,trunkBox(link),!isBuilt(link),link.rotor?431:0)
  put('B1 巡检梯',1,[304.5,-6.25,14,3,8.6,9.6])
  put('B1 观察窗',5,[305.5,-9,9.29,5,2.6,2.65])
+ const firstX02=list.length
  put('HAD-01 清洁侧',8,[316,-8.5,-48,39.4,6.7,12])
  put('HAD-01 密封分流',8,[316,-8.5,-66,39.4,6.7,23.5])
  put('避难与通信',1,[329.85,-9,-45.76,4,3.35,3.7])
@@ -147,6 +148,7 @@ export function layout(fit){
  for(const [i,x] of [304,316,328].entries())put('HAD-0'+(2+i)+' 预留',8,[x,-15.67,-60,11.4,6.45,34.4],true)
  put('HAD-05 预留',8,[316,-23.1,-60,34.8,6.8,34.4],true)
  put('X02 下挂预留',8,auxiliary,true)
+ list.forEach((row,i)=>{if(i>=firstX02||row.id==='HAD 双闸')row.owner='X02'})
  return list.concat(portBlocks(fit))
 }
 const $=id=>document.getElementById(id)
@@ -210,7 +212,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned,vessel} of layout(portOps?.s.fit)){
+  for(const {id,k,box,hub,angle,planned,vessel,owner} of layout(portOps?.s.fit)){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}
@@ -224,7 +226,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
     edge=new T.LineSegments(new T.EdgesGeometry(geo),mat)
     edge.computeLineDistances();edge.renderOrder=92;body.add(edge)
    }
-   const item={id,body,edge,k,planned,box,hub,angle}
+   const item={id,body,edge,k,planned,box,hub,angle,owner}
    items.push(item)
    if(k===7)blocks.push(Object.assign(item,{vessel,original:box.slice(3)}))
   }

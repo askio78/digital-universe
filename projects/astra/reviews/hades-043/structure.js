@@ -15,10 +15,10 @@ export function part(p,n,fn){
  fn(b);b.finish()
  return g
 }
-export function housing(p,key){
+export function housing(p,key,live=false){
  const g=group(p,'X02 · '+key)
  g.position.set(...sites[key].at)
- armour(g)
+ armour(g,live)
  return g
 }
 export function former(p,key){

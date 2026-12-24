@@ -6,7 +6,7 @@ import {releaseAt,clearAt,completeAt} from './hadesLedger.js'
 export {lifts,lockLevels,floor,legs,rail,internal,sites,shell,auxiliary,takeoff}
 export const apron=-9,upper=-22,doorZ=-20.5,lower=-23.5
 export const pitch=2.71
-export const pointFor=({lane,index})=>[(lane==='Q'?328:316)+(index%3-1)*pitch,-7.55,index<3?-68.34:-70.76]
+export const pointFor=({lane,index})=>[(lane==='Q'?328:316)+(index%3-1)*pitch,-7.54,index<3?-68.34:-70.76]
 export const zones={industrial:[316,-9,-69.55],isolation:[328,-9,-69.55],organic:[304,-9,-69.55]}
 export const stages=[
  [0,'复核箱号与座锁'],[1,'侧取夹爪伸出'],[3,'微升脱座'],[releaseAt,'密封侧取'],[7,'接收侧开门'],
@@ -26,7 +26,7 @@ export function intakePose(job){
  const {t,seat}=job,[x,y,z]=slot(seat)
  const dest=pointFor(job),finalX=dest[0],high=-7.32
  const keys=[
-  [3,slot(seat)],[releaseAt,[x,y+.115,z]],[6.4,[308.9,y+.115,z]],
+  [3,slot(seat)],[releaseAt,[x,y+.076,z]],[6.4,[308.9,y+.076,z]],
   [7,[308.9,y,z]],[7.5,[308.9,y,z]],[9,[308.9,y,6.85]],
   [10.5,[308.9,y,6.85]],[11.65,rail[1]],[12,rail[1]],[13.45,rail[2]],[14,rail[3]],
   [17,rail[4]],[17.5,rail[5]],[18.2,rail[6]],[19,rail[7]],[28,rail[8]],

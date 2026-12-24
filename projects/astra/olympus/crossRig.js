@@ -4,7 +4,7 @@ import {points,pose,slot,limit,seal} from './crossLine.js'
 const steel=0x657d91,ink=0x172938,black=0x09121d,white=0xcbd8de,orange=0xf5842b
 const ice=0x87eaff,amber=0xffae43,mint=0x55ffcc
 const [cab,foot,bend,base,port]=points
-export function crossRig(scene){
+export function crossRig(scene,active=false){
  const rig=new T.Group(),fixed=new T.Group(),geo=new T.BoxGeometry(),mats=new Map()
  rig.name='B1 / M02 → LC-01';rig.add(fixed);scene.add(rig)
  function box(g,c,x,y,z,w,h,d){
@@ -65,7 +65,18 @@ export function crossRig(scene){
  b(ink,x,-10.35,z,8,.13,6);b(ink,x,-7.68,z,8,.12,6)
  b(steel,316,y,z,.17,2.6,6);b(ink,x,y,12.66,8,2.6,.12)
  for(const k of [-1,1]){
-  b(steel,x+k*2.27,y,6.65,3.46,2.6,.13)
+  if(!active||k>0)b(steel,x+k*2.27,y,6.65,3.46,2.6,.13)
+  else{
+   // Replace only the 0.78 × 0.72 m side panel. Retain the window,
+   // overhead hoist and entry jamb. Frame the small opening on four edges.
+   for(const [a,c] of [[308,308.51],[309.29,311.46]])b(steel,(a+c)/2,y,6.65,c-a,2.6,.13)
+   for(const [a,c] of [[-10.3,-9.54],[-8.82,-7.7]])b(steel,308.9,(a+c)/2,6.65,.78,c-a,.13)
+   for(const s of [-1,1]){
+    b(orange,308.9+s*.446,-9.18,6.69,.112,.94,.22)
+    b(ink,308.9,-9.18+s*.415,6.69,.78,.11,.23)
+    for(const d of [-1,1])b(white,308.9+s*.446,-9.18+d*.36,6.816,.042,.04,.03)
+   }
+  }
   b(black,312+k*.56,y,6.7,.13,1.5,.28)
   b(amber,312+k*.56,y,6.85,.038,1.42,.021)
   b(ink,x,y+k*.99,6.65,1.16,.64,.13)
@@ -113,8 +124,8 @@ export function crossRig(scene){
  const loads=[]
  for(let i=0;i<limit;i++){
   const [a,h,c]=slot(i)
-  b(ink,a,-9.78,c,.72,.89,.85)
-  b(steel,a,h-.21,c,.84,.102,.91)
+  b(ink,a,active?-9.79:-9.78,c,.72,.89,.85)
+  b(steel,a,h-(active?.213:.21),c,.84,.102,.91)
   for(const k of [-1,1])b(orange,a,h-.128,c+k*.269,.58,.082,.059)
   tag(fixed,'B1   /   0'+(i+1),a-.373,-9.64,c,.65,-Math.PI/2)
   const lamp=box(rig,ice,a-.43,h-.21,c,.015,.046,.51)
@@ -143,6 +154,7 @@ export function crossRig(scene){
  for(let j=0;j<4;j++){
   for(const k of [-1,1]){
    b(ink,312+k*1.82,-8.93,6.77,.08,.35,.13)
+   if(active&&k<0&&j>=2)continue
    b(steel,312+k*(1.25+.65*j),-9,6.735,.572,2.38,.11)
    b(orange,312+k*(1.25+.65*j),-9.64,6.798,.53,.046,.017)
   }
@@ -184,10 +196,11 @@ export function crossRig(scene){
  const key=new T.DirectionalLight(0xfff0d8,3.35);key.position.set(-4,5,3);rig.add(key)
  rig.traverse(o=>o.layers.set(o.isLight?14:13))
  const home=pose(0,0)
- let prev,old,book
- function sync(state){
+ let prev,old,book,previousSeat
+ function sync(state,hiddenSeat=-1){
   const p=state.line||home,rows=state.receipts
-  if(prev===p&&old===rows&&book===state.returns)return
+  if(prev===p&&old===rows&&book===state.returns&&hiddenSeat===previousSeat)return
+  previousSeat=hiddenSeat
   book=state.returns
   prev=p;old=rows
   lifts[0].position.set(cab[0],Math.max(-4.25,p.car[1]),cab[2])
@@ -204,7 +217,7 @@ export function crossRig(scene){
   }
   loads.forEach(({crate,lamp},i)=>{
    const pending=state.line?i===p.i&&p.t<seal:i===(state.nextSeat??rows.length)&&state.returns?.counts[4]>(state.accepted??rows.reduce((a,b)=>a+b,0))
-   crate.visible=!!rows[i]||!!pending
+   crate.visible=i!==hiddenSeat&&(!!rows[i]||!!pending)
    crate.position.set(...(pending?p.box:slot(i)))
    lamp.material=mats.get(rows[i]?mint:pending?amber:ice)
   })
@@ -225,5 +238,5 @@ export function crossRig(scene){
    cam.lookAt(a,h-.02,c)
   }
  }
- return {sync,follow}
+ return {sync,follow,rig,fixed,loads,parcel:()=>loads[0].crate.clone()}
 }

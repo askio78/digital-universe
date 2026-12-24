@@ -16,18 +16,24 @@ for(const rise of [18,24,30]){
  for(const z of dc.zones){
   const f=pressure(map.fit),start=node(z.target)
   assert.ok(start&&z.contains(start),z.id)
-  for(const id of ['L01','HL','HR'])f.fail(id)
+  for(const id of ['L01','HL','HR','HAD'])f.fail(id)
   assert.ok(f.isolate(z.id,'leak',start),z.id)
   const escape=pathsTo(map,f.exit(start),f)
   for(const p of map.places){
    if(p.id.endsWith('-out'))continue
-   const steps=itinerary(escape,p)
+   const shelter=z.id==='G01'&&p.plane==='hades'
+   const path=shelter?pathsTo(map,f.exit(p),f):escape
+   const steps=itinerary(path,p)
+   if(shelter){
+    assert.equal(path.end.id,'shelter')
+    assert.ok(!escape.costs.has(p)&&steps.every(n=>n.to.plane==='hades'))
+   }else if(p.plane==='hades')assert.ok(steps.some(n=>n.to.id==='HX-B-top'))
    if(z.contains(p))assert.ok(closedStop(f,p))
    if(!z.contains(p))assert.ok(!steps.some(n=>z.contains(n.to)),p.id+' traverses '+z.id)
    assert.ok(!steps.some(n=>n.kind==='lift'||n.kind==='hangar'&&n.to.x===hoists[0]))
    if(/^H[LR]/.test(p.plane))assert.ok(steps.some(n=>n.kind==='hangar'&&n.to.x===hoists[1]))
    if(p.plane==='bridge')assert.ok(steps.some(n=>n.kind==='rescue'))
-   if(steps.length)assert.ok(nextLeg(map,escape,p)?.leg,p.id)
+   if(steps.length)assert.ok(nextLeg(map,path,p)?.leg,p.id)
   }
   for(const s of muster)assert.ok(!z.contains(node(s.id)))
   if(z.id==='AX'){
@@ -89,4 +95,4 @@ for(const y of levels){
  c.step(0,-4.4);c.step(0,4.4)
  assert.ok(!c.board())
 }
-console.log('19 区 × 3 档 · 三部主梯同时停运、G01 绕行、备用导轨与载人缓降通过')
+console.log('21 区 × 3 档 · 四部主梯同时停运、G01 绕行、备用导轨与载人缓降通过')
