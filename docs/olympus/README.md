@@ -6,7 +6,9 @@
 
 [全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [双舷机库施工与验收](twin-hangars.md) · [母港 C 施工记录](port-c.md) · [港区实景](../../assets/olympus/index.html#portC) · [检修层与登舰](../../assets/olympus/index.html#portWalk) · [挂架比选](../../assets/olympus/index.html#harbourLoop) · [机械挂架](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
-**长期建造原则**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
+**最高建造原则 · 全舰一体化与无缝通行**　所有建造都要让奥林匹斯号成为一艘完整母舰。关闭快捷传送后，同一名舰员可经气闸自由出入，沿实体路线往返每个已开放功能区。人员离开、收起界面或切换镜头后，系统仍须按舰上时间和安全联锁持续运行。[设计规范](design-standard.md)
+
+**设施要求**　每个功能模块都要有实体位置、设备接口、检修空间和连续的人员路线。危险区通过密封窗观察。现场、跟踪镜头和库存共用同一批货物与作业进度。快捷入口仅供自选。[工程验收要求](../../projects/astra/olympus/AGENTS.md)
 
 > 携文明之火，潜入无尽星海。<br>
 > —— 奥林匹斯号舰铭草案

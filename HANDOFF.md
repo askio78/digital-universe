@@ -1,5 +1,7 @@
 # 奥林匹斯号 · V0.38.0 上置双舷机库与舰腹母港
 
+> **最高原则，自 V0.39.0 开始适用**　建造一艘完整、可生活和远航的母舰。关闭快捷传送，用同一名舰员经气闸自由出入，沿实体路线往返每个已开放功能区。人员离开、切换镜头或关闭面板后，各系统继续按舰上时间和安全联锁运行。后续所有施工均须按[全舰设计规范](docs/olympus/design-standard.md)验收。
+
 [V0.38.0 五页图解验收手册](assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](assets/olympus/hangar-cell.jpg) · [通高机务间](assets/olympus/hangar-shop.jpg) · [货运剖视图](assets/olympus/hangar-cargo.jpg)
 
 2026-12-23　基线 [v0.37.0](https://github.com/askio78/digital-universe/tree/v0.37.0)（8b012b0）。舰长批准六阶段改装。功能提交 91a36ed，正式快照使用标签 v0.38.0。下次先核对远端 main、标签和工作区，保留本地尚未发布的成果。
