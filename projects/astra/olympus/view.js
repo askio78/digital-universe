@@ -89,8 +89,10 @@ renderer.toneMappingExposure=1.13
 const camera=new T.PerspectiveCamera(28,1,1,6000),ortho=new T.OrthographicCamera(-1,1,1,-1,1,5000)
 const orbit=new OrbitControls(camera,canvas)
 orbit.enableDamping=true;orbit.minDistance=38;orbit.maxDistance=4500
-let stage=4,mode='all',turn=true,awake=0
-function wake(){awake=performance.now()+2000}
+let stage=4,mode='all',turn=true,awake=0,frameDue=true
+// A slow GPU or a background tab can defer the first frame past the idle
+// deadline. Retain one redraw without advancing the simulation while hidden.
+function wake(){frameDue=true;awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
 const lift=liftState(()=>pressure.failed('L01')),person=lift.s,backup=rescueLift(person)
@@ -1753,6 +1755,8 @@ function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.max(0,Math.min(.1,(now-tick)/1000));tick=now
  if(document.hidden)return
+ const redraw=frameDue||now<=awake
+ frameDue=false
  simulate(dt)
  localDesk.refresh()
  if(portDesk.safety.local())portDesk.safety.refresh()
@@ -1775,7 +1779,7 @@ function animate(now){
  if(landing.alive()){landing.draw(dt);return}
  if(inside){ringStatus();nav.refresh(now,yaw)}
  const servicing=lift.calling()||pressure.busy()||backup.moving()||pm.at()||guide.walking||arrivalLook||climb.motion()||waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
- if(inside){if(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake){
+ if(inside){if(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||redraw){
    const job=monitor.walking()&&rail.receiving
    if(!job)walk(dt)
    else{
@@ -1787,7 +1791,7 @@ function animate(now){
   }
   return
  }
- if(mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&now>awake)return
+ if(mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&!redraw)return
  command.update(lift.cabin(),turn,rings,drive,thermal(systems),driveText(engineState),grid)
  if(orbit.enabled)orbit.update(dt)
  pm.draw()

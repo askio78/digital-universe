@@ -104,7 +104,7 @@ id=>{
  routeFind.value=id;routeFind.dispatchEvent(new Event('input'))
  const b=document.querySelector('[data-pad="'+id+'"]')
  if(b.disabled)throw Error(b.title)
- b.click();checkShip.tick()
+ b.click();checkShip.tick(id==='HR-08'?4050:100)
 }
 """
 
@@ -324,7 +324,9 @@ def accept(page, test):
             assert not read()["visited"]
             click("#allowJump")
             walk("ax100")
+        # A delayed frame must still draw the destination before the next input.
         page.evaluate(JUMP, "HR-08")
+        assert "HR" in page.inner_text("#readout") and "358.5" in page.inner_text("#readout")
         tap("o")
         click("#dcStart")
         click("#dcStart", 19)
