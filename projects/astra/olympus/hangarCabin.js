@@ -142,6 +142,7 @@ function gallery(hall,d,y){
    }
   }
  })
+ board(hall,'机务值班台  /  '+label(d),285.5,y+.54,z(41.31),2.43,face(-d),'#87ecff')
  for(const x of hoists)board(hall,x===hoists[0]?'主梯   324.5':'备用梯   303.4',x,y+1.29,z(41.37),3.35,face(-d),'#87ecff')
  for(const b of set){
   board(hall,b.id+'  /  '+deckName(b.y),b.x,y+1.28,z(45.61),3.32,face(d))

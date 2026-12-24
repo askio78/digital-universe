@@ -1,3 +1,4 @@
+import {fieldDesk} from './fieldDesk.js'
 import {sectionStops} from './passagePlot.js'
 import {walkGuide} from './walkGuide.js'
 import {travelPanel} from './travelPanel.js'
@@ -275,6 +276,7 @@ function usedShortcut(){
  if(!loadingEntry)nav.markQuick()
 }
 function chooseRoute(id){
+ arrivalLook=null
  if(!inside)$('enter').click()
  guide.select(id)
  wake()
@@ -282,6 +284,7 @@ function chooseRoute(id){
 function spawn(){
  person.x=X;person.z=-1.18;yaw=Math.PI/2;pitch=.085;wake()
 }
+let arrivalLook=null
 let seated=false
 let inside=false,deck,yaw,pitch,drag,held=0
 const keys=new Set(),clamp=T.MathUtils.clamp
@@ -790,6 +793,7 @@ window.addEventListener('keydown',e=>{
  if(landing.alive()){e.preventDefault();landing.key(e);return}
  if(!inside||mission.paused())return
  if(!boat.pilot()&&!mission.active()&&!e.repeat){
+  if(['KeyE','KeyR','KeyT','KeyF','KeyG'].includes(e.code))arrivalLook=null
   if(e.code==='KeyN'){$('travelKey').click();wake();return}
   if(e.code==='KeyK'&&guide.target){guide.toggle();wake();return}
   if(['KeyW','KeyA','KeyS','KeyD','KeyR','KeyF','KeyT','Space','KeyQ'].includes(e.code))guide.stop()
@@ -839,7 +843,7 @@ canvas.onpointerdown=e=>{
 canvas.onlostpointercapture=()=>drag=null
 canvas.onpointermove=e=>{
  if(!drag)return
- guide.stop()
+ guide.stop();arrivalLook=null
  rail.delivery.lineView='';rail.delivery.follow=false;skyLift.track=false;approach=false
  if(tailCam&&(boat.flying()||flight.phase==='就座')){
   tailYaw=clamp(tailYaw-(e.clientX-drag[0])*.006,-1.32,1.32)
@@ -1028,12 +1032,21 @@ function walk(dt){
  }
  const forward=f*Math.cos(yaw)-r*Math.sin(yaw),lateral=f*Math.sin(yaw)+r*Math.cos(yaw)
  let dx=dist*forward,dz=dist*lateral
- if(f||r||circuit||mission.paused()||seated||boat.pilot())guide.stop()
+ if(f||r||circuit||mission.paused()||seated||boat.pilot()||drag){
+  guide.stop();arrivalLook=null
+ }
  const steer=guide.drive(dt)
  if(steer){
-  dx=steer.dx;dz=steer.dz
-  yaw+=clamp(Math.atan2(Math.sin(steer.angle-yaw),Math.cos(steer.angle-yaw)),-dt*4,dt*4)
+  const delta=Math.atan2(Math.sin(steer.angle-yaw),Math.cos(steer.angle-yaw))
+  if(Math.abs(delta)<1.03){dx=steer.dx;dz=steer.dz}
+  yaw+=clamp(delta,-dt*4,dt*4)
   pitch+=clamp(-pitch,-dt,dt)
+ }
+ if(arrivalLook&&!steer){
+  const [a,b]=arrivalLook,delta=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))
+  yaw+=clamp(delta,-dt*3.8,dt*3.8)
+  pitch+=clamp(b-pitch,-dt*1.6,dt*1.6)
+  if(Math.abs(delta)<.01&&Math.abs(b-pitch)<.01)arrivalLook=null
  }
  if(circuit&&(f||r||!onDeck()))circuit=null
  if(circuit){
@@ -1460,11 +1473,13 @@ build(4);size()
 const watch=shipWatch({rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
+ face(aim){arrivalLook=aim;wake()},
  prepare(){
-  release();circuit=null;approach=skyLift.track=rail.delivery.follow=false;rail.delivery.lineView=''
+  arrivalLook=null;release();circuit=null;approach=skyLift.track=rail.delivery.follow=false;rail.delivery.lineView=''
   if(monitor.duty()?.follow)monitor.follow(false)
  }
 }
+const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()=>inside,wake})
 const guide=walkGuide(trafficState)
 const nav=travelPanel(guide,trafficState,wake,quick)
 const updateHud=hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
@@ -1616,6 +1631,7 @@ function animate(now){
  const dt=Math.max(0,Math.min(.1,(now-tick)/1000));tick=now
  if(document.hidden)return
  simulate(dt)
+ localDesk.refresh()
  updateHud(now)
  if(monitor.walking()){
   monitor.draw(dt)
@@ -1632,7 +1648,7 @@ function animate(now){
  }
  if(landing.alive()){landing.draw(dt);return}
  if(inside){ringStatus();nav.refresh(now,yaw)}
- const servicing=guide.walking||climb.motion()||waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
+ const servicing=guide.walking||arrivalLook||climb.motion()||waterRoute.active||skyLift.moving||skyLift.cover!==Number(skyLift.closed)||inside&&above(person)||repair.active||way.bulk.some(v=>v>0&&v<1)||inside&&aboardWay()&&inLab(person)||way.doors.some(v=>v>0&&v<1)||aboardWay()&&turn&&person.z< -16.5||way.open.some(v=>v>0&&v<1)||car.moving||monitor.walking()||rail.gate>0&&rail.gate<1||rail.inDepot||boat.pilot()||flight.storage!==flight.stow||flight.link!==Number(flight.open)||flight.hatch!==Number(flight.open)||(hot()&&(inService()||person.y===TOP||lock.outside()))||circuit||rail.moving||rail.open!==(atRing()?1:0)
  if(inside){if(servicing||(turn&&(person.y===TOP||inPassage()))||rail.animating||lock.moving()||vertical||held||keys.size||person.open!==person.want||person.y!==person.target||now<=awake){
    const job=monitor.walking()&&rail.receiving
    if(!job)walk(dt)

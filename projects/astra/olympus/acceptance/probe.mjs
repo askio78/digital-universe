@@ -1,0 +1,33 @@
+// Test-only build, streamed to a disposable browser by walk.py. Never deployed.
+// Advance the production controller with deterministic time and omit GPU draws.
+import {build} from 'esbuild'
+import {readFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+
+const dir=fileURLToPath(new URL('../',import.meta.url))
+const source=file=>readFileSync(dir+file,'utf8')
+const contents=source('view.js').replaceAll('requestAnimationFrame(animate)','')+`
+renderer.render=()=>{}
+let now=performance.now()
+performance.now=()=>now
+window.checkShip={
+ read:()=>({
+  xyz:[person.x+rail.shift,person.y,person.z],ready:inside,
+  riding:!!(rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
+  eva:lock.outside(),auto:air.auto,pressure:air.pressure,stop:portOps.s.stop,
+  active:guide.walking,selected:guide.target?.id,visited:[...guide.visited],
+  clock:watch.seconds,scans:watch.warehouse.scans,patrols:watch.warehouse.reports,
+  repair:repair.pose.count,rise:portOps.s.fit.rise,slots:systems.tested.slice(),
+  parked:boat.desk.s.home.id,locker:rail.travel[0],pilot:flight.phase,
+  flying:boat.flying(),power:flight.power,returnTo:boat.desk.s.target.id,
+  shop:boat.desk.s.workshops.map(({d,progress,dirty,cycles})=>({d,progress,dirty,cycles})),
+  duty:monitor.duty()?.stage||'',walking:monitor.walking(),survey:repair.active
+ }),
+ saving:()=>mission.live.saving(),
+ targets:()=>guide.current().places.map(p=>p.id),
+ tick(ms=100){now+=ms;animate(now)}
+}
+window.checkShip.tick()
+`
+const bundle=await build({stdin:{contents,resolveDir:dir,sourcefile:'view.js'},bundle:true,format:'iife',write:false})
+process.stdout.write(source('index.html').replace('/*JS*/',()=>bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')))

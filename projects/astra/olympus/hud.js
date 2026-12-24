@@ -2,7 +2,7 @@ import {workHud} from "./workHud.js"
 import {serviceReport,shipTime} from './shipWatch.js'
 import {duration} from './maintenance.js'
 const $=id=>document.getElementById(id)
-const titles={orders:'舰内水循环',camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
+const titles={shopDesk:'现场机务台',orders:'舰内水循环',camera:'观察视角',plans:'规划与剖视',access:'选择登舰位置',tools:'工程工坊',build:'舰体总装',travel:'舰内导航',craftTools:'艇载控制',live:'实时舰况'}
 export function angle(rad){
  return Math.floor((rad*180/Math.PI%360+360)%360)+'°'
 }
@@ -92,7 +92,7 @@ export function hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine,drive
   const noTools=!body.classList.contains('inside')||!$('craftTools').querySelector('button:not([hidden])')
   if($('moreCraft').hidden!==noTools)$('moreCraft').hidden=noTools
   if($('travelKey').hidden!==hide)$('travelKey').hidden=hide
-  if(pane&&(pane==='orders'&&!body.classList.contains('inside')||special()||pane==='craftTools'&&noTools||$('stores').open||pane==='travel'&&(!body.classList.contains('inside')||hide)))show()
+  if(pane&&(pane==='shopDesk'&&$('shopControls').hidden||pane==='orders'&&!body.classList.contains('inside')||special()||pane==='craftTools'&&noTools||$('stores').open||pane==='travel'&&(!body.classList.contains('inside')||hide)))show()
   else refresh()
  }
 }

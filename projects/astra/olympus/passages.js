@@ -108,7 +108,7 @@ export function passages(fit=fittings(),home=mainBay){
  line('junction',add('ramp',304.5,17.55,'process'),add('B1',304.5,9.42,'process'))
  place(5,'Q01','Q01 · 检疫加工窗','隔窗观察 A、B 加工及 C 隔离','观察')
  place(5,'C01','C01 · 来料交接窗','隔窗观察来料与分流','观察')
- place(5,'B1','B1 · 密封接收窗','观察 M02 回运箱，保留两侧检修空间','观察')
+ place(5,'B1','B1 · 密封接收窗','隔窗查看货箱，在 B1 回运调度核对签收','观察')
  link('freightCar',add('cargoCar',327.45,32.5,'freight'),'car',drop)
  line('cargoCar',add('cargoRail',321.25,32.5,'freight'),add('cold',321.25,18,'freight'))
  line('cargoRail',add('freight',321.25,38.1,'freight'),add('H01',332,38.1,'freight'))
@@ -137,9 +137,9 @@ export function passages(fit=fittings(),home=mainBay){
    line(level+'car0',wait,bays[1])
    const exit=add(level+'exit',hoists[1],lounge*d,level)
    link(level+'car1',exit)
-   line(add(level+'shop',282,lounge*d,level),exit,...bays)
+   line(add(level+'shop',286,lounge*d,level),exit,...bays)
    place(group,wait,name+' · 候船厅','两部人员梯均可返回主轴')
-   place(group,level+'shop',name+' · 通高机务','密封廊外为机务作业区','观察')
+   place(group,level+'shop',name+' · 通高机务','现场机务台可派工，也可在舰况查看进度','观察')
    for(const b of entries)place(group,b.id,b.id+' · '+(i?'上层':'下层')+'泊位','在密封廊查看泊位，实艇停稳后可登艇','观察')
   }
  }

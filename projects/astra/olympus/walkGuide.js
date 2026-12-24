@@ -6,6 +6,19 @@ import {levels} from './hangars.js'
 // A guide can request the same rides, open ordinary doors, or suggest a
 // walking vector. All motion is resolved by the existing collision handlers.
 // It cannot write a position, force a lock, or command a vessel.
+export function faceStop(target){
+ const {id,plane}=target
+ if(/^H[LR]/.test(plane)){
+  const side=plane.startsWith('HL')?1:-1
+  return id.endsWith('shop')?[side*(Math.PI/2+.27),plane.endsWith('28.5')?.13:-.29]:[side*Math.PI/2,0]
+ }
+ if(id.startsWith('rack'))return [Math.PI/2,-.09]
+ if(['cold','freight','cargoRail'].includes(id))return [Math.PI,-.14]
+ return ({B1:[.09,-.14],C01:[-.24,-.32],Q01:[.05,-.2],window:[2.32,-.09],
+  M01:[-Math.PI/2,.055],labWater:[-Math.PI/2,-.21],M02:[-.115,-.09],shopWater:[-Math.PI/2,-.21],
+  E02:[-Math.PI/2,-.11],O2:[-Math.PI/2,-.21],O1:[Math.PI/2,.05],
+  bridge:[Math.PI,-.14],bow:[Math.PI,.01],H01:[Math.PI/2,-.18]})[id]
+}
 export function walkGuide(s){
  const {person,portOps,boat,lock,lift,lookout,tram,climb}=s
  let assisted=false,map,path,walking=false,last,stall=0,note='',previous='ax100',lastVisit='ax100'
@@ -40,6 +53,7 @@ export function walkGuide(s){
  }
  function arrive(){
   const {id,tip}=path.end
+  if(walking)s.face(faceStop(path.end))
   stop()
   visited.add(id);lastVisit=id
   return {arrived:true,hint:tip,left:0}
