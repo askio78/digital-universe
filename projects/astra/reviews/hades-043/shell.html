@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>哈迪斯 · X02 三维选址评审 | 奥林匹斯号 V0.43.0</title>
+<meta name="description" content="独立三维评审稿。比较三处候选位置、修订密封支路、双通道、接收分类层和未来扩容。现役基线 V0.42.0。">
+<style>/*CSS*/
+/*POSTER*/</style>
+</head>
+<body>
+<header>
+ <svg class="logo" viewBox="0 0 50 42" aria-hidden="true"><path fill="#ff914a" d="M25 2 3 39h9L25 16 38 39h9L25 2Z"/><path fill="#c4e9fa" d="m25 23-9 16h18Z"/><path fill="none" stroke="#b7e2f6" stroke-width="1.45" d="M39 14c17-3 9 4-10 12C7 35-7 36 6 27l8-4"/></svg>
+ <div class="title"><span>奥林匹斯号</span><small>OLYMPUS–01</small></div>
+ <div class="divider"></div><h1>哈迪斯 <span>/</span> X02 <em>废弃物管理工程</em></h1>
+ <div class="version"><b></b> V0.43.0 <span>方案评审</span></div>
+ <button id="details"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>评审说明</button>
+</header>
+<main>
+ <div id="stage" aria-label="三维评审画布">
+  <div id="loading" role="status"><div>正在载入三维模型…　<a href="https://askio78.github.io/digital-universe/docs/olympus/hades-043.pdf" target="_blank" rel="noopener">先看图册 ↗</a></div></div>
+  <canvas id="view" tabindex="0" aria-label="可旋转的三维方案。拖动旋转，滚轮缩放，右键平移。"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg><div id="pins"></div>
+  <div class="shot"><small id="shotno"></small><span id="shotname"></span></div>
+  <div class="tools">
+   <button id="labels" title="切换标注" aria-label="切换标注" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 19h5l5-7M10 5h12v7H10zM13 8.5h6"/></svg></button>
+   <button id="spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 12H3V7M3 12a9 9 0 1 1 4 7M10 8l6 4-6 4Z"/></svg></button>
+   <button id="reset" title="复位视角（R）" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/><circle cx="12" cy="12" r="3"/></svg></button>
+   <button id="hide" title="收放界面（F2）" aria-label="收放界面"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM15 3v18M7 9l3 3-3 3"/></svg></button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="scale"><span id="ruler"></span><span id="metres"></span></div>
+  <button id="focus" aria-label="恢复界面">恢复界面</button>
+  <div id="message" role="status" hidden></div>
+ </div>
+ <aside id="panel" aria-label="评审选项">
+  <div id="info">
+   <div class="cap"><b id="status"></b><span id="serial"></span></div>
+   <h2 id="topic"></h2>
+   <div id="choice"></div>
+   <p id="brief"></p>
+   <div id="stats"></div>
+   <div id="controls"></div>
+   <div id="note"></div>
+  </div>
+  <div class="step"><button id="prev" aria-label="上一视图" title="上一视图">←</button><button id="next"></button></div>
+ </aside>
+</main>
+<footer>
+ <nav id="views" aria-label="方案视图"></nav>
+ <div class="hint"><span>拖动旋转</span>滚轮缩放<br>右键平移　F2 隐藏</div>
+</footer>
+<dialog id="sheet">
+ <button id="close" aria-label="关闭评审说明">×</button>
+ <small>OLYMPUS–01　/　V0.43.0</small>
+ <h2>评审说明</h2>
+ <p>基于现役 V0.42.0 和工程档案 1.77。这是独立三维方案，未施工。所有选择只影响本页显示。关闭页面后清除，原舰、库存、B1 和个人配置均保持原状。</p>
+ <h3>建议评审顺序</h3>
+ <p>先在「安装位置」或「舰尾正视」切换 A、B、C 和 B 改，比较与母港的关系。再查看「通路分层」和「交接细部」，最后检查 HAD-01 工作区、未来分层和居住预留。各页都能拖动旋转、滚轮缩放、右键平移。触屏用单指旋转、双指平移或缩放。R 复位，F2 收起或恢复界面。</p>
+ <h3>建议确认的范围</h3>
+ <p>沿用 B 的右舷中心，重做前后支座。保留原 B1 至 LC-01 的四席签收和空车返航，拟在接收间侧壁另设密封输出盒。主轴经 G01 接两路人员通道。仅首层 HAD-01 进入下一步设计，处理、封存、生活舱及管输均分期评审。</p>
+ <h3>读图与净距</h3>
+ <p>船体坐标采用米，+X 向舰尾，+Y 向舰背，+Z 为左舷。B 改与原 B 同址。数值由现役三维网格和预留体积离线核算。原案 A、C 的 0 米表示实物表面相交。弧高只调整母港下弧，侧舰保持水平。分层图拉开层距，R01 图采用局部展开。</p>
+ <div id="metrics"></div>
+ <p>2 米是原规划检修参考值。接收间开口、支座接触面、G01 开口和舱体对接口单独评审。输出盒距 LC-01 观察窗附近的结构约 1.03 米，只供设备。原轨至舱外新轨约 2.07 米，至拟设侧取盒约 2.06 米。侧取机构收回后与接收间内部现有结构的最近间隔约 0.20 米，需验证动作全程和气密。三档下弧和冷移包络均已比对。K1 只核对新方案与各单件的距离，旧有挂载限制继续有效。</p>
+ <h3>停机和隔离</h3>
+ <p>第 40 秒仍由 B1 完成唯一签收，箱号不变，空车原路返航。拟让已签收的箱留在原座等待，四座满时停止新的发运。若已在新轨内则两端封闭保位，核对箱号、供电和压差后由人工复通。两井都回到 G01，整段不可用时拟在清洁侧暂避并呼叫救援。</p>
+ <h3>施工前仍需确认</h3>
+ <p>确认位置后还要验证载荷和重心、锁座受力、密封与故障隔离、转运机构、拆换工具、人员通行及应急供电。图中人员为尺度样员，真实船员定于 V0.48.0 加入。未开展真实流体、结构或多人安全验证。</p>
+ <p><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew" target="_blank" rel="noopener">船员与空间计划 ↗</a>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#shipPlan" target="_blank" rel="noopener">现役全舰规划 ↗</a></p>
+</dialog>
+<noscript>需要启用 JavaScript 和 WebGL 2 才能查看三维模型。</noscript>
+<script>/*JS*/</script>
+</body></html>
