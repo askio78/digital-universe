@@ -405,8 +405,9 @@ export function portChart(p,yaw,ops){
    const [,deck,z]=f.at
    line(159,y(-47)-2,-1.8*z,4,blue)
    line(x(z)-2,y(deck+19),4,22,ops.berthed(f.i)?cyan:blue)
-   line(x(z)-21,y(deck)-6,42,12,ops.berthed(f.i)?lit:blue)
-   text(['中央','左舷','右舷'][f.i],x(z),y(deck)+20,white)
+   const level=Math.min(171,y(deck-ops.stroke(f.i).drop))
+   line(x(z)-21,level-6,42,12,ops.berthed(f.i)?lit:blue)
+   text(['中央','左舷','右舷'][f.i],x(z),level+18,white)
   }
   text('主轴',222,40,white,11,'left');text('检修层',148,65,muted,11,'right')
   ctx.beginPath();ctx.arc(x(p.z),y(p.y),5.3,0,2*Math.PI);ctx.fillStyle=orange;ctx.fill()
@@ -444,7 +445,11 @@ export function portChart(p,yaw,ops){
   a=46;b=102;k=reception?17:13
   line(a,b-14,53,28,lit);line(a-17,b-17,34,34,lit)
   line(a+k*2.5,b-46,203,92,blue)
-  text(reception?'登舰梯':'接驳舱',a,b+38,white);text(reception?'内舱封闭':'观察窗',197,46,cyan)
+  text(reception?'登舰梯':'接驳舱',a,b+38,white)
+  if(stop==='lower'){
+   line(a+17.7*k,b-31,5,62,orange)
+   text('01 安全台  /  E',241,46,orange);text(ops.status(0),232,169,cyan)
+  }else text(reception?'内舱封闭':'观察窗',197,46,cyan)
   text('舱门',a+2.8*k,169)
  }
  const north=stop==='axis'||stop==='service'?0:v

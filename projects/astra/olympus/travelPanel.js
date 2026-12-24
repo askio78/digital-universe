@@ -5,7 +5,7 @@ import {levels} from './hangars.js'
 const $=id=>document.getElementById(id)
 const text=(el,t)=>{if(el.textContent!==t)el.textContent=t}
 const mark=(el,x,y)=>el.setAttribute('transform','translate('+x+' '+y+')')
-const shortList=['bridge','room1','P01-out','S01','EX-01','ship0','M02','depot','B1','P3','M01','O1','O2','LC-01','pc-axis']
+const shortList=['bridge','room1','P01-out','S01','EX-01','safety01','ship0','M02','depot','B1','P3','M01','O1','O2','LC-01','pc-axis']
 const code=p=>p.name.replaceAll(' ','').replaceAll('·','').toLowerCase()
 function nearestNow(s){
  const {person:p,rail,lock,portOps,boat}=s

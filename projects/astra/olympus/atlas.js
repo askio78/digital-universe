@@ -40,7 +40,7 @@ export function portSections(fit=fittings(),drop=()=>0){
   ['弧顶接驳厅',324.4,0,23,11,fit.sites.hall[1]-1.7,'沿左右弧轨到达两舷及中央泊位'],
   ['左舷登舰廊',316,49.5,8,32,fit.sites.port[1]-1.7,'左舷站 · 25 米步行通廊，通往行星登陆舰'],
   ['右舷登舰廊',316,-49.5,8,32,fit.sites.starboard[1]-1.7,'右舷站 · 25 米步行通廊，通往工程资源舰'],
-  ['中央泊位',324.4,0,23,11,fit.sites.lower[1]-1.7,'弧底上抬 '+fit.rise+' 米 · 两侧环轨均可到达']
+  ['中央泊位',324.4,0,23,11,fit.sites.lower[1]-1.7,'弧底上抬 '+fit.rise+' 米 · 沿中央泊位到 01 安全台，E 操作']
  ]
  for(const f of fit.fleet){
   const [x,y,z]=f.at

@@ -14,7 +14,7 @@ export function faceStop(target){
  }
  if(id.startsWith('rack'))return [Math.PI/2,-.09]
  if(['cold','freight','cargoRail'].includes(id))return [Math.PI,-.14]
- return ({B1:[.09,-.14],C01:[-.24,-.32],Q01:[.05,-.2],window:[2.32,-.09],
+ return ({safety01:[0,0],B1:[.09,-.14],C01:[-.24,-.32],Q01:[.05,-.2],window:[2.32,-.09],
   M01:[-Math.PI/2,.055],labWater:[-Math.PI/2,-.21],M02:[-.115,-.09],shopWater:[-Math.PI/2,-.21],
   E02:[-Math.PI/2,-.11],O2:[-Math.PI/2,-.21],O1:[Math.PI/2,.05],
   bridge:[Math.PI,-.14],bow:[Math.PI,.01],H01:[Math.PI/2,-.18]})[id]

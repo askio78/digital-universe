@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {berthDisplay} from './berthDisplay.js'
 import {neck} from './harbour.js'
 import {berthNames,exits} from './portTransit.js'
 
@@ -264,7 +265,7 @@ function salon(parent,code,title,accent,stop){
   }
   for(const d of both)for(let i=0;i<6;i++)b(steel,d*1.61,-1.39+i*.05,l-.47,1.76,.022,.145)
  })
- board(g,l-.635,5.1,title,code,accent)
+ if(stop!=='lower')board(g,l-.635,5.1,title,code,accent)
  return g
 }
 function guide(g,line){
@@ -299,6 +300,7 @@ export function portCabins(scene,ops){
  service(root)
  const hall=salon(root,'C  /  HUB','弧顶接驳厅',ice,'hall')
  const lower=salon(root,'C  /  01','中央泊位',amber,'lower')
+ const display=berthDisplay(lower,18.9-.635,ops)
  const cars=[0,1,2].map(i=>car(root,i))
  const rooms=ops.s.fit.fleet.map(f=>salon(root,'C  /  0'+(f.i+1),f.name,f.color,'ship'+f.i))
  gallery(root,1);gallery(root,2)
@@ -317,6 +319,7 @@ export function portCabins(scene,ops){
  layer(root);portal.traverse(o=>o.layers.enable(1))
  let old=null
  function sync(){
+  display()
   const {fit}=ops.s
   if(fit!==old){
    if(!guides.has(fit.rise)){

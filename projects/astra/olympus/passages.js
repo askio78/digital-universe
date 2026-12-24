@@ -169,6 +169,8 @@ export function passages(fit=fittings(),home=mainBay){
   link('pc-'+s,point(s,s,6))
   place(8,s,name,'原路回到接驳舱可换乘')
  }
+ link('lower',point('lower','safety01',14.4))
+ place(8,'safety01','01 泊位安全台','E 操作远征探索舰双锁、密封与冷移试验')
  for(const [i,s,d] of [[1,'port',1],[2,'starboard',-1]]){
   line('pc-'+s,point(s,s,0,12*d),'pc-dock'+i)
   place(8,s,label(d)+'登舰廊','沿水平通廊前往登舰梯')

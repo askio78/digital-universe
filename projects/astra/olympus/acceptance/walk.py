@@ -53,7 +53,7 @@ STOPS = (
     "bridge bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
     + [f"room{i}" for i in range(1, 9)]
     + "g245 M01 labWater g313 M02 shopWater O2 g387 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
-    + "pc-axis service check0 check1 hall port ship1 lower ship0 starboard ship2".split()
+    + "pc-axis service check0 check1 hall port ship1 lower safety01 ship0 starboard ship2".split()
 )
 for side in ("HL", "HR"):
     for i, height in enumerate(("28.5", "41.5")):
@@ -85,7 +85,7 @@ def accept(page, test):
     page.goto("https://olympus.invalid/#aboard")
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
-    assert len(places) == 97 and places == set(STOPS) | {"KB1", "KB2"}
+    assert len(places) == 98 and places == set(STOPS) | {"KB1", "KB2"}
     if test == "flight":
         walk("room1")
         tap("e", 14)
@@ -261,7 +261,7 @@ def accept(page, test):
     assert result["repair"] == 3 and result["patrols"][0] == {"id": 4, "done": True}
     assert result["scans"] > 10 and result["pressure"] == 101
     assert result["locker"] == 1 and result["xyz"][1] == 0
-    print("PASS 95 default destinations, S04, M02, EVA and return to L01")
+    print("PASS 96 default destinations, S04, M02, EVA and return to L01")
 
     click("#exit")
     click("#outfit")
@@ -284,7 +284,7 @@ def accept(page, test):
         assert read()["rise"] == rise
         click("#pcExit")
         click("#enter")
-        for stop in ("ship1", "ship0", "ship2", "ax316"):
+        for stop in ("ship1", "safety01", "ship0", "ship2", "ax316"):
             walk(stop)
     print("PASS three arch heights with boarding and return")
 

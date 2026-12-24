@@ -14,7 +14,7 @@ const context=new Proxy({},{get:(o,k)=>o[k]??(()=>({addColorStop(){}}))})
 globalThis.document={createElement:()=>({getContext:()=>context})}
 const {homePort,stages,library,ports}=await import('./hull.js')
 const occupant={x:318,y:0,z:0}
-const operations=portTransit(occupant,24,(fit,pos)=>homePort.sync(fit.fleet,pos))
+const operations=portTransit(occupant,24,(fit,pos,unit)=>homePort.sync(fit.fleet,pos,unit))
 const root=homePort.world
 const interior=portCabins(new T.Group(),operations)
 const deck=()=>root.children.find(o=>o.visible&&o.name.startsWith('母港 C'))
@@ -48,6 +48,10 @@ for(const rise of [...riseOptions,24]){
  })
  const sections=portSections(fit),blocks=portBlocks(fit)
  assert.equal(sections.length,9)
+ assert.equal(blocks.find(b=>b.id==='01 泊位安全台').box[1],fit.sites.lower[1])
+ const desk=interior.root.getObjectByName('01 泊位安全台')
+ assert.ok(desk&&desk.layers.isEnabled(17))
+ assert.ok(desk.getWorldPosition(new T.Vector3()).distanceTo(new T.Vector3(334.265,fit.sites.lower[1]+.075,0))<1e-5)
  assert.ok(Math.abs(sections[5][5]-fit.sites.lower[1]+1.7)<1e-6)
  for(const f of fit.fleet){
   assert.equal(f.roll,0)
@@ -86,6 +90,9 @@ for(const [i,p] of ports.entries())for(const mod of library){
   assert.ok((i===2?box.min.x-225:407-box.max.x)>=3)
   assert.ok(Math.max(p.x-box.min.x,box.max.x-p.x)<=40)
  }
+ const mounted=volume(mount)
+ assert.ok(operations.modules([{name:mod.id,box:[...mounted.getCenter(new T.Vector3()).toArray(),...mounted.getSize(new T.Vector3()).toArray()]}]))
+ assert.equal(operations.central.envelope.issue,'',mod.id+' / K1 '+i)
  if(i>=2){
   // Group surfaces with equal Y limits. This preserves the small shelf
   // overhang and avoids treating the open antenna stand as a solid column.

@@ -225,6 +225,9 @@ export function portTransit(person,rise,changed=()=>{}){
    if(walkable(person.x,person.z+dz/n))person.z+=dz/n
   }
  }
+ function atSafety(){
+  return !s.trip&&s.stop==='lower'&&person.x>=s.fit.sites.lower[0]+12.25&&Math.abs(person.z)<=2.74
+ }
  function servicePoint(){
   return s.trip||s.stop!=='service'?-1:person.x<305.55?0:person.x>326.45?1:-1
  }
@@ -248,5 +251,5 @@ export function portTransit(person,rise,changed=()=>{}){
   return Math.ceil(r+3)
  }
  sync()
- return {s,sim,central,configure,command,setGuard,modules,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,servicePoint,status,stroke,safeRadius}
+ return {s,sim,central,configure,command,setGuard,modules,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,atSafety,servicePoint,status,stroke,safeRadius}
 }

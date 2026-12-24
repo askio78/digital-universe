@@ -7,11 +7,13 @@ import {riseOptions} from './harbour.js'
 
 for(const height of riseOptions)for(const bay of commissioned){
  const graph=passages(fittings(height),bay)
- assert.equal(graph.places.length,97)
+ assert.equal(graph.places.length,98)
  assert.equal(new Set(graph.places.map(p=>p.id)).size,graph.places.length)
  assert.equal(graph.nodes.get('EX-01').x,bay.x)
  assert.equal(graph.nodes.get('EX-01').z,60*bay.d)
  assert.equal(graph.nodes.get('ship0').z,0)
+ assert.equal(graph.nodes.get('safety01').x,330.4)
+ assert.equal(graph.nodes.get('safety01').plane,'port-lower')
  const route=pathsTo(graph,'ax100')
  assert.equal(route.costs.size,graph.nodes.size)
  for(const a of graph.nodes.values()){
@@ -54,4 +56,4 @@ for(const {from,to,planes} of g.segments){
  const instr=nextLeg(g,pathsTo(g,to.id),mid)
  assert.ok(gap(to,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
 }
-console.log('97 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
+console.log('98 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')

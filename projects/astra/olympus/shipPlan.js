@@ -24,7 +24,7 @@ export const groups=[
  ['机库',0xff953e,'HL / HR 各八个标准位、一处通高工位，主梯与备用梯连接上下两层。原单泊位退役，独立货运区为 LC-01。'],
  ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 LC-01 回运封存浓液'],
  ['工程',0xffd65e,'M01 分析室、M02 维修间、K1 接口与动力检修廊'],
- ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨与三个泊位']
+ ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨、01 安全台与三个泊位']
 ]
 // Use the station datums and shoulder profile of the actual passenger loop.
 export function portBlocks(fit=fittings()){
@@ -34,6 +34,7 @@ export function portBlocks(fit=fittings()){
  put('L03',[318,neck.shopY/2,-4.4,4.8,-neck.shopY,4.8])
  put('短颈检修层',[316,neck.shopY,0,28,4.4,5.8])
  put('弧顶升降段',[317,(neck.shopY-28)/2,-2.2,5,5,12.4],Math.atan2(28+neck.shopY,4.4))
+ put('01 泊位安全台',[334.28,fit.sites.lower[1],0,.36,2.4,5.32])
  const arc=arcProfile(fit.rise)
  for(const s of [-1,1]){
   for(let j=1;j<arc.length;j++){

@@ -1,11 +1,12 @@
-import {seatOffset} from './berthSpec.js'
+import {berthRig} from './berthRig.js'
+import {seatOffset,travel01} from './berthSpec.js'
 import * as T from 'three'
 import {buildNeck} from './portStructure.js'
 import {group,childHull,bayModel,messenger} from './fleetModel.js'
 import {batch,armour} from './hadesModel.js'
 import {bridges} from './fleetPlan.js'
 import {plant,bays,sequence} from './fleet.js'
-import {vessels,upper,fore,jointPose,arcProfile,shoulder,railDepth,designs} from './harbour.js'
+import {ease,vessels,upper,fore,jointPose,arcProfile,shoulder,railDepth,designs} from './harbour.js'
 const ink=0x182633,blue=0x354b60,iron=0x657784,silver=0xa2b3ba,ivory=0xd2d6ce,rust=0xd65920,ice=0x7ee5ff,hot=0xff9c38
 const vec=p=>new T.Vector3(...p),axis=new T.Vector3(0,1,0)
 const pivot=(b,x,y,z,r)=>{
@@ -339,7 +340,6 @@ function cradle(parent,v,installed=false){
  const carrier=group(parent),shell=group(carrier),crown=group(carrier)
  carrier.name=v[0]+'泊位';shell.name=v[0];crown.name='中央锁座'
  ship(shell,v)
- if(installed)shell.traverse(o=>o.layers.enable(18))
  const rack=v[2]&&!installed?rotaryRack(parent,v):null
  const struts=group(parent)
  const standard=group(struts)
@@ -348,25 +348,30 @@ function cradle(parent,v,installed=false){
  stage.name='中央承接座'
  const d=seatOffset(v[1])
  const locks=v[2]?sideLocks(carrier,shell,d):null
+ const central=installed&&!v[2]?berthRig(carrier,shell,d):null
+ if(installed)shell.traverse(o=>o.layers.enable(18))
  b.slab(ink,0,18.5,0,d*2+8,3,7,1.5)
  b.box(silver,0,19.9,0,d*2+6,.8,6.2)
  const sleeve=group(carrier),t=batch(sleeve)
  sleeve.name='伸缩登舰廊'
- t.box(blue,0,-4.85,0,4.8,9.7,4.8)
- for(let j=1;j<=6;j++)t.box(j===6?rust:silver,0,-j*1.5,0,5.2,.55,5.2)
+ if(!central){
+  t.box(blue,0,-4.85,0,4.8,9.7,4.8)
+  for(let j=1;j<=6;j++)t.box(j===6?rust:silver,0,-j*1.5,0,5.2,.55,5.2)
+ }
  t.finish()
  const q=batch(crown)
  crown.position.y=17.5
  for(const k of [-1,1]){
   b.box(ice,0,18.45,k*3.56,d*2,.36,.18)
   if(!v[2])pivot(b,k*d,18.6,0,3.4)
+  if(central)continue
   q.box(iron,d*k,-4.6,0,4.6,9.4,5.4)
   q.box(rust,d*k,-8,0,5.1,3.4,7.6)
   q.box(ink,d*k,-9.7,0,5.5,1,8.2)
   q.box(ice,d*k,-7.8,0,5.3,.34,7.9)
  }
  b.finish();q.finish()
- return (m,mode,pos,transfer)=>{
+ return (m,mode,pos,transfer,unit)=>{
   const {s,point,roll,at}=m
   const geared=mode==='D'&&s
   struts.visible=mode!=='C'
@@ -380,7 +385,14 @@ function cradle(parent,v,installed=false){
     set(s?[316+22*k,y,z*s]:[316+21*k,-26,0],[at[0]+k*d,top[1],top[2]])
    })
   }
-  const {drop,sleeve:reach,lock}=sequence(pos)
+  const old=sequence(pos)
+  if(central){
+   crown.visible=sleeve.visible=false
+   shell.position.y=unit?-travel01*ease(unit.rail):-old.drop
+   central(unit,old)
+   return
+  }
+  const {drop,sleeve:reach,lock}=old
   const useFeet=mode==='C'&&!!s
   stage.visible=crown.visible=!useFeet
   if(locks)locks(useFeet,lock)
@@ -396,7 +408,7 @@ export function installedHarbour(ship){
  const units=vessels.map(v=>cradle(world,v,true))
  const support=buildNeck(world)
  let active
- function sync(fleet,pos){
+ function sync(fleet,pos,unit){
   const rise=fleet[0].rise
   if(!frames.has(rise)){
    const frame=station(world,'C',rise,support)
@@ -410,7 +422,7 @@ export function installedHarbour(ship){
    active=frames.get(rise);active.visible=true
    if(support.parent!==active)active.add(support)
   }
-  fleet.forEach((m,i)=>units[i](m,'C',pos[i],1))
+  fleet.forEach((m,i)=>units[i](m,'C',pos[i],1,unit))
  }
  return {world,sync}
 }

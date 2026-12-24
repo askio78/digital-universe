@@ -200,6 +200,17 @@ export function centralBerth(fitting){
    guide:proof.force*(1-s.share),alignment:alignment(),jet,
    plumeOK:away()&&jet.clear&&!envelope.issue,canBoard:docked(),phase:phases[s.phase]}
  }
- return {s,active,away,docked,configure,setup,start,pause,resume,clear,abort,advance,read,reason,drop,
+ // Public mechanical snapshot only. Session history and all saves stay private.
+ function snapshot(){
+  const {buffer,delta,alignment,jet,canBoard,plumeOK}=read()
+  return {id:'01',mode:'cold-test',phase:s.phase,held:s.held,alarm:s.alarm,simulatedFault:s.fault,
+   dropM:drop(),travelM:travel01,fore:s.fore,aft:s.aft,sleeve:s.sleeve,hatches:s.hatch,
+   sealed:s.sealed,pressureKPa:s.pressure,recoveredKPa:buffer,deltaKPa:delta,boarding:canBoard,
+   proofKN:proof.force,trimM:proof.trim,lockShare:s.share,frameKN:[proof.frame.fore,proof.frame.aft],
+   lockKN:[proof.lock.fore,proof.lock.aft],peak:proof.peak,offsetM:alignment,
+   limits:{...L},travelGapM:envelope.travel.distance,plumeGapM:jet.distance,endGapM:envelope.final.distance,
+   plumeClearAtEnd:plumeOK,issue:s.alarm||proof.issue||envelope.issue}
+ }
+ return {s,active,away,docked,configure,setup,start,pause,resume,clear,abort,advance,read,reason,drop,snapshot,
   get proof(){return proof},get envelope(){return envelope}}
 }

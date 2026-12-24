@@ -16,7 +16,7 @@ export const sectionStops={
  'M01 分析室':'M01','坞顶通道':'O1','O1 起降台':'O1','HL 下层':'HL-01','HL 上层':'HL-05',
  'HR 下层':'HR-01','HR 上层':'HR-05','机库双梯':'HRlift0','双舷转运':'window',
  'L03 主轴入口':'pc-axis','短颈检修层':'service','弧顶接驳厅':'hall',
- '左舷登舰廊':'port','右舷登舰廊':'starboard','中央泊位':'lower',
+ '左舷登舰廊':'port','右舷登舰廊':'starboard','中央泊位':'safety01',
  '探索舰接收舱':'ship0','登陆舰接收舱':'ship1','资源舰接收舱':'ship2'
 }
 export const hubOf=p=>p.plane==='R01'?201:p.plane==='R02'?431:0
