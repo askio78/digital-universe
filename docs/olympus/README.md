@@ -1,5 +1,9 @@
 # 数字宇宙 · 世界观与工程档案
 
+[V0.43.0 · 全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [哈迪斯接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [步行到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [原座侧取](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesLine) · [六页现场手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [验收与改装记录](hades.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [九页签计划表](Olympus-V043-Plan.xlsx)
+
+2026-12-24 · **档案 1.79**　舰长已批准档案 1.78 的右舷 B 改。X02 首期 HAD-01 已接通现役母舰。保留上置双舷机库 B、中空母港 C、三舰水平布局和 B1 浓液回运线。仅启用密封接收、分流暂存与检修。
+
 [V0.42.0 · 舱压与隔离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure) · [走向 HR-08](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#walk/HR-08) · [工作点传送](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#stations) · [全舰通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#crewRoutes) · [六页现场手册](../../assets/olympus/Olympus-V042-Guide.pdf) · [分区撤离记录](pressure.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [计划、路线与复测表](Olympus-V042-Plan.xlsx)
 
 [V0.41.0 · 普罗米修斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#prometheus) · [步行去 PM-01](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/grid) · [乘梯去 PM-E](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/emergency) · [三维通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#crewRoutes) · [六页图解](../../assets/olympus/Olympus-V041-Guide.pdf) · [失电与恢复](../../docs/olympus/prometheus.md) · [开发计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [功率试算与复验表](../../docs/olympus/Olympus-V041-Plan.xlsx)
@@ -10,9 +14,9 @@
 
 [V0.38.0 五页图解验收手册](../../assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](../../assets/olympus/hangar-cell.jpg) · [通高机务间](../../assets/olympus/hangar-shop.jpg) · [货运剖视图](../../assets/olympus/hangar-cargo.jpg)
 
-**第一卷　奥林匹斯计划**　·　档案版 1.78　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.79　·　工程基线 ASTRA-07 V2.0
 
-[船员入驻与空间预留](#船员入驻与空间预留) · [分期建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew) · [开发计划与预留表 · 1.78](Olympus-Plan-1.78.xlsx) · [原计划 1.77](Olympus-Plan-1.77.xlsx)
+[船员入驻与空间预留](#船员入驻与空间预留) · [分期建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew) · [开发计划与预留表 · 1.79](Olympus-V043-Plan.xlsx) · [原计划 1.77](Olympus-Plan-1.77.xlsx)
 
 [全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [双舷机库施工与验收](twin-hangars.md) · [母港 C 施工记录](port-c.md) · [港区实景](../../assets/olympus/index.html#portC) · [检修层与登舰](../../assets/olympus/index.html#portWalk) · [挂架比选](../../assets/olympus/index.html#harbourLoop) · [机械挂架](https://askio78.github.io/digital-universe/assets/olympus/?v=0350#harbourDrive) · [舰腹母港四案](https://askio78.github.io/digital-universe/assets/olympus/?v=0340#harbour) · [母港布局](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleet) · [舰腹排列](https://askio78.github.io/digital-universe/assets/olympus/?v=0330#fleetKeel) · [哈迪斯挂载比选](https://askio78.github.io/digital-universe/assets/olympus/?v=0320#hades) · [波塞冬管网](https://askio78.github.io/digital-universe/assets/olympus/?v=0310#poseidon) · [B1 跨舱回运](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#crossLine) · [回运物流三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#returnPlan) · [全舰三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0300#shipPlan) · [改装工作台](https://askio78.github.io/digital-universe/assets/astra/Keel.html) · [原型舰拆解](https://askio78.github.io/digital-universe/assets/astra/Astra.html) · [设计图索引](#设计图索引) · [工程交接](#工程交接)
 
@@ -34,7 +38,7 @@
 | 名称 | 身份 | 当前进度 |
 | --- | --- | --- |
 | ASTRA-07 · 星渊号 | 技术验证原型舰，保留原舰名和编号 | 已上线。验证分层拆解、能源动画和模块化改装 |
-| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.42.0 接通分区双闸、应急通道和工作点传送。上置双舷 B、舰腹母港 C、双环和 LC-01 同舰运行。 |
+| OLYMPUS-01 · 奥林匹斯号 | 奥林匹斯级深空潜航母舰，继承原型舰的技术 | V0.43.0 接通右舷 HAD-01 密封接收、分类暂存与检修。上置双舷 B、舰腹母港 C、双环和 LC-01 同舰运行。 |
 | HEPHAESTUS FORGE · 赫菲斯托斯工坊 | 舰船建造、改装与资产复用平台，简称 HEPHA | 星渊号改装台与奥林匹斯号总装台可通过 K1 方案衔接 |
 
 **自足的边界**　母舰可以采集沿途资源。判断能否自足，要看没有母星补给时，能源、耗材、食物、备件和人员健康能否长期维持。完全闭环与跨星系航行均为科幻研发目标，仍需定义航行机制、航程和消耗模型。
@@ -43,17 +47,17 @@
 
 **深空潜航**　设想在长航段合拢船坞，收回作业设备，关闭非必要照明。保留生态环、导航和故障监测，由舰员轮值。抵达目标后再展开探测与工业设施。该模式尚未接入工作台。
 
-## V0.43.0 哈迪斯三维方案待确认
+## 哈迪斯 X02 已装舰
 
-[三维比选](https://askio78.github.io/digital-universe/docs/olympus/hades-043.html) · [七页图册](hades-043.pdf) · [接口、尺寸和复核边界](hades-043.md) · [预留表与第九页签](Olympus-Plan-1.78.xlsx)
+[已确认的比选与扩容图](hades-043.md) · [档案 1.78 原表](Olympus-Plan-1.78.xlsx) · [实装接口与复验](hades.md) · [预留与交接表 1.79](Olympus-V043-Plan.xlsx)
 
-**现役仍为 V0.42.0。** 旧案 A、C 与中空母港 C 相交。旧 B 主体放得下，但接线穿过短颈。建议采用右舷 B 改，沿用 (316, −16, −60) 米中心，前后桁架接龙骨。保留上置双舷机库、现役 B1 到 LC-01 的四座签收、L03 与三个子舰泊位。签收后拟从侧壁密封转交。人员从 G01 双井到清洁侧，箱轨从廊下走。两井共用 G01，整段不可用时另验避难与救援。
+右舷 B 改保持中心 (316, −16, −60) m，前后双桁架避开母港短颈。两条 9 m 人员井上接 G01，主井异常改乘 HX-B。G01 同时切断两井时，下层前往 HX-S 待援。B1 原座签收、原吊具归位后，密封侧取从清洁廊下穿。工业与异常各 6 个暂存位。
 
-本轮只评审安装位置与 HAD-01 接收分类层。预留双岗、交班换装、检修、担架与四人临时避难空间，R01 住舱和餐卫另列。中层处理、塔尔塔罗斯下挂扩容和波塞冬管输均未施工。侧板改造、取箱动作、偏载和承力、气密及供电待复查。待舰长确认后再动工。
+两处隔窗岗各留 2.4 × 2.2 m，交班 4 × 3 m，工具 3.4 × 1.4 m，抽换 2.6 × 2.8 m。验过单人工作与往返，换班、担架和多人待援另验。HAD-02 有机处理、03 工业拆解、04 样本隔离、05 塔尔塔罗斯均待建。下挂架预留 26 × 26 × 7 米。末端拟设 12 位，远期扩至 24 位，均不计入首期暂存。
 
 ## 船员入驻与空间预留
 
-**2026-12-24 舰长确认**　船员在 **V0.48.0「盖亚与舰员日常」正式加入**。从 V0.43 起，每次新建或改装都要给船员留出工作和生活空间，先在图上标出，再现场核对。现役 V0.42.0 只验证了单人通行和撤离。新增住舱、船员模型和多人调度均待建。
+**2026-12-24 舰长确认**　船员在 **V0.48.0「盖亚与舰员日常」正式加入**。从 V0.43 起，每次新建或改装都要给船员留出工作和生活空间，先在图上标出，再现场核对。现役 V0.43.0 只验证了单人通行和撤离。新增住舱、船员模型和多人调度均待建。
 
 ### 编制与船员服
 
@@ -87,9 +91,9 @@
 
 ## 神话命名与七项技术目标
 
-先查[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html)再分配名称。下表保留立项时的七项职责。新增的 POSEIDON（波塞冬）负责流体输送，HADES（哈迪斯）负责废弃物管理。TARTARUS（塔尔塔罗斯）是哈迪斯下属的终端封存设施。后两者已进入三维规划，挂载位置未定。
+先查[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html)再分配名称。下表保留立项时的七项职责。新增的 POSEIDON（波塞冬）负责流体输送，HADES（哈迪斯）负责废弃物管理。TARTARUS（塔尔塔罗斯）是哈迪斯下属的终端封存设施。X02 采用右舷 B 改。HAD-01 已接通，HAD-05 下挂扩容位置保留。
 
-跨专业引用设备必须写明所属对象。例如，船坞 H01 指卷扬机组，工蚁 H01 指三指手。哈迪斯分区暂拟 HAD-01 至 HAD-05。保留既有模型节点和存档编号。
+跨专业引用设备必须写明所属对象。例如，船坞 H01 指卷扬机组，工蚁 H01 指三指手。哈迪斯分区编号为 HAD-01 至 HAD-05。HAD-01 的 Q01 是隔离暂存位，导航 Q01 是原检疫单元。保留既有模型节点和存档编号。
 
 系统代号按职责分配。普罗米修斯已联调现役作业、静态试车和制造试载。得墨忒耳已有水冰批次追踪，盖亚已接入三舱用水试验。其余目标与完整的长期运行验证见全舰建造计划。
 
@@ -106,6 +110,14 @@
 命名储备包括通信系统 IRIS、恒星能源采集 APOLLO、结构管理 ATLAS 和资产档案 MNEMOSYNE。工坊平台与舰载制造系统共用赫菲斯托斯的名字，前者供创作者使用，后者属于舰内设定。
 
 ## 奥林匹斯号 · 工程版本记录
+
+### V0.43.0 · 哈迪斯接收、暂存和检修
+
+2026-12-24 · **档案 1.79**　舰长已批准档案 1.78 的右舷 B 改。X02 首期 HAD-01 已接通现役母舰。保留上置双舷机库 B、中空母港 C、三舰水平布局和 B1 浓液回运线。仅启用密封接收、分流暂存与检修。 [全舰实装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [复测记录](hades.md) · [发布版本](https://github.com/askio78/digital-universe/tree/v0.43.0)
+
+[![双井与接收层](../../assets/olympus/hades-reception.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades)
+
+B1 四座可独立侧取，原箱不重复记账。密封件封堵后竖向抽换。人员到岗和离岗走同一条实体路网。全舰登记 112 个目的地、49 个剖视入口、21 个气密区、25 组双闸和 13 条支路。首次实采转交另存 V2。
 
 **阅读提示**　当前阶段以页首建造计划为准。下文保留各版交付时的限制与建议，其中的“下一步”指当时的计划。带 versions 目录的链接指向指定版本。未固定目录的历史链接打开现行构建。
 
@@ -968,7 +980,7 @@ V0.5 原始活动范围限定在舰首左舷（V0.6 已扩展），沿舰长方�
 
 ## 后续研发建议
 
-V0.42.0 已完成单区失压、备用通道和应急供电联调。V0.43 已提供[哈迪斯 X02 与 HAD-01 三维评审稿](hades-043.md)，待舰长确认。完整排期、前置条件和验收目标见[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html)。以下保留专项研究方向。
+下一步按计划先评审 V0.44.0 波塞冬固定试验管。M02 → LC-01 试验段 67.19 米，X02 分支预留 21.8 米。当前未通液。复核阀组、取样、清洗、残液、断电、检修面、人员绕行与同批箱管互斥，确认后再施工。 后续专项按[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule)执行。
 
 1. **扩展水循环试验。** V0.43–47 预留生活供排水与检修空间，V0.48.0 接入[船员日常](#船员入驻与空间预留)与净化能耗，保留库存和累计损耗校验。
 2. **逐件增加可复用资产。** 太阳能翼、散热器和通信设备分别验证安装、收纳、工作状态和供能需求。用同一三维模型导出正交视图检查干涉。

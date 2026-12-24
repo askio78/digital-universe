@@ -1,14 +1,15 @@
 # V0.43.0 哈迪斯独立三维评审
 
-仅作选址、空间与接口评审。现役模型来源为 `projects/astra/olympus` 的 V0.42.0。此目录单向导入其造型和坐标定义，不由现役入口加载，也不启动舰上时钟、存档或作业。变更旧版源码后复算时须同时确认基线。
+本目录为档案 1.78 评审及复算工具。发布的独立评审网页固定在 fe5ffb2，使用 V0.42.0 母舰，不启动现役时钟、库存或作业。右舷 B 改确认后，V0.43.0 实装直接复用 plan.js 中的定位参数、structure.js 的壳架和 workshop.js 的接收层，另用实装开关和运行模块驱动。独立评审入口没有接入现役页面。见[实装说明](../../../../docs/olympus/hades.md)。
 
 ## 复现
 
-使用仓库附带的 `projects/astra/package-lock.json` 与 Node.js 24。首次缺依赖时在 `projects/astra` 执行 `npm ci`。从仓库根目录运行下列命令。
+使用仓库附带的 `projects/astra/package-lock.json` 与 Node.js 24。首次缺依赖时在 `projects/astra` 执行 `npm ci`。从仓库根目录运行下列命令。 需要重建 1.78 网页时，请在 fe5ffb2 的独立副本执行首条命令。当前版本在仓库根运行以下两次复算，校验原评审和实际安装。两份结果单独保存。
 
 ```bash
 node projects/astra/reviews/hades-043/build.mjs
 python3 -B projects/astra/reviews/hades-043/audit.py
+python3 -B projects/astra/reviews/hades-043/audit.py --live
 ```
 
 构建输出为 [单文件 HTML](../../../../docs/olympus/hades-043.html)。Three.js 和对应许可均内嵌，封面采用同目录的 `hades-043.jpg`。已有[图册](../../../../docs/olympus/hades-043.pdf)与[说明](../../../../docs/olympus/hades-043.md)另存。浏览器启用 WebGL 2，本地可直接打开。布局与票据只存在当前页面内，不读写现役存档。

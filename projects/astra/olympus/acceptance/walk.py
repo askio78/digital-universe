@@ -943,11 +943,11 @@ def accept(page, test):
         if place == "rack4":
             tap("e")
     result = read()
-    assert set(result["visited"]) == set(STOPS)
+    assert set(result["visited"]) == set(STOPS) and len(set(STOPS)) == 110
     assert result["repair"] == 3 and result["patrols"][0] == {"id": 4, "done": True}
     assert result["scans"] > 10 and result["pressure"] == 101
     assert result["locker"] == 1 and result["xyz"][1] == 0
-    print(f"PASS {len(STOPS)} default destinations, S04, M02, EVA and return to L01")
+    print(f"PASS {len(set(STOPS))} default destinations, S04, M02, EVA and return to L01")
 
     click("#exit")
     click("#outfit")

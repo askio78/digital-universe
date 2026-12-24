@@ -22,7 +22,11 @@
 
 ## 分区气密与工作点
 
-改动前查[分区和撤离表](../../../docs/olympus/pressure.md)。按 pressureSpec.js 实际步行面定义安全边界。pressure.js 由 shipWatch.js 驱动，pressureBoundary.js 与 damageOps.js 共用门禁和设备联锁。复验主电中断下的受损区双闸、三部主梯与备用通道、主轴两端和 G01 绕行、人员安全后维修复压与人工复通。保留 DC-X1、X2。工作点跟随 passages.js 路网，用 jumpPads.js 选安全落点，默认关闭且故障锁定。使用传送不能替代实体通行。专项复测可用 walk.py 的 --pressure 和 --pads，发布仍跑 --operations。
+改动前查[分区和撤离表](../../../docs/olympus/pressure.md)。按 pressureSpec.js 实际步行面定义安全边界。pressure.js 由 shipWatch.js 驱动，pressureBoundary.js 与 damageOps.js 共用门禁和设备联锁。复验主电中断下的受损区双闸、四部主梯与备用通道、主轴两端和 G01 绕行、人员安全后维修复压与人工复通。保留 DC-X1、X2。工作点跟随 passages.js 路网，用 jumpPads.js 选安全落点，默认关闭且故障锁定。使用传送不能替代实体通行。专项复测可用 walk.py 的 --pressure 和 --pads，发布仍跑 --operations。
+
+## 哈迪斯接收和改装
+
+保留[右舷 B 改接口](../../../docs/olympus/hades.md)和原 B1 回运，允许单独复算原评审和实装。保管使用 hadesLedger.js，作业用 hadesCargo.js，几何、封门和支承输入见 hadesSpec.js。复测四原座、两列暂存、封堵抽换、断电保位、全舰时间、V1 留档与 V2 恢复。加装前检查 HX-A、HX-B、共用 G01、下层 HX-S、双岗与开口。分别复算三档弧底、冷移、下挂、K1 和两环。HAD-02 至 05 尚待建，V0.48.0 船员与生活扩建需单独评审。
 
 ## 统一界面标准
 
@@ -36,3 +40,5 @@
 重要版本发布时同步核对仓库根目录的 HANDOFF.md，更新工程基线、已确认设计、待评审事项与体验链接。
 
 每个新增或改装的功能区均需更新 passages.js、人员路线和验收覆盖。详情见[通行与离岗复测](../../../docs/olympus/continuous-access.md)。在仓库根目录运行全套 *.test.js，再执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。保留既有实体通路、停用理由、现场与离岗证据。按[恢复规则](../../../docs/library/RECOVERY.md)分项提交并同步日志、工程包和校验结果。
+
+发布前另跑 `node projects/astra/olympus/acceptance/egress.mjs`，按实装说明核查双井、G01 共同失效及各区退路。重要版本先做[云端体检](../../../docs/library/RECOVERY.md#重要版本发布前的云端体检)，记录内存、CPU、磁盘、工具与 WebGL 2，用隔离存档验证，再按原规则核对备份。

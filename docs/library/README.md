@@ -1,6 +1,10 @@
 # 数字宇宙 · 资产总目录
 
-**工程档案 1.78 · 哈迪斯三维评审**　[三维比选](https://askio78.github.io/digital-universe/docs/olympus/hades-043.html#fit) · [图册](../olympus/hades-043.pdf) · [说明与净距](../olympus/hades-043.md) · [九页签计划表](../olympus/Olympus-Plan-1.78.xlsx) · [发布前云端体检](RECOVERY.md#重要版本发布前的云端体检)。评审独立交付，待舰长确认，现役 V0.42.0 不变。
+**奥林匹斯号 · 档案 1.79**　[V0.43.0 · 全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [哈迪斯接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [步行到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [原座侧取](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesLine) · [六页现场手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [验收与改装记录](../olympus/hades.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [九页签计划表](../olympus/Olympus-V043-Plan.xlsx)
+
+[![右舷 X02 与 B1 密封交接](../../assets/olympus/hades-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesHull)
+
+**工程档案 1.78 · 哈迪斯三维评审**　[三维比选](https://askio78.github.io/digital-universe/docs/olympus/hades-043.html#fit) · [图册](../olympus/hades-043.pdf) · [说明与净距](../olympus/hades-043.md) · [九页签计划表](../olympus/Olympus-Plan-1.78.xlsx) · [发布前云端体检](RECOVERY.md#重要版本发布前的云端体检)。右舷 B 改已确认。以下保留各次交付时的基线。
 
 **工程档案 1.77 · 规划修订**　[船员设定](../olympus/README.md#船员入驻与空间预留) · [预留规范](../olympus/design-standard.md#船员空间预留) · [分期计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew) · [开发计划与船员预留表](../olympus/Olympus-Plan-1.77.xlsx)。船员定于 V0.48.0 入驻。下方 V0.42.0 文件保留发布时的内容。
 
@@ -14,6 +18,8 @@
 
 [V0.38.0 五页图解验收手册](../../assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](../../assets/olympus/hangar-cell.jpg) · [通高机务间](../../assets/olympus/hangar-shop.jpg) · [货运剖视图](../../assets/olympus/hangar-cargo.jpg)
 
+奥林匹斯号 V0.43.0 接通右舷 [HAD-01](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades)。B1 仍在 LC-01 唯一签收。密封箱可从原座交给工业或异常暂存位。全舰 110 处默认可达，另 2 处随 K1 换装。G01 两井共用上层，整段隔离时按 O 到 [HX-S](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/shelter) 待援。HAD-02 至 05 和船员尚待建造。
+
 奥林匹斯号 V0.42.0 实装[分区损管](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure)。在右舷上层模拟失压和主梯停运，经双闸、备用梯撤到 DC-01。关闭传送可走通 102 个默认目标，另有 2 个 K1 选装位。按 N 打开导航，按需开启快捷传送。故障演练期间锁定传送。
 
 奥林匹斯号 V0.41.0 接入[普罗米修斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#prometheus)。从动力间配电台带载试验，切断两台机组，沿主轴和升降机返回舰桥恢复供电。双舷保留返舱能力，01 失电制动，B1 续运后只签收一次。全舰 98 个默认目的地，另有 2 个选装位。
@@ -22,7 +28,7 @@
 
 V0.38.0 由上置双舷机库接替旧 D01。两舷共 16 个标准位、2 个通高工位，保留 1 艘可飞行的信使号。旧库的物流设备转入 LC-01。历史截图和静态单元模型保留原文件名。
 
-2026-12-24　｜　奥林匹斯号 V0.42.0　｜　[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
+2026-12-24　｜　奥林匹斯号 V0.43.0　｜　[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
 
 新会话先读本页和开发记录。按模块打开源码，避免一次读取合并后的 HTML、GLB 和所有历史档案。目录编号用于检索，模型和游戏内仍沿用原有编号。
 
@@ -33,7 +39,7 @@ V0.38.0 由上置双舷机库接替旧 D01。两舷共 16 个标准位、2 个�
 | YL-001 | 游鳞 · 已发布 | [生成器、材质、骨骼、分镜及配乐](../../projects/youlin/README.md) | [网页、GLB、Blender、正片和音轨](../../assets/youlin) |
 | AST-001 | 星渊号 · V1.1 技术验证原型 | [分层建模与启动交互](../../projects/astra) | [Astra.html 与演示](../../assets/astra) |
 | HEP-001 | 赫菲斯托斯工坊 · V2.0 龙骨 | [工作台、共享船体、K1 方案导入导出](../../projects/astra/workbench/README.md) | [Keel.html](../../assets/astra/Keel.html) |
-| OLY-001 | 奥林匹斯号 · V0.42.0 在建 | [总装、舱内行走、重力环和系统](../../projects/astra/olympus) | [离线体验、静态 GLB 与截图](../../assets/olympus) |
+| OLY-001 | 奥林匹斯号 · V0.43.0 在建 | [总装、舱内行走、重力环和系统](../../projects/astra/olympus) | [离线体验、静态 GLB 与截图](../../assets/olympus) |
 | MYR-001 | 工蚁 MYR-01 · 通用上身与五种底盘 | [底盘、伸缩臂与动作](../../projects/astra/olympus/myrmidon.js) 使用 three、terrain.ease，freight 驱动 LC-01 交接 | [W01](../../assets/olympus/MYR-01.glb) · [W01 重载](../../assets/olympus/MYR-01-H02.glb) · [B01](../../assets/olympus/MYR-01-B01.glb) · [T01](../../assets/olympus/MYR-01-T01.glb) · [L04](../../assets/olympus/MYR-01-L04.glb) · [L02](../../assets/olympus/MYR-01-L02.glb) · [检视与演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#myr) · [球轮演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#ball) · [舰外检修演练](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#jet) · [四足越障](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#legs) · [双足作业](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#biped) · [表情面屏](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#face) · [三指手](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#arms) |
 | 赫菲斯托斯 · 换装台 | [转盘与夹具](../../projects/astra/olympus/workshop.js) | [静态 GLB](../../assets/olympus/Hephaestus-01.glb) | [五位换装台](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#forge) |
 | LC-01 · 标准货箱交接 | [货箱、机械臂与交接动作](../../projects/astra/olympus/cargoCell.js) | [静态 GLB](../../assets/olympus/D01-C01.glb) | [交接试验](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#cargo) |
@@ -51,6 +57,7 @@ V0.38.0 由上置双舷机库接替旧 D01。两舷共 16 个标准位、2 个�
 | LC-01 · 货运甲板与设备间 | [结构](../../projects/astra/olympus/yard.js) · [升降机](../../projects/astra/olympus/cargoDeck.js) | [实测截图](../../assets/olympus/freight-deck.jpg) | [看外形](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#drydock) · [乘梯](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#liftD01) · [卸货窗](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#freightDeck) · [设备间](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#works) |
 | LC-01 · 资源处理翼与龙骨外廊规划 | [巡检通道](../../projects/astra/olympus/processWing.js) · [布局](../../projects/astra/olympus/keelPlan.js) | [实测图](../../assets/olympus/process-wing.jpg) | [巡检廊](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#processWing) · [候船区](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#wingEntry) · [三维规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#keelPlan) |
 | 奥林匹斯号 · 全舰三维规划 | [空间布局](../../projects/astra/olympus/shipPlan.js) | [整舰与舱段](../../assets/olympus/ship-plan.jpg) | [全舰规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#shipPlan) · [龙骨规划](https://askio78.github.io/digital-universe/assets/olympus/?v=0260#keelPlan) |
+| 哈迪斯 · HAD-01 实装 V0.43.0 | [箱号与库存](../../projects/astra/olympus/hadesLedger.js) · [运动与调度](../../projects/astra/olympus/hadesCargo.js) · [人员井](../../projects/astra/olympus/hadesTransit.js) · [实装复算](../../projects/astra/olympus/acceptance/hades-clearances.json) | [现场手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [实装图](../../assets/olympus/hades-reception.jpg) | [接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [双井](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesWells) · [跟箱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesTrace) |
 | 舱压与隔离 · V0.42.0 | [分区定义](../../projects/astra/olympus/pressureSpec.js) · [舱压](../../projects/astra/olympus/pressure.js) · [门禁](../../projects/astra/olympus/pressureBoundary.js) · [安全联锁](../../projects/astra/olympus/damageOps.js) · [设备](../../projects/astra/olympus/pressureRig.js) |
 | 应急通道与工作点 · V0.42.0 | [应急梯](../../projects/astra/olympus/rescueLift.js) · [损管台](../../projects/astra/olympus/damagePanel.js) · [落点](../../projects/astra/olympus/jumpPads.js) · [逐区验收](../../projects/astra/olympus/acceptance/walk.py) |
 | 普罗米修斯 · V0.41.0 | [额定值](../../projects/astra/olympus/powerSpec.js) · [电热调度](../../projects/astra/olympus/prometheus.js) · [负载](../../projects/astra/olympus/powerLink.js) · [实装](../../projects/astra/olympus/powerDeck.js) | [动力舱](../../assets/olympus/power-overview.jpg) · [热控](../../assets/olympus/power-thermal.jpg) · [应急](../../assets/olympus/power-emergency.jpg) · [改装位](../../assets/olympus/power-retrofit.jpg) |
@@ -93,6 +100,10 @@ V0.38.0 由上置双舷机库接替旧 D01。两舷共 16 个标准位、2 个�
 | LOG-001 | LC-01 低温仓与接收支线 | [freight](../../projects/astra/olympus/freight.js) 管理货运车、气闸和仓储，supply 提供监视视角 |
 | RES-001 | 水冰库存与循环 | [water](../../projects/astra/olympus/water.js) 负责质量守恒，stores 在收货结束后入账，依赖 K1 |
 | RING-001 | 双环、同步接驳与通行 | [rotation](../../projects/astra/olympus/rotation.js)、transfer、radial、loop，R02 货运接驳见 [receiving](../../projects/astra/olympus/receiving.js) 与后环入库流程 |
+
+### 哈迪斯接收与暂存 · V0.43.0
+
+12 张实景取自本项目 Three.js 场景，包括安装、全舰、井廊、导轨、原座、侧取、接收、值勤、检修、待援、查箱和暂存。六页[现场手册](../../assets/olympus/Olympus-V043-Guide.pdf)复用实景。整舰与母港 GLB 由本版浏览器导出，保留旧版源码与静态网页。原评审图册和独立 HTML 按档案 1.78 原样留存。详见[工程记录](../olympus/hades.md)与[恢复步骤](RECOVERY.md)。
 
 ### 舱压、隔离与应急通道 · V0.42.0
 
