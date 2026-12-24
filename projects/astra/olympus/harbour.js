@@ -1,3 +1,4 @@
+import {travel01} from './berthSpec.js'
 // Ship axes in metres. +x aft, +y dorsal, +z port. A positive side rolls inward at its roof.
 import {gap,sweeps} from './hades.js'
 import {bays,plant,sequence} from './fleet.js'
@@ -45,7 +46,7 @@ export function layoutOf({mode,angle,trim,lower,spread,rise=defaultRise}){
   const point=d=>at.map((v,j)=>v+up[j]*d)
   const a=Math.abs(up[1]),b=Math.abs(up[2])
   const box=[...at,length,16*a+30*b,30*a+16*b]
-  const lane=[...point(-23),length,box[4]+46*a,box[5]+46*b]
+  const lane=[...point(-travel01/2),length,box[4]+travel01*a,box[5]+travel01*b]
   return {i,name,color,at,s,roll,point,box,lane,length,lower,rise,degrees:s?degrees:0}
  })
 }

@@ -1,3 +1,4 @@
+import {travel01} from './berthSpec.js'
 // Coordinates in ship metres, x increases aft, +z is the old D01 side.
 import {gap,sweeps} from './hades.js'
 export const layouts={
@@ -55,5 +56,5 @@ export function audit(mode,capacity,n,items,installed,shift=0){
 }
 export function sequence(t){
  const blend=(a,b)=>{const r=Math.min(1,Math.max(0,(t-a)/(b-a)));return r*r*(3-2*r)}
- return {sleeve:1-blend(0,.22),lock:1-blend(.22,.4),drop:46*blend(.4,1)}
+ return {sleeve:1-blend(0,.22),lock:1-blend(.22,.4),drop:travel01*blend(.4,1)}
 }

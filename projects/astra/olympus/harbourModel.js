@@ -1,3 +1,4 @@
+import {seatOffset} from './berthSpec.js'
 import * as T from 'three'
 import {buildNeck} from './portStructure.js'
 import {group,childHull,bayModel,messenger} from './fleetModel.js'
@@ -345,7 +346,7 @@ function cradle(parent,v,installed=false){
  const arms=installed?[]:[-1,0,1].map(k=>telescopic(k?standard:struts,!k))
  const stage=group(carrier),b=batch(stage)
  stage.name='中央承接座'
- const d=v[1]*.17
+ const d=seatOffset(v[1])
  const locks=v[2]?sideLocks(carrier,shell,d):null
  b.slab(ink,0,18.5,0,d*2+8,3,7,1.5)
  b.box(silver,0,19.9,0,d*2+6,.8,6.2)

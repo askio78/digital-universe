@@ -1,3 +1,4 @@
+import {jetOffset,outlet} from './berthSpec.js'
 import * as T from 'three'
 import {batch} from './hadesModel.js'
 import {airframe} from './airframe.js'
@@ -111,7 +112,7 @@ export function childHull(length){
  slab(steel,1,-6.36,0,L*1.05,1.2,W*.88,1.4)
  slab(ink,2,-7,0,L*.68,.4,5.3,.85)
  for(const s of [-1,1]){
-  const z=(W-3.05)*s
+  const z=jetOffset(2*W)*s
   // Paired keel stripes distinguish the visiting hull from the truss in plan view.
   box(amber,L*.11,-7,s*3.55,L*.77,.26,1.2)
   box(ice,-L*.38,-6.99,s*3.55,L*.12,.22,.48)
@@ -128,7 +129,7 @@ export function childHull(length){
   box(ink,L*.25,.45,s*(W-.1),L*.64,1.5,.18)
   box(ice,L*.2,.46,s*(W-.05),L*.27,.35,.1)
   box(hot,-L+.28,-.3,s*1.9,.29,.56,.8)
-  for(const [c,x,r,d] of [[ink,-3.7,3,5.5],[silver,-2,2.82,1],[steel,-1.2,2.62,1.25],[ink,-.56,2.3,.4],[ice,-.32,1.55,.18],[ink,-.19,1,.16]]){
+  for(const [c,x,r,d] of [[ink,-3.7,3,5.5],[silver,-2,2.82,1],[steel,-1.2,2.62,1.25],[ink,-.56,2.3,.4],[ice,-.32,outlet,.18],[ink,-.19,1,.16]]){
    put(c,new T.CylinderGeometry(r,r,d,24).rotateZ(Math.PI/2),L+x,0,z)
   }
   for(const x of [-L*.25,L*.25])box(amber,x,7.5,s*2,2,.8,1.7)
