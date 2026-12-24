@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import * as T from 'three'
+import {sweeps} from './hades.js'
 import {crossRig} from './crossRig.js'
 import {pose,limit,end,seal} from './crossLine.js'
 import {riseOptions} from './harbour.js'
@@ -12,7 +13,7 @@ import {portBlocks} from './shipPlan.js'
 // Geometry tests use the shipped meshes. Text textures have no bearing on clearance.
 const context=new Proxy({},{get:(o,k)=>o[k]??(()=>({addColorStop(){}}))})
 globalThis.document={createElement:()=>({getContext:()=>context})}
-const {homePort,stages,library,ports}=await import('./hull.js')
+const {homePort,stages,library,ports,rings}=await import('./hull.js')
 const occupant={x:318,y:0,z:0}
 const operations=portTransit(occupant,24,(fit,pos,unit)=>homePort.sync(fit.fleet,pos,unit))
 const root=homePort.world
@@ -20,6 +21,27 @@ const interior=portCabins(new T.Group(),operations)
 const deck=()=>root.children.find(o=>o.visible&&o.name.startsWith('母港 C'))
 function volume(o){o.updateWorldMatrix(true,true);return new T.Box3().setFromObject(o,true)}
 assert.ok(stages[4].includes(root))
+// Rotating a ring around X leaves each vertex's radius and axial station
+// unchanged. Validate the full swept bound used by both nozzle tests.
+for(const [i,ring] of rings.entries()){
+ const [x,,,length,height,width]=sweeps[i],v=new T.Vector3(),matrix=new T.Matrix4()
+ let count=0
+ ring.updateWorldMatrix(true,true)
+ ring.traverseVisible(m=>{
+  if(!m.isMesh)return
+  const points=m.geometry.attributes.position
+  for(let j=0;j<(m.isInstancedMesh?m.count:1);j++){
+   if(m.isInstancedMesh){m.getMatrixAt(j,matrix);matrix.premultiply(m.matrixWorld)}
+   else matrix.copy(m.matrixWorld)
+   for(let k=0;k<points.count;k++){
+    v.fromBufferAttribute(points,k).applyMatrix4(matrix)
+    assert.ok(Math.abs(v.x-x)<=length/2&&Math.hypot(v.y,v.z)<=Math.min(height,width)/2)
+    count++
+   }
+  }
+ })
+ assert.ok(count>10000)
+}
 const first=deck()
 assert.ok(first)
 const sockets=['前承力架','后承力架','短颈承力肋与快拆座','检修层外壳','L03 斜行升降井']
@@ -39,6 +61,8 @@ for(const rise of [...riseOptions,24]){
  const current=deck()
  assert.equal(root.children.filter(o=>o.name.startsWith('母港 C')&&o.visible).length,1)
  assert.equal(current.name,'母港 C'+rise)
+ const top=fit.fleet[0].at[1]+fit.fleet[0].box[4]/2
+ assert.ok(volume(current).min.y-top>=operations.central.envelope.travel.distance)
  assert.equal(current.getObjectByName('母港短颈'),support)
  for(const part of ['左舷双梁与登舰廊','右舷双梁与登舰廊','中央泊位导轨','可拆外甲'])assert.ok(current.getObjectByName(part))
  sockets.forEach((s,i)=>{

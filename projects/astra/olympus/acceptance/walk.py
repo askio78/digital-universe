@@ -2,7 +2,7 @@
 
 Use Python 3 and Playwright with Chromium or set CHROMIUM to an installed
 browser executable. Add --operations to repeat the cross-deck flight, field
-service and water chain from new save files. Run after npm ci in projects/astra. No project files are
+service, berth interlocks and water chain from new save files. Run after npm ci in projects/astra. No project files are
 written, and the browser receives no network responses except this build.
 """
 from pathlib import Path
@@ -86,6 +86,92 @@ def accept(page, test):
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
     assert len(places) == 98 and places == set(STOPS) | {"KB1", "KB2"}
+    def berth():
+        return page.evaluate("checkShip.berth()")
+
+    def fault(value):
+        page.select_option("#btFault", value)
+        advance()
+
+    if test == "berth":
+        walk("ship0")
+        crew = read()["xyz"]
+        click("#exit")
+        click("#portC")
+        assert page.is_disabled("#pcSingle") and page.is_disabled("#pcAll")
+        click("#pcSafety")
+        assert page.is_disabled("#btStart") and "有人" in page.inner_text("#btMessage")
+        click("#btWalk")
+        assert read()["ready"] and read()["xyz"] == crew and read()["selected"] == "safety01"
+        walk("safety01")
+        crew = read()["xyz"]
+        tap("e")
+        assert page.is_visible("#berthPanel")
+        click("#btConfig summary")
+        page.locator("#btForce").evaluate("e=>{e.value=2200;e.dispatchEvent(new Event('input'))}")
+        advance()
+        assert page.is_disabled("#btStart") and "超载" in page.inner_text("#btMessage")
+        click("#btReset")
+        for f in ("path", "jet"):
+            fault(f)
+            assert page.is_disabled("#btStart")
+        fault("aft")
+        click("#btStart", 124)
+        stopped = berth()
+        assert stopped["held"] and stopped["aft"] == .32 and stopped["fore"] == 0
+        assert not stopped["boarding"] and stopped["dropM"] == 0 and stopped["pressureKPa"] == 0
+        tap("F2", 35)
+        tap("F2")
+        assert berth() == stopped
+        click("#btClear")
+        assert berth()["held"] and berth()["aft"] == .32
+        click("#btAbort", 160)
+        assert berth()["boarding"] and read()["xyz"] == crew
+        click("#btStart", 125)
+        assert 0 < berth()["dropM"] < 46
+        tap("Escape")
+        assert read()["ready"] and page.is_hidden("#berthPanel")
+        tap("n")
+        assert page.is_disabled('[data-destination="ship0"]')
+        assert page.is_disabled('[data-destination="P01-out"]')
+        click("#dismiss")
+        walk("hall")
+        advance(60)
+        assert berth()["phase"] == "away" and berth()["plumeClearAtEnd"]
+        walk("safety01")
+        tap("e")
+        fault("offset")
+        click("#btStart", 125)
+        assert berth()["held"] and berth()["dropM"] > 2 and not berth()["boarding"]
+        click("#btClear")
+        click("#btPause", 52)
+        assert not berth()["boarding"] and berth()["dropM"] == 0
+        click("#btClose")
+        walk("lower")
+        advance(180)
+        assert berth()["boarding"] and berth()["pressureKPa"] == 101
+        walk("ship0")
+        walk("safety01")
+        tap("e")
+        fault("leak")
+        click("#btStart", 61)
+        assert berth()["held"] and berth()["phase"] == "low"
+        assert berth()["sleeve"] == 1 and berth()["fore"] == berth()["aft"] == 1
+        click("#btClear")
+        click("#btPause", 222)
+        assert berth()["phase"] == "away"
+        fault("leak")
+        click("#btStart", 257)
+        assert berth()["held"] and berth()["phase"] == "high" and not berth()["hatches"]
+        click("#btClear")
+        click("#btPause", 50)
+        assert berth()["boarding"]
+        click("#btClose")
+        walk("ship0")
+        walk("ax100")
+        print("PASS 01 interlocks, occupancy, clearance, leaks, offset, jam, abort, unattended return, crew back at L01")
+        return
+
     if test == "flight":
         walk("room1")
         tap("e", 14)
@@ -236,12 +322,37 @@ def accept(page, test):
         assert inventory() == paused
         click("#ordersKey")
         click("#crossTab")
-        click("#crossStart", 355)
-        assert inventory()["bLine"]["loads"] == [2]
-        advance(277)
+        click("#crossStart")
+        click("#dismiss")
+        crew = read()["xyz"]
+        click("#exit")
+        click("#portC")
+        click("#pcSafety")
+        assert "实采" in page.inner_text("#btLine")
+        click("#btStart", 136)
+        assert 0 < berth()["dropM"] < 46
+        click("#btPause")
+        position, before = berth(), inventory()["bLine"]["trip"]["t"]
+        tap("F2", 12)
+        tap("F2")
+        assert berth() == position and inventory()["bLine"]["trip"]["t"] > before
+        click("#btPause", 115)
+        assert berth()["phase"] == "away" and inventory()["bLine"]["loads"] == []
+        click("#btStart", 68)
+        assert inventory()["bLine"]["loads"] == [2] and berth()["phase"] == "back"
+        assert "1/4" in page.inner_text("#btLine")
+        click("#pcExit")
+        click("#enter")
+        assert read()["xyz"] == crew
+        advance(290)
+        assert berth()["boarding"]
+
         saved = inventory()
         assert saved["bLine"] == {"loads": [2]} and saved["total"] == 20 and saved["ice"] == 4
-        print("PASS 20 kg, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt after reload")
+        page.reload()
+        advance(20)
+        assert inventory() == saved
+        print("PASS 20 kg, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload")
         return
 
     for place in STOPS:
@@ -284,7 +395,16 @@ def accept(page, test):
         assert read()["rise"] == rise
         click("#pcExit")
         click("#enter")
-        for stop in ("ship1", "safety01", "ship0", "ship2", "ax316"):
+        walk("ship1")
+        walk("safety01")
+        tap("e")
+        click("#btStart", 265)
+        assert berth()["plumeClearAtEnd"] and berth()["dropM"] == 46
+        assert abs(berth()["endGapM"] - (42.01755 - rise)) < .001
+        click("#btStart", 261)
+        assert berth()["boarding"]
+        click("#btClose")
+        for stop in ("ship0", "ship2", "ax316"):
             walk(stop)
     print("PASS three arch heights with boarding and return")
 
@@ -295,7 +415,7 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["walk", "flight", "water"] if "--operations" in sys.argv else ["walk"]
+            tests = ["berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
             for test in tests:
                 page = browser.new_page(viewport={"width": 1152, "height": 736})
                 page.on("pageerror", lambda e: errors.append(str(e)))

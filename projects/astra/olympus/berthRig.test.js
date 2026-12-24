@@ -21,7 +21,8 @@ for(const rise of riseOptions){
  assert.ok(ops.refit(rise))
  const fit=ops.s.fit,f=fit.fleet[0],[x,y]=f.at
  root.updateMatrixWorld(true)
- assert.ok(box(ship).max.y<=y+8&&box(ship).min.y>=y-8)
+ const swept=new T.Box3().setFromCenterAndSize(new T.Vector3(...f.at),new T.Vector3(...f.box.slice(3)))
+ assert.ok(swept.expandByScalar(1e-5).containsBox(box(ship)))
  near(box(part('01 舰背接口')).max.y,y+7.86)
  for(const [i,foot] of feet.entries()){
   near(foot.position.x,(i?1:-1)*seatOffset(f.length))
