@@ -1,5 +1,7 @@
 # Digital Universe · 三维资产库
 
+**奥林匹斯号 · 档案 1.78**　[哈迪斯三维评审](https://askio78.github.io/digital-universe/docs/olympus/hades-043.html#fit) · [七页图册](docs/olympus/hades-043.pdf) · [设计与接口](docs/olympus/hades-043.md) · [计划与评审表](docs/olympus/Olympus-Plan-1.78.xlsx)　V0.43.0 等待确认，未施工。现役 V0.42.0。
+
 **奥林匹斯号 · 档案 1.77**　[船员设定](docs/olympus/README.md#船员入驻与空间预留) · [V0.48.0 入驻计划与施工预留](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew) · [开发计划与船员预留表](docs/olympus/Olympus-Plan-1.77.xlsx)　现役体验维持 V0.42.0。
 
 [V0.42.0 · 舱压与隔离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure) · [走向 HR-08](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#walk/HR-08) · [工作点传送](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#stations) · [全舰通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#crewRoutes) · [六页现场手册](assets/olympus/Olympus-V042-Guide.pdf) · [分区撤离记录](docs/olympus/pressure.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [计划、路线与复测表](docs/olympus/Olympus-V042-Plan.xlsx)
