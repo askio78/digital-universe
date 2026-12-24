@@ -1,0 +1,100 @@
+import assert from 'node:assert/strict'
+import {pressure,cleanAir} from './pressure.js'
+import {gatePoint,qAt,gateTolerance as R,reserve} from './pressureSpec.js'
+import {clipMotion,edgeOpen,chamberHint,closedStop} from './pressureBoundary.js'
+import {passages} from './passages.js'
+import {demands,ratings} from './powerSpec.js'
+import {fittings} from './portTransit.js'
+
+const near=(a,b,t=1e-6)=>assert.ok(Math.abs(a-b)<t,a+' vs '+b)
+const place=(g,q)=>{
+ const [x,,z]=gatePoint(g,q)
+ return {x,z,plane:g.plane}
+}
+function walk(dc,g,p,d){
+ const v=d*g.d
+ const {dx,dz}=clipMotion(dc,p,g.axis==='x'?v:0,g.axis==='z'?v:0)
+ p.x+=dx;p.z+=dz
+}
+let runs=0
+for(const rise of [18,24,30])for(const kind of ['leak','fire','isolate']){
+ const map=passages(fittings(rise)),dc=pressure(map.fit)
+ assert.equal(dc.zones.length,19)
+ for(const z of dc.zones)for(const [i,g] of z.gates.entries()){
+  const at=q=>place(g,q),p=at(g.length+1)
+  assert.ok(z.contains(p),z.id)
+  for(const q of [-R,0,.5,g.length,g.length+R/2])assert.ok(!dc.isolate(z.id,kind,at(q)))
+  assert.ok(dc.isolate(z.id,kind,p))
+  assert.ok(dc.s.masked&&!dc.isolate(z.id,kind,p))
+  const t=dc.state(),c=t.gates[i]
+  assert.ok(!edgeOpen(dc,at(-1),p)&&edgeOpen(dc,p,at(-1)))
+  assert.ok(closedStop(dc,p))
+  assert.ok(!dc.repair(p)&&!dc.unseal(p)&&!dc.refill())
+  dc.advance(.3,p)
+  assert.ok(c.a<1&&c.a>0&&c.b===c.a&&t.p===101)
+  dc.advance(6,p,false)
+  assert.ok(!c.a&&!c.b&&t.phase===kind)
+  if(kind==='leak')assert.ok(t.p<63)
+  if(kind==='fire')assert.ok(t.smoke>.3&&t.frac*t.p<19.5&&t.temp>300)
+  for(const item of dc.zones)if(item!==z){
+   const r=dc.state(item.id)
+   assert.ok(r.phase==='normal'&&cleanAir(r.p,r.frac,r.smoke))
+  }
+  assert.ok(!dc.repair(p)&&chamberHint(dc,p))
+  walk(dc,g,p,-80);near(qAt(g,p),g.length+R)
+  const bystander=at(-1)
+  walk(dc,g,bystander,80);near(qAt(g,bystander),-R)
+  let seen=false,hold=false
+  for(let k=0;k<380&&dc.s.masked;k++){
+   dc.advance(.063,p)
+   assert.ok(!(c.a&&c.b))
+   if(c.a)assert.ok(cleanAir(c.pressure,c.oxygen,c.smoke))
+   if(c.b===1&&!seen){
+    seen=true
+    walk(dc,g,p,-80);near(qAt(g,p),R)
+   }
+   if(c.mode==='clean'&&!hold){
+    hold=true
+    const saved=c.pressure
+    dc.advance(2,p,false)
+    assert.equal(c.pressure,saved)
+    walk(dc,g,p,80);near(qAt(g,p),g.length-R)
+    walk(dc,g,p,-80);near(qAt(g,p),R)
+   }
+   walk(dc,g,p,-.2)
+   near(dc.balance(),0)
+  }
+  assert.ok(hold&&seen&&!dc.s.masked,z.id+' '+c.mode)
+  assert.ok(!dc.repair(p))
+  dc.advance(2,p)
+  walk(dc,g,p,40);near(qAt(g,p),-R)
+  walk(dc,g,p,-1)
+  assert.ok(dc.repair(p))
+  dc.advance(3,p,false)
+  assert.equal(t.timer,kind==='fire'?6:4)
+  for(let k=0;k<180&&t.phase!=='test';k++){
+   dc.advance(.15,p)
+   assert.ok(!dc.unseal(p))
+  }
+  assert.equal(t.phase,'test')
+  dc.advance(4.7,p);assert.ok(!dc.unseal(p))
+  dc.advance(1,p);assert.equal(t.phase,'ready')
+  t.smoke=.1;assert.ok(!dc.unseal(p));t.smoke=0
+  assert.ok(dc.unseal(p))
+  dc.advance(1,p);assert.ok(!dc.busy()&&t.phase==='normal')
+  assert.ok(dc.refill());near(dc.balance(),0);runs++
+ }
+ assert.equal(dc.s.rescued,20)
+ assert.equal(dc.s.cycles,20)
+}
+const a=pressure(fittings())
+a.s.mask=500;assert.ok(!a.isolate('R02','leak'))
+a.refill();assert.ok(a.fail('HR')&&!a.fail('HR')&&a.fail('L01')&&a.fixLift('HR'))
+a.advance(12,null,false);assert.ok(a.failed('HR'))
+a.advance(5);assert.ok(!a.failed('HR')&&a.failed('L01'))
+assert.ok(a.isolate('R02','leak'));a.advance(2);assert.ok(a.repair())
+a.advance(5);near(a.load(),.36)
+const w=demands({damage:1,lift:true,doors:true,lock:true,recovery:true,rings:2})
+assert.ok(w.crew+w.life+w.pump+ratings.startMW<ratings.auxMW)
+assert.ok(reserve.every(r=>Math.abs(r.z)-r.size[2]/2>1.8))
+console.log(runs+' 条双闸循环 · 气量守恒、单向撤离、氧气烟气、断电检修与人工复通通过')

@@ -42,7 +42,7 @@ export function demands(v={}){
  const rate=k=>Math.min(4,Math.max(0,n(k)))
  const drive=v.phase&&v.phase!=='待机'&&v.phase!=='冷却'
  return {
-  life:1.05,
+  life:1.05+Math.min(.36,Math.max(0,n('damage'))), // evacuation pumps + independent lift test
   crew:.25+.48*Number(!!v.lift)+.35*Number(!!v.lock)+.33*Number(!!v.recovery)+.12*Number(!!v.doors),
   pump:.18+.19*Math.min(2,n('rings')),
   port:.05+(v.port?(v.central?1.8:1.2):0),

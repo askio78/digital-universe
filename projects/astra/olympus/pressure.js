@@ -1,0 +1,260 @@
+import {cabinKPa as P,oxygen as O,compartments,qAt,crossAt,refuge,inThroat,inBuffer,
+ activeGate,exitFor,gateTolerance as R,liftNames} from './pressureSpec.js'
+
+// Local isothermal gas model. Volumes are measured at 101 kPa, with an
+// explicit feed bottle, exhaust meter and independent 9 m³ escape locks.
+const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d)
+const snap=a=>Math.abs(a)<1e-9?0:a
+const capacity=12000, lockVolume=9
+const kindName={leak:'局部失压',fire:'火警烟气',isolate:'预防隔离'}
+export const phaseNames={normal:'气密正常',seal:'关闭隔离闸',leak:'失压隔离',fire:'火警隔离',isolate:'预防隔离',
+ repair:'封堵检修',fight:'灭火排烟',fill:'补气复压',test:'保压检漏',ready:'等待人工复通',opening:'解除隔离'}
+export const lockNames={shut:'双门封闭',match:'内侧均压',enter:'进入缓冲舱',close:'关闭区侧闸',
+ clean:'换气复压',exit:'向安全区撤离',reset:'封闭外闸',open:'正常通行'}
+export const cleanAir=(p,frac,smoke)=>Math.abs(P-p)<=.3&&frac*p>=19.5&&frac*p<=23.5&&smoke<.005
+function chamber(){
+ return {a:1,b:1,pressure:P,smoke:0,oxygen:O,mode:'open'}
+}
+const fresh=z=>({id:z.id,p:P,frac:O,smoke:0,temp:293,phase:'normal',timer:0,kind:'',gates:z.gates.map(chamber),primary:1})
+
+export function pressure(fit){
+ let zones=compartments(fit)
+ const zonesById=new Map(zones.map(z=>[z.id,fresh(z)]))
+ const s={time:0,revision:0,id:'',lifts:new Map(),events:[],history:[],rescued:0,overdue:0,cycles:0,
+  masked:false,mask:900,gas:capacity,exhaust:0,external:0,powered:true}
+ let sample=0
+ const zone=id=>zones.find(q=>q.id===(id??s.id))
+ const state=id=>zonesById.get(id??s.id)
+ const busy=()=>!!s.id||!!s.lifts.size
+ const failed=id=>s.lifts.has(id)
+ const inside=p=>!!p&&refuge(zone(),p)
+ function note(message){
+  s.events.unshift({time:s.time,message})
+  if(s.events.length>24)s.events.pop()
+ }
+ function refit(value){
+  if(value===fit)return
+  fit=value;zones=compartments(fit);s.revision++
+ }
+ function balance(){
+  const t=state()
+  const empty=t?(P-t.p)/P*zone().volume+t.gates.reduce((n,g)=>n+(P-g.pressure)/P*lockVolume,0):0
+  return capacity+s.external-s.gas+empty-s.exhaust
+ }
+ function blocked(id,p){
+  const z=zone(id)
+  if(!z)return '未知气密区'
+  if(s.id)return '请先完成 '+s.id+' 的隔离与复通'
+  if(!s.powered)return '须先恢复保安电源'
+  if(s.mask<600)return '个人氧不足 10 分钟 · 请先换瓶'
+  if(s.gas<z.volume+60)return '储气不足 · 请先更换气瓶组'
+  if(p&&(inBuffer(z,p,R+.13)||z.primary&&inThroat(z.primary,p,.52)))return '门槛有人 · 请离开双门缓冲区'
+  return ''
+ }
+ function isolate(id,kind,p){
+  if(!Object.hasOwn(kindName,kind)||blocked(id,p))return false
+  s.id=id;s.revision++;s.masked=inside(p)
+  s.history=[];sample=s.time
+  const t=state()
+  Object.assign(t,{phase:'seal',timer:0,kind})
+  for(const g of t.gates)g.mode='shut'
+  note(id+' · '+kindName[kind]+'，封闭边界')
+  if(s.masked)note('区内有人 · 个人应急供氧接通')
+  return true
+ }
+ function fail(id){
+  if(!Object.hasOwn(liftNames,id)||failed(id))return false
+  s.lifts.set(id,{timer:0,testing:false});s.revision++
+  note(liftNames[id]+'故障 · 改走备用通道')
+  return true
+ }
+ function fixLift(id){
+  const t=s.lifts.get(id)
+  if(!t||t.testing||!s.powered)return false
+  t.testing=true;t.timer=5;note(liftNames[id]+' · 检修与空载自检')
+  return true
+ }
+ function repairBlock(p){
+  if(!s.id)return '未隔离'
+  if(!s.powered)return '等待保安电源'
+  if(inside(p)||s.masked)return '人员未撤出 · 请先通过缓冲舱'
+  const t=state()
+  if(!['leak','isolate','fire'].includes(t.phase))return '等待隔离完成'
+  if(t.gates.some(g=>g.a||g.b||g.mode!=='shut'))return '等待双闸封闭'
+  return ''
+ }
+ function repair(p){
+  if(repairBlock(p))return false
+  const t=state()
+  t.phase=t.kind==='fire'?'fight':'repair';t.timer=t.kind==='fire'?6:4
+  note(t.id+' · '+phaseNames[t.phase]);return true
+ }
+ function unseal(p){
+  const t=state()
+  if(!t||!s.powered||inside(p)||s.masked||t.phase!=='ready'||!cleanAir(t.p,t.frac,t.smoke)
+   ||t.gates.some(g=>g.a||g.b||!cleanAir(g.pressure,g.oxygen,g.smoke)))return false
+  t.phase='opening';note(s.id+' · 人工确认开闸')
+  return true
+ }
+ function refill(){
+  if(s.id||!s.powered||s.gas>=capacity&&s.mask===900)return false
+  const add=capacity-s.gas
+  s.external+=add;s.gas=capacity;s.mask=900
+  note('外部换装 · 标准气 '+add.toFixed(1)+' m³，个人应急瓶更换')
+  return true
+ }
+ // Charge only the gas physically delivered. Discharge is recorded, never
+ // credited back as breathable air. Fire suppression uses a separate purge.
+ function admit(amount){
+  const actual=Math.min(s.gas,Math.max(0,amount))
+  s.gas-=actual
+  return actual
+ }
+ function fill(value,target,volume,rate,dt){
+  const delta=approach(value,target,dt*rate)-value
+  if(delta>0)return Math.min(target,value+admit(delta/P*volume)*P/volume)
+  s.exhaust-=delta/P*volume
+  return value+delta
+ }
+ function cycle(g,geom,t,p,dt,active){
+  const q=p?qAt(geom,p):Infinity
+  const aligned=active&&Math.abs(crossAt(geom,p))<=geom.width/2+.15
+  const occupied=active&&inThroat(geom,p,R)
+  const open=(k,on)=>g[k]=approach(g[k],Number(on),dt*1.65)
+  const safe=()=>cleanAir(g.pressure,g.oxygen,g.smoke)
+  switch(g.mode){
+   case 'shut':
+    if(aligned&&s.masked&&q>=geom.length&&q<geom.length+2.55)g.mode='match'
+    break
+   case 'match':
+    if(g.a)break
+    g.pressure=fill(g.pressure,t.p,lockVolume,54,dt)
+    g.smoke=t.smoke;g.oxygen=t.frac
+    if(Math.abs(g.pressure-t.p)<.05)g.mode='enter'
+    break
+   case 'enter':
+    if(g.a)break
+    g.pressure=fill(g.pressure,t.p,lockVolume,54,dt)
+    g.smoke=t.smoke;g.oxygen=t.frac
+    open('b',true)
+    if(occupied&&q<geom.length-R-.05&&q>=0)g.mode='close'
+    else if(!occupied&&(!active||q>geom.length+3))g.mode='reset'
+    break
+   case 'close':
+    if(occupied&&q>geom.length-R){g.mode='enter';break}
+    if(!open('b',false)){g.mode='clean';note(t.id+' · 区侧闸闭合，缓冲舱换气')}
+    break
+   case 'clean':
+    if(g.b)break
+    g.pressure=fill(g.pressure,P,lockVolume,29,dt)
+    if(g.smoke||g.oxygen!==O){
+     const next=approach(g.smoke,0,dt*.62)
+     s.exhaust+=admit((g.smoke-next)*lockVolume)
+     g.smoke=next;g.oxygen=approach(g.oxygen,O,dt*.03)
+    }
+    if(safe()&&g.pressure>P-1e-7&&g.smoke===0&&g.oxygen===O)g.mode=occupied?'exit':'shut'
+    break
+   case 'exit':
+    if(!g.b&&safe())open('a',true)
+    if(!occupied){g.mode='reset';note(t.id+' · 人员越过安全门')}
+    break
+   case 'reset':
+    if(!open('a',false)&&!open('b',false))g.mode='clean'
+    break
+  }
+ }
+ function load(){
+  const t=state()
+  let n=0
+  if(t)n=['fill','fight'].includes(t.phase)||t.gates.some(g=>['clean','match'].includes(g.mode)) ? .28:.09
+  if(s.lifts.size)n+=.08
+  return n
+ }
+ function tick(dt,p,powered){
+  s.time+=dt;s.powered=!!powered
+  for(const [id,l] of s.lifts)if(l.testing&&powered){
+   l.timer=Math.max(0,snap(l.timer-dt))
+   if(!l.timer){s.lifts.delete(id);s.revision++;note(liftNames[id]+' · 检修通过')}
+  }
+  const t=state()
+  if(!t)return
+  const z=zone()
+  if(s.masked){
+   if(p&&!inside(p)){
+    s.masked=false
+    if(s.mask){s.rescued++;note(t.id+' · 已撤至安全侧')}
+    else{s.overdue++;note(t.id+' · 已越界，供氧超时，撤离未通过')}
+   }else{
+    const before=s.mask
+    s.mask=Math.max(0,s.mask-dt)
+    if(before>120&&s.mask<=120)note('个人应急氧低 · 请立即撤离')
+    if(before>0&&!s.mask)note('个人瓶已耗尽 · 立即撤往安全侧')
+   }
+  }
+  if(t.phase==='seal'||t.phase==='opening'&&powered){
+   const opening=t.phase==='opening'
+   const v=approach(t.primary,Number(opening),dt*1.6)
+   t.primary=v
+   for(const g of t.gates)g.a=g.b=v
+   if(v===Number(opening)){
+    if(opening){
+     note(t.id+' · 气密复通');s.id='';s.cycles++;s.revision++
+     Object.assign(t,fresh(z));return
+    }
+    t.phase=t.kind;note(t.id+' · 双闸关闭，跨区供气切断')
+   }
+  }else if(t.phase==='leak'){
+   const prev=t.p
+   t.p=Math.max(4,t.p*Math.exp(-dt*.098))
+   s.exhaust+=(prev-t.p)/P*z.volume
+  }else if(t.phase==='fire'){
+   t.smoke=Math.min(1,t.smoke+dt*.073)
+   t.frac=Math.max(.15,t.frac-dt*.0045)
+   t.temp=Math.min(355,t.temp+dt*4)
+  }else if(powered){
+   if(t.phase==='repair'||t.phase==='fight'){
+    if(t.phase==='fight'){
+     const f=Math.min(1,dt/t.timer)
+     s.exhaust+=admit(t.smoke*f*z.volume*.32)
+     t.smoke*=1-f;t.temp+=(293-t.temp)*f;t.frac+=(O-t.frac)*f
+    }
+    t.timer=Math.max(0,snap(t.timer-dt))
+    if(!t.timer){t.phase='fill';note(t.id+' · 修复完成，受控补气')}
+   }else if(t.phase==='fill'){
+    t.p=fill(t.p,P,z.volume,Math.min(12,48000/z.volume),dt)
+    if(t.p>=P-1e-7&&cleanAir(t.p,t.frac,t.smoke)){
+     t.phase='test';t.timer=5;note(t.id+' · 保压检漏 5 s')
+    }
+   }else if(t.phase==='test'){
+    if(!cleanAir(t.p,t.frac,t.smoke)){t.phase=t.kind;note(t.id+' · 保压失败，重新隔离')}
+    else{
+     t.timer=Math.max(0,snap(t.timer-dt))
+     if(!t.timer){t.phase='ready';note(t.id+' · 复检通过，等待人工开闸')}
+    }
+   }
+  }
+  if(powered&&!['seal','opening'].includes(t.phase)){
+   for(const [i,g] of z.gates.entries())cycle(t.gates[i],g,t,p,dt,p?.plane===g.plane&&g===activeGate(z,p))
+  }
+  if(s.time>=sample){
+   s.history.push([s.time,t.p,t.frac*t.p,t.smoke])
+   if(s.history.length>121)s.history.shift()
+   sample=s.time+.5
+  }
+ }
+ function advance(dt,p,powered=true){
+  if(!Number.isFinite(dt)||dt<=0)return
+  while(dt>1e-9){
+   const step=Math.min(dt,.1)
+   tick(step,p,powered);dt-=step
+  }
+ }
+ function snapshot(){
+  return {mode:'simulation',shipSeconds:s.time,active:s.id,events:s.events.slice(),lifts:[...s.lifts.keys()],
+   masked:s.masked,oxygenSeconds:s.mask,rescued:s.rescued,overdue:s.overdue,cycles:s.cycles,gasM3:s.gas,gasUsedM3:s.exhaust,
+   externalM3:s.external,balanceM3:balance(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
+    oxygenKPa:state(z.id).frac*state(z.id).p}))}
+ }
+ return {s,get zones(){return zones},zone,state,inside,busy,refit,blocked,isolate,fail,failed,fixLift,repair,
+  repairBlock,unseal,refill,advance,load,balance,snapshot,exit:p=>exitFor(zone(),p)}
+}

@@ -43,7 +43,7 @@ export function serviceReport(w){
 // has no renderer, visibility, room, UI panel or scene-graph dependencies.
 // Passenger movement remains in the normal collision controllers.
 export function shipWatch(devices){
- const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,grid=prometheus()}=devices
+ const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,pressure,backup,position,grid=prometheus()}=devices
  const has=grid.powered
  const person=lift.s,warehouse=warehouseWatch(rail)
  let seconds=0
@@ -52,24 +52,28 @@ export function shipWatch(devices){
   seconds+=dt
   grid.advance(dt,samplePlant(devices))
   const transit=has('crew')
+  pressure?.refit(portOps.s.fit)
+  pressure?.advance(dt,position?.(),has('life'))
+  const fault=pressure?.s.id
   if(has('pump'))advanceRings(rings,dt,drive[0],drive[1])
-  if(!has('drive')&&motor.s.phase!=='待机')motor.toggle(true)
+  if((!has('drive')||fault==='PM')&&motor.s.phase!=='待机')motor.toggle(true)
   motor.tick(dt)
-  if(has('scan'))warehouse.step(dt)
-  if(has('shop')&&repair.active)repair.tick(dt)
-  for(const w of boat.desk.s.workshops)w.feed=grid.held('shop')
+  if(has('scan')&&fault!=='R02')warehouse.step(dt)
+  if(has('shop')&&fault!=='M02'&&repair.active)repair.tick(dt)
+  for(const w of boat.desk.s.workshops)w.feed=grid.held('shop')||(pressure?.zone()?.d===w.d?'人员廊隔离':'')
   boat.desk.tick(dt)
   if(portOps.active())portOps.advance(dt,transit,grid.held('port'))
   mission?.utility?.(has('water')?dt:0)
   waterRoute.tick(dt,grid)
   if(!transit)return
   lock.cycle(dt)
+  if(backup?.moving())backup.tick(dt)
   if(climb.motion())climb.tick(dt)
   if(boat.car.moving)boat.car.step(dt)
   if(lookout.s.moving)lookout.step(person,dt,0,0)
   const cover=lookout.s
   cover.cover+=Math.max(-dt*.65,Math.min(dt*.65,Number(cover.closed)-cover.cover))
-  if(lift.near()&&!lock.outside()&&(person.y!==person.target||person.open!==person.want))lift.step(dt,0,0)
+  if(!backup?.moving()&&lift.near()&&!lock.outside()&&(person.y!==person.target||person.open!==person.want))lift.step(dt,0,0)
   if(rail.moving||!lock.outside()&&tram.near())tram.step(dt,0,0,true,rings[rail.hub===431?1:0].rotation.x)
   else if(rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
   rail.animating=advanceDoors(rail,dt)
