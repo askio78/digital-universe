@@ -46,11 +46,11 @@ export function fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside,wa
   $('serviceState').textContent=serviceReport(w)
   $('serviceMeter').value=w.progress
   buttons.forEach((button,i)=>{
-   button.disabled=off||!desk.s.parked||w.task>=0||!w.power||w.dirty&&i!==2
+   button.disabled=!!w.feed||off||!desk.s.parked||w.task>=0||!w.power||w.dirty&&i!==2
   })
   $('localPower').textContent=w.power?'机务断电':'机务复电'
   $('localPower').disabled=off
-  $('serviceTip').textContent=off||!desk.s.parked?'信使号作业中，等待停靠。':
+  $('serviceTip').textContent=w.feed?w.feed+' · 机务制动，检查配电。':off||!desk.s.parked?'信使号作业中，等待停靠。':
    !w.power?'断电制动，复电后从当前进度继续。':w.task>=0?'相邻列已联锁。可离开，在舰况查看进度。':
    w.dirty?'救援演练已结束，清洁后恢复相邻泊位。':'与总装调度台共用作业记录。演练不改变实采库存。'
  }

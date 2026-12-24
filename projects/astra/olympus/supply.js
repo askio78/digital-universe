@@ -5,7 +5,7 @@ import {handoff,segments} from './hangarCargo.js'
 import {route,arrival} from './freight.js'
 import {DOCK,seats} from './sortie.js'
 const $=id=>document.getElementById(id)
-export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
+export function supply(scene,renderer,berth,boat,release,wake,renderReceiving,grid){
  const {bay,depot,base,craft,trunk,hangars}=berth
  const local=(x,y,z)=>craft.localToWorld(new T.Vector3(x,y,z))
  const standby=route(0)
@@ -288,12 +288,22 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   if(link)renderReceiving(link,cam,dt)
   else renderer.render(scene,cam)
  }
+ // Throttle only actual shipboard transfer and processing. An EX-01
+ // already outside remains on its own drive and the protected landing bus.
+ function cargoLoad(){
+  if(!mode||sortie)return 0
+  if(commit)return tracking?rate:1
+  const q=cell.status()
+  return q.running&&!q.paused?q.speed:0
+ }
  function tick(dt){
-  draw(dt)
+  const waiting=grid&&cargoLoad()&&(grid.held('cargo')||(!commit&&grid.held('water')))
+  draw(waiting?0:dt)
+  if(waiting)$('supplyNote').textContent=waiting+' · 已制动，保留当前货物和进度'
   if(!duty)return
   $('toDock').classList.toggle('on',!!sortie&&!!duty.returning)
   $('toStock').classList.toggle('on',!!duty.sector)
-  $('jobText').textContent=(duty.paused?'已暂停 · ':'')+duty.stage+(duty.sector?'　→ S0'+duty.sector:'')
+  $('jobText').textContent=(waiting?'等待复电 · ':duty.paused?'已暂停 · ':'')+duty.stage+(duty.sector?'　→ S0'+duty.sector:'')
   if(!sortie&&duty.backhaul?.car){
    const p=duty.backhaul
    $('jobText').textContent+=' · 回箱 '+p.phase+' · 空车距 LC-01 '+p.car.distance.toFixed(0)+' m'
@@ -307,6 +317,6 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving){
   $('jobSpeed').textContent=duty.paused?'继续':(duty.speed||rate)+'×'
   $('jobSpeed').disabled=!!duty.receipt||(!sortie&&!commit&&$('runSpeed').disabled&&!duty.paused)
  }
- return {fly,run:cell.run,start,close,draw:tick,active:()=>!!mode,
+ return {cargoLoad,fly,run:cell.run,start,close,draw:tick,active:()=>!!mode,
   inFlight:()=>!!sortie,observe:cell.observe,beginDuty,finishDuty,follow,walking,duty:()=>duty,link:()=>cell.link()}
 }

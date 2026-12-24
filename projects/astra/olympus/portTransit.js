@@ -161,11 +161,11 @@ export function portTransit(person,rise,changed=()=>{}){
   s.trip={start,end,car:dock?+dock.at(-1):0,path,duration,elapsed:0,open:1,at,offset:[person.x-at[0],person.z-at[2]]}
   return true
  }
- function advance(dt){
+ function advance(dt,passenger=true,feed=''){
   if(!Number.isFinite(dt)||dt<=0)return
   if(sim.queue.length){
    if(sim.queue[0]===0){
-    central.advance(dt,guard()||occupied(0))
+    central.advance(dt,feed?'母港断电 · '+feed:guard()||occupied(0))
     // Legacy normalized position for the queue. Actual poses come from
     // independent encoders. Only completion can release the next ship.
     sim.pos[0]=unit.rail ? .4+.6*unit.rail : .22*(1-unit.sleeve)+.18*(1-Math.min(unit.fore,unit.aft))
@@ -174,12 +174,12 @@ export function portTransit(person,rise,changed=()=>{}){
      sim.queue.shift()
     }
    }else{
-    side.step(dt);startHead()
+    if(!feed){side.step(dt);startHead()}
    }
    sync()
   }
   const t=s.trip
-  if(!t)return
+  if(!t||!passenger)return
   t.elapsed=Math.min(t.duration,t.elapsed+dt)
   const travel=(t.elapsed-shutter)/(t.duration-2*shutter)
   t.open=1-ease(Math.min(t.elapsed,t.duration-t.elapsed)/shutter)

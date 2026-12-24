@@ -584,6 +584,7 @@ export function cargoView(scene){
   return result
  }
  return {observe,reset,draw:render,run,link:()=>link,status:()=>({
+  running:!!live&&auto&&!receipt&&!warning,
   progress:(8-packing+time+(qc?elapsed:0))/(8+finish+stocked),
   backhaul:back,
   sector:qc&&elapsed>84?cell.root.userData.destination:null,

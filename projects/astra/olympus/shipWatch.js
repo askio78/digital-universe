@@ -1,3 +1,5 @@
+import {prometheus} from './prometheus.js'
+import {samplePlant} from './powerLink.js'
 import {patrol} from './stockWalk.js'
 import {advanceRings} from './rotation.js'
 import {advanceDoors} from './locker.js'
@@ -33,27 +35,36 @@ export function shipTime(s){
  return [Math.floor(s/3600),Math.floor(s/60)%60,Math.floor(s)%60].map(v=>String(v).padStart(2,'0')).join(':')
 }
 export function serviceReport(w){
- return prefix(w.d)+' · '+(w.task<0?(w.dirty?'待清洁':w.power?'待命':'断电'):jobs[w.task]+
-  (w.paused||!w.power?' 暂停':'')+' '+Math.floor(w.progress*100)+'%')+' · '+w.cycles+' 次'
+ return prefix(w.d)+' · '+(w.task<0?(w.feed|| (w.dirty?'待清洁':w.power?'待命':'断电')):jobs[w.task]+
+  (w.feed?' · '+w.feed+' 暂停':w.paused||!w.power?' 暂停':'')+' '+Math.floor(w.progress*100)+'%')+' · '+w.cycles+' 次'
 }
 
 // Once per active simulation frame, before choosing any camera. Deliberately
 // has no renderer, visibility, room, UI panel or scene-graph dependencies.
 // Passenger movement remains in the normal collision controllers.
-export function shipWatch({rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute}){
+export function shipWatch(devices){
+ const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,grid=prometheus()}=devices
+ const has=grid.powered
  const person=lift.s,warehouse=warehouseWatch(rail)
  let seconds=0
  function advance(dt){
   if(!(dt>0&&Number.isFinite(dt)))return
   seconds+=dt
-  advanceRings(rings,dt,drive[0],drive[1])
+  grid.advance(dt,samplePlant(devices))
+  const transit=has('crew')
+  if(has('pump'))advanceRings(rings,dt,drive[0],drive[1])
+  if(!has('drive')&&motor.s.phase!=='待机')motor.toggle(true)
   motor.tick(dt)
-  lock.cycle(dt)
-  warehouse.step(dt)
-  if(repair.active)repair.tick(dt)
+  if(has('scan'))warehouse.step(dt)
+  if(has('shop')&&repair.active)repair.tick(dt)
+  for(const w of boat.desk.s.workshops)w.feed=grid.held('shop')
   boat.desk.tick(dt)
+  if(portOps.active())portOps.advance(dt,transit,grid.held('port'))
+  mission?.utility?.(has('water')?dt:0)
+  waterRoute.tick(dt,grid)
+  if(!transit)return
+  lock.cycle(dt)
   if(climb.motion())climb.tick(dt)
-  if(portOps.active())portOps.advance(dt)
   if(boat.car.moving)boat.car.step(dt)
   if(lookout.s.moving)lookout.step(person,dt,0,0)
   const cover=lookout.s
@@ -63,7 +74,6 @@ export function shipWatch({rail,rings,drive,lock,lift,tram,boat,climb,portOps,lo
   else if(rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
   rail.animating=advanceDoors(rail,dt)
   way.tick(person,dt)
-  waterRoute.tick(dt)
  }
- return {advance,warehouse,get seconds(){return seconds}}
+ return {grid,advance,warehouse,get seconds(){return seconds}}
 }

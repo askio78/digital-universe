@@ -94,5 +94,5 @@ export function returnPanel(state,live,rail,monitor,source,stock,wake){
   if(!queue.length){area.value=String(i);kind.value='both'}
   last='';show()
  }
- return {load,tick,open,reset(){status='';done=0;rate=1;last=''}}
+ return {load,tick,open,draw:()=>queue.length?rate:0,reset(){status='';done=0;rate=1;last=''}}
 }

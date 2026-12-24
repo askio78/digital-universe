@@ -120,7 +120,20 @@ export function orders(live,rail,monitor,wake){
   job=state.pose=null;state.follow=false;live.busy=false;rail.refreshStock=true;speed=1
   live.refresh();stock();show();wake()
  }
- function tick(dt){
+ function loads(){
+  return {processing:loop.draw(),delivery:job?speed:returns.draw(),line:cross.draw()}
+ }
+ function tick(seconds,grid){
+  const waterHold=grid?.held('water')||''
+  const dt=waterHold?0:seconds
+  state.lineHold=grid?.held('line')||''
+  const locked=$('crossControls').hidden?waterHold:state.lineHold
+  const warning=$('waterPower')
+  if(warning){
+   warning.hidden=!locked
+   const msg=locked?locked+' · 工单保留，供电恢复后按原进度继续。':''
+   if(warning.textContent!==msg)warning.textContent=msg
+  }
   if(!rail.atRack&&!live.returning)state.follow=false
   const pending=live.state.order
   if(!state.demo&&!job&&pending&&!monitor.active()){
@@ -151,10 +164,10 @@ export function orders(live,rail,monitor,wake){
    stock()
    if(rail.liveStock===source)rail.refreshStock=true
   }
-  returns.tick(dt);loop.tick(dt);cross.tick(dt)
+  returns.tick(dt);loop.tick(dt);cross.tick(state.lineHold?0:seconds)
   if(job||live.returning||live.processing||!display||!$('orders').hidden)show()
   if(!$('orders').hidden)loop.render()
  }
  stock();show()
- return {state,use,tick,openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning},training}
+ return {state,use,tick,loads,openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return !!job||live.processing||live.returning},training}
 }

@@ -87,12 +87,12 @@ export function traffic(home=mainBay,online=commissioned){
  }
  function service(d,task){
   const w=shop(d)
-  if(!w||!s.parked||w.task!==-1||!w.power||!Number.isInteger(task)||!jobs[task]||w.dirty&&task!==2)return false
+  if(!w||!s.parked||w.task!==-1||w.feed||!w.power||!Number.isInteger(task)||!jobs[task]||w.dirty&&task!==2)return false
   w.task=task;w.progress=0;w.paused=false;return true
  }
  function tick(dt){
   for(const w of workshops){
-   if(!w.power||w.paused||w.task<0)continue
+   if(w.feed||!w.power||w.paused||w.task<0)continue
    w.progress=Math.min(1,w.progress+dt/workTime[w.task])
    if(w.progress>=1){
     w.dirty=w.task===1;w.task=-1;w.cycles++

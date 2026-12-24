@@ -19,10 +19,10 @@ export function crossPanel(state,live,monitor,source,stock,wake){
  function show(){
   if($('crossControls').hidden)return
   const {loads,trip,received,transit,free}=manifest(data()),p=state.line
-  const id=[error,loads.length,trip?.paused,free,p?.phase,p?.metres.toFixed(1),Math.floor(time*5),state.lineView,blocked(),rate,state.demo].join('/')
+  const id=[error,state.lineHold,loads.length,trip?.paused,free,p?.phase,p?.metres.toFixed(1),Math.floor(time*5),state.lineView,blocked(),rate,state.demo].join('/')
   if(last===id)return
   last=id
-  $('crossPhase').textContent=error||(trip?(trip.paused?'暂停 · ':'')+p.phase:loads.length?'空车已归位 · 待再处理':'M02 → LC-01　封存浓液')
+  $('crossPhase').textContent=error||(trip&&state.lineHold?'制动 · '+state.lineHold:trip?(trip.paused?'暂停 · ':'')+p.phase:loads.length?'空车已归位 · 待再处理':'M02 → LC-01　封存浓液')
   $('crossBar').value=trip?time/end:loads.length?1:0
   $('crossNote').textContent=trip?'B1-0'+(p.i+1)+'　'+trip.kg+' kg　/　'+(time<seal?'载货':'已签收')+'\n距 M02 '+p.metres.toFixed(1)+' m　·　余 '+Math.ceil((end-time)/rate)+' 秒':
    '独立支线　'+span.toFixed(1)+' m　/　每箱 ≤ 4 kg'
@@ -81,5 +81,5 @@ export function crossPanel(state,live,monitor,source,stock,wake){
  for(const b of $('crossCams').children)b.onclick=()=>{
   state.lineView=b.dataset.cam;state.follow=false;show();wake()
  }
- return {load,tick,show}
+ return {load,tick,show,draw:()=>record?.trip&&!record.trip.paused&&!error?rate:0}
 }

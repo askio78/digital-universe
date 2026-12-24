@@ -1,0 +1,19 @@
+// Integrate real device requests before advancing any actuator. A queued
+// job keeps requesting its feeder during a trip, but consumes no electricity.
+export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way,repair,motor,waterRoute,monitor,mission}){
+ const p=lift.s,cover=lookout.s,d=boat.desk.s,flight=boat.s
+ const water=waterRoute.loads?.()||{},cargo=monitor?.cargoLoad?.()||0
+ const active=portOps.sim.queue[0],central=active===0
+ return {
+  phase:motor.s.phase,output:motor.s.output,
+  rings:drive.filter(Boolean).length,lock:lock.moving()||lock.exposed(),
+  doors:p.open!==p.want||cover.cover!==Number(cover.closed)||rail.open>0||rail.animating||
+   way.doors.some(v=>v>0&&v<1)||way.bulk.some(v=>v>0&&v<1)||way.open.some(v=>v>0&&v<1),
+  lift:p.y!==p.target||cover.moving||boat.car.moving||climb.motion()||rail.moving||!!portOps.s.trip,
+  recovery:!d.parked||flight.power!=='断电'||monitor?.inFlight()||mission?.active(),
+  port:active!=null&&(!central||!portOps.central.s.held),central,
+  cargo,line:water.line||0,delivery:water.delivery||0,
+  water:(water.processing||0)+Number(!!mission?.batch?.()),
+  shops:d.workshops.filter(w=>w.task>=0&&w.power&&!w.paused).length,repair:repair.active
+ }
+}

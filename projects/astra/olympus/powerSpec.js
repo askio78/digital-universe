@@ -39,15 +39,16 @@ export function radiation(temp,area){
 // Crew transit, life support and return guidance have reserved concurrent ratings.
 export function demands(v={}){
  const n=k=>Number(v[k])||0
+ const rate=k=>Math.min(4,Math.max(0,n(k)))
  const drive=v.phase&&v.phase!=='待机'&&v.phase!=='冷却'
  return {
   life:1.05,
   crew:.25+.48*Number(!!v.lift)+.35*Number(!!v.lock)+.33*Number(!!v.recovery)+.12*Number(!!v.doors),
   pump:.18+.19*Math.min(2,n('rings')),
   port:.05+(v.port?(v.central?1.8:1.2):0),
-  line:.03+(v.line ? .48:0),
-  cargo:.12+(v.cargo?1.55:0),
-  water:.08+.36*Number(!!v.delivery)+.38*Math.min(3,n('water')),
+  line:.03+.48*rate('line'),
+  cargo:.12+1.55*rate('cargo'),
+  water:.08+.36*rate('delivery')+.38*Math.min(13,n('water')),
   shop:.09+.88*Math.min(2,n('shops'))+(v.repair ? .38:0),
   scan:.16,
   drive:drive?(v.phase==='预热'?2.4:.85+10*Math.min(1,Math.max(0,n('output')/100))):0

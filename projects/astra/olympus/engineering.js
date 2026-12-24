@@ -6,8 +6,9 @@ export const bays=[
 ]
 export const power=4
 export const inTunnel=p=>p.y===0&&p.x>526.14&&p.z>=6.65&&p.z<=9.35
-export function engineering(){
+export function engineering(grid){
  const s={slots:['TK-01','FR-02',null,null],tested:Array(4).fill(false),loop:0}
+ if(grid)Object.defineProperty(s,'loop',{get:()=>grid.s.lead,set:v=>grid.select(v),enumerable:true})
  const available=i=>i===power||!!s.slots[i]
  const near=p=>p.z< -10?-1:inTunnel(p)?power:p.y===0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7):-1
  const occupied=p=>inTunnel(p)?power:Math.abs(p.z)>1.2&&near(p)>=0?bays.findIndex(b=>Math.abs(b.x-p.x)<3.7&&b.d*p.z>1.2):-1

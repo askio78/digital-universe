@@ -79,7 +79,7 @@ export function hangarHud({boat,model,scene,frame,section,camera,orbit,focus,ent
   if(!active)return
   const w=desk.shop(b.d),busy=occupied(),why=desk.reason(b),off=s.failures.has(b.id),running=w.task>=0
   const canChange=!busy&&['停泊','就座','自由飞行','绕舰巡航'].includes(f.phase)
-  const token=[shot,b.id,why,s.home.id,s.target.id,s.parked,...s.closed,...s.failures,f.phase,...s.workshops.flatMap(u=>[u.power,u.task,u.dirty,u.cycles]),busy].join('/')
+  const token=[shot,b.id,why,s.home.id,s.target.id,s.parked,...s.closed,...s.failures,f.phase,...s.workshops.flatMap(u=>[u.power,u.feed,u.task,u.dirty,u.cycles]),busy].join('/')
   if(last!==token){
    last=token
    for(const item of grid)paint(item)
@@ -93,8 +93,8 @@ export function hangarHud({boat,model,scene,frame,section,camera,orbit,focus,ent
    $('hClear').disabled=!off||!canChange
    $('hPower').disabled=$('hDoor').disabled=!canChange||!!why
    $('hService').textContent=prefix(b.d)+'  /  通高机务间'
-   $('hTrial').disabled=$('hFire').disabled=$('hRescue').disabled=!s.parked||!w.power||running||w.dirty||busy
-   $('hClean').disabled=!w.power||!s.parked||running||busy
+   $('hTrial').disabled=$('hFire').disabled=$('hRescue').disabled=!s.parked||!!w.feed||!w.power||running||w.dirty||busy
+   $('hClean').disabled=!!w.feed||!w.power||!s.parked||running||busy
    $('hFeed').textContent=w.power?'机务断电':'机务复电'
    $('hWalk').disabled=boat.pilot()
    $('hBoard').disabled=busy||!s.parked&&!boat.pilot()
@@ -103,7 +103,7 @@ export function hangarHud({boat,model,scene,frame,section,camera,orbit,focus,ent
   }
   $('hMeter').value=w.progress
   const progress=running?jobs[w.task]+' '+Math.round(100*w.progress)+'%':w.dirty?'待清洁 · 隔离':w.cycles?'已完成 '+w.cycles+' 次':'待机'
-  if($('hWork').textContent!==(w.power?'':'断电 · ')+progress)$('hWork').textContent=(w.power?'':'断电 · ')+progress
+  if($('hWork').textContent!==(w.feed?w.feed+' · 断电 · ':w.power?'':'断电 · ')+progress)$('hWork').textContent=(w.feed?w.feed+' · 断电 · ':w.power?'':'断电 · ')+progress
  }
  function place(preserve=false){
   if(!active)return

@@ -94,5 +94,5 @@ export function cyclePanel(state,live,source,stock,wake){
    sync()
   }
  }
- return {tab,tick,render,load,reset(){notes.fill('');errors.fill('');rate=1;last=''}}
+ return {tab,tick,render,load,draw:()=>jobs.filter(Boolean).length*rate,reset(){notes.fill('');errors.fill('');rate=1;last=''}}
 }

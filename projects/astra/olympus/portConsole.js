@@ -216,7 +216,7 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
   pc('All').disabled=!!allLock
   update(pc('Single'),(sim.pos[chosen]===1?'回接':'脱离')+' 0'+slot)
   update(pc('All'),sim.pos.every(v=>v===1)?'依次回接':'依次释放')
-  update(pc('Note'),busy?sim.queue[0]===0?(ops.central.s.alarm||ops.status(0))+' · 打开 01 安全台查看或控制。':'按队列操作，停稳后可登舰。':lock||allLock||(shot===2?'回运线原位保留，检修层从 L03 进入。':'子舰沿舰腹下移 46 米，原泊位保留。'))
+  update(pc('Note'),busy?sim.queue[0]===0?(ops.central.s.alarm||ops.status(0))+' · 打开 01 安全台查看或控制。':hold()||'按队列操作，停稳后可登舰。':lock||allLock||(shot===2?'回运线原位保留，检修层从 L03 进入。':'子舰沿舰腹下移 46 米，原泊位保留。'))
   update(pc('Check'),'检修点 '+checks.filter(Boolean).length+' / 2')
  }
  function dispatch(all){

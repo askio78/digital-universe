@@ -323,7 +323,7 @@ function workshop(root,d){
   shower.position.z=q.wash
   crane.position.z=q.crane
   pad.position.y=q.pad
-  lamp.material.color.setHex(!w?.power?ink:w?.dirty?red:w?.task>=0?amber:mint)
+  lamp.material.color.setHex(!w?.power||w.feed?ink:w?.dirty?red:w?.task>=0?amber:mint)
  }
 }
 function frameSupports(root,d){

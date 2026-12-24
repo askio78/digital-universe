@@ -10,7 +10,7 @@ import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
 import {journal,stockKey} from './inventoryJournal.js'
 const $=id=>document.getElementById(id)
-export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outboundBlock=()=>''){
+export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outboundBlock=()=>'',grid){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
  const field=iceField(scene),panel=$('stores')
  const log=journal(raw=>Object.assign(s,decode(raw)),message=>{
@@ -51,6 +51,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   ['cargo','EX-01','取样箱',20],['ice','TK-01','水冰',100],
   ['water','FR-02','净水包',100],['grey','回收系统','灰水',100]
  ]
+ let batch=null
  const steps=[
   ['unload','卸货','20 kg → 储罐','样品已转入低温储罐'],
   ['purify','净化','10 kg → 水包','已封装 10 kg 净水'],
@@ -69,7 +70,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
  }
  function fly(){
   try{unchanged()}catch{open();return}
-  if(live.demo||live.returning||live.busy||s.order||monitor.active()||!berthed()||f.phase!=='停泊'||!systems.slots.includes('TK-01')||waterFull(live.rows())||s.ice>80){
+  if(batch||live.demo||live.returning||live.busy||s.order||monitor.active()||!berthed()||f.phase!=='停泊'||!systems.slots.includes('TK-01')||waterFull(live.rows())||s.ice>80){
    open();return
   }
   if(f.open||f.hatch||f.link){open();render('请先关闭登艇廊双门');return}
@@ -111,13 +112,13 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
  }
  function through(){
   try{unchanged()}catch{open();return}
-  if(live.returning||live.busy||live.demo||s.order||!berthed()||!systems.slots.includes('TK-01')||waterFull(live.rows()))return
+  if(batch||live.returning||live.busy||live.demo||s.order||!berthed()||!systems.slots.includes('TK-01')||waterFull(live.rows()))return
   if(s.cargo&&!operations(s,systems.slots,true).unload)unload(true)
   else if(s.ice>=16){startJob();launch()}
  }
  function render(message=''){
   const stale=log.conflict()
-  const reserved=stale||monitor.duty()||live.demo||live.returning||live.busy||s.order,slots=systems.slots,blocked=operations(s,slots,berthed())
+  const reserved=!!batch||stale||monitor.duty()||live.demo||live.returning||live.busy||s.order,slots=systems.slots,blocked=operations(s,slots,berthed())
   const n=live.rows().length,unloading=s.cargo&&!blocked.unload
   $('through').disabled=reserved||!berthed()||!slots.includes('TK-01')||(!unloading&&s.ice<16)||waterFull(live.rows())
   $('through').textContent=waterFull(live.rows())?'总仓净水位已满':!berthed()?'联运需回坞断电':!slots.includes('TK-01')?'联运需 TK-01':unloading?'卸货并联运 16 kg 至总仓':s.ice>=16?'低温仓 → 总仓 · 16 kg':'联运需 16 kg 水冰'
@@ -146,7 +147,8 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   $('persist').textContent=log.message()||'库存自动保存于本浏览器'
   $('supplyVisitJ').disabled=reserved||!berthed()
   $('restoreWater').disabled=reserved||!berthed()||live.processing
-  if(stale)$('logbook').textContent='库存冲突 · 已锁定本页实采写入'
+  if(batch)$('logbook').textContent=batchText()
+  else if(stale)$('logbook').textContent='库存冲突 · 已锁定本页实采写入'
   else if(reserved)$('logbook').textContent=live.returning?'工蚁回运中 · 每趟签收后更新库存':live.demo?'配送演练中 · 在配送面板返回实采后可操作':live.busy||s.order?'实采配送中 · 接收端核量后结算':'实采联运中 · 库存只读，货架锁定后结算'
  }
  function open(){release();log.check();render();panel.showModal()}
@@ -158,12 +160,39 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
  }
  $('antVisit').onclick=()=>{if(berthed())monitor.start(s,null,5)}
  $('inventory').onclick=$('resources').onclick=open
- for(const [id,,,message] of steps)$(id).onclick=()=>{
+ function batchText(){
+  const hold=grid?.held('water')
+  return batch.label+' · '+(hold?hold+'，进度保留':'剩余 '+Math.ceil(batch.remaining)+' 秒')+' · 完成后结算，可离岗'
+ }
+ // The original J-menu ten-kilogram actions share the water feeder.
+ // Do not debit a batch until its powered interval and the inventory check both pass.
+ function utility(dt){
+  if(!batch)return
+  batch.remaining=Math.max(0,batch.remaining-dt)
+  if(batch.remaining>1e-8){
+   if(panel.open&&$('logbook').textContent!==batchText())$('logbook').textContent=batchText()
+   return
+  }
+  const {id,message}=batch
+  batch=null
+  try{
+   unchanged()
+   const ok=process(s,id,systems.slots,berthed())
+   if(ok)save()
+   if(panel.open)render(ok?message:'设备或库存状态变化，未扣料')
+  }catch(e){if(panel.open)render(e.message)}
+  wake()
+ }
+ for(const [id,label,,message] of steps)$(id).onclick=()=>{
+  if(batch)return
   try{unchanged()}catch(e){render(e.message);return}
   if(id==='unload'){
    if(operations(s,systems.slots,berthed()).unload)return
    unload(false,message)
-  }else if(process(s,id,systems.slots,berthed())){save();render(message)}
+  }else if(!operations(s,systems.slots,berthed())[id]){
+   batch={id,label,message,remaining:id==='use'?4:8}
+   render();wake()
+  }
  }
  $('exportWater').onclick=()=>{
   const a=document.createElement('a')
@@ -177,7 +206,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   try{
    if(file.size>32768)throw Error()
    const next=decode(await file.text())
-   if(!berthed()||!panel.open||live.processing||live.returning||live.busy||live.demo||s.order)return
+   if(batch||!berthed()||!panel.open||live.processing||live.returning||live.busy||live.demo||s.order)return
    try{unchanged()}catch(e){render(e.message);return}
    if(!confirm('用所选存档替换现有库存？当前累计采集 '+s.total+' kg，存档为 '+next.total+' kg。'))return
    try{unchanged()}catch(e){render(e.message);return}
@@ -280,5 +309,5 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
    cam.fov=55;cam.updateProjectionMatrix()
   }
  }
- return {inventory:()=>({cargo:s.cargo,ice:s.ice,rows:live.rows().length,stockWater:balance(live.rows())[0]}),refresh:()=>{if(panel.open)render()},live,inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
+ return {utility,batch:()=>batch,inventory:()=>({cargo:s.cargo,ice:s.ice,rows:live.rows().length,stockWater:balance(live.rows())[0]}),refresh:()=>{if(panel.open)render()},live,inspecting:()=>inspect,active,tick,update,cancel,paused:()=>panel.open}
 }
