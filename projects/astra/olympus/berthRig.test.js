@@ -14,7 +14,6 @@ const feet=[part('01 前锁脚'),part('01 后锁脚')],s=ops.central.s
 const ship=part('远征探索舰'),rig=part('01 可拆安全组件'),lower=part('探索舰隔离闸前'),upper=part('母港隔离闸前')
 const collar=part('01 密封伸缩廊')
 assert.equal(collar.children.length,5)
-assert.ok(footApproach())
 function footApproach(){
  return feet.every(foot=>foot.layers.isEnabled(15)&&foot.scale.equals(new T.Vector3(1,1,1)))
 }
@@ -43,7 +42,7 @@ for(const rise of riseOptions){
    for(const [i,t] of [s.fore,s.aft].entries())near(feet[i].position.y,7.2*(1-t))
    near(lower.position.x,upper.position.x);near(lower.position.x,-.86-1.8*s.hatch)
    near(collar.children[4].position.y,15.06-7.2*s.sleeve)
-   assert.ok(footApproach())
+   assert.ok(footApproach()&&rig.layers.isEnabled(21)&&ship.layers.isEnabled(21))
    if(!s.held)continue
    assert.equal(direction,1)
    assert.equal(s.aft,.32);assert.equal(s.fore,0)

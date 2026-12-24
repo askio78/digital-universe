@@ -371,6 +371,7 @@ function cradle(parent,v,installed=false){
   q.box(ice,d*k,-7.8,0,5.3,.34,7.9)
  }
  b.finish();q.finish()
+ if(central)carrier.traverse(o=>o.layers.enable(21))
  return (m,mode,pos,transfer,unit)=>{
   const {s,point,roll,at}=m
   const geared=mode==='D'&&s
@@ -413,6 +414,7 @@ export function installedHarbour(ship){
   if(!frames.has(rise)){
    const frame=station(world,'C',rise,support)
    frame.name='母港 C'+rise
+   frame.traverse(o=>o.layers.enable(21))
    frames.set(rise,frame)
    world.traverse(o=>o.layers.enable(15))
    support.traverse(o=>o.layers.enable(16))

@@ -1,4 +1,6 @@
 import * as T from 'three'
+import {berthPanel} from './berthPanel.js'
+import {berthStudy} from './berthStudy.js'
 import {riseOptions} from './harbour.js'
 import {titles,berthNames,transfers,memoryKey} from './portTransit.js'
 import {limit} from './crossLine.js'
@@ -97,12 +99,15 @@ function neckTags(camera){
  }
 }
 
-export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,refit,delivery,paused}){
+export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,refit,delivery,paused,onsite}){
  const panel=$('portView'),dock=pc('Panel'),trace=pathways(scene,ops)
  const labels=neckTags(camera)
- let annotated=true
+ const safety=berthPanel({ops,delivery,paused,wake,close:()=>setOpen(false)})
+ const prediction=berthStudy(scene,camera,ops)
+ const studyCameras=[...pc('Trial').children].slice(0,3)
+ let annotated=true,boundaries=true
  const start=location.hash
- let shot=start==='#portNeck'?2:start==='#portLink'?3:start==='#portFront'?1:0
+ let shot=start==='#berth01'?5:start==='#portNeck'?2:start==='#portLink'?3:start==='#portFront'?1:0
  let chosen=shot===3?1:0,open=!compact(),active=false,route=start==='#portRoute'
  let wide=compact(),last='',away=false,pending=ops.s.fit.rise
  const cards=ops.s.fit.fleet.map(f=>{
@@ -122,12 +127,15 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
  const cameras=Array.from(pc('Views').children)
  function offset(){
   const folded=document.body.classList.contains('folded')
-  const dx=folded||!open||innerWidth<704?0:161
+  const dx=folded||!open||innerWidth<(shot>=5?804:704)?0:shot>=5?189:161
   camera.setViewOffset(innerWidth,innerHeight,dx,folded?0:compact()?-8:8,innerWidth,innerHeight)
   return [innerWidth-2*dx,folded?innerHeight:Math.max(160,innerHeight-(innerWidth<560?254:190))]
  }
  function aim(n){
+  const switched=(shot>=5)!==(n>=5)
   shot=n
+  if(switched)setOpen(open)
+  const y=ops.s.fit.fleet[0].at[1]
   const f=ops.s.fit.fleet[chosen],s=f.s||1
   away=!!(ops.sim.queue.length||ops.sim.pos.some(Boolean))
   const [center,dir,w,h,clip]=[
@@ -135,36 +143,44 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
    [[316,away?-76:-55,0],[1,0,0],190,away?172:122,95],
    [[315,-13.3,0],[-.58,.50,.97],59,47,50],
    f.s?[[316,-51,49*s],[.82,.54,.92*s],105,68,76]:[[316,f.at[1]+12,0],[.76,.04,.91],83,60,71],
-   [[321,-15,0],[-.47,-.57,1],770,388,0]
+   [[321,-15,0],[-.47,-.57,1],770,388,0],
+   [[345,y-16,0],[-.22,-.23,1],228,111,138],
+   [[316,y+10,0],[.21,-.06,1],72,34,64],
+   [[400,y-24,0],[.29,-.24,1],136,106,122]
   ][n]
   const [a,b]=offset()
   const span=Math.max(w*innerHeight/a,h*innerHeight/b)
   camera.zoom=n===1?2.25:1
   orbit.target.set(...center)
   camera.position.copy(orbit.target).addScaledVector(new T.Vector3(...dir).normalize(),span*camera.zoom/(2*Math.tan(camera.fov*Math.PI/360)))
-  orbit.minDistance=n===2?9:20
+  orbit.minDistance=n===2||n===6?9:20
   orbit.maxPolarAngle=Math.PI
-  camera.layers.set(n===2?16:15)
+  camera.layers.set(n>=5?21:n===2?16:15)
   if(n===2){camera.layers.enable(13);camera.layers.enable(14)}
   if(!n)camera.layers.enable(19)
   if(n===4)camera.layers.enable(0)
   if(n===1)camera.layers.enable(19)
   cameras.forEach((b,i)=>selected(b,n===i))
+  studyCameras.forEach((b,i)=>selected(b,n===i+5))
   pc('Trace').textContent=n===2?(annotated?'隐藏标注':'部件标注'):route?'关闭路线':'登舰路线'
-  pc('Title').textContent=['舰腹母港 C','三舰泊位', '短颈与 B1',f.name+'接驳','母舰总装'][n]
-  trace(route&&n!==2)
+  pc('Title').textContent=['舰腹母港 C','三舰泊位', '短颈与 B1',f.name+'接驳','母舰总装','01　远征探索舰','01　双锁与登舰廊','01　喷流复核'][n]
+  trace(route&&n!==2&&n<5)
   orbit.update();distance(clip);wake()
  }
- function distance(clip=[100,95,50,76,0][shot]){
+ function distance(clip=[100,95,50,76,0,138,64,122][shot]){
   const d=orbit.target.distanceTo(camera.position)
   camera.near=clip?Math.max(.4,d-clip):1
   camera.far=clip?d+clip:6000
   camera.updateProjectionMatrix()
  }
  function setOpen(on){
-  open=on;dock.hidden=!on
+  const trial=shot>=5
+  open=on;dock.hidden=!on||trial
+  safety.present(trial&&on)
+  panel.classList.toggle('trial',trial)
   panel.classList.toggle('expanded',on)
-  pc('Toggle').setAttribute('aria-expanded',String(on))
+  pc('Toggle').setAttribute('aria-expanded',String(on&&!trial))
+  pc('Safety').setAttribute('aria-expanded',String(on&&trial))
   offset();wake()
  }
  function refresh(){
@@ -174,8 +190,12 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
   const activeKit=pending===fit.rise
   const ready=all.filter(i=>ops.berthed(i)).length
   const slot=chosen+1
-  const key=[busy,shot,lock,allLock,ready,atRest,slot,...sim.pos.map(v=>v===1),fit.rise,pending,checks.join(),route].join('/')
-  update(pc('State'),busy?sim.state():shot===2?'双侧承力架　/　检修层 −16.65 m':'锁定 '+ready+' / 3　·　弧底上抬 '+fit.rise+' m')
+  const key=[busy,shot,lock,allLock,ready,atRest,slot,...sim.pos.map(v=>v===1),fit.rise,pending,checks.join(),route,ops.status(0)].join('/')
+  if(shot>=5){
+   const unit=ops.central
+   update(pc('State'),ops.status(0)+'　·　'+unit.drop().toFixed(1)+' m　·　冷态试验')
+   safety.refresh()
+  }else update(pc('State'),busy?sim.state():shot===2?'双侧承力架　/　检修层 −16.65 m':'锁定 '+ready+' / 3　·　弧底上抬 '+fit.rise+' m')
   const {line,receipts,demo}=delivery
   const phase=line?(paused()?'暂停 · ':'')+line.phase:'待命'
   update(pc('B1'),'B1 '+(demo?'演练':'实采')+'　'+phase+'　'+receipts.length+' / '+limit+' 箱')
@@ -196,7 +216,7 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
   pc('All').disabled=!!allLock
   update(pc('Single'),(sim.pos[chosen]===1?'回接':'脱离')+' 0'+slot)
   update(pc('All'),sim.pos.every(v=>v===1)?'依次回接':'依次释放')
-  update(pc('Note'),busy?'收廊、解锁、下移，回接顺序相反。':lock||allLock||(shot===2?'回运线原位保留，检修层从 L03 进入。':'子舰沿舰腹下移 46 米，原泊位保留。'))
+  update(pc('Note'),busy?sim.queue[0]===0?(ops.central.s.alarm||ops.status(0))+' · 打开 01 安全台查看或控制。':'按队列操作，停稳后可登舰。':lock||allLock||(shot===2?'回运线原位保留，检修层从 L03 进入。':'子舰沿舰腹下移 46 米，原泊位保留。'))
   update(pc('Check'),'检修点 '+checks.filter(Boolean).length+' / 2')
  }
  function dispatch(all){
@@ -219,7 +239,24 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
   pc('Trace').textContent=shot===2?(annotated?'隐藏标注':'部件标注'):route?'关闭路线':'登舰路线'
   trace(shot!==2&&route);refresh();wake()
  }
- pc('Toggle').onclick=()=>setOpen(!open)
+ pc('Toggle').onclick=()=>{
+  if(shot>=5){aim(0);setOpen(true);refresh()}
+  else setOpen(!open)
+ }
+ pc('Safety').onclick=()=>{
+  if(shot>=5)setOpen(!open)
+  else{chosen=0;open=true;aim(5);refresh()}
+ }
+ studyCameras.forEach((b,i)=>b.onclick=()=>{
+  if(compact())setOpen(false)
+  aim(5+i);refresh()
+ })
+ $('btWalk').onclick=()=>{frame('all');onsite()}
+ $('btShow').onclick=()=>{
+  boundaries=!boundaries
+  $('btShow').textContent=boundaries?'隐藏边界':'显示边界'
+  wake()
+ }
  pc('Close').onclick=()=>setOpen(false)
  pc('Single').onclick=()=>dispatch(false)
  pc('All').onclick=()=>dispatch(true)
@@ -247,26 +284,28 @@ export function portConsole({ops,scene,camera,orbit,frame,wake,say,enter,hold,re
    if(!active&&!on)return
    active=on;panel.hidden=!on;document.body.classList.toggle('portMode',on)
    if(!on){
-    trace(false)
+    trace(false);prediction(0,false);safety.present(false)
     orbit.minDistance=38;camera.zoom=1;camera.near=1;camera.far=6000;camera.layers.set(0);camera.updateProjectionMatrix()
     return
    }
    if(wide!==compact()){wide=compact();open=!wide}
    setOpen(open);aim(shot);refresh()
   },
+  safety,
   update(){
    if(!active)return
    if(away&&shot<2&&!ops.sim.queue.length&&!ops.sim.pos.some(Boolean))aim(shot)
    distance()
    labels(shot===2&&annotated,open)
-   if(route&&shot!==2)trace(true)
+   prediction(shot,boundaries)
+   if(route&&shot!==2&&shot<5)trace(true)
    refresh()
   }
  }
 }
 
 // The controls follow the passenger, not the selected exterior camera.
-export function passengerPanel({ops,person,release,wake,look}){
+export function passengerPanel({ops,person,release,wake,look,safety}){
  const controls=Array.from(pc('Travel').children)
  const primary=pc('Travel')
  const show=(node,label,blocked,run)=>{
@@ -314,7 +353,7 @@ export function passengerPanel({ops,person,release,wake,look}){
    read=titles[aboard]+'　/　已到站'
    help=aboard==='axis'?'选择目的层，出舱可返回主轴':aboard==='service'?'出舱后左右两端为检修点':
     aboard==='hall'?'出舱进入接驳厅，留在舱内选择泊位':aboard==='port'||aboard==='starboard'?'向前穿过登舰廊，或沿弧轨继续乘车':
-    aboard==='lower'?'选择登舰，或经任一侧返回弧顶':aboard.startsWith('dock')?'向前走回环轨站，或乘梯登舰':'向前进入接收舱，乘梯返回母港'
+    aboard==='lower'?'向前 14 米到安全台，或选登舰、返回弧顶':aboard.startsWith('dock')?'向前走回环轨站，或乘梯登舰':'向前进入接收舱，乘梯返回母港'
    actions=list.map(({dest,label,blocked},j)=>[blocked?'泊位未锁':label+(j===0?' R':''),blocked,()=>ride(dest)])
   }else if(where==='axis'){
    help='沿橙线走进 L03，按 R 下行或选择检修层'
@@ -324,6 +363,13 @@ export function passengerPanel({ops,person,release,wake,look}){
    help=post>=0?(post?'后':'前')+'承力架　·　'+(s.checks[post]?'已巡检':'可登记巡检'):Math.abs(person.x-318)<.77?'已对准入口，按 E 转向升降舱':'检修点在两端，回程先沿灯带走到 318 米处'
    if(post>=0&&!s.checks[post])actions.push(['登记巡检 E',false,inspect])
    actions.push([(Math.abs(person.x-318)>.74?'朝向 318 米入口':'朝向升降舱')+(actions.length?'':' E'),false,face])
+  }else if(where==='lower'){
+   const here=ops.atSafety()
+   read='01 远征探索舰　·　'+ops.status(0)
+   help=here?'E 操作安全台　·　离开后作业继续':'沿灯带向前到安全台，返回接驳舱可换乘'
+   if(here)actions.push([safety.local()?'收起安全台 E':'泊位安全台 E',false,()=>{release();safety.station();wake()}])
+   else actions.push(['朝向安全台 E',false,()=>look(Math.atan2(-person.z,334.265-person.x))])
+   actions.push(['朝向接驳舱',false,face])
   }else if(flank>0){
    read=berthNames[flank]+'登舰廊　·　'+ops.status(flank)
    help=ops.berthed(flank)?'一端通往环轨站，另一端通往登舰梯':'子舰未锁定，登舰梯已关闭。可返回环轨站。'

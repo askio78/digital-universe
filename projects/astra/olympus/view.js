@@ -87,7 +87,7 @@ function syncCabins(){
  portRooms.sync()
 }
 stages[0].forEach(g=>g.traverse(o=>o.layers.enable(19)))
-stages[2].forEach(g=>g.traverse(o=>o.layers.enable(18)))
+stages[2].forEach(g=>g.traverse(o=>{o.layers.enable(18);o.layers.enable(21)}))
 const overviewPlan=shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages,portOps,()=>({map:guide.current(),state:trafficState}))
 const proposal=keelPlan(scene,frame,wake)
 const sections=atlas(camera,orbit,wake,hub=>{
@@ -272,7 +272,7 @@ const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
 const lock=airlock(person,portOps.safeRadius,()=>hot()||!!monitor.duty()||boat.pilot()||!!portOps.sim.queue.length),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
-for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20])m.layers.enable(layer)
+for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21])m.layers.enable(layer)
 // Legacy deep links can select a starting scene while the page is loading.
 // From then on the default is continuous travel, including job shortcuts.
 let loadingEntry=true
@@ -1110,7 +1110,11 @@ function walk(dt){
  if(seated)cam.position.set(90.92,TOP-.46,0)
  else cam.position.set(x+rail.shift,y+air.height-.05-car.depth-boat.wing.depth,z)
  cam.far=rail.offset===90?65:5100
- cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
+ cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight
+ if(portDesk.safety.local()&&innerWidth>900&&!document.body.classList.contains('folded')){
+  cam.setViewOffset(innerWidth,innerHeight,189,0,innerWidth,innerHeight)
+ }else if(cam.view?.enabled)cam.clearViewOffset()
+ cam.updateProjectionMatrix()
  cam.up.set(0,1,0)
  cam.lookAt(cam.position.x+Math.cos(yaw),cam.position.y+Math.tan(pitch),cam.position.z+Math.sin(yaw))
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
@@ -1453,10 +1457,10 @@ portOps.setGuard(harbourHold)
 const portDesk=portConsole({
  ops:portOps,scene,camera,orbit,frame,wake,say,enter:portEntry,delivery:rail.delivery,
  paused:()=>(rail.delivery.demo?waterRoute.training:mission.live).state.bLine?.trip?.paused,
- hold:harbourHold,
+ hold:harbourHold,onsite:()=>chooseRoute('safety01'),
  refit:()=>portRooms?.sync()
 })
-const portPassenger=passengerPanel({ops:portOps,person,release,wake,look:y=>{yaw=y;pitch=0;wake()}})
+const portPassenger=passengerPanel({ops:portOps,safety:portDesk.safety,person,release,wake,look:y=>{yaw=y;pitch=0;wake()}})
 $('pcSection').onclick=()=>{frame('insidePlan');sections.port()}
 $('portEntry').onclick=portEntry
 $('liveHangarPlan').onclick=()=>$('hangars').click()
@@ -1491,7 +1495,7 @@ const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()
 const guide=walkGuide(trafficState)
 const nav=travelPanel(guide,trafficState,wake,quick)
 const updateHud=hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
-if(['#portC','#portNeck','#portFront','#portLink','#portRoute'].includes(location.hash))frame('portC')
+if(['#berth01','#portC','#portNeck','#portFront','#portLink','#portRoute'].includes(location.hash))frame('portC')
 if(location.hash==='#portWalk')portEntry()
 if(location.hash==='#hangarDeck'){frame('insidePlan');sections.hangar()}
 if(location.hash==='#portSection')$('pcSection').click()
@@ -1640,6 +1644,7 @@ function animate(now){
  if(document.hidden)return
  simulate(dt)
  localDesk.refresh()
+ if(portDesk.safety.local())portDesk.safety.refresh()
  updateHud(now)
  if(monitor.walking()){
   monitor.draw(dt)

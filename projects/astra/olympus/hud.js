@@ -68,7 +68,7 @@ export function hud({watch,rail,lock,boat,portOps,waterRoute,repair,engine,drive
   text('shipTime',shipTime(watch.seconds))
   text('lockNow',[1,-1].map(d=>(d===1?'P01':'S01')+' '+Math.round(lock.chambers[d].pressure)+' kPa').join(' · '))
   text('workNow',boat.desk.s.workshops.map(serviceReport).join('\n'))
-  text('portNow',[0,1,2].map(i=>'0'+(i+1)+' '+portOps.status(i)).join(' · '))
+  text('portNow',[0,1,2].map(i=>'0'+(i+1)+' '+portOps.status(i)).join(' · ')+'\n01 廊压 '+portOps.central.s.pressure.toFixed(1)+' kPa · '+portOps.central.drop().toFixed(1)+' m')
   text('waterNow',(rail.delivery.demo?'演练':'实采')+' · '+(waterRoute.active?'有工单':'待命'))
   text('patrolTotal',watch.warehouse.scans+' 区次')
   text('patrolNow',rail.patrols.map((b,i)=>{

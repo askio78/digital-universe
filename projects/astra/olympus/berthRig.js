@@ -84,6 +84,17 @@ export function berthRig(parent,shell,d){
   base.box(ink,0,15.61,s*3.14,3.7,.44,.11)
   pads.box(ice,0,7.67,s*2.92,1.8,.08,.04)
  }
+ // Access hatches on the exposed ends of the removable lower rail.
+ for(const side of both)for(const face of both){
+  const x=side*24.87
+  base.box(ink,x,19,face*7.91,4.85,4.63,.26)
+  base.box(silver,x,19.16,face*8.08,4.44,3.88,.21)
+  base.box(amber,side*26.28,19.16,face*8.22,.69,3.81,.11)
+  base.box(steel,side*24.23,19.6,face*8.23,2.43,2.06,.12)
+  for(let i=0;i<4;i++)base.box(ink,side*24.23,18.96+.44*i,face*8.33,2.04,.23,.11)
+  base.box(ink,side*24.2,17.95,face*8.24,2.54,.56,.16)
+  base.box(ice,side*24.2,17.95,face*8.34,1.96,.15,.075)
+ }
  base.finish();pads.finish()
  const lamp=pilot(rig,3,0,15.59,3.22)
  const collar=named(rig,'01 密封伸缩廊')

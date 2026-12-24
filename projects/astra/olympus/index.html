@@ -763,6 +763,92 @@ body:has(#course:not([hidden])) #mapBox:not(.big){border-color:#86d7eb88}
 #serviceJobs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 #serviceMeter{width:100%;accent-color:var(--ice)}
 #serviceTip{font-size:12px;color:#acbdca}
+/* C / 01 — the same controls at the station and in the exterior view. */
+#berthPanel{position:fixed;z-index:6;right:var(--g);top:calc(var(--g) + 51px);width:min(350px,100% - 2 * var(--g));max-height:calc(100dvh - 2 * var(--g) - 54px);padding:15px 17px 13px;pointer-events:auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#48677d #081623;border-radius:13px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(15px);font-size:13px;font-variant-numeric:tabular-nums;color:#bfd3df;line-height:1.55;box-shadow:0 10px 34px #0004;--cue:#79e5cb}
+body.folded #berthPanel,body:has(#berthPanel:not([hidden])) #mapBox{visibility:hidden}
+#berthPanel[data-state=active]{--cue:var(--ice)}
+#berthPanel[data-state=held]{--cue:#ffba75}
+#berthPanel[data-state=blocked]{--cue:#ff987d}
+#berthPanel :is(button,select){height:32px;border-radius:7px;font-size:13px;padding:0 10px;cursor:pointer}
+#berthPanel button:disabled,#berthPanel :disabled{cursor:not-allowed;opacity:.48}
+#berthPanel :focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#berthPanel .btRow{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#berthPanel .btTitle{font-size:16px;color:#ecf6ff;letter-spacing:.085em}
+#berthPanel .btTitle b{font:600 17px ui-monospace,monospace}
+#berthPanel #btClose{font-size:21px;padding:0 5px;height:26px;color:var(--ice);background:none;border:0}
+#berthPanel .btTop{margin:12px 0 6px;color:var(--cue)}
+#btState{font-size:17px;font-weight:600;letter-spacing:.04em}
+#btStep,#btTotal{font-size:12px}
+#btBar{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#btBar i{height:4px;background:#233e52;border-radius:1px}
+#btBar .done{background:#5cacae}
+#btBar .current{background:var(--cue)}
+#berthPanel output{font:inherit;letter-spacing:0;color:var(--ice)}
+#btMetrics,.btPair{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#btMetrics{margin:12px 0 7px}
+#btMetrics div{background:linear-gradient(115deg,#173346,#0d2232);border-radius:7px;padding:8px 10px 7px;font-size:12px}
+#btMetrics output{display:block;color:#f2faff;font-size:21px;font-weight:550}
+#btMetrics output em{font-size:12px;font-style:normal;margin-left:.32em;color:#b4cdda;font-weight:400}
+#berthPanel .btPair>span{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:3px 9px}
+#berthPanel .btGas{font-size:12px;padding:3px 9px 7px;color:#adc9d6}
+#btEnv,#btLoads{padding:7px 10px;background:#081a2a;border:1px solid #45657d55;border-radius:7px;line-height:1.85;font-size:12px}
+#berthPanel output.warn{color:#ffb074}
+#berthPanel output.clear{color:#7ce5c4}
+#berthPanel #btMessage{color:var(--cue);margin:10px 0;font-size:13px;min-height:20px}
+#berthPanel .btActions button{flex:1;height:37px}
+#berthPanel #btAbort{color:#ffbd8a;border-color:#9c6546}
+#berthPanel #btClear{background:#ffb56d;color:#132133;border:0;font-weight:600}
+#berthPanel .btLine{font-size:12px;margin:11px 0;color:#a8c7d8}
+#btLine.running{color:#ffbe88}
+#berthPanel details{border-top:1px solid var(--edge);padding:10px 0}
+#berthPanel summary{color:#ddebf5;cursor:pointer}
+#berthPanel summary output{float:right;font-size:12px}
+#berthPanel details[open] summary{margin-bottom:12px}
+#berthPanel input{width:100%;accent-color:var(--ice);margin:7px 0 13px;cursor:pointer}
+#berthPanel select{min-width:0;flex:1;color:#d8eef6;background:#112639;border:1px solid #466276}
+#berthPanel p,#btEvents,.btFine{font-size:12px;margin:8px 0 6px;color:#a7bfd1}
+#berthPanel #btEvents{padding:0;list-style:none;line-height:1.85}
+#btEvents li:first-child{color:var(--ice)}
+#berthPanel .btFine{font-size:11px;border-top:1px solid var(--edge);margin:0;padding-top:9px}
+#berthPanel.local{top:calc(var(--g) + 100px);max-height:calc(100dvh - 2 * var(--g) - 176px)}
+#btMarks span{position:absolute;left:0;top:0;white-space:nowrap;padding:5px 9px;font-size:12px;letter-spacing:.05em;background:#071827e8;border:1px solid #699ab78a;border-radius:5px;color:var(--ice);pointer-events:none}
+#btMarks span.amber{border-color:#e5905d77;color:#ffb980}
+#btMarks span.safe{border-color:#68d9b477;color:#7decbb}
+#portView:not(.trial) #pcTrial,#portView.trial #pcCheers>.studySet:not(#pcTrial){display:none}
+#portView.trial #pcTrial{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 2 * var(--g))}
+#portView.trial #pcTrial #btWalk{background:var(--orange);color:#162333}
+#portView.trial #pcTrial [aria-pressed=true],#pcSafety[aria-expanded=true]{color:#b2f6ff;background:#144253}
+@media(min-width:804px){#portView.trial.expanded #pcCheers{left:calc(50% - 189px)}}
+@media(max-width:939px){
+ #portView .studyMenu{right:calc(var(--g) + 84px)}
+ #portView .studyHead{max-width:44vw}
+ #pcTrial button{padding:0 7px}
+}
+@media(max-width:803px){
+ #portView.trial.expanded :is(#pcCheers,.studyHead,#btMarks){display:none}
+ #portView .studyMenu{right:calc(var(--g) + 64px)}
+ #portView .studyHead{max-width:100%;padding:6px 9px}
+ #btMarks span{font-size:10px;padding:3px 6px}
+ #berthPanel.local{top:calc(var(--g) + 61px);max-height:calc(100dvh - 2 * var(--g) - 91px)}
+}
+@media(max-width:663px){
+ #portView .studyMenu{right:auto;left:var(--g);gap:3px}
+ #portView .studyMenu button{height:32px;padding:0 7px}
+ #portView .studyHead{top:calc(var(--g) + 48px)}
+ #berthPanel{padding:12px;width:calc(100% - 2 * var(--g))}
+ #portView.trial #pcTrial{width:calc(100vw - 2 * var(--g));gap:3px}
+ #pcTrial button{font-size:11px;height:31px}
+}
+@media(max-width:365px){
+ #portView .studyMenu button{font-size:11px;padding:0 5px}
+ #btMetrics output{font-size:18px}
+ #berthPanel select,#berthPanel button{font-size:12px;padding:0 6px}
+}
+@media(max-height:520px){
+ #berthPanel,#berthPanel.local{top:calc(var(--g) + 41px);max-height:calc(100dvh - 2 * var(--g) - 46px)}
+ #portView .studyMenu button{height:28px}
+ #btMarks{display:none}
+}
 </style>
 
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
@@ -772,7 +858,8 @@ body:has(#course:not([hidden])) #mapBox:not(.big){border-color:#86d7eb88}
 </section>
 <section id="portView" hidden aria-label="舰腹母港 C">
  <div class="studyHead"><small>OLYMPUS　/　C　·　舰腹母港</small><strong id="pcTitle"></strong><span id="pcState"></span></div>
- <div class="studyMenu"><button id="pcToggle" aria-controls="pcPanel">泊位调度</button><button id="pcExit">返回总装</button></div>
+ <div class="studyMenu"><button id="pcSafety" aria-controls="berthPanel" aria-expanded="false">01 安全台</button><button id="pcToggle" aria-controls="pcPanel">泊位调度</button><button id="pcExit">返回总装</button></div>
+ <div id="btMarks" aria-hidden="true" hidden></div>
  <div id="pcMarks" aria-hidden="true" hidden></div>
  <aside id="pcPanel" aria-label="泊位与改装">
   <div class="studyRow"><small>01　泊位调度</small><button id="pcClose" aria-label="关闭泊位调度">×</button></div>
@@ -793,10 +880,55 @@ body:has(#course:not([hidden])) #mapBox:not(.big){border-color:#86d7eb88}
   <div class="studyRow"><button id="pcPlan">全舰规划</button><button id="pcSection">剖视</button><button id="pcCompare">比选</button></div>
  </aside>
  <div id="pcCheers">
+  <div class="studySet" id="pcTrial" role="group" aria-label="01 现场与视角"><button>冷移全程</button><button>双锁特写</button><button>喷流复核</button><button id="btShow">隐藏边界</button><button id="btWalk">去现场　→</button></div>
   <div class="studySet"><button id="pcTrace">登舰路线</button><button id="pcEnter" class="on">从主轴登舰　→</button></div>
   <div class="studySet" id="pcViews" role="group" aria-label="母港视角"><button>港区</button><button>正视</button><button>短颈与 B1</button><button>接驳</button><button>全舰</button></div>
  </div>
 </section>
+<aside id="berthPanel" hidden aria-label="01 泊位安全台">
+ <div class="btRow btTitle"><span><b>01</b>　泊位安全台</span><button id="btClose" aria-label="关闭安全台">×</button></div>
+ <div class="btRow btTop"><strong id="btState" role="status"></strong><span id="btStep"></span></div>
+ <div id="btBar" aria-hidden="true"></div>
+ <div id="btMetrics">
+  <div><span>登舰廊压力</span><output id="btPressure"></output></div>
+  <div><span>冷移行程</span><output id="btDrop"></output></div>
+ </div>
+ <div class="btPair"><span>前锁 <output id="btFore"></output></span><span>后锁 <output id="btAft"></output></span></div>
+ <div class="btPair"><span>廊节 <output id="btSleeve"></output></span><span>双闸 <output id="btHatch"></output></span></div>
+ <div class="btRow btGas"><span id="btSeal"></span><span id="btOffset"></span></div>
+ <div id="btEnv">
+  <div class="btRow"><span>冷移净距</span><output id="btTravel"></output></div>
+  <div class="btRow"><span>喷流预测</span><output id="btGap"></output></div>
+  <div class="btRow"><span>终点净距</span><output id="btEnd"></output></div>
+ </div>
+ <p id="btMessage" role="status"></p>
+ <div class="btRow btActions">
+  <button id="btStart" class="on"></button><button id="btPause"></button><button id="btClear">排除故障</button><button id="btAbort">中止回稳</button>
+ </div>
+ <div class="btRow btLine"><span id="btLine"></span><span id="btTotal"></span></div>
+ <details id="btConfig">
+  <summary>试载与故障演练 <output id="btPeak"></output></summary>
+  <div class="btRow"><label for="btForce">法向试载</label><output id="btForceVal"></output></div>
+  <input type="range" id="btForce" min="400" max="2600" value="1600" step="50">
+  <div class="btRow"><label for="btTrim">合力纵偏 · 舰尾为正</label><output id="btTrimVal"></output></div>
+  <input type="range" id="btTrim" min="-12" max="12" value="0" step=".5">
+  <div id="btLoads">
+   <div class="btRow"><span>锁座　前 / 后</span><output id="btLoadsSeat"></output></div>
+   <div class="btRow"><span>短颈　前 / 后</span><output id="btLoadsFrame"></output></div>
+   <div class="btRow"><span>锁座承载比例</span><output id="btBearing"></output></div>
+   <div class="btRow"><span>回收罐等效压力</span><output id="btBuffer"></output></div>
+   <div class="btRow"><span>冷移接载</span><output id="btGuide"></output></div>
+  </div>
+  <p id="btRules"></p>
+  <div class="btRow"><label for="btFault">模拟异常</label><select id="btFault"></select><button id="btReset">恢复标准</button></div>
+  <p>停稳后可调整。卡滞或泄漏时，先排除故障，再继续。中止离泊需先暂停。</p>
+ </details>
+ <details id="btHistory">
+  <summary>本次记录 <output id="btCount"></output></summary>
+  <p id="btRecord"></p><ol id="btEvents"></ol>
+ </details>
+ <div class="btFine">仅作冷态试验，喷流为几何预测。全程不点火。</div>
+</aside>
 <section id="globalPlan" hidden>
 <section id="hbStudy" hidden aria-label="舰腹母港规划">
  <div class="studyHead"><small>OLYMPUS–01　 /　百米级舰艇泊位</small><strong id="hbTitle"></strong><span id="hbPhase"></span></div>

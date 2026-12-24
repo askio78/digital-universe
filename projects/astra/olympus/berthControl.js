@@ -32,7 +32,7 @@ export function centralBerth(fitting){
  const docked=()=>!active()&&s.phase==='home'&&!s.rail&&s.sleeve===1&&latched()&&s.share===1&&s.hatch===1&&s.sealed&&match()
  const away=()=>!active()&&s.phase==='away'&&s.rail===1&&unlocked()&&!s.share&&!s.sleeve&&!s.hatch&&vacuum()
  const drop=()=>travel01*ease(s.rail)
- const alignment=()=>s.fault==='offset'?.34:0
+ const alignment=()=>s.fault==='offset'&&['back','align','latch'].includes(s.phase)?.34:0
  function note(event){
   s.events.unshift({at:s.clock,phase:s.phase,event})
   s.events.length=Math.min(s.events.length,12)
