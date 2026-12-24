@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奥林匹斯号 V0.41.0 · 舰体总装</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奥林匹斯号 V0.42.0 · 舰体总装</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e5eef8;background:#04080f;font:14px system-ui,sans-serif;--orange:#ffa46a;--edge:#adc9e53b;--muted:#a1b6cb;--g:clamp(18px,3vw,64px);overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0}#sky{opacity:.52}#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
 header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer{position:absolute;left:var(--g);right:var(--g);justify-content:space-between;pointer-events:none}header{top:var(--g);align-items:flex-start}footer{bottom:var(--g);align-items:flex-end}button,nav,.panel{pointer-events:auto}
@@ -708,7 +708,7 @@ body.folded #hangarView{visibility:hidden}
 #allowJump{width:15px;height:15px;accent-color:var(--orange)}
 #padMode{display:flex;align-items:center;gap:7px;color:#d1ebf2;font-size:12px;cursor:pointer;padding:2px 0}
 #padMode small{margin-left:auto;font-size:11px;color:#8fb4c6}
-#drawer #padsAll{height:32px;min-width:55px;padding:0 8px;font-size:12px;color:var(--ice)}
+#drawer #dcButton{height:29px;min-width:58px;background:#142e40;color:var(--ice);padding:0 5px;font-size:12px}#drawer #padsAll{height:32px;min-width:55px;padding:0 8px;font-size:12px;color:var(--ice)}
 #jumpNotice{font-size:12px;line-height:1.55;margin:0;color:#9cbccc}
 #travel:has(#allowJump:checked) #jumpNotice{color:#ffc491}
 #quickSettings:not(:has(#allowJump:checked)) #stations{display:none}
@@ -984,6 +984,107 @@ body.pmOpen #pmStudy{--pm-r:calc(var(--pm-w) + 2 * var(--g))}
  #pmNav button{height:29px}
  #pmPins div{width:78px;font-size:10px;padding:3px}
 }
+/* DC / V0.42 · one pressure watch at the two stations and in inspection */
+body{--dcw:366px;--fresh:#80eccb;--dct:#b4c8d8}
+body.dcStudy :is(header,footer,#telemetry,#propulsion,#pmSignal),body.folded :is(#dcStudy,#dcDock,#dcToggle,#dcBeacon),body.dcOpen #mapBox{display:none!important}
+body.dcStudy:after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,#6bb9e109,transparent 40%,#82b3ff04);z-index:0}
+#dcStudy{position:fixed;inset:0;z-index:4;pointer-events:none;--dc-r:var(--g)}
+body.dcOpen #dcStudy{--dc-r:calc(var(--dcw) + 2 * var(--g))}
+#dcCaption{position:absolute;top:var(--g);left:var(--g);padding-left:15px;border-left:3px solid var(--orange);text-shadow:0 2px 6px #020b12}
+#dcCaption div,#dcStatus,#dcHead,#dcStatusBar,.dcLine,#dcZones{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#dcCaption div{justify-content:start;gap:14px;margin:7px 0}
+#dcCaption small,#dcWhere{display:block;color:var(--ice);font:11px ui-monospace,monospace;letter-spacing:1px}
+#dcCaption strong{font-size:clamp(18px,2vw,26px);font-weight:550;letter-spacing:1.3px}
+#dcFlag{padding:4px 8px;border-radius:4px;font-weight:500;font-size:12px;background:#0d302cda;color:var(--fresh);border:1px solid #4ce9bb37}
+#dcCaption p{margin:0;color:var(--dct);font-size:13px}
+#dcPins div{position:absolute;color:#f0f7fc;background:#091622f5;padding:8px 12px 9px;border:1px solid #82d2ef3b;font-size:13px;border-radius:6px;min-width:110px;white-space:nowrap;text-align:center;box-shadow:0 5px 15px #0004;transform:translate(-50%,-100%)}
+#dcPins span{font:12px ui-monospace,monospace;color:var(--ice);display:block;margin-top:4px}
+#dcPins div:before,#dcPins div:after{content:"";position:absolute;top:100%;left:50%;width:1px;height:var(--leg);background:#8cddf49e}
+#dcPins div:after{width:6px;height:6px;background:var(--ice);transform:translate(-2.5px,calc(var(--leg) - 3px));border-radius:50%;box-shadow:0 0 10px var(--ice)}
+#dcFocus{position:absolute;bottom:var(--g);left:var(--g);right:var(--dc-r);display:grid;justify-items:center;gap:13px}
+#dcLegend{font-size:12px;color:var(--dct);text-align:center;line-height:1.6}
+#dcFocus button{font-size:13px;height:34px}
+#dcFocus [aria-pressed=true],#dcTabs [aria-pressed=true],#dcKinds [aria-pressed=true]{background:#1a3b4e;color:#90e4f7;border-color:#50d4ec85}
+#dcBeacon{position:fixed;left:var(--g);top:calc(var(--g) + 112px);z-index:9;display:flex;gap:4px;max-width:calc(100vw - 2 * var(--g))}
+#dcBeacon button{height:auto;min-height:36px;padding:8px 11px;background:#251e1af5;color:#ffc287;white-space:normal;font-size:12px;line-height:1.58;border-color:#eda36079}
+#dcBeacon #dcEvacKey{color:#14352b;background:var(--fresh);min-width:78px}
+#dcDock{position:fixed;right:var(--g);top:calc(var(--g) + 57px);z-index:19;display:flex;flex-direction:column;max-height:calc(100dvh - 2 * var(--g) - 57px);width:min(var(--dcw),100vw - 2 * var(--g));background:linear-gradient(145deg,#102436fa,#081622fc 44%);backdrop-filter:blur(13px);border:1px solid var(--edge);border-radius:13px;box-shadow:0 12px 36px #0004;overflow:hidden;color:#e2eef6;font-size:13px;font-variant-numeric:tabular-nums}
+#dcHead{padding:14px 17px 12px}
+#dcHead strong{display:block;font-size:17px;font-weight:540;letter-spacing:1.3px;margin-top:4px}
+#dcDock button,#dcZone{background:#112637;border:1px solid var(--edge);color:inherit;font:inherit;font-size:12.5px;letter-spacing:.4px;border-radius:6px;height:34px;padding:0 9px;min-width:0}
+#dcDock button:disabled{opacity:.57;cursor:default}
+#dcDock button:enabled:is(:hover,:focus-visible){border-color:var(--orange)}
+#dcDock #dcClose{font:20px system-ui;padding:0;width:32px;height:32px;background:transparent}
+#dcTabs,#dcKinds,#dcAir{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#dcTabs{padding:0 15px 13px;border-bottom:1px solid var(--edge)}
+#dcScroll{padding:13px 16px 16px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+#dcEvent{max-width:60%;overflow:hidden;text-overflow:ellipsis}
+#dcDock #dcEvent{border:none;color:var(--fresh);padding:0;font-size:12px;height:25px;background:transparent}
+#dcPhase{color:var(--dct);font-size:12px}
+#dcZone{flex:1;height:36px;font-size:13px}
+#dcZones{margin:8px 0 14px}
+#dcAir{margin:0 0 15px;gap:0}
+#dcAir div{display:grid;padding:0 0 0 12px;border-left:1px solid var(--edge)}
+#dcAir div:first-child{padding:0;border:0}
+#dcAir span{color:var(--dct);font-size:11.5px;white-space:nowrap}
+#dcAir output{letter-spacing:-.5px;font:500 22px ui-monospace,monospace;color:#e6faff;margin-top:4px}
+#dcDock .dcBad,#dcCaption .dcBad,#dcDock #dcEvent.dcBad{color:#ffac76}
+#dcLock{background:#07131fc9;border:1px solid #7391a73b;padding:10px 11px;border-radius:8px}
+.dcLine{font-size:12px;color:#a4c3d8}
+.dcLine b{font-weight:500;color:#9ce7fa}
+#dcDiagram{display:grid;grid-template-columns:18% 1fr 18%;gap:6px;text-align:center;margin:10px 0 7px;align-items:center}
+#dcDiagram div{display:grid;align-content:center;color:var(--fresh);min-height:33px;border:1px solid #74f3c73b;border-radius:4px;background:#1b4d443d;font:600 12px system-ui}
+#dcDiagram div.dcBad{border-color:#ff985048;color:#ffb47f;background:repeating-linear-gradient(45deg,#582f2044,#582f2044 5px,#49201a63 5px,#49201a63 8px)}
+#dcDiagram #dcChamber{border-color:#73cdec4a;background:#15304499;color:#cdefff;font:13px ui-monospace,monospace}
+#dcSupply{color:var(--ice);font-size:11px}
+#dcProcedure,#dcLife{margin:14px 0 10px;padding-top:13px;border-top:1px solid var(--edge)}
+#dcPair{display:flex;align-items:center;gap:7px;color:#bed6e7;font-size:12.5px;margin:12px 0}
+#dcPair input{accent-color:var(--orange);width:15px;height:15px;margin:0}
+#dcDock .dcWide{width:100%;min-height:36px;height:auto;padding:7px;white-space:normal}
+#dcDock #dcStart,#dcDock .dcArmed{background:#402b22;color:#ffbd95;border-color:#d8865c75}
+#dcDock #dcStart{margin-top:8px}
+#dcDock :is(#dcWalk,#dcRoute,#dcEscape,#dcUnseal):enabled,#dcDock #dcStart.dcArmed{background:var(--orange);color:#141f2c;font-weight:650}
+#dcDock #dcEscape:enabled{background:#79edc1}
+#dcPpe,#dcLife{color:#a7e5fa;line-height:1.65;margin-bottom:9px}
+#dcDock p,#dcHistory{color:#adc5d9;font-size:12px;line-height:1.67;margin:9px 0}
+#dcStatusBar{font:11.5px ui-monospace,monospace;color:#9bb6c8;margin-top:15px;padding-top:11px;border-top:1px solid var(--edge)}
+#dcCars>div{padding:11px 0;border-top:1px solid var(--edge)}
+#dcCars span{line-height:1.7;font-size:12px;color:var(--dct)}
+#dcCars strong{font-size:14px;font-weight:500;display:block}
+#dcTrace{display:block;margin-top:10px;width:100%;fill:none;stroke-width:1.8;background:#071522}
+#dcHistory{padding:0;list-style:none}
+#dcHistory li{display:flex;gap:10px;border-top:1px solid #aec5d51e;padding:7px 0}
+#dcHistory time{color:#80d8ef;font:11px monospace;line-height:1.98}
+#dcDock [hidden],#dcStudy [hidden],#dcDock[hidden],#dcStudy[hidden],#dcBeacon[hidden]{display:none!important}
+@media(max-width:860px){
+ body.dcOpen #dcStudy{--dc-r:var(--g)}
+ body.dcOpen :is(#dcFocus,#dcPins,#dcBeacon),#dcPins{display:none!important}
+ #dcCaption{top:calc(var(--g) + 55px)}
+ body.dcOpen #dcCaption{display:none}
+ #dcFocus nav{max-width:100%;overflow:auto;scrollbar-width:thin}
+ #dcFocus button{padding:0 7px;font-size:12px}
+ #dcBeacon{top:calc(var(--g) + 126px)}
+ #dcDock{top:calc(var(--g) + 51px);max-height:calc(100dvh - 2 * var(--g) - 51px)}
+}
+@media(max-width:540px),(max-height:500px){
+ #dcScroll{padding:8px 12px 12px}
+ #dcHead{padding:8px 12px}#dcHead strong{font-size:15px}
+ #dcTabs{padding:0 10px 9px}
+ #dcDock button{padding:0 6px;font-size:12px}
+ #dcFocus nav{gap:1px}
+ #dcFocus button{font-size:11px;padding:0 5px}
+ #dcAir span{font-size:10px}
+ #dcAir output{font-size:19px}
+ #dcBeacon{left:8px;max-width:calc(100vw - 16px);top:42%}
+}
+@media(max-height:500px){
+ #dcCaption{top:var(--g)}#dcCaption :is(small,p),#dcPins,#dcLegend{display:none!important}
+ #dcCaption strong{font-size:15px}#dcFocus{bottom:8px}
+ #dcFocus button{height:26px}
+}
+@media(max-width:760px){body.inside #dcDock{top:calc(var(--g) + 97px);max-height:calc(100dvh - 2 * var(--g) - 97px)}}
+@media(max-width:500px){body footer .row #dcFeature{display:none}}
+
 </style>
 
 <body><canvas id="sky"></canvas><canvas id="view"></canvas><canvas id="ruler" hidden></canvas>
@@ -1206,18 +1307,18 @@ body.pmOpen #pmStudy{--pm-r:calc(var(--pm-w) + 2 * var(--g))}
 <nav class="rail"><button data-pane="camera">视角</button><button data-pane="plans">规划</button><button data-pane="access">登舰</button><button data-pane="tools">工坊</button></nav>
 </header>
 <footer><button data-pane="build" id="assembly"><span id="stage"></span><span id="details"></span></button>
-<div class="row"><button id="hangars">双舷机库</button><button id="portC">舰腹母港</button><button id="shipPlan">全舰规划</button><button id="enter" class="on">进入舰内</button></div></footer>
+<div class="row"><button id="dcFeature">舱压隔离</button><button id="hangars">双舷机库</button><button id="portC">舰腹母港</button><button id="shipPlan">全舰规划</button><button id="enter" class="on">进入舰内</button></div></footer>
 <input id="file" hidden type="file" accept=".json">
-<div id="quick"><button id="pmToggle" hidden aria-controls="pmDock">配电台</button><button id="workToggle" title="切换操作面板 · Esc 关闭" hidden aria-controls="workDock">操作</button><button id="telemetry" data-pane="live"><i></i>舰况</button><button id="fold" title="收起界面 F2" aria-expanded="true">收起 <kbd>F2</kbd></button></div>
+<div id="quick"><button id="dcToggle" hidden aria-controls="dcDock">损管台 O</button><button id="pmToggle" hidden aria-controls="pmDock">配电台</button><button id="workToggle" title="切换操作面板 · Esc 关闭" hidden aria-controls="workDock">操作</button><button id="telemetry" data-pane="live"><i></i>舰况</button><button id="fold" title="收起界面 F2" aria-expanded="true">收起 <kbd>F2</kbd></button></div>
 <aside id="drawer" hidden aria-labelledby="paneTitle">
 <div id="drawerHead"><strong id="paneTitle"></strong><button id="dismiss" aria-label="关闭面板">×</button></div>
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">右舷机库</button><button data-link="prometheus">能源舱</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
-<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="prometheus">普罗米修斯</button><button data-link="hangars">双舷机库</button><button data-link="portC">舰腹母港</button><button data-link="harbour">挂架比选</button><button data-link="fleet">双舷旧案</button><button data-link="hades">哈迪斯比选</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
-<section id="access" hidden><small>母舰入口 · 默认全程引导</small><button data-link="enter">进入舰内</button><button id="roofEntry">O1 坞顶梯</button><button id="hangarEntry">机库主梯</button><button id="dockEntry">EX-01 登艇</button><button id="portEntry">L03 舰腹母港</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
-<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.41.0</small><button id="outfit">K1 配装</button><button id="portKit">母港改装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
+<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="pressure">舱压与隔离</button><button id="prometheus">普罗米修斯</button><button data-link="hangars">双舷机库</button><button data-link="portC">舰腹母港</button><button data-link="harbour">挂架比选</button><button data-link="fleet">双舷旧案</button><button data-link="hades">哈迪斯比选</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
+<section id="access" hidden><small>母舰入口 · 默认全程引导</small><button data-link="enter">进入舰内</button><button id="stationEntry" data-stay>工作点传送</button><button id="roofEntry">O1 坞顶梯</button><button id="hangarEntry">机库主梯</button><button id="dockEntry">EX-01 登艇</button><button id="portEntry">L03 舰腹母港</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.42.0</small><button id="outfit">K1 配装</button><button id="portKit">母港改装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
 <section id="travel" hidden>
- <div class="navBar"><span id="routeMode">连续通行</span><span id="routeVisited"></span></div>
+ <div class="navBar"><span id="routeMode">连续通行</span><button type="button" id="dcButton">损管 O</button><span id="routeVisited"></span></div>
  <div id="routeShip">
   <svg viewBox="0 0 342 94" role="img" aria-label="舰体侧视定位示意，左为舰首，蓝色为所在位置，橙色为目的地">
    <defs><pattern id="gridWalk" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#417591" stroke-opacity=".14"/></pattern></defs>
@@ -1297,6 +1398,7 @@ body.pmOpen #pmStudy{--pm-r:calc(var(--pm-w) + 2 * var(--g))}
 </section>
 <section id="live" hidden>
 <div>舰上时间 <output id="shipTime"></output></div><p id="lockNow"></p>
+<small>舱压与隔离　/　DC</small><div id="dcLive"></div><button id="dcRemote">打开分区损管 →</button>
 <small>普罗米修斯　/　PM</small><div id="pmLive"></div><button id="pmRemote">打开能源调度 →</button>
 <small>主推进　/　P3</small><div>当前输出 <output id="powerNow"></output></div><progress max="100" id="powerBar"></progress>
 <div>前重力环 <output id="frontNow"></output></div><div>后重力环 <output id="rearNow"></output></div>
@@ -1442,6 +1544,73 @@ body.pmOpen #pmStudy{--pm-r:calc(var(--pm-w) + 2 * var(--g))}
 <section><small>EX–01　 /　地表起降试验</small><div id="zone"></div><div id="groundReport"></div></section>
 <section><div id="contact"></div><div id="gearStats"></div><div class="row"><div class="row" id="landingSites"></div><button class="on" id="landNow">自主降落 G</button><button id="orbitReturn">返回</button></div>
 <small>拖动环视　·　滚轮缩放　·　悬停时可切换试验场</small></section></div>
+<section id="dcStudy" aria-label="分区损管三维检视" hidden>
+ <div id="dcCaption">
+  <small>OLYMPUS　/　DC　·　V0.42.0</small>
+  <div><strong id="dcTitle">舱压与隔离</strong><span id="dcFlag"></span></div>
+  <p id="dcNote"></p>
+ </div>
+ <div id="dcPins" aria-hidden="true"><div></div><div></div><div></div></div>
+ <div id="dcFocus">
+  <div id="dcLegend"></div>
+  <nav aria-label="检视机构"><button data-dc-view="0">双闸剖视</button><button data-dc-view="1">应急梯</button><button data-dc-view="2">集结站</button><button id="dcPlan">全舰通路</button><button id="dcBack">总装</button></nav>
+ </div>
+</section>
+<div id="dcBeacon" hidden>
+ <button id="dcWarn" aria-controls="dcDock" role="status"></button><button id="dcEvacKey">沿线撤离</button>
+</div>
+<aside id="dcDock" aria-label="损管操作台" hidden>
+ <div id="dcHead"><div><small id="dcWhere"></small><strong>分区损管</strong></div><button id="dcClose" aria-label="收起损管台">×</button></div>
+ <div id="dcTabs"><button data-dc-tab="0">舱压隔离</button><button data-dc-tab="1">备用通道</button><button data-dc-tab="2">值班记录</button></div>
+ <div id="dcScroll">
+  <div id="dcStatus"><button id="dcEvent" title="查看隔离区"></button><span id="dcPhase"></span></div>
+  <div id="dcZones">
+   <select id="dcZone" aria-label="选择气密分区"></select><button id="dcHere">所在区</button>
+  </div>
+  <div id="dcAir">
+   <div><span>舱压 · kPa</span><output id="dcKpa"></output></div>
+   <div><span>氧分压 · kPa</span><output id="dcOxy"></output></div>
+   <div><span>烟气指数</span><output id="dcSmoke"></output></div>
+  </div>
+  <div data-dc-page="0">
+   <div id="dcLock">
+    <div class="dcLine"><b id="dcSequence">双闸</b><span id="dcDifference"></span></div>
+    <div id="dcDiagram"><div id="dcLeafA"></div><div id="dcChamber"></div><div id="dcLeafB"></div></div>
+    <div class="dcLine"><span id="dcOutside">A 安全侧</span><span id="dcSupply"></span><span id="dcInside">B 区侧</span></div>
+   </div>
+   <div id="dcProcedure">
+    <div id="dcNormal">
+     <div id="dcKinds"><button data-dc-kind="leak">失压</button><button data-dc-kind="fire">火警</button><button data-dc-kind="isolate">预防隔离</button></div>
+     <label id="dcPair"><input type="checkbox" id="dcAlso" checked><span></span></label>
+     <button id="dcStart" class="dcWide"></button>
+    </div>
+    <div id="dcResponse" hidden>
+     <div id="dcPpe"></div>
+     <button id="dcEscape" class="dcWide">引导撤离</button>
+     <button id="dcRepair" class="dcWide">排故与检漏</button>
+     <button id="dcUnseal" class="dcWide">人工复通</button>
+    </div>
+    <p id="dcRule"></p>
+   </div>
+   <button id="dcWalk" class="dcWide"></button>
+  </div>
+  <div data-dc-page="1" hidden>
+   <div id="dcCars"></div>
+   <button id="dcRoute" class="dcWide">引导至安全集结点</button>
+   <p>主梯停用后，已载人的梯厢用保安电源停靠。L01-B 位于主轴 100 米右舷，两部机库备用梯位于 303.4 米。主轴中段可取道 G01。</p>
+   <p>双门通行时先等 B 闸全开，进舱后等待关门换气。A 闸全开后向安全侧走出。按 K 暂停或继续，WASD 随时接手。</p>
+   <div id="dcLife"></div>
+  </div>
+  <div data-dc-page="2" hidden>
+   <div class="dcLine"><b>本次事件趋势</b><span>舱压 / 氧分压</span></div>
+   <svg id="dcTrace" viewBox="0 0 300 72" role="img" aria-label="最近一分钟舱压与氧分压曲线，纵轴 0 至 105 千帕"><path d="M0 3H300M0 36H300M0 69H300" stroke="#b2e1f325" stroke-dasharray="4 4"/><path stroke="#81e4ff"/><path stroke="#ffab70"/></svg>
+   <p id="dcReport"></p>
+   <div class="dcLine"><button id="dcRefill">换装气瓶</button><button id="dcSave">导出损管记录</button></div>
+   <ol id="dcHistory"></ol>
+  </div>
+  <div id="dcStatusBar"><span id="dcReserve"></span><span id="dcClock"></span></div>
+ </div>
+</aside>
 <div id="pmStudy" hidden>
  <div id="pmTitle">
   <div class="pmCode">OLYMPUS–01　 /　PM</div>

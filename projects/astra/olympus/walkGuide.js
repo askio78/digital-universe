@@ -13,7 +13,7 @@ export function faceStop(target){
   const side=plane.startsWith('HL')?1:-1
   return id.endsWith('shop')?[side*(Math.PI/2+.27),plane.endsWith('28.5')?.13:-.29]:[side*Math.PI/2,0]
  }
- if(id==='rescueLift')return [Math.PI/2,-.09]
+ if(id==='rescueLift')return [-Math.PI/2,.035]
  if(id==='dc1'||id==='dc2')return [id==='dc1'?-Math.PI/2:Math.PI/2,-.08]
  if(id.startsWith('rack'))return [Math.PI/2,-.09]
  if(['cold','freight','cargoRail'].includes(id))return [Math.PI,-.14]

@@ -24,7 +24,7 @@ function marker(x,y,a){
  ctx.beginPath();ctx.moveTo(10,0);ctx.lineTo(-6,-6);ctx.lineTo(-3,0);ctx.lineTo(-6,6);ctx.closePath();ctx.stroke();ctx.fill()
  ctx.restore()
 }
-export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect,desk){
+export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect,desk,pressure){
  if(canvas.hidden)return
  const {y}=p,x=seated?91:p.x,z=seated?0:p.z
  // Project one forward step in the same local chart as the player. Map axes
@@ -47,7 +47,12 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   for(const [i,u] of hoists.entries()){
    line(px(u)-6,58,12,104,'#3b637f')
    line(px(u)-5,60,10,11,i?cyan:orange)
-   text(i?'备用梯':'主梯',px(u),43,white)
+   const failed=!i&&pressure?.failed(prefix(d))
+   text(i?'备用梯':failed?'停运':'主梯',px(u),43,failed?orange:white)
+   if(failed)line(px(u)-7,64,14,5,'#fd6555')
+   if(pressure?.zone()?.primary?.plane===prefix(d)+y){
+    for(const a of i?[12,16.2]:[7.25])line(px(u)-9,py(d*a),18,3,i?orange:'#fd6555')
+   }
   }
   line(px(324.5)-12,137,24,25,'#34767a');line(22,156,276,12,'#3b637f')
   const work=desk?.shop(d),flag=work?.dirty||work?.task>=0
@@ -324,7 +329,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   text('轴向 '+x.toFixed(0)+' 米',307,182,muted,11,'right')
   return
  }
- text(bridge?'02   指挥甲板':rising?'L01   升降井':port?nameOf(air.side)+' 支路':'01   轴向通道',13,20,white,13,'left')
+ text(bridge?'02   指挥甲板':rising?(z<0?'L01-B   应急井':'L01   升降井'):port?nameOf(air.side)+' 支路':'01   轴向通道',13,20,white,13,'left')
  text('距舰首 '+x.toFixed(1)+' 米',307,20,cyan,11,'right')
  ctx.save();ctx.beginPath();ctx.rect(8,29,304,106);ctx.clip()
  for(let i=0;i<20;i++)line(10+16*i,30,1,104,'#21374a')
@@ -338,7 +343,9 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   for(const [a,b,l,w] of furniture)line(px(a-l/2),py(b-w/2),6*l,5.35*w,b?muted:cyan)
   text('舷窗',82,85,cyan,11,'right');text('舰长席',160,70)
   line(px(86),py(4),12,3,orange);text('PM-E',136,124,orange,11)
-  text('L01',241,110,cyan,'11','left')
+  text('L01',241,110,pressure?.failed('L01')?orange:cyan,11,'left')
+  line(px(98),py(-6.45),24,21,'#297684');text('L01-B',241,62,cyan,11,'left')
+  if(pressure?.s.id==='BR')for(const a of [97.38,94.68])line(px(a)-1,py(-9),2,96,orange)
   locate(px,py)
  }else if(rising){
   line(154,41,12,81,'#30556c')
@@ -374,8 +381,17 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    text(n,Math.max(44,Math.min(276,b)),60,white,11)
    text(a===X?'L01':a===PORT?'双舷':a===201?'R01':a===431?'R02':a===524?'动力间':a===316?'LC-01 · L03':'K1',Math.max(33,Math.min(287,b)),113,muted)
   }
+  for(const [u,name] of [[100,'L01-B'],[334,'DC-01'],[372,'DC-02']]){
+   const x=px(u)
+   if(x<8||x>312)continue
+   line(x-3,68,6,6,cyan)
+   text(name,Math.max(36,Math.min(281,x)),u===100?39:134,cyan,10)
+  }
+  const cut=pressure?.s.id==='AX'
+  for(const a of [341,344.1,355.9,359])line(px(a)-1,73,2,14,cut?'#fa6648':orange)
+  if(cut&&px(350)>16&&px(350)<305)text('AX 隔离',px(350),43,orange,10)
   locate(px,v=>80+v*3.2)
-  text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
+  if(start>102)text('舰首',13,42,cyan,10,'left');text('舰尾',307,42,cyan,10,'right')
  }
  ctx.restore()
  const ax=t=>20+(t-96)*280/432

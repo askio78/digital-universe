@@ -1,3 +1,4 @@
+import {muster,reserve,banks,gateBox,compartments} from './pressureSpec.js'
 import {equipment} from './powerDeck.js'
 import {passagePlot} from './passagePlot.js'
 import {cells,hoists,levels,prefix,positionOf,serviceBox} from './hangars.js'
@@ -18,7 +19,7 @@ import {bayX} from './stockWalk.js'
 // walking z is the cross-deck coordinate. Do not project the flat atlas.
 export {ringPoint}
 export const groups=[
- ['指挥',0xb4a0ff,'舰桥与 L01 升降井'],
+ ['指挥',0xb4a0ff,'舰桥、L01 主井与右舷 L01-B 应急井'],
  ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
  ['居住',0x5797ff,'前环步道、接驳厅与八间单人舱'],
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
@@ -36,6 +37,7 @@ export function portBlocks(fit=fittings()){
  put('短颈检修层',[316,neck.shopY,0,28,4.4,5.8])
  put('弧顶升降段',[317,(neck.shopY-28)/2,-2.2,5,5,12.4],Math.atan2(28+neck.shopY,4.4))
  put('01 泊位安全台',[334.28,fit.sites.lower[1],0,.36,2.4,5.32])
+ for(const z of compartments(fit))if(z.stop)put(z.id+' 双闸',gateBox(z.gates[0]))
  const arc=arcProfile(fit.rise)
  for(const s of [-1,1]){
   for(let j=1;j<arc.length;j++){
@@ -56,6 +58,14 @@ export function layout(fit){
  const put=(id,k,box,planned=false,hub=0,angle=0)=>list.push({id,k,box,planned,hub,angle})
  put('舰桥',0,[90.5,30,0,23,3.8,18])
  put('L01',0,[100,15,4.5,4,33.6,4.1])
+ put('L01-B',0,[100,15,-4.55,4,33.6,4])
+ for(const s of muster)put(s.name,1,[s.x,0,s.postZ,2.15,3,.42])
+ for(const r of reserve)put(r.id+' 预留',6,[r.x,r.y,r.z,...r.size],true)
+ for(const b of banks)put(b.id+' 储气',6,b.box)
+ for(const z of compartments(fit||fittings()))if(!z.stop){
+  for(const g of z.gates)put(z.id+' 双闸',1,gateBox(g),false,z.ring||0)
+  if(z.primary)put(z.id+' 主梯隔离门',1,gateBox(z.primary))
+ }
  put('主轴',1,[312,0,0,432,3.7,4.6])
  for(const s of [-1,1]){
   put(s>0?'P01':'S01',1,[161,0,17.5*s,4,3.8,35])
@@ -244,7 +254,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'回运待接 M01 和 E02 · PM-X1 / X2 待装机，共用 3 MW 试载接口':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　绿色 L01-B　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'回运待接 M01 和 E02 · DC-X1 / X2 预留 · PM-X1 / X2 待装机，共用 3 MW 试载接口':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }

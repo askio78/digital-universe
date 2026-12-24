@@ -39,7 +39,7 @@ export function damageOps(s,guide,enter){
   if(!grid.powered('crew'))return '交通支路失电 · 请先恢复保安电源'
   const p=position()
   if(!dc.s.id&&stationAt(p))return '已在集结站'
-  const target=dc.s.id?dc.exit(p):(p.x>350?'dc2':'dc1')
+  const target=dc.s.id?dc.exit(p):p.plane==='bridge'||p.x<202?'ax100':p.x>350?'dc2':'dc1'
   enter()
   guide.select(target)
   const state=guide.view()

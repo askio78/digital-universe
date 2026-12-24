@@ -1,15 +1,15 @@
 import {cabinKPa as P,oxygen as O,compartments,qAt,crossAt,refuge,inThroat,inBuffer,
- activeGate,exitFor,gateTolerance as R,liftNames} from './pressureSpec.js'
+ activeGate,exitFor,gateTolerance as R,liftNames,capacity} from './pressureSpec.js'
 
 // Local isothermal gas model. Volumes are measured at 101 kPa, with an
 // explicit feed bottle, exhaust meter and independent 9 m³ escape locks.
 const approach=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d)
 const snap=a=>Math.abs(a)<1e-9?0:a
-const capacity=12000, lockVolume=9
+const lockVolume=9
 const kindName={leak:'局部失压',fire:'火警烟气',isolate:'预防隔离'}
 export const phaseNames={normal:'气密正常',seal:'关闭隔离闸',leak:'失压隔离',fire:'火警隔离',isolate:'预防隔离',
  repair:'封堵检修',fight:'灭火排烟',fill:'补气复压',test:'保压检漏',ready:'等待人工复通',opening:'解除隔离'}
-export const lockNames={shut:'双门封闭',match:'内侧均压',enter:'进入缓冲舱',close:'关闭区侧闸',
+export const lockNames={shut:'双门封闭',match:'内侧均压',enter:'进入缓冲舱',standby:'等待再次接近',close:'关闭区侧闸',
  clean:'换气复压',exit:'向安全区撤离',reset:'封闭外闸',open:'正常通行'}
 export const cleanAir=(p,frac,smoke)=>Math.abs(P-p)<=.3&&frac*p>=19.5&&frac*p<=23.5&&smoke<.005
 function chamber(){
@@ -120,6 +120,11 @@ export function pressure(fit){
   const q=p?qAt(geom,p):Infinity
   const aligned=active&&Math.abs(crossAt(geom,p))<=geom.width/2+.15
   const occupied=active&&inThroat(geom,p,R)
+  // The lock continues to breathe with the damaged side until B seats.
+  if(g.b&&!g.a){
+   g.pressure=fill(g.pressure,t.p,lockVolume,54,dt)
+   g.smoke=t.smoke;g.oxygen=t.frac
+  }
   const open=(k,on)=>g[k]=approach(g[k],Number(on),dt*1.65)
   const safe=()=>cleanAir(g.pressure,g.oxygen,g.smoke)
   switch(g.mode){
@@ -138,7 +143,12 @@ export function pressure(fit){
     g.smoke=t.smoke;g.oxygen=t.frac
     open('b',true)
     if(occupied&&q<geom.length-R-.05&&q>=0)g.mode='close'
-    else if(!occupied&&(!active||q>geom.length+3))g.mode='reset'
+    else if(!occupied&&(!active||q>geom.length+3))g.mode='standby'
+    break
+   case 'standby':
+    // If the evacuee stepped back, close without wasting another purge.
+    // This also reserves enough gas to escape after repeated approaches.
+    if(!open('b',false))g.mode='shut'
     break
    case 'close':
     if(occupied&&q>geom.length-R){g.mode='enter';break}
@@ -195,7 +205,7 @@ export function pressure(fit){
    const opening=t.phase==='opening'
    const v=approach(t.primary,Number(opening),dt*1.6)
    t.primary=v
-   for(const g of t.gates)g.a=g.b=v
+   for(const g of t.gates){g.a=opening?v:Math.min(g.a,v);g.b=v}
    if(v===Number(opening)){
     if(opening){
      note(t.id+' · 气密复通');s.id='';s.cycles++;s.revision++

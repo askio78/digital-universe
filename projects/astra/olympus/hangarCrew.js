@@ -54,6 +54,7 @@ export function crewAccess(p,boat,dc){
    if(!activeSides.includes(Math.sign(z)))return false
    if(here(p)&&u>=41.5){
     if(u<=45.48)return x>=266.15&&x<=365.45
+    if(boat.desk.s.pressureBlock?.(boat.s.berth))return false
     if(u<46.01)return Math.abs(x-boat.s.berth.x)<=1.42&&boat.present()&&!reserved
     return boat.gangway(x,z,reserved)
    }
@@ -93,6 +94,8 @@ export function crewAccess(p,boat,dc){
     !boat.desk.s.parked?'飞行中 · 等待复压，沿青线返回主梯':b.d!==d?'信使号在'+label(b.d)+' · 乘梯回主轴过舷':b.y!==p.y?'信使号在'+deckName(b.y)+' · 主梯 324.5 m，备用梯 303.4 m':
     Math.abs(p.x-b.x)<1.38?'沿橙线向舷外登艇 · 到双门前按 E':b.id+' 朝'+forward+' '+Math.abs(b.x-p.x).toFixed(1)+' m · 主梯 324.5 m'
   if(failed(a))return {status:status+' · 故障',info:sealed(a,p.y)?'已隔离 · 留在梯内按 R 安全下放至主轴':'请离开梯厢，经 303.4 m 备用梯通行'}
+  if(p.y&&u>=8.4&&(dc?.failed(prefix(d))||dc?.zone()?.primary?.plane===prefix(d)+p.y))
+   return {status,info:Math.abs(p.x-hoists[1])<1.9?'沿备用梯标线向主轴撤离':'主梯封闭 · 经候船厅至 303.4 米备用梯'}
   return {status,info}
  }
  return {cars,inside,station,board,motion,ride,failed,sealed,step,tick,handles,description}

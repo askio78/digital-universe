@@ -31,6 +31,7 @@ export function sortie(p,portRadius=()=>0,desk=traffic()){
  }
  function door(){
   const {z}=local()
+  if(!s.open&&desk.s.pressureBlock?.(s.berth))return
   if(!doorway()||pilot()||z> -6.72&&z< -5.52)return
   s.open=!s.open
  }

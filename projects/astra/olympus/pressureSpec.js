@@ -6,19 +6,26 @@ import {X,TOP} from './lift.js'
 // Dimensions are in the passenger chart of the indicated walking plane.
 // q increases from the clean door (0) towards the damaged door (length).
 // Volumes describe independently valved *crew* spaces, not the entire hull.
-export const cabinKPa=101, oxygen=.2095, gateTolerance=.32
+export const cabinKPa=101, oxygen=.2095, gateTolerance=.56 // clears the 0.54 m swept volume of the existing G01 jambs
 export const backupX=X, backupZ=-4.55
 export const liftNames={HL:'左舷主梯',HR:'右舷主梯',L01:'舰桥主梯'}
 export const muster=[
- {id:'dc1',x:334,z:-1,face:-Math.PI/2,name:'DC-01 · 前集结站'},
- {id:'dc2',x:372,z:1,face:Math.PI/2,name:'DC-02 · 后集结站'}
+ {id:'dc1',x:334,z:.53,postZ:-1.69,face:-Math.PI/2,name:'DC-01 · 前集结站'},
+ {id:'dc2',x:372,z:-.53,postZ:1.69,face:Math.PI/2,name:'DC-02 · 后集结站'}
 ]
 export const reserve=[
  {id:'DC-X1',x:331,y:0,z:-3.8,size:[2.6,2.9,2.4]},
  {id:'DC-X2',x:375,y:0,z:3.8,size:[2.6,2.9,2.4]}
 ]
+// Serviceable from the two protected wall stations. The adjacent bays
+// above are intentionally unoccupied. Capacity is standard gas, not volume
+// of the high-pressure rack envelope.
+export const banks=muster.map((p,i)=>({
+ id:'DC-G'+(i+1),capacity:6000,box:[p.x+(i?-2.39:2.39),0,(i?1:-1)*4.52,4.05,3.24,3.8]
+}))
+export const capacity=banks.reduce((sum,b)=>sum+b.capacity,0)
 export function stationAt(p){
- if(p.plane==='axis')return muster.find(t=>Math.hypot(p.x-t.x,p.z-t.z)<.63)
+ if(p.plane==='axis')return muster.find(t=>Math.abs(p.x-t.x)<.74&&Math.abs(p.z-t.postZ)<2.4)
 }
 const gate=(plane,x,y,z,axis,d,length,width)=>({plane,x,y,z,axis,d,length,width})
 const along=(x,d=1)=>gate('axis',x,0,0,'x',d,3.1,3.18)
@@ -26,6 +33,7 @@ const near=(x,y,w=2)=>Math.abs(x-y)<w
 export const qAt=(g,p)=>g.d*(p[g.axis]-g[g.axis])
 export const crossAt=(g,p)=>g.axis==='x'?p.z-g.z:p.x-g.x
 export const gatePoint=(g,q=0)=>[g.x+(g.axis==='x'?g.d*q:0),g.y,g.z+(g.axis==='z'?g.d*q:0)]
+export const gateBox=g=>[...gatePoint(g,g.length/2),...(g.axis==='x'?[g.length+.32,3.4,g.width]:[g.width,3.4,g.length+.32])]
 export const hangarZone=(d,y)=>prefix(d)+(levels.indexOf(y)+1)
 export const sealZ=7.25
 export const mainSide=p=>/^H[LR]/.test(p.plane)&&Math.abs(p.x-hoists[0])<2&&Math.abs(p.z)<33

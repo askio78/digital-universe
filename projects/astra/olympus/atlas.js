@@ -22,6 +22,11 @@ export const sections=[
  ['前挂载舱',268,0,11,19,-1.7,'K1 · A1 与 B1 检修接口'],
  ['后挂载舱',364,0,11,19,-1.7,'K1 · A2 与 B2 检修接口'],
  ['动力检修',568,8,96,14,-1.7,'动力间 · 冷却总管与三联主机检修廊'],
+ ['前集结站',334,-2.5,12,10,-1.7,'DC-01 · 损管台与 DC-G1 标准气瓶组，DC-X1 预留'],
+ ['后集结站',372,2.5,12,10,-1.7,'DC-02 · 损管台与 DC-G2 标准气瓶组，DC-X2 预留'],
+ ['主轴隔离段',350,0,24,6,-1.7,'AX · 两端均可撤离，隔离时由 G01 的 313、387 米联络廊绕行'],
+ ['机库撤离闸',303.4,-14,6,12,39.8,'HR 上层 · 经 B 闸、缓冲舱、A 闸前往 303.4 米备用梯'],
+ ['舰桥应急井',100,-4.55,6,7,-1.7,'L01-B · 右舷独立导轨、应急平台和保安供电'],
  ['舰桥升降井',100,4,6,6,-1.7,'L01 · 主轴至指挥甲板，高差 30 米'],
  ['环舱接驳',201,49,10,99,-1.7,'R01 · 接驳舱与径向导轨',201],
  ['维修工作间',347,-23,21,13,-1.7,'M02 · G01 入口、维修台、清洗站与 W06 隔离柜'],
@@ -65,7 +70,7 @@ export function atlas(camera,orbit,wake,prepare,exit,ops,berth=()=>mainBay){
   wake()
  }
  function aim(){
-  const [name,x,z,w,d,y]=areas[index],shaft=['舰桥升降井','机库双梯','双舷转运'].includes(name)
+  const [name,x,z,w,d,y]=areas[index],shaft=['舰桥应急井','舰桥升降井','机库双梯','双舷转运'].includes(name)
   const a=innerWidth/innerHeight,portrait=a<1
   const long=d>w*1.55&&!portrait
   const width=long?d:w,depth=long?w:d
@@ -88,8 +93,8 @@ export function atlas(camera,orbit,wake,prepare,exit,ops,berth=()=>mainBay){
    areas[i]=['信使号',b.x,b.z,15,23,b.y-1.7,b.id+' · EX-01 驾驶位、乘客位、储物区与双门']
   }
   const [name,x,z,w,d,y,desc,hub]=areas[i]
-  slider.max=['机库双梯','双舷转运'].includes(name)?47:/^H[LR] /.test(name)?12.35:name==='B1 回运线'?10:name==='舰桥升降井'?34:name==='设备间'?10:4
-  slider.value=['机库双梯','双舷转运'].includes(name)?46:/^H[LR] /.test(name)?6.15:name==='B1 回运线'?9.7:name==='舰桥升降井'?33:name==='设备间'?5:1.7
+  slider.max=['机库双梯','双舷转运'].includes(name)?47:/^H[LR] /.test(name)?12.35:name==='B1 回运线'?10:['舰桥升降井','舰桥应急井'].includes(name)?34:name==='设备间'?10:4
+  slider.value=['机库双梯','双舷转运'].includes(name)?46:/^H[LR] /.test(name)?6.15:name==='B1 回运线'?9.7:['舰桥升降井','舰桥应急井'].includes(name)?33:name==='设备间'?5:1.7
   $('areaTitle').textContent=name
   $('areaDesc').textContent=desc
   tabs.forEach((el,j)=>el.classList.toggle('on',i===j))

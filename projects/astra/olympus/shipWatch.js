@@ -78,7 +78,11 @@ export function shipWatch(devices){
   else if(rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
   rail.animating=advanceDoors(rail,dt)
   way.tick(person,dt)
-  if(fault==='M01'||fault==='M02')way.doors[fault==='M01'?2:0]=pressure.state().gates[0].a
+  if(pressure)for(const [id,i] of [['M01',2],['M02',0]]){
+   const c=pressure.state(id).gates[0]
+   if(fault===id)way.doors[i]=c.a
+   else c.a=way.doors[i]
+  }
  }
  return {grid,advance,warehouse,get seconds(){return seconds}}
 }
