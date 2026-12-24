@@ -47,7 +47,7 @@ sha256sum "$zipfile"
 
 ## V0.42.0 舱压、隔离与应急通道复验
 
-- 基线 v0.41.0（fd4fec9），运行源码 dadf5c6。保留 v0.36.0 至 v0.41.0 的标签、固定页和历史备份。工程包在 08，另有六阶段源码、独立校验记录。使用发布标签或 ZIP 交付版恢复，先核对 ZIP 注释提交号、大小和 SHA-256。
+- 基线 v0.41.0（fd4fec9），运行源码 2edddef。保留 v0.36.0 至 v0.41.0 的标签、固定页和历史备份。工程包在 08，另有六阶段源码、独立校验记录。使用发布标签或 ZIP 交付版恢复，先核对 ZIP 注释提交号、大小和 SHA-256。
 - 空目录按上文重建。校验 85 个源码测试文件，执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。共 11 组浏览器测试。可单独用 --pressure 或 --pads 复核[分区](../olympus/pressure.md)和[导航](../olympus/continuous-access.md)。正式浏览器检查 #pressure、#stations、#walk/HR-08、#crewRoutes 与原有入口。固定版本与主入口网页字节应一致。
 - 对照[现场手册](../../assets/olympus/Olympus-V042-Guide.pdf)验全舰 102 ＋ 2 项、HR 上层主梯和主电故障下的撤离、G01 两端绕行、舱压复通、三档母港、B1 签收和分区外作业。整舰 GLB 核验 104 个目的地、19 区状态和 24 组闸组件，母港独立模型单查四组。
 - 00 保存手册、[计划、试算和复验表](../olympus/Olympus-V042-Plan.xlsx)、工程档案、规范、交接、日志与目录，03 保存网页、模型和实景图。舱压、应急瓶、主梯故障与传送开关不进个人存档。值班 JSON 供核查，无法载入。切换版本前另存个人库存、K1 与弧高，关闭其他写入页。

@@ -4,7 +4,7 @@
 
 [V0.42.0 · 舱压与隔离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure) · [走向 HR-08](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#walk/HR-08) · [工作点传送](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#stations) · [全舰通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#crewRoutes) · [六页现场手册](assets/olympus/Olympus-V042-Guide.pdf) · [分区撤离记录](docs/olympus/pressure.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [计划、路线与复测表](docs/olympus/Olympus-V042-Plan.xlsx)
 
-2026-12-24　基线 [v0.41.0](https://github.com/askio78/digital-universe/tree/v0.41.0)（fd4fec9）。按舰长授权实施舱压、隔离、备用通道与工作点快捷传送。运行源码 dadf5c6。完整版本见 [v0.42.0](https://github.com/askio78/digital-universe/tree/v0.42.0)。继续施工前先核对 main、标签、工作区、日志及可恢复包。保护未发布改动，复用现役资产与路网。
+2026-12-24　基线 [v0.41.0](https://github.com/askio78/digital-universe/tree/v0.41.0)（fd4fec9）。按舰长授权实施舱压、隔离、备用通道与工作点快捷传送。运行源码 2edddef。完整版本见 [v0.42.0](https://github.com/askio78/digital-universe/tree/v0.42.0)。继续施工前先核对 main、标签、工作区、日志及可恢复包。保护未发布改动，复用现役资产与路网。
 
 ## 先体验一次现场撤离
 
@@ -70,7 +70,7 @@
 | 3 | 64f24ae | 可选传送、门前与梯前落位、禁用条件 |
 | 4 | d90adbf | 损管台、气密组件、三维剖视、两站、地图与导出 |
 | 5 | dadf5c6 | 85 个测试、11 组浏览器回归、AX 换端与停工用电修复 |
-| 6 | v0.42.0 | 工程档案、图解、计划、恢复与发布。源码阶段号见发布记录 |
+| 6 | 857d904 → 2edddef | 工程档案、图解、计划、恢复与低帧率首帧复验。完整交付见 v0.42.0 |
 
 ## V0.41.0 施工与复验
 
