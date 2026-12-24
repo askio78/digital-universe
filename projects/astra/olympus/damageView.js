@@ -43,11 +43,11 @@ export function damageView({camera,orbit,pressure,rig,wake,frame,backup},selecti
   item=rig.study(selection().id,which,index)
   fit(true)
   buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)))
-  buttons[0].textContent=i===0&&selection().id==='AX'?(j?'前闸':'后闸'):'双闸剖视'
+  buttons[0].textContent=i===0&&selection().gates.length>1?'切至第 '+((j+1)%selection().gates.length+1)+' 组闸':'双闸剖视'
   buttons[2].textContent=i===2?(j?'前集结站':'后集结站'):'集结站'
   last=0
  }
- buttons.forEach((b,i)=>b.onclick=()=>selectView(i,i===which&&(i===2||i===0&&selection().id==='AX')?1-index:0))
+ buttons.forEach((b,i)=>b.onclick=()=>selectView(i,i!==which?0:i===2?1-index:i===0?(index+1)%selection().gates.length:0))
  $('dcPlan').onclick=()=>{frame('shipPlan');document.querySelector('[data-state="crew"]').click()}
  $('dcBack').onclick=()=>frame('all')
  function study(on){

@@ -8,7 +8,7 @@ import {riseOptions} from './harbour.js'
 
 for(const height of riseOptions)for(const bay of commissioned){
  const graph=passages(fittings(height),bay)
- assert.equal(graph.places.length,104)
+ assert.equal(graph.places.length,112)
  for(const [id,p] of Object.entries(servicePoints)){
   const {x,z,plane}=graph.nodes.get(id)
   assert.equal(powerStation({x,z,y:plane==='bridge'?30:0}),id)

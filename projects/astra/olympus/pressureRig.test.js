@@ -13,7 +13,7 @@ const dc=pressure(fittings()),b=rescueLift({x:100,y:0,z:-4.55}),rail=rescueRail(
 const overlaps=({box:a},{box:b})=>a.slice(0,3).every((x,i)=>2*Math.abs(x-b[i])<a[i+3]+b[i+3]-1e-9)
 assert.equal(capacity,banks.reduce((sum,b)=>sum+b.capacity,0))
 assert.equal(rig.posts.length,2)
-assert.equal(rig.entries.length,24)
+assert.equal(rig.entries.length,29)
 assert.ok(!rig.root.children.includes(rig.inspection.root))
 for(const rise of [18,24,30]){
  const fit=fittings(rise),list=layout(fit)

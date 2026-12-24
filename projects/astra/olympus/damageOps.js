@@ -19,6 +19,8 @@ export function damageOps(s,guide,enter){
   if(reason)return reason
   if(!grid.powered('crew')||!grid.powered('life'))return '保安或交通支路不可用'
   if(movement(s))return movement(s)+' · 等候到站再封区'
+  if(id==='G01'&&s.xport?.nearCar()&&(p.plane==='axis'&&p.z< -19.97||p.plane==='hades'&&p.z> -24))return '请先离开井口和梯厢，再封锁 G01'
+  if(id==='HAD'&&dc.failed('HAD')&&s.xport?.current()?.i===0&&p.plane==='hades'&&p.z> -34)return '请离开停用的主井前室'
   if(z.air&&(lock.outside()||lock.chambers[z.air].mode!=='ready'||z.contains(p)&&Math.abs(p.z)>25))
    return '气闸正在使用 · 请先返舱并关闭内外门'
   if(z.side){
@@ -34,8 +36,9 @@ export function damageOps(s,guide,enter){
  }
  function start(id,kind,combine){
   if(block(id))return false
+  if(id==='HAD'&&combine&&s.xport?.current()?.i===0&&position().plane==='hades'&&position().z> -34)return false
   if(!dc.isolate(id,kind,position()))return false
-  const lift=dc.zone().side||(id==='BR'?'L01':'')
+  const lift=dc.zone().side||(id==='BR'?'L01':id==='HAD'?'HAD':'')
   if(combine&&lift)dc.fail(lift)
   guide.stop()
   s.prepare()

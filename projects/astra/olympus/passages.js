@@ -1,3 +1,4 @@
+import {lifts as hx,apron,upper as landing,floor} from './hadesSpec.js'
 import {servicePoints} from './powerSpec.js'
 import {backupX,backupZ,muster} from './pressureSpec.js'
 import {X,Z,TOP} from './lift.js'
@@ -14,7 +15,7 @@ import {fittings} from './portTransit.js'
 
 // Metres in each real walking plane. The two rings use their unrolled deck
 // coordinate. Only an explicit transport or stair edge can change planes.
-export const groups=['指挥与主轴','双舷气闸','前环居住','后环生态与总仓','外廊与观测','物流与处理','左舷机库','右舷机库','舰腹母港','动力与挂载']
+export const groups=['指挥与主轴','双舷气闸','前环居住','后环生态与总仓','外廊与观测','物流与处理','左舷机库','右舷机库','舰腹母港','动力与挂载','哈迪斯 X02']
 export const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const deckId=(d,y)=>prefix(d)+y
 export const cabinPlane=stop=>stop==='axis'?'axis':'port-'+stop
@@ -94,7 +95,29 @@ export function passages(fit=fittings(),home=mainBay){
   }
  }
  for(const x of links)link(axis(x),add('g'+x,x,-18.5))
- line('g245',add('labDoor',285,-18.5),'g313',add('shopDoor',339.5,-18.5),'g387')
+ line('g245',add('labDoor',285,-18.5),add('HX-A',hx[0],-18.5),'g313',add('HX-B',hx[1],-18.5),add('shopDoor',339.5,-18.5),'g387')
+ // Independent 9 m lifts. At the bottom both lock pairs lead to the
+ // clean gallery. No path edge crosses the sealed observation partition.
+ const deck=(id,x,z=floor.aisle[1])=>add(id,x,z,'hades')
+ for(const [i,x] of hx.entries()){
+  const id=i?'HX-B':'HX-A',side=i?'备用':'主'
+  place(10,id,id+' · '+side+'井入口','走进轿厢后按 R，下降 9 m 到清洁侧')
+  link(id,add(id+'-top',x,landing))
+  link(id+'-top',deck(id+'-base',x,landing),'hades',-apron+(i?2:0))
+  line(id+'-base',deck(id+'-turn',x),deck(i?'had2':'had1',x,-51.26))
+ }
+ const branch=(id,x,z)=>link(deck(id+'-aisle',x),deck(id,x,z))
+ branch('hadService',311.56,-45.35)
+ branch('hadShift',325.5,-47.72)
+ branch('shelter',329.85,-45.76)
+ branch('hadGear',331.88,-51.29)
+ line('HX-A-turn','hadService-aisle','HX-B-turn','hadShift-aisle','shelter-aisle','hadGear-aisle')
+ place(10,'had1','HAD-01 · 接收查箱岗','E 核对 B1 原座，密封侧取已签收箱')
+ place(10,'had2','HAD-01 · 分流复核岗','E 复核箱号与暂存位，隔窗观察分流')
+ place(10,'hadService','X02 · 侧轨检修位','E 检查密封、停机保护与偏载')
+ place(10,'hadShift','X02 · 交班区','保留两班交接空间，向舰尾是避难位')
+ place(10,'hadGear','X02 · 工具与换装','清洁侧工具柜，穿过横廊可到交班区')
+ place(10,'shelter','X02 · 四人避难位','G01 全段受损时留在这里，按 O 处置隔离')
  for(const [i,x] of [245,313,387].entries())place(4,'g'+x,'G01 · '+['前','中','后'][i]+'段 '+x+' m','双门自动互锁，可从三条支路返回')
  line('labDoor',add('M01',285,-24.12),add('labWater',288.66,-24.12))
  place(4,'M01','M01 · 样本分析','E 查看数据，可派出信使号')

@@ -1,3 +1,4 @@
+import {lifts as intakes,apron,lockLevels} from './hadesSpec.js'
 import {above,lobby,shaftX} from './lookout.js'
 import {inWay,links,seams} from './crewWay.js'
 import {inLab} from './analysisRoom.js'
@@ -37,6 +38,29 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
  const d=Math.sign(z)
+ if(!air.flight&&y<0&&y>=apron&&z<=-20&&x>=296&&x<=336){
+  const px=u=>160+(u-316)*7.5,py=v=>36+(v+21)*-4.13
+  const fail=pressure?.s.id==='G01',held=pressure?.s.id==='HAD'
+  text('X02   /   HAD-01',12,18,white,13,'left')
+  text(fail?'G01 隔离':held?'清洁廊隔离':y.toFixed(1)+' m',306,18,fail||held?orange:cyan,12,'right')
+  line(15,py(-42),290,50,'#355970')
+  line(28,py(-48),264,10,'#367984')
+  for(const [i,u] of intakes.entries()){
+   const col=fail||!i&&pressure?.failed('HAD')?'#ff6349':cyan
+   line(px(u)-10,37,20,py(-42)-36,'#416880')
+   line(px(u)-10,36,20,10,col)
+   text(i?'HX-B':'HX-A',px(u)+13,44,col,10,'left')
+   for(const v of lockLevels)line(px(u)-10,py(v),20,3,held?orange:cyan)
+   text(i?'复核':'接收',px(u),168,white,10)
+  }
+  line(246,py(-43),35,16,'#237a61')
+  text('避难',263,py(-46),white,10)
+  text('检修',px(311),138,white,10);text('交班',px(325),138,white,10)
+  text('装备',px(332),168,white,10)
+  line(24,py(-54),272,2,orange)
+  text('密封窗   /   箱轨与暂存区禁止进入',160,189,orange,10)
+  locate(px,py);return
+ }
  const inLift=!air.flight&&Math.abs(z)>1.2&&Math.abs(z)<7&&hoists.some(u=>Math.abs(x-u)<1.85)
  if(inLift||onHangar(p)&&Math.abs(z)<46.55){
   const px=u=>160+(u-316)*2.73*d,py=v=>54+v*d*2.5
@@ -128,6 +152,8 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    text(a===285?'M01':'M02',px(a),73,white)
    line(px(a===285?285:339.5)-4,80,8,6,orange)
   }
+  for(const [i,u] of intakes.entries())line(px(u)-4,65,8,19,pressure?.s.id==='G01'||!i&&pressure?.failed('HAD')?'#ff6858':cyan)
+  text('X02',px(311),58,cyan,10)
   line(px(347)-12,34,24,20,'#246374');text('O2',px(347),48,white)
   text('舰首',33,72);text('舰尾',285,72)
   text('主轴',87,169,white);text('LC-01 ↓',165,189,cyan)

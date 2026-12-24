@@ -7,7 +7,7 @@ import {analysisRoom,clearLab} from './analysisRoom.js'
 export const entry=313,span=[238,394],gates=[-4.6,-14.2],links=[313,245,387],seams=[290,342]
 export const nearest=x=>links.reduce((a,b)=>Math.abs(x-a)<=Math.abs(x-b)?a:b)
 export const inWay=p=>p.y===0&&p.z< -1.2&&p.x>=span[0]&&p.x<=span[1]&&(p.z<=-16.5||Math.abs(p.x-nearest(p.x))<1.8)
-export function walkway(){
+export function walkway(xport){
  const open=Array(6).fill(0),doors=[0,0,0],bulk=[0,0]
  function tick(p,dt){
   const here=inWay(p)
@@ -21,7 +21,7 @@ export function walkway(){
  }
  function valid(x,z){
   if(z>=-1.2)return z<=1.2
-  if(z< -19.98)return x>=337?clearShop(x,z,doors):clearLab(x,z,doors[2])
+  if(z< -19.98)return xport?.upperClear(x,z)|| (x>=337?clearShop(x,z,doors):clearLab(x,z,doors[2]))
   if(z<=-16.98){
    if(x<span[0]+.58||x>span[1]-.58)return false
    return seams.every((a,i)=>Math.abs(x-a)>.49||bulk[i]>.9&&Math.abs(z+18.5)<1.28)
@@ -36,10 +36,11 @@ export function walkway(){
    if(valid(p.x+dx/n,p.z))p.x+=dx/n
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
   }
+  xport?.call()
  }
  return {open,doors,bulk,tick,move}
 }
-export function buildWay(){
+export function buildWay(withX02=false){
  const root=new T.Group(),cube=new T.BoxGeometry(),batch=new Map()
  root.name='G01 / 右舷船员外廊'
  const dark=0x122233,steel=0x415569,white=0xb4c4ca,cyan=0x78edff,orange=0xf18138
@@ -63,7 +64,8 @@ export function buildWay(){
   for(const z of [-19.63,-17.37])b(orange,316+77.62*s,0,z,.11,3.35,.13)
   sign(s<0?'舰首   /   238 m':'舰尾   /   394 m',316+77.6*s,-.06,-18.5,2.13,-s*Math.PI/2)
  }
- for(const [l,r] of [[238,275],[295,337],[357,394]]){
+ const windows=withX02?[[295,303.12],[305.88,315.74],[318.50,337]]:[[295,337]]
+ for(const [l,r] of [[238,275],...windows,[357,394]]){
   const x=(l+r)/2,w=r-l
   for(const s of [-1,1]){
    b(steel,x,s*1.39,-20.4,w,.65,.2)

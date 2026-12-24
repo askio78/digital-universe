@@ -11,7 +11,7 @@ const text=(id,v)=>set($(id),v)
 const warning=(id,b)=>$(id).classList.toggle('dcBad',!!b)
 const mark=(el,on)=>el.setAttribute('aria-pressed',String(on))
 const kinds={leak:'失压演练',fire:'烟气演练',isolate:'预防隔离'}
-const side=z=>z.side||(z.id==='BR'?'L01':'')
+const side=z=>z.side||(z.id==='BR'?'L01':z.id==='HAD'?'HAD':'')
 const each=sel=>[...document.querySelectorAll(sel)]
 
 export function damagePanel(opts){
@@ -55,9 +55,9 @@ export function damagePanel(opts){
    set(title,name+' · '+(q?q.testing?'自检 '+q.timer.toFixed(1)+' s':'故障':'正常'))
    title.classList.toggle('dcBad',!!q)
    const b=climb.cars.find(c=>c.i&&c.name.startsWith(id))
-   set(note,target==='rescueLift'?'L01-B　'+crew.backup.s.y.toFixed(1)+' m':id+' 备用梯　'+b.y.toFixed(1)+' m')
-   const busy=id==='L01'?crew.person.target!==crew.person.y&&crew.lift.near()||crew.lift.calling():climb.cars.some(c=>!c.i&&c.name.startsWith(id)&&c.trip)
-   btn.disabled=q?!!q.testing||busy||!s.powered:false
+   set(note,id==='HAD'?'HX-B 备用井　'+crew.xport.cars[1].y.toFixed(1)+' m':target==='rescueLift'?'L01-B　'+crew.backup.s.y.toFixed(1)+' m':id+' 备用梯　'+b.y.toFixed(1)+' m')
+   const busy=id==='HAD'?!!crew.xport.cars[0].trip||s.id==='HAD'&&position().plane==='hades'&&position().z> -34&&crew.xport.current()?.i===0:id==='L01'?crew.person.target!==crew.person.y&&crew.lift.near()||crew.lift.calling():climb.cars.some(c=>!c.i&&c.name.startsWith(id)&&c.trip)
+   btn.disabled=q?!!q.testing||busy||!s.powered:id==='HAD'&&busy
    set(btn,q?q.testing?'检修中':busy?'等候停层':'检修复位':confirm?'确认停梯':'模拟故障')
    btn.classList.toggle('dcArmed',confirm)
   }
@@ -181,19 +181,19 @@ export function damagePanel(opts){
    text('dcRule',reason||(z.contains(p)?'你在该区。启动后自动接通个人氧，按「引导撤离」经实体通道离开。':
     '你在区外。可先沿线前往该区，再按 O 从现场启动撤离演练。'))
   }else if(isolate){
-   const exiting=s.masked
+   const exiting=s.masked,res=s.shelter
    const hint=chamberHint(dc,p),pending=dc.repairBlock(p)
    const ready=t.phase==='ready',count=t.timer>0?' · '+t.timer.toFixed(1)+' s':''
-   text('dcPpe',exiting?'个人氧余 '+Math.ceil(s.mask)+' s · '+(hint||'沿标线撤离'):'人员已在安全侧 · '+phaseNames[t.phase]+count)
-   $('dcEscape').hidden=!exiting
+   text('dcPpe',res.active?(res.inside?'已在避难位':'前往四人避难位')+' · 独立气源 '+Math.floor(res.air)+' s · '+res.battery.toFixed(2)+' MJ · '+(res.beacon?'信标已发':'保障超时'):exiting?'个人氧余 '+Math.ceil(s.mask)+' s · '+(hint||'沿标线撤离'):'人员已在安全侧 · '+phaseNames[t.phase]+count)
+   $('dcEscape').hidden=!exiting&&(!res.active||res.inside)
    text('dcEscape','引导撤离 → '+guide.current().nodes.get(dc.exit(p)).name)
    $('dcRepair').hidden=exiting||ready||t.phase==='opening'
    $('dcRepair').disabled=!!pending
    text('dcRepair',pending||'启动'+(t.kind==='fire'?'灭火排烟':'封堵维修')+'与复压')
    $('dcUnseal').hidden=!ready
-   $('dcUnseal').disabled=!s.powered||dc.inside(p)
+   $('dcUnseal').disabled=!s.powered||dc.inside(p)||res.active&&!res.inside
    text('dcUnseal',armed==='unseal'?'再次确认 · 解除隔离':'复检通过 · 人工开闸')
-   text('dcRule',exiting?'区侧 B 闸均压后进入缓冲舱，A 闸全开后走出。请留意个人氧余量。':
+   text('dcRule',res.active?'两井共用 G01，上口已封。留在避难位启动远程抢修，复压并保压后人工开闸。':exiting?'区侧 B 闸均压后进入缓冲舱，A 闸全开后走出。请留意个人氧余量。':
     t.phase==='fill'?'补气来自标准气瓶组，压力稳定后保压 5 秒。':
     '温度 '+Math.round(t.temp)+' K · 双闸封闭、氧分压与烟气复检合格后，须人工确认复通。')
   }else text('dcRule','当前隔离区为 '+s.id+'。点击上方隔离区返回处置，其余分区继续运行。')
@@ -206,7 +206,7 @@ export function damagePanel(opts){
    const zone=incident?s.id+' · '+phaseNames[incident.phase]+' '+incident.p.toFixed(1)+' kPa':''
    const hint=chamberHint(dc,p)
    text('dcWarn',[zone,...[...s.lifts.keys()].map(k=>k+' 主梯停用'),s.masked?'氧 '+Math.ceil(s.mask)+' s':'',hint].filter(Boolean).join(' / ')+'　损管 O')
-   $('dcEvacKey').hidden=!!post||!(s.masked||s.lifts.size)||guide.walking
+   $('dcEvacKey').hidden=!!post||!(s.masked||s.lifts.size||s.shelter.active)||guide.walking
   }
   if(!open())return
   const z=current(),t=dc.state(z.id),local=here()

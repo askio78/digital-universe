@@ -46,7 +46,7 @@ export function pressureRig(dc,emergencyRail){
      for(const y of [-1.19,-1.06,.72])a.box(rail,-d*h/2,y,.092*sign,h*.45,.035,.018)
     }
     a.flush()
-    if(reuse&&side==='A')leaf.userData.existing=true
+    if(reuse&&side==='A'||zone.id==='G01')leaf.userData.existing=true
     leaf.position.set(h*d,0,q);leaves.push(leaf)
    }
    box(rail,0,1.34,q,w,.59,.46)
@@ -107,7 +107,7 @@ export function pressureRig(dc,emergencyRail){
   flush();install(fixed)
   parent.traverse(o=>{o.layers.set(1);o.layers.enable(dcLayer);if(g.plane.startsWith('port-'))o.layers.enable(17)})
   if(g.plane.startsWith('port-'))parent.traverse(o=>o.layers.disable(1))
-  if(reuse)parent.traverse(leaf=>{if(leaf.userData.existing)leaf.traverse(o=>o.layers.disable(1))})
+  if(reuse||zone.id==='G01')parent.traverse(leaf=>{if(leaf.userData.existing)leaf.traverse(o=>o.layers.disable(1))})
   const update=()=>{
    const z=dc.zone(zone.id),m=primary?z.primary:z.gates[j]
    parent.position.set(...gatePoint(m));parent.rotation.y=gateAngle(m)

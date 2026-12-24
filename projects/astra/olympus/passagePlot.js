@@ -3,12 +3,14 @@ import {ringPoint} from './returnRoutes.js'
 import {drop} from './cargoDeck.js'
 import {levels} from './hangars.js'
 import {edgeOpen} from './pressureBoundary.js'
+import {apron} from './hadesSpec.js'
 import {TOP} from './lift.js'
 import {roof} from './lookout.js'
 import {restriction} from './pathfinder.js'
 
 // Sections with cargo machinery point to the protected crew side.
 export const sectionStops={
+ 'X02 接收层':'had1','X02 双井':'HX-A','HAD-01 侧取':'hadService',
  'G01 外廊':'g313','舰桥':'bridge','主轴':'ax316','双舷气闸':'P01',
  '前环居住':'room1','后环总仓':'depot','生态环廊':'R02-arc','物流调度厅':'LC-01',
  '信使号':'gangway','货运甲板':'freight','B1 接收间':'B1','B1 回运线':'B1',
@@ -26,7 +28,8 @@ export function worldPoint(p,fit){
  const {plane,x,z}=p,hub=hubOf(p)
  if(hub)return z<97&&x===hub?[hub,0,z]:ringPoint(hub,x-hub,z-100)
  let y=0
- if(plane==='bridge')y=TOP
+ if(plane==='hades')y=apron
+ else if(plane==='bridge')y=TOP
  else if(plane==='roof')y=roof
  else if(plane==='freight')y=-drop
  else if(plane==='process')y=-drop-(p.id==='B1'?4.69:0)

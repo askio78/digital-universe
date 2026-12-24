@@ -1,3 +1,5 @@
+import {lifts,apron,lockLevels} from './hadesSpec.js'
+import {links,gates as hatches,span} from './crewWay.js'
 import {levels,hoists,prefix} from './hangars.js'
 import {PORT} from './eva.js'
 import {roof,shaftX} from './lookout.js'
@@ -8,7 +10,7 @@ import {X,TOP} from './lift.js'
 // Volumes describe independently valved *crew* spaces, not the entire hull.
 export const cabinKPa=101, oxygen=.2095, gateTolerance=.56 // clears the 0.54 m swept volume of the existing G01 jambs
 export const backupX=X, backupZ=-4.55
-export const liftNames={HL:'左舷主梯',HR:'右舷主梯',L01:'舰桥主梯'}
+export const liftNames={HL:'左舷主梯',HR:'右舷主梯',L01:'舰桥主梯',HAD:'HX-A 接收主井'}
 export const muster=[
  {id:'dc1',x:334,z:.53,postZ:-1.69,face:-Math.PI/2,name:'DC-01 · 前集结站'},
  {id:'dc2',x:372,z:-.53,postZ:1.69,face:Math.PI/2,name:'DC-02 · 后集结站'}
@@ -81,14 +83,25 @@ export function compartments(fit){
   add('C'+(i+1),'母港 · 0'+(i+1)+' 登舰廊',298,stop,'dc1',gate(plane,x,y,z+3.6*d,'z',d,3.88,4.14),
    p=>p.plane===plane&&(p.z-z)*d>=3.6||p.plane==='port-dock'+i||p.plane==='port-ship'+i,{stop})
  }
+ add('HAD','HAD-01 · 清洁廊',1510,'had1','dc1',
+  lifts.map(x=>gate('hades',x,apron,lockLevels[0],'z',-1,lockLevels[0]-lockLevels[1],2.92)),
+  p=>p.plane==='hades'&&p.z<=lockLevels[0])
+ // The fault covers the entire gallery INCLUDING the shared upper
+ // landings. Both elevators are unavailable from the protected lower deck.
+ add('G01','G01 · 全段及上层井口',2450,'g313','dc1',
+  links.map(x=>gate('axis',x,0,hatches[0],'z',-1,hatches[0]-hatches[1],3.16)),
+  p=>p.plane==='axis'&&p.x>=span[0]&&p.x<=span[1]&&p.z<=hatches[0]&&
+   (p.z<=-16.5||links.some(x=>near(p.x,x,1.82))))
  return zones
 }
 export function exitFor(zone,p){
  if(!zone)return 'dc1'
+ if(zone.id==='G01'&&p.plane==='hades')return 'shelter'
  return zone.id==='AX'&&p.x>350?'dc2':zone.exit
 }
 export function activeGate(zone,p){
  if(!zone)return
+ if(['G01','HAD'].includes(zone.id))return zone.gates.reduce((a,b)=>Math.abs(a.x-p.x)<Math.abs(b.x-p.x)?a:b)
  return zone.gates[zone.id==='AX'&&p.x>350?1:0]
 }
 export function inThroat(g,p,margin=0){

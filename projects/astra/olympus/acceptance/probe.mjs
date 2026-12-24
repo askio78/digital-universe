@@ -13,7 +13,7 @@ performance.now=()=>now
 window.checkShip={
  read:()=>({
   xyz:[person.x+rail.shift,person.y,person.z],ready:inside,
-  riding:!!(backup.moving()||rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
+  riding:!!(xport.riding()||backup.moving()||rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
   eva:lock.outside(),auto:air.auto,pressure:air.pressure,stop:portOps.s.stop,
   active:guide.walking,selected:guide.target?.id,visited:[...guide.visited],
   clock:watch.seconds,scans:watch.warehouse.scans,patrols:watch.warehouse.reports,
@@ -27,8 +27,10 @@ window.checkShip={
   motor:engineState.phase,cargo:monitor.duty()?.progress,load:monitor.cargoLoad()}),
  berth:()=>portOps.central.snapshot(),
  damage:()=>pressure.snapshot(),
+ hades:()=>intake.snapshot(),
+ wells:()=>xport.cars,
  transit:()=>({at:position(),masked:pressure.s.masked,locks:pressure.state()?.gates,
-  backup:!!backup.s.trip?.ride,car:climb.cars.find(c=>c.trip?.ride)?.name}),
+  intake:xport.riding()?.id,backup:!!backup.s.trip?.ride,car:climb.cars.find(c=>c.trip?.ride)?.name}),
  points:()=>guide.current().places.map(({id,x,z,plane})=>({id,x,z,plane})),
  saving:()=>mission.live.saving(),
  targets:()=>guide.current().places.map(p=>p.id),

@@ -1,3 +1,4 @@
+import {apron} from './hadesSpec.js'
 import {TOP} from './lift.js'
 import {levels} from './hangars.js'
 import {TRAVEL} from './transfer.js'
@@ -16,7 +17,8 @@ export function jumpSite(map,id){
  const n=['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
  const {plane,x}=n
  let z=n.z,y=0,label='传送'
- if(plane==='bridge')y=TOP
+ if(plane==='hades')y=apron
+ else if(plane==='bridge')y=TOP
  else if(plane==='roof')y=roof
  else if(plane.startsWith('port-'))y=map.fit.sites[plane.slice(5)][1]
  else if(/^H[LR]/.test(plane))y=levels.find(h=>plane.endsWith(String(h)))
@@ -44,7 +46,7 @@ export function jumpHold(s){
  if(lock.exposed()||lock.moving()||Object.values(lock.chambers).some(c=>c.mode!=='ready'))return '请完成返舱并关闭气闸'
  if(s.mission?.active()||s.mission?.paused()||s.landing?.alive()||monitor.inFlight()||monitor.duty())return '航次或任务执行中 · 请先完成交接'
  if(boat.s.link||boat.s.open||boat.s.hatch||boat.present()&&Math.abs(person.z)>51.4)return '请回母舰并关闭登艇双门'
- if(lift.near()&&lift.inDoor()||s.climb.station()?.trip||s.backup.near()&&s.backup.moving())return '请离开门槛或等候梯厢停稳'
+ if(s.xport?.nearCar()?.trip||lift.near()&&lift.inDoor()||s.climb.station()?.trip||s.backup.near()&&s.backup.moving())return '请离开门槛或等候梯厢停稳'
  return ''
 }
 export function padBlock(s,id,hold=jumpHold(s)){

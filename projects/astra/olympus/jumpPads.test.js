@@ -22,7 +22,7 @@ for(const rise of [18,24,30])for(const home of commissioned){
   rail:transfer(person).s,backup:rescueLift(person),lock:airlock(person),skyLift:observation().s,grid:prometheus(),
   rings:[{rotation:{x:1}},{rotation:{x:1}}],systems:{slots:[true,true,false,false]},
   monitor:{inFlight:none,duty:none},hot:none,seated:none,prepare:none,face:none}
- assert.equal(graph.places.filter(n=>!padBlock(s,n.id)).length,100)
+ assert.equal(graph.places.filter(n=>!padBlock(s,n.id)).length,108)
  const before=JSON.stringify(person)
  assert.ok(jumpTo(s,'bridge',false).block&&jumpTo(s,'KB1',true).block&&jumpTo(s,'P01-out',true).block)
  assert.equal(JSON.stringify(person),before)

@@ -19,7 +19,7 @@ function walk(dc,g,p,d){
 let runs=0
 for(const rise of [18,24,30])for(const kind of ['leak','fire','isolate']){
  const map=passages(fittings(rise)),dc=pressure(map.fit)
- assert.equal(dc.zones.length,19)
+ assert.equal(dc.zones.length,21)
  for(const z of dc.zones)for(const [i,g] of z.gates.entries()){
   const at=q=>place(g,q),p=at(g.length+1)
   assert.ok(z.contains(p),z.id)
@@ -84,8 +84,8 @@ for(const rise of [18,24,30])for(const kind of ['leak','fire','isolate']){
   dc.advance(1,p);assert.ok(!dc.busy()&&t.phase==='normal')
   assert.ok(dc.refill());near(dc.balance(),0);runs++
  }
- assert.equal(dc.s.rescued,20)
- assert.equal(dc.s.cycles,20)
+ assert.equal(dc.s.rescued,25)
+ assert.equal(dc.s.cycles,25)
 }
 const a=pressure(fittings())
 a.s.mask=500;assert.ok(!a.isolate('R02','leak'))

@@ -1,3 +1,4 @@
+import {apron} from './hadesSpec.js'
 import {gap,deckId,cabinPlane} from './passages.js'
 import {edgeOpen,closedStop} from './pressureBoundary.js'
 import {roof} from './lookout.js'
@@ -45,7 +46,8 @@ export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
  else if(rail.offset===90){
   plane=rail.hub===431?'R02':'R01'
   x+=rail.shift
- }else if(p.y===TOP)plane='bridge'
+ }else if(p.y===apron)plane='hades'
+ else if(p.y===TOP)plane='bridge'
  else if(p.y===roof&&skyLift.height===roof)plane='roof'
  else if(levels.includes(p.y))plane=deckId(Math.sign(p.z),p.y)
  else if(boat.car.lower)plane='freight'
@@ -96,12 +98,14 @@ export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock,graph
 }
 export function changeName(leg){
  const {kind,to}=leg
+ if(kind==='hades')return to.id.slice(0,4)+(to.plane==='axis'?' 上行 G01':' 下行 HAD-01')
  if(kind==='port')return 'L03 · '+short[to.id.slice(3)]
  if(kind==='hangar')return to.plane==='axis'?'机库梯回主轴':'机库梯至'+(to.plane.endsWith(String(levels[0]))?'下层':'上层')
  return ({rescue:'L01-B 舰桥应急梯',lift:'L01 舰桥升降机',ring:'重力环接驳舱',roof:'L02 坞顶梯',car:'货运观察梯'})[kind]||''
 }
 export function movement(state){
  const {person,rail,skyLift,portOps,boat,climb}=state
+ if(state.xport?.riding())return state.xport.riding().id+' 升降中'
  if(state.backup?.s.trip?.ride)return 'L01-B 应急升降中'
  if(portOps.s.trip)return '母港接驳中'
  if(rail.moving)return rail.syncing?'同步辐条中':'环站接驳中'

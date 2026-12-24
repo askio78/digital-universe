@@ -63,6 +63,7 @@ id=>{
    if(c.a&&(c.pressure<100.69||c.smoke>=.005||c.pressure*c.oxygen<19.5))throw Error('unsafe release')
   }
   if(t.car)cars.add(t.car)
+  if(t.intake)cars.add(t.intake)
   if(t.backup)backup=true
   if(!p.active){
    if(!t.masked&&course.dataset.flag==='arrived'&&['enter','clean','exit'].every(k=>seen.has(k)))
@@ -111,7 +112,7 @@ id=>{
 STOPS = (
     "rescueLift bridge emergency bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
     + [f"room{i}" for i in range(1, 9)]
-    + "g245 M01 labWater g313 M02 shopWater O2 g387 dc2 ax350 dc1 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
+    + "g245 M01 labWater g313 HX-A had1 hadService had2 hadShift shelter hadGear HX-B M02 shopWater O2 g387 dc2 ax350 dc1 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
     + "pc-axis service check0 check1 hall port ship1 lower safety01 ship0 starboard ship2".split()
 )
 for side in ("HL", "HR"):
@@ -145,7 +146,7 @@ def accept(page, test):
     page.goto("https://olympus.invalid/" + ("#stations" if test == "pads" else "#aboard"))
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
-    assert len(places) == 104 and places == set(STOPS) | {"KB1", "KB2"}
+    assert len(places) == 112 and places == set(STOPS) | {"KB1", "KB2"}
     def berth():
         return page.evaluate("checkShip.berth()")
 
@@ -184,13 +185,39 @@ def accept(page, test):
         advance(20)
         q = energy()
         assert all(q["sets"]) and q["level"] == 2 and q["feeds"][7]["actual"]
-        assert q["feeds"][9]["block"]
+        assert next(f for f in q["feeds"] if f["id"] == "drive")["block"]
         advance(22)
         q = energy()
         assert q["bus"] == "双机并网" and q["level"] == 3
         assert abs(q["balanceMJ"]) < .00001
         tap("Escape")
         assert page.is_hidden("#pmDock") and read()["ready"]
+
+    if test == "x02":
+        for place in "HX-A had1 hadService had2 hadShift hadGear shelter HX-B M02 room1 had1".split():
+            walk(place)
+        tap("o")
+        page.select_option("#dcZone", "G01")
+        advance()
+        click("#dcStart")
+        click("#dcStart", 20)
+        assert page.evaluate("checkShip.damage().shelter.beacon")
+        assert page.is_disabled("#dcRepair")
+        click("#dcEscape")
+        advance(93)
+        assert read()["selected"] == "shelter" and not read()["active"], read()
+        tap("o")
+        assert page.evaluate("checkShip.damage().shelter.inside")
+        click("#dcRepair", 223)
+        assert page.is_enabled("#dcUnseal")
+        click("#dcUnseal")
+        click("#dcUnseal", 15)
+        assert not page.evaluate("checkShip.damage().active")
+        assert page.evaluate("checkShip.damage().rescued") == 1
+        tap("Escape")
+        walk("ax100")
+        print("PASS X02 two 9 m shafts, clean stations, G01 lower refuge, recovery and walk back")
+        return
 
     if test == "pressure":
         def fault_state():
@@ -228,7 +255,7 @@ def accept(page, test):
             ("BR","bridge"), ("P01","P01"), ("S01","S01"), ("R01","room8"),
             ("R02","rack2"), ("M01","labWater"), ("M02","O2"), ("O1","O1"),
             ("LC","B1"), ("C0","hall"), ("C1","safety01"), ("C2","ship1"),
-            ("C3","ship2"), ("PM","grid"), ("AX","ax350"),
+            ("C3","ship2"), ("PM","grid"), ("HAD","had1"), ("G01","g313"), ("AX","ax350"),
         ]
         assert {z["id"] for z in fault_state()["zones"]} == {z for z, _ in zones}
         for n, (zone, start) in enumerate(zones):
@@ -272,6 +299,8 @@ def accept(page, test):
                 assert result["cars"] == [zone[:2] + " 备用梯"], result
             if zone == "BR":
                 assert result["backup"]
+            if zone == "HAD":
+                assert result["cars"] == ["HX-B"], result
             q = fault_state()
             assert not q["masked"] and q["rescued"] == n + 1 and q["overdue"] == 0
             assert abs(q["balanceM3"]) < 1e-5 and q["oxygenSeconds"] > 600
@@ -309,8 +338,8 @@ def accept(page, test):
         walk("dc2")
         tap("e")
         cycle()
-        assert fault_state()["rescued"] == fault_state()["cycles"] == 20
-        print("PASS 19 crew zones, two-way AX, physical alternate paths, F2, HR2 on E, smoke, manual isolation and reset")
+        assert fault_state()["rescued"] == fault_state()["cycles"] == 22
+        print("PASS 21 crew zones, two-way AX, physical alternate paths, F2, HR2 on E, smoke, manual isolation and reset")
         return
 
     if test == "pads":
@@ -318,8 +347,8 @@ def accept(page, test):
         click("#allowJump")
         actual = page.evaluate(PADS)
         assert set(actual["off"]) == {"KB1", "KB2", "P01-out", "S01-out"}
-        assert len(actual["ok"]) == 100
-        for ident in "HR-08 bridge ship1 R02-arc O1 B1 freight EX-01 P01 rescueLift room8 P3".split():
+        assert len(actual["ok"]) == 108
+        for ident in "HR-08 bridge ship1 R02-arc O1 B1 freight EX-01 P01 rescueLift room8 P3 had1 shelter".split():
             page.evaluate(JUMP, ident)
             assert not read()["visited"]
             click("#allowJump")
@@ -343,7 +372,7 @@ def accept(page, test):
         page.reload()
         advance(4)
         assert not page.is_checked("#allowJump") and not page.evaluate("checkShip.damage().active")
-        print("PASS 100 inspection destinations, disabled locks and EVA, 12 physical returns, no incident bypass or session carry-over")
+        print("PASS 108 inspection destinations, disabled locks and EVA, 14 physical returns, no incident bypass or session carry-over")
         return
 
 
@@ -802,7 +831,9 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            tests = ["x02", "pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            if "--x02" in sys.argv:
+                tests = ["x02"]
             if "--energy" in sys.argv:
                 tests = ["energy"]
             if "--pressure" in sys.argv:

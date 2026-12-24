@@ -1,3 +1,5 @@
+import {lifts,legs,rail as transferLine,internal,auxiliary} from './hadesSpec.js'
+import {segments as tubes,railSize,crewVolumes} from '../reviews/hades-043/plan.js'
 import {muster,reserve,banks,gateBox,compartments} from './pressureSpec.js'
 import {equipment} from './powerDeck.js'
 import {passagePlot} from './passagePlot.js'
@@ -26,7 +28,8 @@ export const groups=[
  ['机库',0xff953e,'HL / HR 各八个标准位、一处通高工位，主梯与备用梯连接上下两层。原单泊位退役，独立货运区为 LC-01。'],
  ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 LC-01 回运封存浓液'],
  ['工程',0xffd65e,'M01 分析室、M02 维修间、K1、P3、PM-01 配电台与普罗米修斯双机。PM-X1 / X2 虚线框为扩建净空'],
- ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨、01 安全台与三个泊位']
+ ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨、01 安全台与三个泊位'],
+ ['哈迪斯',0xff986a,'右舷 X02 · 实色为 HAD-01、双桁架和密封侧取。中层处理、底层塔尔塔罗斯及下挂架预留']
 ]
 // Use the station datums and shoulder profile of the actual passenger loop.
 export function portBlocks(fit=fittings()){
@@ -135,6 +138,15 @@ export function layout(fit){
  for(const link of segments('B'))put(isBuilt(link)?'B1 回运线':'回运支线',5,trunkBox(link),!isBuilt(link),link.rotor?431:0)
  put('B1 巡检梯',1,[304.5,-6.25,14,3,8.6,9.6])
  put('B1 观察窗',5,[305.5,-9,9.29,5,2.6,2.65])
+ put('HAD-01 清洁侧',8,[316,-8.5,-48,39.4,6.7,12])
+ put('HAD-01 密封分流',8,[316,-8.5,-66,39.4,6.7,23.5])
+ put('避难与通信',1,[329.85,-9,-45.76,4,3.35,3.7])
+ for(const [i,x] of lifts.entries())for(const box of crewVolumes(x))put(i?'HX-B':'HX-A',1,box)
+ for(const [x,y] of legs)put('X02 支承桁架',8,[x,y,-27.65,2.35,3.2,28.7])
+ for(const box of tubes([...transferLine,...internal.slice(1)],railSize))put('X02 密封侧取',8,box)
+ for(const [i,x] of [304,316,328].entries())put('HAD-0'+(2+i)+' 预留',8,[x,-15.67,-60,11.4,6.45,34.4],true)
+ put('HAD-05 预留',8,[316,-23.1,-60,34.8,6.8,34.4],true)
+ put('X02 下挂预留',8,auxiliary,true)
  return list.concat(portBlocks(fit))
 }
 const $=id=>document.getElementById(id)
@@ -181,6 +193,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   ['HL 左舷机库',4,[316,35,58],false,140],['HR 右舷机库',4,[316,35,-58],true,140],
   ['TK-01',5,[315,-4,18],true,54],['货运甲板',5,[322,-4,33],false,58],
   ['后挂载舱',6,[364,0,0],false,78],['升降井',0,[100,14,4],false,80],
+  ['X02 哈迪斯',8,[316,-10,-60],true,112],
   ['B1 接收间',5,[312,-9,9.65],false,58],['后环交接锁',5,[427,-4.25,0],true,60,0,true],
   ['舰腹母港 C',7,[316,-47,0],false,223],
   ['LC-01 物流区',5,[316,0,28],false,92],['机库主梯',1,[324.5,24,4.4],true,98],
@@ -254,7 +267,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   keys.forEach((b,i)=>b.classList.toggle('selected',filter===i))
   for(const b of $('statusPlan').children)b.classList.toggle('on',state===b.dataset.state)
   $('shellPlan').textContent=shell?'隐藏舰壳':'显示舰壳'
-  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　绿色 L01-B　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'回运待接 M01 和 E02 · DC-X1 / X2 预留 · PM-X1 / X2 待装机，共用 3 MW 试载接口':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
+  $('planNote').textContent=crew?'人员通路　·　青色步行　橙色换乘　绿色 L01-B　金点观察位　红色受限　·　双环接驳按辐条示意':state==='future'?'HAD-02 至 05 及下挂待审 · 回运待接 M01 和 E02 · DC-X1 / X2 预留 · PM-X1 / X2 待装机，共用 3 MW 试载接口':(local<0?'全舰 · 680 米':views[local][0])+'　/　'+(filter<0?'实色已建　虚线待建　·　点击标注靠近':groups[filter][2])
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   wake()
  }

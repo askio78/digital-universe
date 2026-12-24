@@ -38,6 +38,9 @@ export const sections=[
  ['机库双梯',314,0,31,23,-1.7,'主梯 324.5 m · 备用梯 303.4 m · 上下两层各有同层连廊'],
  ['双舷转运',318,0,91,113,-5.61,'样品筒从两侧货梯汇入 LC-01 转接井 · 货物专用'],
  ['动力配电台',524,8,8.5,14,-1.7,'PM-01 · 普罗米修斯配电、热控与备用支路，机组在密封检修廊下方'],
+ ['X02 接收层',316,-60,41,37,-10.78,'HAD-01 · 查箱、复核、检修、交班、装备与避难，隔窗观察密封分流'],
+ ['X02 双井',310.81,-31,21,29,-10.78,'HX-A 与 HX-B 下降 9 米，双闸分区，两井共用 G01'],
+ ['HAD-01 侧取',309.6,-21,8,66,-12.74,'原座旁取箱，密封导轨从清洁侧下穿，设备专用'],
  ['舰桥应急席',88,4,10,9,28.3,'PM-E · 独立应急电源监控与黑启动，沿左舷指挥走道抵达']
 ]
 export function portSections(fit=fittings(),drop=()=>0){
@@ -132,7 +135,7 @@ export function atlas(camera,orbit,wake,prepare,exit,ops,berth=()=>mainBay){
   try{
    if(index===portIndex)camera.layers.enable(17)
    if(index>portIndex)camera.layers.set(17)
-   if(areas[index][0].startsWith('B1'))camera.layers.enable(13)
+   if(areas[index][0].startsWith('B1')||areas[index][0]==='HAD-01 侧取')camera.layers.enable(13)
    if(areas[index][0]==='处理翼'){
     camera.layers.enable(8)
     observe(()=>renderer.render(scene,camera))

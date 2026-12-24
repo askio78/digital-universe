@@ -13,6 +13,8 @@ export function faceStop(target){
   const side=plane.startsWith('HL')?1:-1
   return id.endsWith('shop')?[side*(Math.PI/2+.27),plane.endsWith('28.5')?.13:-.29]:[side*Math.PI/2,0]
  }
+ if(plane==='hades'||id==='HX-A'||id==='HX-B')return id==='hadService'?[Math.PI,.03]:
+  id==='shelter'||id==='hadShift'?[Math.PI/2,-.09]:[-Math.PI/2,-.075]
  if(id==='rescueLift')return [-Math.PI/2,.035]
  if(id==='dc1'||id==='dc2')return [id==='dc1'?-Math.PI/2:Math.PI/2,-.08]
  if(id.startsWith('rack'))return [Math.PI/2,-.09]
@@ -104,6 +106,7 @@ export function walkGuide(s){
    return {...req,action:'door',hint:'E 打开 L01 舱门'}
   if(boat.doorway()&&!boat.passage()&&(u<52&&Math.abs(to.z)>52||u>52&&Math.abs(to.z)<52))
    return {...req,action:'board',hint:'E 打开信使号双门'}
+  if(s.xport?.nearCar()?.trip)return {...req,wait:true,hint:'呼叫 '+s.xport.current().id+' · 等候平台到站'}
   if(backup?.near()&&backup.moving())return {...req,wait:true,hint:'呼叫 L01-B · 等候应急梯'}
   const chamber=chamberHint(pressure,p)
   if(chamber)req.hint=chamber
@@ -112,6 +115,7 @@ export function walkGuide(s){
   return req
  }
  function ride({kind,to}){
+  if(kind==='hades')s.xport?.ride()
   if(kind==='rescue')backup.ride()
   if(kind==='lift')lift.ride()
   if(kind==='port')portOps.ride(to.id.slice(3))

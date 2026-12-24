@@ -43,7 +43,7 @@ export function serviceReport(w){
 // has no renderer, visibility, room, UI panel or scene-graph dependencies.
 // Passenger movement remains in the normal collision controllers.
 export function shipWatch(devices){
- const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,pressure,backup,intake,position,grid=prometheus()}=devices
+ const {rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,mission,pressure,backup,intake,xport,position,grid=prometheus()}=devices
  const has=grid.powered
  const person=lift.s,warehouse=warehouseWatch(rail)
  let seconds=0
@@ -68,6 +68,7 @@ export function shipWatch(devices){
   intake?.advance(dt)
   if(!transit)return
   lock.cycle(dt)
+  if(xport?.moving())xport.tick(dt)
   if(backup?.moving())backup.tick(dt)
   if(climb.motion())climb.tick(dt)
   if(boat.car.moving)boat.car.step(dt)
@@ -79,6 +80,10 @@ export function shipWatch(devices){
   else if(rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
   rail.animating=advanceDoors(rail,dt)
   way.tick(person,dt)
+  if(pressure?.state('G01'))for(const [i,c] of pressure.state('G01').gates.entries()){
+   if(fault==='G01'){way.open[i*2]=c.a;way.open[i*2+1]=c.b}
+   else{c.a=way.open[i*2];c.b=way.open[i*2+1]}
+  }
   if(pressure)for(const [id,i] of [['M01',2],['M02',0]]){
    const c=pressure.state(id).gates[0]
    if(fault===id)way.doors[i]=c.a
