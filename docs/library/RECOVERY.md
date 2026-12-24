@@ -45,6 +45,13 @@ sha256sum "$zipfile"
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
 
+## V0.40.0 中央 01 复验
+
+- 基线 v0.39.0（fb04bde），运行源码 f8cd30c。保留 0.36、0.37、0.38、0.39 的旧标签、固定网页和既有工程包。按上文从正式工程包在空目录恢复。六阶段源码归档另存于 08，均带独立校验。
+- 复核 75 个测试文件，执行带 `--operations` 的[浏览器脚本](../../projects/astra/olympus/acceptance/walk.py)。检查 96＋2 处、三档弧高、中央 01 停机回稳与回接登舰。B1 必须在 01 暂停时继续，回接中只签收一箱 2 kg，重载库存一致。看[试验说明](../olympus/berth-01.md)。
+- 以 `#berth01` 复查三种视角和操作，以 `#walk/safety01` 从 L01 实走。两份 GLB 的版本为 0.40.0，均带 central01 冷态快照。默认 24 m 下弧，01 锁定、101 kPa、终点预测净距 18.02 m。整舰有 98 个通行点。核对[五页图解](../../assets/olympus/Olympus-V040-Guide.pdf)及[五页签工作簿](../olympus/Olympus-V040-Plan.xlsx)的链接、试载、净距与复测栏。
+- 沿用库存、K1 和弧高三种格式。01 试载、异常、联锁、动作和人员位置只在本次会话有效。个人库存由本人导出。切版前停妥设备并关闭其他写入页，勿并用新旧版本。
+
 ## 从 V0.39.0 开始的一体化验收
 
 - v0.39.0 的回退基线是 v0.38.0（98bf9cb）。保留 v0.36.0、v0.37.0 与 v0.38.0 的原标签、网页版和云盘包。旧页面本身不会升级，跨版本前先关闭其他写入页。

@@ -1,5 +1,7 @@
 # 奥林匹斯号 V0.37.0 · 舰腹母港 C 施工与验收
 
+> 本页保留 V0.37.0 施工记录。V0.38.0 起原 D01 物流设备称 LC-01。V0.40.0 已在中央 01 接通双闸、双锁、试载、冷移和几何预测，现役操作与复测见[中央 01 泊位](berth-01.md)。
+
 2026-12-22　｜　基于主线 4e8d0c9 与 [C 水平接驳评审](harbour-c-review.md)
 
 [港区](../../assets/olympus/index.html#portC) · [舰尾正视](../../assets/olympus/index.html#portFront) · [侧接](../../assets/olympus/index.html#portLink) · [短颈与 B1](../../assets/olympus/index.html#portNeck) · [登舰路线](../../assets/olympus/index.html#portRoute) · [L03 入口](../../assets/olympus/index.html#portWalk) · [检修层剖视](../../assets/olympus/index.html#portSection)
