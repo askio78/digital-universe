@@ -1,5 +1,7 @@
 # Digital Universe · 三维资产库
 
+**奥林匹斯号 · 档案 1.77**　[船员设定](docs/olympus/README.md#船员入驻与空间预留) · [V0.48.0 入驻计划与施工预留](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew) · [开发计划与船员预留表](docs/olympus/Olympus-Plan-1.77.xlsx)　现役体验维持 V0.42.0。
+
 [V0.42.0 · 舱压与隔离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#pressure) · [走向 HR-08](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#walk/HR-08) · [工作点传送](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#stations) · [全舰通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.42.0/#crewRoutes) · [六页现场手册](assets/olympus/Olympus-V042-Guide.pdf) · [分区撤离记录](docs/olympus/pressure.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [计划、路线与复测表](docs/olympus/Olympus-V042-Plan.xlsx)
 
 [V0.41.0 · 普罗米修斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#prometheus) · [步行去 PM-01](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/grid) · [乘梯去 PM-E](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#walk/emergency) · [三维通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#crewRoutes) · [六页图解](assets/olympus/Olympus-V041-Guide.pdf) · [失电与恢复](docs/olympus/prometheus.md) · [开发计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [功率试算与复验表](docs/olympus/Olympus-V041-Plan.xlsx)

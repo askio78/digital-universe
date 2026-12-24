@@ -45,6 +45,10 @@ sha256sum "$zipfile"
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
 
+## 档案 1.77 · 船员计划
+
+本次更新仅涉及工程档案和规划。恢复原始发布版用 v0.42.0（c89c7a1）和七页签原表。恢复含船员规划的版本用档案 1.77 对应的提交或 08 中同提交号的工程包。核对 00 的交接单、[船员设定](../olympus/README.md#船员入驻与空间预留)、[建造计划](../olympus/roadmap.html#crew)及[八页签工作簿](../olympus/Olympus-Plan-1.77.xlsx)。第八页签的预留复核初始为 0 / 8，A02 为拟建床位。03 的网页与模型沿用原 V0.42.0。无船员存档或 V0.48.0 发布包。
+
 ## V0.42.0 舱压、隔离与应急通道复验
 
 - 基线 v0.41.0（fd4fec9），运行源码 2edddef。保留 v0.36.0 至 v0.41.0 的标签、固定页和历史备份。工程包在 08，另有六阶段源码、独立校验记录。使用发布标签或 ZIP 交付版恢复，先核对 ZIP 注释提交号、大小和 SHA-256。
