@@ -1,5 +1,7 @@
 # 舰腹母港 C · 中央 01 泊位
 
+> V0.41.0 已接入[普罗米修斯](prometheus.md)。在[现役安全台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.41.0/#berth01)冷移时失去母港支路供电，01 会制动保位。恢复支路及外部安全条件后，在安全台排除故障，人工继续或中止离泊。B1 单独供电，受限时保留原箱。下文与原版链接保留初次验收条件。
+
 V0.40.0　·　2026-12-24　·　120 m 远征探索舰　·　冷态安全试验
 
 [旋转查看 01](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.40.0/#berth01) · [从 L01 步行到台前](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.40.0/#walk/safety01) · [五页图解](../../assets/olympus/Olympus-V040-Guide.pdf) · [试载表与通行清单](Olympus-V040-Plan.xlsx) · [母港原设计](port-c.md)

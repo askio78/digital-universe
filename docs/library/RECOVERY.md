@@ -40,10 +40,17 @@ sha256sum "$zipfile"
 ## 从空环境恢复
 
 - **体验**　打开对应版本的 HTML。GLB 是静态导出，不包含飞行、操作与库存逻辑。
-- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.39.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
+- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.41.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
 - **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。此包不含 Git 历史、依赖目录或全库校验表。
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
+
+## V0.41.0 普罗米修斯复验
+
+- 基线 v0.40.0（bbc4c47），运行源码 ca6b5f7。保留 v0.36.0 至 v0.40.0 的旧标签、固定页和备份。08 另存六阶段源码档与独立校验。先核对 ZIP 注释中的提交号、大小和 SHA-256，解压到空目录，重建后比对当前网页与固定页。
+- 运行 80 个测试文件和带 `--operations` 的[浏览器脚本](../../projects/astra/olympus/acceptance/walk.py)。按[现场手册](../../assets/olympus/Olympus-V041-Guide.pdf)核对 `#prometheus`、`#walk/grid`、`#walk/emergency` 与 `#crewRoutes`。核查 98 ＋ 2 处、双站通行、单泵接替、热保护、双舷失电返舱、黑启动、三档母港、01 人工恢复及 B1 唯一签收。
+- 核对[六页签工作簿](../olympus/Olympus-V041-Plan.xlsx)、双机值守、应急保供与 6 ＋ 3 MW 试载。静态整舰 GLB 有 100 个目的地、12 条支路、两块现场屏与两处预留。两份 GLB 均为 0.41.0，保留中央 01 回接和 24 m 档。详见[热控和应急说明](../olympus/prometheus.md)。
+- 三种个人存档格式不变。先撤销演练、停妥设备，导出个人库存与 K1 方案，记录弧高，再关闭其他写入页。燃料、温度、储能、动作和事件仅在本次会话有效。需要回退时恢复整份旧工程及相应的个人存档。
 
 ## V0.40.0 中央 01 复验
 
