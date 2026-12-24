@@ -8,7 +8,7 @@ import {riseOptions} from './harbour.js'
 
 for(const height of riseOptions)for(const bay of commissioned){
  const graph=passages(fittings(height),bay)
- assert.equal(graph.places.length,100)
+ assert.equal(graph.places.length,104)
  for(const [id,p] of Object.entries(servicePoints)){
   const {x,z,plane}=graph.nodes.get(id)
   assert.equal(powerStation({x,z,y:plane==='bridge'?30:0}),id)
@@ -62,4 +62,4 @@ for(const {from,to,planes} of g.segments){
  const instr=nextLeg(g,pathsTo(g,to.id),mid)
  assert.ok(gap(to,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
 }
-console.log('100 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
+console.log('104 destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')

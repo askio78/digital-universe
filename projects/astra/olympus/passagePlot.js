@@ -2,6 +2,7 @@ import * as T from 'three'
 import {ringPoint} from './returnRoutes.js'
 import {drop} from './cargoDeck.js'
 import {levels} from './hangars.js'
+import {edgeOpen} from './pressureBoundary.js'
 import {TOP} from './lift.js'
 import {roof} from './lookout.js'
 import {restriction} from './pathfinder.js'
@@ -68,7 +69,7 @@ export function passagePlot(root,rotors,read){
   if(!enabled)return
   const {map,state}=read()
   const blocked=map.places.filter(n=>restriction(n.id,state)).map(n=>n.id)
-  const token=[map.fit.rise,map.home.id,...blocked].join('/')
+  const token=[state.pressure?.s.revision,map.fit.rise,map.home.id,...blocked].join('/')
   if(token===key)return
   key=token;clear()
   const bins=new Map()
@@ -79,7 +80,8 @@ export function passagePlot(root,rotors,read){
   }
   const limited=n=>blocked.includes(n.id)||n.id.startsWith('pc-ship')&&blocked.includes(n.id.slice(3))
   for(const {a,b,hub,kind,points} of passageLines(map)){
-   const color=limited(a)||limited(b)?0xff806d:kind==='walk'?0x65edff:0xffb25b
+   const cut=!edgeOpen(state.pressure,a,b,kind)||!edgeOpen(state.pressure,b,a,kind)
+   const color=cut||limited(a)||limited(b)?0xff806d:kind==='rescue'?0x7effbb:kind==='walk'?0x65edff:0xffb25b
    for(let j=1;j<points.length;j++){
     add(hub,color,false,points[j-1])
     add(hub,color,false,points[j])

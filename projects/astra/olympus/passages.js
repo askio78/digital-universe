@@ -1,4 +1,5 @@
 import {servicePoints} from './powerSpec.js'
+import {backupX,backupZ,muster} from './pressureSpec.js'
 import {X,Z,TOP} from './lift.js'
 import {PORT} from './eva.js'
 import {rooms} from './habitat.js'
@@ -40,13 +41,22 @@ export function passages(fit=fittings(),home=mainBay){
  }
  function line(...ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i])}
  const axis=x=>'ax'+x
- const hall=[X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
+ const hall=[334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
  line(...hall.map(x=>add(axis(x),x,0)))
  place(0,axis(X),'主轴 · L01','舰桥升降机前，向舰尾通往各站')
  place(0,axis(316),'中段 · 316 m','左舷 LC-01，右舷邻近 G01 和 L03')
+ place(0,axis(350),'AX · 中段隔离区','在 341–359 m 之间，可由两端经双闸撤离')
+ for(const {id,x,z,name} of muster){
+  link(axis(x),add(id,x,z))
+  place(0,id,name,'E 打开损管台 · 核对氧气与应急撤离')
+ }
  link(axis(X),add('l01',X,Z))
  link('l01',add('bridgeCar',X,Z,'bridge'),'lift',TOP)
  line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,2.65,'bridge'),add('emergency',servicePoints.emergency.x,servicePoints.emergency.z,'bridge'),add('bow',81,2.65,'bridge'))
+ link(axis(X),add('rescueLift',backupX,backupZ))
+ link('rescueLift',add('upperB',backupX,backupZ,'bridge'),'rescue',TOP+10)
+ link('upperB','upper')
+ place(0,'rescueLift','L01-B · 舰桥应急梯','右舷独立导轨 · 自动呼梯后按 R 升降')
  place(0,'bridge','舰桥 · 舰长席','F 入座或离席，G 控制双环')
  place(0,'emergency','PM-E · 舰桥应急席','E 监控应急供电、执行黑启动')
  place(0,'bow','舰首观察窗','穿过仪表与中央投影之间的走道','观察')

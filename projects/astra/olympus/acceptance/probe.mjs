@@ -13,7 +13,7 @@ performance.now=()=>now
 window.checkShip={
  read:()=>({
   xyz:[person.x+rail.shift,person.y,person.z],ready:inside,
-  riding:!!(rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
+  riding:!!(backup.moving()||rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
   eva:lock.outside(),auto:air.auto,pressure:air.pressure,stop:portOps.s.stop,
   active:guide.walking,selected:guide.target?.id,visited:[...guide.visited],
   clock:watch.seconds,scans:watch.warehouse.scans,patrols:watch.warehouse.reports,
@@ -26,6 +26,7 @@ window.checkShip={
  energy:()=>({...grid.snapshot(),starts:grid.s.starts,trips:grid.s.trips,level:grid.s.level,
   motor:engineState.phase,cargo:monitor.duty()?.progress,load:monitor.cargoLoad()}),
  berth:()=>portOps.central.snapshot(),
+ damage:()=>pressure.snapshot(),
  saving:()=>mission.live.saving(),
  targets:()=>guide.current().places.map(p=>p.id),
  tick(ms=100){now+=ms;animate(now)}

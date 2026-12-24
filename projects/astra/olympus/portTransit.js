@@ -76,7 +76,7 @@ export function portTransit(person,rise,changed=()=>{}){
  const active=()=>!!s.trip||sim.queue.length>0
  const visiting=()=>s.stop.startsWith('ship')?+s.stop.at(-1):-1
  const berthed=i=>!sim.queue.includes(i)&&(i===0?central.docked():sim.pos[i]===0)
- const available=()=>!active()&&!inside()&&sim.pos.every(v=>!v)&&central.docked()&&!guard()
+ const available=()=>!active()&&!inside()&&sim.pos.every(v=>!v)&&central.docked()&&!guard()&&!s.pressureBlock?.()
  function refit(value){
   if(!riseOptions.includes(value)||!available())return false
   if(value===s.fit.rise)return true
@@ -92,7 +92,7 @@ export function portTransit(person,rise,changed=()=>{}){
  function blocking(i){
   if(sim.queue.length)return '正在执行泊位操作'
   if(i===0&&aboard()==='lower')return '请先走出接驳舱，到 01 安全台'
-  return guard()||occupied(i)||(i===0?central.reason():'')
+  return guard()||s.pressureBlock?.(i)||occupied(i)||(i===0?central.reason():'')
  }
  function startHead(){
   if(sim.queue[0]!==0)return
@@ -150,7 +150,7 @@ export function portTransit(person,rise,changed=()=>{}){
  function choices(){
   const stop=aboard()
   if(!stop)return []
-  return next[stop].map(dest=>({dest,label:short[dest],blocked:dest.startsWith('ship')&&!berthed(+dest.at(-1))}))
+  return next[stop].map(dest=>({dest,label:short[dest],blocked:dest.startsWith('ship')&&(!berthed(+dest.at(-1))||!!s.pressureBlock?.(+dest.at(-1)))}))
  }
  function ride(end){
   const start=aboard()

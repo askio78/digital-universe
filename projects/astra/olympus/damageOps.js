@@ -1,0 +1,51 @@
+import {hangarZone,stationAt} from './pressureSpec.js'
+import {movement} from './pathfinder.js'
+
+// Procedures at either damage-control post and on the remote console use
+// identical checks. A committed passenger or cargo transit may finish.
+export function damageOps(s,guide,enter){
+ const {pressure:dc,position,boat,portOps,lock,monitor,grid}=s
+ function block(id){
+  const p=position(),z=dc.zone(id)
+  const reason=dc.blocked(id,p)
+  if(reason)return reason
+  if(!grid.powered('crew')||!grid.powered('life'))return '保安或交通支路不可用'
+  if(movement(s))return movement(s)+' · 等候到站再封区'
+  if(z.air&&(lock.outside()||lock.chambers[z.air].mode!=='ready'||z.contains(p)&&Math.abs(p.z)>25))
+   return '气闸正在使用 · 请先返舱并关闭内外门'
+  if(z.side){
+   const fleet=boat.desk.s
+   const conflict=b=>b&&hangarZone(b.d,b.y)===id
+   if(conflict(fleet.home)&&(boat.pilot()||boat.s.link||boat.s.hatch||boat.s.open||z.contains(p)&&Math.abs(p.z)>45.46))
+    return '请离开登艇桥并关闭信使号双门'
+   if((!fleet.parked||monitor.inFlight())&&[fleet.target,fleet.home].some(conflict))
+    return '该层参与航次 · 请先完成回收'
+  }
+  if(z.stop&&portOps.sim.queue.includes(+id[1]-1))return '该泊位正在调度 · 请等候锁定'
+  return ''
+ }
+ function start(id,kind,combine){
+  if(block(id))return false
+  if(!dc.isolate(id,kind,position()))return false
+  const lift=dc.zone().side||(id==='BR'?'L01':'')
+  if(combine&&lift)dc.fail(lift)
+  guide.stop()
+  s.prepare()
+  return true
+ }
+ function retreat(){
+  if(s.seated())return '请先按 F 离开舰长席'
+  if(boat.pilot())return '请先完成停泊并离席'
+  if(!grid.powered('crew'))return '交通支路失电 · 请先恢复保安电源'
+  const p=position()
+  if(!dc.s.id&&stationAt(p))return '已在集结站'
+  const target=dc.s.id?dc.exit(p):(p.x>350?'dc2':'dc1')
+  enter()
+  guide.select(target)
+  const state=guide.view()
+  if(state?.block)return state.hint
+  if(!state?.arrived)guide.toggle()
+  return ''
+ }
+ return {block,start,retreat}
+}

@@ -1,6 +1,7 @@
 import {passages,gap} from './passages.js'
 import {floorPosition,pathsTo,itinerary,nextLeg,changeName,direction,restriction,movement} from './pathfinder.js'
 import {PORT} from './eva.js'
+import {chamberHint} from './pressureBoundary.js'
 import {levels} from './hangars.js'
 
 // A guide can request the same rides, open ordinary doors, or suggest a
@@ -12,6 +13,8 @@ export function faceStop(target){
   const side=plane.startsWith('HL')?1:-1
   return id.endsWith('shop')?[side*(Math.PI/2+.27),plane.endsWith('28.5')?.13:-.29]:[side*Math.PI/2,0]
  }
+ if(id==='rescueLift')return [Math.PI/2,-.09]
+ if(id==='dc1'||id==='dc2')return [id==='dc1'?-Math.PI/2:Math.PI/2,-.08]
  if(id.startsWith('rack'))return [Math.PI/2,-.09]
  if(['cold','freight','cargoRail'].includes(id))return [Math.PI,-.14]
  return ({safety01:[0,0],B1:[.09,-.14],C01:[-.24,-.32],Q01:[.05,-.2],window:[2.32,-.09],
@@ -21,13 +24,18 @@ export function faceStop(target){
   bridge:[Math.PI,-.14],bow:[Math.PI,.01],H01:[Math.PI/2,-.18]})[id]
 }
 export function walkGuide(s){
- const {person,portOps,boat,lock,lift,lookout,tram,climb}=s
+ const {person,portOps,boat,lock,lift,lookout,tram,climb,pressure,backup}=s
+ let revision=-1
  let assisted=false,map,path,walking=false,last,stall=0,note='',previous='ax100',lastVisit='ax100'
  const visited=new Set()
  function current(){
   if(map?.home!==boat.desk.s.home||map?.fit!==portOps.s.fit){
-   map=passages(portOps.s.fit,boat.desk.s.home)
-   if(path)path=pathsTo(map,path.end.id)
+   s.graph=map=passages(portOps.s.fit,boat.desk.s.home)
+   revision=-1
+  }
+  if(revision!==(pressure?.s.revision??0)){
+   revision=pressure?.s.revision??0
+   if(path)path=pathsTo(map,path.end.id,pressure)
   }
   return map
  }
@@ -42,7 +50,7 @@ export function walkGuide(s){
   const target=graph.nodes.get(id)
   if(!target?.name)return
   if(id!==lastVisit)previous=lastVisit
-  path=pathsTo(graph,id)
+  path=pathsTo(graph,id,pressure)
  }
  function toggle(){
   if(!path)return
@@ -85,21 +93,26 @@ export function walkGuide(s){
   const u=Math.abs(p.z)
   if(Math.abs(p.x-PORT)<1.2&&u>22.9){
    const outward=to.z*Math.sign(p.z)>u,mode=lock.s.mode
-   if(outward&&u>=23&&u<25.5&&mode==='ready')return {...req,action:'admit',hint:'E 开启内门'}
+   if(outward&&Math.abs(to.z)>26&&u>=23&&u<25.5&&mode==='ready')return {...req,action:'admit',hint:'E 开启内门'}
    if(u>27.1&&u<33.8&&(outward&&mode==='entry'||!outward&&mode==='vacuum')){
     return {...req,confirm:true,hint:outward?'请按 E 确认泄压出舱':'请按 E 关闭外门并复压'}
    }
    if(!['ready','vacuum','entry'].includes(mode))return {...req,wait:true,hint:'气闸联锁中 · 等待开门'}
   }
-  if(lift.near()&&Math.max(p.z,to.z)>3&&Math.min(p.z,to.z)<1.3&&person.open<1)
+  if(lift.calling?.()&&lift.near())return {...req,wait:true,hint:'已呼叫 L01 · 等候到站'}
+  if(lift.near()&&Math.max(p.z,to.z)>3&&Math.min(p.z,to.z)<1.3&&(lift.away?.()||person.open<1))
    return {...req,action:'door',hint:'E 打开 L01 舱门'}
   if(boat.doorway()&&!boat.passage()&&(u<52&&Math.abs(to.z)>52||u>52&&Math.abs(to.z)<52))
    return {...req,action:'board',hint:'E 打开信使号双门'}
+  if(backup?.near()&&backup.moving())return {...req,wait:true,hint:'呼叫 L01-B · 等候应急梯'}
+  const chamber=chamberHint(pressure,p)
+  if(chamber)req.hint=chamber
   if(climb.station()?.trip)return {...req,wait:true,hint:'已呼叫机库梯 · 等候到站'}
   if(note)req.hint=note
   return req
  }
  function ride({kind,to}){
+  if(kind==='rescue')backup.ride()
   if(kind==='lift')lift.ride()
   if(kind==='port')portOps.ride(to.id.slice(3))
   if(kind==='hangar')climb.ride(to.plane==='axis'?0:levels.find(y=>to.plane.endsWith(String(y))))
@@ -122,14 +135,14 @@ export function walkGuide(s){
   }
   if(step.confirm||step.wait){last=null;stall=0;return}
   if(step.action){
-   if(step.action==='door'&&!person.want)lift.door()
+   if(step.action==='door'&&(lift.away?.()||!person.want))lift.door()
    if(step.action==='admit')lock.action()
    if(step.action==='board'&&!boat.s.open&&boat.doorway())boat.action()
    return
   }
   if(step.leg.kind!=='walk'){ride(step.leg);return}
   const {p,leg,angle}=step
-  if(last&&last.plane===p.plane&&gap(p,last)<1e-5)stall+=dt
+  if(!chamberHint(pressure,p)&&last&&last.plane===p.plane&&gap(p,last)<1e-5)stall+=dt
   else stall=0
   if(stall>2.5){stop('通道受阻 · 请退回标线后继续');return}
   last=p

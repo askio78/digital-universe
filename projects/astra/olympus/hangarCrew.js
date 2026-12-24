@@ -4,7 +4,7 @@ export const doorSpace=(a,z)=>a?.i?(Math.abs(z)-.34)/.85:Math.abs(z)
 export const decks=[0,...levels]
 export const deckName=y=>y===0?'主轴':y===levels[0]?'下层':'上层'
 export const activeSides=Array.from(new Set(commissioned.map(b=>b.d)))
-export function crewAccess(p,boat){
+export function crewAccess(p,boat,dc){
  const cars=activeSides.flatMap(d=>hoists.map((x,i)=>({x,d,i,name:prefix(d)+(i?' 备用梯':' 主梯'),y:0,dest:0,gate:1,trip:null})))
  const shaft=(x=p.x,d=Math.sign(p.z))=>cars.find(a=>Math.abs(x-a.x)<1.86&&d===a.d)
  const inside=()=>here(p)||!!station()&&Math.abs(p.z)>1.2
@@ -14,8 +14,13 @@ export function crewAccess(p,boat){
   return a&&doorSpace(a,p.z)>=3.36&&doorSpace(a,p.z)<=5.53&&Math.abs(p.x-a.x)<=1.16&&a.y===p.y&&!a.trip?a:null
  }
  const motion=()=>cars.some(c=>c.trip)
+ const failed=a=>!!a&&!a.i&&!!dc?.failed(prefix(a.d))
+ const sealed=(a,y)=>!!a&&!a.i&&!!dc?.s.id&&dc.zone().d===a.d&&dc.zone().y===y
  function travel(a,y,ride){
   if(!a||!decks.includes(y)||a.trip||a.y===y)return false
+  // A failed machine completes its committed run on the safety feeder.
+  // Only an occupied car cut off by the main seal can lower to the axis.
+  if(sealed(a,y)||failed(a)&&!(ride&&sealed(a,p.y)&&y===0))return false
   a.trip={from:a.y,time:0,duration:Math.abs(a.y-y)/5.5+1.4,ride};a.dest=y
   return true
  }
@@ -58,6 +63,10 @@ export function crewAccess(p,boat){
    }
    if(!a)return false
    const delta=Math.abs(x-a.x),v=doorSpace(a,z)
+   if(failed(a)&&!sealed(a,p.y)){
+    if(!p.y&&Math.abs(p.z)<=2.25&&u>2.25)return false
+    if(p.y&&Math.abs(p.z)>=6.6&&u<6.6)return false
+   }
    if(!p.y&&v<2.41)return delta<=1.04
    if(p.y&&v>6.5)return delta<=1.04
    if(a.trip||a.y!==p.y)return false
@@ -83,7 +92,8 @@ export function crewAccess(p,boat){
   const info=lift?a.trip?(a.trip.ride?'正在前往':'呼梯中 · 请等候')+' '+deckName(a.dest):board()?'R '+(p.y?'返回主轴':'前往下层')+' · 可选择其他楼层':u<2.41?'沿标线进入'+label(d)+'机库电梯':p.y?'向舷外走至候船厅，回程可乘任一梯':'向主轴方向走出':u<41.5?'沿标线往舷外 · 由另一部梯也可返回主轴':
     !boat.desk.s.parked?'飞行中 · 等待复压，沿青线返回主梯':b.d!==d?'信使号在'+label(b.d)+' · 乘梯回主轴过舷':b.y!==p.y?'信使号在'+deckName(b.y)+' · 主梯 324.5 m，备用梯 303.4 m':
     Math.abs(p.x-b.x)<1.38?'沿橙线向舷外登艇 · 到双门前按 E':b.id+' 朝'+forward+' '+Math.abs(b.x-p.x).toFixed(1)+' m · 主梯 324.5 m'
+  if(failed(a))return {status:status+' · 故障',info:sealed(a,p.y)?'已隔离 · 留在梯内按 R 安全下放至主轴':'请离开梯厢，经 303.4 m 备用梯通行'}
   return {status,info}
  }
- return {cars,inside,station,board,motion,ride,step,tick,handles,description}
+ return {cars,inside,station,board,motion,ride,failed,sealed,step,tick,handles,description}
 }

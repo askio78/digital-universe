@@ -1,4 +1,5 @@
 import {gap,deckId,cabinPlane} from './passages.js'
+import {edgeOpen,closedStop} from './pressureBoundary.js'
 import {roof} from './lookout.js'
 import {TOP} from './lift.js'
 import {levels} from './hangars.js'
@@ -7,7 +8,7 @@ import {short} from './portTransit.js'
 // Dijkstra runs once per destination and physical configuration. A moving
 // crew member joins the nearest *walkable segment*, never a node on another
 // floor. The returned instructions have no access to position setters.
-export function pathsTo(graph,id){
+export function pathsTo(graph,id,pressure){
  const end=graph.nodes.get(id)
  if(!end)return
  const costs=new Map([[end,0]]),via=new Map(),open=new Set([end])
@@ -16,6 +17,7 @@ export function pathsTo(graph,id){
   for(const n of open)if(!node||costs.get(n)<costs.get(node))node=n
   open.delete(node)
   for(const {to,kind,cost} of node.edges){
+   if(!edgeOpen(pressure,to,node,kind))continue
    const d=cost+costs.get(node)
    if(d>=(costs.get(to)??Infinity))continue
    costs.set(to,d)
@@ -23,7 +25,7 @@ export function pathsTo(graph,id){
    open.add(to)
   }
  }
- return {end,costs,via}
+ return {end,costs,via,pressure}
 }
 export function itinerary(path,node){
  const steps=[]
@@ -64,6 +66,7 @@ export function nextLeg(graph,path,p){
   const d=gap(foot,p)
   if(d>near+.001)continue
   for(const node of [a,b]){
+   if(!path.costs.has(node)||!edgeOpen(path.pressure,p,node))continue
    const cost=d+gap(node,foot)+path.costs.get(node)
    if(d<near-.001||cost<left){
     near=d;left=cost;anchor=node;turn=foot
@@ -76,10 +79,13 @@ export function nextLeg(graph,path,p){
  return {anchor,leg,left,near}
 }
 
-export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock}){
+export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock,graph,pressure}){
+ const closed=closedStop(pressure,graph?.nodes.get(id))
+ if(closed)return closed
  const k=['KA1','KA2','KB1','KB2'].indexOf(id)
  if(k>=0&&!systems.slots[k])return '锁座空置 · 舱门封闭'
  if(id==='P3'&&hot())return '须先在动力间停机并冷却'
+ if(id==='ship0'&&pressure?.s.id==='C1')return '01 安全厅隔离 · 暂停登舰'
  if(id==='ship0'&&portOps.central&&!portOps.berthed(0))return '01 '+portOps.status(0)+' · 请等待双锁和气密复检'
  if(/^ship[012]$/.test(id)&&!portOps.berthed(Number(id.at(-1))))return '离泊或调度中 · 请等待回接'
  if(['EX-01','gangway','equipment'].includes(id)&&(!boat.desk.s.parked||!boat.s.locked||monitor.inFlight()))return '信使号作业中 · 请等待停稳复压'
@@ -92,10 +98,11 @@ export function changeName(leg){
  const {kind,to}=leg
  if(kind==='port')return 'L03 · '+short[to.id.slice(3)]
  if(kind==='hangar')return to.plane==='axis'?'机库梯回主轴':'机库梯至'+(to.plane.endsWith(String(levels[0]))?'下层':'上层')
- return ({lift:'L01 舰桥升降机',ring:'重力环接驳舱',roof:'L02 坞顶梯',car:'货运观察梯'})[kind]||''
+ return ({rescue:'L01-B 舰桥应急梯',lift:'L01 舰桥升降机',ring:'重力环接驳舱',roof:'L02 坞顶梯',car:'货运观察梯'})[kind]||''
 }
 export function movement(state){
  const {person,rail,skyLift,portOps,boat,climb}=state
+ if(state.backup?.s.trip?.ride)return 'L01-B 应急升降中'
  if(portOps.s.trip)return '母港接驳中'
  if(rail.moving)return rail.syncing?'同步辐条中':'环站接驳中'
  if(skyLift.moving)return 'L02 升降中'

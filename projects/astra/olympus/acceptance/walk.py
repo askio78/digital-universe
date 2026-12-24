@@ -51,9 +51,9 @@ id => {
 }
 """
 STOPS = (
-    "bridge emergency bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
+    "rescueLift bridge emergency bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
     + [f"room{i}" for i in range(1, 9)]
-    + "g245 M01 labWater g313 M02 shopWater O2 g387 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
+    + "g245 M01 labWater g313 M02 shopWater O2 g387 dc2 ax350 dc1 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
     + "pc-axis service check0 check1 hall port ship1 lower safety01 ship0 starboard ship2".split()
 )
 for side in ("HL", "HR"):
@@ -86,7 +86,7 @@ def accept(page, test):
     page.goto("https://olympus.invalid/#aboard")
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
-    assert len(places) == 100 and places == set(STOPS) | {"KB1", "KB2"}
+    assert len(places) == 104 and places == set(STOPS) | {"KB1", "KB2"}
     def berth():
         return page.evaluate("checkShip.berth()")
 
@@ -545,7 +545,7 @@ def accept(page, test):
     assert result["repair"] == 3 and result["patrols"][0] == {"id": 4, "done": True}
     assert result["scans"] > 10 and result["pressure"] == 101
     assert result["locker"] == 1 and result["xyz"][1] == 0
-    print("PASS 98 default destinations, S04, M02, EVA and return to L01")
+    print("PASS 102 default destinations, S04, M02, EVA and return to L01")
 
     click("#exit")
     click("#outfit")

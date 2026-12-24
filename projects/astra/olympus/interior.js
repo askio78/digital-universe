@@ -91,7 +91,7 @@ export function corridor(){
     if(x===198)box(grey,197.5,0,2.19,3,3.56,.13)
     else box(grey,203.5,0,2.19,1,3.56,.13)
     box(white,x,1.72,1.04,3.92,.15,.92)
-    box(light,x,1.62,.66,3.31,.07,.18)
+    box(light,x,1.62,.66*s,3.31,.07,.18)
     continue
    }
    if(x===158||x===162){
@@ -100,10 +100,10 @@ export function corridor(){
     box(white,x,1.72,1.04*s,3.92,.15,.92)
     continue
    }
-   if(s===1&&Math.abs(x-X)<3){
-    box(grey,x+Math.sign(x-X),0,2.22,1.98,3.5,.13)
+   if(Math.abs(x-X)<3){
+    box(grey,x+Math.sign(x-X),0,2.22*s,1.98,3.5,.13)
     box(white,x,1.72,1.04*s,3.92,.15,.92)
-    box(light,x,1.62,.66,3.31,.07,.18)
+    box(light,x,1.62,.66*s,3.31,.07,.18)
     continue
    }
    box(grey,x,0,1.9*s,3.94,2.56,.2)
@@ -125,8 +125,8 @@ export function corridor(){
   for(const s of [-1,1]){
    if((i===6&&s===1)||i===2||i===3||(i===5&&s===1))continue
    if((i===1||i===4)&&s===1)continue
-   if(!i&&s===1){
-    box(edge,x+3.4,0,1.85,.38,3.3,.5)
+   if(!i){
+    box(edge,x+3.4,0,1.85*s,.38,3.3,.5)
     continue
    }
    if(i===6)continue

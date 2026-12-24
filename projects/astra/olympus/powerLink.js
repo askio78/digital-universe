@@ -9,7 +9,7 @@ export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way
   rings:drive.filter(Boolean).length,lock:lock.moving()||lock.exposed(),
   doors:p.open!==p.want||cover.cover!==Number(cover.closed)||rail.open>0||rail.animating||
    way.doors.some(v=>v>0&&v<1)||way.bulk.some(v=>v>0&&v<1)||way.open.some(v=>v>0&&v<1),
-  lift:!!backup?.moving()||p.y!==p.target||cover.moving||boat.car.moving||climb.motion()||rail.moving||!!portOps.s.trip,
+  lift:!!lift.calling?.()||!!backup?.moving()||p.y!==p.target||cover.moving||boat.car.moving||climb.motion()||rail.moving||!!portOps.s.trip,
   recovery:!d.parked||flight.power!=='断电'||monitor?.inFlight()||mission?.active(),
   port:active!=null&&(!central||!portOps.central.s.held),central,
   cargo,line:water.line||0,delivery:water.delivery||0,

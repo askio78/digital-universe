@@ -48,6 +48,8 @@ export function traffic(home=mainBay,online=commissioned){
  const shop=d=>workshops.find(q=>q.d===d)
  function reason(b){
   if(!online.includes(b))return '未验收'
+  const damage=s.pressureBlock?.(b)
+  if(damage)return damage
   if(s.closed.has(b.id))return '隔离'
   if(s.failures.has(b.id))return s.failures.get(b.id)
   if(!b.col&&shop(b.d).task>=0)return '邻位作业'

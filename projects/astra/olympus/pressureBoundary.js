@@ -55,7 +55,8 @@ export function chamberHint(dc,p){
 export function edgeOpen(dc,from,to,kind='walk'){
  if(!dc?.busy())return true
  if(kind==='lift'&&dc.failed('L01'))return false
- if(kind==='hangar'&&from.x===hoists[0]&&dc.failed(prefix(Math.sign(from.z))))return false
+ if(kind==='hangar'&&from.x===hoists[0]&&dc.failed(prefix(Math.sign(from.z))))
+  return to.plane==='axis'&&from.plane===dc.zone()?.primary?.plane
  const z=dc.zone()
  if(!z)return true
  if(z.primary&&from.plane===z.primary.plane&&to.plane===from.plane&&

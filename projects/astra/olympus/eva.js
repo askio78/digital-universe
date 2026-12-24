@@ -32,7 +32,7 @@ export function clearance(x,harbour=0){
  if(Math.abs(x-316)<=64)return Math.max(70,harbour)
  return 70
 }
-export function airlock(p,portRadius=()=>0,blocked=()=>false){
+export function airlock(p,portRadius=()=>0,blocked=()=>false,isolated=()=>false){
  const chambers={1:chamber(),'-1':chamber()}
  const s={height:0,auto:false,flight:false,side:1,target:1,leg:'',blocked:false,site:0,tour:false}
  for(const key of ['inner','outer','pressure','mode'])Object.defineProperty(s,key,{get:()=>chambers[s.side][key]})
@@ -47,7 +47,7 @@ export function airlock(p,portRadius=()=>0,blocked=()=>false){
  function action(){
   if(!near()||s.auto||s.flight)return
   const c=chambers[s.side],z=p.z*s.side
-  if(z>=INNER-3&&z<INNER-.5&&c.mode==='ready')c.mode='admit'
+  if(!isolated(s.side)&&z>=INNER-3&&z<INNER-.5&&c.mode==='ready')c.mode='admit'
   else if(z>INNER+.5&&z<OUTER-.5){
    if(c.mode==='entry'&&!blocked())c.mode='sealIn'
    else if(c.mode==='vacuum')c.mode='sealOut'
@@ -59,7 +59,7 @@ export function airlock(p,portRadius=()=>0,blocked=()=>false){
    cycleDoor(c,dt)
    const here=!s.flight&&Math.abs(p.x-PORT)<3&&p.z*d>INNER-4
    if(c.mode==='entry'&&!here)c.mode='shut'
-   if(s.flight&&s.target===d&&c.mode==='ready')c.mode='pump'
+   if(s.flight&&s.target===d&&!isolated(d)&&c.mode==='ready')c.mode='pump'
    if(c.mode==='vacuum'&&!here&&(!s.flight||s.target!==d))c.mode='park'
   }
  }
@@ -86,7 +86,7 @@ export function airlock(p,portRadius=()=>0,blocked=()=>false){
   stop();s.flight=false;s.side=s.target;s.height=0
  }
  function select(){
-  if(!s.flight||s.auto)return
+  if(!s.flight||s.auto||isolated(-s.target))return
   s.target*=-1
  }
  function guide(dt){

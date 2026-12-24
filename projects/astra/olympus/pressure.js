@@ -48,7 +48,7 @@ export function pressure(fit){
   if(!s.powered)return '须先恢复保安电源'
   if(s.mask<600)return '个人氧不足 10 分钟 · 请先换瓶'
   if(s.gas<z.volume+60)return '储气不足 · 请先更换气瓶组'
-  if(p&&(inBuffer(z,p,R+.13)||z.primary&&inThroat(z.primary,p,.52)))return '门槛有人 · 请离开双门缓冲区'
+  if(p&&(inBuffer(z,p,R+.13)||z.primary&&inThroat(z.primary,p,.84)))return '门槛有人 · 请离开双门缓冲区'
   return ''
  }
  function isolate(id,kind,p){

@@ -56,11 +56,18 @@ export function bridge(scene){
   }
  }
  // Window framing, deck panels, overhead ribs and the upper landing.
- block(ink,90.5,-1.81,0,23,.2,18)
+ // L01-B independent shaft, x 98–102, z −6.5 to −2.6 m.
+ block(ink,88.5,-1.81,0,19,.2,18)
+ block(ink,100,-1.81,-7.75,4,.2,2.5)
+ block(ink,100,-1.81,3.2,4,.2,11.6)
  block(slate,90.5,1.98,0,23,.22,18)
  block(slate,102,0,0,.3,4,18)
  for(let x=80;x<102;x+=2){
-  block(slate,x,-1.72,0,1.965,.04,17.98)
+  if(x<=96)block(slate,x,-1.72,0,1.965,.04,17.98)
+  else{
+   block(slate,x,-1.72,-7.75,1.965,.04,2.48)
+   block(slate,x,-1.72,3.2,1.965,.04,11.58)
+  }
   block(ink,x,1.8,0,.17,.2,18)
  }
  for(const d of [-1,1]){
@@ -73,7 +80,8 @@ export function bridge(scene){
   for(const z of [2.8,7.6]){
    block(ink,90.5,1.62,d*z,23,.24,.54)
    block(ice,90.5,1.48,d*z,22.9,.04,.16)
-   block(z===2.8?amber:ice,90.5,-1.69,d*z,22.85,.016,.05)
+   const cut=d<0&&z===2.8
+   block(z===2.8?amber:ice,cut?88.5:90.5,-1.69,d*z,cut?18.85:22.85,.016,.05)
   }
  }
  for(const z of [-9,-6,-3,3,6,9])block(steel,79,0,z,.55,4,.28)
