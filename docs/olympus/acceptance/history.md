@@ -2,11 +2,12 @@
 
 [验收规则](README.md) · [依赖表](modules.md) · [开发日志](../../library/LOG.md) · [恢复方法](../../library/RECOVERY.md)
 
-只登记有原始依据的结论。每个正式运行版一行、一份可追溯的输入快照。档案和评审另记，不占五版周期。未开工的 V0.45.0 不预填成绩。
+只登记有原始依据的结论。每个正式运行版一行、一份可追溯的输入快照。档案和评审另记，不占五版周期。完整记录按施工末段和正式发布标签交叉核对。
 
 | 日期 | 运行版 | 提交 | 范围 | 结论与证据 |
 |---|---|---|---|---|
 | 2026-12-25 | [V0.44.0](https://github.com/askio78/digital-universe/tree/v0.44.0) | [72ca795](https://github.com/askio78/digital-universe/commit/72ca795f1f998aa924118635bbd133e5eb4d59cd) | 全舰，周期起点 0 | 原发布通过 · [输入与摘要](history/v0.44.0.json) · [原日志](https://github.com/askio78/digital-universe/blob/v0.44.0/docs/library/LOG.md) · [实装边界](../poseidon.md) |
+| 2026-12-25 | [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0) | [963f9e0](https://github.com/askio78/digital-universe/commit/963f9e0255b15cfe2815f7affdf0465c6065626a) | 共享库存、全舰入口、电热触发完整验收 | [275 项输入](history/v0.45.0.json)，96 文件、10 场景、六岗及分代专项。[实装](../flow.md) |
 
 ## V0.44.0 完整验收基线
 

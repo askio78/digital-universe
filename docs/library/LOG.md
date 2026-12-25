@@ -2,6 +2,17 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.85 · V0.45.0 洁污分流与旋转接口
+
+按舰长确认的 1.84 方案施工。[六岗实装](../olympus/flow.md) · [运行版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill) · [第 13 页签](../olympus/Olympus-V045-Plan.xlsx) · [验收](../olympus/acceptance/history.md)。六阶段提交 fb20535 → 0d93776 → 3eb467c → 7ce4ca4 → 0cd5e5e → 963f9e0（保留第六阶段初检 f1d5c2b）。
+
+M01 领用及分管、E02 转送与 V4、统一舰时及失电保位、双环及回程顶口、现场操作与全舰图、六岗与成品核验。保留 B1、双机库、母港、生活与改装净空。转送不重复入账，残料仅待验。发现旧规划把已批准的三通当成碰撞，测试只接受第 4 段 X 326.60 指定接面，其余继续检查。
+
+启动与发布前体检为 07:33 / 07:52 UTC。4 核、16 GiB，已用 1.10 → 4.13，峰值 4.60 GiB，余盘 20.28 GiB，无 OOM。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件渲染。并行绘制时加载超时，拆分剩余用例并放宽浏览器等待时间。96 个 Node 文件、12 项选测规则、固定管和实装包络复算、六岗无传送往返、V3 原字节及 V4 断点、双盘和离岗完成。六阶段第六份源码离线复建网页一致。共享库存、电热和主入口触发完整范围。GitHub 标签与私人 00 / 03 / 08 备份、恢复及摘要以同版校验报告为准。下一步先评审 V0.46.0。
+
+
+复核时把非 S04 货位的提升点统一至指定顶口，八区各 12 个地址完成穿口检查，K01 沿原制动曲线反向运行。补测 15 个关联文件、六岗和成品。十组浏览器场景已按完整范围分批通过。复验后同步 275 项运行输入，正式发布版本以标签定位。
+
 ## 2026-12-25 · 档案 1.84 · V0.45.0 洁污分流与旋转接口三维评审
 
 **等级 2 · 待舰长确认**　[可旋转模型](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#joint) · [总图](../olympus/flow-045.jpg) · [九页图册](../olympus/flow-045.pdf) · [边界与数据](../olympus/flow-045.md) · [计划表](../olympus/Olympus-Plan-1.84.xlsx)。上次档案 `b191e35`。现役和完整基线均为 V0.44.0（`72ca795`）。只交方案，不动运行输入、库存、版本目录和标签。未新增 0.45 运行版。

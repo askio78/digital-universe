@@ -1,8 +1,10 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 · 档案 1.84**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.85**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
-**待舰长确认 · V0.45.0 洁污分流与旋转接口**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#joint) · [45° 避碰](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#ring/3) · [总图](flow-045.jpg) · [九页图册](flow-045.pdf) · [方案与边界](flow-045.md) · [计划表第 12 页签](Olympus-Plan-1.84.xlsx)。未施工，现役仍为 V0.44.0。
+**现役 V0.45.0 · 洁污分流与旋转接口**　[隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill) · [全舰总装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/) · [六岗与分账](flow.md) · [操作手册](../../assets/olympus/Olympus-V045-Guide.pdf) · [13 页签计划](Olympus-V045-Plan.xlsx) · [评审存档](flow-045.md)
+
+[![R02 分流台](../../assets/olympus/flow-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill)
 
 **V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](poseidon.md) · [六页手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](Olympus-V044-Plan.xlsx)
 

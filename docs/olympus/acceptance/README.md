@@ -42,10 +42,10 @@ python3 -B projects/astra/olympus/acceptance/plan.py
 python3 -B projects/astra/olympus/acceptance/plan.py --since 72ca795
 
 # 预演，文件仅为示例
-python3 -B projects/astra/olympus/acceptance/plan.py --paths analysisRoom.js loop.js waterStation.js poseidon.js --release v0.45.0 --json
+python3 -B projects/astra/olympus/acceptance/plan.py --paths analysisRoom.js loop.js waterStation.js poseidon.js --release v0.46.0 --json
 
 # 正式发布前按真实变更选测，额外核对后环总仓和回收
-python3 -B projects/astra/olympus/acceptance/plan.py --release v0.45.0 --include R02 --include W06 --json
+python3 -B projects/astra/olympus/acceptance/plan.py --release v0.46.0 --include R02 --include W06 --json
 ```
 
 - `--json` 给出改动、关联、间接待判定、测试和推荐命令。在隔离环境准备依赖，先构建对应版本，再执行适用命令及现场检查。`walk.py --pilot --water` 可合并专项并去重。`--operations` 始终全选，`--pressure` 同测工作点。生成计划不执行测试，不写文件。

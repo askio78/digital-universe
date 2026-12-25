@@ -1,5 +1,7 @@
 # 波塞冬 P-01 固定试验管 · V0.44.0
 
+**V0.45.0 更新**　M01 已经由 X 326.60 接入。[分流与双环](flow.md)沿用 P-01 下游，B1 继续独立。本页记录原 V0.44.0 工程。
+
 [全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [现场手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [第 11 页签](Olympus-V044-Plan.xlsx) · [获批原案](poseidon-044.md)
 
 [![P-01 固定试验管在母舰上的位置](../../assets/olympus/poseidon-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit)

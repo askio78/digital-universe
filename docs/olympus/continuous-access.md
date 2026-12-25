@@ -1,4 +1,8 @@
-# 奥林匹斯号 V0.44.0 · 全舰通行与离岗验收
+# 奥林匹斯号 V0.45.0 · 全舰通行与离岗验收
+
+**[V0.45.0 六岗实测](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#aboard)**　关闭快捷传送。A01 → P01 出舱 → 舱外换舷 → S01 入舱 → M01 → M02 → B1 接收窗 → E02 → 总仓 → S04 → 总仓 → E02 → M01 → A01。各岗按 U，离岗后完成 M01 750 g 封存、待验 3 kg 和两盘签收。保留 1.80 m 巡检带与候车、交班位置。[可复测脚本](../../projects/astra/olympus/acceptance/flowRelease.py) · [限制](flow.md)
+
+## V0.44.0 既有路线与记录
 
 [从 L01 进入舰内导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#aboard) · [旋转查看全舰人员路线](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#crewRoutes) · [在线开发计划表](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [下载 Excel 计划与通行清单](Olympus-V044-Plan.xlsx) · [从 L01 到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/had1) · [接收与待援](hades.md)
 

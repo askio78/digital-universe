@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 1.85 · V0.45.0 完整恢复
+
+GitHub 取 v0.45.0。离线在 08 校验完整工程包的 SHA-256，xz -dk 解开外层，再 unzip -t 及解压到空目录。按锁文件安装依赖，执行 node build-olympus.mjs，与 assets/olympus/versions/v0.45.0/index.html 逐字节比较。六阶段包解开后在 stages 下执行 sha256sum -c CHECKPOINTS.sha256。03 保存模型、离线网页、操作手册及实景，00 保存工程文档，08 另存核验报告。旧包及 1.84 评审版保留。
+
+旧代只读留存。V4 优先，禁止把各代余额相加。回退旧版前从物资面板导出当前库存，留存独立 JSON。旧版不读取 V4。脚本 acceptance/flowRelease.py 只用隔离测试库存。
+
 [资产目录](README.md) · [开发记录](LOG.md)
 
 ## 分工
