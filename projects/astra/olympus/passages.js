@@ -86,12 +86,12 @@ export function passages(fit=fittings(),home=mainBay){
    }
   }else{
    line(id,add('aftArc',x-32,100,id),add('aftFar',x-Math.PI*100,100,id))
-   place(3,'E02','E02 · 育苗水站','Y 查看育苗与用水，隔窗观察 W06')
+   place(3,'E02','E02 · 育苗水站','U 操作废水分流，Y 查看育苗与用水，隔窗观察 W06')
    link(id,add('depot',x,106,id))
-   place(3,'depot','R02 · 总仓入口','观察 W05 回罐，现场派航和入库')
+   place(3,'depot','R02 · 总仓入口','U 操作 W05 双盘回送，现场派航和入库')
    const racks=Array.from({length:8},(_,j)=>add('rack'+(j+1),x+bayX(j+1),106,id))
    line(...racks.slice(0,4),'depot',...racks.slice(4))
-   racks.forEach((r,j)=>place(3,r,'总仓 · S0'+(j+1)+' 货区','E 指派巡检，离开后可在舰况查看结果'))
+   racks.forEach((r,j)=>place(3,r,'总仓 · S0'+(j+1)+' 货区',(j===3?'U 核对回送，':'')+'E 指派巡检，离开后可在舰况查看结果'))
   }
  }
  for(const x of links)link(axis(x),add('g'+x,x,-18.5))
@@ -121,10 +121,10 @@ export function passages(fit=fittings(),home=mainBay){
  for(const [i,x] of [245,313,387].entries())place(4,'g'+x,'G01 · '+['前','中','后'][i]+'段 '+x+' m','双门自动互锁，可从三条支路返回')
  line('labDoor',add('M01',285,-24.12),add('labWater',288.66,-24.12))
  place(4,'M01','M01 · 样本分析','E 查看数据，可派出信使号')
- place(4,'labWater','M01 · 清洗水站','Y 查看用水及回收')
+ place(4,'labWater','M01 · 清洗水站','U 操作 M01 分管，Y 查看用水及回收')
  line('shopDoor',add('M02',339.5,-23.95),add('shopWater',344.18,-23.95),add('shopTurn',347,-23.95),add('O2',347,-31))
  place(4,'M02','M02 · 工程维修','E 派出巡检臂')
- place(4,'shopWater','M02 · 工具水站','V 操作 P-01 固定管，Y 调度用水、回收与 B1 箱运')
+ place(4,'shopWater','M02 · 工具水站','U 分流，V 操作 P-01 固定管，Y 调度用水、回收与 B1 箱运')
  place(4,'O2','O2 · 外甲板观察','E 巡检三处装甲板，舰况显示进度','观察')
  link(axis(shaftX),add('roofBase',shaftX,4.35))
  link('roofBase',add('roofTop',shaftX,4.35,'roof'),'roof',roof)
@@ -143,7 +143,7 @@ export function passages(fit=fittings(),home=mainBay){
  line('junction',add('ramp',304.5,17.55,'process'),add('B1',304.5,9.42,'process'))
  place(5,'Q01','Q01 · 检疫加工窗','隔窗观察 A、B 加工及 C 隔离','观察')
  place(5,'C01','C01 · 来料交接窗','隔窗观察来料与分流','观察')
- place(5,'B1','B1 · 密封接收窗','V 核验 P-01 管输，隔窗查看 B1 签收箱','观察')
+ place(5,'B1','B1 · 密封接收窗','U 分流，V 核验 P-01 管输，隔窗查看 B1 签收箱','观察')
  link('freightCar',add('cargoCar',327.45,32.5,'freight'),'car',drop)
  line('cargoCar',add('cargoRail',321.25,32.5,'freight'),add('cold',321.25,18,'freight'))
  line('cargoRail',add('freight',321.25,38.1,'freight'),add('H01',332,38.1,'freight'))

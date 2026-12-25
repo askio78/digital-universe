@@ -121,7 +121,7 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
   const phase=test!==null?['护套检漏','隔离冲洗','水质复核','双端核阀'][Math.floor(test/3)]:ready?'复验通过 · 待人工复通':
     j?.hold?holdNames[j.hold]+' · 保位':m.phase||holdNames[f.gate]||'待命'
   return {f,j,k,t,a,m,phase,ready,test,alarm,events,book:labBook(owner),rows:rows(),demo:state.demo,
-   clean:!checkClean()&&cross()&&!!state.pose?.sealValve,gate:f.gate,
+   cleanProgress:state.pose?.flow||0,clean:!checkClean()&&cross()&&!!state.pose?.sealValve,gate:f.gate,
    link:checkClean(),progress:test!==null?test/12:j?t/duration(j):ready?1:0,
    cans:candidates(rows(),f,'can'),bales:candidates(rows(),f,'residue')}
  }

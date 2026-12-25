@@ -1,3 +1,4 @@
+import {runs,labSkid,receiver as greyBox,returnPort} from './flowSpec.js'
 import {pilot,volumes,takeoff} from './pilotSpec.js'
 import {lifts,legs,rail as transferLine,internal,auxiliary} from './hadesSpec.js'
 import {segments as tubes,railSize,crewVolumes} from '../reviews/hades-043/plan.js'
@@ -137,6 +138,11 @@ export function layout(fit){
   put('S0'+i,5,[...ringPoint(431,arc,10),4,3.6,3.7],false,431,arc/100)
  }
  for(const [id,box] of reservations)put(id,5,box,id==='环下交接锁')
+ for(const [key,pts] of Object.entries(runs)){
+  const name=key==='branch'?'M01 固定分管':key.startsWith('clean')?'R02 净水':'E02 待验废水'
+  for(const box of tubes(pts,[.34,.34,.34]))put(name,9,box,false,key.endsWith('Turn')?431:0)
+ }
+ for(const [k,b] of [['M01 下抽泵盒',labSkid],['LC-01 废水待验',greyBox],['LC-01 回送',returnPort]])put(k,9,b)
  for(const link of segments('B'))put(isBuilt(link)?'B1 回运线':'回运支线',5,trunkBox(link),!isBuilt(link),link.rotor?431:0)
  put('B1 巡检梯',1,[304.5,-6.25,14,3,8.6,9.6])
  put('B1 观察窗',5,[305.5,-9,9.29,5,2.6,2.65])

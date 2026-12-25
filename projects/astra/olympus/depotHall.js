@@ -1,3 +1,4 @@
+import {buildRack} from './flowRig.js'
 import {station,picker} from './waterStation.js'
 import {sources} from './delivery.js'
 import {socket,approach} from './receiving.js'
@@ -43,7 +44,12 @@ export function depotHall(shell,sign){
  b(steel,0,-1.775,103,2.7,.15,.37)
  // Rear loading aisle. Shutters isolate idle docks, never the viewing gallery.
  b(navy,0,-1.8,113.44,31.44,.2,6.2)
- b(dark,0,1.81,111.78,31.44,.15,2.96)
+ function ceiling(y,z,w,h,d,x0,z0,span){
+  const l=x0-span/2,r=x0+span/2
+  for(const [a,c] of [[-w/2,l],[r,w/2]])b(dark,(a+c)/2,y,z,c-a,h,d)
+  for(const [a,c] of [[z-d/2,z0-span/2],[z0+span/2,z+d/2]])b(dark,x0,y,(a+c)/2,span,h,c-a)
+ }
+ ceiling(1.81,111.78,31.44,.15,2.96,1.386,111.53,.62)
  const shutters=[]
  const forks=[0,1].map(j=>{
   const frame=new T.Group();hall.add(frame)
@@ -65,7 +71,7 @@ export function depotHall(shell,sign){
    }
   }
  })
- b(dark,0,1.835,106.91,31.32,.17,7.94)
+ ceiling(1.835,106.91,31.32,.17,7.94,-.82,108.165,.6)
  b(navy,0,-1.795,106.98,31.44,.16,8.12)
  for(let i=-10;i<=10;i++){
   const x=i*1.5
@@ -160,7 +166,7 @@ export function depotHall(shell,sign){
     item.traverse(m=>m.layers.set(1));landed.add(item)
    }
   }
-  landed.visible=!moving&&!rows.at(-1)?.sent&&!!landed.name&&rows.at(-1)?.id===landed.name
+  landed.visible=!rows.at(-1)?.residueAt&&!delivery?.split?.j&&!moving&&!rows.at(-1)?.sent&&!!landed.name&&rows.at(-1)?.id===landed.name
   tags.forEach(m=>m.visible=false)
   const last=rows.at(-1)
   const ids=Array.from({length:8},(_,i)=>bayReport(rows,i+1).slots)
@@ -170,7 +176,9 @@ export function depotHall(shell,sign){
    mesh.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z))
    mesh.setColorAt(i,new T.Color(c))
   }
+  const parcel=delivery?.split?.k==='residue'&&rows.find(r=>r.id===delivery.split.j.id)
   for(const {id,kind,index,x,y} of positions){
+   if(parcel&&kind===2&&parcel.sector===id&&rows.filter(r=>r.sector===id)[index]===parcel)continue
    if(!ids[id-1].some(s=>s.i===index&&s.kind===kind))continue
    if(id===last.sector&&ids[id-1].slice(last.retired?-1:-2).some(s=>s.kind===kind&&s.i===index)){
     const tag=tags[Number(kind===2)];tag.visible=true;tag.position.set(x,y+.21,109.54)
@@ -212,7 +220,10 @@ export function depotHall(shell,sign){
   }
  })
  let loaded=false
+ let rack
  return (s,dt)=>{
+  if(s.delivery?.split&&!rack){rack=buildRack(hall);rack.g.traverse(o=>o.layers.set(1))}
+  rack?.update(s.delivery?.split)
   const job=s.receiving
   for(const update of forks)update(job)
   shutters.forEach((door,i)=>door.position.y=job?.h.spoke===i+1?3.7*(1-ease((job.t-111)/2.5)):0)

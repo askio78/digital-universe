@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {buildFlow} from './flowRig.js'
 import {flowPlant} from './flowPlant.js'
 import {pilotDesk} from './pilotDesk.js'
 import {pilotFlow} from './pilotFlow.js'
@@ -191,7 +192,7 @@ function frame(id){
  if(id==='x02')hx.toggle(true)
  if(id==='pilotRun')pl.toggle(true)
  const historical=['fleet','hades','harbour'].includes(id)
- pipeRig.root.visible=hades.root.visible=stage===4&&!historical
+ splitRig.root.visible=pipeRig.root.visible=hades.root.visible=stage===4&&!historical
  berth.hangars.world.visible=berth.craft.visible=!historical&&stage>=4
  if(id==='hangars')flightDesk.toggle(true)
  wake()
@@ -305,6 +306,10 @@ async function exportAssembly(portOnly){
    if(x)x.visible=true
    const remove=[]
    const installed=copy.getObjectByName(pipeRig.root.name)
+   const flow=copy.getObjectByName(splitRig.root.name)
+   flow.visible=true
+   flow.traverse(o=>{if(o.userData.indicator)remove.push(o)})
+   copy.userData.flow={branch:49.822,axes:[436.1,437.34],dry:436.72,stroke:1.2,grey:'E02 to LC-01 quarantine',access:['labWater','B1','E02','depot','rack4','shopWater']}
    installed.visible=true
    installed.traverse(o=>{if(o.userData.indicator)remove.push(o)})
    copy.userData.poseidon={unit:'P-01',from:'M02',to:'LC-01',length:67.19,access:['shopWater','B1'],
@@ -631,6 +636,8 @@ stages[4].push(hades.root)
 const waterRoute=orders(mission.live,rail,monitor,wake)
 const splitter=flowPlant(mission.live,waterRoute,grid,pressure,drive,rings,monitor,wake)
 const pipe=pilotFlow(mission.live,waterRoute,grid,pressure,wake)
+const splitRig=buildFlow(ship)
+stages[4].push(splitRig.root)
 const pipeRig=buildPilot(ship,crewHall)
 stages[4].push(pipeRig.root)
 const intake=hadesCargo(mission.live,waterRoute,grid,pressure,wake)
@@ -1810,6 +1817,9 @@ function simulate(dt){
  if(survey||inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)
  if(lock.outside()&&air.auto&&(!inside||monitor.active()&&!monitor.walking()))lock.fly(dt,[0,0,0],false)
  hades.sync(intake,rail.delivery);crewHall.water(rail.delivery)
+ const q=splitter.snapshot()
+ rail.delivery.split=q
+ splitRig.update(q)
  pipe.syncRig(pipeRig)
  crewHall.syncRoof(skyLift)
  plumes(dt,engineState,inside||stage>=3)
