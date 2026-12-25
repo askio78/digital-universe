@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奥林匹斯号 V0.44.0 · 舰体总装</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>奥林匹斯号 V0.45.0 · 舰体总装</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e5eef8;background:#04080f;font:14px system-ui,sans-serif;--orange:#ffa46a;--edge:#adc9e53b;--muted:#a1b6cb;--g:clamp(18px,3vw,64px);overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0}#sky{opacity:.52}#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
 header,footer,.row,nav{display:flex;align-items:center;gap:10px}header,footer{position:absolute;left:var(--g);right:var(--g);justify-content:space-between;pointer-events:none}header{top:var(--g);align-items:flex-start}footer{bottom:var(--g);align-items:flex-end}button,nav,.panel{pointer-events:auto}
@@ -1454,7 +1454,7 @@ body.inside #plDock{top:calc(var(--g) + 99px);max-height:calc(100dvh - 2 * var(-
    <button data-layer="shell">舰壳</button><button data-layer="crew">人员通道</button><button data-layer="cargo">B1 / K01</button><button data-layer="space">检修净空</button><button data-layer="tags">标注</button><button data-layer="pulse">流向示意</button>
   </div>
   <p id="pipeNote"></p>
-  <button id="plFromChart">固定管实景与控制</button>
+  <button id="flowChart">洁污分流与旋转接口</button><button id="plFromChart">固定管实景与控制</button>
   <button id="pipeTrial">查看 M02 → LC-01 试验段　↗</button>
  </aside>
  <div class="studyFoot">
@@ -1504,9 +1504,9 @@ body.inside #plDock{top:calc(var(--g) + 99px);max-height:calc(100dvh - 2 * var(-
 <aside id="drawer" hidden aria-labelledby="paneTitle">
 <div id="drawerHead"><strong id="paneTitle"></strong><button id="dismiss" aria-label="关闭面板">×</button></div>
 <section id="camera" hidden><small>镜头位置</small><button id="all">全舰</button><button id="bow">舰首</button><button id="mid">龙骨</button><button id="drydock">右舷机库</button><button data-link="prometheus">能源舱</button><button id="aft">舰尾点火</button><button id="side">正侧</button><small>观察工具</small><button id="auto">环绕</button><button id="measure">尺寸</button><button id="hatch">舱门比例</button><button id="spin" class="on">双环暂停</button></section>
-<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="pilotRun">波塞冬固定管</button><button id="x02">哈迪斯接收</button><button id="pressure">舱压与隔离</button><button id="prometheus">普罗米修斯</button><button data-link="hangars">双舷机库</button><button data-link="portC">舰腹母港</button><button data-link="harbour">挂架比选</button><button data-link="fleet">双舷旧案</button><button data-link="hades">哈迪斯旧案</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
+<section id="plans" hidden><small>空间规划</small><button data-link="shipPlan">全舰规划</button><button id="flowFit">洁污分流与旋转接口</button><button id="pilotRun">波塞冬固定管</button><button id="x02">哈迪斯接收</button><button id="pressure">舱压与隔离</button><button id="prometheus">普罗米修斯</button><button data-link="hangars">双舷机库</button><button data-link="portC">舰腹母港</button><button data-link="harbour">挂架比选</button><button data-link="fleet">双舷旧案</button><button data-link="hades">哈迪斯旧案</button><button data-link="poseidon">波塞冬管网</button><button data-link="returnPlan">回运规划</button><button id="keelPlan">龙骨规划</button><button id="insidePlan">舱室剖视</button><button id="plan">编制试算</button></section>
 <section id="access" hidden><small>母舰入口 · 默认全程引导</small><button data-link="enter">进入舰内</button><button id="stationEntry" data-stay>工作点传送</button><button id="roofEntry">O1 坞顶梯</button><button id="hangarEntry">机库主梯</button><button id="dockEntry">EX-01 登艇</button><button id="portEntry">L03 舰腹母港</button><button id="depotEntry">后环总仓</button><button id="eva">左舷气闸</button><button id="starboard">右舷气闸</button></section>
-<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.44.0</small><button id="outfit">K1 配装</button><button id="portKit">母港改装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
+<section id="tools" hidden><small>赫菲斯托斯工坊　/　V0.45.0</small><button id="outfit">K1 配装</button><button id="portKit">母港改装</button><button id="import">导入 K1</button><button id="save">导出 GLB</button><small>载具与作业</small><button id="trial">起降试验</button><button id="antVisit">工蚁</button><button id="supplyVisit">装备与物流</button><button id="crossEntry">跨舱回运</button><button id="returnEntry">工蚁回运</button><button id="returnDemo">回箱与空车</button><button id="resources">物资循环</button></section>
 <section id="build" hidden><small>选择装配阶段</small><div id="steps" class="row"></div><p id="buildNote"></p></section>
 <section id="travel" hidden>
  <div class="navBar"><span id="routeMode">连续通行</span><button type="button" id="dcButton">损管 O</button><span id="routeVisited"></span></div>
@@ -1739,7 +1739,7 @@ body.inside #plDock{top:calc(var(--g) + 99px);max-height:calc(100dvh - 2 * var(-
 <small>拖动环视　·　滚轮缩放　·　悬停时可切换试验场</small></section></div>
 <section id="plScene" hidden aria-label="波塞冬固定试验管三维实景">
  <div id="plHeading">
-  <small>POSEIDON　 /　 P–01　 ·　 V0.44.0</small>
+  <small>POSEIDON　 /　 P–01　 ·　 V0.45.0</small>
   <div><b id="plTitle">波塞冬 · 发送泵组</b><span id="plTag"></span></div>
   <p id="plReadout"></p>
  </div>
@@ -1831,7 +1831,7 @@ body.inside #plDock{top:calc(var(--g) + 99px);max-height:calc(100dvh - 2 * var(-
  </div>
 </aside>
 <section id="hxScene" hidden aria-label="哈迪斯实装检视">
- <div id="hxTitle"><small>OLYMPUS–01　 /　 X02　 ·　 V0.44.0</small>
+ <div id="hxTitle"><small>OLYMPUS–01　 /　 X02　 ·　 V0.45.0</small>
   <div><b id="hxName">哈迪斯 · 密封接收层</b><span id="hxFlag">HAD-01</span></div>
   <p id="hxNote"></p>
  </div>
@@ -1901,7 +1901,7 @@ body.inside #plDock{top:calc(var(--g) + 99px);max-height:calc(100dvh - 2 * var(-
 </aside>
 <section id="dcStudy" aria-label="分区损管三维检视" hidden>
  <div id="dcCaption">
-  <small>OLYMPUS　/　DC　·　V0.44.0</small>
+  <small>OLYMPUS　/　DC　·　V0.45.0</small>
   <div><strong id="dcTitle">舱压与隔离</strong><span id="dcFlag"></span></div>
   <p id="dcNote"></p>
  </div>

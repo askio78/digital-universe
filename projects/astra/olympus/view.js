@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {flowDesk} from './flowDesk.js'
 import {buildFlow} from './flowRig.js'
 import {flowPlant} from './flowPlant.js'
 import {pilotDesk} from './pilotDesk.js'
@@ -291,7 +292,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.44.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.45.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()
@@ -921,6 +922,9 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyK'&&guide.target){guide.toggle();wake();return}
   if(['KeyW','KeyA','KeyS','KeyD','KeyR','KeyF','KeyT','Space','KeyQ'].includes(e.code))guide.stop()
  }
+ if(e.code==='KeyU'&&!e.repeat&&!boat.pilot()&&fl.local()){
+  e.preventDefault();fl.show(true,({labWater:'lab',shopWater:'path',B1:'end',depot:'cargo',rack4:'cargo'})[fl.local()]);return
+ }
  if(e.code==='KeyV'&&!e.repeat&&!boat.pilot()&&pl.local()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&hx.local()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&dcPanel.local()){e.preventDefault();return}
@@ -940,7 +944,10 @@ window.addEventListener('keydown',e=>{
  else if(e.code==='KeyH'&&!e.repeat&&boat.flying())$('panorama').click()
  else if(e.code==='KeyN'&&!e.repeat&&flight.seat===0)$('tailCam').click()
  else if(e.code==='KeyX'&&!e.repeat&&boat.flying())$('limit').click()
- else if(e.code==='KeyV'&&!e.repeat&&boat.flying())$('perspective').click()
+ else if(e.code==='KeyU'&&!e.repeat&&!boat.pilot()&&fl.local()){
+  e.preventDefault();fl.show(true,({labWater:'lab',shopWater:'path',B1:'end',depot:'cargo',rack4:'cargo'})[fl.local()]);return
+ }
+ if(e.code==='KeyV'&&!e.repeat&&boat.flying())$('perspective').click()
  else if(e.code==='KeyC'&&!e.repeat&&inDock())$('stow').click()
  else if(e.code==='KeyB'&&!e.repeat&&inDock())$('otherSeat').click()
  else if(e.code==='KeyF'&&!e.repeat)$(boat.pilot()?'disembark':'seat').click()
@@ -1658,6 +1665,7 @@ const nav=travelPanel(guide,trafficState,wake,quick,({block,site},dest)=>{
  if(site.plane==='R02')rail.liveStock=rail.delivery.demo?waterRoute.training:mission.live
  say('已传送 · '+(site.id===dest.id?dest.name:'EX-01 登艇廊')+(site.label==='传送'?'':' · '+site.label))
 })
+const fl=flowDesk({plant:splitter,orders:waterRoute,renderer,position,inside:()=>inside,guide,wake,release,chooseRoute})
 const pl=pilotDesk({camera,orbit,pipe,orders:waterRoute,grid,live:mission.live,position,inside:()=>inside,wake,frame,chooseRoute,guide})
 $('plFeature').onclick=$('plPlanLink').onclick=$('plFromChart').onclick=()=>$('pilotRun').click()
 const hx=hadesDesk({camera,orbit,intake,waterRoute,pressure,person,xport,grid,wake,inside:()=>inside,frame,chooseRoute,guide,live:mission.live})
@@ -1668,6 +1676,10 @@ const dcPanel=damagePanel({pressure,rig,grid,backup,position,guide,damage,frame,
 $('dcFeature').onclick=()=>$('pressure').click()
 $('stationEntry').onclick=()=>{if(!inside)$('enter').click();if($('travel').hidden)$('travelKey').click();$('padsAll').click()}
 const updateHud=hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+if(/^#flow(Drill|Fit|Lab|Ring|Cargo|End|Path)$/.test(location.hash)){
+ if(location.hash==='#flowDrill')fl.use(true,true)
+ fl.show(true,({Lab:'lab',Ring:'ring',Cargo:'cargo',End:'end',Path:'path'})[location.hash.slice(5)])
+}
 if(['#poseidonRun','#poseidonLine','#poseidonEnd','#poseidonBranch','#poseidonFit','#poseidonB1','#poseidonDrill'].includes(location.hash)){
  frame('pilotRun')
  if(location.hash==='#poseidonDrill')pl.use(true)
@@ -1838,6 +1850,7 @@ function animate(now){
  pm.refresh()
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
+ if(fl.open()){fl.draw(now);return}
  if(monitor.walking()){
   monitor.draw(dt)
   const link=monitor.link()

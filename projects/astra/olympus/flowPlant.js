@@ -1,5 +1,5 @@
 // One live plant per ship. No independent renderer clock or catch-up on reload.
-import {freshFlow,labBook,labMeter,holdNames,wetKind,freightKind,clamp,check} from './flowLedger.js'
+import {freshFlow,labBook,labMeter,holdNames,wetKind,freightKind,check} from './flowLedger.js'
 import {greyMeter,freightMeter,makeJob,finish,names,duration,candidates} from './flowJobs.js'
 import {gauges} from './pilotFlow.js'
 export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
@@ -73,7 +73,10 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
  function inject(reason){
   if(!state.demo||reason&&!['leak','quality','block','valve','full'].includes(reason))return false
   attach();alarm=reason
-  if(reason)hold(reason,true)
+  if(reason){
+   hold(reason,true)
+   if(current().job&&reason!=='leak'&&reason!=='quality')hold(reason,false)
+  }
   else note('已撤销故障源 · 仍需复验')
   return true
  }

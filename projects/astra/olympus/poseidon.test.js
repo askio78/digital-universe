@@ -53,6 +53,11 @@ for(let i=1;i<pilot.pts.length;i++){
  const box=trunkBox({a,b},1.3)
  for(const p of fixed){
   if(i===1&&['M02','M02 清洗回收'].includes(p.id))continue
+  // The only allowed new intersection is the reviewed M01 tee on segment 4.
+  if(i===4&&p.id==='M01 固定分管'&&p.box[0]===326.6&&p.box[1]===-6.9){
+   assert.ok(Math.abs(p.box[2]+p.box[5]/2-.17+23.6)<1e-8)
+   continue
+  }
   assert.ok(box.slice(0,3).some((v,j)=>2*Math.abs(v-p.box[j])>=box[j+3]+p.box[j+3]),p.id)
  }
 }

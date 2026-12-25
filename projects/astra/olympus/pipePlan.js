@@ -3,6 +3,7 @@ import {Line2} from 'three/addons/lines/Line2.js'
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
 import {media,pipeNetwork,labs,pilotEnd,pilotValve,pump,radius,rotary,collarX} from './poseidon.js'
+import {runs,flange as collar,upperPort} from './flowSpec.js'
 import {volumes} from './pilotSpec.js'
 import {points as b1} from './crossLine.js'
 
@@ -27,7 +28,13 @@ const stageNames={all:'现有与拟建',live:'已建管线',plan:'拟建管网'}
 // The geometry stays outside the ship tree. Layers, line thickness and
 // schematic flow never affect GLB, inventory, navigation or ring speed.
 export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
- const ui=$('poseStudy'),dock=$('pipeDock'),paths=pipeNetwork()
+ const ui=$('poseStudy'),dock=$('pipeDock'),paths=pipeNetwork().filter(l=>!(l.k===3&&l.mode==='plan')&&!(l.k===0&&l.mode==='live')&&!(l.hub===431&&[0,2].includes(l.k)))
+ const live=(k,pts,hub=0)=>paths.push({k,pts,hub,mode:'live'})
+ live(3,runs.branch);live(2,[...runs.greyTurn].reverse(),431);live(2,runs.grey)
+ live(0,[...runs.cleanTurn].reverse(),431);live(0,runs.clean)
+ live(0,[upperPort,[434.76,0,97.76],eco],431)
+ live(0,[runs.clean.at(-1),[shop[0],2.24,-26.54],[lab[0],2.24,-26.54],lab])
+ live(0,[[shop[0],2.24,-26.54],shop])
  const trial=paths.find(l=>l.mode==='pilot'),parents={},pins=[],symbols=[],lines=[]
  const visibility={crew:true,shell:true,cargo:false,space:false,tags:true,pulse:!matchMedia('(prefers-reduced-motion: reduce)').matches}
  let active=false,choice=-1,stage='all',shot='fleet',clock=0,previous=0
@@ -76,7 +83,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   const casing=new T.Group()
   parents[0].add(casing)
   const rotor=new T.Group();parents[h].add(rotor)
-  const bank=h+6.34
+  const bank=h+6.34,radius=h===431?collar.seal:5.8
   for(const side of [-1,1]){
    const x=bank+1.9*side
    glyph(casing,ringGeo(radius,.31),[x,0,0],0x466680,.78)
@@ -87,15 +94,15 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
    }
   }
   for(const k of rotary){
-   const x=collarX(h,k),c=media[k][1]
+   const x=h===431&&k===1?collarX(h,6):collarX(h,k),c=media[k][1]
    const seal=glyph(casing,ringGeo(radius,.15),[x,0,0],c,.92,101)
    const shoe=glyph(rotor,new T.BoxGeometry(.47,.84,.52),[x,0,radius],c,1,107)
    const fixed=glyph(casing,new T.BoxGeometry(.44,.66,.75),[x,k===2?-radius:radius,0],c,1,107)
-   symbols.push({parts:[seal,shoe,fixed],k,planned:true})
+   symbols.push({parts:[seal,shoe,fixed],k,planned:h!==431||![0,2].includes(k)})
   }
   glyph(rotor,new T.BoxGeometry(3.33,1.12,.35),[bank,0,radius+.46],0x648899,.75)
   for(const j of [-1,1])glyph(rotor,new T.BoxGeometry(3.18,.07,.12),[bank,j*.52,radius+.68],amber,1,108)
-  symbols.push({parts:[casing,rotor],joint:true})
+  symbols.push({parts:[casing,rotor],joint:true,planned:h!==431})
  }
  // Reserved interface skids and shut-off valve envelopes.
  for(const [p,k,w] of [[volumes.receiver.slice(0,3),3,1.60],[[320.6,-8.9,4.1],2,1.7],[[322.6,-8.9,3.1],1,1.6],[[333.5,-1,40],6,1.6],[[566,1,8],5,2.4]]){
@@ -103,7 +110,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   glyph(g,new T.BoxGeometry(w,k===3?.94:1.35,k===3?.94:1.65),p,c,.38)
   const edge=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w,k===3?.94:1.35,k===3?.94:1.65)),new T.LineBasicMaterial({...opts,color:c}))
   edge.position.set(...p);edge.renderOrder=107;g.add(edge)
-  symbols.push({parts:[g],k,planned:k!==3})
+  symbols.push({parts:[g],k,planned:k!==3&&p[0]!==320.6&&p[0]!==322.6})
  }
  for(const [x,y,z] of [[343,-6.9,-23.6],pilotValve]){
   const g=new T.Group();parents[0].add(g)
@@ -277,11 +284,11 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   for(const b of $('pipeShots').children)b.classList.toggle('on',b.dataset.shot===shot)
   for(const b of $('pipeStage').children)b.classList.toggle('on',b.dataset.stage===stage)
   ui.style.setProperty('--accent',media[choice]?.[1]||ice)
-  $('pipeTitle').textContent=joint?'拟建旋转接头':choice<0?choice===-1?'水循环总览':'七类管网':media[choice][0]+'管网'
-  $('pipeMetric').textContent=joint?'R '+radius+' m':choice===3?'试验段 '+trial.length.toFixed(2)+' m':stageNames[stage]
-  $('pipeDesc').textContent=joint?'固定环槽与旋转集管同轴，分设净水、再生水、废水和供氧接口。主轴中心保留人员通道。':
-   stage==='live'?'已建 W05 供水与 P-01 固定试验管。旋转接头仍待评审。':
-   choice===3?'M02 → LC-01 · P-01 试验管已建。B1 箱运独立，X02 支段封帽，M01 待建。':
+  $('pipeTitle').textContent=joint?'旋转接头 · 已装与预留':choice<0?choice===-1?'水循环总览':'七类管网':media[choice][0]+'管网'
+  $('pipeMetric').textContent=joint?(shot==='rear'?'R 7.15 m':'前环预留'):choice===3?'试验段 '+trial.length.toFixed(2)+' m':stageNames[stage]
+  $('pipeDesc').textContent=joint?'后环净水和废水分腔，干带检漏。再生水、供氧及前环留空。主轴中心保留人员通道。':
+   stage==='live'?'已建 W05 供水、M01 分管、P-01 和 R02 双环。运行与隔离见分流台。':
+   choice===3?'M02 → LC-01 · P-01 试验管已建。B1 箱运独立，X02 支段封帽，M01 轮用下游。':
    media[choice]?.[2]||(stage==='plan'?'仅显示拟建管线和预留接口。选择单一介质或切换到试验段查看布置。':'蓝色实线为 W05 供水路径。橙色实线为 P-01 固定管，虚线待建。点选介质可单独查看。')
   $('pipeNote').textContent=visibility.space?'半透明 1.3 m 为检修参考宽度，人员只走安全侧。':'拖动旋转，滚轮缩放。光点仅作流向示意。泵压与在管量见固定管控制台。'
   labels();wake()
