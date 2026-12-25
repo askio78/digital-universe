@@ -26,7 +26,7 @@
 | W06 | 回运设备、浓液与残料 | returnPanel returnPlan returnRoutes recovery | recovery returnRoutes | W05 B1 P-01 STOCK | water | — |
 | STOCK | 公共库存、迁移与持久化 | inventoryJournal stores water | stores water | W05 B1 P-01 HAD | water pilot intake | inventoryJournal stores water |
 | B1 | 密封箱轨与 LC-01 原座 | crossLine crossPanel crossRig | crossLine | P-01 HAD W06 STOCK | water pilot intake | — |
-| FLOW | 洁污分流与旋转接口 | flowSpec flowJobs flowLedger | flowLedger flowJobs | P-01 W05 W06 R02 RING M01 B1 GRID DC STOCK NAV | pilot water | — |
+| FLOW | 洁污分流与旋转接口 | flowSpec flowJobs flowLedger flowPlant | flowLedger flowJobs flowPlant | P-01 W05 W06 R02 RING M01 B1 GRID DC STOCK NAV | pilot water | — |
 | P-01 | 波塞冬试验管与预留接口 | pilotDesk pilotFlow pilotLedger pilotRig pilotSpec pilotView pipePlan poseidon | pilotFlow pilotLedger pilotRig pilotSequence poseidon | B1 HAD W05 STOCK | pilot | — |
 | HAD | 哈迪斯 X02 与侧取 | hades hadesCargo hadesDesk hadesInterior hadesLedger hadesModel hadesPlan hadesRig hadesSpec hadesTransit hadesView | hades hadesLedger hadesRig hadesTransit | B1 P-01 DC | intake x02 | — |
 | PORT | 中空母港 C、短颈与三舰 | port portCabins portConsole portStructure portTransit fleet fleetModel fleetPlan harbour harbourModel harbourPlan | portStructure portTransit fleet harbour | B1 BERTH FRAME | berth | portStructure |

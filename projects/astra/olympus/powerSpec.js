@@ -50,7 +50,7 @@ export function demands(v={}){
   port:.05+(v.port?(v.central?1.8:1.2):0),
   line:.03+.48*rate('line'),
   cargo:.12+1.55*rate('cargo'),
-  water:.08+.36*rate('delivery')+.38*Math.min(13,n('water')),
+  water:.08+Math.min(.145,n('flow'))+.36*rate('delivery')+.38*Math.min(13,n('water')),
   shop:.09+.88*Math.min(2,n('shops'))+(v.repair ? .38:0),
   pilot:Math.min(.060,Math.max(0,n('pilot'))),
   hades:Math.min(.54,Math.max(0,n('hades'))),

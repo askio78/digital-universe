@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {flowPlant} from './flowPlant.js'
 import {pilotDesk} from './pilotDesk.js'
 import {pilotFlow} from './pilotFlow.js'
 import {hadesCargo} from './hadesCargo.js'
@@ -628,6 +629,7 @@ const lineRig=crossRig(scene,true)
 const hades=buildHades(ship,lineRig,xport,pressure,rig)
 stages[4].push(hades.root)
 const waterRoute=orders(mission.live,rail,monitor,wake)
+const splitter=flowPlant(mission.live,waterRoute,grid,pressure,drive,rings,monitor,wake)
 const pipe=pilotFlow(mission.live,waterRoute,grid,pressure,wake)
 const pipeRig=buildPilot(ship,crewHall)
 stages[4].push(pipeRig.root)
@@ -806,7 +808,7 @@ $('exit').onclick=()=>{
  if(monitor.duty()){say('航次执行中 · 可在舰内走动或查看跟踪镜头');return}
  if(!mission.cancel('exit'))return
  rail.delivery.lineView=''
- if(rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot)waterRoute.use(false)
+ if(rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot&&!waterRoute.training.state.flow)waterRoute.use(false)
  circuit=null;scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside','flight')
  orbit.enabled=!['side','measure','hatch'].includes(mode)
@@ -1795,7 +1797,7 @@ function simulate(dt){
  const liftMoving=climb.motion(),portMoving=portOps.active(),survey=repair.active
  const servicing=boat.desk.s.workshops.some(w=>w.task>=0&&w.power&&!w.paused&&!w.feed)
  rail.atRack=inside&&inWarehouse()
- if(!inside&&mode!=='pilotRun'&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot)waterRoute.use(false)
+ if(!inside&&mode!=='pilotRun'&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot&&!waterRoute.training.state.flow)waterRoute.use(false)
  watch.advance(dt)
  emergencyRail.sync();rig.sync()
  syncRadiators(dt)

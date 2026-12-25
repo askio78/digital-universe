@@ -13,7 +13,7 @@ export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way
   lift:!!xport?.moving()||!!lift.calling?.()||!!backup?.moving()||p.y!==p.target||cover.moving||boat.car.moving||climb.motion()||rail.moving||!!portOps.s.trip,
   recovery:!d.parked||flight.power!=='断电'||monitor?.inFlight()||mission?.active(),
   port:active!=null&&(!central||!portOps.central.s.held),central,
-  cargo,line:water.line||0,delivery:water.delivery||0,
+  cargo,flow:water.flow||0,line:water.line||0,delivery:water.delivery||0,
   water:(water.processing||0)+Number(!!mission?.batch?.()),
   shops:d.workshops.filter(w=>w.task>=0&&w.power&&!w.paused&&(!isolated?.side||isolated.d!==w.d)).length,
   repair:repair.active&&isolated?.id!=='M02'
