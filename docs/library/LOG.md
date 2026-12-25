@@ -2,6 +2,15 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.87 · 全舰扩建与接口规划
+
+[全舰三维图](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#atlas) · [规划与决策](../olympus/expansion-046.md) · [四视图](../olympus/expansion-046.jpg) · [九页图册](../olympus/expansion-046.pdf) · [台账](../olympus/Olympus-Plan-1.87.xlsx) · [复算](../../projects/astra/reviews/expansion-046/README.md)
+
+- 舰长确认大型功能区先评估独立模块，按同一条件比较原区和邻接。补交接、设计规范、计划、分区图与第 15 页签 16 项登记，保留既有 160 个公式和缓存。V0.46.0 单批、V0.47.0 工坊首件、V0.48.0 船员计划不提前合并。
+- 原拟议左舷双腔与 W05 两趟回程相交，撤销该位置，改为回送座下接候选。现役 B1、短颈、上置双舷机库、母港 C 和水冰账均不动。左舷连续工业舱仅预留，人员与货运接口均未贯通。待舰长确认修订方案再施工。
+- 三档弧框、三条冷移、八个 K1 选装、机库直线与转弯中心、六处导航往返和六组电热复算。满推叠加两试载，第 48 秒触发热保护。七个关联测试文件和 12 项验收规则通过。关传送走 16 站，实测途经备用梯出口。三维页 23 个视角、九种尺寸和无 WebGL 降级。修正本稿窄屏旧版号后另核六种宽度。
+- 09:22 至 09:44 UTC，4 核、16 GiB、余盘 19.00 GiB，未发生 OOM，WebGL 2 可用。现役 V0.45.0 及正式版本标签不变。按[累计增量恢复](RECOVERY.md)留档。远端回读证据归 08 私有报告。
+
 ## 2026-12-25 · 档案 1.86 · V0.46.0 得墨忒耳矿石与残料独立三维评审
 
 [三维页](https://askio78.github.io/digital-universe/docs/olympus/demeter-046.html#mill) · [设计与边界](../olympus/demeter-046.md) · [总图](../olympus/demeter-046.jpg) · [图册](../olympus/demeter-046.pdf) · [计划](../olympus/Olympus-Plan-1.86.xlsx)

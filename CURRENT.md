@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-25　档案 1.86　｜　现役 [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0) · 施工末段 `963f9e0`**　回退 [V0.44.0](https://github.com/askio78/digital-universe/tree/v0.44.0)（72ca795）。[已确认评审稿](docs/olympus/flow-045.md)仅作历史对照。
+**2026-12-25　档案 1.87　｜　现役 [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0) · 施工末段 `963f9e0`**　回退 [V0.44.0](https://github.com/askio78/digital-universe/tree/v0.44.0)（72ca795）。[已确认评审稿](docs/olympus/flow-045.md)仅作历史对照。
 
 [分流演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill) · [总装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/) · [舰内](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#aboard) · [实装和边界](docs/olympus/flow.md) · [计划第 13 页签](docs/olympus/Olympus-V045-Plan.xlsx) · [六页手册](assets/olympus/Olympus-V045-Guide.pdf)
 
@@ -14,4 +14,6 @@ M01 分管 49.822 m，X 326.60 接 P-01，与 M02 轮用下游。B1 原箱轨、
 
 ## 下一步
 
-**V0.46.0 得墨忒耳 · 矿石与残料**，[交互评审](https://askio78.github.io/digital-universe/docs/olympus/demeter-046.html#mill) · [左舷双腔](https://askio78.github.io/digital-universe/docs/olympus/demeter-046.html#cell) · [尺寸与限制](docs/olympus/demeter-046.md) · [计划第 14 页签](docs/olympus/Olympus-Plan-1.86.xlsx)。三维评审已备，待舰长确认，尚未施工。沿用 W05 待验分账和现有 K01，S04 先验单批，左舷取代与后承力架相交的直列位。不得将新矿尾写入水冰旧账。V0.48.0 正式加入船员。按[交接](HANDOFF.md)分级、[恢复规则](docs/library/RECOVERY.md)分阶段备份。
+**V0.46.0 得墨忒耳 · 等舰长确认，未施工。** 保留[原单批流程](docs/olympus/demeter-046.md)与 S04 试点，矿尾不入水冰旧账。1.86 左舷旧位侵入 W05 回程，改审[回送座下接双腔](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#retrofit)。[左舷工业舱](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#works)只预留。V0.47 先做 M02 首件，V0.48 再加入船员。
+
+大型功能区已确认按[扩建规则](docs/olympus/expansion-046.md)比选。[全舰图](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#atlas) · [接口台账第 15 页签](docs/olympus/Olympus-Plan-1.87.xlsx) · [交接](HANDOFF.md) · [恢复](docs/library/RECOVERY.md)。
