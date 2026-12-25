@@ -120,7 +120,7 @@ export function pilotDesk({camera,orbit,pipe,orders,grid,live,position,inside,wa
  $('plReport').onclick=()=>{
   const q=pipe.snapshot()
   const payload={version:'0.44.0',mode:q.demo?'training':'live',station:'P-01',units:'g / s / kPa, kg for issued and B1',
-   lengthM:fixed.length,limits:spec,receipts:q.p,grams:q.b,b1:q.m,readings:q.g,alarm:q.alarm,
+   lengthM:Number(fixed.length.toFixed(2)),limits:spec,receipts:q.p,grams:q.b,b1:q.m,readings:q.g,alarm:q.alarm,
    feeder:grid.s.feeds.pilot,events:q.events.filter(e=>e.demo===q.demo)}
   const a=document.createElement('a')
   a.download='Olympus-P01-'+(q.demo?'training':'live')+'.json'

@@ -46,3 +46,7 @@
 ## 三个执行等级
 
 日常讨论按核心交接定位，三维评审做专项复算和评审备份，正式施工执行本页全部验收及[分级与恢复规则](../../../docs/library/RECOVERY.md#三个执行等级)。复用未变的成果，保留已确认设定。
+
+## 波塞冬固定试验管
+
+按[试运、计量和改装边界](../../../docs/olympus/poseidon.md)检查 P-01。以 pilotSpec.js 为装配与抽换输入。固定管、B1、HAD-01 共用 W06 已入柜清单，按批隔离，由统一舰时驱动。操作岗为 shopWater 和 B1，保留支根盲板、X02 封帽及断口。复核三个库存代际、并发、留样、冲洗和故障人工复通。专项运行 acceptance/pilotClearance.py、walk.py --pilot 与 --water，正式发布运行 --operations 和 acceptance/pilotRelease.py。原评审快照不可用实装数值覆盖。
