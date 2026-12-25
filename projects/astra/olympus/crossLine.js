@@ -1,3 +1,4 @@
+import {book} from './pilotLedger.js'
 import {tally,receipt,restoreIntake,dockBusy,freeSeat,posted} from './hadesLedger.js'
 import {route,distance} from './returnRoutes.js'
 
@@ -13,7 +14,7 @@ export function manifest(s){
  const transit=trip&&trip.t<seal?trip.kg:0
  const q=tally(s.bLine),accepted=received+q.held+q.moving
  const seat=trip&&trip.t>=seal?posted(s.bLine).at(-1).seat:freeSeat(s.bLine)
- return {loads,trip,received,transit,accepted,seat,...q,free:(s.recovered?.[4]||0)-accepted-transit}
+ return {loads,trip,received,transit,accepted,seat,...q,free:(s.recovered?.[4]||0)-accepted-transit-(s.pilot?book(s.pilot).issued:0)}
 }
 export function restoreLine(s,line){
  const valid=q=>Number.isInteger(q)&&q>=1&&q<=4

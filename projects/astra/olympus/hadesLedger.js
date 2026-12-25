@@ -34,7 +34,7 @@ export function tally(line){
 }
 export function receipt(line){
  if(!line.had)return undefined
- return {...line.had,seats:[...posted(line),{id:tally(line).count+1,seat:freeSeat(line)}]}
+ return {...line.had,seats:[...posted(line),{seat:freeSeat(line),id:tally(line).count+1}]}
 }
 export function startBlock(line,seat,lane){
  if(line?.had?.job)return '密封箱轨已占用'
