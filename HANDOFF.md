@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.45.0](docs/olympus/flow.md)**　快速状态见 [CURRENT.md](CURRENT.md)。分流台按 U，实采 V4 分代。复用 W05 原批与 B1，不重复建线。下期 V0.46.0 先评审。
+**现役 [V0.45.0](docs/olympus/flow.md)**　快速状态见 [CURRENT.md](CURRENT.md)。分流台按 U，实采 V4 分代。复用 W05 原批与 B1，不重复建线。档案 1.86 已交 [V0.46.0 得墨忒耳独立三维稿](docs/olympus/demeter-046.md)，等舰长确认后施工。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

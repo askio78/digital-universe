@@ -2,6 +2,14 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.86 · V0.46.0 得墨忒耳矿石与残料独立三维评审
+
+[三维页](https://askio78.github.io/digital-universe/docs/olympus/demeter-046.html#mill) · [设计与边界](../olympus/demeter-046.md) · [总图](../olympus/demeter-046.jpg) · [图册](../olympus/demeter-046.pdf) · [计划](../olympus/Olympus-Plan-1.86.xlsx)
+
+复用 3dc6753 的机械演练和通道。S04 提议后抽，LC-01 回送座向左舷转接复秤与拆解双腔，直列位因侵入后承力架排除。保留 B1、P-01、母港 C、生活区和扩建位。现役仍为 V0.45.0，未变更库存、主入口或运行标签。待舰长确认。
+
+08:23 与 08:37 UTC 体检，4 核、16 GiB、余盘约 19.6 GiB，无内存耗尽，WebGL 2 可用。按增量规则核对 240 个静态包围盒、12 个关联测试文件、无传送往返及 26 个状态、9 种视口。未模拟新设备实际载荷。旧备份保留，按 1.85 完整包加本次评审增量恢复，校验见 08 同版报告。
+
 ## 2026-12-25 · 档案 1.85 · V0.45.0 洁污分流与旋转接口
 
 按舰长确认的 1.84 方案施工。[六岗实装](../olympus/flow.md) · [运行版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill) · [第 13 页签](../olympus/Olympus-V045-Plan.xlsx) · [验收](../olympus/acceptance/history.md)。六阶段提交 fb20535 → 0d93776 → 3eb467c → 7ce4ca4 → 0cd5e5e → 963f9e0（保留第六阶段初检 f1d5c2b）。
