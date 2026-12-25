@@ -1,6 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 · 档案 1.80**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.81**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+**V0.44.0 · 波塞冬固定试验管待确认**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](poseidon-044.md) · [八页图册](poseidon-044.pdf) · [计划表第 10 页签](Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，未施工、未通液。
 
 本卷保留原始设定与历版工程记录。历史章节的“当前”“待确认”和“下一步”均以各自版本为准。[V0.43.0 长交接稿](archive/HANDOFF-v0.43.0.md) · [档案维护与恢复](../library/RECOVERY.md#交接维护)
 
@@ -984,7 +986,7 @@ V0.5 原始活动范围限定在舰首左舷（V0.6 已扩展），沿舰长方�
 
 ## 后续研发建议
 
-下一步按计划先评审 V0.44.0 波塞冬固定试验管。M02 → LC-01 试验段 67.19 米，X02 分支预留 21.8 米。当前未通液。复核阀组、取样、清洗、残液、断电、检修面、人员绕行与同批箱管互斥，确认后再施工。 后续专项按[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule)执行。
+V0.43.0 发布时的后续计划为先评审 V0.44.0 波塞冬固定试验管。M02 → LC-01 试验段 67.19 米，X02 分支预留 21.8 米。当前未通液。复核阀组、取样、清洗、残液、断电、检修面、人员绕行与同批箱管互斥，确认后再施工。 后续专项按[全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule)执行。
 
 1. **扩展水循环试验。** V0.43–47 预留生活供排水与检修空间，V0.48.0 接入[船员日常](#船员入驻与空间预留)与净化能耗，保留库存和累计损耗校验。
 2. **逐件增加可复用资产。** 太阳能翼、散热器和通信设备分别验证安装、收纳、工作状态和供能需求。用同一三维模型导出正交视图检查干涉。

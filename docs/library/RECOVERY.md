@@ -68,6 +68,14 @@ sha256sum "$zipfile"
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
 
+## 档案 1.81 · 波塞冬三维评审
+
+只更新[独立评审页](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch)、[图册](../olympus/poseidon-044.pdf)、[计划表](../olympus/Olympus-Plan-1.81.xlsx)及相关档案。现役为 V0.43.0。未改动运行入口、库存、通道、固定版本或标签。评审前的最新交接为 1.80（9d0d1e0）。
+
+- 在线查看 main 的 [CURRENT](../../CURRENT.md) 和[方案说明](../olympus/poseidon-044.md)。回看原交接请在独立目录使用 9d0d1e0。
+- 离线先按 08 私有校验记录核验压缩包和 SHA-256。在全新目录先解开 V0.43.0 完整工程包（7e73cd8），再解开档案 1.81 累计增量包。允许替换新目录的同路径副本。增量已含 1.80，无需叠加旧档案包。个人库存、K1 和弧高另存。08 附校验记录，00 分件存档，03 单独存放三维网页、图册和四视图。
+- 按[复算步骤](../../projects/astra/reviews/poseidon-044/README.md)重建。全库 SHA256SUMS 含其他作品，完整核验须在全仓库执行。离线恢复以私有报告的清单为准。
+
 ## 档案 1.80 · 快速交接
 
 本次只整理 Markdown。运行基线是 V0.43.0 的 7e73cd8，保留 V0.36.0 至 V0.43.0 固定入口。要回到原发布版，用旧标签或原工程包。恢复最新交接时不要用旧标签覆盖 main 上的新档案。

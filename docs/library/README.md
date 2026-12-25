@@ -1,6 +1,10 @@
 # 数字宇宙 · 资产总目录
 
-**奥林匹斯号 · 档案 1.80**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.81**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+**V0.44.0 · 波塞冬固定试验管待确认**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](../olympus/poseidon-044.md) · [八页图册](../olympus/poseidon-044.pdf) · [计划表第 10 页签](../olympus/Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，未施工、未通液。
+
+[评审离线页](../olympus/poseidon-044.html) · [四视图](../olympus/poseidon-044.jpg) · [独立源稿与复算](../../projects/astra/reviews/poseidon-044/README.md)。以同仓库 V0.43.0 舰体及原管网坐标为基础。图像由本轮三维场景渲染，Three.js 许可内嵌，沿用仓库代码和原创素材许可。
 
 当前运行版和待评审范围以根目录 CURRENT.md 为准。下方版本号对应各项资产交付时的档案。
 

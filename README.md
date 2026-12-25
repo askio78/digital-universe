@@ -1,6 +1,8 @@
 # Digital Universe · 三维资产库
 
-**奥林匹斯号 · 档案 1.80**　[新会话入口](HANDOFF.md) → [当前状态](CURRENT.md)　｜　按需查[设计决定与复用入口](DECISIONS.md)
+**奥林匹斯号 · 档案 1.81**　[新会话入口](HANDOFF.md) → [当前状态](CURRENT.md)　｜　按需查[设计决定与复用入口](DECISIONS.md)
+
+**V0.44.0 · 波塞冬固定试验管待确认**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](docs/olympus/poseidon-044.md) · [八页图册](docs/olympus/poseidon-044.pdf) · [计划表第 10 页签](docs/olympus/Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，未施工、未通液。
 
 > 新会话可直接发送“继续奥林匹斯号。请从 https://github.com/askio78/digital-universe 的 main 先读 HANDOFF.md 和 CURRENT.md，按本次任务查相关小节。只恢复上下文时不要动工。”
 
