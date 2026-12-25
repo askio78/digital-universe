@@ -42,7 +42,11 @@ assert.deepEqual(pilot.pts[0],labs[2])
 assert.deepEqual(pilot.pts.at(-1),pilotEnd)
 assert.equal(pilot.length.toFixed(2),'67.19')
 // Conservative box check for the pilot only. Its first drop starts inside M02.
-const fixed=layout().filter(p=>!p.hub&&!p.planned)
+const fitted=layout().filter(p=>p.owner==='P-01')
+assert.equal(fitted.filter(p=>p.id==='P-01 固定管'&&!p.planned).length,9)
+assert.equal(fitted.filter(p=>p.id==='X02 封帽预留'&&p.planned).length,2)
+assert.equal(fitted.filter(p=>!p.planned).length,14)
+const fixed=layout().filter(p=>!p.hub&&!p.planned&&p.owner!=='P-01')
 for(let i=1;i<pilot.pts.length;i++){
  const a=pilot.pts[i-1],b=pilot.pts[i]
  assert.equal(a.filter((v,j)=>v!==b[j]).length,1)

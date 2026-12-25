@@ -131,7 +131,7 @@ export function damagePanel(opts){
  }
  $('dcSave').onclick=()=>{
   const a=document.createElement('a')
-  const data={version:'0.43.0',...dc.snapshot(),person:position(),bus:grid.bus()}
+  const data={version:'0.44.0',...dc.snapshot(),person:position(),bus:grid.bus()}
   a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
   a.download='Olympus-DC-'+Math.floor(s.time)+'.json'
   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)

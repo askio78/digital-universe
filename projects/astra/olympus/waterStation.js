@@ -1,3 +1,4 @@
+import {borePanel} from './pilotSpec.js'
 import {dropX} from './recovery.js'
 import {circuits,stageName,readings} from './recycling.js'
 import * as T from 'three'
@@ -132,7 +133,7 @@ function buildCollector(root,i){
  }
 }
 // Compact, sealed work cell between the receiver and the local return cartridge.
-export function station(root,i){
+export function station(root,i,blank){
  const {code,x,z,label}=destinations[i],spec=circuits[i]
  const g=new T.Group();g.position.set(x,0,z);root.add(g);g.name=code+' / '+spec.task
  const b=(...p)=>part(g,...p)
@@ -142,7 +143,9 @@ export function station(root,i){
  if(i){
   const floor=i===1?-.58:-.645
   for(const side of [-1,1])b(steel,side*.38,(floor-.48)/2,0,.094,-.48-floor,.25)
-  b(navy,0,floor+.017,0,1.05,.034,.37)
+  const plate=[navy,0,floor+.017,0,1.05,.034,.37]
+  if(blank)borePanel(b,(c,u,y,v,w,h,d)=>blank(c,x+u,y,z+v,w,h,d),...plate,0,0,.062)
+  else b(...plate)
  }
  b(steel,-.241,.99,0,.071,1.09,.071,drum)
  for(const s of [-1,1]){

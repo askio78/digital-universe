@@ -35,7 +35,7 @@ export function pipeNetwork(){
  add(0,[feed,[eco[0],2.24,97.46],eco],431,'live')
  add(0,[[431,2.24,0],[431,2.24,-26.54],[shop[0],2.24,-26.54],[lab[0],2.24,-26.54],lab],0,'live')
  add(0,[[shop[0],2.24,-26.54],shop],0,'live')
- // Reserved pilot pipe only. Pass between L03 and the aft saddle, then
+ // Installed fixed pilot. Pass between L03 and the aft saddle, then
  // return to the original inlet and valve. B1 box transport has its own rig.
  const tee=[322.5,-6.9,-23.6]
  add(3,[shop,[344.18,-2.8,-26.51],[344.18,-2.8,-23.6],[344.18,-6.9,-23.6],tee,[tee[0],-6.9,-6.8],[tee[0],pilotEnd[1],-6.8],[tee[0],pilotEnd[1],1.4],[317.4,pilotEnd[1],1.4],pilotEnd],0,'pilot')

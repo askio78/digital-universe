@@ -19,6 +19,7 @@ export const sections=[
  ['B1 回运线',326,-9,38,43,-10.3,'M02 → G01 下层 → 下送井 → LC-01 · 仅货物通行'],
  ['处理翼',310,12,15,15,-5.61,'C01 / Q01 · 卸货臂、三线处理与回箱吊机'],
  ['设备间',333.5,40,11,21,-5.61,'H01 静态卷扬机 · H02 预留场地'],
+ ['P-01 固定管',331,-10,34,37,-11.3,'M02 到 LC-01 · 固定管、双端快拆和支根盲板。人员走工具水站和密封窗'],
  ['前挂载舱',268,0,11,19,-1.7,'K1 · A1 与 B1 检修接口'],
  ['后挂载舱',364,0,11,19,-1.7,'K1 · A2 与 B2 检修接口'],
  ['动力检修',568,8,96,14,-1.7,'动力间 · 冷却总管与三联主机检修廊'],
@@ -96,8 +97,8 @@ export function atlas(camera,orbit,wake,prepare,exit,ops,berth=()=>mainBay){
    areas[i]=['信使号',b.x,b.z,15,23,b.y-1.7,b.id+' · EX-01 驾驶位、乘客位、储物区与双门']
   }
   const [name,x,z,w,d,y,desc,hub]=areas[i]
-  slider.max=name==='X02 双井'?13.5:['机库双梯','双舷转运'].includes(name)?47:/^H[LR] /.test(name)?12.35:name==='B1 回运线'?10:['舰桥升降井','舰桥应急井'].includes(name)?34:name==='设备间'?10:4
-  slider.value=name==='X02 双井'?11.5:name==='X02 接收层'?3.35:name==='HAD-01 侧取'?3.94:['机库双梯','双舷转运'].includes(name)?46:/^H[LR] /.test(name)?6.15:name==='B1 回运线'?9.7:['舰桥升降井','舰桥应急井'].includes(name)?33:name==='设备间'?5:1.7
+  slider.max=name==='P-01 固定管'?13:name==='X02 双井'?13.5:['机库双梯','双舷转运'].includes(name)?47:/^H[LR] /.test(name)?12.35:name==='B1 回运线'?10:['舰桥升降井','舰桥应急井'].includes(name)?34:name==='设备间'?10:4
+  slider.value=name==='P-01 固定管'?9.3:name==='X02 双井'?11.5:name==='X02 接收层'?3.35:name==='HAD-01 侧取'?3.94:['机库双梯','双舷转运'].includes(name)?46:/^H[LR] /.test(name)?6.15:name==='B1 回运线'?9.7:['舰桥升降井','舰桥应急井'].includes(name)?33:name==='设备间'?5:1.7
   $('areaTitle').textContent=name
   $('areaDesc').textContent=desc
   tabs.forEach((el,j)=>el.classList.toggle('on',i===j))
@@ -135,6 +136,7 @@ export function atlas(camera,orbit,wake,prepare,exit,ops,berth=()=>mainBay){
   try{
    if(index===portIndex)camera.layers.enable(17)
    if(index>portIndex)camera.layers.set(17)
+   if(areas[index][0]==='P-01 固定管'||areas[index][0].startsWith('B1'))camera.layers.enable(31)
    if(areas[index][0].startsWith('B1')||areas[index][0]==='HAD-01 侧取')camera.layers.enable(13)
    if(areas[index][0]==='处理翼'){
     camera.layers.enable(8)

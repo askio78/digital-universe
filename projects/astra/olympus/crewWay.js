@@ -1,3 +1,4 @@
+import {pilot,borePanel,serviceGap} from './pilotSpec.js'
 import {station} from './waterStation.js'
 import {destinations} from './delivery.js'
 import {lookout} from './lookout.js'
@@ -150,21 +151,34 @@ export function buildWay(withX02=false){
  // Fixed service run above the pressure ceiling. The swivel is on R02.
  b(steel,431,2.24,-13.27,.114,.114,26.54)
  b(steel,359.83,2.24,-26.54,142.34,.114,.114)
+ const blanks=new T.Group()
+ blanks.name='M02 / 试验段穿舱封板'
+ root.add(blanks)
+ function blank(c,x,y,z,w,h,d){
+  const m=new T.Mesh(cube,new T.MeshStandardMaterial({color:c,metalness:.24,roughness:.55}))
+  m.position.set(x,y,z);m.scale.set(w,h,d);blanks.add(m)
+ }
+ const [cx,,cz]=pilot[0]
+ function shopPlate(c,x,y,z,w,h,d){
+  if(y<-.6&&Math.abs(x-cx)+serviceGap<w/2&&Math.abs(z-cz)+serviceGap<d/2){
+   borePanel(b,blank,c,x,y,z,w,h,d,cx,cz,serviceGap)
+  }else b(c,x,y,z,w,h,d)
+ }
  const receivers=[1,2].map(i=>{
   const {x,z}=destinations[i]
   b(steel,x,1.86,z,.071,.85,.071)
-  return station(root,i)
+  return station(root,i,i===2?blank:null)
  })
  const syncRoof=lookout(root,b,sign,glass)
  const syncLab=analysisRoom(root,b,sign)
- const syncShop=maintenance(root,b,sign,glass)
+ const syncShop=maintenance(root,shopPlate,sign,glass)
  for(const [c,ms] of batch){
   const mat=c===glass?c:c===cyan?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c,metalness:.24,roughness:.55})
   const mesh=new T.InstancedMesh(cube,mat,ms.length)
   ms.forEach((m,i)=>mesh.setMatrixAt(i,m));root.add(mesh)
  }
  root.traverse(o=>o.layers.enable(1))
- return {root,water:s=>receivers.forEach(fn=>fn(s)),syncRoof,syncShop,syncLab,sync(open,bulk){
+ return {root,openPilot(){blanks.removeFromParent();return blanks.children.length},water:s=>receivers.forEach(fn=>fn(s)),syncRoof,syncShop,syncLab,sync(open,bulk){
   shutters.forEach((g,i)=>g.scale.y=Math.max(.01,1-bulk[i]))
   leaves.forEach((pair,i)=>pair.forEach((m,k)=>m.position.x=links[i>>1]+(2*k-1)*(.54+1.09*open[i])))
  }}

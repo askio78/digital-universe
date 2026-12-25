@@ -4,6 +4,7 @@ import {sectionStops} from './passagePlot.js'
 import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
+import {buildPilot} from './pilotRig.js'
 import {pilotFlow} from './pilotFlow.js'
 import {hadesCargo} from './hadesCargo.js'
 import {hadesTransit,transitHints} from './hadesTransit.js'
@@ -184,7 +185,7 @@ function frame(id){
  if(id==='pressure')dcPanel.study(true)
  if(id==='x02')hx.toggle(true)
  const historical=['fleet','hades','harbour'].includes(id)
- hades.root.visible=stage===4&&!historical
+ pipeRig.root.visible=hades.root.visible=stage===4&&!historical
  berth.hangars.world.visible=berth.craft.visible=!historical&&stage>=4
  if(id==='hangars')flightDesk.toggle(true)
  wake()
@@ -283,7 +284,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.43.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.44.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()
@@ -297,6 +298,11 @@ async function exportAssembly(portOnly){
    const x=copy.getObjectByName(hades.root.name)
    if(x)x.visible=true
    const remove=[]
+   const installed=copy.getObjectByName(pipeRig.root.name)
+   installed.visible=true
+   installed.traverse(o=>{if(o.userData.indicator)remove.push(o)})
+   copy.userData.poseidon={unit:'P-01',from:'M02',to:'LC-01',length:67.19,access:['shopWater','B1'],
+    power:'pilot',maintenanceM:{feed:1.7,drain:1.4,receiver:1.8},X02:'blind / no connection',inventory:'excluded'}
    x?.traverse(o=>{if(o.userData.intakeParcel)remove.push(o)})
    remove.forEach(o=>o.removeFromParent())
    const original=lineRig.fixed.clone()
@@ -618,6 +624,8 @@ const hades=buildHades(ship,lineRig,xport,pressure,rig)
 stages[4].push(hades.root)
 const waterRoute=orders(mission.live,rail,monitor,wake)
 const pipe=pilotFlow(mission.live,waterRoute,grid,pressure,wake)
+const pipeRig=buildPilot(ship,crewHall)
+stages[4].push(pipeRig.root)
 const intake=hadesCargo(mission.live,waterRoute,grid,pressure,wake)
 let nearWater=-1
 $('waterHere').onclick=()=>{
@@ -1787,6 +1795,7 @@ function simulate(dt){
  if(survey||inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)
  if(lock.outside()&&air.auto&&(!inside||monitor.active()&&!monitor.walking()))lock.fly(dt,[0,0,0],false)
  hades.sync(intake,rail.delivery);crewHall.water(rail.delivery)
+ pipeRig.sync(pipe.snapshot())
  crewHall.syncRoof(skyLift)
  plumes(dt,engineState,inside||stage>=3)
  enginePanel()

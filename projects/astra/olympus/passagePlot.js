@@ -10,7 +10,7 @@ import {restriction} from './pathfinder.js'
 
 // Sections with cargo machinery point to the protected crew side.
 export const sectionStops={
- 'X02 接收层':'had1','X02 双井':'HX-A','HAD-01 侧取':'hadService',
+ 'P-01 固定管':'shopWater','X02 接收层':'had1','X02 双井':'HX-A','HAD-01 侧取':'hadService',
  'G01 外廊':'g313','舰桥':'bridge','主轴':'ax316','双舷气闸':'P01',
  '前环居住':'room1','后环总仓':'depot','生态环廊':'R02-arc','物流调度厅':'LC-01',
  '信使号':'gangway','货运甲板':'freight','B1 接收间':'B1','B1 回运线':'B1',

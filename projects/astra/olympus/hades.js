@@ -32,7 +32,7 @@ export function review(id,expand,items,k1){
  // The current installation includes oriented arc segments. Use conservative
  // hull-aligned bounds for that envelope, also reported separately in the study.
  // Legacy siting compares candidates to the hull before its own installation.
- const built=items.filter(o=>!o.hub&&!o.planned&&o.owner!=='X02')
+ const built=items.filter(o=>!o.hub&&!o.planned&&o.owner!=='X02'&&o.owner!=='P-01')
  const fixed=built.filter(o=>o.k!==7).map(o=>o.box)
  const port=built.filter(o=>o.k===7).map(({box,angle=0})=>{
   const [x,y,z,w,h,d]=box,s=Math.abs(Math.sin(angle)),c=Math.abs(Math.cos(angle))

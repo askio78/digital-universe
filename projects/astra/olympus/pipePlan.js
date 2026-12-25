@@ -3,6 +3,7 @@ import {Line2} from 'three/addons/lines/Line2.js'
 import {LineGeometry} from 'three/addons/lines/LineGeometry.js'
 import {LineMaterial} from 'three/addons/lines/LineMaterial.js'
 import {media,pipeNetwork,labs,pilotEnd,pilotValve,pump,radius,rotary,collarX} from './poseidon.js'
+import {volumes} from './pilotSpec.js'
 import {points as b1} from './crossLine.js'
 
 const $=id=>document.getElementById(id),V=a=>new T.Vector3(...a)
@@ -22,7 +23,7 @@ const shots={
 const [eco,lab,shop]=labs
 const names=['前环','后环']
 const hubs=[201,431]
-const stageNames={all:'现有与拟建',live:'现有供水',plan:'拟建管网'}
+const stageNames={all:'现有与拟建',live:'已建管线',plan:'拟建管网'}
 // The geometry stays outside the ship tree. Layers, line thickness and
 // schematic flow never affect GLB, inventory, navigation or ring speed.
 export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
@@ -31,7 +32,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
  const visibility={crew:true,shell:true,cargo:false,space:false,tags:true,pulse:!matchMedia('(prefers-reduced-motion: reduce)').matches}
  let active=false,choice=-1,stage='all',shot='fleet',clock=0,previous=0
  const namedPipe=k=>choice===-2||choice===-1&&k<4||choice===k
- const enabled=l=>namedPipe(l.k)&&(stage==='all'||(stage==='live')===(l.mode==='live'))
+ const enabled=l=>namedPipe(l.k)&&(stage==='all'||(stage==='live')===(l.mode!=='plan'))
  const compact=()=>innerWidth<=960
  const opts={transparent:true,depthTest:false,depthWrite:false,toneMapped:false}
  for(const h of [0,...hubs]){
@@ -46,7 +47,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
  }
  function line(l,color,ref=false){
   const geo=new LineGeometry().setPositions(l.pts.flat())
-  const mat=new LineMaterial({...opts,color,linewidth:2.4,dashed:!ref&&l.mode!=='live'})
+  const mat=new LineMaterial({...opts,color,linewidth:2.4,dashed:!ref&&l.mode==='plan'})
   const mesh=new Line2(geo,mat)
   mesh.computeLineDistances();mesh.renderOrder=ref?94:l.mode==='live'?106:102
   const g=parents[l.hub||0]
@@ -97,12 +98,12 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   symbols.push({parts:[casing,rotor],joint:true})
  }
  // Reserved interface skids and shut-off valve envelopes.
- for(const [p,k,w] of [[pilotEnd,3,2.2],[[320.6,-8.9,4.1],2,1.7],[[322.6,-8.9,3.1],1,1.6],[[333.5,-1,40],6,1.6],[[566,1,8],5,2.4]]){
+ for(const [p,k,w] of [[volumes.receiver.slice(0,3),3,1.60],[[320.6,-8.9,4.1],2,1.7],[[322.6,-8.9,3.1],1,1.6],[[333.5,-1,40],6,1.6],[[566,1,8],5,2.4]]){
   const c=media[k][1],g=new T.Group();parents[0].add(g)
-  glyph(g,new T.BoxGeometry(w,1.35,1.65),p,c,.38)
-  const edge=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w,1.35,1.65)),new T.LineBasicMaterial({...opts,color:c}))
+  glyph(g,new T.BoxGeometry(w,k===3?.94:1.35,k===3?.94:1.65),p,c,.38)
+  const edge=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w,k===3?.94:1.35,k===3?.94:1.65)),new T.LineBasicMaterial({...opts,color:c}))
   edge.position.set(...p);edge.renderOrder=107;g.add(edge)
-  symbols.push({parts:[g],k,planned:true})
+  symbols.push({parts:[g],k,planned:k!==3})
  }
  for(const [x,y,z] of [[343,-6.9,-23.6],pilotValve]){
   const g=new T.Group();parents[0].add(g)
@@ -112,7 +113,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   glyph(g,new T.BoxGeometry(.54,.64,.56),[0,0,0],0x628098,1,107)
   glyph(g,new T.CylinderGeometry(.09,.09,.6,8),[0,.49,0],ice,.94,107)
   glyph(g,new T.TorusGeometry(.42,.059,6,22),[0,.82,0],amber,1,108).rotation.x=Math.PI/2
-  symbols.push({parts:[g],k:3,planned:true})
+  symbols.push({parts:[g],k:3,planned:false})
  }
  for(const g of Object.values(parents))g.traverse(o=>o.layers.set(12))
  function offset(){
@@ -153,8 +154,8 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
  }
  function select(k){
   choice=k
-  if(stage==='live'&&k!==0)stage='all'
-  if(k===3){shot='trial';visibility.cargo=true}
+  if(stage==='live'&&k!==0&&k!==3)stage='all'
+  if(k===3){if(stage==='plan')stage='all';shot='trial';visibility.cargo=true}
   else if(k===5)shot='power'
   else if(k===6||shot==='hangar'||shot==='service'||shot==='pump'||shot==='bridge'||shot==='trial'||shot==='power'||shot==='plant')shot='fleet'
   if(compact())panel(false)
@@ -170,7 +171,8 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
  }
  for(const b of $('pipeStage').children)b.onclick=()=>{
   stage=b.dataset.stage
-  if(stage==='live'){choice=0;shot='spine';aim()}
+  if(stage==='live'){choice=-1;shot='spine';aim()}
+  else if(stage==='plan'&&shot==='trial'){choice=3;shot='spine';aim()}
   else if(choice===0){choice=-1;shot='fleet';aim()}
   refresh()
  }
@@ -209,8 +211,8 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
    return
   }
   if(shot==='plant'||shot==='trial'){
-   if(namedPipe(3)&&!live){
-    pin('LC-01 浓液入口',pilotEnd,amber,'plant',false)
+   if(namedPipe(3)&&!plan){
+    pin('LC-01 独立接收盒',volumes.receiver.slice(0,3),amber,'plant',false)
     pin('M02 油水分离',shop,amber,'trial')
     pin('隔离阀',pilotValve,amber,'plant')
    }
@@ -250,7 +252,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   const shell=visibility.shell&&!joint
   camera.layers.set(12);if(shell)camera.layers.enable(0)
   for(const {body,edge,id,k,planned} of items){
-   const on=k===1?visibility.crew:k===5?visibility.cargo:true
+   const on=k===1?visibility.crew:k===5?visibility.cargo:k!==9||namedPipe(3)&&stage!=='plan'
    body.visible=on&&!planned&&(!joint||['主轴','转接舱','径向接驳'].includes(id))
    const emph=['M01','M02','检疫加工','密封接收间','主轴','G01'].includes(id)
    body.material.opacity=emph?.27:id==='环廊'?.23:.09
@@ -263,8 +265,8 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
    if(wide)wide.visible=mesh.visible&&visibility.space
    if(dot)dot.visible=mesh.visible&&visibility.pulse&&l.length>4
   }
-  for(const {parts,k,joint} of symbols){
-   const on=stage!=='live'&&(joint?rotary.some(namedPipe):namedPipe(k))
+  for(const {parts,k,joint,planned=true} of symbols){
+   const on=(planned?stage!=='live':stage!=='plan')&&(joint?rotary.some(namedPipe):namedPipe(k))
    parts.forEach(o=>o.visible=on)
   }
   const mark=(id,fn)=>{for(const b of $(id).children)b.setAttribute('aria-pressed',String(fn(b.dataset)))}
@@ -276,12 +278,12 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
   for(const b of $('pipeStage').children)b.classList.toggle('on',b.dataset.stage===stage)
   ui.style.setProperty('--accent',media[choice]?.[1]||ice)
   $('pipeTitle').textContent=joint?'拟建旋转接头':choice<0?choice===-1?'水循环总览':'七类管网':media[choice][0]+'管网'
-  $('pipeMetric').textContent=joint?'R '+radius+' m':choice===3?'试验段 '+trial.length.toFixed(1)+' m':stageNames[stage]
+  $('pipeMetric').textContent=joint?'R '+radius+' m':choice===3?'试验段 '+trial.length.toFixed(2)+' m':stageNames[stage]
   $('pipeDesc').textContent=joint?'固定环槽与旋转集管同轴，分设净水、再生水、废水和供氧接口。主轴中心保留人员通道。':
-   stage==='live'?'W05 供水路径示意。环上支路随 R02 转动，轴心交接以蓝色圆环表示。':
-   choice===3?'M02 → LC-01 沿 G01 下方布管，两端设隔离阀。仅 B1 箱运已通。可叠加粉色物流线对照。':
-   media[choice]?.[2]||(stage==='plan'?'仅显示拟建管线和预留接口。选择单一介质或切换到试验段查看布置。':'蓝色实线为 W05 供水路径。其余管网按功能分层，优先验证浓液试验段。点选介质可单独查看。')
-  $('pipeNote').textContent=visibility.space?'半透明外圈预留 1.3 m 检修宽度，穿舱孔与设备净空仍需复核。':'拖动旋转，滚轮缩放。光点仅示流向，未计算压力与流量。'
+   stage==='live'?'已建 W05 供水与 P-01 固定试验管。旋转接头仍待评审。':
+   choice===3?'M02 → LC-01 · P-01 试验管已建。B1 箱运独立，X02 支段封帽，M01 待建。':
+   media[choice]?.[2]||(stage==='plan'?'仅显示拟建管线和预留接口。选择单一介质或切换到试验段查看布置。':'蓝色实线为 W05 供水路径。橙色实线为 P-01 固定管，虚线待建。点选介质可单独查看。')
+  $('pipeNote').textContent=visibility.space?'半透明 1.3 m 为检修参考宽度，人员只走安全侧。':'拖动旋转，滚轮缩放。光点仅作流向示意。泵压与在管量见固定管控制台。'
   labels();wake()
  }
  const vector=new T.Vector3()
@@ -296,7 +298,7 @@ export function pipePlan({root,rotors,items,camera,orbit,wake,frame}){
    orbit.target.copy(pos);orbit.update()
   }
   const phase=shot==='front'||shot==='rear'?names[Number(shot==='rear')]+'相位 '+Math.floor((rotors[shot==='front'?201:431].rotation.x*180/Math.PI%360+360)%360)+'°　/　拟建接口':
-   (choice<0?choice===-1?'水循环':'全部介质':media[choice][0])+'　·　'+(stage==='all'?'布局评审':stageNames[stage])
+   (choice<0?choice===-1?'水循环':'全部介质':media[choice][0])+'　·　'+(stage==='all'?'实装与预留':stageNames[stage])
   if($('pipePhase').textContent!==phase)$('pipePhase').textContent=phase
   for(const {mesh,mat,dot,curve,l} of lines){
    if(!mesh.visible)continue
