@@ -20,7 +20,9 @@ export function shelves(rows,sector,lane){
    stored.push(slot(kind,i));counts[kind]++
    if(!kind)occupied.add(i)
   }
-  stored.push(slot(2,counts[2]++))
+  const index=counts[2]++
+  // Keep the original socket reserved until the matching receipt is archived.
+  if(!row.residueAt)stored.push(slot(2,index))
  }
  const kind=lane<0?0:1
  let free=0
@@ -43,7 +45,7 @@ export function balance(rows){
  const total=[0,0,0]
  for(const row of rows){
   total[row.lane<0?0:1]+=Math.round(available(row)*10)
-  total[2]+=160-row.product
+  if(!row.residueAt)total[2]+=160-row.product
  }
  return total.map(n=>n/10)
 }

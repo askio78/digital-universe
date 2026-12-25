@@ -108,7 +108,7 @@ export function orders(live,rail,monitor,wake){
  }
  function start(order){
   const {id,to,kg}=order
-  job=request(all(),id,to,kg,source.state.loops);t=0;speed=1;error=notice=''
+  job=request(all(),id,to,kg,source.state.loops,source.state.flow?.grey);t=0;speed=1;error=notice=''
   state.pose=dispatchPose(job,t)
   live.busy=true
   rail.liveStock=source;rail.refreshStock=true
@@ -160,7 +160,7 @@ export function orders(live,rail,monitor,wake){
    if(!job.signed&&t>=job.seal){
     try{
      if(!state.demo)live.unchanged()
-     acknowledge(all(),job,t,source.state.loops)
+     acknowledge(all(),job,t,source.state.loops,source.state.flow?.grey)
      if(!state.demo){delete live.state.order;live.write()}
      stock()
     }catch(e){

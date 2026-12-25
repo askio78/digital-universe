@@ -18,21 +18,21 @@ export function sources(rows){
   return {id:row.id,sector:row.sector,i,kg:available(row),slot:socket(row.sector,0,i)}
  })
 }
-export function request(rows,id,to,kg,steps){
+export function request(rows,id,to,kg,steps,diverted){
  const source=sources(rows).find(r=>r.id===id)
  if(!source||!Number.isInteger(to)||!destinations[to]||!Number.isInteger(kg)||kg<1||kg>source.kg)throw Error('请检查批次和申领量')
- if(kg>ledger(totals(rows)[to],to,steps?.[to]).free)throw Error('接收罐余量不足')
+ if(kg>ledger(totals(rows)[to],to,steps?.[to],diverted).free)throw Error('接收罐余量不足')
  const travel=1.3+Math.abs(source.slot.x)/2.45
  const pump=2*travel+5
  const seal=pump+kg*.42+destinations[to].seconds+2
  return {source,to,kg,travel,pump,seal,end:seal+2*travel+5}
 }
-export function acknowledge(rows,job,t,steps){
+export function acknowledge(rows,job,t,steps,diverted){
  if(t<job.seal||job.signed)return false
  const {source,to,kg}=job
  const row=rows.find(r=>r.id===source.id)
  if(!row||available(row)!==source.kg)throw Error('来源批次已变更')
- request(rows,source.id,to,kg,steps)
+ request(rows,source.id,to,kg,steps,diverted)
  row.sent??=[0,0,0]
  row.sent[to]+=kg
  job.signed=true

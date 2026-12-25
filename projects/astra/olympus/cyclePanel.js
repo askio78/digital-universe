@@ -7,7 +7,7 @@ export function cyclePanel(state,live,source,stock,wake){
  let rate=1,last=''
  for(const [i,d] of destinations.entries())select.add(new Option(d.code+'　'+d.label,i))
  function load(){
-  state.books=accounts(totals(source().rows()),source().state.loops)
+  state.books=accounts(totals(source().rows()),source().state.loops,source().state.flow?.grey)
   state.levels=state.books.map(b=>b.clean)
   last=''
  }
@@ -66,6 +66,7 @@ export function cyclePanel(state,live,source,stock,wake){
   if(jobs[i]||live.returning)return
   try{
    if(!state.demo)live.unchanged()
+   if(!i&&source().state.flow?.job?.kind==='grey')throw Error('本批已由废水支路锁定')
    jobs[i]=begin(state.books[i],i,auto)
    errors[i]=notes[i]=''
   }catch(e){errors[i]=e.message}
@@ -85,7 +86,7 @@ export function cyclePanel(state,live,source,stock,wake){
    try{
     if(!state.demo)live.unchanged()
     const s=source().state
-    s.loops=settle(totals(source().rows()),s.loops,job)
+    s.loops=settle(totals(source().rows()),s.loops,job,s.flow?.grey)
     if(!state.demo)live.write()
     stock()
     if(job.auto)jobs[i]=begin(state.books[i],i,false)

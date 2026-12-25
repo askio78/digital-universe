@@ -2,7 +2,7 @@
 // tickets keep their original sequence and are never counted as M01 receipts.
 import {spec,bore,book} from './pilotLedger.js'
 import {installed} from './flowSpec.js'
-export const freshFlow=()=>({proofs:0,services:0,refill:0,lab:[],grey:[],moves:[],gate:''})
+export const freshFlow=(since=0)=>({since,proofs:0,services:0,refill:0,lab:[],grey:[],moves:[],gate:''})
 export const holdNames={operator:'人工停机',power:'供电中断',heat:'热控保护',access:'舱区隔离',leak:'检漏带报警',block:'断流或堵塞',full:'接收位已满',quality:'水质隔离',restart:'读档保位',conflict:'库存冲突',rotation:'后环失步',valve:'阀位失配'}
 export const wetKind=kind=>['lab','proof','service'].includes(kind)
 export const freightKind=kind=>kind==='can'||kind==='residue'

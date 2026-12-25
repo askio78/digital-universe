@@ -1,3 +1,4 @@
+import {restoreFlow} from './flowJobs.js'
 import {restorePilot} from './pilotLedger.js'
 import {restoreLine} from './crossLine.js'
 import {accounts} from './recycling.js'
@@ -17,7 +18,7 @@ export function deposit(s,row){
 }
 export function decode(raw){
  const f=JSON.parse(raw)
- if(f?.schema!==(f?.pilot!==undefined?'olympus/water/3':f?.bLine?.had!==undefined?'olympus/water/2':'olympus/water/1'))throw Error('不支持的库存格式')
+ if(f?.schema!==(f?.flow!==undefined?'olympus/water/4':f?.pilot!==undefined?'olympus/water/3':f?.bLine?.had!==undefined?'olympus/water/2':'olympus/water/1'))throw Error('不支持的库存格式')
  const s=initial()
  for(const k of Object.keys(s)){
   const n=f[k]
@@ -40,23 +41,24 @@ export function decode(raw){
    deposit(s,row)
   }
  }
- const books=accounts(totals(s.r02||[]),f.loops)
+ const books=accounts(totals(s.r02||[]),f.loops,f.flow?.grey)
  if(f.recovered!==undefined){checkRecovery(books,f.recovered);s.recovered=f.recovered}
  if(f.loops)s.loops=f.loops
  if(f.order){
   const {id,to,kg}=f.order
-  request(s.r02||[],id,to,kg,s.loops)
+  request(s.r02||[],id,to,kg,s.loops,f.flow?.grey)
   s.order={id,to,kg}
  }
  if(f.bLine!==undefined)s.bLine=restoreLine(s,f.bLine)
  if(f.pilot!==undefined)s.pilot=restorePilot(s,f.pilot)
+ if(f.flow!==undefined)s.flow=restoreFlow(s,f.flow)
  if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*(s.r02?.length||0))%10||s.water+s.grey>100||s.grey%10||
     s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*(s.r02?.length||0))throw Error()
  return s
 }
 // Preserve a canonical order even if an order and a local cycle finish concurrently.
-export const encode=({loops,order,recovered,r02,pilot,bLine,...s})=>JSON.stringify({...s,
- bLine:bLine&&{loads:bLine.loads,trip:bLine.trip,had:bLine.had},pilot,r02:r02?.map(({bin,...r})=>r),loops,recovered,order,schema:pilot?'olympus/water/3':bLine?.had?'olympus/water/2':'olympus/water/1'})
+export const encode=({loops,order,recovered,r02,pilot,bLine,flow,...s})=>JSON.stringify({...s,
+ bLine:bLine&&{loads:bLine.loads,trip:bLine.trip,had:bLine.had},pilot,r02:r02?.map(({bin,residueAt,...r})=>r),loops,recovered,order,flow,schema:flow?'olympus/water/4':pilot?'olympus/water/3':bLine?.had?'olympus/water/2':'olympus/water/1'})
 export function operations(s,slots,berthed){
  const tank=slots.includes('TK-01'),rack=slots.includes('FR-02')
  return {

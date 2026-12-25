@@ -8,23 +8,26 @@ export const dropX=[2.38,-3.46,-3.04]
 export function checkRecovery(books,counts){
  if(!Array.isArray(counts)||counts.length!==6)throw Error('回收记录无效')
  for(let k=0;k<6;k++){
-  const b=books[k>>1],max=k%2?Math.floor(b.step/2):b.residue
+  const b=books[k>>1],max=k%2?(k===1?b.residue:Math.floor(b.step/2)):b.residue
   if(!Number.isSafeInteger(counts[k])||counts[k]<0||counts[k]>max)throw Error('回收数量超出产出')
  }
 }
 export function recoveryBook(rows,s){
- const books=accounts(totals(rows),s.loops),counts=s.recovered??[0,0,0,0,0,0]
+ const books=accounts(totals(rows),s.loops,s.flow?.grey),counts=s.recovered??[0,0,0,0,0,0]
  checkRecovery(books,counts)
- const pending=books.map((b,i)=>[b.residue-counts[2*i],Math.floor(b.step/2)-counts[2*i+1]])
+ const pending=books.map((b,i)=>[b.residue-counts[2*i],(i?Math.floor(b.step/2):b.residue)-counts[2*i+1]])
  const empty=sources(rows).filter(a=>a.kg===0)
  const tanks=rows.filter(r=>r.retired).length
  let spare=0,reused=0
  const received=Array(rows.length+1).fill(0)
- for(const r of rows)if(r.retired)received[r.retired]++
+ for(const r of rows)if(r.retired){
+  received[r.retired]++
+ }
  for(let n=1;n<=rows.length;n++){
   if(spare){spare--;reused++}
   spare+=received[n]
  }
+ if(s.flow){const b=canBook(rows,s.flow);spare=b.ready.length;reused=b.used.size}
  return {counts,pending,empty,tanks,reused,spare,liquid:counts[0]+counts[2]+counts[4],filters:counts[1]+counts[3]+counts[5]}
 }
 export function queueFor(rows,s,area,kind='both'){
@@ -57,7 +60,7 @@ export function signReturn(rows,s,job,t){
  }else{
   const next=s.recovered?.slice()||[0,0,0,0,0,0]
   next[2*job.i+job.k]+=job.qty
-  checkRecovery(accounts(totals(rows),s.loops),next)
+  checkRecovery(accounts(totals(rows),s.loops,s.flow?.grey),next)
   s.recovered=next
  }
  job.signed=true
@@ -86,4 +89,24 @@ export function returnPose(job,t){
  return {i,k,x,phase,progress,reach,grip,lift,inset,extend,receive,
   cargoX:t<4.7?0:t>=12.5?dx:x,cargoZ:t<4.7?.31+.52*tray(extend):t>=12.5?.31+.52*tray(receive):.83+inset,
   visible:t<seal,qty:job.qty}
+}
+
+// Pre-V4 deposits drew washed cans automatically. Replay that FIFO exactly
+// once. From the fork onward only physically returned cans can be reused.
+export function canBook(rows,f){
+ const legacy=[],retired=new Map(),used=new Map(),ready=[]
+ rows.forEach(r=>{
+  if(!r.retired)return
+  if(!retired.has(r.retired))retired.set(r.retired,[])
+  retired.get(r.retired).push(r.id)
+ })
+ for(let n=1;n<=f.since;n++){
+  if(legacy.length)used.set(legacy.shift(),rows[n-1].id)
+  legacy.push(...(retired.get(n)||[]))
+ }
+ for(let n=f.since;n<=rows.length;n++){
+  if(n>f.since&&ready.length)used.set(ready.shift(),rows[n-1].id)
+  for(const m of f.moves)if(m.kind==='can'&&m.at===n)ready.push(m.id)
+ }
+ return {ready,used}
 }
