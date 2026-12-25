@@ -1,7 +1,8 @@
 """Self-contained WebGL acceptance run with a fresh, isolated storage origin.
 
 Use Python 3 and Playwright with Chromium or set CHROMIUM to an installed
-browser executable. Add --operations to repeat the cross-deck flight, field
+browser executable. Combine targeted cases (e.g. --water --pilot). The
+--operations option always selects all cases, including cross-deck flight, field
 service, berth interlocks, power plant, damage control, jump pads, HAD-01, P-01 and the water chain from new save files. Run after npm ci in projects/astra. No project files are
 written, and the browser receives no network responses except this build.
 """
@@ -9,7 +10,11 @@ from pathlib import Path
 from subprocess import check_output
 import os
 import shutil
-import sys
+# Resolve options before loading Playwright or building the temporary scene.
+if __name__ == "__main__":
+    from case_selection import browser_args
+    tests = browser_args()
+
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
@@ -1179,21 +1184,6 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["pilot", "intake", "x02", "pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
-            if "--pilot" in sys.argv:
-                tests = ["pilot"]
-            if "--water" in sys.argv:
-                tests = ["water"]
-            if "--intake" in sys.argv:
-                tests = ["intake"]
-            if "--x02" in sys.argv:
-                tests = ["x02"]
-            if "--energy" in sys.argv:
-                tests = ["energy"]
-            if "--pressure" in sys.argv:
-                tests = ["pressure", "pads"]
-            if "--pads" in sys.argv:
-                tests = ["pads"]
             for test in tests:
                 page = browser.new_page(viewport={"width": 1152, "height": 736})
                 page.on("pageerror", lambda e: errors.append(str(e)))

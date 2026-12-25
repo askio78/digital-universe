@@ -2,7 +2,7 @@
 
 ## 最高建造原则 · 全舰一体化与无缝通行
 
-所有建造、改装与退役都服务于一艘可生活、作业和远航的完整母舰。关闭快捷传送后，同一名舰员必须能从气闸出入母舰，通过实体通路往返所有已开放功能区，并在安全的现场位置操作或观察。人员离开、切换镜头或收起界面时，各系统仍按同一舰上时间、资源与安全联锁运行。每次验收都要检验无传送往返及离岗运行。[设计规范和验收条件](../../../docs/olympus/design-standard.md)
+所有建造、改装与退役都服务于一艘可生活、作业和远航的完整母舰。关闭快捷传送后，同一名舰员必须能从气闸出入母舰，通过实体通路往返所有已开放功能区，并在安全的现场位置操作或观察。人员离开、切换镜头或收起界面时，各系统仍按同一舰上时间、资源与安全联锁运行。每个改动功能区须验证无传送往返及离岗运行。每个正式运行版均核核心安全和恢复。[设计规范和验收条件](../../../docs/olympus/design-standard.md)
 
 ## 设施与通路
 
@@ -22,7 +22,7 @@
 
 ## 分区气密与工作点
 
-改动前查[分区和撤离表](../../../docs/olympus/pressure.md)。按 pressureSpec.js 实际步行面定义安全边界。pressure.js 由 shipWatch.js 驱动，pressureBoundary.js 与 damageOps.js 共用门禁和设备联锁。复验主电中断下的受损区双闸、四部主梯与备用通道、主轴两端和 G01 绕行、人员安全后维修复压与人工复通。保留 DC-X1、X2。工作点跟随 passages.js 路网，用 jumpPads.js 选安全落点，默认关闭且故障锁定。使用传送不能替代实体通行。专项复测可用 walk.py 的 --pressure 和 --pads，发布仍跑 --operations。
+改动前查[分区和撤离表](../../../docs/olympus/pressure.md)。按 pressureSpec.js 实际步行面定义安全边界。pressure.js 由 shipWatch.js 驱动，pressureBoundary.js 与 damageOps.js 共用门禁和设备联锁。复验主电中断下的受损区双闸、四部主梯与备用通道、主轴两端和 G01 绕行、人员安全后维修复压与人工复通。保留 DC-X1、X2。工作点跟随 passages.js 路网，用 jumpPads.js 选安全落点，默认关闭且故障锁定。使用传送不能替代实体通行。专项复测可用 walk.py 的 --pressure 和 --pads，完整验收跑 --operations。
 
 ## 哈迪斯接收和改装
 
@@ -39,14 +39,18 @@
 
 重要版本发布时同步核对仓库根目录的 HANDOFF.md，更新工程基线、已确认设计、待评审事项与体验链接。
 
-每个新增或改装的功能区均需更新 passages.js、人员路线和验收覆盖。详情见[通行与离岗复测](../../../docs/olympus/continuous-access.md)。在仓库根目录运行全套 *.test.js，再执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。保留既有实体通路、停用理由、现场与离岗证据。按[恢复规则](../../../docs/library/RECOVERY.md)分项提交并同步日志、工程包和校验结果。
+每个新增或改装的功能区均需更新 passages.js、人员路线和验收覆盖。详情见[通行与离岗复测](../../../docs/olympus/continuous-access.md)。从仓库根目录运行 `python3 -B projects/astra/olympus/acceptance/plan.py --json` 选测，按实装补足专项。完整验收运行全套 *.test.js 和 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。保留既有实体通路、停用理由、现场与离岗证据。按[恢复规则](../../../docs/library/RECOVERY.md)分项提交并同步日志、工程包和校验结果。
 
-发布前另跑 `node projects/astra/olympus/acceptance/egress.mjs`，按实装说明核查双井、G01 共同失效及各区退路。重要版本先做[云端体检](../../../docs/library/RECOVERY.md#重要版本发布前的云端体检)，记录内存、CPU、磁盘、工具与 WebGL 2，用隔离存档验证，再按原规则核对备份。
+撤离路径、损管或相关空间变更及完整验收时另跑 `node projects/astra/olympus/acceptance/egress.mjs`，按实装说明核查双井、G01 共同失效及各区退路。重要版本先做[云端体检](../../../docs/library/RECOVERY.md#重要版本发布前的云端体检)，记录内存、CPU、磁盘、工具与 WebGL 2，用隔离存档验证，再按原规则核对备份。
 
 ## 三个执行等级
 
-日常讨论按核心交接定位，三维评审做专项复算和评审备份，正式施工执行本页全部验收及[分级与恢复规则](../../../docs/library/RECOVERY.md#三个执行等级)。复用未变的成果，保留已确认设定。
+日常讨论按核心交接定位，三维评审做专项复算和评审备份，正式施工按本页相关专项、[增量验收规则](../../../docs/olympus/acceptance/README.md)及[分级与恢复规则](../../../docs/library/RECOVERY.md#三个执行等级)执行。复用未变的成果，保留已确认设定。
+
+## 增量验收
+
+V0.44.0 为[完整基线](../../../docs/olympus/acceptance/history.md)。V0.45.0 起先查[依赖表](../../../docs/olympus/acceptance/modules.md)，按阶段核改动、关联和新风险。正式版用 `--release` 对比上次验收版，核核心安全、无传送、离岗、成品与备份恢复。共享规则、重大结构、里程碑或影响不明以 `--risk` 升级全检，每五版全检，首次计划 V0.49.0。维护表格、实测和复用出处，未核准的记录不得沿用。
 
 ## 波塞冬固定试验管
 
-按[试运、计量和改装边界](../../../docs/olympus/poseidon.md)检查 P-01。以 pilotSpec.js 为装配与抽换输入。固定管、B1、HAD-01 共用 W06 已入柜清单，按批隔离，由统一舰时驱动。操作岗为 shopWater 和 B1，保留支根盲板、X02 封帽及断口。复核三个库存代际、并发、留样、冲洗和故障人工复通。专项运行 acceptance/pilotClearance.py、walk.py --pilot 与 --water，正式发布运行 --operations 和 acceptance/pilotRelease.py。原评审快照不可用实装数值覆盖。
+按[试运、计量和改装边界](../../../docs/olympus/poseidon.md)检查 P-01。以 pilotSpec.js 为装配与抽换输入。固定管、B1、HAD-01 共用 W06 已入柜清单，按批隔离，由统一舰时驱动。操作岗为 shopWater 和 B1，保留支根盲板、X02 封帽及断口。复核三个库存代际、并发、留样、冲洗和故障人工复通。专项运行 acceptance/pilotClearance.py、walk.py --pilot 与 --water，正式发布检查双岗与 acceptance/pilotRelease.py，完整验收运行 --operations。原评审快照不可用实装数值覆盖。

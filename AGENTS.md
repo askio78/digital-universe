@@ -2,4 +2,4 @@
 
 仅在处理奥林匹斯号时，先看根目录 [HANDOFF.md](HANDOFF.md) 和 [CURRENT.md](CURRENT.md)。按任务查 [DECISIONS.md](DECISIONS.md) 对应节。修改母舰工程前再读 [建造原则](projects/astra/olympus/AGENTS.md)。其他作品沿用各自说明。
 
-按 [HANDOFF 的三个执行等级](HANDOFF.md#三个执行等级)确定本次范围。正式施工必须验证全舰与恢复能力。
+按 [HANDOFF 的三个执行等级](HANDOFF.md#三个执行等级)确定本次范围。V0.45.0 起按[增量验收规则](docs/olympus/acceptance/README.md)选测。以 V0.44.0 为完整基线。阶段核改动与关联，正式版加核心安全和恢复，触发风险或每五个正式版全检。

@@ -1,6 +1,6 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 · 档案 1.82**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.83**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
 **V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](poseidon.md) · [六页手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](Olympus-V044-Plan.xlsx)
 
@@ -10,7 +10,15 @@ M02 → LC-01 九段 67.19 米，双端向舰腹抽换。B1 独立签收，不�
 
 ## 三个执行等级
 
-**日常讨论**先读交接与当前状态，按题补查。**三维方案评审**复用已建资产，检查关联接口和专项净距、通行与联锁，备份评审资料并等待确认。**正式版本施工**先核对恢复点与环境，再分阶段建造、全舰回归、发布和双端备份，验证恢复。所有后续工作遵守[分级细则](../library/RECOVERY.md#三个执行等级)，节省重复工作，保留全部历史成果。
+**日常讨论**先读交接与当前状态，按题补查。**三维方案评审**复用已建资产，检查关联接口和专项净距、通行与联锁，备份评审资料并等待确认。**正式版本施工**先核对恢复点与环境，再分阶段建造、按变更验收、发布和双端备份，验证恢复。所有后续工作遵守[分级细则](../library/RECOVERY.md#三个执行等级)，节省重复工作，保留全部历史成果。
+
+## 档案 1.83 · 增量验收
+
+[增量验收](acceptance/README.md) · [模块依赖表](acceptance/modules.md) · [历史验收记录](acceptance/history.md)
+
+**以 V0.44.0 为完整基线，自 V0.45.0 起执行。** 文档核对内容与恢复，局部外观查绘制和碰撞，设备查本体和直接接口，新模块加通路、净距及联锁。正式版从上一次合格运行版合并各阶段结果，加核心安全、实际页面和独立恢复。每五个正式运行版全舰验收一次，首次排在 V0.49.0。公共系统、重大结构、里程碑或影响不明立即全检。复用需保留来源和边界，失败或缺证据先补验。正式版备份不减项。
+
+V0.45.0 洁污分流与旋转接口先按 M01、R02 / E02、W05、W06、B1 与 P-01 复核。保持 X02 断开、箱轨独立、船员与改装预留。三维评审和施工仍待启动。
 
 ## 档案 1.82 · 波塞冬实装与后续
 

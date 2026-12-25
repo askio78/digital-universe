@@ -2,6 +2,16 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.83 · 增量验收
+
+[规则与工具](../olympus/acceptance/README.md) · [模块依赖表](../olympus/acceptance/modules.md) · [历史验收记录](../olympus/acceptance/history.md) · [恢复说明](RECOVERY.md#档案-183--增量验收与恢复)
+
+- **适用范围**　按已确认的规则更新档案和验收工具。以 [V0.44.0 / 72ca795](https://github.com/askio78/digital-universe/tree/v0.44.0) 为完整基线。V0.45.0 起阶段按改动与关联验收，正式版合并各段、核核心安全和恢复。每五个正式运行版全检，首次计划 V0.49.0。公共系统、重大结构、里程碑或风险不明时立即全检。保留三级执行、重要发布体检、无传送往返、离岗和双端备份要求。
+- **交接**　同步设计规范、工程档案、维护入口与恢复步骤。修订维护者清单中旧的 88 项计数、计划表链接和存档读取顺序，按现役 V3、V2、V1 记录。历史发布说明保留原时点结论。
+- **工具**　[只读选测](../../projects/astra/olympus/acceptance/plan.py)直接读取 27 组依赖，覆盖 162 个源码文件和 92 个测试文件。核对基线 263 项输入和 6 项原验收脚本指纹。直接引用必测，间接引用单列待核。正式记录需补实测、复用、限制与恢复依据。浏览器选项可合并、去重，保留原场景和完整入口。
+- **本次实测**　[12 组离线测试](../../projects/astra/olympus/acceptance/test_plan.py)通过。隔离副本验证跨阶段汇总、未知文件、缺件、公共系统和第五版升级。隔离浏览器合跑 `--pilot --pilot --intake`，P-01 无传送双岗、干式抽换、HAD-01 与 B1 联动通过，重复项只运行一次。核对链接、归属和历史指纹。未重复运行整舰或重建网页。
+- **版本与留档**　现役入口及固定页不变。没有改动设备、存档、历史运行标签或推进 V0.45.0。GitHub 以本次档案提交定位。00 追加修订文档和快照，03 沿用原资源，08 保存档案增量包和私有校验报告。空目录恢复、远端状态及上传校验按 08 同提交报告核对。
+
 ## 2026-12-25 · 档案 1.82 与 V0.44.0 正式发布
 
 **波塞冬 P-01 固定试验管**　[在舰上定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [双端实操](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去水站](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [实装和限制](../olympus/poseidon.md) · [图解](../../assets/olympus/Olympus-V044-Guide.pdf) · [验收表](../olympus/Olympus-V044-Plan.xlsx)

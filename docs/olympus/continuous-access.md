@@ -1,6 +1,6 @@
 # 奥林匹斯号 V0.44.0 · 全舰通行与离岗验收
 
-[从 L01 进入舰内导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#aboard) · [旋转查看全舰人员路线](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#crewRoutes) · [在线开发计划表](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [下载 Excel 计划与通行清单](Olympus-V043-Plan.xlsx) · [从 L01 到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/had1) · [接收与待援](hades.md)
+[从 L01 进入舰内导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#aboard) · [旋转查看全舰人员路线](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#crewRoutes) · [在线开发计划表](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [下载 Excel 计划与通行清单](Olympus-V044-Plan.xlsx) · [从 L01 到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/had1) · [接收与待援](hades.md)
 
 **最高建造原则**　同一名舰员能够经气闸出入母舰，在关闭快捷传送的条件下往返每个已开放功能区。人走开后，作业仍按舰上时间、资源和安全联锁继续。观察镜头、规划图和操作面板都读取同一套设备状态。每次增建都要复验去程、现场、回程和离岗后的结果。
 
@@ -88,6 +88,10 @@
 
 ## 维护者复测
 
+以下为 V0.44.0 完整验收中的通行部分。V0.45.0 起按[增量验收规则](acceptance/README.md)和[模块依赖表](acceptance/modules.md)选测。施工只走受影响路线及相邻接口。正式版本另核住舱、出入舰、离岗与双岗代表路线和恢复。每五版或触发公共安全、重大结构、里程碑及不明影响时跑完整范围。
+
+档案 1.83 起，维护分支的 `walk.py` 可用 `--pilot --water` 合并多个专项，同项只跑一次。`--pressure` 连同 `--pads` 检查。`--operations` 一次跑齐所有场景，原标签上的旧脚本用原命令。
+
 从仓库根目录执行。使用 Node.js 24、Python 3、Python Playwright 和 Chromium。系统已有 Chromium 时可设置环境变量 `CHROMIUM` 指向该程序。
 
 ```bash
@@ -98,7 +102,7 @@ node projects/astra/olympus/acceptance/egress.mjs
 python3 -B projects/astra/olympus/acceptance/walk.py --operations
 ```
 
-88 个源码测试文件覆盖通路、设备、库存、模型与联锁。浏览器脚本在临时来源构建隔离测试页，驱动实际运动控制与界面，固定模拟步长，省略逐帧绘制。先连续走完 110 处并回 L01，再测两处选装与三档弧高。加 `--operations` 另开独立存档核对 21 区撤离、AX 两端与 G01 绕行、传送联锁、两舷失电返舱、黑启动、P3 热保护、01 失电制动和联锁、双向泄漏、卡滞、中止回稳、飞行、机务与 B1 并行的 20 kg 交接。它不评估帧率。正式网页另行检查绘制、按键、窄屏与 GLB 导出。 还须检验两井共因故障、下层待援、侧取断电、原轨补发、V1 与 V2 库存隔离和恢复，见[实装复验](hades.md#复测与源文件)。
+V0.44.0 的 92 个源码测试文件覆盖通路、设备、库存、模型与联锁。浏览器脚本在临时来源构建隔离测试页，驱动实际运动控制与界面，固定模拟步长，省略逐帧绘制。路网场景连续走完 110 处并回 L01，再测两处选装与三档弧高。加 `--operations` 另开独立存档核对 21 区撤离、AX 两端与 G01 绕行、传送联锁、两舷失电返舱、黑启动、P3 热保护、01 失电制动和联锁、双向泄漏、卡滞、中止回稳、飞行、机务与 B1 并行的 20 kg 交接。它不评估帧率。正式网页另行检查绘制、按键、窄屏与 GLB 导出。还须检验两井共因故障、下层待援、侧取断电、原轨补发、P-01、B1 与 HAD-01 并行、V1 / V2 保留和 V3 恢复，见[哈迪斯复验](hades.md#复测与源文件)与[波塞冬实装](poseidon.md)。
 
 程序从 [passages.js](../../projects/astra/olympus/passages.js) 读取目的地，用 [pathfinder.js](../../projects/astra/olympus/pathfinder.js) 计算同一通行面的可接入路段，再交 [walkGuide.js](../../projects/astra/olympus/walkGuide.js) 请求普通行走和换乘。设备由 [shipWatch.js](../../projects/astra/olympus/shipWatch.js) 与主循环推进。整舰 GLB 根节点的 `extras.personnel.points` 带 112 个编号、类型、参考面和面内 X、Z。环廊使用展开坐标，不能直接当世界坐标。GLB 是静态导出。
 

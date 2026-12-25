@@ -1,6 +1,8 @@
 # Digital Universe · 三维资产库
 
-**奥林匹斯号 · 档案 1.82**　[新会话入口](HANDOFF.md) → [当前状态](CURRENT.md)　｜　按需查[设计决定与复用入口](DECISIONS.md)
+**奥林匹斯号 · 档案 1.83**　[新会话入口](HANDOFF.md) → [当前状态](CURRENT.md)　｜　按需查[设计决定与复用入口](DECISIONS.md)
+
+[增量验收](docs/olympus/acceptance/README.md) · [模块依赖表](docs/olympus/acceptance/modules.md) · [历史验收记录](docs/olympus/acceptance/history.md)　｜　V0.44.0 完整基线，V0.45.0 起执行。
 
 **V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](docs/olympus/poseidon.md) · [六页手册](assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](docs/olympus/Olympus-V044-Plan.xlsx)
 

@@ -1,0 +1,46 @@
+# 奥林匹斯号 · 模块依赖表
+
+[增量验收规则](README.md) · [历史验收记录](history.md) · [选测工具](../../../projects/astra/olympus/acceptance/plan.py)
+
+**按实际接口选测。** 每行是一个施工范围。改动本组时检查本组和「关联」列指定的接口，按改动方向验证。关联组只取一层，避免从供电一路扩展到全舰。直接引用变更文件的测试自动加入。仅间接引用的测试单列待核，复查接口后决定补跑或引用旧证据。仅因为某设备用电，不触发全舰供电回归。改动公共配电逻辑则立即触发。
+
+- 表中源文件与测试文件相对 `projects/astra/olympus/`，分别省略 `.js` 与 `.test.js`。浏览器列列出本组变更的实测入口。短横线代表无独立脚本，按现场清单补验。表格由工具直接读取，列内用空格隔开，改名、拆分或新增文件时同步维护。每个文件归属唯一，跨组覆盖由关联和反向引用补足。
+- 末列为必须升级的共享实现。其他文件只要实际改动公共规则、主结构或跨区安全边界，仍须声明风险，不能只凭路径缩小范围。共用模板、打包和外部依赖见表后。模块编号只用于选测，P-01 是波塞冬，P01 是气闸。
+- 浏览器专项沿用 [walk.py](../../../projects/astra/olympus/acceptance/walk.py)，支持一次传入多个选项。pressure 同时复核 pads。仅 walk 默认走全路网。专项不能替代改动现场的实际操作、局部净距和真实页面的绘制检查。
+
+| 编号 | 设施与职责 | 源文件 | 测试文件 | 关联 | 浏览器 | 触发完整验收的源文件 |
+|---|---|---|---|---|---|---|
+| FRAME | 舰体、龙骨与 K1 扩建 | hull keel keelPlan kits scale | keel kits scale | PORT HGR RING B1 | walk berth | hull keel |
+| TIME | 全舰舰时与主循环 | shipWatch view | shipWatch watch | GRID DC STOCK NAV | energy pilot | shipWatch view |
+| GRID | 普罗米修斯供能与散热 | powerDeck powerLink powerPanel powerScreen powerSpec powerView prometheus | powerBatch powerDeck powerEndurance powerLink prometheus | TIME DC DRIVE | energy | powerSpec powerLink prometheus |
+| DC | 舱压、双闸与损管 | damageKit damageOps damagePanel damageView pressure pressureBoundary pressureRig pressureSpec | damageOps evacuation pressure pressureRig | NAV EVA GRID | pressure | pressure pressureSpec pressureBoundary damageOps |
+| NAV | 全舰路网、换乘与工作点 | navigation passagePlot passages pathfinder walkGuide jumpPads travelPanel lift rescueLift rescueRail | passages passagePlot navigation jumpPads lift | DC EVA RING | walk pads | passages pathfinder navigation walkGuide |
+| EVA | 气闸、换舷与回舱 | eva | eva safety | GRID DC NAV | pilot | eva |
+| HAB | A01 住舱与生活空间 | habitat quarters locker interior promenade capacity | locker | NAV RING DC | walk | — |
+| RING | 双环、接驳与转动 | loop rotation radial transfer | loop rotation transfer | NAV R02 HAB W05 | water | rotation |
+| G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk | crewWay lookout fieldDesk | NAV HAD M01 M02 | x02 pilot | — |
+| M01 | 分析室和水务接口 | analysisRoom | analysisRoom | G01 W05 W06 | water | — |
+| M02 | 维修间与工具水站 | maintenance | maintenance | G01 W05 W06 B1 P-01 | pilot water | — |
+| R02 | 后环总仓与 E02 补给 | depotHall stockWalk ringFreight warehouse | stockWalk ringFreight warehouse inbound | RING W05 CARGO | water | — |
+| W05 | 供水、容器与回收调度 | waterStation orders delivery cyclePanel recycling | delivery waterStation recycling | W06 R02 M01 M02 B1 P-01 | water pilot | — |
+| W06 | 回运设备、浓液与残料 | returnPanel returnPlan returnRoutes recovery | recovery returnRoutes | W05 B1 P-01 STOCK | water | — |
+| STOCK | 公共库存、迁移与持久化 | inventoryJournal stores water | stores water | W05 B1 P-01 HAD | water pilot intake | inventoryJournal stores water |
+| B1 | 密封箱轨与 LC-01 原座 | crossLine crossPanel crossRig | crossLine | P-01 HAD W06 STOCK | water pilot intake | — |
+| P-01 | 波塞冬试验管与预留接口 | pilotDesk pilotFlow pilotLedger pilotRig pilotSpec pilotView pipePlan poseidon | pilotFlow pilotLedger pilotRig pilotSequence poseidon | B1 HAD W05 STOCK | pilot | — |
+| HAD | 哈迪斯 X02 与侧取 | hades hadesCargo hadesDesk hadesInterior hadesLedger hadesModel hadesPlan hadesRig hadesSpec hadesTransit hadesView | hades hadesLedger hadesRig hadesTransit | B1 P-01 DC | intake x02 | — |
+| PORT | 中空母港 C、短颈与三舰 | port portCabins portConsole portStructure portTransit fleet fleetModel fleetPlan harbour harbourModel harbourPlan | portStructure portTransit fleet harbour | B1 BERTH FRAME | berth | portStructure |
+| BERTH | 中央 01 泊位与试载 | berthControl berthDisplay berthEnvelope berthPanel berthRig berthSpec berthStudy | berthControl berthEnvelope berthRig | PORT B1 GRID | berth | — |
+| HGR | 上置双舷机库与机务 | hangarCabin hangarCargo hangarCrew hangarHud hangarModel hangars dock yard | hangarCargo hangarOps hangarWorks hangars | FLIGHT CARGO GRID | flight | hangars |
+| FLIGHT | EX-01、采集与返舰 | airframe attitude belly cabin equipment jets sortie surface terrain thrust voyage transferBay ice manipulator | attitude sortie terrain voyage transferBay | HGR CARGO BOT | flight water | — |
+| BOT | 工蚁、工具与检修 | arm ballDrive biped face jetDrive legDrive myrmidon reaction robotView workshop | arm ballDrive biped face jetDrive legDrive myrmidon reaction workshop | CARGO HGR | flight | — |
+| CARGO | 物流、加工、检疫与卸料 | backhaul cargoCell cargoDeck cargoView dispatch feeder freight isolation logisticsHull processWing quarantine receiving refining supply | backhaul cargoCell cargoDeck dispatch freight isolation processWing quarantine receiving refining | R02 STOCK FLIGHT | water | — |
+| DRIVE | 推进、点火与设备间 | engineering service serviceDrive nozzles propulsion pulse | engineering propulsion pulse | GRID EVA | energy | — |
+| UI | 界面、三维规划与剖视 | atlas bridge hud shipPlan workHud | hud shipPlan workHud | NAV | — | — |
+| LOOK | 局部照明与材质 | lighting | — | — | — | — |
+
+## 表外输入与现场检查
+
+- 全舰入口 `view.js`、公共库存与迁移、统一舰时、主电热控、全舰气密边界、主通路及主结构变更需立即完整验收。修改构建脚本或包锁、被运行版引用的星渊号工作台或原评审共用几何时，先按共享输入处理。单纯修改历史评审说明不改变实装。界面模板 `index.html` 需复核按钮、键位、窄屏、收放和现场操作。只改外观也要确认未改变尺寸、碰撞体、状态或可读性。
+- 水务与物流核查实采和演练隔离、领用与回收、计量、断点和唯一签收。M02、P-01、B1、HAD 共用 W06 柜，禁止一批两用。支根盲板、X02 封帽及断口保持原状。改动空间时查原位、抽换、移动包络和人员通路。母港 C 保留双侧短颈、加强筋、中央居中和侧舰水平。上置机库 B 保留人员、货运和直出分路。
+- G01、双井、通行面和密封边界涉及真实绕行与待援。HX-A 与 HX-B 共用上层，G01 全段隔离时下层到 HX-S。保留 R01 生活预留、A02 扩舱、工作面和检修位。新增人员后另核多人负荷，不能复用单人结论。
+- **V0.45.0 预检**　M01 固定分管、R02 / E02 旋转接口、W05 洁净罐、W06 回收、B1 和 P-01。核污物隔离、旋转扫掠、接驳与候车、罐号、清洗与复用、托盘及残料去向。新接口须新建专项。沿用原环驱动与改动全舰转动控制有不同风险，后者必须升级。实装前仍须三维评审并获确认。
