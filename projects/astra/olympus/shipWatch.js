@@ -66,6 +66,7 @@ export function shipWatch(devices){
   mission?.utility?.(has('water')?dt:0)
   waterRoute.tick(dt,grid)
   intake?.advance(dt)
+  devices.pipe?.advance(dt)
   if(!transit)return
   lock.cycle(dt)
   if(xport?.moving())xport.tick(dt)

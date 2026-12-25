@@ -130,8 +130,8 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
  })
  $('hxReport').onclick=()=>{
   const q=intake.snapshot()
-  const data={version:'0.43.0',station:'HAD-01',units:'kg, ship seconds, kN, kN m',demo:q.demo,
-   mass:{m02:q.free,b1:q.transit,seated:q.received,rail:q.moving,held:q.held,total:(intake.data().recovered||[])[4]||0},
+  const data={version:'0.44.0',station:'HAD-01',units:'kg, ship seconds, kN, kN m',demo:q.demo,
+   mass:{p01:q.piped,m02:q.free,b1:q.transit,seated:q.received,rail:q.moving,held:q.held,total:(intake.data().recovered||[])[4]||0},
    boxes:q.line||{loads:[]},carriage:q.pose,inspection:q.inspection,checks:q.checks,sealAlarm:q.alarm,pressure:dc.state('HAD').p,emergency:dc.s.shelter,
    feeder:grid.s.feeds.hades,assumptions:{...proof,...q.trial},check:q.load,events:q.events}
   const a=document.createElement('a')
@@ -156,12 +156,12 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
   }
  },true)
  function ledger(q,total){
-  const k=[total,q.demo,q.transit,q.received,q.moving,q.held,q.job?.id,q.events[0]?.text].join('/')
+  const k=[total,q.piped,q.demo,q.transit,q.received,q.moving,q.held,q.job?.id,q.events[0]?.text].join('/')
   if(k===ledgerKey)return
   ledgerKey=k
-  const sum=q.free+q.transit+q.received+q.moving+q.held
+  const sum=q.piped+q.free+q.transit+q.received+q.moving+q.held
   text('hxBalance',sum+' / '+total+' kg'+(total===sum?' · 守恒':' · 请停机'))
-  text('hxLedger','M02 可发 '+q.free+' kg　·　B1 在途 '+q.transit+' kg\n原座 '+q.received+' kg　·　在轨 '+q.moving+' kg　·　暂存 '+q.held+' kg\n未处理、无新增产物或排放。')
+  text('hxLedger','M02 可发 '+q.free+' kg　·　B1 在途 '+q.transit+' kg\n原座 '+q.received+' kg　·　在轨 '+q.moving+' kg　·　暂存 '+q.held+' kg\nP-01 独立领料 '+q.piped+' kg · HAD-01 未处理或排放。')
   const row=(str,kind)=>{const el=document.createElement('div');el.dataset.row=kind;el.textContent=str;return el}
   $('hxRows').replaceChildren(...(q.store.length?q.store.map(b=>row(serial(b.id)+'　  '+laneTitle[b.lane]+'   '+b.lane+'0'+(b.index+1)+'　'+b.kg+' kg',b.lane)):[row('I / Q    暂无封存箱','I')]))
   text('hxLog',q.events.slice(0,10).map(e=>shipTime(e.at)+'  '+(e.demo?'演练':'实采')+'  '+e.text).join('\n')||'等待第一项操作')

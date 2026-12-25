@@ -24,6 +24,7 @@ export const branches=[
  ['water','净水与回收',2,.92],
  ['shop','机务与检修臂',2,.72],
  ['scan','总仓巡检',2,.75],
+ ['pilot','波塞冬固定试验管',2,.88],
  ['hades','X02 密封接收',2,.86],
  ['drive','P3 三联主机',3,.32],
  ['bench','制造试载',3,.90],
@@ -51,6 +52,7 @@ export function demands(v={}){
   cargo:.12+1.55*rate('cargo'),
   water:.08+.36*rate('delivery')+.38*Math.min(13,n('water')),
   shop:.09+.88*Math.min(2,n('shops'))+(v.repair ? .38:0),
+  pilot:Math.min(.060,Math.max(0,n('pilot'))),
   hades:Math.min(.54,Math.max(0,n('hades'))),
   scan:.16,
   drive:drive?(v.phase==='预热'?2.4:.85+10*Math.min(1,Math.max(0,n('output')/100))):0

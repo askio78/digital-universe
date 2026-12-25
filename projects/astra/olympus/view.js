@@ -4,6 +4,7 @@ import {sectionStops} from './passagePlot.js'
 import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
+import {pilotFlow} from './pilotFlow.js'
 import {hadesCargo} from './hadesCargo.js'
 import {hadesTransit,transitHints} from './hadesTransit.js'
 import {walkGuide} from './walkGuide.js'
@@ -616,6 +617,7 @@ const lineRig=crossRig(scene,true)
 const hades=buildHades(ship,lineRig,xport,pressure,rig)
 stages[4].push(hades.root)
 const waterRoute=orders(mission.live,rail,monitor,wake)
+const pipe=pilotFlow(mission.live,waterRoute,grid,pressure,wake)
 const intake=hadesCargo(mission.live,waterRoute,grid,pressure,wake)
 let nearWater=-1
 $('waterHere').onclick=()=>{
@@ -791,7 +793,7 @@ $('exit').onclick=()=>{
  if(monitor.duty()){say('航次执行中 · 可在舰内走动或查看跟踪镜头');return}
  if(!mission.cancel('exit'))return
  rail.delivery.lineView=''
- if(rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had)waterRoute.use(false)
+ if(rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot)waterRoute.use(false)
  circuit=null;scene.fog=null;build(stage)
  inside=false;release();document.body.classList.remove('inside','flight')
  orbit.enabled=!['side','measure','hatch'].includes(mode)
@@ -1612,7 +1614,7 @@ $('hangarEntry').onclick=()=>visitHangar(boat.desk.s.home.d)
 window.addEventListener('resize',size)
 build(4);size()
 const position=()=>floorPosition(trafficState)
-const watch=shipWatch({intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const watch=shipWatch({pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
@@ -1772,7 +1774,7 @@ function simulate(dt){
  const liftMoving=climb.motion(),portMoving=portOps.active(),survey=repair.active
  const servicing=boat.desk.s.workshops.some(w=>w.task>=0&&w.power&&!w.paused&&!w.feed)
  rail.atRack=inside&&inWarehouse()
- if(!inside&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had)waterRoute.use(false)
+ if(!inside&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot)waterRoute.use(false)
  watch.advance(dt)
  emergencyRail.sync();rig.sync()
  syncRadiators(dt)
