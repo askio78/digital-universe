@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 舱压、隔离与应急通道
 
+**V0.44.0 补充**　[固定管](poseidon.md)在 M02、G01 或 LC 受损时停止，保持原批和收端留容。其他区按原联锁运行。修复复压及恢复通行后另做管段复验和人工复通。原 21 区、两端集结站与 HX-S 边界不变。以下为原方案与测量记录。
+
 V0.43.0　·　2026-12-24　·　单区演练、共用井口与复通
 
 [三维双闸与损管台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#pressure) · [工作点导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#stations) · [全舰通路](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#crewRoutes) · [V0.42.0 损管手册](../../assets/olympus/Olympus-V042-Guide.pdf) · [撤离记录和估算表](Olympus-V043-Plan.xlsx) · [双井与待援](hades.md#人员进入与共同故障)

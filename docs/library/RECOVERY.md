@@ -75,10 +75,31 @@ sha256sum "$zipfile"
 ## 从空环境恢复
 
 - **体验**　打开对应版本的 HTML。GLB 是静态导出，不包含飞行、操作与库存逻辑。
-- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.43.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
+- **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.44.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
 - **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。此包不含 Git 历史、依赖目录或全库校验表。
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
+
+## 波塞冬固定试验管与库存恢复
+
+V0.44.0 · 档案 1.82。工程包和六阶段包均以正式提交短号查找。旧运行版是 v0.43.0（7e73cd8），原评审稿为 1.81（23c1b35）。原方案和旧入口保留在各自版本中。使用第三级完整验收。
+
+1. 核对标签、08 同提交工程包与私有校验报告。空目录解压后，按上文离线重建。完整工程包包括所有奥林匹斯版本页及档案。六阶段包用于逐步核对源码和日志，先核验 CHECKPOINTS.sha256，再逐一检查 ZIP 的提交注释、文件和 CRC。只在新的独立目录解压。前五阶段是施工过程，体验以正式工程包为准。
+2. 核对网页、主入口与固定页的 SHA-256。实装用当前 [P-01 记录](../olympus/poseidon.md)、[实装数表](../../projects/astra/olympus/acceptance/pilot-clearances.json)和[处置手册](../../assets/olympus/Olympus-V044-Guide.pdf)，原稿用[第 10 页签](../olympus/Olympus-V044-Plan.xlsx)。正式结果见第 11 页签。整舰 GLB 含 112 点、14 支路、泵组、封帽和隔离断口，排除库存与流向示踪。母港 GLB 仅保留 24 m 母港及其设施、三舰。
+3. 切版前停妥设备，在 J 物资另存个人库存，导出 K1，记录弧底。P-01 核验 JSON 仅供查账。V3 优先于 V2、V1。首次实采试压或其他固定管操作单独写 olympus.water.v3。V1、V2 旧键保留，旧版无法读回新工单。实采泵送与箱运须二次确认。重载后核对最近快照，双端隔离复验合格后人工复通。关闭其他写入页。冲突先各自导出，到独立环境复查，禁止清空、相加或覆盖原档。回退 0.43 使用升级前的 V2 或 V1，回到 0.44 使用与版本相配的原始 V3。
+4. 执行上述 Node 测试和以下命令。需 C++ 编译器、Python 3、NumPy、Playwright 与 Chromium。CHROMIUM 环境变量可指定浏览器。对照原稿和实装时不要带 --record。检查 110 处默认位置、2 个选装点，船员出舱换舷、两端 V 键、离岗与收起面板、抽换保位、实采 4 kg 泵送和 B1 另发 2 kg、单次签收与旧键保留。核对七类故障、三档母港、16 条直出、两代几何和 X02 断口。
+
+```bash
+set -e
+cmp assets/olympus/index.html assets/olympus/versions/v0.44.0/index.html
+node projects/astra/olympus/acceptance/egress.mjs
+python3 -B projects/astra/reviews/hades-043/audit.py
+python3 -B projects/astra/reviews/hades-043/audit.py --live
+python3 -B projects/astra/reviews/poseidon-044/audit.py
+python3 -B projects/astra/olympus/acceptance/pilotClearance.py
+python3 -B projects/astra/olympus/acceptance/walk.py --operations
+python3 -B projects/astra/olympus/acceptance/pilotRelease.py
+```
 
 ## 档案 1.81 · 波塞冬三维评审
 

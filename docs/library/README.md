@@ -1,10 +1,16 @@
 # 数字宇宙 · 资产总目录
 
-**奥林匹斯号 · 档案 1.81**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.82**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
-**V0.44.0 · 波塞冬固定试验管待确认**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](../olympus/poseidon-044.md) · [八页图册](../olympus/poseidon-044.pdf) · [计划表第 10 页签](../olympus/Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，未施工、未通液。
+**V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](../olympus/poseidon.md) · [六页手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](../olympus/Olympus-V044-Plan.xlsx)
+
+M02 → LC-01 九段 67.19 米，双端向舰腹抽换。B1 独立签收，不得重复领用同批物料。支根锁盲，X02 仍封帽。保留[原评审](../olympus/poseidon-044.md)、[独立三维稿](../olympus/poseidon-044.html)、[评审表](../olympus/Olympus-Plan-1.81.xlsx)与全部历史版。
+
+[![波塞冬和双舷机库、母港 C 的位置](../../assets/olympus/poseidon-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit)
 
 [评审离线页](../olympus/poseidon-044.html) · [四视图](../olympus/poseidon-044.jpg) · [独立源稿与复算](../../projects/astra/reviews/poseidon-044/README.md)。以同仓库 V0.43.0 舰体及原管网坐标为基础。图像由本轮三维场景渲染，Three.js 许可内嵌，沿用仓库代码和原创素材许可。
+
+[双端组件](../../projects/astra/olympus/pilotRig.js) · [实装净距](../../projects/astra/olympus/acceptance/pilot-clearances.json) · [控制器](../../projects/astra/olympus/pilotFlow.js) · [计量批次](../../projects/astra/olympus/pilotLedger.js) · [固定网页](../../assets/olympus/versions/v0.44.0/index.html) · [整舰模型](../../assets/olympus/Olympus-01.glb) · [母港模型](../../assets/olympus/Olympus-C-24m.glb)
 
 当前运行版和待评审范围以根目录 CURRENT.md 为准。下方版本号对应各项资产交付时的档案。
 

@@ -1,5 +1,7 @@
 # 哈迪斯 X02 · HAD-01 接收与分类暂存
 
+**V0.44.0 接口复核**　[固定试验管](poseidon.md)只到 LC-01 的独立接收盒，X02 入口封帽、T 点盲板和断口保留。P-01 不占 B1 的座位。M02 可用量扣除两线占用，HAD-01 只接收原座签收箱。V3 保留 V2 和原 B1 记录。下文为 V0.43.0 首期交付边界。
+
 **V0.43.0　｜　2026-12-24　｜　档案 1.79　｜　右舷 B 改已接入母舰**
 
 [全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [进入接收层](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [从 L01 步行到岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [六页现场手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [九页签验收表](Olympus-V043-Plan.xlsx) · [已确认的三维评审稿](hades-043.md)

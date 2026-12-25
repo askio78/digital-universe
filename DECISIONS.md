@@ -40,13 +40,15 @@
 
 ## 管输
 
-**已确认 · V0.44.0 波塞冬**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch)和[布置记录](docs/olympus/poseidon-044.md)获批。M02 → LC-01 固定段 67.19 米，双端下抽，接收盒向舰尾偏置 1.24 米。X02 保持 21.8 米预留，支根锁盲、断开，HAD-01 仍只收箱。先查[固定段](projects/astra/olympus/poseidon.js)、[三维规划](projects/astra/olympus/pipePlan.js)、[既有测试](projects/astra/olympus/poseidon.test.js)及[实装净距](projects/astra/olympus/acceptance/hades-clearances.json)。早期 D01 浓液入口对应现役 LC-01。
+**已建 · V0.44.0 波塞冬**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch)和[布置记录](docs/olympus/poseidon-044.md)获批。M02 → LC-01 固定段 67.19 米，双端下抽，接收盒向舰尾偏置 1.24 米。X02 保持 21.8 米预留，支根锁盲、断开，HAD-01 仍只收箱。先查[固定段](projects/astra/olympus/poseidon.js)、[三维规划](projects/astra/olympus/pipePlan.js)、[既有测试](projects/astra/olympus/poseidon.test.js)及[实装净距](projects/astra/olympus/acceptance/pilot-clearances.json)。早期 D01 浓液入口对应现役 LC-01。
+
+[实装与复验](docs/olympus/poseidon.md) · [装配](projects/astra/olympus/pilotRig.js) · [计量](projects/astra/olympus/pilotLedger.js) · [联锁](projects/astra/olympus/pilotFlow.js)。P-01 用 V3 保留原料分配、签收与封存，V1/V2 原键留档。两端复用 shopWater 和 B1，按 V 操作。
 
 只输成分已知、可泵送的浓液。保留[原箱轨](#回运)，同一批次箱运与管输互斥。复验封帽、隔离阀、取样、冲洗、堵塞、残液、失电、满罐停泵、唯一签收和质量守恒。预留双端拆换与人员绕行。未试压前继续箱运，旋转接头另审。
 
 ## 能源
 
-**已建 · V0.41.0 起**　普罗米修斯统一分配功率和余热。新增设备登记优先级、热量去向和失电状态。保生命保障、通行、返舱及热控，危险动作复电后人工确认。PM-X1、X2 共用 3 MW 试载，保留接口与检修面。见[应急复电](docs/olympus/prometheus.md)与[支路](projects/astra/olympus/powerSpec.js)。
+**已建 · V0.41.0 起**　普罗米修斯统一分配功率和余热。含 P-01 共 14 支路，泵送峰值 60 kW，88% 入热。新增设备登记优先级、热量去向和失电状态。保生命保障、通行、返舱及热控，危险动作复电后人工确认。PM-X1、X2 共用 3 MW 试载，保留接口与检修面。见[应急复电](docs/olympus/prometheus.md)与[支路](projects/astra/olympus/powerSpec.js)。
 
 ## 损管
 

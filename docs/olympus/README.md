@@ -2,11 +2,19 @@
 
 **奥林匹斯号 · 档案 1.82**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
-**V0.44.0 · 波塞冬固定试验管获批施工**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](poseidon-044.md) · [八页图册](poseidon-044.pdf) · [计划表第 10 页签](Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，施工后独立验收。
+**V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](poseidon.md) · [六页手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](Olympus-V044-Plan.xlsx)
+
+M02 → LC-01 九段 67.19 米，双端向舰腹抽换。B1 独立签收，不得重复领用同批物料。支根锁盲，X02 仍封帽。保留[原评审](poseidon-044.md)、[独立三维稿](poseidon-044.html)、[评审表](Olympus-Plan-1.81.xlsx)与全部历史版。
+
+[![波塞冬和双舷机库、母港 C 的位置](../../assets/olympus/poseidon-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit)
 
 ## 三个执行等级
 
 **日常讨论**先读交接与当前状态，按题补查。**三维方案评审**复用已建资产，检查关联接口和专项净距、通行与联锁，备份评审资料并等待确认。**正式版本施工**先核对恢复点与环境，再分阶段建造、全舰回归、发布和双端备份，验证恢复。所有后续工作遵守[分级细则](../library/RECOVERY.md#三个执行等级)，节省重复工作，保留全部历史成果。
+
+## 档案 1.82 · 波塞冬实装与后续
+
+双端沿用工具水站和密封窗，关闭快捷传送实走往返。保留船员工作与生活空间、W06、B1 四个原座、双舷上置机库与母港 C。试验套件供 16 批，压力和净距仅作仿真复验。下一步先审洁污分流和旋转接口。原 1.81 稿保留当时的待审状态，以本条和[实装记录](poseidon.md)为准。
 
 ## 工程记录
 

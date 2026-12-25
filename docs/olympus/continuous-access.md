@@ -1,16 +1,22 @@
-# 奥林匹斯号 V0.43.0 · 全舰通行与离岗验收
+# 奥林匹斯号 V0.44.0 · 全舰通行与离岗验收
 
-[从 L01 进入舰内导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#aboard) · [旋转查看全舰人员路线](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#crewRoutes) · [在线开发计划表](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [下载 Excel 计划与通行清单](Olympus-V043-Plan.xlsx) · [从 L01 到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [接收与待援](hades.md)
+[从 L01 进入舰内导航](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#aboard) · [旋转查看全舰人员路线](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#crewRoutes) · [在线开发计划表](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [下载 Excel 计划与通行清单](Olympus-V043-Plan.xlsx) · [从 L01 到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/had1) · [接收与待援](hades.md)
 
 **最高建造原则**　同一名舰员能够经气闸出入母舰，在关闭快捷传送的条件下往返每个已开放功能区。人走开后，作业仍按舰上时间、资源和安全联锁继续。观察镜头、规划图和操作面板都读取同一套设备状态。每次增建都要复验去程、现场、回程和离岗后的结果。
 
-[![主轴、双环、双舷机库与舰腹母港的人员通路](../../assets/olympus/pressure-routes.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#crewRoutes)
+[![主轴、双环、双舷机库与舰腹母港的人员通路](../../assets/olympus/pressure-routes.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#crewRoutes)
 
 青线为人员步行通道，橙线为换乘，绿线为 L01-B，金点为隔离观察位，红色为受限位置。双环在规划图上以玻璃辐条示意。可以旋转、缩放或隐藏舰壳。进入「已建舱室」后，49 个剖视画面均可选择「引路至现场」，已经在舰内的人员会从原处出发。
 
+## V0.44.0 · 从水站到接收窗
+
+[走向工具水站](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [走向密封窗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/B1) · [固定管控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [现场操作](poseidon.md)
+
+同一人从 A01 到 P01，出舱换舷后经 S01 回舱。关闭工作点传送，经 M02、G01、主轴、LC-01 楼梯往返两岗，路网单程 119.11 m。按 V 可在两端操作同一 P-01。按 Y 可调水务。固定管另发 B1、离岗、F2、隔离、人工复通、换盒及检修保位均已复测。沿用 110 个默认目的地和 2 个 K1 选装点。封闭柜和工具区禁止通行。
+
 ## 第一次试走
 
-1. 从 [L01 舰桥升降口](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#aboard) 进入，确认导航左上角显示「连续通行 · 传送关闭」。鼠标拖动环视，WASD 移动，Shift 加速，M 查看地图。右上「舰况」可查看舰上时间、双闸压力、双环、主机、机务、巡检与航次。
+1. 从 [L01 舰桥升降口](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#aboard) 进入，确认导航左上角显示「连续通行 · 传送关闭」。鼠标拖动环视，WASD 移动，Shift 加速，M 查看地图。右上「舰况」可查看舰上时间、双闸压力、双环、主机、机务、巡检与航次。
 2. 按 **N** 选区域或搜索「住舱」。选 01 号住舱后可跟箭头走，也可按 **K** 让舰员沿标线步行并乘接驳舱。到站后按 E 打开个人柜。K 暂停引路，WASD 可接手。电梯和接驳舱已经启动时请先等它停稳。按「返程」可选择上一处目的地，按 K 开始返回。
 3. 再按 N 搜索「左舷出舰」。K 走到 P01，待提示后按 **E** 确认泄压。外门开启后进入失重区。WASD 平移，空格上升，Q 下降。按 **T** 查看并切换到右舷目标，按 **R** 辅助返航。返航会绕开舰体并等待气闸外门。到 S01 内按 **E** 关外门、复压，待内门开启再走回主轴。也可从舱外选 S01，按 K 引路并按提示确认。
 4. 前往 M02，按 E 派巡检臂后去 O2 或其他舱段。打开「舰况」核对三处装甲板的检查进度。回到原住舱，个人柜仍应保持开启。F2 只切换界面显示。
@@ -18,7 +24,7 @@
 
 ![靠近右舷备用梯前的人员廊双闸](../../assets/olympus/pressure-escape.jpg)
 
-开始新体验时，可用 [出舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/P01-out)、[中央探索舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/ship0)、[B1 接收窗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/B1) 预选目标。所有 `#walk/编号` 链接从 L01 出发。**已有作业时请在原页按 N 选站**，不要重新打开链接。旧版看样链接仍可直接进入现场，使用这类入口或使用工作点传送后，请重新从 `#aboard` 开始连续验收。
+开始新体验时，可用 [出舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/P01-out)、[中央探索舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/ship0)、[B1 接收窗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/B1) 预选目标。所有 `#walk/编号` 链接从 L01 出发。**已有作业时请在原页按 N 选站**，不要重新打开链接。旧版看样链接仍可直接进入现场，使用这类入口或使用工作点传送后，请重新从 `#aboard` 开始连续验收。
 
 ## 哪些地方能到
 
@@ -39,20 +45,20 @@
 
 ### 普罗米修斯双站实走
 
-从 L01 步行约 432.7 m 到 [PM-01 配电台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/grid)，按 E 接通试载并观察另一侧散热器协同。撤试载、确认双机失电，保留原页。用 N 找 PM-E，按 K 走回 L01 乘梯至舰桥。按 E 检查 UPS 与应急机，恢复至少一路冷却并黑启动，待双机并网后回到原台核对事件。[舰桥入口](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/emergency)用于另一次体验。
+从 L01 步行约 432.7 m 到 [PM-01 配电台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/grid)，按 E 接通试载并观察另一侧散热器协同。撤试载、确认双机失电，保留原页。用 N 找 PM-E，按 K 走回 L01 乘梯至舰桥。按 E 检查 UPS 与应急机，恢复至少一路冷却并黑启动，待双机并网后回到原台核对事件。[舰桥入口](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/emergency)用于另一次体验。
 
 失电应停止新出舰，已在舱外的人员可选 P01 或 S01 申请返舱。分别检查两舷复压、舱门、升降与双环。人员回舰后再查 01 失电制动、H03 本地断电、转运和 B1 是否保持原批次。详见[供电顺序及操作](prometheus.md)。
 
 ### 中央 01 泊位
 
-在 N 中搜索「01 泊位安全台」，或[从 L01 预选现场](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/safety01)。沿主轴到 L03，经弧顶接驳厅到中央泊位。向舰尾走出接驳舱到大屏前按 E。01 离泊时，安全台、弧轨和主轴仍可达，登舰入口关闭。复压复检后可再乘梯到接收舱。见[试载、故障与恢复](berth-01.md)。
+在 N 中搜索「01 泊位安全台」，或[从 L01 预选现场](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/safety01)。沿主轴到 L03，经弧顶接驳厅到中央泊位。向舰尾走出接驳舱到大屏前按 E。01 离泊时，安全台、弧轨和主轴仍可达，登舰入口关闭。复压复检后可再乘梯到接收舱。见[试载、故障与恢复](berth-01.md)。
 
 ### 舱压、主梯和替代路线
 
-1. 在[右舷上层](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/HR-08)按 K 抵达后，用 O 启动 HR2 失压和主梯故障。按引导经 B 门、缓冲舱和 A 门，乘 X 303.4 m 同舷备用梯回主轴。到 DC-01 按 E。复压检漏后人工复通，主梯另行复位。
-2. 舰桥选择 [L01-B 应急梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/rescueLift)。主轴 AX 封闭时，经 G01 的 313 / 387 m 两口绕行。维护前按[分区表](pressure.md)逐一验证现场、门槛、供气与无传送撤离。按 O 或在 N 导航选择损管，故障时禁止传送。
-3. [工作点目录](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#stations)与 N 导航共用路网。关闭传送也可选站并按 K。开启后右侧独立按钮供巡查。默认配置可选 108 项。两处出口需亲自过闸，另有两个锁座待装。登艇和升降只能落在门前和梯前，实际使用会标记本次不计连续验收。
-4. 搜 had1、按 K 从主轴经 X 313 外廊下行，乘 HX-A 后穿过两道门，不用快捷按钮。按 E 开接收台。到 [检修岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/hadService) 时在抽换面外操作。回程可选 HX-B。若 G01 隔离，两井都不可用，在下层按 O 到 HX-S 待援。
+1. 在[右舷上层](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/HR-08)按 K 抵达后，用 O 启动 HR2 失压和主梯故障。按引导经 B 门、缓冲舱和 A 门，乘 X 303.4 m 同舷备用梯回主轴。到 DC-01 按 E。复压检漏后人工复通，主梯另行复位。
+2. 舰桥选择 [L01-B 应急梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/rescueLift)。主轴 AX 封闭时，经 G01 的 313 / 387 m 两口绕行。维护前按[分区表](pressure.md)逐一验证现场、门槛、供气与无传送撤离。按 O 或在 N 导航选择损管，故障时禁止传送。
+3. [工作点目录](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#stations)与 N 导航共用路网。关闭传送也可选站并按 K。开启后右侧独立按钮供巡查。默认配置可选 108 项。两处出口需亲自过闸，另有两个锁座待装。登艇和升降只能落在门前和梯前，实际使用会标记本次不计连续验收。
+4. 搜 had1、按 K 从主轴经 X 313 外廊下行，乘 HX-A 后穿过两道门，不用快捷按钮。按 E 开接收台。到 [检修岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/hadService) 时在抽换面外操作。回程可选 HX-B。若 G01 隔离，两井都不可用，在下层按 O 到 HX-S 待援。
 
 ![工作点传送与连续通行](../../assets/olympus/pressure-pads.jpg)
 
