@@ -1,5 +1,11 @@
 # Digital Universe · 三维资产库
 
+**奥林匹斯号 · 档案 1.80**　[新会话入口](HANDOFF.md) → [当前状态](CURRENT.md)　｜　按需查[设计决定与复用入口](DECISIONS.md)
+
+> 新会话可直接发送“继续奥林匹斯号。请从 https://github.com/askio78/digital-universe 的 main 先读 HANDOFF.md 和 CURRENT.md，按本次任务查相关小节。只恢复上下文时不要动工。”
+
+以下保留各次发布的入口与记录。
+
 **奥林匹斯号 · 档案 1.79**　[V0.43.0 · 全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [哈迪斯接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [步行到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [原座侧取](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesLine) · [六页现场手册](assets/olympus/Olympus-V043-Guide.pdf) · [验收与改装记录](docs/olympus/hades.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [九页签计划表](docs/olympus/Olympus-V043-Plan.xlsx)
 
 [![右舷 X02 与 B1 密封交接](assets/olympus/hades-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesHull)

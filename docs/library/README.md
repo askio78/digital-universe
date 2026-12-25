@@ -1,5 +1,9 @@
 # 数字宇宙 · 资产总目录
 
+**奥林匹斯号 · 档案 1.80**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+当前运行版和待评审范围以根目录 CURRENT.md 为准。下方版本号对应各项资产交付时的档案。
+
 **奥林匹斯号 · 档案 1.79**　[V0.43.0 · 全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [哈迪斯接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [步行到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [原座侧取](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesLine) · [六页现场手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [验收与改装记录](../olympus/hades.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [九页签计划表](../olympus/Olympus-V043-Plan.xlsx)
 
 [![右舷 X02 与 B1 密封交接](../../assets/olympus/hades-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesHull)
@@ -28,9 +32,9 @@
 
 V0.38.0 由上置双舷机库接替旧 D01。两舷共 16 个标准位、2 个通高工位，保留 1 艘可飞行的信使号。旧库的物流设备转入 LC-01。历史截图和静态单元模型保留原文件名。
 
-2026-12-24　｜　奥林匹斯号 V0.43.0　｜　[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [开发记录与下一步](LOG.md) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
+2026-12-25　｜　档案 1.80 · 运行版 V0.43.0　｜　[全舰命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html) · [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [开发记录](LOG.md) · [下一步](../../CURRENT.md#下一步) · [备份和恢复](RECOVERY.md) · [世界观与工程档案](../olympus/README.md)
 
-新会话先读本页和开发记录。按模块打开源码，避免一次读取合并后的 HTML、GLB 和所有历史档案。目录编号用于检索，模型和游戏内仍沿用原有编号。
+查资产时按模块打开源码，追溯历史时再查对应版本日志。目录编号用于检索，模型和游戏内仍沿用原有编号。
 
 ## 独立作品与工具
 

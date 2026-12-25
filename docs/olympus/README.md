@@ -1,5 +1,9 @@
 # 数字宇宙 · 世界观与工程档案
 
+**奥林匹斯号 · 档案 1.80**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+本卷保留原始设定与历版工程记录。历史章节的“当前”“待确认”和“下一步”均以各自版本为准。[V0.43.0 长交接稿](archive/HANDOFF-v0.43.0.md) · [档案维护与恢复](../library/RECOVERY.md#交接维护)
+
 [V0.43.0 · 全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesFit) · [哈迪斯接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades) · [步行到查箱岗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#walk/had1) · [原座侧取](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hadesLine) · [六页现场手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [验收与改装记录](hades.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#schedule) · [九页签计划表](Olympus-V043-Plan.xlsx)
 
 2026-12-24 · **档案 1.79**　舰长已批准档案 1.78 的右舷 B 改。X02 首期 HAD-01 已接通现役母舰。保留上置双舷机库 B、中空母港 C、三舰水平布局和 B1 浓液回运线。仅启用密封接收、分流暂存与检修。
@@ -14,7 +18,7 @@
 
 [V0.38.0 五页图解验收手册](../../assets/olympus/Olympus-V038-Guide.pdf) · [标准泊位](../../assets/olympus/hangar-cell.jpg) · [通高机务间](../../assets/olympus/hangar-shop.jpg) · [货运剖视图](../../assets/olympus/hangar-cargo.jpg)
 
-**第一卷　奥林匹斯计划**　·　档案版 1.79　·　工程基线 ASTRA-07 V2.0
+**第一卷　奥林匹斯计划**　·　档案版 1.80　·　工程基线 ASTRA-07 V2.0
 
 [船员入驻与空间预留](#船员入驻与空间预留) · [分期建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#crew) · [开发计划与预留表 · 1.79](Olympus-V043-Plan.xlsx) · [原计划 1.77](Olympus-Plan-1.77.xlsx)
 
@@ -960,7 +964,7 @@ V0.5 原始活动范围限定在舰首左舷（V0.6 已扩展），沿舰长方�
 
 ## 工程交接
 
-交接先查[根目录 HANDOFF](../../HANDOFF.md)，按[设计规范](design-standard.md)确认人员来回路线和离岗状态。每次改装要同步通路、图纸、现场操作台、剖视、GLB 和回归脚本。版本回退和个人存档边界见[恢复规则](../library/RECOVERY.md)。
+交接先查[根目录 HANDOFF](../../HANDOFF.md)与[当前状态](../../CURRENT.md)。涉及布局或接口时按[设计主题](../../DECISIONS.md)定位专项资料，按[设计规范](design-standard.md)确认人员来回路线和离岗状态。每次改装要同步通路、图纸、现场操作台、剖视、GLB 和回归脚本。版本回退和个人存档边界见[恢复规则](../library/RECOVERY.md)。
 
 **基础坐标**　单位为米，舰首探针 X=0，舰尾 X=680。两环直径 210，中心位于 X=201 和 431。A1、A2 在背部，B1、B2 在腹部，分别位于 X=268 和 364，Y=±17。组件局部 +Y 朝外。K1 单件沿舰轴最多向前后各伸 40 米，高度上限 65 米。
 
