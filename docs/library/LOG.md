@@ -2,6 +2,12 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.80 快速交接
+
+01 · 基线 [V0.43.0](https://github.com/askio78/digital-universe/tree/v0.43.0)（7e73cd8）。08 已补齐原完整工程包、六阶段源码包及发布报告。各文件 SHA-256 与发布原件一致，原有 95 项未变。保留当时报告，不再把其中的待授权状态当成现状。
+
+[交接入口](../../HANDOFF.md)负责导航，[当前状态](../../CURRENT.md)记录进度，[设计决定](../../DECISIONS.md)按主题定位已建、待审和预留。仓库级 AGENTS.md 仅引导奥林匹斯号任务。[原交接长稿](../olympus/archive/HANDOFF-v0.43.0.md)归档，附原始标签链接。[恢复方法](RECOVERY.md#交接维护)补入交接维护和新根文件。保留运行标签、存档、界面与全部既有资产。V0.44.0 未启动。
+
 ## 2026-12-24 · V0.43.0 右舷哈迪斯施工记录
 
 06 · [V0.43.0 固定版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#hades)　[六页验收手册](../../assets/olympus/Olympus-V043-Guide.pdf) · [接口与边界](../olympus/hades.md) · [九页签计划表](../olympus/Olympus-V043-Plan.xlsx) · [恢复](RECOVERY.md)。同步实装图、模型、路线、剖视、命名、设计规则、分区和供电。回程 L01 保留实走，按唯一编号统计目的地。前五项提交依次为 872d01c、2d30b65、3e4331c、8d3f50a、a3be57a。原评审和 V0.42.0 固定版保留。

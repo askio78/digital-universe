@@ -12,6 +12,20 @@
 
 这些是维护约定。没有后台同步、定时任务或自动删除。网页库存、K1 个人方案和母港弧底按各自存档机制保留。请导出库存与 K1 配置 JSON，另记 C 的弧底档位，不随代码或 GLB 自动归档。
 
+## 交接维护
+
+新会话先用 main 的 [HANDOFF](../../HANDOFF.md) 和 [CURRENT](../../CURRENT.md)。按同一提交读取。前者只写项目目标和入口，后者只留运行版本与提交、档案修订、已交付范围、下一步和授权边界。当前状态有变化就**替换**摘要，旧进度随提交和[日志](LOG.md)留存。避免将操作教程和历版表格再堆回入口。
+
+| 发生的变化 | 写到哪里 | 核对什么 |
+|---|---|---|
+| 方案获批或变更 | [DECISIONS](../../DECISIONS.md) 对应小节和专项档案 | 标明适用范围、原意、被取代的做法、仍待验证的部分。预留不能计入已建 |
+| 进度、评审或发布 | CURRENT、[工程档案](../olympus/README.md)、日志及相关索引 | 运行版本取正式标签，档案修订单计。评审通过后才启动相应施工 |
+| 版本回看 | 对应 Git 标签、固定网页和版本工程包 | 历史资料保留原时点说法。[V0.43.0 长交接稿](../olympus/archive/HANDOFF-v0.43.0.md)含旧入口和分项提交表 |
+
+只问进度时无需遍历源码和云盘。要按主题取一节，可用 GitHub 的标题目录或在根目录执行 `git grep -n "^## " -- DECISIONS.md` 查行号，再读该标题到下一标题之前的内容。涉及施工先核对工作区、相关接口和[建造原则](../../projects/astra/olympus/AGENTS.md)。如有更新，用 `git log -1 -- CURRENT.md` 定位摘要提交，再查该提交之后与本次任务有关的差异。不要把本地未提交内容当作已发布版本。发现冲突时，以舰长最新确认判定设计方向，以发布标签及复验记录判定可用功能。
+
+**交接复查**　从没有聊天记录的副本中只读两份短文，确认能说出现役、待审范围和暂停位置。抽查一个主题能否找到原始记录和现有实现。核对相对链接、版本和恢复包，日志登记影响与复验。正式运行版仍按下文执行发布体检与全舰验收。
+
 ## 重要版本发布前的云端体检
 
 2026-12-24 起，每次重要版本发布前手动体检一次。重要版本包括正式运行版和需要集中构建、渲染、打包的较大更新。开发开始时和发布前使用的环境若已改变，以发布前的实测为准。这是发布检查项，不设置后台任务。
@@ -41,7 +55,7 @@ for testfile in projects/astra/olympus/*.test.js; do node "$testfile"; done
 set -e
 zipfile="../Olympus-$(git rev-parse --short HEAD).zip"
 test ! -e "$zipfile"
-git archive -o "$zipfile" HEAD projects/astra assets/astra assets/olympus docs/olympus docs/library LICENSE LICENSE-ASSETS.md README.md HANDOFF.md projects/youlin/licenses
+git archive -o "$zipfile" HEAD projects/astra assets/astra assets/olympus docs/olympus docs/library LICENSE LICENSE-ASSETS.md README.md AGENTS.md HANDOFF.md CURRENT.md DECISIONS.md projects/youlin/licenses
 unzip -tq "$zipfile"
 sha256sum "$zipfile"
 ```
@@ -53,6 +67,15 @@ sha256sum "$zipfile"
 - **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。此包不含 Git 历史、依赖目录或全库校验表。
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后运行上方测试循环。核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
+
+## 档案 1.80 · 快速交接
+
+本次只整理 Markdown。运行基线是 V0.43.0 的 7e73cd8，保留 V0.36.0 至 V0.43.0 固定入口。要回到原发布版，用旧标签或原工程包。恢复最新交接时不要用旧标签覆盖 main 上的新档案。
+
+- **在线**　[根目录入口](https://github.com/askio78/digital-universe/blob/main/HANDOFF.md) → [当前状态](../../CURRENT.md)。按任务跳到[设计决定](../../DECISIONS.md)。
+- **离线**　先按 08 校验记录核对 V0.43.0 基包和档案 1.80 增量包的提交、大小与 SHA-256。两包先分别执行 `unzip -tq`。在同一新空目录依次解开基包和增量包，允许后者替换副本中的同路径文档。原包、在用工作区和个人存档保持原样。然后从根目录 HANDOFF.md 继续，无需叠加 1.77 或 1.78。
+- **复原检查**　对照 08 校验记录核对增量文件。根目录须含 AGENTS、HANDOFF、CURRENT、DECISIONS 四个 Markdown 文件，旧长稿在 docs/olympus/archive。检查现役 HTML 仍与 v0.43.0 固定页一致。此次无需重传 03 已校验的网页与模型。
+- **备份记录**　V0.43.0 原报告保留 12 月 24 日签发时的状态。12 月 25 日工程 ZIP、六阶段源码包及原报告已补齐并核验。08 的档案 1.80 增量包仅含文档，配合该基包恢复。
 
 ## V0.43.0 哈迪斯实装与分代库存
 
