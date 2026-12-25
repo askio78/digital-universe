@@ -102,6 +102,7 @@ export function restorePilot(s,p){
 }
 export function startPilot(s,kind,{kg=4,sample=false,medium='concentrate'}={}){
  const p=s.pilot||emptyPilot(),b=book(p)
+ if(['lab','proof','service'].includes(s.flow?.job?.kind))throw Error('M01 已锁定共用下游')
  if(p.job)throw Error('已有工单 · 不可改派')
  if(!['send','proof','store','service'].includes(kind))throw Error('未知操作')
  const job={kind,t:0,hold:''}
