@@ -2,6 +2,12 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.81 波塞冬固定试验管三维评审
+
+01 · 以档案 1.80（9d0d1e0）和现役 V0.43.0（7e73cd8）为基线。提交[独立三维稿](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch)、[八页评审图册](../olympus/poseidon-044.pdf)、[方案说明](../olympus/poseidon-044.md)、[计划表第 10 页签](../olympus/Olympus-Plan-1.81.xlsx)和[复算源稿](../../projects/astra/reviews/poseidon-044/README.md)。待舰长确认。没有施工、通液或运行版本变更。
+
+先看 21.8 米封帽预留，再核 M02 → LC-01 的 67.19 米固定段。保留 B1 轨迹与原座签收，建议支根断开、双端下抽和收端向舰尾偏置。单批互斥与失电保位只做记账推演。整套外包至 B1 最小 2.016 米。短颈窄段、M02 穿舱与其他介质接口需另核，详见专项记录。前环居住、交班、双井、母港 C、双库与扩容位置保留。
+
 ## 2026-12-25 · 档案 1.80 快速交接
 
 02 · 接续 65aba2c。首页、资产目录和工程档案统一指向最新交接，保留历版入口和原始设定。原稿 23,956 字节，新会话先读的两份文档共 2,356 字节，减少约 90%。该数字只比较首次读取的 UTF-8 文本量，不等同于对话成本或耗时。

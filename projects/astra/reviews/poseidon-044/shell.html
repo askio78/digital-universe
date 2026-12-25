@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>波塞冬 · 固定试验管三维评审 | 奥林匹斯号 V0.44.0</title>
+<meta name="description" content="独立三维评审稿。现役 V0.43.0 上的管路布置评审，未施工。先看 X02 封帽，再复核 M02 至 LC-01 的固定段。">
+<style>/*CSS*/
+/*POSTER*/</style>
+</head>
+<body>
+<header>
+ <svg class="logo" viewBox="0 0 50 42" aria-hidden="true"><path fill="#ff914a" d="M25 2 3 39h9L25 16 38 39h9L25 2Z"/><path fill="#c4e9fa" d="m25 23-9 16h18Z"/><path fill="none" stroke="#b7e2f6" stroke-width="1.45" d="M39 14c17-3 9 4-10 12C7 35-7 36 6 27l8-4"/></svg>
+ <div class="title"><span>奥林匹斯号</span><small>OLYMPUS–01</small></div>
+ <div class="divider"></div><h1>波塞冬 <span>/</span> 固定试验管 <em>POSEIDON</em></h1>
+ <div class="version"><b></b> V0.44.0 <span>评审 · 未施工</span></div>
+ <button id="details"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg>评审说明</button>
+</header>
+<main>
+ <div id="stage" aria-label="三维评审画布">
+  <div id="loading" role="status"><div>正在载入三维模型…　<a href="https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.pdf" target="_blank" rel="noopener">先看图册 ↗</a></div></div>
+  <canvas id="view" tabindex="0" aria-label="可旋转的三维方案。拖动旋转，滚轮缩放，右键平移。"></canvas>
+  <svg id="leaders" aria-hidden="true"></svg><div id="pins"></div>
+  <div class="shot"><small id="shotno"></small><span id="shotname"></span></div>
+  <div class="tools">
+   <button id="labels" title="切换标注" aria-label="切换标注" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 19h5l5-7M10 5h12v7H10zM13 8.5h6"/></svg></button>
+   <button id="spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 12H3V7M3 12a9 9 0 1 1 4 7M10 8l6 4-6 4Z"/></svg></button>
+   <button id="reset" title="复位视角（R）" aria-label="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/><circle cx="12" cy="12" r="3"/></svg></button>
+   <button id="hide" title="收放界面（F2）" aria-label="收放界面"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM15 3v18M7 9l3 3-3 3"/></svg></button>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="scale"><span id="ruler"></span><span id="metres"></span></div>
+  <button id="focus" aria-label="恢复界面">恢复界面</button>
+  <div id="message" role="status" hidden></div>
+ </div>
+ <aside id="panel" aria-label="评审选项">
+  <div id="info">
+   <div class="cap"><b id="status"></b><span id="serial"></span></div>
+   <h2 id="topic"></h2>
+   <div id="choice"></div>
+   <p id="brief"></p>
+   <div id="stats"></div>
+   <div id="controls"></div>
+   <div id="note"></div>
+  </div>
+  <div class="step"><button id="prev" aria-label="上一视图" title="上一视图">←</button><button id="next"></button></div>
+ </aside>
+</main>
+<footer>
+ <nav id="views" aria-label="方案视图"></nav>
+ <div class="hint"><span>拖动旋转</span>滚轮缩放<br>右键平移　F2 隐藏</div>
+</footer>
+<dialog id="sheet">
+ <button id="close" aria-label="关闭评审说明">×</button>
+ <small>OLYMPUS–01　/　POSEIDON　/　档案 1.81</small>
+ <h2>波塞冬 · 布置评审</h2>
+ <p>基线为 V0.43.0。此页展示固定试验管的设计选项，不接入母舰舰时、设备、库存或个人存档。所有图层只在本页有效。分色线仅作定位，透视显示，不表示已经通液。</p>
+ <h3>建议先看三处</h3>
+ <p>先看 X02 的封帽与支根断口。再顺橙线从 M02 到 LC-01，在「双端设备」中切换接收端的原宽架、紧凑盒与抽换范围。最后查短颈、人员退路与全舰定位。</p>
+ <p>拖动旋转，滚轮缩放，右键平移。触屏用单指旋转、双指平移或缩放。左右方向键换图，R 复位，F2 收起或恢复界面，Esc 关闭说明。</p>
+ <h3>如何读图</h3>
+ <p>+X 向舰尾，+Y 向舰背，+Z 向左舷。局部视图裁去部分结构，网格间隔为 2 米。R01 沿环向展开。主、支段长度按原规划折线，未扣除盲板断口，也未计入收发设备内部管长。</p>
+ <div id="metrics"></div>
+ <p>数字取自现役静态网格和拟装设备的矩形外包络。主线外包宽度拟为 0.36 米，支段预留宽度 0.56 米，均不代表管内径。1.30 米为原检修参考宽度。2 米是检修参考值，窄距处限设备，不开放人行。</p>
+ <h3>待确认和待检验</h3>
+ <p>建议仅批准固定段布局、封帽保留、两端抽换与隔离方案。M02 穿舱、支座、承压、密封、液力、供电、散热、工具运动、存档及实走待施工验收。未通过检漏和试压前，合格密封箱沿用 B1。X02 通液、旋转接头和其他介质另审。</p>
+ <p><a href="https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.pdf" target="_blank" rel="noopener">评审图册 ↗</a>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.43.0/#poseidonPilot" target="_blank" rel="noopener">现役管网规划 ↗</a></p>
+</dialog>
+<noscript>请启用 JavaScript 和 WebGL 2 查看三维方案，或阅读配套 PDF。</noscript>
+<script>/*JS*/</script>
+</body></html>

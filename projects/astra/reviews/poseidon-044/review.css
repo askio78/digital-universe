@@ -1,0 +1,22 @@
+.balance{display:flex;overflow:hidden;border-radius:2px;height:6px;background:#192f42;margin:5px 0 9px}
+#stage{background:radial-gradient(ellipse 80% 90% at 45% 47%,#102942 0%,#08192c 55%,#030b16 100%)}
+#stage[data-shot="station"],#stage[data-shot="branch"]{background:radial-gradient(ellipse at 48% 45%,#18344c,#081528 59%,#030c16 100%)}
+#stats .stats .warn{color:#ffbe7e}
+#brief{line-break:strict}
+#views button[aria-current=true] i{color:#ffa967}
+@media(min-width:1024px){.pin.key{font-weight:550}.pin{backdrop-filter:blur(6px);letter-spacing:.14px}}
+@media(max-width:760px){.row button{min-width:0}.pin{font-size:11px}#note{margin-top:10px}.stats{line-height:1.44}.version{letter-spacing:.4px}}
+@media(max-height:630px) and (orientation:landscape){#info{padding:12px}.step{padding:8px 14px}#note{margin-top:7px}}
+
+@media(max-width:760px) and (orientation:portrait),(max-width:570px){
+ #info{position:relative}.cap{min-height:28px}#topic{margin-top:5px}
+ #info .step{top:9px}.step #next{font-size:11px;padding:0 8px}
+}
+@media(max-width:350px){.shot small{display:none}header h1{font-size:13px}header{padding:0 7px}.version{font-size:9px}#details{font-size:11px}#view{max-width:100%}}
+
+body.fallback{grid-template-rows:auto minmax(0,1fr)}
+.fallback header{min-height:50px}
+.fallback :is(footer,#panel,.shot,.tools,.legend,.scale,#details,#pins,#leaders){display:none}
+.fallback #stage{height:100%}
+.fallback #loading{background-size:auto min(78%,63vw);background-position:center 24%;font-size:14px;padding:12px}
+.fallback #loading a{color:var(--ice)}
