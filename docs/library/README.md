@@ -1,8 +1,10 @@
 # 数字宇宙 · 资产总目录
 
-**奥林匹斯号 · 档案 1.83**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.84**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
 [增量验收](../olympus/acceptance/README.md) · [模块依赖表](../olympus/acceptance/modules.md) · [历史验收记录](../olympus/acceptance/history.md)　｜　V0.44.0 完整基线，V0.45.0 起执行。
+
+**待舰长确认 · V0.45.0 洁污分流与旋转接口**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#joint) · [45° 避碰](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#ring/3) · [总图](../olympus/flow-045.jpg) · [九页图册](../olympus/flow-045.pdf) · [方案与边界](../olympus/flow-045.md) · [计划表第 12 页签](../olympus/Olympus-Plan-1.84.xlsx)。未施工，现役仍为 V0.44.0。
 
 **V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](../olympus/poseidon.md) · [六页手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](../olympus/Olympus-V044-Plan.xlsx)
 

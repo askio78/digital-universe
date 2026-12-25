@@ -81,6 +81,14 @@ sha256sum "$zipfile"
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后按该次验收范围复测，完整验收运行上方全部测试。完整复原时核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
 
+## 档案 1.84 · 洁污分流与旋转接口三维评审
+
+**现役 [V0.44.0](../olympus/poseidon.md)，待审 [V0.45.0](../olympus/flow-045.md)。** 沿用 `v0.44.0` 完整基线 `72ca795`。本次为第二级独立评审，前一档案为 1.83（`b191e35`）。不打 `v0.45.0` 标签，不迁移个人存档，不计入五版全检周期。
+
+1. 只看方案可用[独立三维页](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#joint)，或打开 03 中同一短号的 HTML、四视图和九页图册。00 追加档案、计划表和静态复算数据。旧版、原备份和全部发布入口保留。
+2. 恢复源码可直接取 GitHub 同一档案提交。离线从 08 取 V0.44.0 完整工程包和档案 1.84 的累计增量 ZIP、私有校验报告。核验两包的 SHA-256、ZIP 注释提交号和 CRC。先按下方 V0.44.0 方法解开完整包到**空目录**，再将增量按原路径覆盖到该副本。已含 1.83，不再叠加旧增量。不得覆盖工作区或个人库存、弧高、K1 配置。
+3. 按[评审源码说明](../../projects/astra/reviews/flow-045/README.md)复算并重建。按根目录 `SHA256SUMS` 比对工程包内相关成品，全库的其他作品仅在完整仓库核对。`python3 -B projects/astra/olympus/acceptance/plan.py --json` 应返回 `no-runtime-change`。旧版运行页及固定入口应与 V0.44.0 完整基线逐字节一致。确认后才进入正式施工。
+
 ## 档案 1.83 · 增量验收与恢复
 
 [模块依赖表](../olympus/acceptance/modules.md) · [历史记录与留档](../olympus/acceptance/history.md) · [范围和工具](../olympus/acceptance/README.md)

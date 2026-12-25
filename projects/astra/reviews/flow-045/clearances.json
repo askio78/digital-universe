@@ -1,0 +1,120 @@
+{
+  "lengths": {
+    "branch": 49.822,
+    "clean": 74.95,
+    "grey": 130.45,
+    "cleanTurn": 102.22,
+    "greyTurn": 123.61
+  },
+  "branch": {
+    "B1": 0.66,
+    "drop": 0.805,
+    "blind": 2.96,
+    "formerBlind": 0.0,
+    "HX": 1.038,
+    "B1_rail_box": 0.87,
+    "toPilotBeforeTee": 0.76,
+    "toFeed": 12.24
+  },
+  "retained": {
+    "B1": 0.66,
+    "people": 1.038,
+    "support": 6.7848,
+    "lattice": 2.0452,
+    "guide": 6.5125,
+    "outlet": 10.5958,
+    "B": 17.138,
+    "LC": 0.91,
+    "L03": 3.6402,
+    "port24": 1.895,
+    "lift": 1.3609,
+    "HR": 11.4633,
+    "HL": 14.1472,
+    "water": 0.0,
+    "pipe": 3.12,
+    "K01": 1.415,
+    "spine": 1.21,
+    "enlargement": 29.7526,
+    "reserve": 0.35
+  },
+  "fluidGaps": {
+    "clean_grey_fixed": 6.7741,
+    "clean_pilot": 48.1204,
+    "waste_pilot": 0.31,
+    "ring": 0.78,
+    "waste_B1": 4.0507,
+    "M01_waste": 25.0427
+  },
+  "clearRuns": {
+    "branch": {
+      "axis": 10.133,
+      "G01": 0.97,
+      "damage": 2.3214
+    },
+    "clean": {
+      "axis": 0.85,
+      "G01": 1.353,
+      "damage": 19.7897
+    },
+    "grey": {
+      "axis": 0.7553,
+      "G01": 3.8204,
+      "damage": 1.33
+    }
+  },
+  "interfaces": {
+    "branch": {
+      "axis": 9.8207,
+      "G01": 0.0
+    },
+    "clean": {
+      "axis": 0.0,
+      "G01": 0.0
+    },
+    "grey": {
+      "axis": 0.0,
+      "G01": 3.8204
+    }
+  },
+  "rotation": {
+    "cleanTurn": {
+      "spoke": 2.84,
+      "fullTurnLowerBound": 0.79,
+      "hubSkin": 0.0,
+      "outerSkin": 0.0,
+      "stator_at_zero": 4.94,
+      "carAxial": 2.41,
+      "bearingAxial": 4.94
+    },
+    "greyTurn": {
+      "spoke": 2.84,
+      "fullTurnLowerBound": 0.65,
+      "hubSkin": 0.0,
+      "outerSkin": 0.0,
+      "stator_at_zero": 3.84,
+      "carAxial": 3.65,
+      "bearingAxial": 3.84
+    }
+  },
+  "rejected": [
+    [
+      439.65,
+      45.0,
+      0.0
+    ],
+    [
+      440.65,
+      45.0,
+      0.0
+    ]
+  ],
+  "storage": {
+    "clamp": 0.0,
+    "cleanHatch": 0.0,
+    "wasteHatch": 0.0,
+    "afterLowering": 0.078,
+    "afterLifting": 0.0325,
+    "lane": 1.085,
+    "between": 1.0926
+  }
+}

@@ -2,6 +2,17 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-25 · 档案 1.84 · V0.45.0 洁污分流与旋转接口三维评审
+
+**等级 2 · 待舰长确认**　[可旋转模型](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#joint) · [总图](../olympus/flow-045.jpg) · [九页图册](../olympus/flow-045.pdf) · [边界与数据](../olympus/flow-045.md) · [计划表](../olympus/Olympus-Plan-1.84.xlsx)。上次档案 `b191e35`。现役和完整基线均为 V0.44.0（`72ca795`）。只交方案，不动运行输入、库存、版本目录和标签。未新增 0.45 运行版。
+- **评审内容**　M01 新三通拟移至 X 326.60，绕开 X02 盲板。距 B1 静件 0.66 m。R02 拟将原示意半径 5.80 m 移到轴壳外，净水与 E02 废水分环。W05 拟设两处独立提升口、分时专盘和独立残料待验位。保留上置双舷 B、母港 C、双侧短颈、四座 B1、船员工作与生活预留。
+- **专项修正**　初稿两根动管在 45° 与中央桁架相交。先轴向绕过 X 442，再沿 X 443.90 与 445.00 向外引，复验整圈相对现役固定网格的保守净距为 0.79 / 0.65 m。顶管按总仓局部高度重定位。早期空罐横移与清洗座相交，改为先下放再移出。残料匣先抬 45 mm 后抽。两路单件离座后最小静态余量 78 / 32.5 mm。夹具、舱口和动件另验。
+- **增量复核**　`acceptance/plan.py --json` 对运行输入返回 `no-runtime-change`。沿用[完整记录](../olympus/acceptance/history.md)，没有重跑整套 92 组脚本与 10 项场景。对照评审引用主动复跑 analysisRoom、crossLine、poseidon、pilotRig、pilotLedger、water、waterStation、recovery、receiving、returnRoutes、ringFreight、rotation、loop、stockWalk、recycling、warehouse 共 16 组现役测试，通过。
+- **几何与通行**　[专项脚本](../../projects/astra/reviews/flow-045/README.md)复核接头半径和长度各 720 相位、整圈扫掠、9 对路线、人员预留、货架、16 kg 原批与重复签收。隔离会话关闭传送，从 A01 经 P01 出舱、S01 回舰，依次到 M01、M02、LC-01、E02、总仓、S04 并返舱。后环持续转动，离开后巡检完成。只验证现役单人。穿板、轮毂和顶板接触单列，未验新管液压、反向货运与多人。
+- **页面与表格**　修复手机横屏高度分配并补齐桁架对照。独立网页 7 章 26 视图、9 种窗口、拖放、缩放、相位、键盘、无 WebGL 2 或禁用脚本时的图册入口均复查。核对 142 个相关链接和 206 条资产摘要。隔离加载无外部请求或存储写入。计划表增加 20 项，保留原 160 条公式与缓存值。三维渲染仅用项目模型和本次提案图元，沿用既有许可。
+- **云端体检**　06:31 至 07:19 UTC，4 核配额，内存上限 16 GiB，使用量含缓存 1.08 → 0.62 GiB，环境累计峰值 3.97 GiB。余盘 20.88 → 20.73 GiB，无交换占用、内存耗尽或强制终止。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件渲染可用。
+- **备份与下一步**　按[同提交恢复规则](RECOVERY.md)追加 00、03 和 08。增量自 `72ca795` 累计，已包含 1.83。上传、回读、线上字节与空目录复建查 08 同提交校验报告。待确认后才从 M01 干态复核开始，按实改重算依赖和全检触发项。
+
 ## 2026-12-25 · 档案 1.83 · 增量验收
 
 [规则与工具](../olympus/acceptance/README.md) · [模块依赖表](../olympus/acceptance/modules.md) · [历史验收记录](../olympus/acceptance/history.md) · [恢复说明](RECOVERY.md#档案-183--增量验收与恢复)

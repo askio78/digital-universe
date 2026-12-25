@@ -1,6 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 · 档案 1.83**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.84**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+**待舰长确认 · V0.45.0 洁污分流与旋转接口**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#joint) · [45° 避碰](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#ring/3) · [总图](flow-045.jpg) · [九页图册](flow-045.pdf) · [方案与边界](flow-045.md) · [计划表第 12 页签](Olympus-Plan-1.84.xlsx)。未施工，现役仍为 V0.44.0。
 
 **V0.44.0 · 波塞冬 P-01 固定试验管**　[全舰定位](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonFit) · [演练 16 kg](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonDrill) · [实采控制台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#poseidonRun) · [步行去 M02](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.44.0/#walk/shopWater) · [操作和改装](poseidon.md) · [六页手册](../../assets/olympus/Olympus-V044-Guide.pdf) · [计划与验收表](Olympus-V044-Plan.xlsx)
 
@@ -12,13 +14,19 @@ M02 → LC-01 九段 67.19 米，双端向舰腹抽换。B1 独立签收，不�
 
 **日常讨论**先读交接与当前状态，按题补查。**三维方案评审**复用已建资产，检查关联接口和专项净距、通行与联锁，备份评审资料并等待确认。**正式版本施工**先核对恢复点与环境，再分阶段建造、按变更验收、发布和双端备份，验证恢复。所有后续工作遵守[分级细则](../library/RECOVERY.md#三个执行等级)，节省重复工作，保留全部历史成果。
 
+## 档案 1.84 · 洁污分流与旋转接口评审
+
+[七章三维稿](https://askio78.github.io/digital-universe/docs/olympus/flow-045.html#map)和[测量记录](flow-045.md)对照原舰、M01 分管、旋转接口、W05 回送与船员空间。先确认布局，再做 M01 干态验证。后续接 R02、E02 和 W05 前，须另核穿接、密封、分时货运与原批唯一记账。
+
+两处早期走向需调整。M01 与 X02 盲板错开 4.10 m。后环动管先绕过 X 442 桁架，避免在 45° 相交。[增量复核](acceptance/history.md)只沿用现役单人和已建系统结论，未计入正式版周期。
+
 ## 档案 1.83 · 增量验收
 
 [增量验收](acceptance/README.md) · [模块依赖表](acceptance/modules.md) · [历史验收记录](acceptance/history.md)
 
 **以 V0.44.0 为完整基线，自 V0.45.0 起执行。** 文档核对内容与恢复，局部外观查绘制和碰撞，设备查本体和直接接口，新模块加通路、净距及联锁。正式版从上一次合格运行版合并各阶段结果，加核心安全、实际页面和独立恢复。每五个正式运行版全舰验收一次，首次排在 V0.49.0。公共系统、重大结构、里程碑或影响不明立即全检。复用需保留来源和边界，失败或缺证据先补验。正式版备份不减项。
 
-V0.45.0 洁污分流与旋转接口先按 M01、R02 / E02、W05、W06、B1 与 P-01 复核。保持 X02 断开、箱轨独立、船员与改装预留。三维评审和施工仍待启动。
+V0.45.0 洁污分流与旋转接口先按 M01、R02 / E02、W05、W06、B1 与 P-01 复核。保持 X02 断开、箱轨独立、船员与改装预留。1.83 归档时尚未评审。后续提案见上方档案 1.84。
 
 ## 档案 1.82 · 波塞冬实装与后续
 
