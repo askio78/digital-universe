@@ -29,7 +29,7 @@ export function sky(scene){
  const g=new T.BufferGeometry()
  g.setAttribute('position',new T.Float32BufferAttribute(pts,3))
  const stars=new T.Points(g,new T.PointsMaterial({size:1.55,color:0xb6d5ff,sizeAttenuation:false,fog:false}))
- stars.layers.set(1);scene.add(stars)
+ stars.layers.set(1);stars.layers.enable(31);scene.add(stars)
 }
 export function bridge(scene){
  const room=new T.Group()

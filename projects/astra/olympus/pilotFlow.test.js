@@ -84,6 +84,18 @@ for(const id of ['power','heat','access','valve','full','leak','block']){
  recover();step(14);eq(pipe.snapshot().p.checks,1)
  ok(!pipe.start('send'));eq(pipe.snapshot().g.stroke,0)
 }
+{
+ const {pipe,step,send,recover}=fixture()
+ let n=0
+ const draw=()=>pipe.syncRig({sync(){n++}})
+ draw();step(.1);draw();eq(n,1)
+ send();step(21);pipe.brake();draw()
+ ok(pipe.recheck());step(3);draw();eq(n,3)
+ ok(pipe.brake());draw();eq(n,4)
+ step(15);draw();eq(n,4)
+ eq(pipe.snapshot().test,null);ok(!pipe.resume());ok(pipe.job().hold)
+ recover();step(110);draw();eq(n,5);eq(pipe.snapshot().b.received,3500)
+}
 const send={kind:'send',kg:4,sample:0}
 for(const t of [0,2,3,4,84,104,107,112,120,122]){
  const g=gauges({...send,t})

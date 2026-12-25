@@ -106,12 +106,14 @@ function buildCollector(root,i){
  const face=box(steel,0,0,.153,.305,.247,.01)
  const tag=box(orange,0,0,.16,.214,.083,.012)
  const top=box(orange,0,.162,0,.243,.008,.178)
- let prev
+ let prev,prevKg
  return state=>{
   const p=state?.collect?.i===i?state.collect:null
   const book=state?.returns
   const dispatch=i===2&&state?.line
-  if(!dispatch&&!p&&prev===book)return
+  const free=i===2?state?.cabinet:undefined
+  if(!dispatch&&!p&&prev===book&&prevKg===free)return
+  prevKg=free
   prev=p||dispatch?null:book
   const x=p?.x??dx
   bot.root.position.set(x,floor,1.45)
@@ -121,7 +123,7 @@ function buildCollector(root,i){
   ports[0](p?.extend||0,destinations[i].code+'  /  '+q[0]+' kg · '+q[1]+' 枚')
   const totals=book?.counts
   const signed=totals&&(totals[2*i]||totals[2*i+1])
-  const stored=totals?.[2*i]-(i===2?(state?.accepted??(state?.receipts||[]).reduce((s,n)=>s+n,0)):0)
+  const stored=free??totals?.[2*i]-(i===2?(state?.accepted??(state?.receipts||[]).reduce((s,n)=>s+n,0)):0)
   ports[1](p?.receive||0,dispatch?'B1 / '+(dispatch.t<3?'出柜':dispatch.t<40?'途中':'返空'):p?.receive?'核对封签':signed?'柜内 '+stored+' kg · '+totals[2*i+1]+' 枚':'W06  /  隔离柜',dispatch)
   parcel.visible=!!p?.visible
   if(!p)return

@@ -2,7 +2,7 @@
 
 Use Python 3 and Playwright with Chromium or set CHROMIUM to an installed
 browser executable. Add --operations to repeat the cross-deck flight, field
-service, berth interlocks, power plant, damage control, jump pads, HAD-01 and the water chain from new save files. Run after npm ci in projects/astra. No project files are
+service, berth interlocks, power plant, damage control, jump pads, HAD-01, P-01 and the water chain from new save files. Run after npm ci in projects/astra. No project files are
 written, and the browser receives no network responses except this build.
 """
 from pathlib import Path
@@ -192,6 +192,116 @@ def accept(page, test):
         assert abs(q["balanceMJ"]) < .00001
         tap("Escape")
         assert page.is_hidden("#pmDock") and read()["ready"]
+
+    if test == "pilot":
+        def sample():
+            return page.evaluate("checkShip.pipe()")
+
+        def route_to(place):
+            assert read()["active"] and read()["selected"] == place, read()
+            for _ in range(100):
+                advance(10)
+                if not read()["active"]:
+                    break
+            assert not read()["active"] and place in read()["visited"]
+            assert not page.is_checked("#allowJump")
+
+        def tab(key):
+            click('[data-pl-tab="'+key+'"]')
+
+        def clear():
+            click("#plClear")
+            assert page.is_disabled("#plResume")
+            click("#plVerify", 125)
+            assert sample()["ready"] and sample()["j"]["hold"]
+            click("#plResume")
+
+        walk("room1")
+        walk("P01-out")
+        assert read()["eva"]
+        tap("t")
+        walk("S01")
+        assert read()["pressure"] == 101 and not read()["eva"]
+        assert read()["xyz"][2] < 0
+        walk("shopWater")
+        tap("v")
+        assert page.is_visible("#plDock") and "M02" in page.inner_text("#plStation")
+        click("#plDemo")
+        assert sample()["m"]["free"] == 16 and page.is_disabled("#plSend")
+        click("#plProof", 123)
+        assert sample()["certified"]
+        click("#plSend")
+        assert sample()["m"]["free"] == 12 and sample()["b"]["reserved"] == 3500
+        click("#plB1")
+        assert sample()["m"]["transit"] == 4 and sample()["m"]["free"] == 8
+        assert page.is_disabled("#plReal")
+        tap("F2", 76)
+        assert page.is_hidden("#plDock")
+        tap("F2", 20)
+        assert sample()["j"]["t"] > 9
+        tab("safe")
+        click('[data-pl-fault="block"]')
+        frozen=sample()
+        assert frozen["j"]["hold"] == "block" and not frozen["g"]["v1"] and not frozen["g"]["v2"]
+        advance(315)
+        assert sample()["b"] == frozen["b"] and sample()["m"]["received"] == 4
+        clear()
+        tab("send")
+        click("#plOther")
+        route_to("B1")
+        assert page.is_hidden("#plDock")
+        tap("v")
+        assert "LC-01" in page.inner_text("#plStation")
+        tap("Escape")
+        click("#exit")
+        click("#pilotRun")
+        click('[data-pl-view="parallel"]', 88)
+        click('[data-pl-view="end"]', 36)
+        tap("Escape")
+        assert page.is_hidden("#plDock") and sample()["j"]["t"] > 30
+        click("#plHome")
+        advance(1300)
+        q=sample()
+        assert not q.get("j") and q["p"]["history"] == [{"first":1, "kg":4, "sample":0}]
+        assert q["b"]["received"] == 3500 and q["b"]["tails"] == 500 and q["b"]["rinseReturn"] == 2000
+        assert q["m"]["loads"] == [4] and q["m"]["free"] == 8
+        click("#x02")
+        click('[data-hx-tab="2"]')
+        assert '16 / 16 kg' in page.inner_text("#hxBalance")
+        click("#hxBack")
+        click("#enter")
+        tap("v")
+        tab("book")
+        assert page.inner_text("#plBalance") == "16 / 16 kg · 守恒", page.inner_text("#plBalance")
+        assert "P-0001" in page.inner_text("#plReceipts")
+        tab("send")
+        click("#plStore", 88)
+        assert sample()["b"]["stored"] == 3500
+        tab("safe")
+        click("#plService", 59)
+        assert sample()["g"]["stroke"] > .5
+        click("#plStop")
+        stopped=sample()["g"]["stroke"]
+        advance(60)
+        assert sample()["g"]["stroke"] == stopped
+        clear()
+        click("#plOther")
+        route_to("shopWater")
+        assert sample()["p"]["checks"] == 1 and not sample()["certified"]
+        tap("v")
+        click("#plProof", 130)
+        click("#plSample")
+        click("#plSend")
+        tap("Escape")
+        walk("room1")
+        advance(1260)
+        q=sample()
+        assert q["b"]["samples"]==50 and q["b"]["received"]==3450 and q["b"]["tails"]==1000
+        assert q["p"]["history"][-1]["first"] == 9
+        assert not page.evaluate("Object.keys(localStorage).some(k=>k.startsWith('olympus.water.'))")
+        assert read()["ready"] and read()["pressure"]==101 and not page.is_checked("#allowJump")
+        print("PASS P-01 · A01, P01 EVA, S01 return, M02 ↔ LC-01, dual paths, cutoff, recheck, tank swap, crew away, 2 receipts, no jumps or stock writes")
+        return
 
     if test == "intake":
         def had():
@@ -928,6 +1038,85 @@ def accept(page, test):
         assert second() == final and inventory() == saved
         print("PASS live 2 kg B1-001 in HAD-01, V1 retained, V2 rail brake, manual restart, off duty, reload once")
         print("PASS 20 kg, transfer and B1 power holds, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload")
+        # A second real EX-01 sortie. No injected resources or clock jumps.
+        def third():
+            page.wait_for_function("!checkShip.saving()")
+            return page.evaluate("JSON.parse(localStorage.getItem('olympus.water.v3'))")
+
+        def run():
+            return page.evaluate("checkShip.pipe()")
+
+        assert third() is None
+        walk("M01")
+        click("#voyage")
+        assert read()["duty"]
+        if not read()["walking"]:
+            click("#backToShip", 3)
+        click("#jobSpeed")
+        click("#jobSpeed")
+        for _ in range(320):
+            advance(25)
+            if not read()["duty"]:
+                break
+        assert not read()["duty"] and second()["total"] == 40, second()
+        walk("shopWater")
+        if page.is_hidden("#orders"):
+            click("#ordersKey")
+        click("#supplyTab")
+        change("#sinks", 2)
+        change("#litres", 15)
+        click("#orderNow", 5)
+        click("#orderSpeed")
+        click("#orderSpeed", 185)
+        assert second()["r02"][1]["sent"] == [0,0,15], second()
+        click("#loopTab")
+        change("#loopSelect", 2)
+        for _ in range(3):
+            click("#loopRun", 265)
+        assert second()["loops"] == [2,2,8], second()
+        click("#returnTab")
+        change("#returnArea", 2)
+        click("#returnStart")
+        click("#returnRate")
+        click("#returnRate", 250)
+        click("#dismiss")
+        v2 = second()
+        assert v2["recovered"][4] == 8 and third() is None, v2
+        tap("v")
+        assert not run()["demo"] and run()["m"]["free"] == 6
+        click("#plProof", 130)
+        assert third()["schema"] == "olympus/water/3" and second() == v2
+        click("#plSend")
+        assert not run().get("j") and "确认实采" in page.inner_text("#plSend")
+        click("#plSend", 80)
+        assert run()["j"]["first"] == 3 and run()["m"]["free"] == 2
+        click("#plB1")
+        click("#plB1", 345)
+        assert run()["m"]["transit"] == 2 and run()["m"]["free"] == 0
+        current=third()["pilot"]["job"]
+        assert 41 < current["t"] < 45, current
+        page.reload()
+        advance(360)
+        held=run()
+        assert held["j"] == {**current,"hold":"restart"} and held["m"]["received"] == 2, held
+        assert not held["g"]["pump"] and held["b"]["line"] == 1500
+        walk("B1")
+        tap("v")
+        assert page.is_disabled("#plResume")
+        click("#plVerify", 125)
+        click("#plResume")
+        tap("Escape")
+        walk("room1")
+        advance(935)
+        final=third()
+        assert final["pilot"]["history"] == [{"first":3,"kg":4,"sample":0}], final
+        assert final["bLine"]["loads"] == [2] and final["bLine"]["had"]["store"] == posted["store"]
+        assert "job" not in final["pilot"] and run()["b"]["received"] == 3500
+        page.reload()
+        advance(175)
+        assert third() == final and second() == v2 and inventory() == saved
+        assert run()["m"]["free"] == 0 and not run().get("j")
+        print("PASS EX-01 → W05 / M02 → W06 → 4 kg live pipe + 2 kg B1 in parallel, V1/V2 untouched, V3 mid-run and signed reloads")
         return
 
     for place in STOPS:
@@ -990,7 +1179,9 @@ if __name__ == "__main__":
             args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
         errors = []
         try:
-            tests = ["intake", "x02", "pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            tests = ["pilot", "intake", "x02", "pressure", "pads", "energy", "berth", "water", "walk", "flight"] if "--operations" in sys.argv else ["walk"]
+            if "--pilot" in sys.argv:
+                tests = ["pilot"]
             if "--water" in sys.argv:
                 tests = ["water"]
             if "--intake" in sys.argv:

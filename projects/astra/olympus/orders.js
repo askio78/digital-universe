@@ -78,7 +78,7 @@ export function orders(live,rail,monitor,wake){
   $('ordersKey').textContent=live.lineBusy?'跨舱回运':live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
  }
  function use(demo,seed=false){
-  if(job||live.returning||live.processing||monitor.active()||source.state.pilot?.job||source.state.bLine?.had?.job)return false
+  if(demo&&live.state.order||job||live.returning||live.processing||monitor.active()||source.state.pilot?.job||source.state.bLine?.had?.job)return false
   if(seed&&(!demo||training.state.bLine?.had?.job||training.state.pilot?.job))return false
   if(seed==='pilot'){
    // Eight filtration cycles. The same training cabinet can supply either

@@ -9,11 +9,11 @@ export function angle(rad){
 export function scanReport(q){
  return q.phase+'　'+q.count+' / 3　·　'+(q.progress>=1?'已归位':q.progress?'剩余约 '+Math.ceil(duration*(1-q.progress))+' 秒':'预计 '+duration+' 秒')
 }
-export function hud({intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine,drive,rings,mission,flight,assembled}){
+export function hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine,drive,rings,mission,flight,assembled}){
  const body=document.body,drawer=$('drawer'),keys=[...document.querySelectorAll('[data-pane]')]
  let pane='',last=0
  const updateWork=workHud()
- const special=()=>body.matches('.hxStudy,.dcStudy,.planning,.sectioning,.globalPlanning,.portMode,.hangarMode,.surface')
+ const special=()=>body.matches('.plStudy,.hxStudy,.dcStudy,.planning,.sectioning,.globalPlanning,.portMode,.hangarMode,.surface')
  function show(next=''){
   if(pane)$(pane).hidden=true
   pane=next
@@ -71,6 +71,8 @@ export function hud({intake,watch,pressure,rail,lock,boat,portOps,waterRoute,rep
   text('workNow',boat.desk.s.workshops.map(serviceReport).join('\n'))
   text('portNow',[0,1,2].map(i=>'0'+(i+1)+' '+portOps.status(i)).join(' · ')+'\n01 廊压 '+portOps.central.s.pressure.toFixed(1)+' kPa · '+portOps.central.drop().toFixed(1)+' m')
   text('waterNow',(rail.delivery.demo?'演练':'实采')+' · '+(waterRoute.active?'有工单':'待命'))
+  const qp=pipe.snapshot()
+  text('plNow',(qp.demo?'演练':'实采')+' · '+(qp.j?qp.g.phase:'已收 '+qp.p.history.length+' 批'))
   const qx=intake.snapshot()
   text('hxNow',(qx.demo?'演练':'实采')+' · '+(qx.job?qx.job.hold?'制动保位':qx.pose.phase:'暂存 '+qx.held+' kg'))
   text('patrolTotal',watch.warehouse.scans+' 区次')

@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {pilotDesk} from './pilotDesk.js'
 import {pilotFlow} from './pilotFlow.js'
 import {hadesCargo} from './hadesCargo.js'
 import {hadesTransit,transitHints} from './hadesTransit.js'
@@ -135,6 +136,7 @@ $('crewStart').onclick=()=>{
 }
 $('seeBuilt').onclick=e=>{e.preventDefault();frame('shipPlan')}
 const shots={
+ pilotRun:[330,.3,1,.65,72,48],
  x02:[316,.3,1,.65,72,48],
  pressure:[303.4,.95,.82,.7,16,12],
  prometheus:[561,-.48,1,.74,100,83],
@@ -153,6 +155,8 @@ const shots={
  all:[309,-.69,.34,1,744,395],bow:[92,-.65,.32,1,242,148],mid:[316,-.26,.33,1,315,193],aft:[650,1,.17,.36,222,162],side:[340,0,0,1,750,380]
 }
 function frame(id){
+ if(mode==='pilotRun'&&id==='pilotRun'){pl.resize();return}
+ if(mode==='pilotRun'&&id!=='pilotRun')pl.toggle(false)
  if(mode==='x02'&&id!=='x02')hx.toggle(false)
  if(mode==='pressure'&&id!=='pressure')dcPanel.study(false)
  if(mode==='prometheus'&&id!=='prometheus')pm.studyMode(false)
@@ -184,6 +188,7 @@ function frame(id){
  if(id==='prometheus')pm.studyMode(true)
  if(id==='pressure')dcPanel.study(true)
  if(id==='x02')hx.toggle(true)
+ if(id==='pilotRun')pl.toggle(true)
  const historical=['fleet','hades','harbour'].includes(id)
  pipeRig.root.visible=hades.root.visible=stage===4&&!historical
  berth.hangars.world.visible=berth.craft.visible=!historical&&stage>=4
@@ -191,7 +196,7 @@ function frame(id){
  wake()
 }
 for(let id of Object.keys(shots))$(id).onclick=()=>{
- if(id==='x02'||id==='pressure'||id==='prometheus'||id==='hangars'||id==='portC'||id==='harbour'||id==='fleet'||id==='hades'||id==='poseidon'||id==='returnPlan'||id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
+ if(id==='pilotRun'||id==='x02'||id==='pressure'||id==='prometheus'||id==='hangars'||id==='portC'||id==='harbour'||id==='fleet'||id==='hades'||id==='poseidon'||id==='returnPlan'||id==='shipPlan'||id==='insidePlan'||id==='keelPlan'||id==='drydock'||id==='measure'||id==='hatch')build(4)
  if(id==='bow'&&stage<1)build(1)
  if(id==='aft'&&stage<3)build(3)
  frame(id)
@@ -368,7 +373,7 @@ const evaHold=()=>pressure.zone()?.air===air.side||!grid.main()||!grid.powered('
 const lock=airlock(person,portOps.safeRadius,evaHold,d=>pressure.zone()?.air===d),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
-for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21,plantLayer,inspectionLayer,deckLayer,wellLayer,trackLayer,outerLayer])m.layers.enable(layer)
+for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21,plantLayer,inspectionLayer,deckLayer,wellLayer,trackLayer,outerLayer,31])m.layers.enable(layer)
 // Legacy deep links can select a starting scene while the page is loading.
 // From then on the default is continuous travel, including job shortcuts.
 let loadingEntry=true
@@ -691,7 +696,7 @@ $('disembark').onclick=()=>{
  tailCam=false;panorama=false;boat.leave();yaw=-flight.berth.d*Math.PI/2;pitch=0;wake()
 }
 $('enter').onclick=()=>{
- if(mode==='x02'||mode==='hangars'||mode==='prometheus'||mode==='pressure')frame('all')
+ if(mode==='pilotRun'||mode==='x02'||mode==='hangars'||mode==='prometheus'||mode==='pressure')frame('all')
  $('toast').textContent=''
  const first=!deck
  if(first){deck=corridor();scene.add(deck.scene)}
@@ -907,6 +912,7 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyK'&&guide.target){guide.toggle();wake();return}
   if(['KeyW','KeyA','KeyS','KeyD','KeyR','KeyF','KeyT','Space','KeyQ'].includes(e.code))guide.stop()
  }
+ if(e.code==='KeyV'&&!e.repeat&&!boat.pilot()&&pl.local()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&hx.local()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&dcPanel.local()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&pm.local()){e.preventDefault();return}
@@ -1229,7 +1235,8 @@ function walk(dt){
   const fit=2*Math.atan(.86*innerHeight/span)*180/Math.PI
   cam.fov=Math.min(125,Math.max(cam.fov,fit))
  }
- if(hx.open()&&innerWidth>860&&!document.body.classList.contains('folded'))cam.setViewOffset(innerWidth,innerHeight,(innerWidth-$('hxDock').getBoundingClientRect().left+8)/2,0,innerWidth,innerHeight)
+ if(pl.open()&&innerWidth>910&&!document.body.classList.contains('folded'))cam.setViewOffset(innerWidth,innerHeight,(innerWidth-$('plDock').getBoundingClientRect().left+8)/2,0,innerWidth,innerHeight)
+ else if(hx.open()&&innerWidth>860&&!document.body.classList.contains('folded'))cam.setViewOffset(innerWidth,innerHeight,(innerWidth-$('hxDock').getBoundingClientRect().left+8)/2,0,innerWidth,innerHeight)
  else if(dcOpen)cam.setViewOffset(innerWidth,innerHeight,(innerWidth-$('dcDock').getBoundingClientRect().left+12)/2,0,innerWidth,innerHeight)
  else if(pmOpen)cam.setViewOffset(innerWidth,innerHeight,(innerWidth-$('pmDock').getBoundingClientRect().left)/2,0,innerWidth,innerHeight)
  else if(portDesk.safety.local()&&innerWidth>900&&!document.body.classList.contains('folded')){
@@ -1642,6 +1649,8 @@ const nav=travelPanel(guide,trafficState,wake,quick,({block,site},dest)=>{
  if(site.plane==='R02')rail.liveStock=rail.delivery.demo?waterRoute.training:mission.live
  say('已传送 · '+(site.id===dest.id?dest.name:'EX-01 登艇廊')+(site.label==='传送'?'':' · '+site.label))
 })
+const pl=pilotDesk({camera,orbit,pipe,orders:waterRoute,grid,live:mission.live,position,inside:()=>inside,wake,frame,chooseRoute,guide})
+$('plFeature').onclick=$('plPlanLink').onclick=$('plFromChart').onclick=()=>$('pilotRun').click()
 const hx=hadesDesk({camera,orbit,intake,waterRoute,pressure,person,xport,grid,wake,inside:()=>inside,frame,chooseRoute,guide,live:mission.live})
 $('hxFeature').onclick=$('hxPlan').onclick=()=>$('x02').click()
 const dcPanel=damagePanel({pressure,rig,grid,backup,position,guide,damage,frame,wake,climb,say,camera,orbit,state:trafficState,
@@ -1649,7 +1658,11 @@ const dcPanel=damagePanel({pressure,rig,grid,backup,position,guide,damage,frame,
  canUse:()=>!boat.pilot()&&!mission.active()&&!landing.alive()&&(!monitor.active()||monitor.walking())&&(inside||['all','bow','aft','mid','side','drydock','hatch','measure'].includes(mode))})
 $('dcFeature').onclick=()=>$('pressure').click()
 $('stationEntry').onclick=()=>{if(!inside)$('enter').click();if($('travel').hidden)$('travelKey').click();$('padsAll').click()}
-const updateHud=hud({intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+const updateHud=hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+if(['#poseidonRun','#poseidonLine','#poseidonEnd','#poseidonBranch','#poseidonFit','#poseidonB1','#poseidonDrill'].includes(location.hash)){
+ frame('pilotRun')
+ if(location.hash==='#poseidonDrill')pl.use(true)
+}
 if(location.hash==='#pressure')frame('pressure')
 if(location.hash==='#prometheus')frame('prometheus')
 if(['#berth01','#portC','#portNeck','#portFront','#portLink','#portRoute'].includes(location.hash))frame('portC')
@@ -1782,7 +1795,7 @@ function simulate(dt){
  const liftMoving=climb.motion(),portMoving=portOps.active(),survey=repair.active
  const servicing=boat.desk.s.workshops.some(w=>w.task>=0&&w.power&&!w.paused&&!w.feed)
  rail.atRack=inside&&inWarehouse()
- if(!inside&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot)waterRoute.use(false)
+ if(!inside&&mode!=='pilotRun'&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot)waterRoute.use(false)
  watch.advance(dt)
  emergencyRail.sync();rig.sync()
  syncRadiators(dt)
@@ -1795,7 +1808,7 @@ function simulate(dt){
  if(survey||inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)
  if(lock.outside()&&air.auto&&(!inside||monitor.active()&&!monitor.walking()))lock.fly(dt,[0,0,0],false)
  hades.sync(intake,rail.delivery);crewHall.water(rail.delivery)
- pipeRig.sync(pipe.snapshot())
+ pipe.syncRig(pipeRig)
  crewHall.syncRoof(skyLift)
  plumes(dt,engineState,inside||stage>=3)
  enginePanel()
@@ -1812,7 +1825,7 @@ function animate(now){
  updateHud(now)
  pm.refresh()
  dcPanel.refresh()
- hx.refresh(now)
+ hx.refresh(now);pl.refresh(now)
  if(monitor.walking()){
   monitor.draw(dt)
   const link=monitor.link()
@@ -1850,7 +1863,7 @@ function animate(now){
  if(orbit.enabled)orbit.update(dt)
  pm.draw()
  dcPanel.draw()
- hx.draw()
+ hx.draw();pl.draw()
  overviewPlan.update()
  portDesk.update()
  if(flightDesk.active()){flightDesk.clip();flightDesk.refresh();berth.hangars.update(flight,boat.desk)}

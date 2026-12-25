@@ -104,8 +104,12 @@ export function pilotFlow(live,orders,grid,air,wake=()=>{}){
  }
  function brake(reason='operator'){
   if(!job()||!Object.hasOwn(reasons,reason))return false
+  const testing=test!==null
   test=null;ready=certified=false
-  if(job().hold)return false
+  if(job().hold){
+   if(testing)record('复验中止 · 原批保持隔离')
+   return testing
+  }
   try{
    write({...ledger(),job:{...job(),hold:reason}})
    record(reasons[reason]+' · 停泵，双端关闭')
@@ -194,6 +198,16 @@ export function pilotFlow(live,orders,grid,air,wake=()=>{}){
   }
   return j.kind==='proof'?.024:j.kind==='store'?.018:.042
  }
+ // A ticket is immutable. While idle or held, avoid rebuilding the B1 manifest
+ // and recolouring the rig on every frame. A recheck has its own clock.
+ let drawn,lastAlarm,lastTest
+ function syncRig(rig){
+  attach()
+  if(known===drawn&&alarm===lastAlarm&&test===lastTest)return
+  drawn=known;lastAlarm=alarm;lastTest=test
+  const j=job()
+  rig.sync({j,b:book(known),g:gauges(j,alarm,test),alarm})
+ }
  function snapshot(){
   attach()
   const p=ledger()||emptyPilot(),j=p.job
@@ -201,5 +215,5 @@ export function pilotFlow(live,orders,grid,air,wake=()=>{}){
    cause:cause(),alarm,certified,error,events,mw:grid.s?.feeds?.pilot?.actual||0}
  }
  attach()
- return {start,block,brake,recheck,resume,signal,advance,load,snapshot,job,data}
+ return {start,block,brake,recheck,resume,signal,advance,load,snapshot,syncRig,job,data}
 }

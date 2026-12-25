@@ -216,7 +216,7 @@ export function crossRig(scene,active=false){
    jaw.position.x=k*(.222+.055*p.grip)
   }
   loads.forEach(({crate,lamp},i)=>{
-   const pending=state.line?i===p.i&&p.t<seal:i===(state.nextSeat??rows.length)&&state.returns?.counts[4]>(state.accepted??rows.reduce((a,b)=>a+b,0))
+   const pending=state.line?i===p.i&&p.t<seal:i===(state.nextSeat??rows.length)&&(state.cabinet??state.returns?.counts[4]-rows.reduce((a,b)=>a+b,0))>0
    crate.visible=i!==hiddenSeat&&(!!rows[i]||!!pending)
    crate.position.set(...(pending?p.box:slot(i)))
    lamp.material=mats.get(rows[i]?mint:pending?amber:ice)
