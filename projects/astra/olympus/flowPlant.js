@@ -15,6 +15,7 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
  function attach(){
   const s=data()
   if(s===owner&&known===s.flow)return
+  if(state.demo)s.r02=rows()
   owner=s;known=s.flow;alarm='';test=null;ready=conflict=false;dirty=0;events.length=0
   if(known?.job){known.job.hold='restart';note('在途工单已保位 · 复验后人工复通')}
   live.flowCargo=freightKind(known?.job?.kind)
@@ -92,6 +93,10 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
   f.gate='';if(f.job)f.job.hold=''
   ready=false;save();note('已人工复通 · 沿用原批');return true
  }
+ function claim(){
+  const f=current()
+  if(!known){known=owner.flow=f}
+ }
  function checkClean(){
   const f=current()
   return f.gate||cause('clean',true)
@@ -132,7 +137,7 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
   const j=current().job
   return test!==null?.026:!j||j.hold?0:freightKind(j.kind)?.145:wetKind(j.kind)?.049:.066
  }
- const api={advance,load,start,hold,inject,checkAgain,resume,snapshot,checkClean,
+ const api={claim,advance,load,start,hold,inject,checkAgain,resume,snapshot,checkClean,
   get busy(){return test!==null||!!current().job},get testing(){return test!==null}}
  orders.connectFlow(api);attach()
  return api

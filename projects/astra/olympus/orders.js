@@ -123,6 +123,7 @@ export function orders(live,rail,monitor,wake){
   const {id,to,kg}=order
   job=request(all(),id,to,kg,source.state.loops,source.state.flow?.grey);t=0;speed=1;error=notice=''
   state.pose=dispatchPose(job,t)
+  if(to>0)flow?.claim()
   live.busy=true
   rail.liveStock=source;rail.refreshStock=true
   show();wake()

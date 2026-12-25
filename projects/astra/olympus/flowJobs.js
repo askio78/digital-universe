@@ -2,6 +2,7 @@ import {freshFlow,holdNames,check,wetKind,freightKind,branchJob,labSchedule,veri
 import {ledger} from './recycling.js'
 import {totals} from './delivery.js'
 import {handling} from './flowSpec.js'
+import {haul,length as keelLength} from './keel.js'
 import {socket} from './receiving.js'
 
 export const duration=j=>j.kind==='lab'?labSchedule(j).end:({grey:32,proof:12,service:18,can:67,residue:67})[j.kind]
@@ -97,15 +98,17 @@ export function freightPath(rows,j){
  const slot=rows.slice(0,rows.indexOf(r)).filter(a=>a.sector===r.sector).length
  const [x,y,z]=socket(r.sector,2,slot).toArray()
  const [, , ,roof,...rest]=handling.residue
- return [[x,y,z],[x,y+.045,z],[x,y+.045,111.53],[x,2.66,111.53],roof,...rest]
+ return [[x,y,z],[x,y+.045,z],[x,y+.045,111.53],[roof[0],y+.045,roof[2]],roof,...rest]
 }
 export function freightMeter(j,angle){
  const t=j.t,span=(start,end)=>clamp((t-start)/(end-start))
  const u=span(33,38),a=angle+.16*(t-33)
  const relative=a-Math.round(a/(Math.PI*2))*Math.PI*2
- return {lift:span(2,14),radial:100-92.5*span(21,33),distance:115*span(38,61),
+ // Run the existing K01 acceleration and brake law in reverse after axial lock.
+ const car=haul(75-18*span(40,58))
+ return {lift:span(2,14),radial:100-92.5*span(21,33),distance:keelLength-car.distance,velocity:car.velocity,
   angle:t<33?angle:(relative-.16*(t-33))*(1-u*u*(3-2*u)),outer:t>=16&&t<19,inner:t>=38&&t<40,
   locked:!!j.hold||t<2||t>=14&&t<16||t>=19&&t<21||t>=61,
   phase:t<2?'独占货轨 · 锁盘':t<14?'后抽提升 · 独立顶口':t<16?'封口 · 缓冲锁定':t<19?'外闸转交':t<21?'双闸核封':
-   t<33?'沿辐条内收':t<38?'减速 · 轴端锁止':t<61?'K01 反向制动回运':t<64?'LC-01 核验批次':'洗消封存 · 待签收'}
+   t<33?'沿辐条内收':t<38?'减速 · 轴端锁止':t<40?'轴端交盘':t<58?'K01 反向制动回运':t<61?'LC-01 入闸':t<64?'LC-01 核验批次':'洗消封存 · 待签收'}
 }

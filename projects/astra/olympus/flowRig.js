@@ -77,8 +77,8 @@ export function buildFlow(parent,inspection=false){
  const rail=group(root)
  // Same K01 centreline as the freight return. Do not build a second track.
  if(inspection){
-  tube(rail,C.steel,[312,-4.25,0],[427,-4.25,0],.48)
-  tube(rail,C.edge,[427,-4.25,0],[427,0,0],.38)
+  tube(rail,C.steel,[316,-5.61,9.65],[431,-5.61,9.65],.48)
+  tube(rail,C.edge,[431,-5.61,9.65],[431,0,7.5],.38)
   line(rail,[[326.6,-6.9,-23.6],...labPath.slice(6)],C.pilot,.17)
   for(const [x,z] of [[312,9.65],[316,9.65]])box(rail,C.track,x,-9,z,3.2,.38,1.32)
   line(rail,[[341,-5.61,-26.2],[316,-5.61,-26.2],[316,-5.61,9.65],[316,-9,9.65]],C.track,.18)
@@ -97,8 +97,13 @@ export function buildFlow(parent,inspection=false){
   if(cargo.visible){
    tray.material.color.setHex(q.k==='can'?C.clean:C.orange)
    const {radial,angle}=q.m
-   if(q.t<38)cargo.position.set(427,-Math.sin(angle)*radial,Math.cos(angle)*radial)
-   else cargo.position.copy(follow([[427,0,7.5],[427,-4.25,0],[312,-4.25,0],[312,-8.9,0],returnPort.slice(0,3)],(q.t-38)/26))
+   if(q.t<38)cargo.position.set(431,-Math.sin(angle)*radial,Math.cos(angle)*radial)
+   else if(q.t<40)cargo.position.copy(follow([[431,0,7.5],[431,-5.61,9.65]],(q.t-38)/2))
+   else if(q.t<58)cargo.position.set(431-q.m.distance,-5.61,9.65)
+   else{
+    const x=q.k==='can'?322.6:323.16
+    cargo.position.copy(follow([[316,-5.61,9.65],[316,-8.9,9.65],[x,-8.9,9.65],[x,-8.9,3.1]],(q.t-58)/3))
+   }
   }
  }
  return {root,turn,skid,ok,alarm,update}
