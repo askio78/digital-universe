@@ -42,3 +42,7 @@
 每个新增或改装的功能区均需更新 passages.js、人员路线和验收覆盖。详情见[通行与离岗复测](../../../docs/olympus/continuous-access.md)。在仓库根目录运行全套 *.test.js，再执行 `python3 -B projects/astra/olympus/acceptance/walk.py --operations`。保留既有实体通路、停用理由、现场与离岗证据。按[恢复规则](../../../docs/library/RECOVERY.md)分项提交并同步日志、工程包和校验结果。
 
 发布前另跑 `node projects/astra/olympus/acceptance/egress.mjs`，按实装说明核查双井、G01 共同失效及各区退路。重要版本先做[云端体检](../../../docs/library/RECOVERY.md#重要版本发布前的云端体检)，记录内存、CPU、磁盘、工具与 WebGL 2，用隔离存档验证，再按原规则核对备份。
+
+## 三个执行等级
+
+日常讨论按核心交接定位，三维评审做专项复算和评审备份，正式施工执行本页全部验收及[分级与恢复规则](../../../docs/library/RECOVERY.md#三个执行等级)。复用未变的成果，保留已确认设定。

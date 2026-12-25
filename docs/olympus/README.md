@@ -1,8 +1,14 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 · 档案 1.81**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.82**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
-**V0.44.0 · 波塞冬固定试验管待确认**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](poseidon-044.md) · [八页图册](poseidon-044.pdf) · [计划表第 10 页签](Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，未施工、未通液。
+**V0.44.0 · 波塞冬固定试验管获批施工**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch) · [全舰定位](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#ship/all) · [布置与复核](poseidon-044.md) · [八页图册](poseidon-044.pdf) · [计划表第 10 页签](Olympus-Plan-1.81.xlsx)。现役仍为 V0.43.0，施工后独立验收。
+
+## 三个执行等级
+
+**日常讨论**先读交接与当前状态，按题补查。**三维方案评审**复用已建资产，检查关联接口和专项净距、通行与联锁，备份评审资料并等待确认。**正式版本施工**先核对恢复点与环境，再分阶段建造、全舰回归、发布和双端备份，验证恢复。所有后续工作遵守[分级细则](../library/RECOVERY.md#三个执行等级)，节省重复工作，保留全部历史成果。
+
+## 工程记录
 
 本卷保留原始设定与历版工程记录。历史章节的“当前”“待确认”和“下一步”均以各自版本为准。[V0.43.0 长交接稿](archive/HANDOFF-v0.43.0.md) · [档案维护与恢复](../library/RECOVERY.md#交接维护)
 

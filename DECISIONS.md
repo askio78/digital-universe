@@ -40,9 +40,9 @@
 
 ## 管输
 
-**待确认 · V0.44.0 波塞冬**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch)和[布置记录](docs/olympus/poseidon-044.md)已提交，未通液。先查[固定段](projects/astra/olympus/poseidon.js)、[三维规划](projects/astra/olympus/pipePlan.js)、[既有测试](projects/astra/olympus/poseidon.test.js)及[实装净距](projects/astra/olympus/acceptance/hades-clearances.json)。早期 D01 浓液入口对应现役 LC-01。
+**已确认 · V0.44.0 波塞冬**　[独立三维评审](https://askio78.github.io/digital-universe/docs/olympus/poseidon-044.html#branch)和[布置记录](docs/olympus/poseidon-044.md)获批。M02 → LC-01 固定段 67.19 米，双端下抽，接收盒向舰尾偏置 1.24 米。X02 保持 21.8 米预留，支根锁盲、断开，HAD-01 仍只收箱。先查[固定段](projects/astra/olympus/poseidon.js)、[三维规划](projects/astra/olympus/pipePlan.js)、[既有测试](projects/astra/olympus/poseidon.test.js)及[实装净距](projects/astra/olympus/acceptance/hades-clearances.json)。早期 D01 浓液入口对应现役 LC-01。
 
-只评估可泵送浓液。保留[原箱轨](#回运)，同一批次箱运与管输互斥。评审封帽、隔离阀、取样、冲洗、堵塞、残液、失电、满罐停泵、唯一签收和质量守恒。预留双端拆换与人员绕行。未试压前继续箱运，旋转接头另审。
+只输成分已知、可泵送的浓液。保留[原箱轨](#回运)，同一批次箱运与管输互斥。复验封帽、隔离阀、取样、冲洗、堵塞、残液、失电、满罐停泵、唯一签收和质量守恒。预留双端拆换与人员绕行。未试压前继续箱运，旋转接头另审。
 
 ## 能源
 
