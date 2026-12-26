@@ -1,6 +1,8 @@
 # 数字宇宙 · 资产总目录
 
-**奥林匹斯号 · 档案 1.90**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.91**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+**V0.48.0 · 盖亚与舰员日常　/　评审待确认，未施工**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/gaia-048.html#rescue) · [九页图册](../olympus/gaia-048.pdf) · [方案与限员](../olympus/gaia-048.md) · [第 19 页签 · 12 人分班](../olympus/Olympus-Plan-1.91.xlsx)
 
 **现役 V0.47.0 · 赫菲斯托斯与雅典娜**　[首件演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeFit) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#aboard) · [实装与复验](../olympus/forge.md) · [操作手册](../../assets/olympus/Olympus-V047-Guide.pdf) · [计划 1.90](../olympus/Olympus-V047-Plan.xlsx)
 

@@ -1,0 +1,2322 @@
+{
+  "geometry": {
+    "18": {
+      "count": 346,
+      "clearance": {
+        "B1 回运线": 2.12,
+        "P-01 固定管": 3.8924,
+        "W06 维修回运": 3.67,
+        "净水干管": 0.62,
+        "L03": 0.19,
+        "HR 主梯": 0.215,
+        "DC-X1 预留": 2.975,
+        "左舷独立工业舱候选": 53.671,
+        "工蚁外轨": 13.35,
+        "HF 双闸筒": 13.7323
+      }
+    },
+    "24": {
+      "count": 346,
+      "clearance": {
+        "B1 回运线": 2.12,
+        "P-01 固定管": 3.8924,
+        "W06 维修回运": 3.67,
+        "净水干管": 0.62,
+        "L03": 0.19,
+        "HR 主梯": 0.215,
+        "DC-X1 预留": 2.975,
+        "左舷独立工业舱候选": 53.671,
+        "工蚁外轨": 13.35,
+        "HF 双闸筒": 13.7323
+      }
+    },
+    "30": {
+      "count": 346,
+      "clearance": {
+        "B1 回运线": 2.12,
+        "P-01 固定管": 3.8924,
+        "W06 维修回运": 3.67,
+        "净水干管": 0.62,
+        "L03": 0.19,
+        "HR 主梯": 0.215,
+        "DC-X1 预留": 2.975,
+        "左舷独立工业舱候选": 53.671,
+        "工蚁外轨": 13.35,
+        "HF 双闸筒": 13.7323
+      }
+    }
+  },
+  "roster": [
+    {
+      "id": "G01",
+      "name": "陆遥",
+      "sex": "女",
+      "age": 34,
+      "dept": 0,
+      "main": "航行监视",
+      "alt": "气密清点",
+      "post": "bridge",
+      "task": "派工复诵",
+      "cm": 168,
+      "hair": "短发",
+      "room": "A01–02",
+      "shift": 0,
+      "home": "room2",
+      "postOnWatch": "bridge",
+      "fromHub": false,
+      "out": [
+        "room2",
+        "door1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax161",
+        "ax100",
+        "l01",
+        "bridgeCar",
+        "upper",
+        "bridge"
+      ],
+      "back": [
+        "bridge",
+        "upper",
+        "bridgeCar",
+        "l01",
+        "ax100",
+        "ax161",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "room2"
+      ]
+    },
+    {
+      "id": "G02",
+      "name": "沈岳",
+      "sex": "男",
+      "age": 37,
+      "dept": 1,
+      "main": "动力热控",
+      "alt": "检修监护",
+      "post": "forgeDuty",
+      "task": "检修交班",
+      "cm": 181,
+      "hair": "短卷",
+      "room": "A01–03",
+      "shift": 0,
+      "home": "room3",
+      "postOnWatch": "forgeDuty",
+      "fromHub": false,
+      "out": [
+        "room3",
+        "door2",
+        "door1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "g313",
+        "HX-B",
+        "shopDoor",
+        "M02",
+        "shopWater",
+        "shopTurn",
+        "forgeAisle",
+        "forgeDuty"
+      ],
+      "back": [
+        "forgeDuty",
+        "forgeAisle",
+        "shopTurn",
+        "shopWater",
+        "M02",
+        "shopDoor",
+        "HX-B",
+        "g313",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "door2",
+        "room3"
+      ]
+    },
+    {
+      "id": "G03",
+      "name": "江澜",
+      "sex": "女",
+      "age": 30,
+      "dept": 4,
+      "main": "水培育苗",
+      "alt": "水质复核",
+      "post": "E02",
+      "task": "苗床取样",
+      "cm": 165,
+      "hair": "束发",
+      "room": "A01–04",
+      "shift": 0,
+      "home": "room4",
+      "postOnWatch": "E02",
+      "fromHub": false,
+      "out": [
+        "room4",
+        "door3",
+        "door2",
+        "door1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "ax387",
+        "ax431",
+        "R02-base",
+        "R02-car",
+        "R02",
+        "E02"
+      ],
+      "back": [
+        "E02",
+        "R02",
+        "R02-car",
+        "R02-base",
+        "ax431",
+        "ax387",
+        "ax372",
+        "ax364",
+        "ax361",
+        "ax350",
+        "ax339",
+        "ax334",
+        "ax324.5",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "door2",
+        "door3",
+        "room4"
+      ]
+    },
+    {
+      "id": "G04",
+      "name": "顾恒",
+      "sex": "男",
+      "age": 39,
+      "dept": 5,
+      "main": "损管救援",
+      "alt": "舰桥代值",
+      "post": "dc1",
+      "task": "核氧点名",
+      "cm": 176,
+      "hair": "短发",
+      "room": "A01–05",
+      "shift": 0,
+      "home": "room5",
+      "postOnWatch": "dc1",
+      "fromHub": false,
+      "out": [
+        "room5",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "dc1"
+      ],
+      "back": [
+        "dc1",
+        "ax334",
+        "ax324.5",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "room5"
+      ]
+    },
+    {
+      "id": "G05",
+      "name": "徐星",
+      "sex": "男",
+      "age": 36,
+      "dept": 0,
+      "main": "导航调度",
+      "alt": "物流复核",
+      "post": "bridge",
+      "task": "航线交接",
+      "cm": 179,
+      "hair": "短发",
+      "room": "A01–06",
+      "shift": 1,
+      "home": "room6",
+      "postOnWatch": "bridge",
+      "fromHub": false,
+      "out": [
+        "room6",
+        "door1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax161",
+        "ax100",
+        "l01",
+        "bridgeCar",
+        "upper",
+        "bridge"
+      ],
+      "back": [
+        "bridge",
+        "upper",
+        "bridgeCar",
+        "l01",
+        "ax100",
+        "ax161",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "room6"
+      ]
+    },
+    {
+      "id": "G06",
+      "name": "苏禾",
+      "sex": "女",
+      "age": 32,
+      "dept": 2,
+      "main": "左舷机务",
+      "alt": "损管联络",
+      "post": "HL28.5shop",
+      "task": "机务查验",
+      "cm": 170,
+      "hair": "束发",
+      "room": "A01–07",
+      "shift": 1,
+      "home": "room7",
+      "postOnWatch": "HL28.5shop",
+      "fromHub": false,
+      "out": [
+        "room7",
+        "door2",
+        "door1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "HLlift1",
+        "HL28.5car1",
+        "HL28.5exit",
+        "HL28.5shop"
+      ],
+      "back": [
+        "HL28.5shop",
+        "HL28.5exit",
+        "HL28.5car1",
+        "HLlift1",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "door2",
+        "room7"
+      ]
+    },
+    {
+      "id": "G07",
+      "name": "白川",
+      "sex": "男",
+      "age": 33,
+      "dept": 3,
+      "main": "原批接收",
+      "alt": "供能监视",
+      "post": "LC-01",
+      "task": "核对封签",
+      "cm": 174,
+      "hair": "短卷",
+      "room": "A01–08",
+      "shift": 1,
+      "home": "room8",
+      "postOnWatch": "LC-01",
+      "fromHub": false,
+      "out": [
+        "room8",
+        "door3",
+        "door2",
+        "door1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "LC-01"
+      ],
+      "back": [
+        "LC-01",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "door2",
+        "door3",
+        "room8"
+      ]
+    },
+    {
+      "id": "G08",
+      "name": "林岚",
+      "sex": "女",
+      "age": 40,
+      "dept": 5,
+      "main": "医疗损管",
+      "alt": "隔离引导",
+      "post": "dc2",
+      "task": "检验气瓶",
+      "cm": 167,
+      "hair": "短发",
+      "room": "A02–01",
+      "shift": 1,
+      "home": "R01",
+      "postOnWatch": "dc2",
+      "fromHub": true,
+      "out": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "back": [
+        "dc2",
+        "ax372",
+        "ax364",
+        "ax361",
+        "ax350",
+        "ax339",
+        "ax334",
+        "ax324.5",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01"
+      ]
+    },
+    {
+      "id": "G09",
+      "name": "秦越",
+      "sex": "女",
+      "age": 35,
+      "dept": 1,
+      "main": "机电巡查",
+      "alt": "动力值守",
+      "post": "grid",
+      "task": "泵组巡检",
+      "cm": 173,
+      "hair": "束发",
+      "room": "A02–02",
+      "shift": 2,
+      "home": "R01",
+      "postOnWatch": "grid",
+      "fromHub": true,
+      "out": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "ax387",
+        "ax431",
+        "ax524",
+        "engine",
+        "grid"
+      ],
+      "back": [
+        "grid",
+        "engine",
+        "ax524",
+        "ax431",
+        "ax387",
+        "ax372",
+        "ax364",
+        "ax361",
+        "ax350",
+        "ax339",
+        "ax334",
+        "ax324.5",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01"
+      ]
+    },
+    {
+      "id": "G10",
+      "name": "周辰",
+      "sex": "男",
+      "age": 38,
+      "dept": 2,
+      "main": "右舷机务",
+      "alt": "舰桥代值",
+      "post": "HR28.5shop",
+      "task": "泊位联锁",
+      "cm": 182,
+      "hair": "短发",
+      "room": "A02–03",
+      "shift": 2,
+      "home": "R01",
+      "postOnWatch": "bridge",
+      "fromHub": true,
+      "out": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax161",
+        "ax100",
+        "l01",
+        "bridgeCar",
+        "upper",
+        "bridge"
+      ],
+      "back": [
+        "bridge",
+        "upper",
+        "bridgeCar",
+        "l01",
+        "ax100",
+        "ax161",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01"
+      ]
+    },
+    {
+      "id": "G11",
+      "name": "陈墨",
+      "sex": "女",
+      "age": 29,
+      "dept": 3,
+      "main": "仓储调度",
+      "alt": "损管联络",
+      "post": "rack4",
+      "task": "S04 盘点",
+      "cm": 164,
+      "hair": "短卷",
+      "room": "A02–04",
+      "shift": 2,
+      "home": "R01",
+      "postOnWatch": "rack4",
+      "fromHub": true,
+      "out": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "ax387",
+        "ax431",
+        "R02-base",
+        "R02-car",
+        "R02",
+        "depot",
+        "rack4"
+      ],
+      "back": [
+        "rack4",
+        "depot",
+        "R02",
+        "R02-car",
+        "R02-base",
+        "ax431",
+        "ax387",
+        "ax372",
+        "ax364",
+        "ax361",
+        "ax350",
+        "ax339",
+        "ax334",
+        "ax324.5",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01"
+      ]
+    },
+    {
+      "id": "G12",
+      "name": "唐野",
+      "sex": "男",
+      "age": 31,
+      "dept": 4,
+      "main": "生态种植",
+      "alt": "餐食补给",
+      "post": "E02",
+      "task": "育苗复核",
+      "cm": 177,
+      "hair": "短发",
+      "room": "A02–05",
+      "shift": 2,
+      "home": "R01",
+      "postOnWatch": "E02",
+      "fromHub": true,
+      "out": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "ax387",
+        "ax431",
+        "R02-base",
+        "R02-car",
+        "R02",
+        "E02"
+      ],
+      "back": [
+        "E02",
+        "R02",
+        "R02-car",
+        "R02-base",
+        "ax431",
+        "ax387",
+        "ax372",
+        "ax364",
+        "ax361",
+        "ax350",
+        "ax339",
+        "ax334",
+        "ax324.5",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "primary",
+      "fail": [
+        "door"
+      ],
+      "routes": [
+        [
+          [
+            "M02",
+            "aft",
+            "G01",
+            "DC"
+          ],
+          [
+            "M02",
+            "mLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ],
+        [
+          [
+            "O2",
+            "throat",
+            "M02",
+            "aft",
+            "G01",
+            "DC"
+          ],
+          [
+            "O2",
+            "oLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "gallery",
+      "fail": [
+        "G01",
+        "door"
+      ],
+      "routes": [
+        [
+          [
+            "M02",
+            "mLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ],
+        [
+          [
+            "O2",
+            "oLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "throat",
+      "fail": [
+        "throat",
+        "door",
+        "G01"
+      ],
+      "routes": [
+        [
+          [
+            "M02",
+            "mLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ],
+        [
+          [
+            "O2",
+            "oLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "lift",
+      "fail": [
+        "door",
+        "G01",
+        "upper"
+      ],
+      "routes": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "span",
+      "fail": [
+        "door",
+        "G01",
+        "span"
+      ],
+      "routes": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "oLock",
+      "fail": [
+        "oLock",
+        "throat"
+      ],
+      "routes": [
+        [
+          [
+            "M02",
+            "door",
+            "G01",
+            "DC"
+          ],
+          [
+            "M02",
+            "aft",
+            "G01",
+            "DC"
+          ],
+          [
+            "M02",
+            "mLock",
+            "upper",
+            "span",
+            "lower",
+            "AX",
+            "DC"
+          ]
+        ],
+        []
+      ]
+    }
+  ],
+  "supplies": [
+    {
+      "count": 5,
+      "rate": 0.8,
+      "days": [
+        {
+          "a": 5,
+          "water": 60,
+          "returned": 48,
+          "net": 12,
+          "oxygen": 4.2,
+          "food": 3.5999999999999996,
+          "solid": 1.9,
+          "reserve": [
+            228,
+            85.8,
+            76.4,
+            46.1
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 19.000000000000007
+        },
+        {
+          "a": 10,
+          "water": 120,
+          "returned": 96,
+          "net": 24,
+          "oxygen": 8.4,
+          "food": 7.199999999999999,
+          "solid": 3.8,
+          "reserve": [
+            216,
+            81.6,
+            72.8,
+            44.2
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 18.000000000000007
+        },
+        {
+          "a": 15,
+          "water": 180,
+          "returned": 144,
+          "net": 36,
+          "oxygen": 12.6,
+          "food": 10.799999999999999,
+          "solid": 5.7,
+          "reserve": [
+            204,
+            77.4,
+            69.2,
+            42.3
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 17.000000000000007
+        },
+        {
+          "a": 20,
+          "water": 240,
+          "returned": 192,
+          "net": 48,
+          "oxygen": 16.8,
+          "food": 14.399999999999999,
+          "solid": 7.6,
+          "reserve": [
+            192,
+            73.2,
+            65.6,
+            40.4
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 16.000000000000007
+        },
+        {
+          "a": 25,
+          "water": 300,
+          "returned": 240,
+          "net": 60,
+          "oxygen": 21,
+          "food": 18,
+          "solid": 9.5,
+          "reserve": [
+            180,
+            69,
+            62,
+            38.5
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 15.000000000000007
+        },
+        {
+          "a": 30,
+          "water": 360,
+          "returned": 288,
+          "net": 72,
+          "oxygen": 25.2,
+          "food": 21.599999999999998,
+          "solid": 11.4,
+          "reserve": [
+            168,
+            64.8,
+            58.400000000000006,
+            36.6
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 14.000000000000007
+        },
+        {
+          "a": 35,
+          "water": 420,
+          "returned": 336,
+          "net": 84,
+          "oxygen": 29.4,
+          "food": 25.2,
+          "solid": 13.3,
+          "reserve": [
+            156,
+            60.6,
+            54.8,
+            34.7
+          ],
+          "duration": 20.000000000000007,
+          "buffer": 13.000000000000007
+        }
+      ],
+      "twoDays": true
+    },
+    {
+      "count": 5,
+      "rate": 0.6,
+      "days": [
+        {
+          "a": 5,
+          "water": 60,
+          "returned": 36,
+          "net": 24,
+          "oxygen": 4.2,
+          "food": 3.5999999999999996,
+          "solid": 1.9,
+          "reserve": [
+            216,
+            85.8,
+            76.4,
+            46.1
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 8.999999999999998
+        },
+        {
+          "a": 10,
+          "water": 120,
+          "returned": 72,
+          "net": 48,
+          "oxygen": 8.4,
+          "food": 7.199999999999999,
+          "solid": 3.8,
+          "reserve": [
+            192,
+            81.6,
+            72.8,
+            44.2
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 7.999999999999998
+        },
+        {
+          "a": 15,
+          "water": 180,
+          "returned": 108,
+          "net": 72,
+          "oxygen": 12.6,
+          "food": 10.799999999999999,
+          "solid": 5.7,
+          "reserve": [
+            168,
+            77.4,
+            69.2,
+            42.3
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 6.999999999999998
+        },
+        {
+          "a": 20,
+          "water": 240,
+          "returned": 144,
+          "net": 96,
+          "oxygen": 16.8,
+          "food": 14.399999999999999,
+          "solid": 7.6,
+          "reserve": [
+            144,
+            73.2,
+            65.6,
+            40.4
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 5.999999999999998
+        },
+        {
+          "a": 25,
+          "water": 300,
+          "returned": 180,
+          "net": 120,
+          "oxygen": 21,
+          "food": 18,
+          "solid": 9.5,
+          "reserve": [
+            120,
+            69,
+            62,
+            38.5
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 4.999999999999998
+        },
+        {
+          "a": 30,
+          "water": 360,
+          "returned": 216,
+          "net": 144,
+          "oxygen": 25.2,
+          "food": 21.599999999999998,
+          "solid": 11.4,
+          "reserve": [
+            96,
+            64.8,
+            58.400000000000006,
+            36.6
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 3.9999999999999982
+        },
+        {
+          "a": 35,
+          "water": 420,
+          "returned": 252,
+          "net": 168,
+          "oxygen": 29.4,
+          "food": 25.2,
+          "solid": 13.3,
+          "reserve": [
+            72,
+            60.6,
+            54.8,
+            34.7
+          ],
+          "duration": 9.999999999999998,
+          "buffer": 2.9999999999999982
+        }
+      ],
+      "twoDays": true
+    },
+    {
+      "count": 8,
+      "rate": 0.8,
+      "days": [
+        {
+          "a": 8,
+          "water": 96,
+          "returned": 76.80000000000001,
+          "net": 19.19999999999999,
+          "oxygen": 6.72,
+          "food": 5.76,
+          "solid": 3.04,
+          "reserve": [
+            220.8,
+            83.28,
+            74.24,
+            44.96
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 11.500000000000004
+        },
+        {
+          "a": 16,
+          "water": 192,
+          "returned": 153.60000000000002,
+          "net": 38.39999999999998,
+          "oxygen": 13.44,
+          "food": 11.52,
+          "solid": 6.08,
+          "reserve": [
+            201.60000000000002,
+            76.56,
+            68.48,
+            41.92
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 10.500000000000004
+        },
+        {
+          "a": 24,
+          "water": 288,
+          "returned": 230.4,
+          "net": 57.599999999999994,
+          "oxygen": 20.16,
+          "food": 17.28,
+          "solid": 9.120000000000001,
+          "reserve": [
+            182.4,
+            69.84,
+            62.72,
+            38.879999999999995
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 9.500000000000004
+        },
+        {
+          "a": 32,
+          "water": 384,
+          "returned": 307.20000000000005,
+          "net": 76.79999999999995,
+          "oxygen": 26.88,
+          "food": 23.04,
+          "solid": 12.16,
+          "reserve": [
+            163.20000000000005,
+            63.120000000000005,
+            56.96,
+            35.84
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 8.500000000000004
+        },
+        {
+          "a": 40,
+          "water": 480,
+          "returned": 384,
+          "net": 96,
+          "oxygen": 33.6,
+          "food": 28.799999999999997,
+          "solid": 15.2,
+          "reserve": [
+            144,
+            56.4,
+            51.2,
+            32.8
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 7.5000000000000036
+        },
+        {
+          "a": 48,
+          "water": 576,
+          "returned": 460.8,
+          "net": 115.19999999999999,
+          "oxygen": 40.32,
+          "food": 34.56,
+          "solid": 18.240000000000002,
+          "reserve": [
+            124.80000000000001,
+            49.68,
+            45.44,
+            29.759999999999998
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 6.5000000000000036
+        },
+        {
+          "a": 56,
+          "water": 672,
+          "returned": 537.6,
+          "net": 134.39999999999998,
+          "oxygen": 47.04,
+          "food": 40.32,
+          "solid": 21.28,
+          "reserve": [
+            105.60000000000002,
+            42.96,
+            39.68,
+            26.72
+          ],
+          "duration": 12.500000000000004,
+          "buffer": 5.5000000000000036
+        }
+      ],
+      "twoDays": true
+    },
+    {
+      "count": 8,
+      "rate": 0.6,
+      "days": [
+        {
+          "a": 8,
+          "water": 96,
+          "returned": 57.599999999999994,
+          "net": 38.400000000000006,
+          "oxygen": 6.72,
+          "food": 5.76,
+          "solid": 3.04,
+          "reserve": [
+            201.6,
+            83.28,
+            74.24,
+            44.96
+          ],
+          "duration": 6.249999999999999,
+          "buffer": 5.249999999999999
+        },
+        {
+          "a": 16,
+          "water": 192,
+          "returned": 115.19999999999999,
+          "net": 76.80000000000001,
+          "oxygen": 13.44,
+          "food": 11.52,
+          "solid": 6.08,
+          "reserve": [
+            163.2,
+            76.56,
+            68.48,
+            41.92
+          ],
+          "duration": 6.249999999999999,
+          "buffer": 4.249999999999999
+        },
+        {
+          "a": 24,
+          "water": 288,
+          "returned": 172.79999999999998,
+          "net": 115.20000000000002,
+          "oxygen": 20.16,
+          "food": 17.28,
+          "solid": 9.120000000000001,
+          "reserve": [
+            124.79999999999998,
+            69.84,
+            62.72,
+            38.879999999999995
+          ],
+          "duration": 6.249999999999999,
+          "buffer": 3.249999999999999
+        },
+        {
+          "a": 32,
+          "water": 384,
+          "returned": 230.39999999999998,
+          "net": 153.60000000000002,
+          "oxygen": 26.88,
+          "food": 23.04,
+          "solid": 12.16,
+          "reserve": [
+            86.39999999999998,
+            63.120000000000005,
+            56.96,
+            35.84
+          ],
+          "duration": 6.249999999999999,
+          "buffer": 2.249999999999999
+        },
+        {
+          "a": 40,
+          "water": 480,
+          "returned": 288,
+          "net": 192,
+          "oxygen": 33.6,
+          "food": 28.799999999999997,
+          "solid": 15.2,
+          "reserve": [
+            48,
+            56.4,
+            51.2,
+            32.8
+          ],
+          "duration": 6.249999999999999,
+          "buffer": 1.2499999999999991
+        },
+        {
+          "a": 48,
+          "water": 576,
+          "returned": 345.59999999999997,
+          "net": 230.40000000000003,
+          "oxygen": 40.32,
+          "food": 34.56,
+          "solid": 18.240000000000002,
+          "reserve": [
+            9.599999999999966,
+            49.68,
+            45.44,
+            29.759999999999998
+          ],
+          "duration": 6.249999999999999,
+          "buffer": 0.2499999999999991
+        },
+        {
+          "a": 56,
+          "water": 672,
+          "returned": 403.2,
+          "net": 268.8,
+          "oxygen": 47.04,
+          "food": 40.32,
+          "solid": 21.28,
+          "reserve": [
+            -28.80000000000001,
+            42.96,
+            39.68,
+            26.72
+          ],
+          "duration": 6.249999999999999,
+          "buffer": -0.7500000000000009
+        }
+      ],
+      "twoDays": false
+    },
+    {
+      "count": 13,
+      "rate": 0.8,
+      "days": [
+        {
+          "a": 13,
+          "water": 156,
+          "returned": 124.80000000000001,
+          "net": 31.19999999999999,
+          "oxygen": 10.92,
+          "food": 9.36,
+          "solid": 4.94,
+          "reserve": [
+            208.8,
+            79.08,
+            70.64,
+            43.06
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 6.692307692307694
+        },
+        {
+          "a": 26,
+          "water": 312,
+          "returned": 249.60000000000002,
+          "net": 62.39999999999998,
+          "oxygen": 21.84,
+          "food": 18.72,
+          "solid": 9.88,
+          "reserve": [
+            177.60000000000002,
+            68.16,
+            61.28,
+            38.12
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 5.692307692307694
+        },
+        {
+          "a": 39,
+          "water": 468,
+          "returned": 374.40000000000003,
+          "net": 93.59999999999997,
+          "oxygen": 32.76,
+          "food": 28.08,
+          "solid": 14.82,
+          "reserve": [
+            146.40000000000003,
+            57.24,
+            51.92,
+            33.18
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 4.692307692307694
+        },
+        {
+          "a": 52,
+          "water": 624,
+          "returned": 499.20000000000005,
+          "net": 124.79999999999995,
+          "oxygen": 43.68,
+          "food": 37.44,
+          "solid": 19.76,
+          "reserve": [
+            115.20000000000005,
+            46.32,
+            42.56,
+            28.24
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 3.6923076923076943
+        },
+        {
+          "a": 65,
+          "water": 780,
+          "returned": 624,
+          "net": 156,
+          "oxygen": 54.6,
+          "food": 46.8,
+          "solid": 24.7,
+          "reserve": [
+            84,
+            35.4,
+            33.2,
+            23.3
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 2.6923076923076943
+        },
+        {
+          "a": 78,
+          "water": 936,
+          "returned": 748.8000000000001,
+          "net": 187.19999999999993,
+          "oxygen": 65.52,
+          "food": 56.16,
+          "solid": 29.64,
+          "reserve": [
+            52.80000000000007,
+            24.480000000000004,
+            23.840000000000003,
+            18.36
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 1.6923076923076943
+        },
+        {
+          "a": 91,
+          "water": 1092,
+          "returned": 873.6,
+          "net": 218.39999999999998,
+          "oxygen": 76.44,
+          "food": 65.52,
+          "solid": 34.58,
+          "reserve": [
+            21.600000000000023,
+            13.560000000000002,
+            14.480000000000004,
+            13.420000000000002
+          ],
+          "duration": 7.692307692307694,
+          "buffer": 0.6923076923076943
+        }
+      ],
+      "twoDays": false
+    },
+    {
+      "count": 13,
+      "rate": 0.6,
+      "days": [
+        {
+          "a": 13,
+          "water": 156,
+          "returned": 93.6,
+          "net": 62.400000000000006,
+          "oxygen": 10.92,
+          "food": 9.36,
+          "solid": 4.94,
+          "reserve": [
+            177.6,
+            79.08,
+            70.64,
+            43.06
+          ],
+          "duration": 3.846153846153846,
+          "buffer": 2.846153846153846
+        },
+        {
+          "a": 26,
+          "water": 312,
+          "returned": 187.2,
+          "net": 124.80000000000001,
+          "oxygen": 21.84,
+          "food": 18.72,
+          "solid": 9.88,
+          "reserve": [
+            115.19999999999999,
+            68.16,
+            61.28,
+            38.12
+          ],
+          "duration": 3.846153846153846,
+          "buffer": 1.8461538461538458
+        },
+        {
+          "a": 39,
+          "water": 468,
+          "returned": 280.8,
+          "net": 187.2,
+          "oxygen": 32.76,
+          "food": 28.08,
+          "solid": 14.82,
+          "reserve": [
+            52.80000000000001,
+            57.24,
+            51.92,
+            33.18
+          ],
+          "duration": 3.846153846153846,
+          "buffer": 0.8461538461538458
+        },
+        {
+          "a": 52,
+          "water": 624,
+          "returned": 374.4,
+          "net": 249.60000000000002,
+          "oxygen": 43.68,
+          "food": 37.44,
+          "solid": 19.76,
+          "reserve": [
+            -9.600000000000023,
+            46.32,
+            42.56,
+            28.24
+          ],
+          "duration": 3.846153846153846,
+          "buffer": -0.1538461538461542
+        },
+        {
+          "a": 65,
+          "water": 780,
+          "returned": 468,
+          "net": 312,
+          "oxygen": 54.6,
+          "food": 46.8,
+          "solid": 24.7,
+          "reserve": [
+            -72,
+            35.4,
+            33.2,
+            23.3
+          ],
+          "duration": 3.846153846153846,
+          "buffer": -1.1538461538461542
+        },
+        {
+          "a": 78,
+          "water": 936,
+          "returned": 561.6,
+          "net": 374.4,
+          "oxygen": 65.52,
+          "food": 56.16,
+          "solid": 29.64,
+          "reserve": [
+            -134.39999999999998,
+            24.480000000000004,
+            23.840000000000003,
+            18.36
+          ],
+          "duration": 3.846153846153846,
+          "buffer": -2.153846153846154
+        },
+        {
+          "a": 91,
+          "water": 1092,
+          "returned": 655.1999999999999,
+          "net": 436.80000000000007,
+          "oxygen": 76.44,
+          "food": 65.52,
+          "solid": 34.58,
+          "reserve": [
+            -196.80000000000007,
+            13.560000000000002,
+            14.480000000000004,
+            13.420000000000002
+          ],
+          "duration": 3.846153846153846,
+          "buffer": -3.153846153846154
+        }
+      ],
+      "twoDays": false
+    }
+  ],
+  "byDesign": {
+    "door": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      "O2": {
+        "A": false,
+        "B": true,
+        "C": true
+      }
+    },
+    "gallery": {
+      "M02": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "O2": {
+        "A": false,
+        "B": false,
+        "C": true
+      }
+    },
+    "partition": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      "O2": {
+        "A": false,
+        "B": false,
+        "C": true
+      }
+    },
+    "mainLift": {
+      "M02": {
+        "A": false,
+        "B": false,
+        "C": true
+      },
+      "O2": {
+        "A": false,
+        "B": false,
+        "C": true
+      }
+    },
+    "oLock": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": true
+      },
+      "O2": {
+        "A": false,
+        "B": false,
+        "C": false
+      }
+    },
+    "mLock": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": false
+      },
+      "O2": {
+        "A": false,
+        "B": false,
+        "C": true
+      }
+    },
+    "span": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": false
+      },
+      "O2": {
+        "A": false,
+        "B": true,
+        "C": false
+      }
+    },
+    "upper": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": false
+      },
+      "O2": {
+        "A": false,
+        "B": true,
+        "C": false
+      }
+    },
+    "lower": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": false
+      },
+      "O2": {
+        "A": false,
+        "B": true,
+        "C": false
+      }
+    },
+    "axis": {
+      "M02": {
+        "A": false,
+        "B": true,
+        "C": false
+      },
+      "O2": {
+        "A": false,
+        "B": true,
+        "C": false
+      }
+    },
+    "safe": {
+      "M02": {
+        "A": true,
+        "B": true,
+        "C": true
+      },
+      "O2": {
+        "A": true,
+        "B": true,
+        "C": true
+      }
+    }
+  },
+  "egress": [
+    {
+      "where": "O2",
+      "start": "forgeWatch",
+      "metres": 86.73,
+      "inside": [
+        "forgeWatch",
+        "O2"
+      ]
+    },
+    {
+      "where": "M02",
+      "start": "forgeMill",
+      "metres": 86.99,
+      "inside": [
+        "forgeMill",
+        "forgeTurn",
+        "forgeAisle",
+        "shopTurn",
+        "shopWater",
+        "M02"
+      ]
+    },
+    {
+      "where": "M02",
+      "start": "forgeDuty",
+      "metres": 81.67,
+      "inside": [
+        "forgeDuty",
+        "forgeAisle",
+        "shopTurn",
+        "shopWater",
+        "M02"
+      ]
+    },
+    {
+      "where": "M02",
+      "start": "shopWater",
+      "metres": 74.86,
+      "inside": [
+        "shopWater",
+        "M02"
+      ]
+    },
+    {
+      "where": "O2",
+      "start": "O2",
+      "metres": 84.73,
+      "inside": [
+        "O2"
+      ]
+    },
+    {
+      "where": "M02",
+      "start": "M02",
+      "metres": 70.18,
+      "inside": [
+        "M02"
+      ]
+    }
+  ],
+  "headcount": [
+    {
+      "name": "舰长",
+      "origin": "AX",
+      "plan": "DC-01",
+      "route": [
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "dc1"
+      ],
+      "oxygenSec": null
+    },
+    {
+      "name": "G01",
+      "origin": "forgeWatch",
+      "plan": "DC-01",
+      "route": "proposed",
+      "oxygenSec": 647.8143
+    },
+    {
+      "name": "G02",
+      "origin": "forgeMill",
+      "plan": "DC-01",
+      "route": "proposed",
+      "oxygenSec": 561.8143
+    },
+    {
+      "name": "G03",
+      "origin": "forgeDuty",
+      "plan": "DC-01",
+      "route": "proposed",
+      "oxygenSec": 475.8143
+    },
+    {
+      "name": "G04",
+      "origin": "shopWater",
+      "plan": "DC-01",
+      "route": "proposed",
+      "oxygenSec": 389.8143
+    },
+    {
+      "name": "G05",
+      "origin": "O2",
+      "plan": "DC-01",
+      "route": "proposed",
+      "oxygenSec": 303.8143
+    },
+    {
+      "name": "G06",
+      "origin": "M02",
+      "plan": "DC-01",
+      "route": "proposed",
+      "oxygenSec": 217.8143
+    },
+    {
+      "name": "G07",
+      "origin": "R01",
+      "plan": "DC-02",
+      "route": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "oxygenSec": null
+    },
+    {
+      "name": "G08",
+      "origin": "R01",
+      "plan": "DC-02",
+      "route": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "oxygenSec": null
+    },
+    {
+      "name": "G09",
+      "origin": "R01",
+      "plan": "DC-02",
+      "route": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "oxygenSec": null
+    },
+    {
+      "name": "G10",
+      "origin": "R01",
+      "plan": "DC-02",
+      "route": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "oxygenSec": null
+    },
+    {
+      "name": "G11",
+      "origin": "R01",
+      "plan": "DC-02",
+      "route": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "oxygenSec": null
+    },
+    {
+      "name": "G12",
+      "origin": "R01",
+      "plan": "DC-02",
+      "route": [
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "dc2"
+      ],
+      "oxygenSec": null
+    }
+  ],
+  "stalled": [
+    {
+      "name": "舰长",
+      "destination": "dc1"
+    },
+    {
+      "name": "G01",
+      "destination": "shelter-in-place"
+    },
+    {
+      "name": "G02",
+      "destination": "shelter-in-place"
+    },
+    {
+      "name": "G03",
+      "destination": "shelter-in-place"
+    },
+    {
+      "name": "G04",
+      "destination": "shelter-in-place"
+    },
+    {
+      "name": "G05",
+      "destination": "shelter-in-place"
+    },
+    {
+      "name": "G06",
+      "destination": "shelter-in-place"
+    },
+    {
+      "name": "G07",
+      "destination": "R01, await pickup"
+    },
+    {
+      "name": "G08",
+      "destination": "R01, await pickup"
+    },
+    {
+      "name": "G09",
+      "destination": "R01, await pickup"
+    },
+    {
+      "name": "G10",
+      "destination": "R01, await pickup"
+    },
+    {
+      "name": "G11",
+      "destination": "R01, await pickup"
+    },
+    {
+      "name": "G12",
+      "destination": "R01, await pickup"
+    }
+  ],
+  "failedPickup": {
+    "location": "R01",
+    "unaccounted": 0,
+    "awaiting": 6,
+    "warning": "off-station in this scenario, pickup and oxygen unverified"
+  },
+  "M02": 70.18,
+  "O2": 84.73,
+  "timing": [
+    {
+      "count": 1,
+      "sec": 252.1857,
+      "left": 647.8143
+    },
+    {
+      "count": 4,
+      "sec": 510.1857,
+      "left": 389.8143
+    },
+    {
+      "count": 6,
+      "sec": 682.1857,
+      "left": 217.8143
+    },
+    {
+      "count": 8,
+      "sec": 854.1857,
+      "left": 45.8143
+    },
+    {
+      "count": 13,
+      "sec": 1284.1857,
+      "left": -384.1857
+    }
+  ],
+  "mesh": {
+    "inletM": {
+      "lattice": 9.3367,
+      "HR": 11.3682,
+      "axis": 8.3627,
+      "G01": 0,
+      "L03": 20.8622,
+      "LC": 27.7905,
+      "water": 1.2977,
+      "sockets": 14.2511,
+      "damage": 0.6843,
+      "B1": 1.7034,
+      "support": 11.2004
+    },
+    "inletO": {
+      "lattice": 15.67,
+      "HR": 11.4982,
+      "axis": 14.67,
+      "G01": 0,
+      "L03": 26.1797,
+      "LC": 33.614,
+      "water": 2.5854,
+      "sockets": 16.9165,
+      "damage": 6.6304,
+      "B1": 2.34,
+      "support": 11.0098
+    },
+    "spur": {
+      "lattice": 12.74,
+      "HR": 14.5137,
+      "axis": 11.1858,
+      "G01": 0.683,
+      "L03": 21.4324,
+      "LC": 28.8463,
+      "water": 0.62,
+      "sockets": 17.2731,
+      "damage": 4.7503,
+      "B1": 1.61,
+      "support": 10.925
+    },
+    "near": {
+      "lattice": 9.55,
+      "HR": 10.9878,
+      "axis": 8.0537,
+      "G01": 0.933,
+      "L03": 18.7073,
+      "LC": 26.1557,
+      "water": 0.87,
+      "sockets": 13.2357,
+      "damage": 3.6548,
+      "B1": 1.6755,
+      "support": 11.0839
+    },
+    "turn": {
+      "lattice": 9.144,
+      "HR": 8.8512,
+      "axis": 8.2989,
+      "G01": 1.044,
+      "L03": 20.8608,
+      "LC": 27.8733,
+      "water": 1.024,
+      "sockets": 11.3346,
+      "damage": 1.5517,
+      "B1": 5.17,
+      "support": 15.6855
+    },
+    "crown": {
+      "lattice": 0.5887,
+      "HR": 6.297,
+      "axis": 2.05,
+      "G01": 1,
+      "L03": 14.4835,
+      "LC": 16.7151,
+      "water": 4.1057,
+      "sockets": 8.9805,
+      "damage": 1.5019,
+      "B1": 6.13,
+      "support": 14.2753
+    },
+    "far": {
+      "lattice": 0.35,
+      "HR": 7.0736,
+      "axis": 1.45,
+      "G01": 5.65,
+      "L03": 13.377,
+      "LC": 12.8211,
+      "water": 15.57,
+      "sockets": 8.7332,
+      "damage": 1.23,
+      "B1": 14.8349,
+      "support": 9.9791
+    },
+    "land": {
+      "lattice": 0.675,
+      "HR": 11.4409,
+      "axis": 0.375,
+      "G01": 5.975,
+      "L03": 2.8988,
+      "LC": 10.0599,
+      "water": 15.9071,
+      "sockets": 12.5751,
+      "damage": 1.6722,
+      "B1": 12.1735,
+      "support": 10.0466
+    },
+    "elbow": {
+      "lattice": 4.2851,
+      "HR": 20.895,
+      "axis": 1.425,
+      "G01": 5.05,
+      "L03": 0.85,
+      "LC": 7.8772,
+      "water": 15.5823,
+      "sockets": 22.6857,
+      "damage": 11.3723,
+      "B1": 9.5918,
+      "support": 12.2716
+    },
+    "exit": {
+      "lattice": 5.5902,
+      "HR": 22.3284,
+      "axis": 0,
+      "G01": 4.39,
+      "L03": 0.19,
+      "LC": 4.1143,
+      "water": 18.7802,
+      "sockets": 23.3392,
+      "damage": 8.5326,
+      "B1": 10.1576,
+      "support": 13.6967
+    }
+  }
+}

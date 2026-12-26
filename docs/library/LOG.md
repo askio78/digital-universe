@@ -1,5 +1,11 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-26 · 档案 1.91 · 盖亚与舰员日常三维评审
+
+- [方案](../olympus/gaia-048.md)比较原门、后门和分闸越廊。记录六工位距离、共享段故障待援和主轴受限喉口。保留 B1 与改装面。
+- 三班 12 人另计舰长，四套服装、前环扩舱与七日保障。记录回水延迟和应急缺口。计划表第 19 页签列每人岗位、班次、体貌与住舱。
+- 现役 V0.47.0 不动，未生成新版存档或运行标签。[增量记录](../olympus/acceptance/history.md)与 1.90 完整副本配套，等待舰长确认。
+
 ## 2026-12-26 · 档案 1.90 · V0.47.0 赫菲斯托斯与雅典娜
 
 [首件实装](../olympus/forge.md) · [演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill) · [计划](../olympus/Olympus-V047-Plan.xlsx) · [验收快照](../olympus/acceptance/history/v0.47.0.json)
