@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {buildOre} from './oreRig.js'
 import {orePlant} from './orePlant.js'
 import {flowDesk} from './flowDesk.js'
 import {buildFlow} from './flowRig.js'
@@ -194,7 +195,7 @@ function frame(id){
  if(id==='x02')hx.toggle(true)
  if(id==='pilotRun')pl.toggle(true)
  const historical=['fleet','hades','harbour'].includes(id)
- splitRig.root.visible=pipeRig.root.visible=hades.root.visible=stage===4&&!historical
+ mineralRig.root.visible=splitRig.root.visible=pipeRig.root.visible=hades.root.visible=stage===4&&!historical
  berth.hangars.world.visible=berth.craft.visible=!historical&&stage>=4
  if(id==='hangars')flightDesk.toggle(true)
  wake()
@@ -308,6 +309,10 @@ async function exportAssembly(portOnly){
    if(x)x.visible=true
    const remove=[]
    const installed=copy.getObjectByName(pipeRig.root.name)
+   const demeter=copy.getObjectByName(mineralRig.root.name)
+   demeter.visible=true
+   demeter.traverse(o=>{if(o.userData.indicator)remove.push(o)})
+   copy.userData.demeter={location:[323.39,-11.5,3.1],single:true,solid:'S04',industrial:false}
    const flow=copy.getObjectByName(splitRig.root.name)
    flow.visible=true
    flow.traverse(o=>{if(o.userData.indicator)remove.push(o)})
@@ -639,7 +644,8 @@ const waterRoute=orders(mission.live,rail,monitor,wake)
 const splitter=flowPlant(mission.live,waterRoute,grid,pressure,drive,rings,monitor,wake)
 const pipe=pilotFlow(mission.live,waterRoute,grid,pressure,wake)
 const splitRig=buildFlow(ship)
-stages[4].push(splitRig.root)
+const mineralRig=buildOre(ship)
+stages[4].push(splitRig.root,mineralRig.root)
 const pipeRig=buildPilot(ship,crewHall)
 stages[4].push(pipeRig.root)
 const intake=hadesCargo(mission.live,waterRoute,grid,pressure,wake)
@@ -1835,6 +1841,9 @@ function simulate(dt){
  const q=splitter.snapshot()
  rail.delivery.split=q
  splitRig.update(q)
+ const lot=ore.snapshot()
+ mineralRig.update(lot)
+ rail.delivery.ore=lot.demo?null:lot
  pipe.syncRig(pipeRig)
  crewHall.syncRoof(skyLift)
  plumes(dt,engineState,inside||stage>=3)

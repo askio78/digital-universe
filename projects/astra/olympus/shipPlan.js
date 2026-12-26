@@ -1,3 +1,4 @@
+import {envelopes} from './oreSpec.js'
 import {runs,labSkid,receiver as greyBox,returnPort} from './flowSpec.js'
 import {pilot,volumes,takeoff} from './pilotSpec.js'
 import {lifts,legs,rail as transferLine,internal,auxiliary} from './hadesSpec.js'
@@ -32,7 +33,8 @@ export const groups=[
  ['工程',0xffd65e,'M01 分析室、M02 维修间、K1、P3、PM-01 配电台与普罗米修斯双机。PM-X1 / X2 虚线框为扩建净空'],
  ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨、01 安全台与三个泊位'],
  ['哈迪斯',0xff986a,'右舷 X02 · 实色为 HAD-01、双桁架和密封侧取。中层处理、底层塔尔塔罗斯及下挂架预留'],
- ['波塞冬',0xffb44d,'P-01 · M02 至 LC-01 固定管已接通。双端隔离，箱管按批互斥，X02 封帽支段虚线预留']
+ ['波塞冬',0xffb44d,'P-01 · M02 至 LC-01 固定管已接通。双端隔离，箱管按批互斥，X02 封帽支段虚线预留'],
+ ['得墨忒耳',0xf8b945,'LC-01 座下双腔 · 固体复秤与独立滤芯样件。抽换带、备位与左舷独立工业舱留空']
 ]
 // Use the station datums and shoulder profile of the actual passenger loop.
 export function portBlocks(fit=fittings()){
@@ -58,6 +60,10 @@ export function portBlocks(fit=fittings()){
   put(f.name,f.box.slice(),0,f.i)
  }
  return blocks
+}
+export function equipped(fit){
+ const labels=['得墨忒耳双腔','固体下接段','机械抽换带','备用匣','左舷独立工业舱候选']
+ return layout(fit).concat(Object.values(envelopes).map((box,i)=>({id:labels[i],box,k:10,hub:0,angle:0,planned:i>=2})))
 }
 export function layout(fit){
  const list=[]
@@ -214,7 +220,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   ['LC-01 物流区',5,[316,0,28],false,92],['机库主梯',1,[324.5,24,4.4],true,98],
   ['双舷货梯',5,[317.92,26,-38.8],false,129],['通高机务间',4,[282,35,58],true,69],
   ['普罗米修斯',6,[558,-9,0],false,118],['PM-X 扩建位',6,[593,-9,11],false,47,0,true],
-  ['P-01 固定管',9,[330,-6,-12],false,58],['X02 封帽预留',9,[322.5,-10.3,-33],true,48,0,true]]
+  ['P-01 固定管',9,[330,-6,-12],false,58],['X02 封帽预留',9,[322.5,-10.3,-33],true,48,0,true],
+  ['下接双腔',10,[323.39,-11.5,3.1],true,12],['左舷工业预留',10,[316,-16,64],false,82,0,true]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -226,7 +233,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned,vessel,owner} of layout(portOps?.s.fit)){
+  for(const {id,k,box,hub,angle,planned,vessel,owner} of equipped(portOps?.s.fit)){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}

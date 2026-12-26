@@ -1,3 +1,4 @@
+import {buildOreTray} from './oreRig.js'
 import {buildRack} from './flowRig.js'
 import {station,picker} from './waterStation.js'
 import {sources} from './delivery.js'
@@ -178,6 +179,8 @@ export function depotHall(shell,sign){
   }
   const parcel=delivery?.split?.k==='residue'&&rows.find(r=>r.id===delivery.split.j.id)
   for(const {id,kind,index,x,y} of positions){
+   const q=delivery?.ore
+   if(id===4&&(q?.k==='metal'&&kind===1&&index===q.slot.m||q?.k==='tail'&&kind===2&&index===q.slot.r))continue
    if(parcel&&kind===2&&parcel.sector===id&&rows.filter(r=>r.sector===id)[index]===parcel)continue
    if(!ids[id-1].some(s=>s.i===index&&s.kind===kind))continue
    if(id===last.sector&&ids[id-1].slice(last.retired?-1:-2).some(s=>s.kind===kind&&s.i===index)){
@@ -220,10 +223,13 @@ export function depotHall(shell,sign){
   }
  })
  let loaded=false
+ let oreTray
  let rack
  return (s,dt)=>{
   if(s.delivery?.split&&!rack){rack=buildRack(hall);rack.g.traverse(o=>o.layers.set(1))}
-  rack?.update(s.delivery?.split)
+  if(s.delivery?.ore&&!oreTray){oreTray=buildOreTray(hall);oreTray.g.traverse(o=>o.layers.set(1))}
+  rack?.update(s.delivery?.split,s.delivery?.ore)
+  oreTray?.update(s.delivery?.ore)
   const job=s.receiving
   for(const update of forks)update(job)
   shutters.forEach((door,i)=>door.position.y=job?.h.spoke===i+1?3.7*(1-ease((job.t-111)/2.5)):0)

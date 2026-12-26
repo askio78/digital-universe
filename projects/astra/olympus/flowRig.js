@@ -4,7 +4,7 @@ import {runs,flange as D,pipeWidths,labPath,receiver,returnPort,handling} from '
 import {freightPath} from './flowJobs.js'
 import {clamp,freightKind} from './flowLedger.js'
 
-function follow(path,u){
+export function follow(path,u){
  const pts=path.map(p=>V(...p))
  const lengths=pts.slice(1).map((p,i)=>p.distanceTo(pts[i]))
  let d=clamp(u)*lengths.reduce((a,b)=>a+b,0)
@@ -61,7 +61,14 @@ export function buildFlow(parent,inspection=false){
  for(const [x,c] of [[325.99,C.orange],[327.21,C.lab]])flange(fixed,[x,-6.9,-23.6],[1,0,0],.22,c)
  for(const [dim,c] of [[receiver,C.drain],[returnPort,C.clean]]){
   const [x,y,z,w,h,d]=dim
-  box(links,C.navy,x,y,z,w,h,d)
+  if(dim===returnPort){
+   // Keep the installed envelope. The lower lock opens onto the solids sleeve.
+   for(const s of [-1,1]){
+    box(links,C.navy,x+s*.57,y,z,.46,h,d)
+    box(links,C.navy,x,y-.55,z+s*.5825,.68,.25,.485)
+   }
+   box(links,C.navy,x,y+.5575,z,.68,.235,d)
+  }else box(links,C.navy,x,y,z,w,h,d)
   for(const dir of [-1,1]){
    box(links,C.steel,x+dir*(w/2-.09),y,z,.12,h+.01,d+.01)
    box(links,c,x,y+.31,z+dir*d/2,w-.33,.07,.04,true)
@@ -120,7 +127,7 @@ export function buildRack(parent){
   const hatch=box(g,C.steel,x,1.82,z,.58,.044,.58)
   return {p,hatch,k,x}
  })
- function update(q){
+ function update(q,ore){
   for(const {p,hatch,k,x} of trays){
    p.visible=k===q?.k&&q.t<19
    if(p.visible){
@@ -128,7 +135,7 @@ export function buildRack(parent){
     p.position.copy(follow(path,q.m.lift))
     p.position.z+=clamp((q.t-16)/3)*4.1
    }
-   hatch.position.x=x+(p.visible&&q.t>=1&&q.t<14?.68:0)
+   hatch.position.x=x+(p.visible&&q.t>=1&&q.t<14||k==='residue'&&['metal','tail'].includes(ore?.k)&&ore.t>=1&&ore.t<14?.68:0)
   }
  }
  update()

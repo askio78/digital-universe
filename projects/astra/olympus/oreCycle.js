@@ -10,6 +10,7 @@ import {haul} from './keel.js'
 import {freightMeter} from './flowJobs.js'
 import {speed} from './rotation.js'
 import {stocked,transferPlan,shelves} from './warehouse.js'
+import {transfer} from './oreSpec.js'
 import {slots} from './isolation.js'
 
 export const labels={accept:'接箱入库',metal:'精矿复秤',tail:'矿尾封存',filter:'滤芯拆解'}
@@ -79,14 +80,15 @@ export function pose(o,a=0){
   data={h,v,q,car,motor,angle:pathAngle(a,o.slot.sector),locked:lift.locked}
  }else if(transit(k)){
   const m=freightMeter(j,pathAngle(a,o.slot.sector))
-  phase=t<61?m.phase:t<64?'落座核号 · 上游锁盘':t<66?'下接双闸检漏':t<69?'下送独立内衬匣':t<75?'左腔复秤 · 清点':'移入专柜 · 封存回执'
+  phase=t<61?m.phase:t<64?'落座核号 · 上游锁盘':t<67.5?'下接双闸检漏':t<70?'下送独立内衬匣':t<75?'左腔复秤 · 清点':'移入专柜 · 封存回执'
   inner=m.inner;outer=m.outer;grip=m.locked
-  data={...m,drop:u(66,69),store:u(73,76),lid:u(64,65)-u(66,67),gate:u(67,68)-u(69,70)}
+  const {first,second,y}=transfer(t)
+  data={...m,y,store:u(73,76),lid:first,gate:second}
  }else{
   phase=t<6?'W06 · E02 原柜锁单':t<46?'污染专匣 · 独立封闭回运':t<51?'专口检漏':t<57?'右腔双闸转接':t<64?'锁壳 · 隔离抽芯':t<69?'滤壳待验 · 芯体封存':'截留物独立留样 · 签收'
   data={drop:u(50,57),split:u(57,64),store:u(64,69),lid:u(49,50)-u(51,52),gate:u(53,54)-u(57,58)}
  }
- if(j.hold){grip=true;inner=outer=false;data.lid=data.gate=0}
+ if(j.hold){grip=true;inner=outer=false;data.sleeve=true}
  return {...data,phase:j.hold?holds[j.hold]+' · 夹具锁止':phase,inner,outer,grip}
 }
 export function settle(s,j,reading){
