@@ -18,7 +18,7 @@ import {returnPlan} from './returnPlan.js'
 import {ringPoint,reservations,segments,trunkBox,isBuilt} from './returnRoutes.js'
 import {proposals} from './keelPlan.js'
 import {boxes as rescueBoxes} from './escape.js'
-import {rooms} from './habitat.js'
+import {rooms,annex} from './habitat.js'
 import {bayX} from './stockWalk.js'
 
 // Hull coordinates in metres. The ring deck's walking x is arc length,
@@ -242,7 +242,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit).concat(Object.entries(rescueBoxes).map(([name,box])=>({id:'救援 C / '+name,k:2,box})))){
+  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit).concat(Object.entries(rescueBoxes).map(([name,box])=>({id:'救援 C / '+name,k:2,box,angle:0,hub:0})),annex.map(r=>({id:'A02 / 0'+(r.id-8),k:2,box:[...ringPoint(201,r.x,r.side*4.3),5,3.5,2.95],hub:201,angle:r.x/100})),[-31,31].map(x=>({id:x>0?'餐厅与侧退座':'卫浴洗衣',k:2,box:[...ringPoint(201,x,0),10.8,3.5,12],hub:201,angle:x/100})))){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}

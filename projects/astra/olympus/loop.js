@@ -9,6 +9,6 @@ export function clearLoop(x,z,aft,gate=0){
  if(aft&&z>2.5)return depotClear(a,z,gate)
  if(a<=7.5)return z>=-2.85&&z<=2.5
  if(a<=8.48)return d<=.8
- if(!aft&&x<0&&a<24)return null
+ if(!aft&&a<37)return null
  return d<=1.4
 }

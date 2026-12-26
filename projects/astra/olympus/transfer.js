@@ -4,7 +4,7 @@ import {clearDeck} from './habitat.js'
 // Radial coordinate is measured along the docked port spoke in hull metres.
 export const HUB=201,TRAVEL=90
 export function transfer(p){
- const s={gate:0,hub:HUB,shift:0,angle:0,spoke:null,home:null,syncing:false,night:false,travel:Array(8).fill(0),lockers:Array(8).fill(false),offset:0,open:0,elapsed:0,moving:false,returning:false}
+ const s={gate:0,hub:HUB,shift:0,angle:0,spoke:null,home:null,syncing:false,night:false,travel:Array(16).fill(0),lockers:Array(16).fill(false),offset:0,open:0,elapsed:0,moving:false,returning:false}
  function near(){
   if(p.y)return false
   if(p.z<=1.2&&!s.offset&&!s.moving){
@@ -42,7 +42,7 @@ export function transfer(p){
   const valid=(x,z)=>{
    const local=wrap(x-s.hub+s.shift),a=Math.abs(local)
    if(z<=1.2)return z>=-1.2
-   if(s.offset&&(z>=97.15||local< -8&&z>91))return clearLoop(local,z-100,s.hub===431,s.gate)??clearDeck(local,z-100)
+   if(s.offset&&(z>=97.15||Math.abs(local)>8&&z>91))return clearLoop(local,z-100,s.hub===431,s.gate)??clearDeck(local,z-100)
    if(Math.abs(z-4.5-s.offset)<=1.26)return a<=1.42
    return aligned&&Math.abs(z-entry())<=1.31&&a<=s.open*.9-.34
   }

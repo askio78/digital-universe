@@ -10,9 +10,9 @@ import {commissioned,hoists} from '../hangars.js'
 import {edgeOpen} from '../pressureBoundary.js'
 let trials=0, clean=0, inside=0, longest=0, example, incident=0, refuge=0
 for(const r of [18,24,30])for(const b of commissioned){
- const map=passages(fittings(r),b)
- for (const z of pressure(map.fit).zones){
-  const a=pressure(map.fit),src=map.nodes.get(z.target)
+ const map=passages(fittings(r),b,true)
+ for (const z of pressure(map.fit,true).zones){
+  const a=pressure(map.fit,true),src=map.nodes.get(z.target)
   assert(a.isolate(z.id,'leak',src))
   for(const k of ['HL','HR','L01','HAD'])assert(a.fail(k))
   incident++
@@ -54,6 +54,6 @@ for(const r of [18,24,30])for(const b of commissioned){
  }
 }
 assert.equal(refuge,6*3*16)
-assert.equal(trials,(21*113-6)*3*16*3)
+assert.equal(trials,(21*124-6)*3*16*3)
 const report={incident,refuge,trials,clean,inside,longestWalkingMetres:longest,example}
 console.log('PASS',report)

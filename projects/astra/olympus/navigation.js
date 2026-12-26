@@ -5,7 +5,8 @@ import {inLab} from './analysisRoom.js'
 import {bayX,bayAt} from './stockWalk.js'
 import {bays,power,thermal} from './engineering.js'
 import {radius} from './loop.js'
-import {rooms} from './habitat.js'
+import {inBypass} from './escape.js'
+import {rooms,annex} from './habitat.js'
 import {TOP,X,Z,furniture} from './lift.js'
 import {nameOf,PORT,INNER,OUTER} from './eva.js'
 import {here as onHangar,hoists,levels,prefix,commissioned} from './hangars.js'
@@ -104,6 +105,15 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   text('坞顶通道',115,103);text('主轴   309.5 m',159,188)
   locate(px,py);return
  }
+ if(!air.flight&&(inBypass({plane:y===4.6?'skyway':'axis',x,z})||y>0&&y<4.6&&z< -7&&x>330&&x<337)){
+  const px=u=>25+(u-320)*9,py=v=>171+v*4
+  text('C    /    双井应急撤离',13,17,white,13,'left')
+  line(15,167,290,9,'#347981');line(15,92,290,10,'#384456')
+  for(const [a,b,w,h] of [[332.4,-30.5,14.6,0],[332.4,-30.5,0,6.55],[332.4,-23.95,7.1,0],[335.35,-23.95,0,14.7],[321.45,-9.25,13.9,0],[321.45,-9.25,0,9.25]])line(px(a)-3,py(b)-3,w*9+6,h*4+6,cyan)
+  for(const [u,v] of [[332.4,-23.95],[335.35,-9.25]])line(px(u)-6,py(v)-6,12,12,orange)
+  text('O2',283,52);text('M02',244,79);text('主轴  321.45',92,186);text('E  乘短井',242,144,white)
+  locate(px,py);return
+ }
  if(!air.flight&&inWay(p)){
   if(inLab(p)){
    const px=u=>20+14*(u-275),py=v=>42+(v+27.5)*13
@@ -129,6 +139,7 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    line(48,140,32,11,orange);line(138,84,32,10,orange)
    line(91,132,136,10,'#233647')
    for(const a of [48,186])line(a,93,80,10,'#233647')
+   text('C2 ←',44,63,cyan);text('C1',20,115,cyan)
    text('O2   /   监护 02',154,66,white);text('M02   /   维修间',158,120,white)
    line(px(355.08)-6,py(-26.68)-4,13,8,orange);text('制件',px(353),87,orange,10)
    line(px(345)-2,py(-31)-2,4,4,cyan);line(px(354.98)-3,py(-25.28)-2,6,4,cyan)
@@ -282,6 +293,18 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   text('接驳大厅',160,182,white)
   locate(px,py,arc)
   return
+ }
+ if(rail&&rail.offset===90&&z>91&&!aft&&Math.abs(arc)>7&&Math.abs(arc)<37){
+  const d=Math.sign(arc),px=v=>160+(v-22*d)*9,py=v=>97+v*8
+  text(d>0?'A02   /   公共餐厅':'A01   /   卫浴与洗衣',13,20,white,13,'left')
+  line(12,83,296,28,'#375a71')
+  for(const r of d>0?annex:rooms){
+   line(px(r.x)-12,r.side<0?43:112,24,39,r.side<0?'#246669':'#875036')
+   text(((r.id-1)%8+1)+'',px(r.x),py(4.45*r.side)+4,white)
+  }
+  line(px(d*31)-49,47,98,34,'#246669');text(d>0?'餐厅':'卫浴',px(d*31),68,white)
+  text(d>0?'B01 退避':'洗衣',px(d*31),134,cyan)
+  text('R01',px(9*d),164);locate(px,py,arc,z-100);return
  }
  if(rail&&rail.offset===90&&z>91&&(arc>7||arc<=-24||aft&&arc< -7)){
   const theta=arc/radius-Math.PI/2

@@ -1,3 +1,4 @@
+import {gaiaHome} from './gaiaHome.js'
 import {laneModel} from './gaiaLane.js'
 import {ants} from './gaiaAnts.js'
 import {crewWatch} from './gaiaCrew.js'
@@ -891,14 +892,14 @@ $('rackCheck').onclick=()=>{
  rail.scanBay=id;rail.refreshStock=true
  yaw=Math.atan2(109.8-person.z,bayX(id)-localX());pitch=-.2;wake()
 }
-const cabin=()=>atRing()&&!aft()&&rail.offset===90&&localX()< -8&&localX()>-24
-const currentRoom=()=>cabin()&&roomAt(person.x-HUB,person.z-100)
+const cabin=()=>atRing()&&!aft()&&rail.offset===90&&Math.abs(localX())>8&&Math.abs(localX())<24
+const currentRoom=()=>cabin()&&roomAt(localX(),person.z-100)
 $('bearing').onclick=()=>{
  if(!inHall()&&!cabin())return
  const room=currentRoom()
  if(inWarehouse()){
   yaw=Math.atan2((Math.abs(localX())<.94?100:104.25)-person.z,-localX())
- }else if(aft()||localX()>7||localX()<=-24){
+ }else if(!room&&(aft()||localX()>7||localX()<=-24)){
   yaw=Math.abs(localX())<1.5?-Math.PI/2:localX()>0?Math.PI:0
  }else if(room)yaw=Math.atan2(100+room.side*1.8-person.z,HUB+room.x-person.x)
  else if(cabin())yaw=Math.atan2(100-person.z,HUB-7.95-person.x)
@@ -1332,7 +1333,7 @@ function walk(dt){
   $('ride').textContent=arrived?'返回龙骨 R':aft()?'前往后环 R':'前往前环 R'
   $('deckName').textContent=aft()?'奥林匹斯号　 /　后环接驳':'奥林匹斯号　 /　前环接驳'
   $('readout').textContent=(aft()?'R02　·　':'R01　·　')+(busy&&rail.syncing?'转接角 '+Math.round(rail.angle*180/Math.PI%360)+'°':busy?(back?'返回龙骨':'前往前环')+'　'+Math.round(back?rail.offset:90-rail.offset)+' 米':arrived?(aft()?'后环生态甲板':'前环居住甲板'):'轴向通道')
-  $('info').textContent=busy?(rail.open?'正在关闭舱门':rail.syncing?(back?'接驳舱正在对准固定站台':'接驳舱正在同步辐条'):'舱门联锁 · 到站自动开启'):tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?(aft()?'两侧通往生态环廊':'右转进入 A01 八人住舱 · 左转进入环廊'):'龙骨端已对接 · 走进左舷接驳舱'
+  $('info').textContent=busy?(rail.open?'正在关闭舱门':rail.syncing?(back?'接驳舱正在对准固定站台':'接驳舱正在同步辐条'):'舱门联锁 · 到站自动开启'):tram.aboard()?'按 R 发车，或从开门侧离舱':arrived?(aft()?'两侧通往生态环廊':'右转 A01 与卫浴 · 左转 A02 与餐厅'):'龙骨端已对接 · 走进左舷接驳舱'
  }
  const room=currentRoom()
  $('bearing').hidden=!inHall()&&!cabin()
@@ -1341,8 +1342,8 @@ function walk(dt){
  $('lights').textContent=rail.night?'日间照明 L':'夜间照明 L'
  $('locker').hidden=!room
  if(cabin()){
-  $('deckName').textContent='前重力环　 /　A01 八人住舱'
-  $('readout').textContent=room?'单人舱 0'+room.id:person.x>HUB-12?'公共休息区':'居住走道'
+  $('deckName').textContent='前重力环　 /　'+(localX()>0?'A02':'A01')+' 八人住舱'
+  $('readout').textContent=room?'单人舱 0'+((room.id-1)%8+1):Math.abs(localX())<12?'公共休息区':'居住走道'
   $('info').textContent=room?'按 E 操作个人储物柜 · L 切换照明':'两侧各四间单人舱 · 沿橙线返回 R01'
   if(room){
    const i=room.id-1,open=rail.lockers[i]
@@ -1693,7 +1694,8 @@ const antsOnBoard=ants(crew,{power:()=>grid.powered('shop')&&grid.main(),alarm:(
  request:()=>inside&&rail.offset===90&&rail.hub===201&&Math.abs(localX()-31.5)<3.6,
  busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
 let showLane
-const watch=shipWatch({ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const homeWatch=gaiaHome({crew,ants:antsOnBoard,grid,dc:pressure,chart:()=>guide.current(),escape})
+const watch=shipWatch({gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},

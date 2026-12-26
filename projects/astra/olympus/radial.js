@@ -1,5 +1,6 @@
 import {depotHall} from './depotHall.js'
 import {promenade,curveDeck} from './promenade.js'
+import {publicDeck} from './gaiaDeck.js'
 import {quarters} from './quarters.js'
 import * as T from 'three'
 import {HUB as X,TRAVEL} from './transfer.js'
@@ -68,7 +69,7 @@ export function radial(scene,label,aft=false){
   box(shell,ink,d*5,0,97.1,6,3.6,.16)
   for(const side of [-1,1])box(shell,metal,7.95*d,0,100+side*2.1,.18,3.6,1.83)
   box(shell,ink,7.95*d,1.15,100,.21,1.1,2.4)
-  sign(shell,aft?'E02  /  生态环廊':d<0?'A01  /  八人住舱':'生活环廊',7.81*d,1,100,2.4,-d*Math.PI/2)
+  sign(shell,aft?'E02  /  生态环廊':d<0?'A01  /  八人住舱':'A02  /  公共餐厅',7.81*d,1,100,2.4,-d*Math.PI/2)
  }
  if(!aft){
  box(shell,ink,0,0,103,16,3.6,.16)
@@ -86,6 +87,8 @@ export function radial(scene,label,aft=false){
   if(!aft&&Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
  }
  promenade(shell,box,aft)
+ if(!aft)publicDeck(shell,box,sign)
+ const syncAnnex=!aft&&quarters(shell,box,sign,true)
  const syncRooms=aft?depotHall(shell,sign):quarters(shell,box,sign)
  for(const [g,batch] of groups)for(const [color,list] of batch){
   const mat=new T.MeshBasicMaterial({color})
@@ -113,6 +116,7 @@ export function radial(scene,label,aft=false){
   shell.visible=here||!s.offset
   if(!shell.visible)return
   syncRooms(s,dt)
+  if(syncAnnex)syncAnnex(s)
   car.position.z=here?s.offset:0
   for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?here?s.open*.9:0:0))
  }

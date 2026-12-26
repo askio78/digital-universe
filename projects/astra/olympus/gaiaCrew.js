@@ -21,7 +21,7 @@ export function crewWatch(chart,dc,env={}){
  function add(n,initial=false){
   for(let i=list.length;i<n-1;i++){
    const r=roster[i]
-   list.push({i,r,id:initial?r.post:'P01',job:'报到',suit:0,wait:initial?0:12*(i%4),metres:0,rides:0})
+   list.push({i,r,id:initial?assignment(i,hour(0)).dest:'P01',job:'报到',suit:0,wait:initial?0:12*(i%4),metres:0,rides:0})
   }
  }
  function advance(dt,time){

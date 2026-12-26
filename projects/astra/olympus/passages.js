@@ -4,7 +4,7 @@ import {servicePoints} from './powerSpec.js'
 import {backupX,backupZ,muster} from './pressureSpec.js'
 import {X,Z,TOP} from './lift.js'
 import {PORT} from './eva.js'
-import {rooms} from './habitat.js'
+import {rooms,annex} from './habitat.js'
 import {HUB,TRAVEL} from './transfer.js'
 import {posts} from './forgeSpec.js'
 import {terminals} from './oreSpec.js'
@@ -78,11 +78,24 @@ export function passages(fit=fittings(),home=mainBay,gaia=false){
   link(cab,add(id,x,100,id))
   place(2+i,id,id+(i?' · 生态大厅':' · 居住大厅'),'可绕环巡览或原路乘车返回')
   if(i)link(id,add('E02',x+4,100,id))
-  line(i?'E02':id,add(id+'-arc',x+32,100,id),add(id+'-far',x+Math.PI*100,100,id))
+  if(gaia&&!i){
+   const entries=annex.slice(0,4).map((r,j)=>add('ad'+j,x+r.x,100,id))
+   line(id,...entries,add('diningDoor',x+31.5,100,id),add(id+'-arc',x+32,100,id),add(id+'-far',x+Math.PI*100,100,id))
+   for(const r of annex){
+    const room=add('room'+r.id,x+r.x,100+r.side*3.1,id)
+    link(entries[(r.id-9)%4],room)
+    place(2,room,'A02 · 0'+(r.id-8)+' 号住舱'+(r.id>13?' · 预留':''),'E 开关个人柜，L 切换照明')
+   }
+   link('diningDoor',add('mess',x+31.5,96.53,id))
+   link('diningDoor',add('bayB',x+31.5,101.13,id))
+   place(2,'mess','R01 · 八席餐厅','Shift + J 盖亚值班台')
+   place(2,'bayB','R01 · 退避座前','人员止步线 · 请勿进入充电区')
+  }else line(i?'E02':id,add(id+'-arc',x+32,100,id),add(id+'-far',x+Math.PI*100,100,id))
   place(2+i,id+'-arc',id+' · 环廊','可沿环廊继续步行一周')
   if(!i){
    const doors=rooms.slice(0,4).map((room,j)=>add('door'+j,x+room.x,100,id))
-   line(id,...doors,add('foreArc',x-32,100,id),add('foreFar',x-Math.PI*100,100,id))
+   line(id,...doors,...(gaia?[add('washDoor',x-31.5,100,id)]:[]),add('foreArc',x-32,100,id),add('foreFar',x-Math.PI*100,100,id))
+   if(gaia){link('washDoor',add('wash',x-31.5,96.53,id));place(2,'wash','R01 · 卫浴与洗衣','洗漱、锻炼及洗衣区')}
    for(const r of rooms){
     const room=add('room'+r.id,x+r.x,100+r.side*3.1,id)
     link(doors[(r.id-1)%4],room)

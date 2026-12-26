@@ -9,7 +9,7 @@ export function promenade(shell,box,aft){
  for(const side of [-1,1]){
   for(let i=0;i<48;i++){
    let start=8+i*step,end=start+step
-   if(side<0&&!aft)start=Math.max(24,start)
+   if(!aft)start=Math.max(37,start)
    if(end<=start)continue
    const w=end-start,x=side*(start+end)/2
    b(steel,x,-1.77,0,w,.14,4.2)
