@@ -16,6 +16,8 @@
 
 按[工程规则](docs/library/RECOVERY.md#三个执行等级)执行。节省重复阅读、建模和传输，不削减质量或备份。
 
+**常规备份**　按[云盘归档规则](docs/library/RECOVERY.md#云盘归档)直接追加到舰长独享的原目录，保留旧版并回读校验，无需逐次确认。正式施工仍须舰长确认方案。
+
 ## 增量验收
 
 **V0.44.0 完整基线，V0.45.0 起执行。** 施工查[变更与关联](docs/olympus/acceptance/modules.md)，正式版合并各阶段并查核心安全、真实页面和恢复。每五个正式版全检，首个 V0.49.0。公共系统、重大结构、里程碑或影响不明立即全检。按[规则](docs/olympus/acceptance/README.md)选测，复用须能追到[历史证据](docs/olympus/acceptance/history.md)。
