@@ -5,7 +5,8 @@ export const intakeKey='olympus.water.v2'
 export const pilotKey='olympus.water.v3'
 export const flowKey='olympus.water.v4'
 export const oreKey='olympus.water.v5'
-const keys=[stockKey,intakeKey,pilotKey,flowKey,oreKey]
+export const forgeKey='olympus.water.v6'
+const keys=[stockKey,intakeKey,pilotKey,flowKey,oreKey,forgeKey]
 export function journal(read,notice,storage=()=>globalThis.localStorage,locks=globalThis.navigator?.locks){
  let expected=null,pending=null,writing=false,reason='',level=0,target=0
  function fail(message){
@@ -47,9 +48,9 @@ export function journal(read,notice,storage=()=>globalThis.localStorage,locks=gl
     .catch(()=>fail(offline)).finally(()=>{writing=false;flush()})
   }catch{writing=false;fail(offline)}
  }
- function write(next,extended=false,pilot=false,flow=false,ore=false){
+ function write(next,extended=false,pilot=false,flow=false,ore=false,forge=false){
   if(!check())return false
-  target=Math.max(target,ore?4:flow?3:pilot?2:extended?1:0)
+  target=Math.max(target,forge?5:ore?4:flow?3:pilot?2:extended?1:0)
   pending=next;flush()
   return !reason
  }

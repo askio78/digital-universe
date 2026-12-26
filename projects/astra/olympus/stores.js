@@ -10,7 +10,7 @@ import {recoveryFlight} from './voyage.js'
 import {deposit,initial,operations,process,encode,decode,expedition} from './water.js'
 import {cycleTime,sealTime} from './transferBay.js'
 import {iceField} from './ice.js'
-import {journal,stockKey,intakeKey,pilotKey,flowKey,oreKey} from './inventoryJournal.js'
+import {journal,stockKey,intakeKey,pilotKey,flowKey,oreKey,forgeKey} from './inventoryJournal.js'
 const $=id=>document.getElementById(id)
 export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outboundBlock=()=>'',grid){
  const s=initial(),f=boat.s,trip=expedition(f,s),m=trip.m
@@ -25,13 +25,13 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   if(log.busy()){e.preventDefault();e.returnValue=true}
  })
  globalThis.addEventListener?.('storage',e=>{
-  if(e.key===null||e.key===stockKey||e.key===intakeKey||e.key===pilotKey||e.key===flowKey||e.key===oreKey){
+  if(e.key===null||e.key===stockKey||e.key===intakeKey||e.key===pilotKey||e.key===flowKey||e.key===oreKey||e.key===forgeKey){
    log.check()
    if(panel.open)render()
   }
  })
  function write(){
-  const ok=log.write(encode(s),!!s.bLine?.had,!!s.pilot,!!s.flow,!!s.ore)
+  const ok=log.write(encode(s),!!s.bLine?.had,!!s.pilot,!!s.flow,!!s.ore,!!s.forge)
   if(panel.open)render()
   if(s.ore)cargo()
   return ok
@@ -155,6 +155,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
    const o=s.ore
    $('liveBook').textContent+='　/　V5 '+(o.box?.id||'W06')+' · '+(o.tail?'精矿与矿尾已分柜':o.stock?'双位已签收':'封存中')+(o.filter?' · E02 已拆 1 枚':'')
   }
+  if(s.forge)$('liveBook').textContent+='　/　V6 · WO-047-02 '+(s.forge.issue?'领用 1.6 kg · D–01 余 '+((s.ore.metal.mass-16)/10).toFixed(1)+' kg':'待领料')+(s.forge.returned?' · 旧盖已入隔离柜':'')
   const books=accounts(totals(live.rows()),s.loops,s.flow?.grey)
   const sum=k=>books.reduce((n,b)=>n+b[k],0)
   const returns=recoveryBook(live.rows(),s)
@@ -183,7 +184,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   $('logbook').textContent=message||(!s.total?'前往上置机库，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
   $('persist').textContent=log.message()||(log.generation()===4?'当前使用 V4 库存 · 旧代独立保留，禁止叠加':log.generation()===3?'当前使用 V3 库存 · 保留旧代，禁止叠加':log.extended()?'当前使用 V2 库存 · 旧版 V1 独立保留，切勿叠加':'库存自动保存于本浏览器')
   $('supplyVisitJ').disabled=reserved||!berthed()
-  $('restoreWater').disabled=reserved||!berthed()||live.processing||!!s.pilot?.job||s.flow?.job||!!s.bLine?.had?.job
+  $('restoreWater').disabled=!!s.forge&&!s.forge.returned||reserved||!berthed()||live.processing||!!s.pilot?.job||s.flow?.job||!!s.bLine?.had?.job
   if(batch)$('logbook').textContent=batchText()
   else if(stale)$('logbook').textContent='库存冲突 · 已锁定本页实采写入'
   else if(reserved)$('logbook').textContent=live.returning?'工蚁回运中 · 每趟签收后更新库存':live.demo?'配送演练中 · 在配送面板返回实采后可操作':live.busy||s.order?'实采配送中 · 接收端核量后结算':'实采联运中 · 库存只读，货架锁定后结算'
@@ -244,11 +245,12 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
    if(file.size>262144)throw Error()
    const next=decode(await file.text())
    if(next.pilot?.job)next.pilot.job.hold='restart'
-   if(live.oreCargo||batch||s.pilot?.job||s.flow?.job||s.bLine?.had?.job||!berthed()||!panel.open||live.processing||live.returning||live.flowCargo||live.busy||live.demo||s.order)return
+   if(s.forge&&!s.forge.returned||live.oreCargo||batch||s.pilot?.job||s.flow?.job||s.bLine?.had?.job||!berthed()||!panel.open||live.processing||live.returning||live.flowCargo||live.busy||live.demo||s.order)return
    try{unchanged()}catch(e){render(e.message);return}
    if(!confirm('用所选存档替换现有库存？当前累计采集 '+s.total+' kg，存档为 '+next.total+' kg。'))return
    try{unchanged()}catch(e){render(e.message);return}
-   delete s.r02;delete s.order;delete s.loops;delete s.recovered;delete s.bLine;delete s.pilot;delete s.flow;delete s.ore;Object.assign(s,next);save();render('库存已恢复')
+   if(s.forge&&!s.forge.returned)return
+   delete s.forge;delete s.r02;delete s.order;delete s.loops;delete s.recovered;delete s.bLine;delete s.pilot;delete s.flow;delete s.ore;Object.assign(s,next);save();render('库存已恢复')
   }catch{render('存档格式或物资总量不正确，原库存已保留。')}
  }
  panel.onclose=()=>{release();wake()}

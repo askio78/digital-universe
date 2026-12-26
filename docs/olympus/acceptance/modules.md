@@ -20,7 +20,7 @@
 | RING | 双环、接驳与转动 | loop rotation radial transfer | loop rotation transfer | NAV R02 HAB W05 | water | rotation |
 | G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk | crewWay lookout fieldDesk | NAV HAD M01 M02 | x02 pilot | — |
 | M01 | 分析室和水务接口 | analysisRoom | analysisRoom | G01 W05 W06 | water | — |
-| FORGE | 雅典娜与赫菲斯托斯首件 | forgeSpec | forgeSpec | M02 G01 NAV DC B1 P-01 GRID ORE STOCK BOT TIME | walk pressure pilot | — |
+| FORGE | 雅典娜与赫菲斯托斯首件 | forgeSpec forgeLedger | forgeSpec forgeLedger | M02 G01 NAV DC B1 P-01 GRID ORE STOCK BOT TIME | walk pressure pilot | — |
 | M02 | 维修间与工具水站 | maintenance | maintenance | G01 W05 W06 B1 P-01 | pilot water | — |
 | R02 | 后环总仓与 E02 补给 | depotHall stockWalk ringFreight warehouse | stockWalk ringFreight warehouse inbound | RING W05 CARGO | water | — |
 | W05 | 供水、容器与回收调度 | waterStation orders delivery cyclePanel recycling | delivery waterStation recycling | W06 R02 M01 M02 B1 P-01 | water pilot | — |
