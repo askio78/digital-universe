@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.48.0**　GAIA 为入驻里程碑，按既有规则合并全检。正式版新增 `python3 -B projects/astra/olympus/acceptance/gaiaRelease.py`。离线运行需 Python Playwright 和系统 Chromium。
+
 **V0.47.0 首件**　FORGE 登记在[依赖表](modules.md)。正式回归包含 forgeRelease.py。原批取自得墨忒耳，独立 V6，旧单不得覆盖。[实装](../forge.md)
 
 **V0.46.0 单批**　ORE 纳入接口选测。跨环水务先按存档实际代际复核，另验原代不变。[实装](../demeter.md) · [十岗、V4 和 V5](../../../projects/astra/olympus/acceptance/oreRelease.py)。

@@ -1,5 +1,7 @@
 # 奥林匹斯号 V0.45.0 · 全舰通行与离岗验收
 
+**V0.48.0**　[前环与双井](gaia.md)。默认 124 站，新增 A02 八舱、餐厅、卫浴与退避座前。六岗分别实走，主轴接点 321.45 m。舰内 Shift + J，联动[值班台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia)。
+
 **V0.47.0**　新增[三岗](forge.md)。住舱换舷回舰后，经 G01 往返交班、LC-01、制件与监护位。默认 113 处，另有两处选装。持匣时锁定传送。
 
 **[V0.45.0 六岗实测](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#aboard)**　关闭快捷传送。A01 → P01 出舱 → 舱外换舷 → S01 入舱 → M01 → M02 → B1 接收窗 → E02 → 总仓 → S04 → 总仓 → E02 → M01 → A01。各岗按 U，离岗后完成 M01 750 g 封存、待验 3 kg 和两盘签收。保留 1.80 m 巡检带与候车、交班位置。[可复测脚本](../../projects/astra/olympus/acceptance/flowRelease.py) · [限制](flow.md)

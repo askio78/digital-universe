@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.47.0](docs/olympus/forge.md)　·　档案 1.92**　[02 号板首件](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill) 已验。现场 Shift + G，实采原批独立写 V6，保留 V5 和旧代。B1 不变。M02 与 O2 共用单门，后壁实墙。左舷工业舱只预留。已出 [V0.48.0 第二轮三维稿](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#work)。[国际舰员与人机协作](docs/olympus/crew-048.md)沿用五种工蚁底盘。国际名册已定，等舰长确认后施工。
+**现役 [V0.48.0](docs/olympus/gaia.md)　·　档案 1.93**　[盖亚值班台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome)。舰长另计，12 名国际舰员、五种工蚁底盘。先五人，八人试住七个模拟日达标后才批准 A02。Shift + J 开盖亚。M02 与 O2 各有侧闸，共用桥井中断须待援。保留 B1、P-01 和改装位。V6 原批和盖亚本机交班分账。下期 V0.49.0 先做医疗与轮值评审。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

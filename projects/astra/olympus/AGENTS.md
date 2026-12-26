@@ -1,8 +1,12 @@
 # 奥林匹斯号长期建造原则
 
+## V0.48.0 盖亚
+
+复用 [分闸、住舱与人机协作](../../../docs/olympus/gaia.md)。运行路网启用第三实参，保留旧评审对原船的查询。escape、pressureSpec 管两处出口，gaiaCrew 走统一路网，gaiaHome 分账，gaiaAnts 按本体派工。改动后按依赖表验收，针对入驻运行 acceptance/gaiaRelease.py。严禁将机务演练计作真实检疫签收或把桥断待援冒充已撤。
+
 ## V0.47.0 首件
 
-复用 [M02 和 O2](../../../docs/olympus/forge.md) 的 forgeSpec、forgeLedger、forgeRig 和 forgePlant。保留单门与后壁救援研究位。勿重复领料或占用 B1。改动后复核对应测试和 acceptance/forgeRelease.py。
+复用 [M02 和 O2](../../../docs/olympus/forge.md) 的 forgeSpec、forgeLedger、forgeRig 和 forgePlant。V0.48.0 已接入两道侧闸，保留后壁研究位。勿重复领料或占用 B1。改动后复核对应测试和 acceptance/forgeRelease.py。
 
 ## V0.46.0 得墨忒耳单批
 

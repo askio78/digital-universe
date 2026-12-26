@@ -1,6 +1,6 @@
 # Digital Universe
 
-赫菲斯托斯与雅典娜已完成 [02 号板首件](docs/olympus/forge.md)。首件实采按 V6 保存，保留 V1 至 V5。船员仍在 V0.48.0 开始。
+盖亚已按 [V0.48.0 六阶段](docs/olympus/gaia.md)接入。人员和工蚁按在岗与准入分别判断。交班记录独立于 V6，保留 V1 至 V5。首件实采见 [02 号板](docs/olympus/forge.md)。
 
 得墨忒耳已按 V0.46.0 下接方案完成单批。复用 [接口与实装](docs/olympus/demeter.md)，保留 V5 和旧代。
 

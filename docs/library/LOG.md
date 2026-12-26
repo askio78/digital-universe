@@ -1,5 +1,16 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-26　V0.48.0 · 盖亚与人机协作　/　档案 1.93
+
+[体验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [六阶段与限制](../olympus/gaia.md) · [验收](../olympus/acceptance/history/v0.48.0.json)。保留 1.91、1.92 评审、v0.47.0 和旧存档。住舱 16 间，5 → 8 → 13 人，五种底盘。M02 与 O2 分闸，共段失效待援。七日满编 35 次在岗协作。普通补能失电切除，生活收支独立。医疗与轮值进入下一轮设计。
+
+- [8e45695](https://github.com/askio78/digital-universe/commit/8e456957149b8204de6196c6ff7cd71849cf857e)　V0.48.0 1/6 · M02 与 O2 独立双闸、跨廊短井、手摇回收和断桥待援
+- [f03ae47](https://github.com/askio78/digital-universe/commit/f03ae470552d207b8ac7dc216e2ab2709ca92e5c)　V0.48.0 2/6 · 国际名册、四类服装、交接班与实体路网通勤
+- [9dcfc51](https://github.com/askio78/digital-universe/commit/9dcfc5175606914cba17d167c3f47aa9e9bbe73c)　V0.48.0 3/6 · MYR 本体台账、五类任务、核签与检疫交接
+- [32e4d85](https://github.com/askio78/digital-universe/commit/32e4d85221417525e5f79b3db699129754d37a28)　V0.48.0 4/6 · 人行优先、双条件放行、补能排队与电热消防联锁
+- [ed21ff1](https://github.com/askio78/digital-universe/commit/ed21ff1bc6e514c01a58ccdc9655e212ad8c8e6e)　V0.48.0 5/6 · A01 试住、A02 八舱、餐厨卫浴与独立生活保障
+- [2c8af07](https://github.com/askio78/digital-universe/commit/2c8af0793912e5d23b6e072fc2fbc7e036e19956)　V0.48.0 6/6 · 盖亚值班台、七日人机联验、独立交班与分批准入
+
 ## 2026-12-26 · 档案 1.92 · 盖亚与舰员生活及人机协作
 
 - [第二轮三维评审](../olympus/crew-048.md)采用国际舰员中文姓名，保留原席位。复用五种工蚁底盘、交接与换装机构。新增前环日常、泊位、应急让行和故障扣留演示。

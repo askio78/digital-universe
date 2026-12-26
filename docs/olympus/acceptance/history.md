@@ -10,6 +10,7 @@
 | 2026-12-25 | [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0) | [963f9e0](https://github.com/askio78/digital-universe/commit/963f9e0255b15cfe2815f7affdf0465c6065626a) | 共享库存、全舰入口、电热触发完整验收 | [275 项输入](history/v0.45.0.json)，96 文件、10 场景、六岗及分代专项。[实装](../flow.md) |
 | 2026-12-26 | [V0.46.0](https://github.com/askio78/digital-universe/tree/v0.46.0) | [da5c20b](https://github.com/askio78/digital-universe/commit/da5c20bfbcaa79fe3dee5e3fb01cffdf5ac2c80f) | 公共舰时、库存及供能触发全检 | [285 项输入](history/v0.46.0.json)，100 个测试文件、10 组场景、单批与旧代复验。[实装](../demeter.md) |
 | 2026-12-26 | [V0.47.0](https://github.com/askio78/digital-universe/tree/v0.47.0) | [147cf23](https://github.com/askio78/digital-universe/commit/147cf238146f4a801fd50fc347d380e5fd9eb6f7) | 共享舰时、电热、通行及库存触发全检 | [295 项输入](history/v0.47.0.json)，104 个测试文件、10 组场景、4 个专项。[首件与限制](../forge.md) |
+| 2026-12-26 | [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0) | [2c8af07](https://github.com/askio78/digital-universe/commit/2c8af0793912e5d23b6e072fc2fbc7e036e19956) | 入住里程碑、救援结构及公共系统触发合并全检 | [327 项输入](history/v0.48.0.json)，109 个测试文件、六岗撤离、124 + 2 站、三批试住与避让联锁。[盖亚与限制](../gaia.md) |
 
 ## V0.44.0 完整验收基线
 

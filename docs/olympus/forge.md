@@ -1,5 +1,7 @@
 # WO–047–02　赫菲斯托斯与雅典娜 · V0.47.0
 
+**后续变化**　[盖亚 V0.48.0](gaia.md)保留工坊后壁与首件功能，增设独立侧闸。下文记录原始 V0.47.0。
+
 [首件演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill)　·　[实采工单](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeFit)　·　[现场手册](../../assets/olympus/Olympus-V047-Guide.pdf)　·　[原评审](forge-047.md)　·　[建造计划](roadmap.html#forge)
 
 ![02 号板首件现场](../../assets/olympus/forge-installation.jpg)
