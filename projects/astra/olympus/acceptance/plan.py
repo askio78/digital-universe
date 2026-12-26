@@ -19,7 +19,7 @@ REL = "projects/astra/olympus/"
 ANCHOR = "v0.44.0"
 BASE = "72ca795f1f998aa924118635bbd133e5eb4d59cd"
 REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "links", "limits")
-GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE HAD PORT BERTH HGR".split())
+GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE HAD PORT BERTH HGR".split())
 # Actual build inputs outside olympus/ (including modules imported from reviews).
 EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",
@@ -254,12 +254,14 @@ def commands(result):
         lines.append(f"python3 -B {REL}acceptance/flowRelease.py")
     if result["core"] or "ORE" in result["direct"] or "ORE" in result["related"]:
         lines.append(f"python3 -B {REL}acceptance/oreRelease.py")
+    if result["core"] or "FORGE" in result["direct"] or "FORGE" in result["related"]:
+        lines.append(f"python3 -B {REL}acceptance/forgeRelease.py")
     return lines
 
 
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False, description="只读选测。默认比对上次验收输入，不执行测试，不签发记录。")
-    parser.add_argument("--release", type=str.lower, metavar="v0.46.0", help="正式发布前核对，必含核心安全及恢复")
+    parser.add_argument("--release", type=str.lower, metavar="v0.47.0", help="正式发布前核对，必含核心安全及恢复")
     parser.add_argument("--risk", action="append", choices=RISKS, default=[], help="可叠加主动升级原因")
     parser.add_argument("--include", action="append", default=[], metavar="ID", help="追加受影响模块和场景，可重复")
     src = parser.add_mutually_exclusive_group()

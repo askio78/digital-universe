@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.47.0 首件
+
+复用 [M02 和 O2](../../../docs/olympus/forge.md) 的 forgeSpec、forgeLedger、forgeRig 和 forgePlant。保留单门与后壁救援研究位。勿重复领料或占用 B1。改动后复核对应测试和 acceptance/forgeRelease.py。
+
 ## V0.46.0 得墨忒耳单批
 
 先看[下接双腔与保管](../../../docs/olympus/demeter.md)。oreSpec 为坐标源，orePlant 接舰时，oreLedger 校验 V5。W05 与矿料分时，B1 和 P-01 保留，其他区暂只入库。左舷独立工业舱未施工。改动后复核 oreRig.test.js 和 acceptance/oreRelease.py。水务先查实际写入代际，旧代快照仅用于验证保留。
