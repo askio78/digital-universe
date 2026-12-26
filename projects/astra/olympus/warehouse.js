@@ -17,7 +17,8 @@ export function shelves(rows,sector,lane){
   if(!row.retired){
    const kind=row.lane<0?0:1
    const i=row.bin??counts[kind]
-   stored.push(slot(kind,i));counts[kind]++
+   if(!row.issued)stored.push(slot(kind,i))
+   counts[kind]++
    if(!kind)occupied.add(i)
   }
   const index=counts[2]++
@@ -34,7 +35,7 @@ export const waterFull=rows=>Array.from({length:8},(_,i)=>i+1).every(id=>shelves
 // Keep each receipt at its original address. A tank returned after receipt N
 // can supply a free bin only to batches N+1 and later.
 export function waterBin(rows,sector){
- const used=new Set(rows.filter(r=>r.sector===sector&&(!r.retired||r.retired>rows.length)).map(r=>r.bin))
+ const used=new Set(rows.filter(r=>r.lane===-1&&r.sector===sector&&(!r.retired||r.retired>rows.length)).map(r=>r.bin))
  let i=0
  while(used.has(i))i++
  if(i>=6)throw Error('净水货架已满')
@@ -44,8 +45,8 @@ export const available=row=>(row.product/10)-(row.sent?.reduce((n,v)=>n+v,0)||0)
 export function balance(rows){
  const total=[0,0,0]
  for(const row of rows){
-  total[row.lane<0?0:1]+=Math.round(available(row)*10)
-  if(!row.residueAt)total[2]+=160-row.product
+  if(!row.issued)total[row.lane<0?0:1]+=Math.round(available(row)*10)
+  if(!row.residueAt)total[2]+=row.tail??(160-row.product)
  }
  return total.map(n=>n/10)
 }

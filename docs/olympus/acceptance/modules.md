@@ -26,6 +26,7 @@
 | W06 | 回运设备、浓液与残料 | returnPanel returnPlan returnRoutes recovery | recovery returnRoutes | W05 B1 P-01 STOCK | water | — |
 | STOCK | 公共库存、迁移与持久化 | inventoryJournal stores water | stores water | W05 B1 P-01 HAD | water pilot intake | inventoryJournal stores water |
 | B1 | 密封箱轨与 LC-01 原座 | crossLine crossPanel crossRig | crossLine | P-01 HAD W06 STOCK | water pilot intake | — |
+| ORE | 得墨忒耳单批与下接双腔 | oreLedger | oreLedger | CARGO R02 W05 W06 FLOW FLIGHT HGR B1 GRID DC NAV STOCK | water flight | — |
 | FLOW | 洁污分流与旋转接口 | flowSpec flowJobs flowLedger flowPlant flowKit flowAssembly flowRig flowDesk | flowLedger flowJobs flowPlant flowRig | P-01 W05 W06 R02 RING M01 B1 GRID DC STOCK NAV | pilot water | — |
 | P-01 | 波塞冬试验管与预留接口 | pilotDesk pilotFlow pilotLedger pilotRig pilotSpec pilotView pipePlan poseidon | pilotFlow pilotLedger pilotRig pilotSequence poseidon | B1 HAD W05 STOCK | pilot | — |
 | HAD | 哈迪斯 X02 与侧取 | hades hadesCargo hadesDesk hadesInterior hadesLedger hadesModel hadesPlan hadesRig hadesSpec hadesTransit hadesView | hades hadesLedger hadesRig hadesTransit | B1 P-01 DC | intake x02 | — |

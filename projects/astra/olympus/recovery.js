@@ -24,7 +24,7 @@ export function recoveryBook(rows,s){
   received[r.retired]++
  }
  for(let n=1;n<=rows.length;n++){
-  if(spare){spare--;reused++}
+  if(spare&&rows[n-1].lane!==1){spare--;reused++}
   spare+=received[n]
  }
  if(s.flow){const b=canBook(rows,s.flow);spare=b.ready.length;reused=b.used.size}
@@ -101,11 +101,11 @@ export function canBook(rows,f){
   retired.get(r.retired).push(r.id)
  })
  for(let n=1;n<=f.since;n++){
-  if(legacy.length)used.set(legacy.shift(),rows[n-1].id)
+  if(legacy.length&&rows[n-1].lane!==1)used.set(legacy.shift(),rows[n-1].id)
   legacy.push(...(retired.get(n)||[]))
  }
  for(let n=f.since;n<=rows.length;n++){
-  if(n>f.since&&ready.length)used.set(ready.shift(),rows[n-1].id)
+  if(n>f.since&&ready.length&&rows[n-1].lane!==1)used.set(ready.shift(),rows[n-1].id)
   for(const m of f.moves)if(m.kind==='can'&&m.at===n)ready.push(m.id)
  }
  return {ready,used}

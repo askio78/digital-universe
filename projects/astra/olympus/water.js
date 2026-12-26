@@ -1,3 +1,4 @@
+import {restoreOre} from './oreLedger.js'
 import {restoreFlow} from './flowJobs.js'
 import {restorePilot} from './pilotLedger.js'
 import {restoreLine} from './crossLine.js'
@@ -11,6 +12,7 @@ import {cycleTime,sealTime} from './transferBay.js'
 export const initial=()=>({cargo:0,ice:0,water:0,grey:0,loss:0,total:0})
 // A 20 kg shipping unit is a reusable 4 kg case plus 16 kg from TK-01.
 export function deposit(s,row){
+ if(s.ore?.box&&!s.ore.stock)throw Error('请先交接矿石来料')
  if(s.ice<16||row.lane!==-1||row.product!==150||typeof row.id!=='string'||row.id.length>64)throw Error('批次无效')
  const rows=s.r02||[],next=receive(rows,{...row,bin:waterBin(rows,row.sector)})
  if(next===rows)throw Error('重复入库')
@@ -18,7 +20,7 @@ export function deposit(s,row){
 }
 export function decode(raw){
  const f=JSON.parse(raw)
- if(f?.schema!==(f?.flow!==undefined?'olympus/water/4':f?.pilot!==undefined?'olympus/water/3':f?.bLine?.had!==undefined?'olympus/water/2':'olympus/water/1'))throw Error('不支持的库存格式')
+ if(f?.schema!==(f?.ore!==undefined?'olympus/water/5':f?.flow!==undefined?'olympus/water/4':f?.pilot!==undefined?'olympus/water/3':f?.bLine?.had!==undefined?'olympus/water/2':'olympus/water/1'))throw Error('不支持的库存格式')
  const s=initial()
  for(const k of Object.keys(s)){
   const n=f[k]
@@ -27,8 +29,14 @@ export function decode(raw){
  }
  if(f.r02!==undefined){
   if(!Array.isArray(f.r02)||f.r02.length>96)throw Error()
-  s.ice+=16*f.r02.length
-  for(const {id,sector,lane,product,sent,retired} of f.r02){
+  s.ice+=16*f.r02.filter(r=>r.lane===-1).length
+  for(const raw of f.r02){
+   const {id,sector,lane,product,sent,retired}=raw
+   if(lane===1){
+    if(!f.ore||s.r02?.some(r=>r.id===id))throw Error('矿石单据缺失')
+    s.r02=receive(s.r02||[],raw)
+    continue
+   }
    const row={id,sector,lane,product}
    if(sent!==undefined){
     if(!Array.isArray(sent)||sent.length!==3||sent.some(n=>!Number.isInteger(n)||n<0)||sent.reduce((a,b)=>a+b,0)>15)throw Error('出库记录无效')
@@ -52,13 +60,18 @@ export function decode(raw){
  if(f.bLine!==undefined)s.bLine=restoreLine(s,f.bLine)
  if(f.pilot!==undefined)s.pilot=restorePilot(s,f.pilot)
  if(f.flow!==undefined)s.flow=restoreFlow(s,f.flow)
- if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*(s.r02?.length||0))%10||s.water+s.grey>100||s.grey%10||
-    s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*(s.r02?.length||0))throw Error()
+ if(f.ore!==undefined){
+  s.ore=f.ore
+  restoreOre(s,f.ore,()=>{throw Error('不支持在途矿石工单')})
+ }
+ const waterCount=s.r02?.filter(r=>r.lane===-1).length||0
+ if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*waterCount)%10||s.water+s.grey>100||s.grey%10||
+    s.total%20||s.total!==s.cargo+s.ice+s.water+s.grey+s.loss+16*waterCount)throw Error()
  return s
 }
 // Preserve a canonical order even if an order and a local cycle finish concurrently.
-export const encode=({loops,order,recovered,r02,pilot,bLine,flow,...s})=>JSON.stringify({...s,
- bLine:bLine&&{loads:bLine.loads,trip:bLine.trip,had:bLine.had},pilot,r02:r02?.map(({bin,residueAt,...r})=>r),loops,recovered,order,flow,schema:flow?'olympus/water/4':pilot?'olympus/water/3':bLine?.had?'olympus/water/2':'olympus/water/1'})
+export const encode=({loops,order,recovered,r02,pilot,bLine,flow,ore,...s})=>JSON.stringify({...s,
+ bLine:bLine&&{loads:bLine.loads,trip:bLine.trip,had:bLine.had},pilot,r02:r02?.map(({bin,residueAt,issued,...r})=>r.lane===1?{...r,bin}:r),loops,recovered,order,flow,ore,schema:ore?'olympus/water/5':flow?'olympus/water/4':pilot?'olympus/water/3':bLine?.had?'olympus/water/2':'olympus/water/1'})
 export function operations(s,slots,berthed){
  const tank=slots.includes('TK-01'),rack=slots.includes('FR-02')
  return {
