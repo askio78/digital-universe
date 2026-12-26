@@ -1,14 +1,18 @@
 # 数字宇宙 · 资产总目录
 
-**奥林匹斯号 · 档案 1.87**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.88**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+
+**现役 V0.46.0 · 得墨忒耳矿石与残料**　[单批演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreFit) · [实体登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#aboard) · [实装与边界](../olympus/demeter.md) · [六页手册](../../assets/olympus/Olympus-V046-Guide.pdf) · [16 页签计划](../olympus/Olympus-V046-Plan.xlsx) · [固定网页](../../assets/olympus/versions/v0.46.0/index.html)
+
+[![回送座下接双腔](../../assets/olympus/demeter-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill)
 
 [增量验收](../olympus/acceptance/README.md) · [模块依赖表](../olympus/acceptance/modules.md) · [历史验收记录](../olympus/acceptance/history.md)　｜　V0.44.0 完整基线，V0.45.0 起执行。
 
 **全舰扩建与接口规划**　[三维图](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#atlas) · [总图](../olympus/expansion-046.jpg) · [九页图册](../olympus/expansion-046.pdf) · [选址规则及复算](../olympus/expansion-046.md) · [第 15 页签 · 接口台账](../olympus/Olympus-Plan-1.87.xlsx)
 
-**待确认 · V0.46.0 得墨忒耳**　沿用[一箱矿石的流程](../olympus/demeter-046.md)，[双腔下接修订](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#retrofit)取代 1.86 原位。工业舱只预留。尚未施工。
+**原始依据**　[单批评审](../olympus/demeter-046.md) · [改用下接位置](../olympus/expansion-046.md)。左舷独立工业舱仅预留。
 
-**现役 V0.45.0 · 洁污分流与旋转接口**　[隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill) · [全舰总装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/) · [六岗与分账](../olympus/flow.md) · [操作手册](../../assets/olympus/Olympus-V045-Guide.pdf) · [13 页签计划](../olympus/Olympus-V045-Plan.xlsx) · [评审存档](../olympus/flow-045.md)
+**V0.45.0 · 洁污分流与旋转接口**　[隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill) · [全舰总装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/) · [六岗与分账](../olympus/flow.md) · [操作手册](../../assets/olympus/Olympus-V045-Guide.pdf) · [13 页签计划](../olympus/Olympus-V045-Plan.xlsx) · [评审存档](../olympus/flow-045.md)
 
 [![R02 分流台](../../assets/olympus/flow-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill)
 

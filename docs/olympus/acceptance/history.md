@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | 2026-12-25 | [V0.44.0](https://github.com/askio78/digital-universe/tree/v0.44.0) | [72ca795](https://github.com/askio78/digital-universe/commit/72ca795f1f998aa924118635bbd133e5eb4d59cd) | 全舰，周期起点 0 | 原发布通过 · [输入与摘要](history/v0.44.0.json) · [原日志](https://github.com/askio78/digital-universe/blob/v0.44.0/docs/library/LOG.md) · [实装边界](../poseidon.md) |
 | 2026-12-25 | [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0) | [963f9e0](https://github.com/askio78/digital-universe/commit/963f9e0255b15cfe2815f7affdf0465c6065626a) | 共享库存、全舰入口、电热触发完整验收 | [275 项输入](history/v0.45.0.json)，96 文件、10 场景、六岗及分代专项。[实装](../flow.md) |
+| 2026-12-26 | [V0.46.0](https://github.com/askio78/digital-universe/tree/v0.46.0) | [da5c20b](https://github.com/askio78/digital-universe/commit/da5c20bfbcaa79fe3dee5e3fb01cffdf5ac2c80f) | 公共舰时、库存及供能触发全检 | [285 项输入](history/v0.46.0.json)，100 个测试文件、10 组场景、单批与旧代复验。[实装](../demeter.md) |
 
 ## V0.44.0 完整验收基线
 

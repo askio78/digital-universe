@@ -2,6 +2,14 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-26 · 档案 1.88 · V0.46.0 得墨忒耳
+
+[实装边界](../olympus/demeter.md) · [单批演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) · [计划](../olympus/Olympus-V046-Plan.xlsx) · [验收快照](../olympus/acceptance/history/v0.46.0.json)
+
+- 舰长批准 1.87 下接双腔。基于 b4aea87 分六段提交，6c76c7f → 993d164 → 8675f5b → 553b14a → 2e87547 → da5c20b。从 EX-01 实采到 S04 两趟出库，净载 16.0 kg。E02 样件独立封存，B1 原路。左舷独立舱仅规划。
+- 共享库存、电热、入口和舰时触发全检。100 个 Node 文件、12 项选测规则、10 个浏览器场景、5 组几何与撤离验算。修正物流相机图层和水务验收脚本读取旧代的问题。复跑十岗、两次实采航次、B1 与 P-01 并行和读档。
+- 2026-12-26 03:02 至 03:31 UTC，4 核配额，16 GiB，当前 0.42 GiB，峰值 4.72 GiB，余盘 18.24 GiB，交换 0.00 GiB，未发生 OOM。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件渲染。六段源码归档解压、七项校验和空目录末段重建通过。旧版保留，完整包与私有端结果见 08 同版报告。下一步 M02 首件评审。
+
 ## 2026-12-25 · 档案 1.87 · 全舰扩建与接口规划
 
 [全舰三维图](https://askio78.github.io/digital-universe/docs/olympus/expansion-046.html#atlas) · [规划与决策](../olympus/expansion-046.md) · [四视图](../olympus/expansion-046.jpg) · [九页图册](../olympus/expansion-046.pdf) · [台账](../olympus/Olympus-Plan-1.87.xlsx) · [复算](../../projects/astra/reviews/expansion-046/README.md)
