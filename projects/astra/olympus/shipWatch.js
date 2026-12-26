@@ -70,6 +70,7 @@ export function shipWatch(devices){
   devices.ore?.advance(dt)
   devices.forge?.advance(dt)
   devices.crew?.advance(dt,seconds)
+  devices.ants?.advance(dt)
   if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
   if(xport?.moving())xport.tick(dt)

@@ -1,3 +1,4 @@
+import {ants} from './gaiaAnts.js'
 import {crewWatch} from './gaiaCrew.js'
 import {watchModels} from './gaiaPeople.js'
 import {rescueWay} from './escape.js'
@@ -1687,7 +1688,9 @@ const crew=crewWatch(()=>guide.current(),pressure,{
  power:()=>grid.powered('crew'),occupied:k=>k==='ring'?rail.moving:k==='lift'?person.y!==person.target:k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip})
 crew.add(5,true)
 const showCrew=watchModels(scene,crew,()=>portOps.s.fit)
-const watch=shipWatch({crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const antsOnBoard=ants(crew,{power:()=>grid.powered('shop')&&grid.main(),alarm:()=>!!pressure.s.id,
+ busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
+const watch=shipWatch({ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
