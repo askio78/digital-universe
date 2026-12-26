@@ -29,6 +29,7 @@ window.checkShip={
  damage:()=>pressure.snapshot(),
  hades:()=>intake.snapshot(),
  pipe:()=>pipe.snapshot(),
+ ore:()=>ore.snapshot(),
  wells:()=>xport.cars,
  transit:()=>({at:position(),masked:pressure.s.masked,locks:pressure.state()?.gates,
   intake:xport.riding()?.id,backup:!!backup.s.trip?.ride,car:climb.cars.find(c=>c.trip?.ride)?.name}),

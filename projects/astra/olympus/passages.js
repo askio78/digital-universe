@@ -5,6 +5,7 @@ import {X,Z,TOP} from './lift.js'
 import {PORT} from './eva.js'
 import {rooms} from './habitat.js'
 import {HUB,TRAVEL} from './transfer.js'
+import {terminals} from './oreSpec.js'
 import {bayX} from './stockWalk.js'
 import {bays} from './engineering.js'
 import {links} from './crewWay.js'
@@ -29,6 +30,7 @@ export function passages(fit=fittings(),home=mainBay){
  const byId=id=>nodes.get(id)
  function place(group,id,name,tip='',type='现场'){
   const node=byId(id)
+  if(terminals.includes(id))tip+=' · Shift+U 得墨忒耳'
   Object.assign(node,{group,name,tip,type})
   places.push(node)
   return id

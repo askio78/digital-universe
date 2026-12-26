@@ -55,6 +55,14 @@ export function orePlant({live,grid,pressure,orders,monitor,rings,drive,rail,wak
   if(flag&&reset)sandbox=fresh()
   demo=flag;fault='';attach();wake();return true
  }
+ function prime(){
+  if(!demo||busy()||!use(true,true))return false
+  const o=sandbox.ore={box:sample('ORE-DRILL-01','HR-01'),slot:reserve(sandbox.r02)}
+  begin(sandbox,'accept')
+  // An isolated starting fixture, produced by the same locks and receipt logic.
+  for(let i=0;i<4000&&o.job;i++)step(sandbox,.1,-.016*i,assay(o.box))
+  attach();log('双位起点 · 已重置隔离演练');return !!o.stock
+ }
  function command(fn){
   try{guard();fn();return true}catch(e){log(e.message);return false}
  }
@@ -144,5 +152,5 @@ export function orePlant({live,grid,pressure,orders,monitor,rings,drive,rail,wak
  }
  function load(){return test!==null?.03:demand(attach().ore)}
  attach()
- return {start,use,hold,verify,resume,inject,advance,load,snapshot,busy}
+ return {start,use,prime,hold,verify,resume,inject,advance,load,snapshot,busy}
 }

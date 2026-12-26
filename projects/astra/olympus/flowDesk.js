@@ -76,7 +76,7 @@ export function flowDesk({plant,orders,renderer,position,inside,guide,wake,relea
  const desk=document.createElement('section')
  desk.id='flDesk';desk.hidden=true;document.body.append(desk)
  desk.innerHTML=`<div id="flStage"></div>
- <div id="flHead"><div class="small">OLYMPUS–01   /   POSEIDON　　 V0.45.0</div>
+ <div id="flHead"><div class="small">OLYMPUS–01   /   POSEIDON　　 V0.46.0</div>
  <h2 id="flTitle"></h2><div id="flLead"></div><div id="flState"></div></div>
  <div id="flBar">${btn('flReset','取景复位')}${btn('flFold','收起控制台')}${btn('flExit','返回母舰')}</div>
  <aside id="flPanel"><div id="flSource"></div>
@@ -215,7 +215,7 @@ export function flowDesk({plant,orders,renderer,position,inside,guide,wake,relea
   const state=orders.state,r=canBook(q.rows,f)
   $('flMeters').textContent=wet?`M01 可领 ${b.free} kg　·　封存 ${b.stored/1000} kg\n冲洗余量 ${b.rinse/1000} kg　·　余容 ${b.receiver/1000} kg\n留样 ${b.sample} g　·　收残 ${b.tail} g`:
    back?`洗净待送 ${q.cans.length} 罐　·　残料 ${q.bales.length} 匣\n已签收 ${f.moves.length} 盘　·　复用 ${r.used.size} 罐\n待灌装 ${r.ready.length} 罐　·　隔离 ${f.moves.filter(x=>x.kind==='residue').length} kg`:
-   `W05 余水 ${q.rows.reduce((a,x)=>a+15-(x.sent||[]).reduce((a,b)=>a+b,0),0)} kg　·　M01 ${state.books[1].clean} kg\nE02 回液 ${state.books[0].grey} kg　·　待验 ${f.grey.length*3} / 24 kg\n${orders.crossing()?state.pose.phase:'净水与废水分腔　·　密封半径 7.15 m'}`
+   `W05 余水 ${q.rows.filter(x=>x.lane===-1).reduce((a,x)=>a+15-(x.sent||[]).reduce((a,b)=>a+b,0),0)} kg　·　M01 ${state.books[1].clean} kg\nE02 回液 ${state.books[0].grey} kg　·　待验 ${f.grey.length*3} / 24 kg\n${orders.crossing()?state.pose.phase:'净水与废水分腔　·　密封半径 7.15 m'}`
   $('flProgress').value=q.progress||state.pose?.progress||0
   $('flStatus').textContent=(names[k]||'分流台')+' · '+phase+(m.pressure?'　'+Math.round(m.pressure)+' kPa':m.distance?'　'+m.distance.toFixed(1)+' m':m.pending!=null?'　'+m.pending+' g':'')
   $('flHistory').textContent=notice||q.events[0]||''

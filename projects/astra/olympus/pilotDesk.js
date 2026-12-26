@@ -119,7 +119,7 @@ export function pilotDesk({camera,orbit,pipe,orders,grid,live,position,inside,wa
  }
  $('plReport').onclick=()=>{
   const q=pipe.snapshot()
-  const payload={version:'0.45.0',mode:q.demo?'training':'live',station:'P-01',units:'g / s / kPa, kg for issued and B1',
+  const payload={version:'0.46.0',mode:q.demo?'training':'live',station:'P-01',units:'g / s / kPa, kg for issued and B1',
    lengthM:Number(fixed.length.toFixed(2)),limits:spec,receipts:q.p,grams:q.b,b1:q.m,readings:q.g,alarm:q.alarm,
    feeder:grid.s.feeds.pilot,events:q.events.filter(e=>e.demo===q.demo)}
   const a=document.createElement('a')

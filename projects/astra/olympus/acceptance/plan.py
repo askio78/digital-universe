@@ -252,6 +252,8 @@ def commands(result):
         lines.append(f"python3 -B {REL}acceptance/pilotRelease.py")
     if result["core"] or "FLOW" in result["direct"] or "FLOW" in result["related"]:
         lines.append(f"python3 -B {REL}acceptance/flowRelease.py")
+    if result["core"] or "ORE" in result["direct"] or "ORE" in result["related"]:
+        lines.append(f"python3 -B {REL}acceptance/oreRelease.py")
     return lines
 
 
