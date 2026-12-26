@@ -1,10 +1,14 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 · 档案 1.89**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.90**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
-**V0.47.0 · 赫菲斯托斯与雅典娜　/　待确认，未施工**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/forge-047.html#overview) · [换件](https://askio78.github.io/digital-universe/docs/olympus/forge-047.html#swap) · [四视图](forge-047.jpg) · [九页图册](forge-047.pdf) · [方案与边界](forge-047.md) · [计划 1.89](Olympus-Plan-1.89.xlsx)
+**现役 V0.47.0 · 赫菲斯托斯与雅典娜**　[首件演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeFit) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#aboard) · [实装与复验](forge.md) · [操作手册](../../assets/olympus/Olympus-V047-Guide.pdf) · [计划 1.90](Olympus-V047-Plan.xlsx)
 
-**现役 V0.46.0 · 得墨忒耳矿石与残料**　[单批演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreFit) · [实体登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#aboard) · [实装与边界](demeter.md) · [六页手册](../../assets/olympus/Olympus-V046-Guide.pdf) · [16 页签计划](Olympus-V046-Plan.xlsx) · [固定网页](../../assets/olympus/versions/v0.46.0/index.html)
+[![02 号板换件](../../assets/olympus/forge-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill)
+
+**原始评审 · 档案 1.89**　[三维评审](https://askio78.github.io/digital-universe/docs/olympus/forge-047.html#overview) · [换件](https://askio78.github.io/digital-universe/docs/olympus/forge-047.html#swap) · [四视图](forge-047.jpg) · [九页图册](forge-047.pdf) · [方案与边界](forge-047.md) · [计划 1.89](Olympus-Plan-1.89.xlsx)
+
+**V0.46.0 · 得墨忒耳矿石与残料**　[单批演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreFit) · [实体登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#aboard) · [实装与边界](demeter.md) · [六页手册](../../assets/olympus/Olympus-V046-Guide.pdf) · [16 页签计划](Olympus-V046-Plan.xlsx) · [固定网页](../../assets/olympus/versions/v0.46.0/index.html)
 
 [![回送座下接双腔](../../assets/olympus/demeter-installation.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill)
 

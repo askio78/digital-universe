@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.47.0 首件**　FORGE 登记在[依赖表](modules.md)。正式回归包含 forgeRelease.py。原批取自得墨忒耳，独立 V6，旧单不得覆盖。[实装](../forge.md)
+
 **V0.46.0 单批**　ORE 纳入接口选测。跨环水务先按存档实际代际复核，另验原代不变。[实装](../demeter.md) · [十岗、V4 和 V5](../../../projects/astra/olympus/acceptance/oreRelease.py)。
 
 [工程档案](../README.md) · [设计规范](../design-standard.md) · [模块依赖表](modules.md) · [历史验收记录](history.md) · [发布与恢复](../../library/RECOVERY.md)

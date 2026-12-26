@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 1.90 · V0.47.0 完整恢复
+
+取标签 v0.47.0 或校验 08 对应报告里的完整工程包。用 `xz -dk` 解外层，`unzip -t` 检查 ZIP 后解到空目录。在 projects/astra 执行 `npm ci --ignore-scripts`、`node build-olympus.mjs`。比对 assets/olympus/index.html 与 versions/v0.47.0/index.html，再按[实装记录](../olympus/forge.md)复测。六段源码校验表位于阶段包内。
+
+固定页同源共享库存。操作前 J 导出，另存 K1 和弧高。实采从 V5 或旧代新写 V6，旧版只读自身支持的代际。读档停机，复验 8 舰秒，到岗复通。持匣需先核对原封签。回退 v0.46.0 时用隔离来源，不混写。
+
 ## 档案 1.89 · 首件评审增量
 
 GitHub 取本次评审提交。也可校验 08 内 1.88 的 V046–beedb71 完整工程包，解到空目录副本，再覆盖同一提交号的 1.89 评审增量 ZIP。先核报告摘要、ZIP 注释和 CRC，保留原包。按[重建说明](../../projects/astra/reviews/forge-047/README.md)复算和打包。只看图可直接从 03 下载独立 HTML。00 为交接与台账。无运行版和存档升级。

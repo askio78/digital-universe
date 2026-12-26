@@ -1,5 +1,14 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-26 · 档案 1.90 · V0.47.0 赫菲斯托斯与雅典娜
+
+[首件实装](../olympus/forge.md) · [演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill) · [计划](../olympus/Olympus-V047-Plan.xlsx) · [验收快照](../olympus/acceptance/history/v0.47.0.json)
+
+- 舰长批准后，基于 6815d9a 分六段提交，a78cb07 → 9fa22ee → 4230c46 → 83dd3c4 → 3300656 → 147cf23。M02 移开工具板，双闸穿壁、支座加强，保留 B1 与后部实墙。单门堵塞救援另议。
+- 02 号板同载最低 21.5 → 23.8 V，翘起 1.80 → 0.16 mm。原批余 10.60 kg，旧件隔离。V6 独立存储。保留人员和改装空间。下一步 V0.48.0 先评审。
+- 104 个 Node 测试文件、12 项选测规则、5 组几何与撤离、2 次评审复算、10 个全舰浏览器场景和 pilot、flow、ore、forge 四个专项。产品 1350 与 390 两种宽度，计划和命名 1440、390、320 三种宽度。关闭传送，出舱换舷回舰、三岗签认和离岗制件。原批 V5 保留，V6 签收重读。21 区、340848 条撤离组合。P-01 4 kg 与 B1 2 kg 并行。
+- 2026-12-26 04:53 至 05:20 UTC，4 核配额，16 GiB，当前 0.86 GiB，峰值 6.16 GiB，余盘 16.80 GiB，交换 0.00 GiB，未发生 OOM。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件渲染。六阶段源码解包及七项摘要通过，末段离线重建逐字节比对通过。完整工程恢复见 08 同版报告。
+
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
 ## 2026-12-26 · V0.47.0 赫菲斯托斯与雅典娜 · 施工记录
