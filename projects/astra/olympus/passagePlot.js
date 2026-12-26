@@ -28,7 +28,8 @@ export function worldPoint(p,fit){
  const {plane,x,z}=p,hub=hubOf(p)
  if(hub)return z<97&&x===hub?[hub,0,z]:ringPoint(hub,x-hub,z-100)
  let y=0
- if(plane==='hades')y=apron
+ if(plane==='skyway')y=4.6
+ else if(plane==='hades')y=apron
  else if(plane==='bridge')y=TOP
  else if(plane==='roof')y=roof
  else if(plane==='freight')y=-drop

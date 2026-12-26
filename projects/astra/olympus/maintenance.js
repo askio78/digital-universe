@@ -50,17 +50,22 @@ export function maintenance(root,b,sign,glass,forge=false){
  // Keep the central aisle clear between the two landing thresholds.
  for(const k of [-1,1]){
   b(slate,347,k*1.8,-24,20,.2,7)
-  b(steel,347+k*9.9,0,-24,.2,3.6,7)
+  if(forge&&k<0)for(const [a,r] of [[-27.5,-25.1],[-22.80,-20.5]])b(steel,337.1,0,(a+r)/2,.2,3.6,r-a)
+  else b(steel,347+k*9.9,0,-24,.2,3.6,7)
   b(ink,347,k*1.8,-30.5,12,.2,6)
   b(ink,347,k*1.42,-33.37,12,.56,.26)
   b(ice,347,k*1.16,-33.18,11.9,.04,.07)
+  if(forge&&k<0){
+   for(const d of [-1,1])b(steel,341.11,0,-30.5+d*2.075,.22,3.55,1.85)
+  }else{
   b(steel,347+k*5.89,k*1.42,-30.5,.22,.56,6)
   b(glass,347+k*5.89,0,-30.5,.065,2.3,5.8)
+  }
   b(steel,347+k*5.89,0,-33.32,.26,3.55,.32)
   b(steel,347+k*5.89,0,-27.84,.26,3.55,.32)
   b(amber,347+k*5.89,.68,-33.12,.27,.39,.075)
-  b(ice,347+k*5.75,-1.15,-30.5,.05,.04,5.78)
-  b(steel,347+k*5.65,-.87,-30.5,.08,.09,5.64)
+  if(!forge||k>0)b(ice,347+k*5.75,-1.15,-30.5,.05,.04,5.78)
+  if(!forge||k>0)b(steel,347+k*5.65,-.87,-30.5,.08,.09,5.64)
   if(forge&&k===1)wall(b,slate,352.72,0,-27.5,8.56,3.6,.2)
   else b(slate,347+k*5.72,0,-27.5,8.56,3.6,.2)
   b(amber,347+k*.97,-1.668,-28.2,.053,.018,7.9)
@@ -91,7 +96,8 @@ export function maintenance(root,b,sign,glass,forge=false){
  b(ink,347,-1.65,-32.38,10.6,.04,.46)
  for(let i=-15;i<=15;i++)b(i%5?steel:ice,347+i*.33,-1.62,-32.39,.035,.02,i%5?.11:.32)
  sign('O2   /   装甲巡检',347,1.41,-33.19,3.09)
- sign('M02    /    工程维修',337.14,.14,-24,3.7,Math.PI/2)
+ sign(forge?'C1  /  紧急撤离':'M02    /    工程维修',337.24,forge?1.29:.14,-24,forge?1.8:3.7,Math.PI/2)
+ if(forge)sign('C2   /   紧急撤离',341.27,1.29,-30.5,1.8,Math.PI/2)
  sign(forge?'应急预留    /    非出口':'G01    /    后段 387 m',355.3,.17,-20.68,2.59,Math.PI)
  b(ink,355.3,-.28,-20.6,2.83,2.81,.12)
  // Test bay at the aft end, clear of the circulation lane.

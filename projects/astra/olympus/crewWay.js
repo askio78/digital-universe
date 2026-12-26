@@ -8,7 +8,7 @@ import {analysisRoom,clearLab} from './analysisRoom.js'
 export const entry=313,span=[238,394],gates=[-4.6,-14.2],links=[313,245,387],seams=[290,342]
 export const nearest=x=>links.reduce((a,b)=>Math.abs(x-a)<=Math.abs(x-b)?a:b)
 export const inWay=p=>p.y===0&&p.z< -1.2&&p.x>=span[0]&&p.x<=span[1]&&(p.z<=-16.5||Math.abs(p.x-nearest(p.x))<1.8)
-export function walkway(xport){
+export function walkway(xport,escape){
  const open=Array(6).fill(0),doors=[0,0,0],bulk=[0,0]
  function tick(p,dt){
   const here=inWay(p)
@@ -21,6 +21,8 @@ export function walkway(xport){
   seams.forEach((x,i)=>slide(bulk,i,here&&Math.abs(p.x-x)<4&&p.z<=-16.5&&p.z>=-20.5))
  }
  function valid(x,z){
+  if(escape?.clear(x,z))return true
+  if(escape?.upper())return false
   if(z>=-1.2)return z<=1.2
   if(z< -19.98)return xport?.upperClear(x,z)|| (x>=337?clearShop(x,z,doors):clearLab(x,z,doors[2]))
   if(z<=-16.98){
@@ -32,6 +34,7 @@ export function walkway(xport){
   return gates.every((a,i)=>Math.abs(z-a)>.5||Math.abs(x-link)+.32<=open[j*2+i]*1.08)
  }
  function move(p,dx,dz){
+  if(escape?.state.trip)return
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.04))
   for(let k=0;k<n;k++){
    if(valid(p.x+dx/n,p.z))p.x+=dx/n

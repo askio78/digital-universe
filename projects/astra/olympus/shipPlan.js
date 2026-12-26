@@ -17,6 +17,7 @@ import {pipePlan} from './pipePlan.js'
 import {returnPlan} from './returnPlan.js'
 import {ringPoint,reservations,segments,trunkBox,isBuilt} from './returnRoutes.js'
 import {proposals} from './keelPlan.js'
+import {boxes as rescueBoxes} from './escape.js'
 import {rooms} from './habitat.js'
 import {bayX} from './stockWalk.js'
 
@@ -241,7 +242,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit)){
+  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit).concat(Object.entries(rescueBoxes).map(([name,box])=>({id:'救援 C / '+name,k:2,box})))){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}

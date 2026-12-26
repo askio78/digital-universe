@@ -13,7 +13,7 @@ export function pressureRig(dc,emergencyRail){
   const parent=group('DC / '+zone.id+' / '+(primary?'主梯截断闸':'双闸 '+(j+1)),root)
   const fixed=group('气密框架',parent),{box,flush}=batch(fixed)
   const L=g.length,w=g.width,h=w/2
-  const reuse=!primary&&['M01','M02'].includes(zone.id)
+  const reuse=j===0&&!primary&&['M01','M02'].includes(zone.id)
   function door(q,side){
    const glow=lamp(ice)
    const gate=group('闸 '+side,parent)

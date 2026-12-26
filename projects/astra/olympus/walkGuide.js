@@ -33,7 +33,7 @@ export function walkGuide(s){
  const visited=new Set()
  function current(){
   if(map?.home!==boat.desk.s.home||map?.fit!==portOps.s.fit){
-   s.graph=map=passages(portOps.s.fit,boat.desk.s.home)
+   s.graph=map=passages(portOps.s.fit,boat.desk.s.home,!!s.escape)
    revision=-1
   }
   if(revision!==(pressure?.s.revision??0)){
@@ -85,6 +85,8 @@ export function walkGuide(s){
    if(id.endsWith('-out')&&lock.s.side===(id==='P01-out'?1:-1))return arrive()
    return {eva:true,hint:lock.s.auto?lock.s.leg||'正在返航':'按 T 选择气闸，R 沿安全航线返舱'}
   }
+  if(p.plane==='axis'&&p.x>=337&&p.x<357&&p.z< -21.4&&s.escape?.sealed()&&!s.escape.state.span&&
+    !path.costs.has(graph.nodes.get(p.z< -27.5?'O2':'M02')))return {block:true,hint:'原门及跨桥不可用 · 启用独立供氧，原位待援'}
   const next=nextLeg(graph,path,p)
   if(!next)return {block:true,hint:'请返回当前走廊的标线'}
   const {leg,left,anchor}=next
@@ -116,6 +118,7 @@ export function walkGuide(s){
   return req
  }
  function ride({kind,to}){
+  if(kind==='cross')s.escape?.ride()
   if(kind==='hades')s.xport?.ride()
   if(kind==='rescue')backup.ride()
   if(kind==='lift')lift.ride()

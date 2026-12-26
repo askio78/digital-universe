@@ -11,9 +11,11 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ escape:(...a)=>a.length?escape.configure(...a):escape.state,
+ isolate:id=>damage.start(id,'fire',true),evac:()=>damage.retreat(),
  read:()=>({
   xyz:[person.x+rail.shift,person.y,person.z],ready:inside,
-  riding:!!(xport.riding()||backup.moving()||rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
+  riding:!!(escape.state.trip||xport.riding()||backup.moving()||rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
   eva:lock.outside(),auto:air.auto,pressure:air.pressure,stop:portOps.s.stop,
   active:guide.walking,selected:guide.target?.id,visited:[...guide.visited],
   clock:watch.seconds,scans:watch.warehouse.scans,patrols:watch.warehouse.reports,

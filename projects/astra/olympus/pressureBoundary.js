@@ -53,6 +53,7 @@ export function chamberHint(dc,p){
 }
 
 export function edgeOpen(dc,from,to,kind='walk'){
+ if(dc?.escape&&!dc.escape.allowed(from,to))return false
  if(!dc?.busy())return true
  if(kind==='hades'&&(dc.s.id==='G01'||from.id?.startsWith('HX-A')&&dc.failed('HAD')))return false
  if(kind==='lift'&&dc.failed('L01'))return false

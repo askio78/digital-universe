@@ -1,3 +1,4 @@
+import {connectRescue,N} from './escape.js'
 import {lifts as hx,apron,upper as landing,floor} from './hadesSpec.js'
 import {servicePoints} from './powerSpec.js'
 import {backupX,backupZ,muster} from './pressureSpec.js'
@@ -21,7 +22,7 @@ export const groups=['指挥与主轴','双舷气闸','前环居住','后环生�
 export const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const deckId=(d,y)=>prefix(d)+y
 export const cabinPlane=stop=>stop==='axis'?'axis':'port-'+stop
-export function passages(fit=fittings(),home=mainBay){
+export function passages(fit=fittings(),home=mainBay,gaia=false){
  const nodes=new Map(),segments=[],places=[]
  function add(id,x,z,plane='axis'){
   if(nodes.has(id))throw Error('重复站点 '+id)
@@ -45,7 +46,7 @@ export function passages(fit=fittings(),home=mainBay){
  }
  function line(...ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i])}
  const axis=x=>'ax'+x
- const hall=[334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
+ const hall=[...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
  line(...hall.map(x=>add(axis(x),x,0)))
  place(0,axis(X),'主轴 · L01','舰桥升降机前，向舰尾通往各站')
  place(0,axis(316),'中段 · 316 m','左舷 LC-01，右舷邻近 G01 和 L03')
@@ -126,6 +127,7 @@ export function passages(fit=fittings(),home=mainBay){
  place(4,'M01','M01 · 样本分析','E 查看数据，可派出信使号')
  place(4,'labWater','M01 · 清洗水站','U 操作 M01 分管，Y 查看用水及回收')
  line('shopDoor',add('M02',339.5,-23.95),add('shopWater',344.18,-23.95),add('shopTurn',347,-23.95),add('O2',347,-31))
+ if(gaia)connectRescue({add,line,link,axis})
  // Keep the through-aisle clear. Equipment controls are short spurs, never transit links.
  line('shopTurn',add('forgeAisle',349.90,-23.95),add('forgeTurn',354.98,-23.95))
  for(const [i,[id,x,z,title,tip]] of posts.entries()){

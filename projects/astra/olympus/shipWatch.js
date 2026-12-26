@@ -69,7 +69,7 @@ export function shipWatch(devices){
   devices.pipe?.advance(dt)
   devices.ore?.advance(dt)
   devices.forge?.advance(dt)
-  if(!transit)return
+  if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
   if(xport?.moving())xport.tick(dt)
   if(backup?.moving())backup.tick(dt)
@@ -92,6 +92,7 @@ export function shipWatch(devices){
    if(fault===id)way.doors[i]=c.a
    else c.a=way.doors[i]
   }
+  devices.escape?.advance(dt,way,has('life'))
  }
  return {grid,advance,warehouse,get seconds(){return seconds}}
 }

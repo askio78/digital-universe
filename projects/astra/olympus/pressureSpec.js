@@ -1,3 +1,4 @@
+import {inBypass} from './escape.js'
 import {lifts,apron,lockLevels} from './hadesSpec.js'
 import {links,gates as hatches,span} from './crewWay.js'
 import {levels,hoists,prefix} from './hangars.js'
@@ -39,7 +40,7 @@ export const gateBox=g=>[...gatePoint(g,g.length/2),...(g.axis==='x'?[g.length+.
 export const hangarZone=(d,y)=>prefix(d)+(levels.indexOf(y)+1)
 export const sealZ=7.25
 export const mainSide=p=>/^H[LR]/.test(p.plane)&&Math.abs(p.x-hoists[0])<2&&Math.abs(p.z)<33
-export function compartments(fit){
+export function compartments(fit,gaia=false){
  const zones=[]
  function add(id,name,volume,target,exit,gateList,contains,extra={}){
   const gates=Array.isArray(gateList)?gateList:[gateList]
@@ -68,7 +69,9 @@ export function compartments(fit){
  }
  for(const [id,x] of [['M01',285],['M02',339.5]]){
   add(id,id+(x===285?' · 分析室':' · 工程与 O2'),x===285?310:439,id,'dc1',
-   gate('axis',x,0,-20.5,'z',-1,1.76,3.32),p=>p.plane==='axis'&&p.z<=-20.5&&p.x>=x-10&&p.x<x+18)
+   [gate('axis',x,0,-20.5,'z',-1,1.76,3.32),...(gaia&&id==='M02'?[
+    gate('axis',334,0,-23.95,'x',1,3,2.30),gate('axis',338,0,-30.5,'x',1,3,2.30)]:[])],
+   p=>p.plane==='axis'&&p.z<=-20.5&&(!gaia||!inBypass(p))&&p.x>=x-10&&p.x<x+18)
  }
  add('LC','LC-01 · 调度与观察廊',950,'window','dc1',gate('axis',316,0,6,'z',1,4,3.06),
   p=>['stairs','process','freight'].includes(p.plane)||p.plane==='axis'&&p.z>=6&&p.x>300&&p.x<334)
@@ -90,7 +93,7 @@ export function compartments(fit){
  // landings. Both elevators are unavailable from the protected lower deck.
  add('G01','G01 · 全段及上层井口',2450,'g313','dc1',
   links.map(x=>gate('axis',x,0,hatches[0],'z',-1,hatches[0]-hatches[1],3.16)),
-  p=>p.plane==='axis'&&p.x>=span[0]&&p.x<=span[1]&&p.z<=hatches[0]&&
+  p=>p.plane==='axis'&&(!gaia||!inBypass(p))&&p.x>=span[0]&&p.x<=span[1]&&p.z<=hatches[0]&&
    (p.z<=-16.5||links.some(x=>near(p.x,x,1.82))))
  return zones
 }
@@ -101,6 +104,7 @@ export function exitFor(zone,p){
 }
 export function activeGate(zone,p){
  if(!zone)return
+ if(zone.id==='M02'&&zone.gates.length===3)return zone.gates[p.z< -27.5?2:p.z< -22.75?1:0]
  if(['G01','HAD'].includes(zone.id))return zone.gates.reduce((a,b)=>Math.abs(a.x-p.x)<Math.abs(b.x-p.x)?a:b)
  return zone.gates[zone.id==='AX'&&p.x>350?1:0]
 }

@@ -46,7 +46,8 @@ export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
  else if(rail.offset===90){
   plane=rail.hub===431?'R02':'R01'
   x+=rail.shift
- }else if(p.y===apron)plane='hades'
+ }else if(p.y===4.6&&p.z< -6)plane='skyway'
+ else if(p.y===apron)plane='hades'
  else if(p.y===TOP)plane='bridge'
  else if(p.y===roof&&skyLift.height===roof)plane='roof'
  else if(levels.includes(p.y))plane=deckId(Math.sign(p.z),p.y)
@@ -98,6 +99,7 @@ export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock,graph
 }
 export function changeName(leg){
  const {kind,to}=leg
+ if(kind==='cross')return '跨廊短井 · E 升降'
  if(kind==='hades')return to.id.slice(0,4)+(to.plane==='axis'?' 上行 G01':' 下行 HAD-01')
  if(kind==='port')return 'L03 · '+short[to.id.slice(3)]
  if(kind==='hangar')return to.plane==='axis'?'机库梯回主轴':'机库梯至'+(to.plane.endsWith(String(levels[0]))?'下层':'上层')
@@ -105,6 +107,7 @@ export function changeName(leg){
 }
 export function movement(state){
  const {person,rail,skyLift,portOps,boat,climb}=state
+ if(state.escape?.state.trip)return '救援短井运行中'
  if(state.xport?.riding())return state.xport.riding().id+' 升降中'
  if(state.backup?.s.trip?.ride)return 'L01-B 应急升降中'
  if(portOps.s.trip)return '母港接驳中'

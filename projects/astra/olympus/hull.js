@@ -178,12 +178,12 @@ refitLattice(links,true)
 const passages=[...links].sort((a,b)=>a-b)
 function spine(x,r,length){
  const starts=[x-length/2,x+length/2]
- for(const t of [...hoists.flatMap(u=>[u-2.13,u+2.13]),307.6,309.6,311.4,314.4,315.5,320.5])if(t>starts[0]&&t<starts[1])starts.push(t)
+ for(const t of [...hoists.flatMap(u=>[u-2.13,u+2.13]),307.6,309.6,311.4,314.4,315.5,320.5,320.59,322.31])if(t>starts[0]&&t<starts[1])starts.push(t)
  for(const a of passages)for(const t of [a-1.9,a+1.9])if(t>starts[0]&&t<starts[1])starts.push(t)
  starts.sort((a,b)=>a-b)
  for(const [i,end] of starts.entries())if(i){
   const begin=starts[i-1],mid=(begin+end)/2
-  const gap=passages.some(a=>Math.abs(mid-a)<1.9)?Math.asin(2/r):0
+  const gap=mid>320.59&&mid<322.31?Math.asin(1.7/r):passages.some(a=>Math.abs(mid-a)<1.9)?Math.asin(2/r):0
   const well=mid>307.6&&mid<311.4
   // Starboard ventral opening for L03. Leave the O1 and G01 apertures intact.
   const portLift=mid>315.5&&mid<320.5

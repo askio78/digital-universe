@@ -18,8 +18,8 @@ function chamber(geom){
 }
 const fresh=z=>({id:z.id,p:P,frac:O,smoke:0,temp:293,phase:'normal',timer:0,kind:'',gates:z.gates.map(g=>z.id==='G01'?{...chamber(g),a:0,b:0}:chamber(g)),primary:1})
 
-export function pressure(fit){
- let zones=compartments(fit)
+export function pressure(fit,gaia=false){
+ let zones=compartments(fit,gaia)
  const zonesById=new Map(zones.map(z=>[z.id,fresh(z)]))
  const s={time:0,revision:0,id:'',lifts:new Map(),events:[],history:[],rescued:0,overdue:0,cycles:0,
   shelter:{active:false,inside:false,beacon:false,air:1800,battery:3.6,expired:false},
@@ -36,7 +36,7 @@ export function pressure(fit){
  }
  function refit(value){
   if(value===fit)return
-  fit=value;zones=compartments(fit);s.revision++
+  fit=value;zones=compartments(fit,gaia);s.revision++
  }
  function balance(){
   const t=state()
