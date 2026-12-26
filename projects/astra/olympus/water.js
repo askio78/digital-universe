@@ -1,3 +1,4 @@
+import {validateJob} from './oreCycle.js'
 import {restoreOre} from './oreLedger.js'
 import {restoreFlow} from './flowJobs.js'
 import {restorePilot} from './pilotLedger.js'
@@ -62,7 +63,7 @@ export function decode(raw){
  if(f.flow!==undefined)s.flow=restoreFlow(s,f.flow)
  if(f.ore!==undefined){
   s.ore=f.ore
-  restoreOre(s,f.ore,()=>{throw Error('不支持在途矿石工单')})
+  restoreOre(s,f.ore,validateJob)
  }
  const waterCount=s.r02?.filter(r=>r.lane===-1).length||0
  if(![0,20].includes(s.cargo)||s.ice>100||(s.ice+16*waterCount)%10||s.water+s.grey>100||s.grey%10||
