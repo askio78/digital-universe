@@ -1,6 +1,6 @@
 // Integrate real device requests before advancing any actuator. A queued
 // job keeps requesting its feeder during a trip, but consumes no electricity.
-export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way,repair,motor,waterRoute,monitor,mission,pressure,backup,intake,xport,pipe,ore}){
+export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way,repair,motor,waterRoute,monitor,mission,pressure,backup,intake,xport,pipe,ore,forge}){
  const p=lift.s,cover=lookout.s,d=boat.desk.s,flight=boat.s
  const water=waterRoute.loads?.()||{},cargo=monitor?.cargoLoad?.()||0
  const isolated=pressure?.zone()
@@ -16,6 +16,7 @@ export function samplePlant({rail,drive,lock,lift,boat,climb,portOps,lookout,way
   cargo:cargo+(ore?.load()||0)/1.55,flow:water.flow||0,line:water.line||0,delivery:water.delivery||0,
   water:(water.processing||0)+Number(!!mission?.batch?.()),
   shops:d.workshops.filter(w=>w.task>=0&&w.power&&!w.paused&&(!isolated?.side||isolated.d!==w.d)).length,
+  forge:forge?.load()||0,
   repair:repair.active&&isolated?.id!=='M02'
  }
 }

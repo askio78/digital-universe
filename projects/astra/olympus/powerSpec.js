@@ -51,7 +51,7 @@ export function demands(v={}){
   line:.03+.48*rate('line'),
   cargo:.12+1.55*rate('cargo'),
   water:.08+Math.min(.145,n('flow'))+.36*rate('delivery')+.38*Math.min(13,n('water')),
-  shop:.09+.88*Math.min(2,n('shops'))+(v.repair ? .38:0),
+  shop:.09+.88*Math.min(2,n('shops'))+(v.repair ? .38:0)+Math.max(0,Math.min(.88,n('forge'))),
   pilot:Math.min(.060,Math.max(0,n('pilot'))),
   hades:Math.min(.54,Math.max(0,n('hades'))),
   scan:.16,

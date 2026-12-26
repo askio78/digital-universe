@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {forgePlant} from './forgePlant.js'
 import {buildForge} from './forgeRig.js'
 import {buildOre} from './oreRig.js'
 import {oreDesk} from './oreDesk.js'
@@ -1454,8 +1455,8 @@ function walk(dt){
   $('deckName').textContent=platform?'O2　/　维修观景平台':'M02　/　工程维修工作间'
   $('readout').textContent='外甲板巡检　·　'+q.phase+'　'+q.count+' / 3'
   $('info').textContent=platform?'面向外窗俯看装甲板 · 由中央门返回 M02':'沿橙线前往 O2 · 339.5 米处返回 G01'
-  $('dispatchArm').disabled=pressure.s.id==='M02'||repair.active||!grid.powered('shop')
-  $('dispatchArm').textContent=pressure.s.id==='M02'?'隔离 · 检修臂保持':grid.held('shop')?'巡检臂 · '+grid.held('shop'):repair.active?'巡检 '+Math.floor(q.progress*100)+'%':q.count?'再次巡检 E':'派出巡检臂 E'
+  $('dispatchArm').disabled=pressure.s.id==='M02'||repair.claimed||repair.active||!grid.powered('shop')
+  $('dispatchArm').textContent=repair.claimed?'02 工单 · Shift + G':pressure.s.id==='M02'?'隔离 · 检修臂保持':grid.held('shop')?'巡检臂 · '+grid.held('shop'):repair.active?'巡检 '+Math.floor(q.progress*100)+'%':q.count?'再次巡检 E':'派出巡检臂 E'
  }else if(aboardWay()&&z< -16.5&&x>321&&x<343){
   $('info').textContent='339.5 米处转向外窗进入 M02 · 313 米返回主轴'
  }
@@ -1663,7 +1664,14 @@ build(4);size()
 const position=()=>floorPosition(trafficState)
 const ore=orePlant({live:mission.live,grid,pressure,orders:waterRoute,monitor,rings,drive,rail,wake,
  home:()=>boat.s.berth.id,canUnload:()=>boat.s.locked&&boat.s.power==='断电'&&!boat.s.hatch&&!boat.s.link&&!boat.s.open&&!mission.batch()})
-const watch=shipWatch({ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const forge=forgePlant({live:mission.live,grid,pressure,repair,wake,station:()=>{
+ if(!inside||boat.pilot()||lock.outside())return ''
+ const p=position(),map=guide.current()
+ return ['forgeDuty','forgeMill','forgeWatch','LC-01','M02','O2','room1'].find(id=>{
+  const n=map.nodes.get(id);return n&&n.plane===p.plane&&Math.hypot(n.x-p.x,n.z-p.z)<1.12
+ })||''
+}})
+const watch=shipWatch({forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
@@ -1849,12 +1857,14 @@ function simulate(dt){
  if(liftMoving)berth.access.move(climb.cars)
  if(portMoving)portRooms?.sync()
  if(liftMoving||portMoving||servicing||survey&&!repair.active)wake()
- if(survey||inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)
+ if(survey||repair.claimed||inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)
  if(lock.outside()&&air.auto&&(!inside||monitor.active()&&!monitor.walking()))lock.fly(dt,[0,0,0],false)
  hades.sync(intake,rail.delivery);crewHall.water(rail.delivery)
  const q=splitter.snapshot()
  rail.delivery.split=q
  splitRig.update(q)
+ const hfJob=forge.snapshot()
+ if(hfJob.j||forgeRig.root.userData.wasOn){forgeRig.update(hfJob.pose,hfJob.j);forgeRig.root.userData.wasOn=!!hfJob.j}
  const lot=ore.snapshot()
  mineralRig.update(lot)
  rail.delivery.ore=lot.demo?null:lot
@@ -1910,7 +1920,7 @@ function animate(now){
  // are encoded. Continuous software draws can starve canvas.toBlob.
  // Simulation, workstations and crew movement above keep running.
  if(exportView===mode)return
- if(!intake.inspection&&mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&!redraw)return
+ if(!forge.busy&&!intake.inspection&&mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&!redraw)return
  command.update(lift.cabin(),turn,rings,drive,thermal(systems),driveText(engineState),grid)
  if(orbit.enabled)orbit.update(dt)
  pm.draw()

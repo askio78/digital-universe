@@ -27,12 +27,15 @@ export function surveyPose(t){
  return {x,extend,scanning,count,phase,progress:clamp(t/duration)}
 }
 export function inspectionRun(){
- let t=0
+ let t=0,claimed=false,moving=false
  return {
-  start(){if(t>0&&t<duration)return false;t=.001;return true},
-  get active(){return t>0&&t<duration},
+  claim(time,on){claimed=true;t=time;moving=on},
+  free(done){claimed=moving=false;t=done?duration:0},
+  get claimed(){return claimed},
+  start(){if(claimed||t>0&&t<duration)return false;t=.001;return true},
+  get active(){return claimed?moving:t>0&&t<duration},
   get pose(){return surveyPose(t)},
-  tick(dt){if(this.active)t=Math.min(duration,t+dt)}
+  tick(dt){if(!claimed&&this.active)t=Math.min(duration,t+dt)}
  }
 }
 

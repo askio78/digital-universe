@@ -68,6 +68,7 @@ export function shipWatch(devices){
   intake?.advance(dt)
   devices.pipe?.advance(dt)
   devices.ore?.advance(dt)
+  devices.forge?.advance(dt)
   if(!transit)return
   lock.cycle(dt)
   if(xport?.moving())xport.tick(dt)
