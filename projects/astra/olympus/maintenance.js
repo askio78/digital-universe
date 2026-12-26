@@ -1,3 +1,4 @@
+import {cell,frame,sideTool,wall} from './forgeSpec.js'
 import * as T from 'three'
 
 export const hatches=[[339.5,-20.5],[347,-27.5],[285,-20.5]]
@@ -35,7 +36,7 @@ export function inspectionRun(){
  }
 }
 
-export function maintenance(root,b,sign,glass){
+export function maintenance(root,b,sign,glass,forge=false){
  const ink=0x122233,slate=0x304356,steel=0x526a7e,pearl=0xc8d2d1,amber=0xfb833a,ice=0x78edff
  const blocks=new T.BoxGeometry(),round=new T.CylinderGeometry(1,1,1,24)
  const mats=new Map()
@@ -57,7 +58,8 @@ export function maintenance(root,b,sign,glass){
   b(amber,347+k*5.89,.68,-33.12,.27,.39,.075)
   b(ice,347+k*5.75,-1.15,-30.5,.05,.04,5.78)
   b(steel,347+k*5.65,-.87,-30.5,.08,.09,5.64)
-  b(slate,347+k*5.72,0,-27.5,8.56,3.6,.2)
+  if(forge&&k===1)wall(b,slate,352.72,0,-27.5,8.56,3.6,.2)
+  else b(slate,347+k*5.72,0,-27.5,8.56,3.6,.2)
   b(amber,347+k*.97,-1.668,-28.2,.053,.018,7.9)
   b(amber,347+k*.97,-1.663,-22.14,.053,.018,.43)
   for(let j=0;j<10;j++){
@@ -87,7 +89,7 @@ export function maintenance(root,b,sign,glass){
  for(let i=-15;i<=15;i++)b(i%5?steel:ice,347+i*.33,-1.62,-32.39,.035,.02,i%5?.11:.32)
  sign('O2   /   装甲巡检',347,1.41,-33.19,3.09)
  sign('M02    /    工程维修',337.14,.14,-24,3.7,Math.PI/2)
- sign('G01    /    后段 387 m',355.3,.17,-20.68,2.59,Math.PI)
+ sign(forge?'应急预留    /    非出口':'G01    /    后段 387 m',355.3,.17,-20.68,2.59,Math.PI)
  b(ink,355.3,-.28,-20.6,2.83,2.81,.12)
  // Test bay at the aft end, clear of the circulation lane.
  b(ink,356.8,-.08,-24,.21,3.2,3.02)
@@ -127,13 +129,24 @@ export function maintenance(root,b,sign,glass){
  for(const x of [341.8,352.4]){
   b(slate,x,-1.22,-26.83,6.53,.95,1.08)
   b(pearl,x,-.7,-26.79,6.68,.11,1.2)
-  b(ink,x,.06,-27.31,6.56,1.4,.14)
+  if(forge&&x>350){
+   // Remove the final tool bay. Relocate its sockets to the sidewall.
+   b(ink,351.84,.06,-27.31,5.44,1.4,.14)
+   b(amber,...sideTool);b(ink,356.69,.22,-26.67,.08,.052,.44);b(pearl,356.69,-.12,-26.67,.08,.07,.48)
+   for(const f of frame)b(steel,...f)
+   for(const k of [-1,1])for(const y of [-.545,-.339,.406,.62])b(amber,cell[0]+k*.455,y,-27.5,.058,.058,.292)
+   sign('HF   /   02    制件与回收',355.05,.83,-26.54,1.29)
+   sign('←   G01    原门 339.5 m',351.4,1.29,-20.72,3.13,Math.PI)
+   b(ice,351,-1.66,-23.95,7.95,.012,.044)
+   b(amber,354.98,-1.66,-24.64,.05,.012,1.38)
+  }else b(ink,x,.06,-27.31,6.56,1.4,.14)
   b(steel,x,.83,-27,6.68,.17,.85)
   b(ice,x,.716,-26.75,6.32,.045,.095)
   for(let j=-3;j<=3;j++){
    const a=x+j*.91
    b(j%2?steel:slate,a,-1.18,-26.27,.83,.76,.06)
    b(amber,a,-.95,-26.225,.46,.05,.04)
+   if(forge&&x>350&&j===3)continue
    b(j%3?steel:amber,a,.04,-27.16,.71,.72,.14)
    b(ink,a,.22,-27.06,.44,.052,.08)
    b(pearl,a,-.12,-27.05,.48,.07,.08)

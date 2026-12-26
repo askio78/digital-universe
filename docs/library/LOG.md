@@ -2,6 +2,10 @@
 
 [全舰建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html) · [资产目录](README.md) · [恢复与版本规则](RECOVERY.md)
 
+## 2026-12-26 · V0.47.0 赫菲斯托斯与雅典娜 · 施工记录
+
+1. **工具迁移、补强框与撤离带**　后端工具移上侧壁。按 101 kPa、1.5 倍压差及 2 g 假设核一维梁、双支承和销组。新增三岗，核原门、三档高度、四梯故障及担架净空。原门物理堵死仍不能独立逃生。
+
 ## 2026-12-26 · 档案 1.89 · V0.47.0 首件评审
 
 [三维图](https://askio78.github.io/digital-universe/docs/olympus/forge-047.html#overview) · [方案与限制](../olympus/forge-047.md) · [复算](../../projects/astra/reviews/forge-047/survey.json) · [计划](../olympus/Olympus-Plan-1.89.xlsx)

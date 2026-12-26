@@ -343,7 +343,7 @@ export const radiator=[1,-1].map(side=>{
  }
  return mat
 })
-export const crewHall=buildWay(true)
+export const crewHall=buildWay(true,true)
 ship.add(crewHall.root)
 export const berth=dock(ship)
 export const stages=[

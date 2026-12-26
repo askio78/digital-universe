@@ -41,7 +41,7 @@ export function walkway(xport){
  }
  return {open,doors,bulk,tick,move}
 }
-export function buildWay(withX02=false){
+export function buildWay(withX02=false,forge=false){
  const root=new T.Group(),cube=new T.BoxGeometry(),batch=new Map()
  root.name='G01 / 右舷船员外廊'
  const dark=0x122233,steel=0x415569,white=0xb4c4ca,cyan=0x78edff,orange=0xf18138
@@ -171,7 +171,7 @@ export function buildWay(withX02=false){
  })
  const syncRoof=lookout(root,b,sign,glass)
  const syncLab=analysisRoom(root,b,sign)
- const syncShop=maintenance(root,shopPlate,sign,glass)
+ const syncShop=maintenance(root,shopPlate,sign,glass,forge)
  for(const [c,ms] of batch){
   const mat=c===glass?c:c===cyan?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c,metalness:.24,roughness:.55})
   const mesh=new T.InstancedMesh(cube,mat,ms.length)

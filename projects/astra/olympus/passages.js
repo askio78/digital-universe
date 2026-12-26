@@ -5,6 +5,7 @@ import {X,Z,TOP} from './lift.js'
 import {PORT} from './eva.js'
 import {rooms} from './habitat.js'
 import {HUB,TRAVEL} from './transfer.js'
+import {posts} from './forgeSpec.js'
 import {terminals} from './oreSpec.js'
 import {bayX} from './stockWalk.js'
 import {bays} from './engineering.js'
@@ -125,6 +126,12 @@ export function passages(fit=fittings(),home=mainBay){
  place(4,'M01','M01 · 样本分析','E 查看数据，可派出信使号')
  place(4,'labWater','M01 · 清洗水站','U 操作 M01 分管，Y 查看用水及回收')
  line('shopDoor',add('M02',339.5,-23.95),add('shopWater',344.18,-23.95),add('shopTurn',347,-23.95),add('O2',347,-31))
+ // Keep the through-aisle clear. Equipment controls are short spurs, never transit links.
+ line('shopTurn',add('forgeAisle',349.90,-23.95),add('forgeTurn',354.98,-23.95))
+ for(const [i,[id,x,z,title,tip]] of posts.entries()){
+  link(['forgeAisle','forgeTurn','O2'][i],add(id,x,z))
+  place(4,id,title,'Shift + G · '+tip)
+ }
  place(4,'M02','M02 · 工程维修','E 派出巡检臂')
  place(4,'shopWater','M02 · 工具水站','U 分流，V 操作 P-01 固定管，Y 调度用水、回收与 B1 箱运')
  place(4,'O2','O2 · 外甲板观察','E 巡检三处装甲板，舰况显示进度','观察')

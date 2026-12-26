@@ -129,12 +129,14 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
    line(48,140,32,11,orange);line(138,84,32,10,orange)
    line(91,132,136,10,'#233647')
    for(const a of [48,186])line(a,93,80,10,'#233647')
-   text('O2   /   观景',154,66,white);text('M02   /   维修间',158,120,white)
+   text('O2   /   监护 02',154,66,white);text('M02   /   维修间',158,120,white)
+   line(px(355.08)-6,py(-26.68)-4,13,8,orange);text('制件',px(353),87,orange,10)
+   line(px(345)-2,py(-31)-2,4,4,cyan);line(px(354.98)-3,py(-25.28)-2,6,4,cyan)
    line(px(341.14),py(-25.06),3.04*12,2,orange)
    text('W06 / B1',px(340),114,orange,10)
    if(collect?.i===2)line(px(344.18+collect.x)-3,py(-25.06)-2,6,6,cyan)
    line(px(344.18)-4,py(-26.51)-3,8,6,cyan);text('循环',px(344.18),85,cyan,10)
-   text('← 313 m',51,166);text('387 m →',263,166);text('值班台',164,140,cyan,10)
+   text('← 313 m',51,166);text('387 m →',263,166);text('雅典娜',189,140,cyan,10)
    locate(px,py);return
   }
   const px=u=>14+(u-238)*1.87,py=v=>165+v*4

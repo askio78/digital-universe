@@ -117,7 +117,7 @@ id=>{
 STOPS = (
     "rescueLift bridge emergency bow ax100 P01 P01-out S01 S01-out R01 R01-arc".split()
     + [f"room{i}" for i in range(1, 9)]
-    + "g245 M01 labWater g313 HX-A had1 hadService had2 hadShift shelter hadGear HX-B M02 shopWater O2 g387 dc2 ax350 dc1 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
+    + "g245 M01 labWater g313 HX-A had1 hadService had2 hadShift shelter hadGear HX-B M02 shopWater forgeDuty forgeMill forgeWatch O2 g387 dc2 ax350 dc1 KA1 O1 LC-01 Q01 C01 B1 cargoRail cold H01 freight window ax316".split()
     + "pc-axis service check0 check1 hall port ship1 lower safety01 ship0 starboard ship2".split()
 )
 for side in ("HL", "HR"):
@@ -151,7 +151,7 @@ def accept(page, test):
     page.goto("https://olympus.invalid/" + {"pads": "#stations", "intake": "#hades"}.get(test, "#aboard"))
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
-    assert len(places) == 112 and places == set(STOPS) | {"KB1", "KB2"}
+    assert len(places) == 115 and places == set(STOPS) | {"KB1", "KB2"}
     def berth():
         return page.evaluate("checkShip.berth()")
 
@@ -586,7 +586,7 @@ def accept(page, test):
         click("#allowJump")
         actual = page.evaluate(PADS)
         assert set(actual["off"]) == {"KB1", "KB2", "P01-out", "S01-out"}
-        assert len(actual["ok"]) == 108
+        assert len(actual["ok"]) == 111
         for ident in "HR-08 bridge ship1 R02-arc O1 B1 freight EX-01 P01 rescueLift room8 P3 had1 shelter".split():
             page.evaluate(JUMP, ident)
             assert not read()["visited"]
@@ -611,7 +611,7 @@ def accept(page, test):
         page.reload()
         advance(4)
         assert not page.is_checked("#allowJump") and not page.evaluate("checkShip.damage().active")
-        print("PASS 108 inspection destinations, disabled locks and EVA, 14 physical returns, no incident bypass or session carry-over")
+        print("PASS 111 inspection destinations, disabled locks and EVA, 14 physical returns, no incident bypass or session carry-over")
         return
 
 
@@ -1141,7 +1141,7 @@ def accept(page, test):
         if place == "rack4":
             tap("e")
     result = read()
-    assert set(result["visited"]) == set(STOPS) and len(set(STOPS)) == 110
+    assert set(result["visited"]) == set(STOPS) and len(set(STOPS)) == 113
     assert result["repair"] == 3 and result["patrols"][0] == {"id": 4, "done": True}
     assert result["scans"] > 10 and result["pressure"] == 101
     assert result["locker"] == 1 and result["xyz"][1] == 0

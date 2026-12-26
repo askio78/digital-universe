@@ -54,6 +54,6 @@ for(const r of [18,24,30])for(const b of commissioned){
  }
 }
 assert.equal(refuge,6*3*16)
-assert.equal(trials,(21*110-6)*3*16*3)
+assert.equal(trials,(21*113-6)*3*16*3)
 const report={incident,refuge,trials,clean,inside,longestWalkingMetres:longest,example}
 console.log('PASS',report)
