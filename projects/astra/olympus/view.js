@@ -1,3 +1,4 @@
+import {gaiaDesk} from './gaiaDesk.js'
 import {gaiaHome} from './gaiaHome.js'
 import {laneModel} from './gaiaLane.js'
 import {ants} from './gaiaAnts.js'
@@ -305,7 +306,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.47.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.48.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()
@@ -1706,6 +1707,9 @@ const trafficState={
 }
 const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()=>inside,wake})
 const guide=walkGuide(trafficState)
+const gaia=gaiaDesk({renderer,watch,home:homeWatch,crew,fleet:antsOnBoard,escape,guide,chooseRoute,release,wake,dc:pressure,position,inside:()=>inside})
+$('gaiaEntry').onclick=()=>gaia.show()
+$('gaiaOn').onclick=()=>gaia.show()
 const damage=damageOps(trafficState,guide,()=>{if(!inside)$('enter').click()})
 const nav=travelPanel(guide,trafficState,wake,quick,({block,site},dest)=>{
  if(block){say(block);return}
@@ -1850,6 +1854,7 @@ if(location.hash==='#processWing'||location.hash==='#intake'||location.hash==='#
  if(location.hash==='#intake'){person.x=307.6;person.z=10.25;yaw=-.24;pitch=-.32}
  if(location.hash==='#wingEntry'){person.x=316;person.z=18;yaw=Math.PI;pitch=0}
 }
+if(location.hash.startsWith('#gaia'))gaia.show(location.hash.slice(5).toLowerCase()||'crew')
 if(location.hash==='#watch'){$('enter').click();visitStop(false)}
 function ringStatus(){
  const status=$('ringStatus')
@@ -1920,6 +1925,7 @@ function animate(now){
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
  $('hfLocal').hidden=!inside||!forge.local
+ if(gaia.open()){if(mission.live.mining)monitor.draw(dt);gaia.draw(now);return}
  if(hf.open()){if(mission.live.mining)monitor.draw(dt);hf.draw(now);return}
  if(dm.open()){if(mission.live.mining)monitor.draw(dt);dm.draw(now);return}
  if(fl.open()){if(mission.live.mining)monitor.draw(dt);fl.draw(now);return}

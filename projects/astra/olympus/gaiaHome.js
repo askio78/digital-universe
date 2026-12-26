@@ -1,10 +1,10 @@
 import {batches,crewWatch,hour} from './gaiaCrew.js'
 import {pressure} from './pressure.js'
-import {ants} from './gaiaAnts.js'
+import {ants,team} from './gaiaAnts.js'
 // Commissioning stores (kg), distinct from mined water, flight samples,
 // the P-01 tank and the B1 shipment ledger. No offline accrual.
 export const stocks=()=>({water:432,oxygen:112,food:96,capacity:54,used:0,returned:0,solid:0,
- gross:0,delay:Array(24).fill(0),hour:0,clock:0,air:true,meals:0,refits:0,blocked:false,
+ gross:0,due:0,delay:Array(24).fill(0),hour:0,clock:0,air:true,meals:0,refits:0,blocked:false,
  plant:{batch:1,water:0,nutrients:0,light:0,harvest:0,residue:0,accepted:false}})
 const day=86400
 export function consume(q,n,dt,reclaim=.8,powered=true){
@@ -13,7 +13,11 @@ export function consume(q,n,dt,reclaim=.8,powered=true){
  while(dt>1e-7){
   const step=Math.min(dt,3600-q.clock),amount=n*step/day,w=12*amount
   const i=q.hour%24
-  if(q.clock===0&&powered){q.returned+=q.delay[i];q.water+=q.delay[i];q.delay[i]=0}
+  if(q.clock===0&&powered){q.due=q.delay[i];q.delay[i]=0}
+  if(q.due&&powered){
+   const release=q.due*step/(3600-q.clock)
+   q.due-=release;q.water+=release;q.returned+=release
+  }
   if(q.water<w||q.oxygen<.84*amount||q.food<.72*amount||q.capacity<.38*amount){q.blocked=true;return false}
   q.water-=w;q.gross+=w;q.delay[i]+=w*reclaim;q.used+=w*(1-reclaim)
   q.oxygen-=.84*amount;q.food-=.72*amount;q.solid+=.38*amount;q.capacity-=.38*amount
@@ -25,7 +29,7 @@ export function consume(q,n,dt,reclaim=.8,powered=true){
   }
   q.clock+=step;dt-=step
   if(q.clock>3599.999999){
-   q.hour++;q.clock=0
+   q.delay[i]+=q.due;q.due=0;q.hour++;q.clock=0
    if(q.hour%8===0)q.meals+=n
   }
  }
@@ -47,6 +51,7 @@ export function endurance(map,n,rate=.8,initial=stocks()){
  if(n>8)team.expand(2)
  const seen=crew.list.map(()=>new Set())
  let relays=0
+ const windows={1:'jet',4:'steps',8:'life',...(n>=8?{10:'work'}:{}),...(n===13?{18:'keys'}:{})}
  for(let t=0;t<7*day;t+=10){
   const h=hour(t)
   crew.advance(10,t)
@@ -61,21 +66,21 @@ export function endurance(map,n,rate=.8,initial=stocks()){
   }
   if(t%3600===0){
    if(!consume(stores,n,3600,rate)){fail.add('保障不足');break}
-   if(t%28800===0){
-    const index=Math.floor(t/28800)
-    const op=['jet','work','keys'][index%3]
-    if(team.assign(op,0,true)){
+   const op=windows[Math.floor(h)]
+   if(op){
+    // Real qualified windows only, no simulated stand-ins on the first two manifests.
+    if(team.assign(op)){
      team.advance(8);if(op==='work')team.sign()
      team.advance(10);if(team.s.job.done)relays++
      team.advance(60)
-    }
+    }else fail.add(team.s.hold)
    }
    if((t+3600)%day===0)days.push([stores.water,stores.oxygen,stores.food,stores.capacity])
   }
  }
  if(!reserve(stores,n)||days.length!==7)fail.add('不足两日储备')
  if(sleep.some(v=>v!==56*3600))fail.add('睡眠不足')
- if(relays!==21)fail.add('人机交接缺项')
+ if(relays!==7*Object.keys(windows).length)fail.add('人机交接缺项')
  for(const a of crew.list)for(const id of [a.r.post,'mess','wash','room'+(a.i+2)])if(!seen[a.i].has(id))fail.add(id+' 未抵达')
  return {n,rate,pass:!fail.size,fail:[...fail],days,sleep,relays,stores,rides:crew.list.map(a=>a.rides)}
 }
@@ -123,5 +128,56 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
    a.counted=!a.leg&&['dc1','dc2','ax100'].includes(a.id)
   }
  }
- return {s,advance,admit,trial,check}
+ // Explicit personal checkpoint. Only a quiescent crew can sign out.
+ // No cargo, mission, pressure, power or vessel-state fields are imported.
+ const key='olympus.gaia.048'
+ function handover(read=false,storage){
+  const issue=check()
+  if(issue)return issue
+  try{
+   storage??=globalThis.localStorage
+   if(!read){
+    if(crew.list.some(a=>a.leg||a.wait>0))return '请等待全员到站再交班'
+    const file={version:1,batch:s.batch,rate:s.rate,seconds:s.seconds,stores:s.stores,serial:ants.s.serial,
+     units:ants.s.units.map(({core,type,wh})=>({core,type,wh})),
+     list:crew.list.map(({id,air=900,health=100,stamina=100,metres,rides})=>({id,air,health,stamina,metres,rides}))}
+    const value=JSON.stringify(file)
+    storage.setItem(key,value)
+    return storage.getItem(key)===value?'交班已保存 · 本机盖亚专档':'本机未能写入'
+   }
+   if(s.batch||ants.s.serial||s.seconds>300||s.restored)return '仅可在开局五分钟内、派工及扩编前接班'
+   const raw=storage.getItem(key)
+   if(!raw)return '未找到本机交班记录'
+   const record=JSON.parse(raw),{batch,rate,seconds,stores:z,serial,units,list}=record
+   const test=ok=>{if(!ok)throw Error('invalid')}
+   const valid=(n,max)=>Number.isFinite(n)&&n>=0&&n<=max
+   test(record.version===1&&Number.isInteger(batch)&&batches.includes(batches[batch])&&[.6,.8].includes(rate))
+   test(Number.isSafeInteger(serial)&&serial>=0&&valid(seconds,32*day)&&list.length===batches[batch]-1)
+   const expected=team(batch)
+   test(units.length===expected.length)
+   for(const [i,u] of units.entries()){
+    const b=expected[i]
+    test(u.core===b.core&&valid(u.wh,b.max)&&(u.type===b.type||b.type==='B01'&&b.j>0&&u.type==='L02'))
+    if(u.type!==b.type){b.type='L02';b.i=2;b.role='快换双足'}
+    b.wh=u.wh
+   }
+   for(const [i,a] of list.entries()){
+    const r=chart().nodes.get(a.id)
+    test(r?.name&&!a.id.endsWith('-out')&&valid(a.air,900)&&valid(a.health,100)&&valid(a.stamina,100)&&valid(a.metres,1e8)&&valid(a.rides,1e6))
+   }
+   const original=stocks(),close=(x,y)=>Math.abs(x-y)<.0001
+   for(const k of Object.keys(original))if(typeof original[k]==='number')test(valid(z[k],1e7))
+   test(Array.isArray(z.delay)&&z.delay.length===24&&z.delay.every(n=>valid(n,1e4)))
+   test(close(z.water+z.gross-z.returned,432)&&close(z.used+z.due+z.returned+z.delay.reduce((a,b)=>a+b,0),z.gross))
+   test(close(z.hour*3600+z.clock,seconds)&&z.clock<3600&&Number.isInteger(z.hour))
+   test(close(z.oxygen+z.gross*.84/12,112)&&close(z.food+z.gross*.72/12,96)&&close(z.solid+z.capacity,54)&&close(z.solid,z.gross*.38/12))
+   test(valid(z.plant.light,112)&&valid(z.plant.water,2.0001)&&valid(z.plant.nutrients,.041)&&!z.plant.accepted&&!z.plant.harvest)
+   crew.add(batches[batch])
+   list.forEach(({id,air,health,stamina,metres,rides},i)=>Object.assign(crew.list[i],{id,air,health,stamina,metres,rides,wait:0,car:null,leg:null}))
+   Object.assign(ants.s,{serial,units:expected,batch})
+   Object.assign(s,{seconds,stores:z,batch,rate,trial:null,restored:true})
+   return '已接班 · 休眠时段不补算'
+  }catch{return '记录不可用或校验失败，未接班'}
+ }
+ return {s,advance,admit,trial,check,handover}
 }

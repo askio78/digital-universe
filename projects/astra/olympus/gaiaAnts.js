@@ -47,9 +47,10 @@ export function ants(crew,env={}){
  function assign(kind,mode=0,drill=false){
   if(![0,1,2].includes(mode))return false
   if(kind==='alert'&&s.job?.kind==='life'&&!s.job.done&&!s.job.stop){
+   if(!drill&&!crew.list[7]){s.hold='等待两名合格护送员';return false}
    const a=s.job
    s.recalls++
-   Object.assign(a,{kind:'alert',mode,t:0,duration:14,interrupted:true,from:meal(a.t).z})
+   Object.assign(a,{kind:'alert',operator:3,drill,mode,t:0,duration:14,interrupted:true,from:meal(a.t).z})
    return true
   }
   const warning=reason(kind,drill)
@@ -83,7 +84,7 @@ export function ants(crew,env={}){
  function complete(a){
   const u=current()
   u.job=0;a.done=true
-  if(a.kind==='swap'&&!a.drill)u.type='L02'
+  if(a.kind==='swap'&&!a.drill){u.type='L02';u.i=2;u.role='快换双足'}
   const receipt={id:a.id,operator:roster[a.operator].id,core:u.core,kind:a.kind,drill:a.drill,
    status:a.kind==='work'?'Q01 待检，未入库':a.kind==='alert'?'仅本段已清空':'已完成'}
   s.records.unshift(receipt);s.records.length=Math.min(16,s.records.length)

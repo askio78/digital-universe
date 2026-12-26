@@ -76,7 +76,7 @@ export function flowDesk({plant,orders,renderer,position,inside,guide,wake,relea
  const desk=document.createElement('section')
  desk.id='flDesk';desk.hidden=true;document.body.append(desk)
  desk.innerHTML=`<div id="flStage"></div>
- <div id="flHead"><div class="small">OLYMPUS–01   /   POSEIDON　　 V0.47.0</div>
+ <div id="flHead"><div class="small">OLYMPUS–01   /   POSEIDON　　 V0.48.0</div>
  <h2 id="flTitle"></h2><div id="flLead"></div><div id="flState"></div></div>
  <div id="flBar">${btn('flReset','取景复位')}${btn('flFold','收起控制台')}${btn('flExit','返回母舰')}</div>
  <aside id="flPanel"><div id="flSource"></div>

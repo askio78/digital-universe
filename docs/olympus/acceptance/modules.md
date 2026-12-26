@@ -16,7 +16,8 @@
 | DC | 舱压、双闸与损管 | damageKit damageOps damagePanel damageView pressure pressureBoundary pressureRig pressureSpec | damageOps evacuation pressure pressureRig | NAV EVA GRID | pressure | pressure pressureSpec pressureBoundary damageOps |
 | NAV | 全舰路网、换乘与工作点 | navigation passagePlot passages pathfinder walkGuide jumpPads travelPanel lift rescueLift rescueRail | passages passagePlot navigation jumpPads lift | DC EVA RING | walk pads | passages pathfinder navigation walkGuide |
 | EVA | 气闸、换舷与回舱 | eva | eva safety | GRID DC NAV | pilot | eva |
-| HAB | A01 住舱与生活空间 | habitat quarters locker interior promenade capacity | locker | NAV RING DC | walk | — |
+| GAIA | 盖亚、人员撤离与工蚁 | escape rescueRig gaiaCrew gaiaPerson gaiaPeople gaiaSpec gaiaAnts gaiaLane gaiaHome gaiaDeck gaiaDesk | escape gaiaCrew gaiaAnts gaiaLane gaiaHome | M02 G01 HAB RING DC NAV BOT CARGO GRID TIME R02 B1 FORGE | walk pads pressure energy | escape gaiaCrew gaiaHome |
+| HAB | A01 与 A02 住舱及公共段 | habitat quarters locker interior promenade capacity | locker | NAV RING DC | walk | — |
 | RING | 双环、接驳与转动 | loop rotation radial transfer | loop rotation transfer | NAV R02 HAB W05 | water | rotation |
 | G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk | crewWay lookout fieldDesk | NAV HAD M01 M02 | x02 pilot | — |
 | M01 | 分析室和水务接口 | analysisRoom | analysisRoom | G01 W05 W06 | water | — |

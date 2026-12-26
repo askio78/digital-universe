@@ -28,7 +28,7 @@ export function watchModels(scene,crew,fit){
    if(!a.leg&&a.job==='睡眠'){
     const d=Math.sign(z-100)
     o.position.set(x-.89,-.81,100+4.22*d)
-    o.rotation.set(d*Math.PI/2,0,d>0?Math.PI:0,'ZXY')
+    o.rotation.set(d*Math.PI/2,0,0,'ZXY')
    }else if(!a.leg){
     if(a.id==='mess'||a.id==='wash')o.position.x+=((a.i%4)-1.5)*1.04
     else if(a.id==='bridge')o.position.z+=(a.r.shift-1)*.72

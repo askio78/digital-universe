@@ -11,6 +11,7 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ gaia:()=>({home:homeWatch.s,units:antsOnBoard.s,crew:crew.list}),
  escape:(...a)=>a.length?escape.configure(...a):escape.state,
  isolate:id=>damage.start(id,'fire',true),evac:()=>damage.retreat(),
  read:()=>({

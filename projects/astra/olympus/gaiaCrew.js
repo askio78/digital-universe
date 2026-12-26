@@ -52,7 +52,8 @@ export function crewWatch(chart,dc,env={}){
      if(cars.has(key)||env.occupied?.(e.kind)){a.status='排队候车';continue}
      cars.set(key,a);a.car=key
     }
-    a.leg={id:e.to.id,t:0,total:e.kind==='walk'?e.cost/1.3:e.kind==='ring'?24:e.kind==='cross'?16:12,kind:e.kind,cost:e.cost}
+    const chamber=alarm==='M02'&&['cm2','co2'].includes(e.to.id)
+    a.leg={id:e.to.id,t:0,total:e.kind==='walk'?e.cost/1.3+(chamber?22:0):e.kind==='ring'?24:e.kind==='cross'?16:12,kind:e.kind,cost:e.cost}
    }
    const e=a.leg,to=map.nodes.get(e.id)
    if(!edgeOpen(dc,n,to,e.kind)){

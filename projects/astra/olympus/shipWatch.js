@@ -69,7 +69,7 @@ export function shipWatch(devices){
   devices.pipe?.advance(dt)
   devices.ore?.advance(dt)
   devices.forge?.advance(dt)
-  devices.crew?.advance(dt,seconds)
+  devices.crew?.advance(dt,devices.gaia?devices.gaia.s.seconds+dt:seconds)
   devices.ants?.advance(dt)
   devices.gaia?.advance(dt)
   if(!transit){devices.escape?.advance(dt,way,false);return}
