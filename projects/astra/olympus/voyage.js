@@ -16,7 +16,7 @@ export function recoveryFlight(boat,trip,save){
     if(trip.tick(dt))save()
     if(m.phase==='装载完成'||recall&&m.phase!=='采集'){
      trip.cancel();returning=true;boat.action()
-    }else if(['抵达','发现水冰'].includes(m.phase))trip.act()
+    }else if(['抵达','发现水冰','发现矿脉'].includes(m.phase))trip.act()
    }else{
     boat.step(dt,0,0,0)
     if(f.phase==='就座'){

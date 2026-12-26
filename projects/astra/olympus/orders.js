@@ -64,7 +64,7 @@ export function orders(live,rail,monitor,wake){
   const limit=Math.min(sources(all()).find(a=>a.id===select.value)?.kg||0,state.books[i].free)
   amount.max=job?15:limit||15
   $('kg').textContent=amount.value+' kg'
-  $('orderNow').disabled=live.flowCargo||live.returning||!!job||!limit||!!monitor.active()
+  $('orderNow').disabled=live.oreCargo||live.flowCargo||live.returning||!!job||!limit||!!monitor.active()
   $('orderNow').textContent=live.returning?'工蚁回运中':job?'配送中':monitor.active()?'入库作业中':!limit?state.books[i].free===0?(state.books[i].grey?'已预留回注空间':'接收罐已满'):'请先采集入库':state.demo?'开始演练':'确认申领'
   for(const el of [select,amount,dest,$('waterPractice')])el.disabled=!!job||!!monitor.active()
   if(live.returning||live.processing||source.state.pilot?.job||source.state.bLine?.had?.job)$('waterPractice').disabled=true
@@ -79,7 +79,7 @@ export function orders(live,rail,monitor,wake){
   $('ordersKey').textContent=live.lineBusy?'跨舱回运':live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
  }
  function use(demo,seed=false){
-  if(flow?.busy||demo&&live.state.order||job||live.returning||live.processing||monitor.active()||source.state.pilot?.job||source.state.bLine?.had?.job)return false
+  if(live.oreCargo||flow?.busy||demo&&live.state.order||job||live.returning||live.processing||monitor.active()||source.state.pilot?.job||source.state.bLine?.had?.job)return false
   if(seed&&(!demo||training.state.bLine?.had?.job||training.state.pilot?.job))return false
   if(seed){
    if(training.state.flow?.job)return false
@@ -133,7 +133,7 @@ export function orders(live,rail,monitor,wake){
   use(!state.demo,!state.demo&&!$('crossControls').hidden&&!demoRows.some(r=>r.sent)?'cross':preset?'returns':false)
  }
  $('orderNow').onclick=()=>{
-  if(job||live.flowCargo||live.returning||monitor.active())return
+  if(job||live.oreCargo||live.flowCargo||live.returning||monitor.active())return
   try{
    const order={id:select.value,to:selected(),kg:Number(amount.value)}
    if(order.to&&flow?.checkClean())throw Error('旋转接口已隔离 · 在分流台复验')
@@ -203,7 +203,7 @@ export function orders(live,rail,monitor,wake){
  }
  stock();show()
  function bridge(to=1,kg=1){
-  if(job||live.flowCargo||live.returning||monitor.active()||flow?.checkClean())return false
+  if(job||live.oreCargo||live.flowCargo||live.returning||monitor.active()||flow?.checkClean())return false
   const source=sources(all()).find(r=>r.kg>=kg)
   if(!source)return false
   const req={id:source.id,to,kg}

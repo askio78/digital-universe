@@ -6,7 +6,7 @@ export function returnPanel(state,live,rail,monitor,source,stock,wake){
  let queue=[],t=0,rate=1,done=0,status='',last='',book
  const rows=()=>source().rows(),data=()=>source().state
  const tasks=()=>queueFor(rows(),data(),Number(area.value),kind.value)
- const blocked=()=>live.flowCargo||live.lineBusy||live.busy||live.processing||monitor.active()||!state.demo&&live.state.order
+ const blocked=()=>live.oreCargo||live.flowCargo||live.lineBusy||live.busy||live.processing||monitor.active()||!state.demo&&live.state.order
  function load(){
   book=state.returns=recoveryBook(rows(),data())
   last=''

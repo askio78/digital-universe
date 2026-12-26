@@ -92,7 +92,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving,gr
   if(q.done){
    const finish=sortie.finish
    sortie=null;$('voyagePanel').hidden=true;close()
-   if(!q.recall)finish()
+   if(!q.recall||inventory.mineral)finish()
    else finishDuty(inventory.cargo?'已召回 · 20 kg 水冰留在艇上':'已召回 · 信使号停泊')
    return
   }
@@ -133,7 +133,7 @@ export function supply(scene,renderer,berth,boat,release,wake,renderReceiving,gr
   cam.fov=58;cam.aspect=innerWidth/innerHeight;cam.far=2800;cam.layers.set(0);project(dt)
   $('cargoLabel').textContent='S01　/　信使号 · 自动实采'
   $('supplyTitle').textContent=q.time?state.stage:q.phase
-  $('supplyNote').textContent='I–01　·　艇载 '+inventory.cargo+' kg　/　目标 R02 总仓'
+  $('supplyNote').textContent='I–01　·　'+(inventory.mineral?'矿样 ':'艇载 ')+inventory.cargo+' kg　/　目标 R02 总仓'
   $('voyageState').textContent=q.recall?'安全返航':q.time?'无人机作业':f.locked?'机库联锁':'远程跟踪'
   const fog=scene.fog;scene.fog=null
   try{renderer.render(scene,cam)}finally{scene.fog=fog}

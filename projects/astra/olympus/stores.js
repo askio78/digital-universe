@@ -33,6 +33,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
  function write(){
   const ok=log.write(encode(s),!!s.bLine?.had,!!s.pilot,!!s.flow,!!s.ore)
   if(panel.open)render()
+  if(s.ore)cargo()
   return ok
  }
  function unchanged(){
@@ -44,7 +45,7 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
  function cargo(){
   berth.depot.stock(s.ice)
   berth.bay.update(0,!!s.cargo)
-  $('inventory').textContent=!log.available()?'库存待导出 J':s.cargo?'样品 20 kg · 物资 J':'物资 J'
+  $('inventory').textContent=!log.available()?'库存待导出 J':s.ore?.box&&!s.ore.stock?'矿样锁定 · 物资 J':s.cargo?'样品 20 kg · 物资 J':'物资 J'
  }
  cargo()
  const berthed=()=>f.locked&&f.power==='断电'&&['停泊','就座'].includes(f.phase)
@@ -69,6 +70,31 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
    unchanged()
    deposit(s,row);save();return log.available()
   }
+ }
+ // Independent sealed ore carrier. The water tank and s.cargo stay unchanged.
+ live.mine=(seal,arrive)=>{
+  unchanged()
+  const why=outboundBlock()
+  if(why||batch||s.cargo||s.order||live.oreCargo||live.demo||live.processing||monitor.active()||monitor.duty()||
+     !berthed()||f.phase!=='停泊'||f.open||f.hatch||f.link||active()||!systems.slots.includes('TK-01'))
+   throw Error(why||'需空艇、锁泊断电、关闭双门及接通转接匣')
+  const helm=sortie({x:316,y:0,z:0},undefined,boat.desk)
+  const box={cargo:0,total:0,mineral:true},remote=expedition(helm.s,box,true)
+  let warning=''
+  const pilot=recoveryFlight(helm,remote,()=>{try{seal()}catch(e){warning=e.message}})
+  live.mining=live.oreCargo=true
+  monitor.beginDuty()
+  monitor.fly(box,dt=>{
+   const q=pilot.step(dt)
+   if(q.done)boat.syncPort()
+   field(remote.m,!q.done&&q.field)
+   if(q.phase==='前往冰体')q.phase='前往 I-01 矿脉'
+   return q
+  },()=>pilot.recall(),()=>{
+   live.mining=false
+   monitor.finishDuty(warning||(box.cargo?'矿样已返舰 · LC-01 保管':'已召回 · 未取样'),!!box.cargo&&!warning)
+   arrive()
+  },helm.s)
  }
  function fly(){
   try{unchanged()}catch{open();return}
@@ -125,6 +151,10 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   $('through').disabled=reserved||!berthed()||!slots.includes('TK-01')||(!unloading&&s.ice<16)||waterFull(live.rows())
   $('through').textContent=waterFull(live.rows())?'总仓净水位已满':!berthed()?'联运需回坞断电':!slots.includes('TK-01')?'联运需 TK-01':unloading?'卸货并联运 16 kg 至总仓':s.ice>=16?'低温仓 → 总仓 · 16 kg':'联运需 16 kg 水冰'
   $('liveBook').textContent='R02 实采　'+n+' 批 · 在仓净水 '+balance(live.rows())[0]+' kg · 已配送 '+totals(live.rows()).reduce((a,b)=>a+b,0)+' kg · 在架残料 '+balance(live.rows())[2]+' kg · 精矿 '+balance(live.rows())[1]+' kg'+(n?'　最近入库 S0'+s.r02.at(-1).sector:'')
+  if(s.ore){
+   const o=s.ore
+   $('liveBook').textContent+='　/　V5 '+(o.box?.id||'W06')+' · '+(o.tail?'精矿与矿尾已分柜':o.stock?'双位已签收':'封存中')+(o.filter?' · E02 已拆 1 枚':'')
+  }
   const books=accounts(totals(live.rows()),s.loops,s.flow?.grey)
   const sum=k=>books.reduce((n,b)=>n+b[k],0)
   const returns=recoveryBook(live.rows(),s)

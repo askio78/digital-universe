@@ -56,7 +56,7 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
    check(test===null,'请等待复验完成')
    const why=cause(kind)
    check(!why,holdNames[why])
-   if(freightKind(kind))check(!monitor.active()&&!monitor.duty()&&!live.busy&&!live.returning&&!live.lineBusy,'请等待货轨与工蚁释放')
+   if(freightKind(kind))check(!live.oreCargo&&!monitor.active()&&!monitor.duty()&&!live.busy&&!live.returning&&!live.lineBusy,'请等待货轨与工蚁释放')
    if(kind==='grey')check(!state.jobs?.[0],'E02 正在本地处理')
    if(kind==='lab')check(!owner.pilot?.job&&!f.job,'下游尚未释放')
    known=makeJob({...owner,r02:rows()},kind,options)

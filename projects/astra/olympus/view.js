@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {orePlant} from './orePlant.js'
 import {flowDesk} from './flowDesk.js'
 import {buildFlow} from './flowRig.js'
 import {flowPlant} from './flowPlant.js'
@@ -423,7 +424,7 @@ function platformNotice(slots){
  return !changes||confirm('DK-04 为任务选装平台，腹挂后会遮挡母港中孔。保留 B1 浓液回运线。确认本次装配？')
 }
 function applySlots(slots){
- if(mission.batch()){say('物资处理期间请保持当前配装');return false}
+ if(mission.live.oreCargo||mission.batch()){say('物资处理期间请保持当前配装');return false}
  if(portOps.sim.queue.length){say('母港调度中 · 请待泊位停稳后配装');return false}
  if(!eng.install(slots,lock.outside()?{x:0,y:0,z:0}:person))return false
  load(systems.slots);build(4);frame('mid')
@@ -459,7 +460,7 @@ $('exportFit').onclick=()=>{
 const inService=()=>!lock.outside()&&eng.occupied(person)>=0
 const inDriveHall=()=>!lock.outside()&&inTunnel(person)
 const hot=()=>engineState.phase!=='待机'
-const outboundBlock=()=>mission.batch()?'请等待物资批次结算':grid.held('cargo')?'起飞供电 · '+grid.held('cargo'):hot()?'主机未冷却':lock.exposed()?'气闸作业中':portOps.sim.queue.length?'母港正在调度':boat.desk.reason(boat.desk.s.home)||boat.desk.reason(boat.desk.s.target)
+const outboundBlock=()=>mission.live.oreCargo?'矿物工单 · 保留艇位':mission.batch()?'请等待物资批次结算':grid.held('cargo')?'起飞供电 · '+grid.held('cargo'):hot()?'主机未冷却':lock.exposed()?'气闸作业中':portOps.sim.queue.length?'母港正在调度':boat.desk.reason(boat.desk.s.home)||boat.desk.reason(boat.desk.s.target)
 const ignitionBlocked=()=>pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
 $('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
 $('ignite').onclick=()=>{motor.toggle(ignitionBlocked());if(engineState.phase==='预热')checked=0;wake()}
@@ -1645,7 +1646,9 @@ $('hangarEntry').onclick=()=>visitHangar(boat.desk.s.home.d)
 window.addEventListener('resize',size)
 build(4);size()
 const position=()=>floorPosition(trafficState)
-const watch=shipWatch({pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const ore=orePlant({live:mission.live,grid,pressure,orders:waterRoute,monitor,rings,drive,rail,wake,
+ home:()=>boat.s.berth.id,canUnload:()=>boat.s.locked&&boat.s.power==='断电'&&!boat.s.hatch&&!boat.s.link&&!boat.s.open&&!mission.batch()})
+const watch=shipWatch({ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
@@ -1850,7 +1853,7 @@ function animate(now){
  pm.refresh()
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
- if(fl.open()){fl.draw(now);return}
+ if(fl.open()){if(mission.live.mining)monitor.draw(dt);fl.draw(now);return}
  if(monitor.walking()){
   monitor.draw(dt)
   const link=monitor.link()

@@ -92,7 +92,7 @@ export function process(s,id,slots,berthed){
  }
  return true
 }
-export function expedition(f,s){
+export function expedition(f,s,ore=false){
  const m={recall:false,phase:'待命',t:0,duration:1}
  function set(phase,duration=1){Object.assign(m,{phase,duration,t:0})}
  function launch(){
@@ -104,7 +104,7 @@ export function expedition(f,s){
  function act(){
   if(m.phase==='待命')launch()
   else if(m.phase==='抵达')set('扫描',4)
-  else if(m.phase==='发现水冰')set('采集',cycleTime)
+  else if(m.phase==='发现水冰'||m.phase==='发现矿脉')set('采集',cycleTime)
   else if(m.phase==='装载完成')set('待命')
  }
  function tick(dt){
@@ -124,7 +124,7 @@ export function expedition(f,s){
    f.a=a.a*(1-v);f.bank=a.bank*(1-v)
    thrust(f,prev,dt)
    if(m.t===1)set('抵达')
-  }else if(m.phase==='扫描'&&m.t===1)set('发现水冰')
+  }else if(m.phase==='扫描'&&m.t===1)set(ore?'发现矿脉':'发现水冰')
   else if(m.phase==='采集'&&m.t===1){
    s.cargo=20;s.total+=20;set('装载完成')
    return true
