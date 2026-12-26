@@ -1,3 +1,4 @@
+import {laneModel} from './gaiaLane.js'
 import {ants} from './gaiaAnts.js'
 import {crewWatch} from './gaiaCrew.js'
 import {watchModels} from './gaiaPeople.js'
@@ -1689,7 +1690,9 @@ const crew=crewWatch(()=>guide.current(),pressure,{
 crew.add(5,true)
 const showCrew=watchModels(scene,crew,()=>portOps.s.fit)
 const antsOnBoard=ants(crew,{power:()=>grid.powered('shop')&&grid.main(),alarm:()=>!!pressure.s.id,
+ request:()=>inside&&rail.offset===90&&rail.hub===201&&Math.abs(localX()-31.5)<3.6,
  busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
+let showLane
 const watch=shipWatch({ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
@@ -1875,6 +1878,8 @@ function simulate(dt){
  watch.advance(dt)
  rescueView()
  showCrew(inside,position(),watch.seconds)
+ if(inside&&rail.offset===90&&rail.hub===201)showLane??=laneModel(scene,antsOnBoard)
+ showLane?.(inside?position():{})
  emergencyRail.sync();rig.sync()
  syncRadiators(dt)
  if(inside||mode==='insidePlan')pmWall.sync(grid)

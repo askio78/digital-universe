@@ -45,13 +45,13 @@ export function demands(v={}){
  const drive=v.phase&&v.phase!=='待机'&&v.phase!=='冷却'
  return {
   life:1.05+Math.min(.36,Math.max(0,n('damage'))), // evacuation pumps + independent lift test
-  crew:.25+.48*Number(!!v.lift)+.35*Number(!!v.lock)+.33*Number(!!v.recovery)+.12*Number(!!v.doors),
+  crew:.25+.48*Number(!!v.lift||!!v.cross)+.35*Number(!!v.lock)+.33*Number(!!v.recovery)+.12*Number(!!v.doors),
   pump:.18+.19*Math.min(2,n('rings')),
   port:.05+(v.port?(v.central?1.8:1.2):0),
   line:.03+.48*rate('line'),
   cargo:.12+1.55*rate('cargo'),
   water:.08+Math.min(.145,n('flow'))+.36*rate('delivery')+.38*Math.min(13,n('water')),
-  shop:.09+.88*Math.min(2,n('shops'))+(v.repair ? .38:0)+Math.max(0,Math.min(.88,n('forge'))),
+  shop:.09+((v.gaia?.charge||0)+(v.gaia?.work||0))/1e6+.88*Math.min(2,n('shops'))+(v.repair ? .38:0)+Math.max(0,Math.min(.88,n('forge'))),
   pilot:Math.min(.060,Math.max(0,n('pilot'))),
   hades:Math.min(.54,Math.max(0,n('hades'))),
   scan:.16,

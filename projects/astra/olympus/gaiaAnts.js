@@ -17,7 +17,7 @@ export function team(index){
  return arr
 }
 export function ants(crew,env={}){
- const s={batch:0,units:team(0),serial:0,job:null,records:[],power:0,loss:0,hold:'',parked:true,shutdown:false}
+ const s={batch:0,units:team(0),serial:0,job:null,records:[],power:0,loss:0,hold:'',parked:true,shutdown:false,lane:null,queue:[],charging:0,recalls:0}
  function expand(index){
   if(index!==s.batch+1||index>2||s.job&&!s.job.done)return false
   const old=new Map(s.units.map(u=>[u.core,u]))
@@ -27,6 +27,7 @@ export function ants(crew,env={}){
  const current=()=>s.units.find(u=>u.core===s.job?.core)
  function reason(kind,drill=false){
   const spec=tasks[kind]
+  if(s.shutdown)return '消防隔离 · 复查电池与触点'
   if(!spec)return '未登记的任务'
   if(s.job&&!s.job.done)return '先完成当前工单'
   if(env.alarm?.())return '隔离或失电 · 停单'
@@ -44,6 +45,13 @@ export function ants(crew,env={}){
   return ''
  }
  function assign(kind,mode=0,drill=false){
+  if(![0,1,2].includes(mode))return false
+  if(kind==='alert'&&s.job?.kind==='life'&&!s.job.done&&!s.job.stop){
+   const a=s.job
+   s.recalls++
+   Object.assign(a,{kind:'alert',mode,t:0,duration:14,interrupted:true,from:meal(a.t).z})
+   return true
+  }
   const warning=reason(kind,drill)
   if(warning){s.hold=warning;return false}
   const [i,operator,duration]=tasks[kind]
@@ -61,8 +69,14 @@ export function ants(crew,env={}){
  }
  function confirm(){
   const a=s.job
-  if(!a||a.done||env.alarm?.()||env.power&&!env.power())return false
-  if(a.stop){a.stop='';return true}
+  if(s.shutdown||!a||a.done||env.alarm?.()||env.power&&!env.power())return false
+  if(a.stop){
+   if(!a.drill&&['keys','steps','jet','swap'].includes(a.kind)&&!crew.onPost(a.operator))return false
+   a.stop='';return true
+  }
+  if(a.kind==='alert'&&a.mode&&a.t>=4.7){
+   a.t=a.mode===1?0:4.7;a.mode=0;a.recovered=true;return true
+  }
   if(a.kind==='work'&&a.t===gate&&a.held){a.held=false;return true}
   return false
  }
@@ -74,22 +88,65 @@ export function ants(crew,env={}){
    status:a.kind==='work'?'Q01 待检，未入库':a.kind==='alert'?'仅本段已清空':'已完成'}
   s.records.unshift(receipt);s.records.length=Math.min(16,s.records.length)
  }
+ function dock(){
+  if(s.shutdown||env.alarm?.())return []
+  // One housing berth for the responding ball drive. Other mobile units
+  // share a separate maintenance port. Fixed installations keep their feeds.
+  const mobile=s.units.filter(u=>u.i&&!u.job)
+  const eligible=u=>u.wh<u.max*(u.charge?.97:.83)
+  const home=mobile.find(u=>u.i===1&&!u.j&&eligible(u))
+  const q=mobile.filter(u=>(u.i!==1||u.j)&&eligible(u)).sort((a,b)=>a.wh-b.wh||a.core.localeCompare(b.core))
+  s.queue=q.slice(1).map(u=>u.core)
+  return [home,q[0]].filter(Boolean)
+ }
+ function demand(){
+  const a=s.job
+  const running=a&&!a.done&&!a.stop&&!(a.kind==='work'&&a.t===gate&&!a.approved)&&!(a.kind==='alert'&&a.t>=5.3)
+  return {charge:dock().length*180,work:running?watts[current().i]:0}
+ }
+ function lane(){
+  const a=s.job
+  if(!a||a.done||a.kind!=='alert')return null
+  const q=alertFrame(a.t,a.mode)
+  if(a.interrupted){
+   q.z=a.from+(q.z-.04)*(cover.stop-a.from)/(cover.stop-.04)
+   q.empty=q.z-.45>=1.8
+  }
+  q.permit=!!(q.empty&&q.locked&&!a.stop&&!s.shutdown&&q.permit)
+  return q
+ }
+ function fire(on){
+  if(!on&&(env.alarm?.()||env.power&&!env.power()))return false
+  s.shutdown=on
+  if(on&&s.job&&!s.job.done)s.job.stop='消防隔离 · 禁止自动恢复'
+  return true
+ }
  function advance(dt){
   const a=s.job
-  s.power=0;s.loss=0
+  if(!(Number.isFinite(dt)&&dt>0))return
+  const supply=!s.shutdown&&!env.alarm?.()&&(!env.power||env.power())
+  const charging=supply?dock():[]
+  for(const u of s.units){
+   u.charge=charging.includes(u)
+   if(u.charge)u.wh=Math.min(u.max,u.wh+153*dt/3600)
+  }
+  s.power=s.charging=charging.length*180;s.loss=charging.length*27
   if(!a||a.done)return
   const u=current()
-  if(env.alarm?.()||env.power&&!env.power()||a.kind==='work'&&env.busy?.()){
+  if(!supply||a.kind==='work'&&env.busy?.()){
    a.stop='安全停单 · 复核后恢复';return
   }
   if(a.stop)return
   if(!a.drill&&['keys','steps','jet','swap'].includes(a.kind)&&!crew.onPost(a.operator)){
    a.stop='监护离岗 · 等待复核';return
   }
-  const until=a.kind==='work'&&!a.approved?gate:a.duration
+  if(a.kind==='life'&&(env.request?.()||u.wh<.21*u.max)){
+   a.kind='return';a.from=meal(a.t).z;a.t=0;a.duration=3.7;s.recalls++
+  }
+  const until=a.kind==='alert'&&a.mode?5.3:a.kind==='work'&&!a.approved?gate:a.duration
   const run=Math.min(until-a.t,dt)
   if(run<=0)return
-  s.power=watts[u.i];u.wh=Math.max(0,u.wh-run*s.power/3600)
+  const w=a.kind==='alert'&&a.t>=5.3?0:watts[u.i];s.power+=w;u.wh=Math.max(0,u.wh-run*w/3600)
   a.t=Math.min(until,a.t+run)
   if(a.t>=a.duration)complete(a)
  }
@@ -101,8 +158,9 @@ export function ants(crew,env={}){
   if(a.kind==='work')return a.t===gate&&!a.approved?(a.held?'异常扣留 · 封签复查':'等待人工核签'):transfer(a.t).phase+' · '+transfer(a.t).owner
   if(a.kind==='swap')return exchange('B01','L02',a.t).phase
   if(a.kind==='alert')return alertFrame(a.t,a.mode).stage
+  if(a.kind==='return')return '人行优先 · 退避中'
   if(a.kind==='life')return meal(a.t).stage
   return roster[a.operator].name+' · 监护中'
  }
- return {s,current,assign,advance,confirm,reason,sign,expand,status}
+ return {s,demand,lane,fire,current,assign,advance,confirm,reason,sign,expand,status}
 }

@@ -141,6 +141,11 @@ export function prometheus(){
    if(id==='drive')lag+=actual*heat
    else loss+=actual*heat
    work+=actual*(1-heat)
+   if(id==='shop'&&actual&&values.gaia?.charge){
+    // Correct the shop's generic fraction to the measured charger split.
+    const delta=(.15-heat)*values.gaia.charge/1e6
+    loss+=delta;work-=delta
+   }
   }
   for(const b of branches)allocate(b)
   if(s.starting){
