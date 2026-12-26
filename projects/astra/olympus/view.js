@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {forgeDesk} from './forgeDesk.js'
 import {forgePlant} from './forgePlant.js'
 import {buildForge} from './forgeRig.js'
 import {buildOre} from './oreRig.js'
@@ -297,7 +298,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.46.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.47.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()
@@ -935,6 +936,9 @@ window.addEventListener('keydown',e=>{
   if(e.code==='KeyN'){$('travelKey').click();wake();return}
   if(e.code==='KeyK'&&guide.target){guide.toggle();wake();return}
   if(['KeyW','KeyA','KeyS','KeyD','KeyR','KeyF','KeyT','Space','KeyQ'].includes(e.code))guide.stop()
+ }
+ if(e.code==='KeyG'&&e.shiftKey&&!e.repeat&&!boat.pilot()&&forge.local){
+  e.preventDefault();hf.show(true);return
  }
  if(e.code==='KeyU'&&e.shiftKey&&!e.repeat&&!boat.pilot()&&dm.local()){
   e.preventDefault();dm.show(true,({'EX-01':'load',window:'load',C01:'load',Q01:'qc',freight:'mill',depot:'rack',rack4:'rack',E02:'filter'})[dm.local()]);return
@@ -1691,6 +1695,7 @@ const nav=travelPanel(guide,trafficState,wake,quick,({block,site},dest)=>{
  if(site.plane==='R02')rail.liveStock=rail.delivery.demo?waterRoute.training:mission.live
  say('已传送 · '+(site.id===dest.id?dest.name:'EX-01 登艇廊')+(site.label==='传送'?'':' · '+site.label))
 })
+const hf=forgeDesk({plant:forge,renderer,rig:forgeRig,guide,release,wake,chooseRoute,repair})
 const dm=oreDesk({plant:ore,renderer,position,inside:()=>inside,guide,wake,release,chooseRoute})
 const fl=flowDesk({plant:splitter,orders:waterRoute,renderer,position,inside:()=>inside,guide,wake,release,chooseRoute})
 const pl=pilotDesk({camera,orbit,pipe,orders:waterRoute,grid,live:mission.live,position,inside:()=>inside,wake,frame,chooseRoute,guide})
@@ -1703,6 +1708,10 @@ const dcPanel=damagePanel({pressure,rig,grid,backup,position,guide,damage,frame,
 $('dcFeature').onclick=()=>$('pressure').click()
 $('stationEntry').onclick=()=>{if(!inside)$('enter').click();if($('travel').hidden)$('travelKey').click();$('padsAll').click()}
 const updateHud=hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>inside?4:stage,release})
+if(/^#forge(Drill|Fit|Mill|Swap|Gate|Scan|Cover|Rail)$/.test(location.hash)){
+ if(location.hash==='#forgeDrill')forge.use(true,true)
+ hf.show(true,({Mill:'mill',Swap:'swap',Gate:'lock',Scan:'scan',Cover:'cover',Rail:'rail'})[location.hash.slice(6)])
+}
 if(/^#ore(Drill|Fit|Cell|Rack|Mill|Filter)$/.test(location.hash)){
  if(location.hash==='#oreDrill')ore.use(true,true)
  dm.show(true,({Rack:'rack',Mill:'mill',Filter:'filter'})[location.hash.slice(4)])
@@ -1886,6 +1895,8 @@ function animate(now){
  pm.refresh()
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
+ $('hfLocal').hidden=!inside||!forge.local
+ if(hf.open()){if(mission.live.mining)monitor.draw(dt);hf.draw(now);return}
  if(dm.open()){if(mission.live.mining)monitor.draw(dt);dm.draw(now);return}
  if(fl.open()){if(mission.live.mining)monitor.draw(dt);fl.draw(now);return}
  if(monitor.walking()){

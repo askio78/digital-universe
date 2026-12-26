@@ -130,7 +130,7 @@ export function hadesDesk({camera,orbit,intake,waterRoute:orders,pressure:dc,per
  })
  $('hxReport').onclick=()=>{
   const q=intake.snapshot()
-  const data={version:'0.46.0',station:'HAD-01',units:'kg, ship seconds, kN, kN m',demo:q.demo,
+  const data={version:'0.47.0',station:'HAD-01',units:'kg, ship seconds, kN, kN m',demo:q.demo,
    mass:{p01:q.piped,m02:q.free,b1:q.transit,seated:q.received,rail:q.moving,held:q.held,total:(intake.data().recovered||[])[4]||0},
    boxes:q.line||{loads:[]},carriage:q.pose,inspection:q.inspection,checks:q.checks,sealAlarm:q.alarm,pressure:dc.state('HAD').p,emergency:dc.s.shelter,
    feeder:grid.s.feeds.hades,assumptions:{...proof,...q.trial},check:q.load,events:q.events}
