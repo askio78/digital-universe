@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-26　档案 1.88　｜　现役 [V0.46.0](https://github.com/askio78/digital-universe/tree/v0.46.0) · 施工末段 [da5c20b](https://github.com/askio78/digital-universe/commit/da5c20bfbcaa79fe3dee5e3fb01cffdf5ac2c80f)**　回退 [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0)。[隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreFit) · [总装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#aboard) · [手册](assets/olympus/Olympus-V046-Guide.pdf)
+**2026-12-26　档案 1.89　｜　现役 [V0.46.0](https://github.com/askio78/digital-universe/tree/v0.46.0) · 施工末段 [da5c20b](https://github.com/askio78/digital-universe/commit/da5c20bfbcaa79fe3dee5e3fb01cffdf5ac2c80f)**　回退 [V0.45.0](https://github.com/askio78/digital-universe/tree/v0.45.0)。[隔离演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) · [实采](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreFit) · [总装](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#aboard) · [手册](assets/olympus/Olympus-V046-Guide.pdf)
 
 ## 已交付
 
@@ -12,4 +12,4 @@
 
 ## 下一步
 
-**V0.47.0 赫菲斯托斯与雅典娜 · 先评审 M02 与 O2 首件。** 保留 R01、R02 的船员工作和生活空间。V0.48.0 再加入 12 名船员。左舷独立工业舱只预留，不接管、不连产。大型功能区按[扩建原则](docs/olympus/expansion-046.md)比选。[计划和实装台账](docs/olympus/Olympus-V046-Plan.xlsx) · [交接](HANDOFF.md)
+**V0.47.0 赫菲斯托斯与雅典娜 · [三维评审](docs/olympus/forge-047.md)待确认。** 拟在 M02 后端加工 O2 号平台 02 板压线护盖。传件筒与原工具背板冲突。核准穿壁、承力和救援前不得安装。 保留 R01、R02 的船员工作和生活空间。V0.48.0 再加入 12 名船员。左舷独立工业舱只预留，不接管、不连产。大型功能区按[扩建原则](docs/olympus/expansion-046.md)比选。[计划和实装台账](docs/olympus/Olympus-Plan-1.89.xlsx) · [交接](HANDOFF.md)

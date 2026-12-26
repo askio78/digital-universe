@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.46.0](docs/olympus/demeter.md)　·　档案 1.88**　[得墨忒耳单批](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) 采用回送座下接双腔。十岗按 Shift + U。保留 V4，首箱或拆芯另写 V5。S04 先行，B1 不变。左舷独立工业舱只预留。下一步为 V0.47.0 首件评审。
+**现役 [V0.46.0](docs/olympus/demeter.md)　·　档案 1.89**　[得墨忒耳单批](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill) 采用回送座下接双腔。十岗按 Shift + U。保留 V4，首箱或拆芯另写 V5。S04 先行，B1 不变。左舷独立工业舱只预留。[V0.47.0 首件三维评审](https://askio78.github.io/digital-universe/docs/olympus/forge-047.html#overview)已出稿，等舰长确认，未施工。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

@@ -1,5 +1,9 @@
 # 版本保留与恢复
 
+## 档案 1.89 · 首件评审增量
+
+GitHub 取本次评审提交。也可校验 08 内 1.88 的 V046–beedb71 完整工程包，解到空目录副本，再覆盖同一提交号的 1.89 评审增量 ZIP。先核报告摘要、ZIP 注释和 CRC，保留原包。按[重建说明](../../projects/astra/reviews/forge-047/README.md)复算和打包。只看图可直接从 03 下载独立 HTML。00 为交接与台账。无运行版和存档升级。
+
 ## 档案 1.88 · V0.46.0 完整恢复
 
 GitHub 取 v0.46.0。08 的工程包为独立全量，先比对报告 SHA-256，使用 `xz -dk` 解外层、`unzip -t` 测试后解入空目录。在 projects/astra 运行 `npm ci --ignore-scripts` 和 `node build-olympus.mjs`。比较主入口、固定页 assets/olympus/versions/v0.46.0/index.html 及 03 离线版。06 末段源码为 da5c20b，阶段包解开后在 stages 内执行 `sha256sum -c CHECKPOINTS.sha256`。各阶段回退只用副本。
