@@ -5,6 +5,7 @@ import {hadesDesk} from './hadesDesk.js'
 import {buildHades} from './hadesRig.js'
 import {deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {buildPilot} from './pilotRig.js'
+import {buildForge} from './forgeRig.js'
 import {buildOre} from './oreRig.js'
 import {oreDesk} from './oreDesk.js'
 import {orePlant} from './orePlant.js'
@@ -196,7 +197,7 @@ function frame(id){
  if(id==='x02')hx.toggle(true)
  if(id==='pilotRun')pl.toggle(true)
  const historical=['fleet','hades','harbour'].includes(id)
- mineralRig.root.visible=splitRig.root.visible=pipeRig.root.visible=hades.root.visible=stage===4&&!historical
+ forgeRig.root.visible=mineralRig.root.visible=splitRig.root.visible=pipeRig.root.visible=hades.root.visible=stage===4&&!historical
  berth.hangars.world.visible=berth.craft.visible=!historical&&stage>=4
  if(id==='hangars')flightDesk.toggle(true)
  wake()
@@ -313,6 +314,9 @@ async function exportAssembly(portOnly){
    const demeter=copy.getObjectByName(mineralRig.root.name)
    demeter.visible=true
    demeter.traverse(o=>{if(o.userData.indicator)remove.push(o)})
+   const hf=copy.getObjectByName(forgeRig.root.name)
+   hf.visible=true
+   copy.userData.hephaestus={order:'WO-047-02',plate:[348.6,-1.657,-37.78],berth:'M02',access:['forgeDuty','forgeMill','forgeWatch'],pressurised:false}
    copy.userData.demeter={location:[323.39,-11.5,3.1],single:true,solid:'S04',industrial:false}
    const flow=copy.getObjectByName(splitRig.root.name)
    flow.visible=true
@@ -646,7 +650,8 @@ const splitter=flowPlant(mission.live,waterRoute,grid,pressure,drive,rings,monit
 const pipe=pilotFlow(mission.live,waterRoute,grid,pressure,wake)
 const splitRig=buildFlow(ship)
 const mineralRig=buildOre(ship)
-stages[4].push(splitRig.root,mineralRig.root)
+const forgeRig=buildForge(ship)
+stages[4].push(splitRig.root,mineralRig.root,forgeRig.root)
 const pipeRig=buildPilot(ship,crewHall)
 stages[4].push(pipeRig.root)
 const intake=hadesCargo(mission.live,waterRoute,grid,pressure,wake)

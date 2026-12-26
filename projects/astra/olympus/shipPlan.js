@@ -23,6 +23,12 @@ import {bayX} from './stockWalk.js'
 // Hull coordinates in metres. The ring deck's walking x is arc length,
 // walking z is the cross-deck coordinate. Do not project the flat atlas.
 export {ringPoint}
+import {units as forgeUnits,reserved as forgeReserve} from './forgeSpec.js'
+export function outfitted(fit){
+ const names=['HF 制件台','HF 双闸筒','工蚁外轨','02 换件桥','交班','穿装','工具拆装','回转','观测岗','抽换']
+ return equipped(fit).concat([...Object.values(forgeUnits),...Object.values(forgeReserve)]
+  .map((box,i)=>({id:names[i],k:11,box,hub:0,angle:0,planned:i>=4})))
+}
 export const groups=[
  ['指挥',0xb4a0ff,'舰桥、L01 主井与右舷 L01-B 应急井'],
  ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
@@ -34,7 +40,8 @@ export const groups=[
  ['母港',0x79ecd9,'C 方案 · L03、短颈检修层、中空弧轨、01 安全台与三个泊位'],
  ['哈迪斯',0xff986a,'右舷 X02 · 实色为 HAD-01、双桁架和密封侧取。中层处理、底层塔尔塔罗斯及下挂架预留'],
  ['波塞冬',0xffb44d,'P-01 · M02 至 LC-01 固定管已接通。双端隔离，箱管按批互斥，X02 封帽支段虚线预留'],
- ['得墨忒耳',0xf8b945,'LC-01 座下双腔 · 固体复秤与独立滤芯样件。抽换带、备位与左舷独立工业舱留空']
+ ['得墨忒耳',0xf8b945,'LC-01 座下双腔 · 固体复秤与独立滤芯样件。抽换带、备位与左舷独立工业舱留空'],
+ ['首件维修',0x55e3bf,'雅典娜与赫菲斯托斯 · M02 制件、双闸筒、工蚁外轨与 02 横桥。交班与检修留空。']
 ]
 // Use the station datums and shoulder profile of the actual passenger loop.
 export function portBlocks(fit=fittings()){
@@ -221,7 +228,8 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   ['双舷货梯',5,[317.92,26,-38.8],false,129],['通高机务间',4,[282,35,58],true,69],
   ['普罗米修斯',6,[558,-9,0],false,118],['PM-X 扩建位',6,[593,-9,11],false,47,0,true],
   ['P-01 固定管',9,[330,-6,-12],false,58],['X02 封帽预留',9,[322.5,-10.3,-33],true,48,0,true],
-  ['下接双腔',10,[323.39,-11.5,3.1],true,12],['左舷工业预留',10,[316,-16,64],false,82,0,true]]
+  ['下接双腔',10,[323.39,-11.5,3.1],true,12],['左舷工业预留',10,[316,-16,64],false,82,0,true],
+  ['HF 首件维修',11,[351,-.3,-32],true,29],['船员与检修预留',11,[351,0,-24],false,22,0,true]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -233,7 +241,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned,vessel,owner} of equipped(portOps?.s.fit)){
+  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit)){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}
