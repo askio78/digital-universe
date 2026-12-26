@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111b"><title>奥林匹斯号 · 盖亚 · 舰员生活与人机协作 ｜ V0.48.0 三维评审</title>
+<style>/*CSS*/#detail strong,#detail a{color:#85edda}#plot{max-width:96%;overflow:hidden;text-overflow:ellipsis}body.clear #plot{bottom:15px}.card{font:12px/1.7 system-ui;color:#b4c9d9;margin:6px 0 9px;padding:6px 9px;border-left:3px solid var(--sw,#7fdbcd);background:#142637}.card i{color:#91ffdd;float:right;font-style:normal}.card b{color:white}#metrics b{font-size:15px}#plot{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:48px;text-align:center;white-space:nowrap;border:1px solid #47637a;background:#071624ed;border-radius:7px;padding:7px 13px;color:#ffe1ae;font:500 14px/1.35 var(--mono);pointer-events:none}
+@media(max-width:720px),(max-height:530px){#plot{bottom:26px;font-size:11px;padding:4px 6px}}
+@media(max-width:410px){#content .over{display:none}#content h1{font-size:17px}}
+</style>
+<noscript><style>body{display:block}header,nav,footer,#dock,#viewName,#tool,#scale,#legend,#zoom{display:none}main,#stage{display:block;height:100%}@media(max-width:410px){#content .over{display:none}#content h1{font-size:17px}}
+</style></noscript></head><body>
+<header>
+<div class="brand"><svg viewBox="0 0 46 46" aria-hidden="true"><path d="m23 3 20 36H3Z" stroke="#86d6ff" stroke-width="2" fill="none"/><path d="M10 37 23 15l6 10h-5l-1-2-8 14m12-8h6l4 8h-5Z" fill="#d4eeff"/><path d="M3 39 12 23h5L8 39Z" fill="#ff9845"/></svg>
+<div><b>奥林匹斯号</b><small>OLYMPUS–01</small></div></div>
+<div class="headline">工程档案 1.92 <span> / </span> 盖亚 · 舰员生活与人机协作</div>
+<div class="status">V0.48.0 <b>方案评审</b></div>
+<div class="top"><button id="global"></button><button id="helpKey"></button></div>
+</header>
+<nav id="nav" aria-label="评审章节"></nav>
+<main>
+<section id="stage" aria-label="旋转与缩放三维模型">
+<canvas id="view" tabindex="0"></canvas><svg id="leaders"></svg><div id="pins"></div>
+<div id="viewName"><i></i><span></span></div><div id="tool"><button id="tags"></button><button id="reset"></button><button id="maximise"></button></div>
+<div id="plot" hidden><div id="readings"></div></div><div id="scale"><span></span><b></b></div><div id="legend"></div>
+<div id="zoom"><button id="plus" aria-label="放大">＋</button><button id="minus" aria-label="缩小">−</button></div>
+<div id="loading"><div id="loadtext"><span id="startup"></span><noscript>请启用 JavaScript 或查看 <a href="https://askio78.github.io/digital-universe/docs/olympus/crew-048.pdf">评审图册</a></noscript></div></div>
+</section>
+<aside id="dock">
+<div id="content"><div class="over"><span id="code"></span><i></i><small>设计评审</small></div>
+<h1 id="title"></h1><p id="lead"></p>
+<div class="controls"><div id="modes"></div><div id="motor"><button id="toggle"></button><input id="phase" aria-label="演示进度" type="range" min="0" max="359.9" step="0.1" value="0"><output id="degrees"></output></div>
+<label id="option"><input type="checkbox" id="extra"><span id="extraText"></span></label></div>
+<section id="state" aria-live="polite"><b id="sub"></b><p id="explain"></p></section>
+<div id="detail"></div><div id="metrics"></div><p id="note"></p>
+</div>
+<div class="pager"><button id="prev"></button><span id="count"></span><button id="next"></button></div>
+</aside>
+</main>
+<footer><span id="hint">左键旋转　·　滚轮缩放　·　右键平移　·　双击复位</span><span>现役 V0.47.0　/　独立评审模型</span><a href="https://askio78.github.io/digital-universe/docs/olympus/crew-048.pdf" target="_blank" rel="noopener">评审图册 ↗</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/crew-048.md" target="_blank" rel="noopener">评审说明 ↗</a></footer>
+<dialog id="help"><form method="dialog"><button class="close" aria-label="关闭">×</button></form><h2>如何审阅方案</h2>
+<p>拖动旋转，双指或滚轮缩放，双指平移或按住右键拖动。双击模型复位。点右上角图标可切换标注或专注看图。</p>
+<p>按 1–8 切换章节，← → 翻页，空格播放或暂停演示，R 复位，F2 收放界面，Esc 返回。视角变化不影响设备设定。</p>
+<p>分解、剖视和线宽仅为展示。尺寸以原位为准。各页图例区分现役、候选与禁入范围。断点表示未开通，虚线只示连接意向。</p>
+<p>这里是独立规划图，尚未施工，不操作母舰或读取个人存档。已安装的设备可在<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#aboard" target="_blank" rel="noopener">现役入口 ↗</a>查看。</p></dialog>
+<script>/*JS*/</script></body></html>
