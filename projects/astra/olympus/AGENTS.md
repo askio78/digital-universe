@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.46.0 得墨忒耳单批
+
+先看[下接双腔与保管](../../../docs/olympus/demeter.md)。oreSpec 为坐标源，orePlant 接舰时，oreLedger 校验 V5。W05 与矿料分时，B1 和 P-01 保留，其他区暂只入库。左舷独立工业舱未施工。改动后复核 oreRig.test.js 和 acceptance/oreRelease.py。水务先查实际写入代际，旧代快照仅用于验证保留。
+
 ## V0.45.0 分流与回程
 
 先看[实装边界](../../../docs/olympus/flow.md)。flowSpec.js 为坐标源。复用 flowPlant、flowJobs、V4 与舰时。保留 B1 及 X02 断口。改动后运行 acceptance/flowRelease.py，关闭快捷传送复验六岗、离岗、旧代与成品。

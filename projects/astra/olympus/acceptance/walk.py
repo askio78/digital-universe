@@ -863,9 +863,17 @@ def accept(page, test):
         return
 
     if test == "water":
+        # The first cross-ring order forks V4. The original V1 must remain
+        # byte-identical, even after HAD-01 and P-01 transactions in V4.
+        def earlier():
+            return page.evaluate("localStorage.getItem('olympus.water.v1')")
+
         def inventory():
             page.wait_for_function("!checkShip.saving()")
-            return page.evaluate("JSON.parse(localStorage.getItem('olympus.water.v1'))")
+            return page.evaluate("JSON.parse(localStorage.getItem('olympus.water.v4') || localStorage.getItem('olympus.water.v1'))")
+
+        def retained():
+            return earlier()==base and page.evaluate("['v2','v3','v5'].every(v=>!localStorage.getItem('olympus.water.'+v))")
 
         def change(selector, value):
             page.locator(selector).evaluate("""(e,v)=>{
@@ -933,6 +941,10 @@ def accept(page, test):
                 walk("O1")
                 click("#ordersKey")
             advance(180)
+            if station == 0:
+                base=earlier()
+                assert inventory()["r02"][0]["sent"] == [5, 0, 0]
+        assert inventory()["schema"] == "olympus/water/4" and retained()
         assert inventory()["r02"][0]["sent"] == [5, 5, 5]
         click("#loopTab")
         for station in range(3):
@@ -1007,25 +1019,21 @@ def accept(page, test):
         page.reload()
         advance(20)
         assert inventory() == saved
-        def second():
-            page.wait_for_function("!checkShip.saving()")
-            return page.evaluate("JSON.parse(localStorage.getItem('olympus.water.v2'))")
-
         walk("had1")
         tap("e")
         assert page.is_visible("#hxDock")
-        assert second() is None and not page.evaluate("checkShip.hades().demo")
+        assert inventory()==saved and retained() and not page.evaluate("checkShip.hades().demo")
         click("#hxStart")
         assert "确认实采" in page.inner_text("#hxStart")
-        assert second() is None
+        assert inventory()==saved and retained()
         click("#hxStart", 88)
-        v2 = second()
-        on_rail = v2["bLine"]["had"]["job"]
+        rail_doc = inventory()
+        on_rail = rail_doc["bLine"]["had"]["job"]
         assert on_rail["kg"] == 2 and 7 <= on_rail["t"] < 10
-        assert v2["bLine"]["loads"] == [] and inventory() == saved
+        assert rail_doc["bLine"]["loads"] == [] and retained()
         page.reload()
         advance(35)
-        recovered = second()["bLine"]["had"]["job"]
+        recovered = inventory()["bLine"]["had"]["job"]
         assert recovered == {**on_rail, "hold": "restart"}
         walk("had2")
         tap("e")
@@ -1033,25 +1041,21 @@ def accept(page, test):
         click("#hxStart")
         tap("Escape")
         walk("room1")
-        final = second()
+        final = inventory()
         posted = final["bLine"]["had"]
         assert posted == {"seats": [], "store": [{"id": 1, "kg": 2, "lane": "I", "index": 0}]}
         assert {k: v for k,v in final.items() if k not in ("bLine","schema","version")} == {
             k: v for k,v in saved.items() if k not in ("bLine","schema","version")}
         page.reload()
         advance(130)
-        assert second() == final and inventory() == saved
-        print("PASS live 2 kg B1-001 in HAD-01, V1 retained, V2 rail brake, manual restart, off duty, reload once")
+        assert inventory() == final and retained()
+        print("PASS live 2 kg B1-001 in HAD-01, V1 retained, V4 rail brake, manual restart, off duty, reload once")
         print("PASS 20 kg, transfer and B1 power holds, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload")
         # A second real EX-01 sortie. No injected resources or clock jumps.
-        def third():
-            page.wait_for_function("!checkShip.saving()")
-            return page.evaluate("JSON.parse(localStorage.getItem('olympus.water.v3'))")
-
         def run():
             return page.evaluate("checkShip.pipe()")
 
-        assert third() is None
+        assert "pilot" not in inventory() and retained()
         walk("M01")
         click("#voyage")
         assert read()["duty"]
@@ -1063,7 +1067,7 @@ def accept(page, test):
             advance(25)
             if not read()["duty"]:
                 break
-        assert not read()["duty"] and second()["total"] == 40, second()
+        assert not read()["duty"] and inventory()["total"] == 40, inventory()
         walk("shopWater")
         if page.is_hidden("#orders"):
             click("#ordersKey")
@@ -1073,24 +1077,24 @@ def accept(page, test):
         click("#orderNow", 5)
         click("#orderSpeed")
         click("#orderSpeed", 185)
-        assert second()["r02"][1]["sent"] == [0,0,15], second()
+        assert inventory()["r02"][1]["sent"] == [0,0,15], inventory()
         click("#loopTab")
         change("#loopSelect", 2)
         for _ in range(3):
             click("#loopRun", 265)
-        assert second()["loops"] == [2,2,8], second()
+        assert inventory()["loops"] == [2,2,8], inventory()
         click("#returnTab")
         change("#returnArea", 2)
         click("#returnStart")
         click("#returnRate")
         click("#returnRate", 250)
         click("#dismiss")
-        v2 = second()
-        assert v2["recovered"][4] == 8 and third() is None, v2
+        before_pump = inventory()
+        assert before_pump["recovered"][4] == 8 and "pilot" not in inventory() and retained(), before_pump
         tap("v")
         assert not run()["demo"] and run()["m"]["free"] == 6
         click("#plProof", 130)
-        assert third()["schema"] == "olympus/water/3" and second() == v2
+        assert inventory()["schema"] == "olympus/water/4" and inventory()["recovered"]==before_pump["recovered"] and retained()
         click("#plSend")
         assert not run().get("j") and "确认实采" in page.inner_text("#plSend")
         click("#plSend", 80)
@@ -1098,7 +1102,7 @@ def accept(page, test):
         click("#plB1")
         click("#plB1", 345)
         assert run()["m"]["transit"] == 2 and run()["m"]["free"] == 0
-        current=third()["pilot"]["job"]
+        current=inventory()["pilot"]["job"]
         assert 41 < current["t"] < 45, current
         page.reload()
         advance(360)
@@ -1113,15 +1117,15 @@ def accept(page, test):
         tap("Escape")
         walk("room1")
         advance(935)
-        final=third()
+        final=inventory()
         assert final["pilot"]["history"] == [{"first":3,"kg":4,"sample":0}], final
         assert final["bLine"]["loads"] == [2] and final["bLine"]["had"]["store"] == posted["store"]
         assert "job" not in final["pilot"] and run()["b"]["received"] == 3500
         page.reload()
         advance(175)
-        assert third() == final and second() == v2 and inventory() == saved
+        assert inventory() == final and retained() and inventory()["recovered"]==before_pump["recovered"]
         assert run()["m"]["free"] == 0 and not run().get("j")
-        print("PASS EX-01 → W05 / M02 → W06 → 4 kg live pipe + 2 kg B1 in parallel, V1/V2 untouched, V3 mid-run and signed reloads")
+        print("PASS EX-01 → W05 / M02 → W06 → 4 kg live pipe + 2 kg B1 in parallel, V1 retained, V4 mid-run and signed reloads")
         return
 
     for place in STOPS:
@@ -1186,6 +1190,7 @@ if __name__ == "__main__":
         try:
             for test in tests:
                 page = browser.new_page(viewport={"width": 1152, "height": 736})
+                page.set_default_navigation_timeout(130000)
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.route("**/*", lambda r: r.fulfill(body=SHELL, content_type="text/html")
                            if r.request.resource_type == "document" else r.abort())

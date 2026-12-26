@@ -19,7 +19,7 @@ REL = "projects/astra/olympus/"
 ANCHOR = "v0.44.0"
 BASE = "72ca795f1f998aa924118635bbd133e5eb4d59cd"
 REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "links", "limits")
-GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW HAD PORT BERTH HGR".split())
+GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE HAD PORT BERTH HGR".split())
 # Actual build inputs outside olympus/ (including modules imported from reviews).
 EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",
@@ -211,7 +211,7 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
     # Static clearances depend on a changed layout or envelope, not on desk labels.
     stems = {Path(k).stem for k in changed}
     layout = (set(include) & GEOMETRY) | {owners[k] for k in changed if k in owners and Path(k).stem in {
-        "crewWay", "crossRig", "crossLine", "returnRoutes", "waterStation", "poseidon",
+        "oreRig", "oreSpec", "flowRig", "flowSpec", "crewWay", "crossRig", "crossLine", "returnRoutes", "waterStation", "poseidon",
         "pilotRig", "pilotSpec", "hades", "hadesSpec", "hadesRig", "hadesTransit",
         "hadesInterior", "hadesModel", "port", "portStructure", "portCabins", "portTransit",
         "fleet", "fleetModel", "harbour", "harbourModel", "berthEnvelope", "berthRig",
@@ -221,7 +221,7 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
     geometry = set()
     if reasons or layout:
         geometry.add("pilotClearance.py")
-    if reasons or layout & {"HAD", "B1", "G01", "PORT", "BERTH", "FRAME", "HGR"}:
+    if reasons or layout & {"ORE", "HAD", "B1", "G01", "PORT", "BERTH", "FRAME", "HGR"}:
         geometry.add("hades-043/audit.py --live")
     if reasons or (direct & {"DC", "NAV"}) or layout & {"G01", "HAD", "HGR", "PORT", "RING"}:
         geometry.add("egress.mjs")
@@ -259,7 +259,7 @@ def commands(result):
 
 def main():
     parser = argparse.ArgumentParser(allow_abbrev=False, description="只读选测。默认比对上次验收输入，不执行测试，不签发记录。")
-    parser.add_argument("--release", type=str.lower, metavar="v0.45.0", help="正式发布前核对，必含核心安全及恢复")
+    parser.add_argument("--release", type=str.lower, metavar="v0.46.0", help="正式发布前核对，必含核心安全及恢复")
     parser.add_argument("--risk", action="append", choices=RISKS, default=[], help="可叠加主动升级原因")
     parser.add_argument("--include", action="append", default=[], metavar="ID", help="追加受影响模块和场景，可重复")
     src = parser.add_mutually_exclusive_group()
