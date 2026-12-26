@@ -1,3 +1,5 @@
+import {crewWatch} from './gaiaCrew.js'
+import {watchModels} from './gaiaPeople.js'
 import {rescueWay} from './escape.js'
 import {rescueRig} from './rescueRig.js'
 import {prometheus} from './prometheus.js'
@@ -1681,7 +1683,11 @@ const forge=forgePlant({live:mission.live,grid,pressure,repair,wake,station:()=>
   const n=map.nodes.get(id);return n&&n.plane===p.plane&&Math.hypot(n.x-p.x,n.z-p.z)<1.12
  })||''
 }})
-const watch=shipWatch({escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const crew=crewWatch(()=>guide.current(),pressure,{
+ power:()=>grid.powered('crew'),occupied:k=>k==='ring'?rail.moving:k==='lift'?person.y!==person.target:k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip})
+crew.add(5,true)
+const showCrew=watchModels(scene,crew,()=>portOps.s.fit)
+const watch=shipWatch({crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
@@ -1865,6 +1871,7 @@ function simulate(dt){
  if(!inside&&mode!=='pilotRun'&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot&&!waterRoute.training.state.flow)waterRoute.use(false)
  watch.advance(dt)
  rescueView()
+ showCrew(inside,position(),watch.seconds)
  emergencyRail.sync();rig.sync()
  syncRadiators(dt)
  if(inside||mode==='insidePlan')pmWall.sync(grid)

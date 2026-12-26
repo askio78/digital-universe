@@ -1,0 +1,82 @@
+import {roster,duty} from './gaiaSpec.js'
+import {pathsTo} from './pathfinder.js'
+import {edgeOpen} from './pressureBoundary.js'
+export const batches=[5,8,13],start=7*3600+36*60
+export const clothes=['值勤服','检修服','舱外服','生活服']
+export const hour=t=>((t+start)/3600)%24
+export const displayTime=t=>new Date(((t+start)%86400)*1000).toISOString().slice(11,19)
+export function assignment(i,h){
+ const r=roster[i],u=(h+24-r.shift*8)%24
+ const job=duty(r,h),room='room'+(i+2)
+ const dest=u<8||u>=23?r.post:u<9||u>=11&&u<13||u>=22.3?'mess':
+   u<11||u>=13&&u<13.75||u>=22?'wash':room
+ const suit=dest===r.post?([1,2,4].includes(r.dept)&&r.id!=='G10'?1:0):3
+ return {job,dest,suit,room}
+}
+// A crew record occupies one graph edge or one node. Admission starts at
+// P01. The first watch is already on duty when the simulation opens.
+export function crewWatch(chart,dc,env={}){
+ const list=[],paths=new Map(),cars=new Map()
+ let map,revision
+ function add(n,initial=false){
+  for(let i=list.length;i<n-1;i++){
+   const r=roster[i]
+   list.push({i,r,id:initial?r.post:'P01',job:'报到',suit:0,wait:initial?0:12*(i%4),metres:0,rides:0})
+  }
+ }
+ function advance(dt,time){
+  const next=chart(),h=hour(time)
+  if(map!==next||revision!==dc.s.revision){
+   map=next;revision=dc.s.revision;paths.clear()
+  }
+  const zone=dc.zone(),alarm=zone?.id
+  for(const a of list){
+   const n=map.nodes.get(a.id),work=assignment(a.i,h)
+   let dest=map.nodes.has(work.dest)?work.dest:'R01'
+   const hurt=zone?.contains(n),evac=hurt||zone?.contains(map.nodes.get(dest))||a.retreat===alarm&&!!alarm
+   if(evac){dest=a.safe=hurt?dc.exit(n):a.safe||'dc1';a.retreat=alarm}
+   else if(!alarm){a.retreat=a.safe=null}
+   const blocked=env.block?.(a,dest)
+   a.job=evac?'撤离清点':blocked||work.job
+   a.suit=evac?2:work.suit
+   a.dest=dest
+   if(a.wait>0){a.wait-=dt;continue}
+   if(!a.leg&&n.id===dest){a.status=evac?'已到集合站':blocked||a.job;continue}
+   if(!a.leg){
+    if(!paths.has(dest))paths.set(dest,pathsTo(map,dest,dc))
+    const e=paths.get(dest).via.get(n)
+    if(!e){a.status='待援 · 保持供氧';continue}
+    if(blocked&&!evac){a.status=blocked;continue}
+    if(e.kind!=='walk'){
+     const key=e.kind+':'+Math.min(e.to.x,n.x)
+     if(cars.has(key)||env.occupied?.(e.kind)){a.status='排队候车';continue}
+     cars.set(key,a);a.car=key
+    }
+    a.leg={id:e.to.id,t:0,total:e.kind==='walk'?e.cost/1.3:e.kind==='ring'?24:e.kind==='cross'?16:12,kind:e.kind,cost:e.cost}
+   }
+   const e=a.leg,to=map.nodes.get(e.id)
+   if(!edgeOpen(dc,n,to,e.kind)){
+    // Reverse on the same continuous edge. Never skip across a closed door.
+    if(e.t<=dt){if(a.car)cars.delete(a.car);a.car=a.leg=null}
+    else e.t-=dt
+    a.status='退到安全侧';continue
+   }
+   if(e.kind!=='walk'&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
+   a.status=e.kind==='walk'?'步行':'乘梯接驳'
+   e.t+=dt
+   if(e.t>=e.total){
+    if(a.car){cars.delete(a.car);a.rides++;a.car=null}
+    else a.metres+=e.cost
+    a.id=e.id;a.leg=null
+   }
+  }
+ }
+ function location(a){
+  const n=map.nodes.get(a.id),e=a.leg
+  if(!e)return {...n,angle:0}
+  const b=map.nodes.get(e.id),q=e.t/e.total
+  return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
+ }
+ const onPost=i=>!!list[i]&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
+ return {add,advance,location,list,onPost,cars}
+}
