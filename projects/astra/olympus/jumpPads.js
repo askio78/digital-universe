@@ -13,7 +13,7 @@ import {faceStop} from './walkGuide.js'
 // the live walk graph (including C refits and EX-01 changes of berth).
 export function jumpSite(map,id){
  const node=map.nodes.get(id)
- if(!node?.name||id.endsWith('-out'))return
+ if(id==='asBed'||!node?.name||id.endsWith('-out'))return
  const n=['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
  const {plane,x}=n
  let z=n.z,y=0,label='传送'

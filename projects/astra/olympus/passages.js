@@ -1,3 +1,4 @@
+import {clinicalWing} from './medicalSpec.js'
 import {connectRescue,N} from './escape.js'
 import {lifts as hx,apron,upper as landing,floor} from './hadesSpec.js'
 import {servicePoints} from './powerSpec.js'
@@ -22,7 +23,7 @@ export const groups=['指挥与主轴','双舷气闸','前环居住','后环生�
 export const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const deckId=(d,y)=>prefix(d)+y
 export const cabinPlane=stop=>stop==='axis'?'axis':'port-'+stop
-export function passages(fit=fittings(),home=mainBay,gaia=false){
+export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false){
  const nodes=new Map(),segments=[],places=[]
  function add(id,x,z,plane='axis'){
   if(nodes.has(id))throw Error('重复站点 '+id)
@@ -94,7 +95,7 @@ export function passages(fit=fittings(),home=mainBay,gaia=false){
   place(2+i,id+'-arc',id+' · 环廊','可沿环廊继续步行一周')
   if(!i){
    const doors=rooms.slice(0,4).map((room,j)=>add('door'+j,x+room.x,100,id))
-   line(id,...doors,...(gaia?[add('washDoor',x-31.5,100,id)]:[]),add('foreArc',x-32,100,id),add('foreFar',x-Math.PI*100,100,id))
+   line(id,...doors,...(gaia?[add('washDoor',x-31.5,100,id)]:[]),add('foreArc',x-32,100,id),...(medical?clinicalWing(x,id,add,line,place):[]),add('foreFar',x-Math.PI*100,100,id))
    if(gaia){link('washDoor',add('wash',x-31.5,96.53,id));place(2,'wash','R01 · 卫浴与洗衣','洗漱、锻炼及洗衣区')}
    for(const r of rooms){
     const room=add('room'+r.id,x+r.x,100+r.side*3.1,id)

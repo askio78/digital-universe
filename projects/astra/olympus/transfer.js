@@ -1,3 +1,4 @@
+import {clearWard} from './medicalSpec.js'
 import {clearLoop,wrap} from './loop.js'
 import {carrier,rideTime} from './rotation.js'
 import {clearDeck} from './habitat.js'
@@ -21,6 +22,7 @@ export function transfer(p){
   s.moving=true;s.elapsed=0
  }
  function step(dt,dx,dz,aligned=true,angle=0){
+  s.clinic?.person(s.offset===TRAVEL&&s.hub===HUB?HUB-p.x-s.shift:0,p.z-100,dt)
   if(s.offset===TRAVEL&&s.returning)carrier(s,angle)
   const access=s.hub===431&&s.offset===TRAVEL&&Math.abs(p.x-s.hub+s.shift)<2.65&&Math.abs(p.z-103)<2.5
   s.gate+=Math.sign(Number(access)-s.gate)*Math.min(Math.abs(Number(access)-s.gate),dt*1.85)
@@ -42,6 +44,7 @@ export function transfer(p){
   const valid=(x,z)=>{
    const local=wrap(x-s.hub+s.shift),a=Math.abs(local)
    if(z<=1.2)return z>=-1.2
+   if(s.offset&&s.hub===HUB&&local<=-40&&local>=-60)return clearWard(-local,z-100,s.clinic?.state)
    if(s.offset&&(z>=97.15||Math.abs(local)>8&&z>91))return clearLoop(local,z-100,s.hub===431,s.gate)??clearDeck(local,z-100)
    if(Math.abs(z-4.5-s.offset)<=1.26)return a<=1.42
    return aligned&&Math.abs(z-entry())<=1.31&&a<=s.open*.9-.34

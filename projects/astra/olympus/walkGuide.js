@@ -33,7 +33,7 @@ export function walkGuide(s){
  const visited=new Set()
  function current(){
   if(map?.home!==boat.desk.s.home||map?.fit!==portOps.s.fit){
-   s.graph=map=passages(portOps.s.fit,boat.desk.s.home,!!s.escape)
+   s.graph=map=passages(portOps.s.fit,boat.desk.s.home,!!s.escape,!!s.escape)
    revision=-1
   }
   if(revision!==(pressure?.s.revision??0)){

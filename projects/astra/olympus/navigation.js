@@ -306,6 +306,17 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   text(d>0?'B01 退避':'洗衣',px(d*31),134,cyan)
   text('R01',px(9*d),164);locate(px,py,arc,z-100);return
  }
+ if(rail&&rail.offset===90&&z>91&&!aft&&arc<=-37&&arc>=-63){
+  const px=v=>160+(v+50)*12,py=v=>100+v*10
+  text('AS   /   阿斯克勒庇俄斯',13,20,white,13,'left')
+  line(8,83,304,34,'#355065')
+  for(const [u,w,t,col] of [[56.2,7.6,'隔离床','#974733'],[50.2,4.4,'缓冲','#465564'],[44,8,'接收','#19686b']]){
+   line(px(-u)-w*6,44,w*12-2,37,col);text(t,px(-u),66,white,11)
+  }
+  line(40,119,240,36,'#28535a')
+  text('救援口',58,103,orange,10);text('清洁补给',244,140,white);text('监护  /  专排',108,140,cyan)
+  text('返回 R01  ›',252,177,cyan);locate(px,py,arc,z-100);return
+ }
  if(rail&&rail.offset===90&&z>91&&(arc>7||arc<=-24||aft&&arc< -7)){
   const theta=arc/radius-Math.PI/2
   text(aft?'R02   生态环廊':'R01   生活环廊',13,20,white,13,'left')

@@ -1,5 +1,6 @@
 import {depotHall} from './depotHall.js'
 import {promenade,curveDeck} from './promenade.js'
+import {medicalDeck} from './medicalDeck.js'
 import {publicDeck} from './gaiaDeck.js'
 import {quarters} from './quarters.js'
 import * as T from 'three'
@@ -87,6 +88,7 @@ export function radial(scene,label,aft=false){
   if(!aft&&Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
  }
  promenade(shell,box,aft)
+ const syncMedical=!aft&&medicalDeck(shell,box,sign)
  if(!aft)publicDeck(shell,box,sign)
  const syncAnnex=!aft&&quarters(shell,box,sign,true)
  const syncRooms=aft?depotHall(shell,sign):quarters(shell,box,sign)
@@ -116,6 +118,7 @@ export function radial(scene,label,aft=false){
   shell.visible=here||!s.offset
   if(!shell.visible)return
   syncRooms(s,dt)
+  if(syncMedical)syncMedical(s)
   if(syncAnnex)syncAnnex(s)
   car.position.z=here?s.offset:0
   for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?here?s.open*.9:0:0))
