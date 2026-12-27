@@ -72,6 +72,7 @@ export function shipWatch(devices){
   devices.crew?.advance(dt,devices.gaia?devices.gaia.s.seconds+dt:seconds)
   devices.ants?.advance(dt)
   devices.gaia?.advance(dt)
+  devices.medical?.advance(dt,has('life'))
   if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
   if(xport?.moving())xport.tick(dt)

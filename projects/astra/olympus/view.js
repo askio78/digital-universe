@@ -80,6 +80,7 @@ import {rescueLift} from './rescueLift.js'
 import {clipMotion,chamberHint} from './pressureBoundary.js'
 import {floorPosition} from './pathfinder.js'
 import {liftState,onBridge,TOP,X} from './lift.js'
+import {isolation} from './medicalIsolation.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js'
@@ -393,6 +394,7 @@ const dockNear=()=>!xport.here()&&!portOps.inside()&&!atO1()&&!aboardWay()&&!loc
 const inDock=()=>dockNear()&&(boat.active()||climb.inside())
 berth.update(flight,boat.desk)
 const tram=transfer(person),rail=tram.s
+const clinic=rail.clinic=isolation()
 const aft=()=>rail.hub===431
 const ringAngle=()=>rings[aft()?1:0].rotation.x
 const localX=()=>person.x-rail.hub+rail.shift
@@ -1696,7 +1698,7 @@ const antsOnBoard=ants(crew,{power:()=>grid.powered('shop')&&grid.main(),alarm:(
  busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
 let showLane
 const homeWatch=gaiaHome({crew,ants:antsOnBoard,grid,dc:pressure,chart:()=>guide.current(),escape})
-const watch=shipWatch({gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const watch=shipWatch({medical:clinic,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},

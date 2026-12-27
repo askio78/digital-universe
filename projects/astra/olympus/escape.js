@@ -81,7 +81,7 @@ export function rescueWay(p,dc){
   // The receiving lock only changes ends after the opposite leaf has seated.
   for(let i=0;i<2;i++){
    const v=i?-2.32:-5.18
-   const request=near(N,v,1.42)&&!p.y&&!a[1-i]
+   const request=(state.convoy!=null?state.convoy===i+1:near(N,v,1.42)&&!p.y)&&!a[1-i]
    a[i]=Math.min(1,Math.max(0,a[i]+(request?1:-1)*dt*2))
   }
   if(sealed())way.doors[0]=0
