@@ -9,7 +9,13 @@ def drive(p, button='', steps=3):
       if(id)document.getElementById('hf'+id).click()
       while(n-->0){
         checkShip.tick()
-        if(checkShip.saving())await new Promise(r=>setTimeout(r,0))
+        // Production holds the cutter while the journal is in flight.
+        // Never count a busy event-loop turn as a machining step.
+        const deadline=performance.now()+15000
+        while(checkShip.saving()){
+          if(performance.now()>deadline)throw Error('forge save timeout')
+          await new Promise(r=>setTimeout(r,0))
+        }
       }
     }""",[button,steps])
     p.wait_for_function('!checkShip.saving()')

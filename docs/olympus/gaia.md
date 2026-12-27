@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 盖亚、舰员生活与人机协作
 
+**V0.49.0 联动**　[医疗与轮值](medical.md)复用 12 人与工蚁。医疗调派、睡眠和补休让出原岗位。静稳交班记录附加医疗快照并保留旧格式读取，演练与实采独立。以下为 V0.48.0 原始记录。
+
 **V0.48.0　/　工程档案 1.93　/　2026-12-26　/　六阶段运行仿真**
 
 [登舰值班](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome) · [六页操作手册](../../assets/olympus/Olympus-V048-Guide.pdf) · [21 页签计划](Olympus-V048-Plan.xlsx) · [第一轮](gaia-048.md) · [国际名册与第二轮](crew-048.md)

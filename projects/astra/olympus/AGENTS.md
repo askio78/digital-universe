@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.49.0 医疗与轮值
+
+[AS 医务段](../../../docs/olympus/medical.md)沿前环负弧部署。现役 passages 同时启用第三和第四实参。medicalSpec 控制坐标，medicalRoute 管护送，medicalPlant 用舰时，medicalIsolation 管门与电，medicalLedger 和 medicalWatch 分管工单和资格。隔离位禁传送，演练不改现役。复测 medical*.test.js、acceptance/medicalRelease.py 和 acceptance/medicalHandover.mjs，相关规则见依赖表。
+
 ## V0.48.0 盖亚
 
 复用 [分闸、住舱与人机协作](../../../docs/olympus/gaia.md)。运行路网启用第三实参，保留旧评审对原船的查询。escape、pressureSpec 管两处出口，gaiaCrew 走统一路网，gaiaHome 分账，gaiaAnts 按本体派工。改动后按依赖表验收，针对入驻运行 acceptance/gaiaRelease.py。严禁将机务演练计作真实检疫签收或把桥断待援冒充已撤。

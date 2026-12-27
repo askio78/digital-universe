@@ -227,7 +227,7 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
     # Static clearances depend on a changed layout or envelope, not on desk labels.
     stems = {Path(k).stem for k in changed}
     layout = (set(include) & GEOMETRY) | {owners[k] for k in changed if k in owners and Path(k).stem in {
-        "oreRig", "oreSpec", "flowRig", "flowSpec", "crewWay", "crossRig", "crossLine", "returnRoutes", "waterStation", "poseidon",
+        "medicalSpec", "medicalDeck", "oreRig", "oreSpec", "flowRig", "flowSpec", "crewWay", "crossRig", "crossLine", "returnRoutes", "waterStation", "poseidon",
         "pilotRig", "pilotSpec", "hades", "hadesSpec", "hadesRig", "hadesTransit",
         "hadesInterior", "hadesModel", "port", "portStructure", "portCabins", "portTransit",
         "fleet", "fleetModel", "harbour", "harbourModel", "berthEnvelope", "berthRig",
@@ -239,7 +239,7 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
         geometry.add("pilotClearance.py")
     if reasons or layout & {"ORE", "HAD", "B1", "G01", "PORT", "BERTH", "FRAME", "HGR"}:
         geometry.add("hades-043/audit.py --live")
-    if reasons or (direct & {"DC", "NAV"}) or layout & {"G01", "HAD", "HGR", "PORT", "RING"}:
+    if reasons or (direct & {"DC", "NAV"}) or layout & {"G01", "HAD", "HGR", "PORT", "RING", "MED"}:
         geometry.add("egress.mjs")
     if reasons:
         geometry.update(["hades-043/audit.py", "poseidon-044/audit.py"])
@@ -266,12 +266,13 @@ def commands(result):
         lines.append(f"python3 -B {REL}acceptance/walk.py " + " ".join("--" + k for k in cases))
     if result["core"]:
         lines.append(f"python3 -B {REL}acceptance/pilotRelease.py")
-    if result["core"] or "FLOW" in result["direct"] or "FLOW" in result["related"]:
-        lines.append(f"python3 -B {REL}acceptance/flowRelease.py")
-    if result["core"] or "ORE" in result["direct"] or "ORE" in result["related"]:
-        lines.append(f"python3 -B {REL}acceptance/oreRelease.py")
-    if result["core"] or "FORGE" in result["direct"] or "FORGE" in result["related"]:
-        lines.append(f"python3 -B {REL}acceptance/forgeRelease.py")
+    impacted = set(result["direct"]) | set(result["related"])
+    for code, script in (("FLOW", "flow"), ("ORE", "ore"), ("FORGE", "forge"),
+                         ("GAIA", "gaia"), ("MED", "medical")):
+        if result["core"] or code in impacted:
+            lines.append(f"python3 -B {REL}acceptance/{script}Release.py")
+    if result["core"] or "MED" in impacted:
+        lines.append(f"node {REL}acceptance/medicalHandover.mjs")
     return lines
 
 

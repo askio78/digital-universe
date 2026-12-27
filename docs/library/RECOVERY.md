@@ -1,5 +1,9 @@
 # 版本保留与恢复
 
+## V0.49.0 · 档案 1.95
+
+从 08 取同一运行提交的四卷和恢复说明，在空目录顺序合并、解开 XZ 和 ZIP，验 SHA-256、文件清单与报告。或使用 [v0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)。核对 [医疗手册](../../assets/olympus/Olympus-V049-Guide.pdf)、[计划表](../olympus/Olympus-V049-Plan.xlsx)和[全检输入](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json)。正式标签固定运行代码。验收输入快照在后续档案提交，从 08 下载对应的验收增量 ZIP，覆盖到已解出工程的副本中即可补全档案。03 保留离线页、图册与两个模型。六阶段包供分段排查，完整恢复不依赖增量包。实际库存、用户个人交班与云端工程包分开。仅在无活动工单且人员静稳后保存，旧版还原请用独立浏览器存档。
+
 ## 档案 1.94 · 医疗与轮值评审恢复
 
 独立体验取 03 的 med-049 网页或图册。在空目录还原 V0.48.0 完整包四卷（ff8f5e0），向副本叠加 1.94 评审增量 ZIP，核对 08 的同版校验报告。按[专项说明](../../projects/astra/reviews/med-049/README.md)离线复建。无新运行标签，不改任何个人存档。

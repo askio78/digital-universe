@@ -1,5 +1,20 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-27 · V0.49.0 · 档案 1.95 · 阿斯克勒庇俄斯医疗与轮值
+
+[固定体验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [实装范围](../olympus/medical.md) · [全检](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json) · [施工提交](https://github.com/askio78/digital-universe/commit/00ba9c9ff23e4490f993795e08559f2bfe43db2a) · [恢复](RECOVERY.md)
+
+1. 前环 B 方案 40–60 m 落位，增四站、双梁及配平、人员旁路和备用出口。
+2. 两舷双梯换位，M02 与 O2 短井按前护送员、车和后护送员分次点名。
+3. AS 隔离双闸、压差与专排接入，保安支路和独立 400 Wh 可用电量。
+4. AS–01 腕带双签、洁净补给与封存分账。保留 B1、P-01 与 V6 原批。
+5. G11 跟岗授权，G04 保护睡眠、G08 延值、实际补休、换班和监护。
+6. 合并周期全检。修正隔离床禁传送、模式按钮稳定性、剖视登记和快速推演闭门等待。默认 128 + 2 站，保留旧版、两套 GLB、六阶段源码、手册、23 页签和恢复包。后续 V0.50.0 先评审。
+
+云端体检　2026-12-27 07:28 UTC 启动，基线 496b1fa，08:20 UTC 复查。4 核配额、16 GiB，起始占用 0.51 GiB，复查占用 4.61 GiB，环境累计峰值 6.06 GiB，交换占用为零，磁盘剩余 11.98 GiB。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件渲染。无内存耗尽或强制终止，分组完成浏览器全检。
+
+验收补记　矿料、首件的隔离测试改为等待实际库存写入，不把待写期间的模拟步数当作加工时间。新增[医疗交班联测](../../projects/astra/olympus/acceptance/medicalHandover.mjs)，检查带教、补休、生活恢复及新旧档兼容。
+
 ## 2026-12-27 · 档案 1.94 · V0.49.0 医疗与轮值评审
 
 [三维视图](https://askio78.github.io/digital-universe/docs/olympus/med-049.html) · [方案](../olympus/med-049.md) · [复核](../../projects/astra/reviews/med-049/README.md) · [计划](../olympus/Olympus-Plan-1.94.xlsx)

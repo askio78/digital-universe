@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.49.0**　MED 登记[依赖表](modules.md)。首轮五版周期覆盖 V0.45.0 至 V0.49.0。全检加 `python3 -B projects/astra/olympus/acceptance/medicalRelease.py`，检查四站通行、满编、护送和离岗监护。用 `node projects/astra/olympus/acceptance/medicalHandover.mjs` 联验现役班表、G11 授权、补休、静稳交班和旧档接入。下轮周期截止 V0.54.0，重大改动随时提前触发。
+
 **V0.48.0**　GAIA 为入驻里程碑，按既有规则合并全检。正式版新增 `python3 -B projects/astra/olympus/acceptance/gaiaRelease.py`。离线运行需 Python Playwright 和系统 Chromium。
 
 **V0.47.0 首件**　FORGE 登记在[依赖表](modules.md)。正式回归包含 forgeRelease.py。原批取自得墨忒耳，独立 V6，旧单不得覆盖。[实装](../forge.md)

@@ -92,6 +92,14 @@ class Policy(unittest.TestCase):
             self.assertIn("--operations", " ".join(plan.commands(result)))
             self.assertFalse(result["review"])
 
+    def test_medical_and_crew_release_coverage(self):
+        for result in [self.pick("medicalDeck.js"), self.pick("gaiaDesk.js"),
+                       self.pick(release="v0.49.0", count=4)]:
+            commands = " ".join(plan.commands(result))
+            for name in ["medicalRelease.py", "gaiaRelease.py", "medicalHandover.mjs"]:
+                self.assertIn(name, commands)
+        self.assertIn("egress.mjs", self.pick("medicalSpec.js")["geometry"])
+
     def test_every_fifth_release(self):
         for n in range(1, 12):
             result = self.pick("pilotDesk.js", release=f"v0.{44+n}.0", count=n-1)

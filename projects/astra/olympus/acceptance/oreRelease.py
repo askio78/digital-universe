@@ -9,7 +9,13 @@ def drive(p, button='', steps=3):
       if(id)document.getElementById('dm'+id).click()
       while(n-->0){
         checkShip.tick()
-        if(checkShip.saving())await new Promise(r=>setTimeout(r,0))
+        // A delayed Web Locks transaction can span several event-loop turns.
+        // Complete it before issuing the next 100 ms ship tick.
+        const deadline=performance.now()+15000
+        while(checkShip.saving()){
+          if(performance.now()>deadline)throw Error('ore save timeout')
+          await new Promise(r=>setTimeout(r,0))
+        }
       }
     }""",[button,steps])
     p.wait_for_function('!checkShip.saving()')
@@ -40,7 +46,7 @@ def physical(b,errors):
             assert q['t']>2.4
         if place=='rack4':
             q=drive(p,steps=3850)
-            assert q['o']['metal']['mass']==122 and q['o']['tail']['mass']==38
+            assert q['o'].get('metal',{}).get('mass')==122 and q['o'].get('tail',{}).get('mass')==38,(q.get('j'),q['notes'])
             drive(p,'Filter',730)
             assert drive(p)['o']['filter']['core']==1
         stations.add(place)
@@ -75,7 +81,7 @@ def live(b,errors):
     assert q['o']['stock']==ticket+'-MR' and q['weight']['product']==122
     drive(p,'Run')
     q=drive(p,'Run',1700)
-    assert q['o']['metal']['mass']==122 and q['o']['tail']['mass']==38
+    assert q['o'].get('metal',{}).get('mass')==122 and q['o'].get('tail',{}).get('mass')==38,(q.get('j'),q['notes'])
     drive(p,'Filter')
     q=drive(p,'Filter',750)
     assert q['o']['filter']['id']=='W06-E02-1'

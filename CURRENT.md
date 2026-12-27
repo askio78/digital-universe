@@ -1,15 +1,17 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-26　档案 1.94　｜　现役 [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0) · 施工末段 [2c8af07](https://github.com/askio78/digital-universe/commit/2c8af0793912e5d23b6e072fc2fbc7e036e19956)**　回退 [V0.47.0](https://github.com/askio78/digital-universe/tree/v0.47.0)。
+**2026-12-27　档案 1.95　｜　现役 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) · 施工末段 [00ba9c9](https://github.com/askio78/digital-universe/commit/00ba9c9ff23e4490f993795e08559f2bfe43db2a)**　回退 [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0)。
 
 ## 已交付
 
-[盖亚](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [双井撤离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaJoint) · [担架避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaAlert) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome) · [现场手册](assets/olympus/Olympus-V048-Guide.pdf) · [建造计划](docs/olympus/Olympus-V048-Plan.xlsx)
+[医疗与轮值](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [窄闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicallock) · [轮值](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicalduty) · [从 L01 步行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#walk/asRx) · [手册](assets/olympus/Olympus-V049-Guide.pdf) · [23 页签计划](docs/olympus/Olympus-V049-Plan.xlsx)
 
-[实装边界](docs/olympus/gaia.md)沿用[第二轮国际设定](docs/olympus/crew-048.md)。开局舰长与甲班，按七日推演逐批扩为 8 和 13 人。16 间房留 3 间。三班中文名，五底盘，10 / 13 / 16 台联调。开局是试住编制。实岗须有人在岗，联演不会把待检当签收。交班单独保存，旧版 V6 原批不变。M02、O2 分闸，原门与共桥同时损坏则待援。两舱含护送员最多 6 人。
+[阿斯克勒庇俄斯](docs/olympus/medical.md)按[原始 B 方案](docs/olympus/med-049.md)接入 R01，负弧 40–60 m。保留中央通道、16 舱和三间预留。单床工单由 G04、G07 双人护送 G06，经 AS-R 与隔离双闸入 AS-I，G08 签收。G11 通过带教后才能接丙班，接收时暂停仓储。睡眠和途中不抵补休。封存和医材独立。切换镜头、退出面板继续监护。R01 共车停运、原门与共桥双断时就地保护。
 
-V0.44.0 为完整基线。入驻里程碑和共享路网、舰时、电热、舱压触发[合并全检](docs/olympus/acceptance/history/v0.48.0.json)。默认 124 站，选装 2 站。保留 B1、P-01、W06、上置双舷机库、可改装母港和左舷工业舱候选位。旧工单见[赫菲斯托斯与雅典娜](docs/olympus/forge.md)。
+[盖亚](docs/olympus/gaia.md)五人开局，八人、十三人含舰长。五底盘，十二名国际舰员。现役首例需满编且 G06 已到左舷下层机务。演练可另测右舷、M02 与 O2，资格和库存不转写现役。V6 实采原批独立。医疗记录只随盖亚静稳交班恢复。
+
+V0.44.0 为原始完整基线。本次是[首轮第五版周期全检](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json)，默认 128 站、2 个选装、125 个安全传送点。保留 B1、P-01、左舷预留与舰腹母港 C。
 
 ## 下一步
 
-**V0.49.0 阿斯克勒庇俄斯与轮值，未施工。** [独立三维稿](https://askio78.github.io/digital-universe/docs/olympus/med-049.html)和[方案](docs/olympus/med-049.md)待确认。建议 R01 负弧邻接，保留三间房。先解决接驳单点、窄闸分次监护与丙班资质。前环 1.40 m 保护带不能外推至 1.36 m 主轴喉口。生活账暂不自动生成货运收据。保留独立模块选项。评审按增量，正式发布按第五版周期全检。
+**V0.50.0 双舷机务与地表往返。** 先审三维方案，重点核信使号装备、机务员替岗、伤员返舰与医疗接收衔接。未获确认不动工。第二辐条接驳、多床和持续废物处理另评。下一次计划周期全检为 V0.54.0，高风险变更仍提前全检。

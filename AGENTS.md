@@ -1,5 +1,7 @@
 # Digital Universe
 
+V0.49.0 [阿斯克勒庇俄斯](docs/olympus/medical.md)已接通。正式版按第五版周期全检，此后依增量规则。保留 B 方案单床、门禁、轮值与独立账。
+
 盖亚已按 [V0.48.0 六阶段](docs/olympus/gaia.md)接入。人员和工蚁按在岗与准入分别判断。交班记录独立于 V6，保留 V1 至 V5。首件实采见 [02 号板](docs/olympus/forge.md)。
 
 得墨忒耳已按 V0.46.0 下接方案完成单批。复用 [接口与实装](docs/olympus/demeter.md)，保留 V5 和旧代。

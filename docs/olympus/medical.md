@@ -23,7 +23,7 @@
 | 03 | A/B 间距 4.40 m，门净宽 1.60 m。专排、压差、闭锁确认后开一扇门。故障保持监护，限制接入。人工救援从隔离端到负弧 58.5 m，经内门、脱卸等待、外门单向撤出。 | [双门隔离](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicaliso) |
 | 04 | 唯一工单，腕带匹配与双方交接分开。接收员在 AS-R 核对床锁与护送员床旁读回，签收后才消耗一组医材并单列一份封存。回舱、回执和清洁分步。 | [接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) |
 | 05 | G08 埃莱娜·加西亚带教 G11 索菲娅·罗哈斯。错答重考，不可自签。接收时停仓储，G10 金俊昊代桥时停机务。G04 与 G07 复岗前复查健康与补休。 | [轮值](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicalduty) |
-| 06 | 第五版周期合并全检。128 个常设目的地，2 个选装点。隔离床无直达传送。单独复测减员、共因故障、离岗、交班及医疗账恢复。 | [验收记录](acceptance/history/v0.49.0.json) |
+| 06 | 第五版周期合并全检。128 个常设目的地，2 个选装点。隔离床无直达传送。单独复测减员、共因故障、离岗、交班及医疗账恢复。 | [验收记录](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json) |
 
 ![前环负弧与中央旁路](../../assets/olympus/as-ward.jpg)
 

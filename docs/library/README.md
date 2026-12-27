@@ -1,12 +1,12 @@
 # 数字宇宙 · 资产总目录
 
-**V0.49.0 · 阿斯克勒庇俄斯医疗与轮值　/　三维评审，未施工**　[床旁接收](https://askio78.github.io/digital-universe/docs/olympus/med-049.html) · [转运路线](https://askio78.github.io/digital-universe/docs/olympus/med-049.html#path) · [八页图册](../olympus/med-049.pdf) · [设计与限制](../olympus/med-049.md) · [22 页签计划](../olympus/Olympus-Plan-1.94.xlsx)
+**V0.49.0 · 阿斯克勒庇俄斯医疗与轮值　/　B 方案已接入**　[满编演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [实体步行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#walk/asRx) · [接收与交班](../olympus/medical.md) · [六页手册](../../assets/olympus/Olympus-V049-Guide.pdf) · [计划表](../olympus/Olympus-V049-Plan.xlsx) · [第五版全检](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json) · [原始三维评审](../olympus/med-049.md)
 
-**现役 V0.48.0 · 盖亚与人机协作**　[舰员值班台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [应急避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaAlert) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome) · [实装与限制](../olympus/gaia.md) · [操作手册](../../assets/olympus/Olympus-V048-Guide.pdf) · [21 页签计划](../olympus/Olympus-V048-Plan.xlsx)
+**V0.48.0 · 盖亚与人机协作**　[舰员值班台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [应急避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaAlert) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome) · [实装与限制](../olympus/gaia.md) · [操作手册](../../assets/olympus/Olympus-V048-Guide.pdf) · [21 页签计划](../olympus/Olympus-V048-Plan.xlsx)
 
-[![三班舰员与盖亚值班台](../../assets/olympus/gaia-crew.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia)
+[![AS 医疗台与接收组](../../assets/olympus/as-intake.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical)
 
-**奥林匹斯号 · 档案 1.94**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.95**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
 **原始评审 · 档案 1.92　/　已确认**　[共同作业](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#work) · [应急避让](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#alert) · [图册](../olympus/crew-048.pdf) · [方案](../olympus/crew-048.md) · [国际名册](../olympus/Olympus-Plan-1.92.xlsx)
 
