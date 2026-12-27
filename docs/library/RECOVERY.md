@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 1.96
+
+[宙斯与雅典娜职责及排期](../olympus/zeus.md)为设计归档。运行标签仍是 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)。从 08 在空目录取回运行提交 `3378ccf` 四卷，按原说明解压，再叠加 1.95 验收增量 `3dbfdfd`。保留原件，在该副本根目录合并 1.96 档案增量 ZIP。将 08 的同版「增量恢复校验清单」另存为 `Olympus-1.96.sha256`，在工程副本根目录执行 `sha256sum -c Olympus-1.96.sha256`，清单只覆盖本次改动。完整仓库另执行 `sha256sum -c SHA256SUMS`。
+
+读同一副本的 [HANDOFF](../../HANDOFF.md) 与 [CURRENT](../../CURRENT.md)，核实档案 1.96、[第 24 页签](../olympus/Olympus-Plan-1.96.xlsx)、六阶段未施工、全舰指挥权归属和子舰前置顺序。退回 1.95 时使用保留的 1.95 副本。此次不迁移用户存档，无须重建母舰。
+
 ## V0.49.0 · 档案 1.95
 
 从 08 取同一运行提交的四卷和恢复说明，在空目录顺序合并、解开 XZ 和 ZIP，验 SHA-256、文件清单与报告。或使用 [v0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)。核对 [医疗手册](../../assets/olympus/Olympus-V049-Guide.pdf)、[计划表](../olympus/Olympus-V049-Plan.xlsx)和[全检输入](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json)。正式标签固定运行代码。验收输入快照在后续档案提交，从 08 下载对应的验收增量 ZIP，覆盖到已解出工程的副本中即可补全档案。03 保留离线页、图册与两个模型。六阶段包供分段排查，完整恢复不依赖增量包。实际库存、用户个人交班与云端工程包分开。仅在无活动工单且人员静稳后保存，旧版还原请用独立浏览器存档。

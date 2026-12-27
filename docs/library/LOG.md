@@ -1,5 +1,14 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-27 · 档案 1.96 · 宙斯与雅典娜职责定案
+
+[设计决定](../../DECISIONS.md#指挥与授权) · [专项档案](../olympus/zeus.md) · [规范](../olympus/design-standard.md#全舰指挥与独立监督) · [计划表](../olympus/Olympus-Plan-1.96.xlsx) · [恢复](RECOVERY.md#档案-196)
+
+- 舰长确认最高指挥权、宙斯统一管理与有限自主、雅典娜独立诊断与监督。命名册将 ZEUS 从候选改为正式系统，标明未施工。补记四级授权、离舰与失联、现场独立保护、分歧直报、故障接管和恢复对账。
+- 计划在 V0.50 之后完成宙斯六阶段基础建设，再全面接通 01、02、03。保留现有运行编号和布局，三维评审与施工均须另行推进。未改运行代码、存档、模型、版本标签或验收周期。
+- 1.96 计划表副本按原口径重算首页“已验证”汇总，缓存由 5 更正为 8。各项验收状态未改动，原表保留。
+- 对照 [1.95](https://github.com/askio78/digital-universe/commit/3dbfdfd74d75719ca982c2b8a3a1c1ee9f0b611b) 核对命名检索、排期、24 页签计划、交接入口、链接、资产摘要和增量恢复。沿用 [V0.49.0 周期全检](../olympus/acceptance/history/v0.49.0.json)。08 另存增量与私有校验报告，00 同步档案，03 存两页摘要。
+
 ## 2026-12-27 · V0.49.0 · 档案 1.95 · 阿斯克勒庇俄斯医疗与轮值
 
 [固定体验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [实装范围](../olympus/medical.md) · [全检](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json) · [施工提交](https://github.com/askio78/digital-universe/commit/00ba9c9ff23e4490f993795e08559f2bfe43db2a) · [恢复](RECOVERY.md)

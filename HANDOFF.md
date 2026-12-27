@@ -1,6 +1,8 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.49.0](docs/olympus/medical.md)　·　档案 1.95**　[医疗演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [盖亚入驻](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#gaiaHome)。R01 负弧 B 方案单床，G04 与 G07 护送，G08 接收。丙班 G11 需完成带教并获签发。Shift + M 医疗，Shift + J 盖亚。5 / 8 / 13 人含舰长，未满编只作防护待援。V6 实采分账，静稳医疗记录随盖亚主动交班。保留 B1、P-01、双机库与可改装母港 C。下一项 V0.50.0 双舷机务与地表往返先三维评审。
+**现役 [V0.49.0](docs/olympus/medical.md)　·　档案 1.96**　[医疗演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [盖亚入驻](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#gaiaHome)。R01 负弧 B 方案单床，G04 与 G07 护送，G08 接收。丙班 G11 需完成带教并获签发。Shift + M 医疗，Shift + J 盖亚。5 / 8 / 13 人含舰长，未满编只作防护待援。V6 实采分账，静稳医疗记录随盖亚主动交班。保留 B1、P-01、双机库与可改装母港 C。下一项 V0.50.0 双舷机务与地表往返先三维评审。
+
+**指挥权与排期已确认，宙斯未施工。** 舰长始终拥有最高指挥权。宙斯在授权内统一管理调度，雅典娜独立诊断、监督并直报舰长。离舰或失联不扩权。V0.50 后、三艘子舰逐舰全面接通前完成[宙斯基础建设](docs/olympus/zeus.md#六阶段建造计划)。六段依次为接口与权限、计算舱与舰桥三维评审、只读感知、有限调度、独立监督与应急、人工接管与故障验收。施工另候舰长确认。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

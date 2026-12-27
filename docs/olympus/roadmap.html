@@ -28,14 +28,19 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 @media(max-width:760px){nav{gap:6px;justify-content:space-between}}
 @media(max-width:530px){nav{height:62px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0}nav a{line-height:30px}html{scroll-padding-top:72px}}
 @media print{#crew{break-before:page}#crew td,#crew th{padding:6px 8px}#crew table{font-size:9pt}#crew p,#crew aside{font-size:9.5pt;line-height:1.5}}
+.zroles{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}.zroles article{background:var(--layer);border-top:3px solid var(--mint);padding:15px 21px;break-inside:avoid}.zroles article+article{border-color:var(--blue)}.zroles h3{margin:0}#zeus-row td{background:#173549}#zeus-row .status{color:var(--gold)}#zeus{scroll-margin-top:16px}
+@media(max-width:760px){.zroles{grid-template-columns:1fr;gap:10px}#zeus .row,#decision .row{gap:10px 15px}#zeus-row,#zeus-row td{background:var(--layer)}}
+@media print{#zeus{break-before:page}}
 </style>
 <header><nav aria-label="计划目录"><b>OLYMPUS / 01</b><a href="#now">当前阶段</a><a href="#built">已建工程</a><a href="#schedule">开发计划表</a><a href="#crew">船员与空间</a><a href="#next">近期施工</a><a href="#future">远航计划</a><button onclick="window.print()">打印计划</button></nav></header>
 <main>
-<div id="now" class="meta"><span class="kicker">深空潜航母舰　/　建造总览</span><small>现役 V0.49.0　·　档案 1.95　·　2026-12-27</small></div>
+<div id="now" class="meta"><span class="kicker">深空潜航母舰　/　建造总览</span><small>现役 V0.49.0　·　档案 1.96　·　2026-12-27</small></div>
 <h1>奥林匹斯号建造计划</h1>
+<aside id="decision"><strong>宙斯与雅典娜　·　职责已确认，尚未施工</strong><br>舰长始终拥有最高指挥权。先完成 V0.50 双舷机务与地表往返，再验收宙斯基础建设，随后全面接通三艘子舰。
+<div class="row"><a href="#zeus">四级权限与六阶段计划 ↓</a><a href="Olympus-ZEUS-1.96.pdf">两页摘要 ↗</a><a href="Olympus-Plan-1.96.xlsx">最新计划表 · 24 页签 ↗</a></div></aside>
 <aside id="collaboration"><strong>V0.48.0 · 盖亚与舰员生活及人机协作</strong>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia">值班台</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaJoint">分闸救援</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaWork">核签交接</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome">分批试住</a> · <a href="gaia.md">实装说明</a> · <a href="Olympus-V048-Plan.xlsx">计划表</a></aside>
 <aside id="gaia">原始评审　<a href="gaia-048.html#rescue">首轮分闸</a> · <a href="crew-048.html#crew">第二轮名册</a> · <a href="crew-048.pdf">图册</a>。当前操作请用上方值班台。</aside>
-<aside id="medical"><strong>V0.49.0 · 医疗与轮值</strong>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical">独立演练</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicallock">窄闸</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicaliso">双门隔离</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicalduty">轮值带教</a> · <a href="med-049.html">原始评审</a> · <a href="Olympus-V049-Plan.xlsx">23 页签计划</a>。R01 负弧单床，G11 须经 G08 带教签发。舰内按 Shift + M。</aside>
+<aside id="medical"><strong>V0.49.0 · 医疗与轮值</strong>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical">独立演练</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicallock">窄闸</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicaliso">双门隔离</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medicalduty">轮值带教</a> · <a href="med-049.html">原始评审</a> · <a href="Olympus-V049-Plan.xlsx">1.95 原表</a>。R01 负弧单床，G11 须经 G08 带教签发。舰内按 Shift + M。</aside>
 <aside id="forge"><strong>V0.47.0 · 02 号板压线护盖</strong>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill">首件演练</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeFit">实采工单</a> · <a href="../../assets/olympus/Olympus-V047-Guide.pdf">现场手册</a> · <a href="Olympus-V047-Plan.xlsx">18 页签计划</a> · <a href="forge-047.html">原评审</a>　现场 Shift + G。交班台验零、LC-01 取匣、M02 制件、O2 监护、旧件回收。</aside>
 <aside id="flow"><strong>V0.45.0 洁污分流与旋转接口 · 已实装</strong>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.45.0/#flowDrill">分流演练</a> · <a href="Olympus-V045-Plan.xlsx">13 页签计划</a> · <a href="flow-045.html#joint">评审原稿</a>　</aside>
 <aside id="demeter"><strong>V0.46.0 得墨忒耳 · 回送座下接双腔</strong>　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill">隔离演练</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreFit">实采台</a> · <a href="Olympus-V046-Plan.xlsx">16 页签计划</a> · <a href="expansion-046.html#atlas">扩建规划</a> · <a href="demeter-046.html#mill">原始评审</a>。左舷独立工业舱仅预留。</aside>
@@ -211,7 +216,7 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 </div>
 <div class="foot"><strong>一批水冰的去向</strong>　取回 20 kg，低温仓留存 4 kg，送去加工的 16 kg 产出 15 kg 净水和 1 kg 残料。各舱的再生水回到本舱，不能再算作一次入库。</div>
 </div>
-<div class="row"><a class="primary" href="../../assets/olympus/versions/v0.48.0/#hangars">双舷调度台 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#hangarFront">双库与母港 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#hangarCargo">双舷货运 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#portC">母港实景 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#portNeck">短颈与 B1 ↗</a><a href="../../assets/olympus/versions/v0.49.0/#walk/pc-axis">L03 登舰 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#portRoute">登舰路线 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#harbourDrive">机械臂演示 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#fleet">历史布局比选 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#fleetKeel">查看舰腹排列 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#hadesReview">哈迪斯旧三案 ↗</a><a href="hades-043.html#stern">原评审比选 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#poseidon">查看波塞冬全舰管网 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#shipPlan">查看全舰三维规划 ↗</a><a href="https://askio78.github.io/digital-universe/docs/olympus/naming.html?rev=177">全舰命名册 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#returnShop">体验工蚁回运</a><a href="../../assets/olympus/versions/v0.48.0/#insidePlan">查看已建舱室</a></div>
+<div class="row"><a class="primary" href="../../assets/olympus/versions/v0.48.0/#hangars">双舷调度台 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#hangarFront">双库与母港 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#hangarCargo">双舷货运 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#portC">母港实景 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#portNeck">短颈与 B1 ↗</a><a href="../../assets/olympus/versions/v0.49.0/#walk/pc-axis">L03 登舰 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#portRoute">登舰路线 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#harbourDrive">机械臂演示 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#fleet">历史布局比选 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#fleetKeel">查看舰腹排列 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#hadesReview">哈迪斯旧三案 ↗</a><a href="hades-043.html#stern">原评审比选 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#poseidon">查看波塞冬全舰管网 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#shipPlan">查看全舰三维规划 ↗</a><a href="https://askio78.github.io/digital-universe/docs/olympus/naming.html?rev=196">全舰命名册 ↗</a><a href="../../assets/olympus/versions/v0.48.0/#returnShop">体验工蚁回运</a><a href="../../assets/olympus/versions/v0.48.0/#insidePlan">查看已建舱室</a></div>
 <section id="built">
 <h2><span>01</span>已建工程与能力边界</h2>
 <p>“实采”指结果写入浏览器内的正式游戏存档。演练使用独立数据。设备模型、可执行动作和长期运行能力分开记录。</p>
@@ -251,10 +256,36 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 <tr><td><small>V0.48.0</small><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia">盖亚与人机协作 ↗</a><br><span class="status">已验证</span></td><td data-label="交付">两处独立出口，三班十二人，五种底盘，8 人七日达标后接入 A02。</td><td data-label="完成标志">六岗撤离，断桥待援。13 人完成七日联验及降级拒绝。<a href="gaia.md">边界 ↗</a></td></tr>
 <tr><td><small>V0.49.0</small><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical">阿斯克勒庇俄斯与轮值 ↗</a><br><span class="status">运行仿真</span></td><td data-label="交付">AS 负弧邻接段，双人转运、窄闸分次、监护隔离、患者接收、丙班带教与补休。</td><td data-label="过关条件">同单核带、双签、交班、返舱和封存不重记。失电停送，独立供电监护。第五版全检。</td></tr>
 <tr><td><small>V0.50</small>双舷机务与地表往返<br><span class="status">规划</span></td><td data-label="交付">把信使号装备、穿戴、气闸、登艇、离坞、着陆、地表步行、无人机和返航接成一次任务。<em>前置　V0.42、47、49</em></td><td data-label="验收">从住舱出发，跨舷备降并回到同一住舱。母舰作业持续，带回样品只结算一次。<em>先用现役 16＋2 和一艘实艇。扩容到 24＋2 另评审。</em></td></tr>
-<tr><td><small>V0.51–53</small>三艘子舰逐舰接通<br><span class="status">规划</span></td><td data-label="交付">01 远征探索、02 行星登陆、03 工程资源依次接通内舱、能源、生命支持、驾驶、任务与回港。<em>前置　V0.40、42、50</em></td><td data-label="验收">每艘均从母舰走入、出航、回接、均压、离舰回主轴。母舰与子舰分别耗用资源，交接可对账。<em>每次只做一艘。保留水平侧舰、居中 01、独立登舰廊及检修净空。</em></td></tr>
+<tr id="zeus-row"><td><small>V0.50 之后 · 版本待定</small><a href="#zeus">宙斯与雅典娜 ↘</a><br><span class="status">基础建设待审</span></td><td data-label="交付">按四级授权统一管理调度，先只读后有限执行。雅典娜独立复核、无须宙斯转发即可报告舰长。<em>前置　V0.50、舰长另行批准施工</em></td><td data-label="验收">六阶段均通过，实走人工接管，验证失联、双停、无人值守和恢复对账。<em>与子舰接通分开验收，保留既有 01 泊位。</em></td></tr>
+<tr><td><small>V0.51–53</small>三艘子舰逐舰接通<br><span class="status">规划</span></td><td data-label="交付">01 远征探索、02 行星登陆、03 工程资源依次接通内舱、能源、生命支持、驾驶、任务与回港。<em>前置　V0.40、42、50 及宙斯六阶段验收</em></td><td data-label="验收">每艘均从母舰走入、出航、回接、均压、离舰回主轴。母舰与子舰分别耗用资源，交接可对账。<em>每次只做一艘。保留水平侧舰、居中 01、独立登舰廊及检修净空。</em></td></tr>
 <tr><td><small>V0.54–55</small>赫尔墨斯与母舰航行<br><span class="status">规划</span></td><td data-label="交付">接通母舰运动、航线、通信、燃料、收纳、船坞封闭、轮值和故障监测。试航先用一个短航段。<em>前置　V0.41–53</em></td><td data-label="验收">在母舰运动中从舰桥走到后环并返回。抵达后展开设备，返程余量可核算，异常可中止。<em>先校验全舰与外部世界坐标连续，禁止借场景切换重置状态。</em></td></tr>
 <tr><td><small>远航验收</small>脱离母星补给的重复远航<br><span class="status">规划</span></td><td data-label="交付">逐步延长潜航，演练采集、生产、维修、医疗、人员轮替、突发故障和跨星系再次启航。<em>前置　全部前置达标</em></td><td data-label="验收">记录时长、编制、初始储备、外援次数、损耗、停机及安全返航余量。无母星补给完成两段连续航行。<em>建议以连续两段为首个验收样例。未给定寿命与最终编制。</em></td></tr>
 </tbody></table></section>
+<section id="zeus" aria-labelledby="zeus-title">
+<h2 id="zeus-title"><span>02 A</span>宙斯与雅典娜</h2>
+<p class="kicker">档案 1.96　/　设计已确认　/　六阶段均未施工</p>
+<p><strong>舰长始终拥有最高指挥权。</strong> 可暂停、撤权和接管。离舰、失联或沉默均不扩大授权。原 V0.51–53 仍作计划标识，待六阶段验收后依次推进 01、02、03。</p>
+<div class="zroles">
+<article><h3><a href="naming.html#zeus">宙斯　ZEUS ↗</a></h3><p>母舰核心人工智能。在授权内协调资源、排班、工蚁、生产、救援和舰艇任务。不得代签、绕过联锁或屏蔽异议。</p></article>
+<article><h3><a href="naming.html#athena">雅典娜　ATHENA ↗</a></h3><p>独立分析证据、预测风险、指导维修和复核决策，直报舰长。现役已有首件巡检和复扫，全舰监督待建。</p></article>
+</div>
+<h3>四级授权</h3>
+<table class="planlist"><thead><tr><th>等级</th><th>执行边界</th><th>典型事项</th></tr></thead><tbody>
+<tr><td>一级 · 自主执行</td><td data-label="执行边界">依据舰长批准的常规规则，在现有预算与资质内执行并留痕</td><td data-label="事项">日常排班、工蚁派工、常规补给、能源优化</td></tr>
+<tr><td>二级 · 预授权执行并汇报</td><td data-label="执行边界">核对适用场景、时限、对象与额度。符合时执行并汇报，越界时转请示</td><td data-label="事项">局部停机、启用备用设备、临时调整生产计划</td></tr>
+<tr><td>三级 · 事前批准</td><td data-label="执行边界">每次取得舰长对本次具体任务的明确批准后才执行。方案超出原批范围时重新请示</td><td data-label="事项">改变主要航线、子舰出航、重大改装、动用战略储备</td></tr>
+<tr><td>四级 · 舰长专属</td><td data-label="执行边界">仅舰长本人决定和操作，禁止两套智能自行授予、转授或代签</td><td data-label="事项">变更任务目标、修改核心权限、接管或关闭人工智能</td></tr></tbody></table>
+<aside>失压、火灾和人员遇险时，现场控制器可按预案立即保护。意见冲突时暂停争议动作，双方意见送舰长裁决。两套智能分别配置计算设备、应急供电和备份。双停保留现场手动控制，复通先对账。</aside>
+<h3>六阶段基础建设　·　待另行批准施工</h3>
+<table class="planlist"><thead><tr><th>阶段</th><th>计划交付</th><th>通过条件</th></tr></thead><tbody>
+<tr><td>01　接口与权限</td><td data-label="交付">清点各系统的状态、命令、签收人、资源账和联锁。列明四级授权、有效期和撤销流程。</td><td data-label="验收">失联不扩权，保留有效授权和应急保护。拒绝越权、过期或已撤销的指令。</td></tr>
+<tr><td>02　计算舱与舰桥</td><td data-label="交付">评审宙斯核心计算舱、舰桥控制台、雅典娜独立设备与直报路径。比较原区、邻接与独立舱方案。</td><td data-label="验收">三维验证承力、配平、供电、散热、检修、扩建余量及双向逃生。保留 B1 和母港 C 净空，舰长审定布局。</td></tr>
+<tr><td>03　只读感知</td><td data-label="交付">接入舰时、人员、能源、库存、故障和工单，只读汇总状态，输出调度建议。</td><td data-label="验收">与各现场台逐项对照。数据缺失或过期能识别。不得发控制命令、改排班、扣料或写入现役工单。</td></tr>
+<tr><td>04　有限调度</td><td data-label="交付">在只读验证通过并获授权后，分批开放人员、工蚁和生产调度，先低风险后预授权。</td><td data-label="验收">核资质、疲劳、通行、供能及工位占用。人工暂停有效，离岗继续，重复消息不重复派工或扣料。</td></tr>
+<tr><td>05　监督与应急</td><td data-label="交付">雅典娜独立复核、直报，联动应急保护和救援。复用 02 号板维修、B1 回运及双人护送。</td><td data-label="验收">验证异议直达、越权拒绝、应急保护与人工复通。故障不得绕过双签、占用受阻通道或重复入账。</td></tr>
+<tr><td>06　接管与验收</td><td data-label="交付">验证人工接管、单系统及双系统故障、舰长离舰、无人值守、恢复交班和全舰联验。</td><td data-label="验收">关闭传送实走控制台和退路。验证基本运行、撤权、日志重放及恢复对账。全检与恢复通过并经舰长确认后，方可转入逐舰全面接通。</td></tr></tbody></table>
+<div class="row"><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/zeus.md">工程档案 ↗</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/design-standard.md#全舰指挥与独立监督">设计规范 ↗</a><a href="Olympus-ZEUS-1.96.pdf">两页摘要 ↗</a><a href="Olympus-Plan-1.96.xlsx">计划表 ↗</a><a href="#schedule">返回排期 ↑</a></div>
+</section>
 <section id="crew" aria-labelledby="crew-title">
 <h2 id="crew-title"><span>03</span>船员入驻与空间预留</h2>
 <p class="eyebrow">V0.48.0 已入编　·　分批试住　·　舰长另计</p>
@@ -301,16 +332,18 @@ details{margin-top:22px;padding:14px 18px;background:#0c1f30;border-radius:10px;
 <tr><td>二 · 制造与维修</td><td data-label="建设">赫菲斯托斯接入制造工单，雅典娜记录故障依据。先复用 M02、O2 和外甲板巡检路线。</td><td data-label="验收">发现一块损坏面板，领料制造备件，由工蚁送达、更换、复检并收回旧件。</td></tr>
 <tr><td>三 · 舰员与生态</td><td data-label="建设">盖亚接入每日水、氧气、食物、作物和废物。阿斯克勒庇俄斯接入医疗与健康。V0.48.0 先用 A01 试住，扩舱评审后按 12 名船员与舰长规划。</td><td data-label="验收">含舰长 8 人试住 7 个模拟日，列出每天的净损耗、补给缺口、应急余量和可持续天数。通过后再扩舱。</td></tr>
 <tr><td>四 · 母舰与地表</td><td data-label="建设">信使号从离坞到地表着陆，接通穿戴、出舱、步行、无人机协作与返航。按实际载具需求评估船坞扩容。</td><td data-label="验收">同一支队伍带装备离舰，完成地面采样，带着样本返回原泊位并交给物流系统。</td></tr>
-<tr><td>五 · 潜航与导航</td><td data-label="建设">赫尔墨斯建立航线、航段和资源余量计算。舰桥联动设备收纳、船坞封闭、能源分配、轮值与故障监测。</td><td data-label="验收">完成一次出发、潜航、抵达、采集补给和再次启航。记录外部补给、库存最低点、故障停机及剩余航程。</td></tr>
+<tr><td>五 · 指挥与接管</td><td data-label="建设">先完成<a href="#zeus">宙斯基础建设</a>。舰长掌握最高指挥权，雅典娜独立直报。</td><td data-label="验收">实走接管，双系统停用仍能保供、撤离和交班。复位后原工单不重发。</td></tr>
+<tr><td>六 · 三艘子舰</td><td data-label="建设">按 01、02、03 逐舰接通。保留独立通道、母港 C 和 B1。</td><td data-label="验收">逐舰完成离泊、任务、回接、均压与返回主轴，双方资源可核对。</td></tr>
+<tr><td>七 · 潜航与导航</td><td data-label="建设">赫尔墨斯建立航线、航段和资源余量计算。舰桥联动设备收纳、船坞封闭、能源分配、轮值与故障监测。</td><td data-label="验收">完成一次出发、潜航、抵达、采集补给和再次启航。记录外部补给、库存最低点、故障停机及剩余航程。</td></tr>
 </tbody></table>
 </section>
 <section>
 <h2><span>06</span>贯穿每一期的建造标准</h2>
 <p><strong>最高原则</strong>　新增或改装后，关闭工作点传送，让同一名舰员出入母舰、往返现场。换区、关面板与换镜头后同一份作业持续推进。核对联锁、库存与安全退路。</p>
-<p><strong>命名与编号</strong>　新系统先查全舰命名册。雅典娜负责智能与诊断，赫菲斯托斯负责制造与维修。分区与设备的编号应写明所属对象。</p>
+<p><strong>命名与编号</strong>　新系统先查全舰命名册。舰长拥有最高指挥权，宙斯按授权调度，雅典娜独立诊断和监督，赫菲斯托斯负责制造与维修。分区与设备的编号应写明所属对象。</p>
 <p><strong>空间与互动</strong>　大型扩建先看全舰三维规划。按<a href="#crew">船员预留表</a>留出工位、生活设施和应急退路。新舱能从相邻已建区域往返，危险区保留观察窗。每次同步剖视、小地图、实体接口与检修净空。</p>
 <p><strong>外形与性能</strong>　保持工业风和清晰轮廓。先定结构与运动，再以小范围样板验证材质、灯光和磨损。桌面优先，按 4 GB 显存设备留余量，手机用于查看进度。</p>
 <p><strong>版本与成本</strong>　每轮集中验收一条可玩的流程，优先复用已有模型。记录测试、存档兼容和仍属演练的功能。源码与在线体验同步到 GitHub，版本工程包和档案备份到 Google Drive。</p>
 </section></main>
-<footer><span>OLYMPUS-01　·　洁污分流与旋转接口 V0.45.0</span><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/README.md">工程档案</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/library/LOG.md">版本记录</a><a href="#now">回到顶部 ↑</a></footer>
+<footer><span>OLYMPUS-01　·　V0.49.0　/　档案 1.96</span><a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/README.md">工程档案</a><a href="https://github.com/askio78/digital-universe/blob/main/docs/library/LOG.md">版本记录</a><a href="#now">回到顶部 ↑</a></footer>
 </html>
