@@ -8,7 +8,7 @@ export const lessons=[
  ['监护、物资、身份、异常和下次复查已读回。','双签后再换责任','先离岗再补签']]
 export const key=i=>roster[i].id
 export const rosterIndex=id=>roster.findIndex(r=>r.id===id)
-export const initDuty=()=>({progress:0,mentor:'',cert:false,failed:0,minutes:0,
+export const initDuty=()=>({progress:0,mentor:'',cert:false,failed:0,
  debt:Array(12).fill(0),extra:Array(12).fill(0),rest:Array(12).fill(0),sleep:Array(12).fill(0),recall:false,extension:false})
 export const asleep=(i,h)=>{if(i===3)return h>=10&&h<18;const t=(h-roster[i].shift*8+24)%24;return t>=14&&t<22}
 export const shift=(i,h)=>Math.floor(h/8)===roster[i].shift

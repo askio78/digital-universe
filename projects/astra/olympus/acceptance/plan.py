@@ -19,7 +19,7 @@ REL = "projects/astra/olympus/"
 ANCHOR = "v0.44.0"
 BASE = "72ca795f1f998aa924118635bbd133e5eb4d59cd"
 REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "links", "limits")
-GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA HAD PORT BERTH HGR".split())
+GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR".split())
 # Actual build inputs outside olympus/ (including modules imported from reviews).
 EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",

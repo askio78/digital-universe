@@ -33,7 +33,7 @@ export function outfitted(fit){
 export const groups=[
  ['指挥',0xb4a0ff,'舰桥、L01 主井与右舷 L01-B 应急井'],
  ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
- ['居住',0x5797ff,'前环步道、接驳厅与八间单人舱'],
+ ['居住',0x5797ff,'前环步道、十六间住舱、公共设施与 AS 医务段'],
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
  ['机库',0xff953e,'HL / HR 各八个标准位、一处通高工位，主梯与备用梯连接上下两层。原单泊位退役，独立货运区为 LC-01。'],
  ['物流',0xff639e,'艇腹卸货、TK-01、C01 回箱吊机、K01 和后环八区总仓。W05 泵站经径向管向 E02、M01 与 M02 供水，W06 分趟回运浓液与滤芯，W05 回收空罐，B1 从 M02 向 LC-01 回运封存浓液'],
@@ -230,7 +230,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
   ['普罗米修斯',6,[558,-9,0],false,118],['PM-X 扩建位',6,[593,-9,11],false,47,0,true],
   ['P-01 固定管',9,[330,-6,-12],false,58],['X02 封帽预留',9,[322.5,-10.3,-33],true,48,0,true],
   ['下接双腔',10,[323.39,-11.5,3.1],true,12],['左舷工业预留',10,[316,-16,64],false,82,0,true],
-  ['HF 首件维修',11,[351,-.3,-32],true,29],['船员与检修预留',11,[351,0,-24],false,22,0,true]]
+  ['HF 首件维修',11,[351,-.3,-32],true,29],['船员与检修预留',11,[351,0,-24],false,22,0,true],['AS 医疗段',2,ringPoint(201,-50,0),false,48,201]]
  function build(){
   ready=true
   for(const hub of [201,431]){
@@ -242,7 +242,7 @@ export function shipPlan(scene,camera,orbit,rings,wake,frame,mounts,berth,stages
    fragmentShader:'void main(){gl_FragColor=vec4(.015,.05,.095,.61);}',
    transparent:true,depthWrite:false,depthTest:false}))
   shade.frustumCulled=false;shade.renderOrder=80;root.add(shade)
-  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit).concat(Object.entries(rescueBoxes).map(([name,box])=>({id:'救援 C / '+name,k:2,box,angle:0,hub:0})),annex.map(r=>({id:'A02 / 0'+(r.id-8),k:2,box:[...ringPoint(201,r.x,r.side*4.3),5,3.5,2.95],hub:201,angle:r.x/100})),[-31,31].map(x=>({id:x>0?'餐厅与侧退座':'卫浴洗衣',k:2,box:[...ringPoint(201,x,0),10.8,3.5,12],hub:201,angle:x/100})))){
+  for(const {id,k,box,hub,angle,planned,vessel,owner} of outfitted(portOps?.s.fit).concat([42.5,47.5,52.5,57.5].map((s,i)=>({id:'AS / '+['接收','分流','隔离前室','监护'][i],k:2,box:[...ringPoint(201,-s,0),11,3.5,4.98],hub:201,angle:-s/100})),Object.entries(rescueBoxes).map(([name,box])=>({id:'救援 C / '+name,k:2,box,angle:0,hub:0})),annex.map(r=>({id:'A02 / 0'+(r.id-8),k:2,box:[...ringPoint(201,r.x,r.side*4.3),5,3.5,2.95],hub:201,angle:r.x/100})),[-31,31].map(x=>({id:x>0?'餐厅与侧退座':'卫浴洗衣',k:2,box:[...ringPoint(201,x,0),10.8,3.5,12],hub:201,angle:x/100})))){
    const [x,y,z,w,h,d]=box,loop=id==='环廊',c=groups[k][1]
    const geo=loop?new T.TorusGeometry(d,1.95,8,150).rotateY(Math.PI/2):new T.BoxGeometry(w,h,d)
    const opts={color:c,transparent:true,depthWrite:false,depthTest:false,toneMapped:false}

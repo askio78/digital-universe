@@ -58,7 +58,8 @@ export function medicalLedger(){
 export function validLedger(q){
  if(!q||!['idle','closed'].includes(q.phase)||q.bed!==false||q.patient!=='G06'||q.room!=='room7'||!Array.isArray(q.log)||q.log.length>48)return false
  if(!['used','kits','serial','sealed','restocked','order','receipt','delivered'].every(k=>Number.isSafeInteger(q[k])&&q[k]>=0&&q[k]<1e6))return false
- return q.used===q.serial&&q.serial<=(q.phase==='idle'?0:1e6)&&q.id===(q.serial?'AS–'+String(q.serial).padStart(2,'0'):'')
+ if(q.phase==='idle'?(q.owner!=='—'||q.serial!==0):(q.owner!=='G06'||q.band!=='G06'||q.serial===0))return false
+ return q.used===q.serial&&q.id===(q.serial?'AS–'+String(q.serial).padStart(2,'0'):'')
   &&q.kits<=4&&q.kits+q.used===4+q.restocked&&q.sealed+q.delivered===q.used&&
   q.receipt<=q.used&&q.order<=q.used&&!!q.order===(q.kits<4)
 }

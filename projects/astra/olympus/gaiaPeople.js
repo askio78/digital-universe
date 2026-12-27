@@ -32,6 +32,7 @@ export function watchModels(scene,crew,fit){
     o.rotation.set(d*Math.PI/2,0,0,'ZXY')
    }else if(!a.leg){
     if(a.id==='mess'||a.id==='wash')o.position.x+=((a.i%4)-1.5)*1.04
+    else if(a.id==='asRx'){o.position.x+=(a.i===10?-1:a.i===7?.2:.92);o.position.z+=.91}
     else if(a.id==='bridge')o.position.z+=(a.r.shift-1)*.72
     else if(a.id==='E02')o.position.x+=a.i===2?-.62:.62
     if(Math.hypot(p.x-o.position.x,p.z-o.position.z)<2.4)f.greet(time%11)

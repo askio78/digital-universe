@@ -71,7 +71,7 @@ export function evolve(plan){
 }
 export function convoy(plan,air=900){
  const {script,folded}=evolve(plan)
- const s={i:0,t:0,air,hold:'',stopped:false,done:false,checks:0,cycles:0,latches:0,seconds:0}
+ const s={steps:script.length,i:0,t:0,air,hold:'',stopped:false,done:false,checks:0,cycles:0,latches:0,seconds:0}
  const step=()=>script[s.i]
  const stop=why=>{s.stopped=true;s.hold=why}
  function advance(dt,v){

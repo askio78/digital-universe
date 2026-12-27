@@ -53,6 +53,7 @@ export function jumpHold(s){
 }
 export function padBlock(s,id,hold=jumpHold(s)){
  if(hold)return hold
+ if(id==='asBed')return '医疗隔离 · 仅可从 AS-R 按门禁步行进入'
  if(id.endsWith('-out'))return '必须经气闸本人确认出舱'
  const node=s.graph.nodes.get(id)
  if(!node?.name)return '未知工作点'
@@ -67,6 +68,7 @@ export function jumpTo(s,id,enabled){
  const block=padBlock(s,id)
  if(block)return {block}
  const site=jumpSite(s.graph,id)
+ if(!site)return {block:'无安全传送位置'}
  const {plane,x,y,z}=site
  const {rail,boat,person,portOps,lock,skyLift,rings}=s
  s.prepare()

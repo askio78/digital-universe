@@ -16,7 +16,7 @@ assert.match(html,/id="walkReturn">返程/)
 assert.match(html,/id="routeBack">全舰规划/)
 assert.match(html,/id="routeChoices"><button data-value="A"/)
 for(const rise of riseOptions){
- const fit=fittings(rise),map=passages(fit,bayAt('HL-08'))
+ const fit=fittings(rise),map=passages(fit,bayAt('HL-08'),true,true)
  for(const [name] of [...sections,...portSections(fit)]){
   const id=sectionStops[name]
   assert.ok(map.nodes.get(id)?.name,name+' 未登记人员入口')

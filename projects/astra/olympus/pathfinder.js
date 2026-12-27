@@ -82,7 +82,9 @@ export function nextLeg(graph,path,p){
  return {anchor,leg,left,near}
 }
 
-export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock,graph,pressure}){
+export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock,graph,pressure,rail}){
+ const clinic=rail?.clinic?.state
+ if(id==='asBed'&&clinic&&(clinic.mobile||clinic.occupied||clinic.alarm))return '医疗隔离 · 请从 AS-R 观察，受困时从 AS-E 撤出'
  const closed=closedStop(pressure,graph?.nodes.get(id))
  if(closed)return closed
  const k=['KA1','KA2','KB1','KB2'].indexOf(id)

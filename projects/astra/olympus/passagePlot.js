@@ -12,7 +12,7 @@ import {restriction} from './pathfinder.js'
 export const sectionStops={
  'P-01 固定管':'shopWater','X02 接收层':'had1','X02 双井':'HX-A','HAD-01 侧取':'hadService',
  'G01 外廊':'g313','舰桥':'bridge','主轴':'ax316','双舷气闸':'P01',
- '前环居住':'room1','后环总仓':'depot','生态环廊':'R02-arc','物流调度厅':'LC-01',
+ 'AS 医疗段':'asRx','前环居住':'room1','后环总仓':'depot','生态环廊':'R02-arc','物流调度厅':'LC-01',
  '信使号':'gangway','货运甲板':'freight','B1 接收间':'B1','B1 回运线':'B1',
  '处理翼':'Q01','设备间':'H01','前挂载舱':'KA1','后挂载舱':'KA2','动力检修':'engine',
  '舰桥应急井':'rescueLift','前集结站':'dc1','后集结站':'dc2','主轴隔离段':'ax350','机库撤离闸':'HR-08',

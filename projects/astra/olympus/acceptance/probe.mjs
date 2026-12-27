@@ -12,6 +12,7 @@ let now=performance.now()
 performance.now=()=>now
 window.checkShip={
  med:()=>({s:medical.s,w:medical.w,q:medical.q,d:medical.board.s,run:medical.run?.s}),
+ medWatch:n=>{while(n-->0)watch.advance(.25)},
  medStep:(...v)=>medical.command(...v),
  gaia:()=>({home:homeWatch.s,units:antsOnBoard.s,crew:crew.list}),
  escape:(...a)=>a.length?escape.configure(...a):escape.state,

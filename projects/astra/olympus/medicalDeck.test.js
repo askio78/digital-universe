@@ -3,10 +3,11 @@ import assert from 'node:assert/strict'
 import {passages} from './passages.js'
 import {pathsTo,itinerary} from './pathfinder.js'
 import {clearWard,stations,survey} from './medicalSpec.js'
-import {jumpSite} from './jumpPads.js'
+import {jumpSite,padBlock} from './jumpPads.js'
 test('AS · 四站前环同层，走廊净空、独立门禁与三间预留住舱',()=>{
  const map=passages(undefined,undefined,true,true),m=map.nodes
  assert.equal(map.places.length,130)
+ assert.match(padBlock({graph:map},'asBed',''),/隔离/)
  for(const id of stations){
   const p=m.get(id)
   assert.equal(p.plane,'R01')

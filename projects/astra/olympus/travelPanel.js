@@ -62,8 +62,8 @@ export function travelPanel(g,s,wake,quick,arrived){
    row.className='walkRow'
    const site=jumpSite(graph,p.id)
    pad.type='button';pad.dataset.pad=p.id
-   pad.textContent=site?.label||'气闸'
-   pad.setAttribute('aria-label',(site?.label||'经气闸')+' · '+p.name)
+   pad.textContent=site?.label||(p.id==='asBed'?'步行':'气闸')
+   pad.setAttribute('aria-label',(site?.label||(p.id==='asBed'?'仅可步行':'经气闸'))+' · '+p.name)
    pad.onclick=()=>{
     g.current()
     const result=jumpTo(s,p.id,quick())

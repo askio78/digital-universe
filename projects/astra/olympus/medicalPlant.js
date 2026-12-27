@@ -1,4 +1,4 @@
-import {dutyBoard,fitFor,rosterIndex,asleep,shift,key} from './medicalWatch.js'
+import {dutyBoard,fitFor,rosterIndex,asleep,key} from './medicalWatch.js'
 import {convoy,planCarry} from './medicalRoute.js'
 import {medicalLedger,validLedger} from './medicalLedger.js'
 import {isolation} from './medicalIsolation.js'
@@ -12,7 +12,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  const board=dutyBoard(crew,clock),d=board.s,ledger=medicalLedger(),q=ledger.s,w=clinic.state
  const s={source:'HL28.5shop',shaft:'main',signal:true,fold:true,brake:true,sight:true,latches:true,
   people:3,note:'',staff:7,waiting:false,alarm:false,clear:true,blocked:false,training:false,elapsed:0,
-  duty:[],limit:1800,escort:[],evacuated:false,arrived:false,travel:0,totals:[],paused:false}
+  spares:1,duty:[],limit:1800,escort:[],totals:[]}
  const a=i=>crew.list[i],at=(i,id)=>a(i)?.id===id&&!a(i).leg&&a(i).wait<=0
  const well=i=>fitFor(a(i)),on=()=>grid.powered('life')&&grid.powered('crew')
  const tell=t=>{s.note=t;return false}
@@ -32,25 +32,29 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
    return true
   }
   if(k==='cancelWait'&&s.waiting&&!q.bed){s.waiting=false;s.limit=1800;s.alarm=false;return true}
-  if(k==='refill'&&run?.s.stopped&&s.brake&&pair()&&on()){
+  if(k==='refill'&&s.spares&&run?.s.stopped&&s.brake&&pair()&&on()){
    if(!run.s.air)return tell('额定时限已尽，须外部救援')
-   run.s.air=900;return true
+   s.spares--;run.s.air=900;return true
   }
   if(k==='reserve'){
+   if(s.waiting&&s.limit===0)return tell('供氧时限已尽，先核实外援交接')
    if(q.bed||s.training)return tell('单床或带教席在用')
    if(crew.list.length<12||!getPlan()||!q.kits||!ready()||s.people>6||s.blocked){
     s.waiting=true;return tell(crew.list.length<12?'未满编，缺 G08 · 原位防护呼援':'无安全通路、医材或隔离保障 · 就地待援')
    }
    const here=position?.()
    if(!drill&&here?.plane==='R01'&&here.x<=154&&here.z<98.55)return tell('请先离开隔离段，清空双门与床位')
+   if(!drill&&(a(5).id!==s.source||a(5).leg))return tell('G06 尚未到左舷机务岗，请待人员到岗后再派遣')
+   if(w.water<1||w.waste>=16)return tell('清洁水不足或废水满载 · 暂停接入')
    if(!s.clear||!pair()||!s.latches||fleet.s.job&&!fleet.s.job.done||!fleet.s.parked)return tell('先清场、锁止工蚁并复核双人扣锁')
    if(!board.eligible(3)||!board.eligible(6)||!board.eligible(7)||!well(5))return tell('睡眠、补休或健康条件不符 · 呼援')
    if(!arg)return tell('须确认召回与副岗资格')
    if(!ledger.event(k,{source:s.source,ok:true}))return false
-   s.waiting=false;s.alarm=false;s.limit=1800;s.staff=7;s.elapsed=0;s.arrived=false
+   s.waiting=false;s.alarm=false;s.limit=1800;s.staff=7;s.elapsed=0
    d.recall=true;d.extension=false;fleet.s.medical=true
    assign();return true
   }
+  if(k==='pauseTraining'&&s.training){s.training=false;assign();return true}
   if(k==='train'){
    if(crew.list.length!==12||!board.eligible(10)||!board.eligible(7)||d.cert||asleep(7,board.h())||!ready())return tell('需满编、两人适岗，G11 在 14 时结束保护睡眠')
    s.training=true;assign();return true
@@ -116,7 +120,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   const place=run.plan.dest
   s.totals.push({mode,metres:run.plan.metres,seconds:run.s.seconds,cycles:run.s.cycles,latches:run.s.latches})
   for(const i of group){
-   const p=a(i);p.id=place;p.metres+=run.plan.metres;p.rides+=run.s.latches;p.transport=i===5&&place==='asBed'?'隔离监护':''
+   const p=a(i);p.id=place;p.metres+=run.plan.metres;p.rides+=run.s.latches;p.transport=place==='asBed'?(i===5?'隔离监护':'床旁护送'):''
   }
   run=null;dc.escape.state.convoy=null;clinic.release()
   if(mode==='going'){
@@ -152,7 +156,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
    post(5,p==='reserved'?s.source:['home','clean'].includes(p)?'room7':'asBed','伤员监护')
    if(!['returning','home','clean'].includes(p))post(s.staff,'asRx','医疗接收')
    if(['accepted','relief'].includes(p)){
-    proposed=p==='relief'?rosterIndex(q.next):h>=16&&h<22&&d.cert?10:h>=18&&h<22&&(board.eligible(3)||s.duty.includes(3))?3:0
+    proposed=p==='relief'?rosterIndex(q.next):h>=16&&h<22&&d.cert&&board.eligible(10)?10:h>=18&&h<22&&(board.eligible(3)||s.duty.includes(3))?3:0
     if(proposed)post(proposed,'asRx','轮值交班')
     s.alarm=h>=16&&s.staff===7&&(!d.extension||h>=18.25)||!well(s.staff)
    }
@@ -167,14 +171,17 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   if(!(dt>0&&Number.isFinite(dt)))return
   clinic.advance(dt,bus)
   if(s.waiting){s.limit=Math.max(0,s.limit-dt);if(!s.limit)s.alarm=true}
-  if(!q.bed&&!s.training&&!d.extra.some(Boolean))return
+  if(s.training&&[7,10].some(i=>asleep(i,board.h())||!well(i)))s.training=false
+  if(!q.bed&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length)return
   assign()
   board.advance(dt,s.duty.filter(i=>i!==5))
   if(!q.bed)return
   s.elapsed+=dt
   if(q.phase==='reserved'){
    const h=board.h(),bridge=h<8?0:h<16?4:9
+   if(escorts.some(i=>asleep(i,h))||asleep(7,h)||!qualified(7)&&s.elapsed>900){s.alarm=true;return}
    s.escort=party.filter(i=>at(i,s.source))
+   s.alarm=false
    if(s.escort.length===3&&qualified(7)&&at(bridge,'bridge')&&canMove()){
     const path=getPlan()
     if(path&&ledger.event('go',{id:q.id,pair:true,ok:true}))begin('going',s.source,'asBed',party,path)
@@ -195,7 +202,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  function validate(r,batch){
   if(!r||r.v!==1||!validLedger(r.ledger)||!valid(r.wh,400)||!valid(r.monitor,1e8)||!valid(r.water,16)||!valid(r.waste,16)||r.water+r.waste!==16||r.ledger.used!==r.waste)return false
   const b=r.watch
-  if(!b||!Number.isInteger(b.progress)||!valid(b.progress,3)||typeof b.cert!=='boolean'||b.cert&&(b.progress!==3||b.mentor!=='G08')||batch!==2&&(b.progress||r.ledger.used))return false
+  if(!b||!Number.isInteger(b.failed)||!valid(b.failed,1e6)||!['G08',''].includes(b.mentor)||!Number.isInteger(b.progress)||!valid(b.progress,3)||typeof b.cert!=='boolean'||b.cert&&(b.progress!==3||b.mentor!=='G08')||batch!==2&&(b.progress||r.ledger.used))return false
   return ['extra','debt','rest','sleep'].every(k=>Array.isArray(b[k])&&b[k].length===12&&b[k].every(v=>valid(v,32*86400)))&&
    b.extra.every((x,i)=>Math.abs(x-b.rest[i]-b.debt[i])<.0001)
  }
@@ -223,7 +230,8 @@ export function exercise(map,source='HL28.5shop',shaft='main',n=13){
  Object.assign(m.s,{source,shaft})
  function tick(seconds){
   while(seconds>1e-8){
-   const dt=Math.min(seconds,m.run?.step().kind==='cycle'||m.run?.step().door?.length? .125:m.run? .5:2)
+   const e=m.run?.step()
+   const dt=Math.min(seconds,e?.kind==='cycle'||e?.door?.length ? .125 : e ? .5 : 2)
    seconds-=dt;time+=dt
    crew.advance(dt,time);m.advance(dt);escape.advance(dt,way,true)
   }
