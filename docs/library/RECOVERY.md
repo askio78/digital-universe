@@ -1,5 +1,14 @@
 # 版本保留与恢复
 
+## 档案 1.97
+
+[宙斯与雅典娜三维评审](../olympus/zeus-050.md)独立运行。体验用 03 的三维 HTML，或打开同版图册。现役仍为 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)，没有新运行标签、个人存档迁移或全舰排查结论。
+
+从 08 取回原始四卷，按恢复说明解出 3378ccf 工程 ZIP，在空目录展开一个副本。按顺序叠加 1.95 验收档案 3dbfdfd、[1.96 指挥权责](https://github.com/askio78/digital-universe/commit/9398443a598e12f82a76d4e654e7cbb22c50afa4) 与本次 1.97 评审 ZIP。保留所有原件。将同版增量恢复校验清单另存为 `Olympus-1.97.sha256`，在该副本根目录运行 `sha256sum -c Olympus-1.97.sha256`。全库 SHA256SUMS 还包含游鳞，完整仓库才使用全表。
+
+打开 HANDOFF.md 与 CURRENT.md，确认先做 V0.50.0、完工后母舰收尾，再继续机务与子舰。核对[计划表](../olympus/Olympus-Plan-1.97.xlsx)第 15、24、25、26 页签与[复算说明](../../projects/astra/reviews/zeus-050/README.md)。旧版恢复使用单独副本。
+
+
 ## 档案 1.96
 
 [宙斯与雅典娜职责及排期](../olympus/zeus.md)为设计归档。运行标签仍是 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)。从 08 在空目录取回运行提交 `3378ccf` 四卷，按原说明解压，再叠加 1.95 验收增量 `3dbfdfd`。保留原件，在该副本根目录合并 1.96 档案增量 ZIP。将 08 的同版「增量恢复校验清单」另存为 `Olympus-1.96.sha256`，在工程副本根目录执行 `sha256sum -c Olympus-1.96.sha256`，清单只覆盖本次改动。完整仓库另执行 `sha256sum -c SHA256SUMS`。

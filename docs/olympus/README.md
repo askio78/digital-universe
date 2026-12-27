@@ -1,8 +1,8 @@
 # 数字宇宙 · 世界观与工程档案
 
-**[宙斯与雅典娜 · 指挥权与六阶段计划](zeus.md)　/　档案 1.96　/　已定案，未施工**　舰长始终拥有最高指挥权。宙斯统一调度，雅典娜独立监督。V0.50 后先验收宙斯基础建设，再依次全面接通三艘子舰。现役保持 V0.49.0。
+**[V0.50.0 宙斯与雅典娜 · 三维方案评审](https://askio78.github.io/digital-universe/docs/olympus/zeus-050.html#split)　/　档案 1.97　/　布局待舰长确认**　舰长始终拥有最高指挥权。已清点 32 组接口，建议主轴左右分舱。先完成两套系统与母舰收尾，再推进双舷机务及三艘子舰。现役 V0.49.0 未改。
 
-[在线计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#zeus) · [命名册](naming.html#zeus) · [两页摘要](Olympus-ZEUS-1.96.pdf) · [24 页签计划表](Olympus-Plan-1.96.xlsx) · [指挥规范](design-standard.md#全舰指挥与独立监督)
+[八页图册](zeus-050.pdf) · [设计与复算](zeus-050.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#zeus) · [26 页签计划表](Olympus-Plan-1.97.xlsx) · [母舰收尾](mother-audit.md) · [指挥权责](zeus.md) · [上一版计划](Olympus-Plan-1.96.xlsx)
 
 **V0.49.0 · 阿斯克勒庇俄斯医疗与轮值　/　B 方案已接入**　[满编演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [实体步行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#walk/asRx) · [接收与交班](medical.md) · [六页手册](../../assets/olympus/Olympus-V049-Guide.pdf) · [1.95 原表](Olympus-V049-Plan.xlsx) · [第五版全检](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json) · [原始三维评审](med-049.md)
 
@@ -10,7 +10,7 @@
 
 [![AS 医疗台与接收组](../../assets/olympus/as-intake.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical)
 
-**奥林匹斯号 · 档案 1.96**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.97**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
 **原始评审 · 档案 1.92　/　已确认**　[共同作业](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#work) · [应急避让](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#alert) · [图册](crew-048.pdf) · [方案](crew-048.md) · [国际名册](Olympus-Plan-1.92.xlsx)
 
