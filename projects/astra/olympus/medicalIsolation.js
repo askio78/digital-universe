@@ -39,7 +39,7 @@ export function isolation(){
   if(air)s.fanHours+=dt/3600
   s.pa=air?Math.max(-15,s.pa-5*dt):Math.min(0,s.pa+10*dt)
   if(!s.powered||!s.fan||!s.proof||!s.sensor||!s.online)s.alarm=true
-  let target=ready()?priority||(!s.occupied?visitor:''):s.manual&&['inner','outer'].includes(visitor)?visitor:''
+  let target=ready()?priority||(!s.occupied&&!s.mobile?visitor:''):s.manual&&['inner','outer'].includes(visitor)?visitor:''
   if(pin&&s[pin]>0)target=pin
   if(target&&s[target]===0&&(!sealed()||s.closed<(target==='outer'?5:1.5)))target=''
   for(const k of keys){

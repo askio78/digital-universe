@@ -132,13 +132,13 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
  // No cargo, mission, pressure, power or vessel-state fields are imported.
  const key='olympus.gaia.048'
  function handover(read=false,storage){
-  const issue=check()
+  const issue=s.medical?.hold()||check()
   if(issue)return issue
   try{
    storage??=globalThis.localStorage
    if(!read){
     if(crew.list.some(a=>a.leg||a.wait>0))return '请等待全员到站再交班'
-    const file={version:1,batch:s.batch,rate:s.rate,seconds:s.seconds,stores:s.stores,serial:ants.s.serial,
+    const file={medical:s.medical?.checkpoint(),version:1,batch:s.batch,rate:s.rate,seconds:s.seconds,stores:s.stores,serial:ants.s.serial,
      units:ants.s.units.map(({core,type,wh})=>({core,type,wh})),
      list:crew.list.map(({id,air=900,health=100,stamina=100,metres,rides})=>({id,air,health,stamina,metres,rides}))}
     const value=JSON.stringify(file)
@@ -172,8 +172,10 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
    test(close(z.hour*3600+z.clock,seconds)&&z.clock<3600&&Number.isInteger(z.hour))
    test(close(z.oxygen+z.gross*.84/12,112)&&close(z.food+z.gross*.72/12,96)&&close(z.solid+z.capacity,54)&&close(z.solid,z.gross*.38/12))
    test(valid(z.plant.light,112)&&valid(z.plant.water,2.0001)&&valid(z.plant.nutrients,.041)&&!z.plant.accepted&&!z.plant.harvest)
+   if(record.medical)test(!!s.medical?.validate(record.medical,batch))
    crew.add(batches[batch])
    list.forEach(({id,air,health,stamina,metres,rides},i)=>Object.assign(crew.list[i],{id,air,health,stamina,metres,rides,wait:0,car:null,leg:null}))
+   if(record.medical)s.medical.restore(record.medical)
    Object.assign(ants.s,{serial,units:expected,batch})
    Object.assign(s,{seconds,stores:z,batch,rate,trial:null,restored:true})
    return '已接班 · 休眠时段不补算'

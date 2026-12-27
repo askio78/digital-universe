@@ -87,13 +87,13 @@ export function convoy(plan,air=900){
   if(e.index!=null&&!clearance(e.index,g).can)return stop('换位后净空不足')
   if(s.stopped)return
   if(v.occupied?.(e.edge)){s.hold='等待人员与梯位清空';return}
-  if(e.door&&!v.request(e.door)){s.hold='等门锁与专排确认';return}
+  if(e.kind==='walk'&&e.door&&!v.request(e.door)){s.hold='等门锁与专排确认';return}
   if(e.kind==='cycle'&&e.door&&v.open&&!v.open(e.door)){s.hold='等窄闸另一端闭锁';return}
   s.hold='';s.t+=dt
   if(s.t+1e-7<e.time)return
   if(e.kind==='cycle'&&e.label.endsWith('复闭'))s.cycles++
   if(e.kind==='lock')s.latches++
-  if(e.door)v.release?.()
+  if(e.kind==='walk'&&e.door)v.release?.()
   s.t=0;s.i++;s.checks++
   s.done=s.i===script.length
  }

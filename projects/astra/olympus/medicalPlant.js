@@ -1,0 +1,236 @@
+import {dutyBoard,fitFor,rosterIndex,asleep,shift,key} from './medicalWatch.js'
+import {convoy,planCarry} from './medicalRoute.js'
+import {medicalLedger,validLedger} from './medicalLedger.js'
+import {isolation} from './medicalIsolation.js'
+import {pressure} from './pressure.js'
+import {rescueWay} from './escape.js'
+import {crewWatch,start,assignment} from './gaiaCrew.js'
+import {ants} from './gaiaAnts.js'
+const party=[3,5,6],escorts=[3,6]
+const valid=(v,max)=>Number.isFinite(v)&&v>=0&&v<=max
+export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,position,drill=false}){
+ const board=dutyBoard(crew,clock),d=board.s,ledger=medicalLedger(),q=ledger.s,w=clinic.state
+ const s={source:'HL28.5shop',shaft:'main',signal:true,fold:true,brake:true,sight:true,latches:true,
+  people:3,note:'',staff:7,waiting:false,alarm:false,clear:true,blocked:false,training:false,elapsed:0,
+  duty:[],limit:1800,escort:[],evacuated:false,arrived:false,travel:0,totals:[],paused:false}
+ const a=i=>crew.list[i],at=(i,id)=>a(i)?.id===id&&!a(i).leg&&a(i).wait<=0
+ const well=i=>fitFor(a(i)),on=()=>grid.powered('life')&&grid.powered('crew')
+ const tell=t=>{s.note=t;return false}
+ const hold=()=>q.bed||s.training||s.waiting?'请完成医疗工单或待援交接':!clinic.ready()||!clinic.sealed()?'复核医务段与专排':''
+ const getPlan=()=>planCarry(chart(),dc,s.source,'asBed',s.shaft)
+ const ready=()=>clinic.ready()&&on()&&!dc.s.id&&!fleet.s.shutdown
+ const pair=()=>escorts.every(well)
+ const qualified=i=>board.qualified(i)&&well(i)&&at(i,'asRx')
+ const canMove=()=>ready()&&s.clear&&s.signal&&s.sight&&s.brake&&s.latches&&pair()
+ let run=null,group=[],mode='',proposed=0
+ function command(k,arg){
+  s.note=''
+  if(k==='ack')return clinic.ack()||tell('先恢复供电、专排与锁证，等待压差合格')
+  if(k==='rescue')return clinic.rescue()||tell('停运并封闭双门后才能启用人工撤出')
+  if(k==='resume'){
+   if(!canMove()||!run?.resume())return tell('复核电源、双人和气量后再放行')
+   return true
+  }
+  if(k==='cancelWait'&&s.waiting&&!q.bed){s.waiting=false;s.limit=1800;s.alarm=false;return true}
+  if(k==='refill'&&run?.s.stopped&&s.brake&&pair()&&on()){
+   if(!run.s.air)return tell('额定时限已尽，须外部救援')
+   run.s.air=900;return true
+  }
+  if(k==='reserve'){
+   if(q.bed||s.training)return tell('单床或带教席在用')
+   if(crew.list.length<12||!getPlan()||!q.kits||!ready()||s.people>6||s.blocked){
+    s.waiting=true;return tell(crew.list.length<12?'未满编，缺 G08 · 原位防护呼援':'无安全通路、医材或隔离保障 · 就地待援')
+   }
+   const here=position?.()
+   if(!drill&&here?.plane==='R01'&&here.x<=154&&here.z<98.55)return tell('请先离开隔离段，清空双门与床位')
+   if(!s.clear||!pair()||!s.latches||fleet.s.job&&!fleet.s.job.done||!fleet.s.parked)return tell('先清场、锁止工蚁并复核双人扣锁')
+   if(!board.eligible(3)||!board.eligible(6)||!board.eligible(7)||!well(5))return tell('睡眠、补休或健康条件不符 · 呼援')
+   if(!arg)return tell('须确认召回与副岗资格')
+   if(!ledger.event(k,{source:s.source,ok:true}))return false
+   s.waiting=false;s.alarm=false;s.limit=1800;s.staff=7;s.elapsed=0;s.arrived=false
+   d.recall=true;d.extension=false;fleet.s.medical=true
+   assign();return true
+  }
+  if(k==='train'){
+   if(crew.list.length!==12||!board.eligible(10)||!board.eligible(7)||d.cert||asleep(7,board.h())||!ready())return tell('需满编、两人适岗，G11 在 14 时结束保护睡眠')
+   s.training=true;assign();return true
+  }
+  if(k==='answer'||k==='certify'){
+   if(!s.training||![7,10].every(i=>at(i,'asRx'))||!ready())return tell('等待 G08、G11 一同抵达接收台')
+   if(k==='answer')return board.answer(arg)||tell('复核失败，重新从腕带开始')
+   if(!board.certify('G08'))return tell('须答对三项，由 G08 复核')
+   s.training=false;assign();return true
+  }
+  if(k==='extend'){
+   if(q.phase!=='accepted'||!well(7)||board.h()>=18.25)return false
+   d.extension=true;return true
+  }
+  if(!ready()||!clinic.sealed())return tell('等待双门闭锁、专排确认与电源正常')
+  const tx=(event,v={})=>ledger.event(event,{ok:true,id:q.id,...v})
+  if(k==='resupply'||k==='remove'){
+   const point=k==='resupply'?'asSupply':'asAir',n=chart().nodes.get(point),p=position?.()
+   if(!drill&&(!p||p.plane!=='R01'||Math.hypot(n.x-p.x,n.z-p.z)>1.25))return tell('请到'+(k==='resupply'?'清洁补给台':'双门缓冲间')+'核实封签')
+   return tx(k,{order:q.order,intact:true,at:point})
+  }
+  if(run)return tell('等待人员与移动床全部停稳')
+  if(k==='match')return tx(k,{band:arg})||tell('腕带不符 · 原护送组继续负责')
+  if(k==='send')return tx(k,{by:'G04',pair:pair()&&escorts.every(i=>at(i,'asBed'))})
+  if(k==='accept'){
+   if(!tx(k,{by:'G08',qualified:qualified(7),lock:w.occupied,band:q.band}))return tell('核对资质、床锁与双签')
+   return begin('withdraw','asBed','asRx',escorts)
+  }
+  if(k==='offer'){
+   const i=proposed
+   if(!i||!qualified(i)||asleep(i,board.h())||!qualified(s.staff))return tell('接班员必须适岗、有资格并已到台')
+   return tx(k,{by:q.owner,next:key(i),readback:true,qualified:true})
+  }
+  if(k==='take'){
+   const i=rosterIndex(q.next)
+   if(i<0||!qualified(i)||asleep(i,board.h())||!qualified(s.staff)||!tx(k,{by:q.next,readback:true,band:q.band,qualified:true,lock:w.occupied}))return false
+   s.staff=i;s.alarm=false;return true
+  }
+  if(k==='release'){
+   if(!escorts.every(i=>s.duty.includes(i)&&at(i,'asRx')&&well(i)&&!asleep(i,board.h()))||!qualified(s.staff)||!canMove())
+    return tell('等待双人回台与接收员复核')
+   if(!tx(k,{by:q.owner,pair:pair(),fit:well(5),authorized:arg===true,cleared:arg===true}))return false
+   return begin('collect','asRx','asBed',escorts)
+  }
+  if(k==='confirm')return tx(k,{by:'G06',at:a(5).id})
+  if(k==='clean'){
+   if(q.phase!=='clean'||!clinic.rinse()||!tx(k,{washed:true,sealed:true}))return false
+   fleet.s.medical=false;w.mobile=false;w.occupied=false;d.recall=false
+   for(const i of party)a(i).transport=''
+   assign();return true
+  }
+  return false
+ }
+ function begin(type,src,dest,ids,plan=planCarry(chart(),dc,src,dest)){
+  if(!plan)return tell('路线中断 · 保护等待')
+  mode=type;group=ids
+  run=convoy(plan,Math.min(...ids.map(i=>a(i).air??900)))
+  for(const i of ids)a(i).transport=i===5?'伤员随护':'双人护送'
+  if(ids.includes(5))w.mobile=true
+  return true
+ }
+ function finish(){
+  const place=run.plan.dest
+  s.totals.push({mode,metres:run.plan.metres,seconds:run.s.seconds,cycles:run.s.cycles,latches:run.s.latches})
+  for(const i of group){
+   const p=a(i);p.id=place;p.metres+=run.plan.metres;p.rides+=run.s.latches;p.transport=i===5&&place==='asBed'?'隔离监护':''
+  }
+  run=null;dc.escape.state.convoy=null;clinic.release()
+  if(mode==='going'){
+   w.occupied=true
+   ledger.event('arrive',{id:q.id,at:place,lock:true,ok:true})
+  }else if(mode==='collect'){
+   const back=planCarry(chart(),dc,'asBed','room7')
+   if(back&&ledger.event('return',{id:q.id,pair:true,ok:true})){w.occupied=false;begin('back','asBed','room7',party,back)}
+  }else if(mode==='back'){
+   w.mobile=false;ledger.event('home',{id:q.id,at:place,ok:true})
+  }
+  assign()
+ }
+ function assign(){
+  const h=board.h(),work=[]
+  for(const r of crew.list){
+   r.dutyOverride=null
+   if(d.debt[r.i]>0||r.i===3&&d.extra[3]>0&&h>=10&&h<22)
+    r.dutyOverride={dest:'room'+(r.i+2),job:asleep(r.i,h)?'睡眠':d.debt[r.i]>0?'疲劳补休':'清醒待命',suit:3}
+  }
+  const post=(i,dest,job)=>{
+   if(!a(i))return
+   a(i).dutyOverride={dest,job,suit:0}
+   if(!work.includes(i))work.push(i)
+  }
+  if(s.training)for(const i of [7,10])post(i,'asRx',i===7?'接收带教':'医疗跟岗')
+  proposed=0
+  if(q.bed){
+   const p=q.phase
+   if(['reserved','going','bed','matched','readback'].includes(p)){
+    for(const i of escorts)post(i,p==='reserved'?s.source:'asBed','双人护送')
+   }
+   post(5,p==='reserved'?s.source:['home','clean'].includes(p)?'room7':'asBed','伤员监护')
+   if(!['returning','home','clean'].includes(p))post(s.staff,'asRx','医疗接收')
+   if(['accepted','relief'].includes(p)){
+    proposed=p==='relief'?rosterIndex(q.next):h>=16&&h<22&&d.cert?10:h>=18&&h<22&&(board.eligible(3)||s.duty.includes(3))?3:0
+    if(proposed)post(proposed,'asRx','轮值交班')
+    s.alarm=h>=16&&s.staff===7&&(!d.extension||h>=18.25)||!well(s.staff)
+   }
+   if(p==='handed'||p==='ready'){
+    for(const i of escorts)if(!asleep(i,h)&&(!d.debt[i]||i===s.staff||s.duty.includes(i)))post(i,'asRx','返舱随护')
+   }
+   if(run)for(const i of group)if(!work.includes(i))work.push(i)
+  }
+  s.duty=work
+ }
+ function advance(dt,bus=grid.powered('life')){
+  if(!(dt>0&&Number.isFinite(dt)))return
+  clinic.advance(dt,bus)
+  if(s.waiting){s.limit=Math.max(0,s.limit-dt);if(!s.limit)s.alarm=true}
+  if(!q.bed&&!s.training&&!d.extra.some(Boolean))return
+  assign()
+  board.advance(dt,s.duty.filter(i=>i!==5))
+  if(!q.bed)return
+  s.elapsed+=dt
+  if(q.phase==='reserved'){
+   const h=board.h(),bridge=h<8?0:h<16?4:9
+   s.escort=party.filter(i=>at(i,s.source))
+   if(s.escort.length===3&&qualified(7)&&at(bridge,'bridge')&&canMove()){
+    const path=getPlan()
+    if(path&&ledger.event('go',{id:q.id,pair:true,ok:true}))begin('going',s.source,'asBed',party,path)
+   }
+  }
+  if(!run)return
+  const e=run.step(),gate=dc.escape.state
+  if(e.kind==='cycle'&&!run.s.stopped)gate.convoy=e.door
+  else gate.convoy=null
+  run.advance(dt,{...s,dc,clear:s.clear&&fleet.s.medical&&fleet.s.parked&&!fleet.s.shutdown,
+   power:ready(),pair:pair(),occupied,request:clinic.request,release:clinic.release,open:j=>gate.doors[j-1]===1&&!gate.doors[2-j]})
+  if(run.s.stopped){clinic.release();gate.convoy=0}
+  if(run.s.done)finish()
+ }
+ function checkpoint(){
+  return structuredClone({v:1,ledger:q,watch:d,wh:w.wh,water:w.water,waste:w.waste,monitor:w.monitor})
+ }
+ function validate(r,batch){
+  if(!r||r.v!==1||!validLedger(r.ledger)||!valid(r.wh,400)||!valid(r.monitor,1e8)||!valid(r.water,16)||!valid(r.waste,16)||r.water+r.waste!==16||r.ledger.used!==r.waste)return false
+  const b=r.watch
+  if(!b||!Number.isInteger(b.progress)||!valid(b.progress,3)||typeof b.cert!=='boolean'||b.cert&&(b.progress!==3||b.mentor!=='G08')||batch!==2&&(b.progress||r.ledger.used))return false
+  return ['extra','debt','rest','sleep'].every(k=>Array.isArray(b[k])&&b[k].length===12&&b[k].every(v=>valid(v,32*86400)))&&
+   b.extra.every((x,i)=>Math.abs(x-b.rest[i]-b.debt[i])<.0001)
+ }
+ function restore(r){
+  Object.assign(q,r.ledger);Object.assign(d,r.watch)
+  for(const k of ['wh','water','waste','monitor'])w[k]=r[k]
+  assign()
+ }
+ return {s,q,w,board,clinic,crew,dc,clock,command,advance,hold,checkpoint,validate,restore,load:clinic.load,drill,
+  get run(){return run},get mode(){return mode},get proposed(){return proposed},get group(){return group}}
+}
+
+// A staffed practice watch has a separate roster, clock, supplies, doors
+// and damage controller. Uses the same routing and event code as the ship.
+export function exercise(map,source='HL28.5shop',shaft='main',n=13){
+ let time=9*3600-start
+ const dc=pressure(map.fit,true),chart=()=>map,grid={powered:()=>true}
+ const escape=dc.escape=rescueWay({x:201,y:0,z:0},dc)
+ if(source==='M02'||source==='O2')escape.configure(true)
+ const crew=crewWatch(chart,dc),fleet=ants(crew),way={doors:[0,0]}
+ crew.add(n,true)
+ for(const r of crew.list)r.id=assignment(r.i,9).dest
+ if(crew.list[5])crew.list[5].id=source
+ const m=medicalPlant({chart,clock:()=>time,dc,grid,crew,fleet,clinic:isolation(),drill:true})
+ Object.assign(m.s,{source,shaft})
+ function tick(seconds){
+  while(seconds>1e-8){
+   const dt=Math.min(seconds,m.run?.step().kind==='cycle'||m.run?.step().door?.length? .125:m.run? .5:2)
+   seconds-=dt;time+=dt
+   crew.advance(dt,time);m.advance(dt);escape.advance(dt,way,true)
+  }
+ }
+ function until(h){
+  const seconds=h*3600-start-time
+  if(!m.run&&seconds>0&&seconds<=43200)tick(seconds)
+ }
+ return Object.assign(m,{tick,until})
+}

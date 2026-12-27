@@ -31,7 +31,8 @@ export function crewWatch(chart,dc,env={}){
   }
   const zone=dc.zone(),alarm=zone?.id
   for(const a of list){
-   const n=map.nodes.get(a.id),work=assignment(a.i,h)
+   if(a.transport){a.status=a.job=a.transport;a.suit=0;continue}
+   const n=map.nodes.get(a.id),work=a.dutyOverride||assignment(a.i,h)
    let dest=map.nodes.has(work.dest)?work.dest:'R01'
    const hurt=zone?.contains(n),evac=hurt||zone?.contains(map.nodes.get(dest))||a.retreat===alarm&&!!alarm
    if(evac){dest=a.safe=hurt?dc.exit(n):a.safe||'dc1';a.retreat=alarm}
@@ -78,6 +79,6 @@ export function crewWatch(chart,dc,env={}){
   const b=map.nodes.get(e.id),q=e.t/e.total
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
  }
- const onPost=i=>!!list[i]&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
+ const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
  return {add,advance,location,list,onPost,cars}
 }

@@ -10,6 +10,7 @@ export function watchModels(scene,crew,fit){
   if(!inside)return
   for(const f of cache.values())f.root.visible=false
   for(const a of crew.list){
+   if(a.transport)continue
    const q=crew.location(a)
    if(q.plane!==p.plane||Math.hypot(p.x-q.x,p.z-q.z)>23)continue
    const key=a.i*4+a.suit

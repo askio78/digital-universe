@@ -80,6 +80,7 @@ import {rescueLift} from './rescueLift.js'
 import {clipMotion,chamberHint} from './pressureBoundary.js'
 import {floorPosition} from './pathfinder.js'
 import {liftState,onBridge,TOP,X} from './lift.js'
+import {medicalPlant} from './medicalPlant.js'
 import {isolation} from './medicalIsolation.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -1698,7 +1699,10 @@ const antsOnBoard=ants(crew,{power:()=>grid.powered('shop')&&grid.main(),alarm:(
  busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
 let showLane
 const homeWatch=gaiaHome({crew,ants:antsOnBoard,grid,dc:pressure,chart:()=>guide.current(),escape})
-const watch=shipWatch({medical:clinic,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:antsOnBoard,clinic,clock:()=>homeWatch.s.seconds,grid,position,
+ occupied:k=>k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip})
+homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
+const watch=shipWatch({medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
