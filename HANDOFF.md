@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.48.0](docs/olympus/gaia.md)　·　档案 1.93**　[盖亚值班台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome)。舰长另计，12 名国际舰员、五种工蚁底盘。先五人，八人试住七个模拟日达标后才批准 A02。Shift + J 开盖亚。M02 与 O2 各有侧闸，共用桥井中断须待援。保留 B1、P-01 和改装位。V6 原批和盖亚本机交班分账。下期 V0.49.0 先做医疗与轮值评审。
+**现役 [V0.48.0](docs/olympus/gaia.md)　·　档案 1.94**　[盖亚值班台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [分批试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaHome)。舰长另计，12 名国际舰员、五种工蚁底盘。先五人，八人试住七个模拟日达标后才批准 A02。Shift + J 开盖亚。M02 与 O2 各有侧闸，共用桥井中断须待援。保留 B1、P-01 和改装位。V6 原批和盖亚本机交班分账。[V0.49.0 医疗与轮值](https://askio78.github.io/digital-universe/docs/olympus/med-049.html)已提交三维评审，待舰长确认，未施工。查[候选方案与限制](docs/olympus/med-049.md)。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

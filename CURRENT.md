@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-26　档案 1.93　｜　现役 [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0) · 施工末段 [2c8af07](https://github.com/askio78/digital-universe/commit/2c8af0793912e5d23b6e072fc2fbc7e036e19956)**　回退 [V0.47.0](https://github.com/askio78/digital-universe/tree/v0.47.0)。
+**2026-12-26　档案 1.94　｜　现役 [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0) · 施工末段 [2c8af07](https://github.com/askio78/digital-universe/commit/2c8af0793912e5d23b6e072fc2fbc7e036e19956)**　回退 [V0.47.0](https://github.com/askio78/digital-universe/tree/v0.47.0)。
 
 ## 已交付
 
@@ -12,4 +12,4 @@ V0.44.0 为完整基线。入驻里程碑和共享路网、舰时、电热、舱
 
 ## 下一步
 
-**V0.49.0 阿斯克勒庇俄斯与轮值，未施工。** 先提交三维方案，核急救、隔离、人员资质、患者接收与补休。前环 1.40 m 保护带不能外推至 1.36 m 主轴喉口。生活账暂不自动生成货运收据。保留三间空舱，独立模块与原区或邻接扩建一并比较。按周期和实际风险选测。
+**V0.49.0 阿斯克勒庇俄斯与轮值，未施工。** [独立三维稿](https://askio78.github.io/digital-universe/docs/olympus/med-049.html)和[方案](docs/olympus/med-049.md)待确认。建议 R01 负弧邻接，保留三间房。先解决接驳单点、窄闸分次监护与丙班资质。前环 1.40 m 保护带不能外推至 1.36 m 主轴喉口。生活账暂不自动生成货运收据。保留独立模块选项。评审按增量，正式发布按第五版周期全检。

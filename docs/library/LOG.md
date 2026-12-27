@@ -1,5 +1,12 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-27 · 档案 1.94 · V0.49.0 医疗与轮值评审
+
+[三维视图](https://askio78.github.io/digital-universe/docs/olympus/med-049.html) · [方案](../olympus/med-049.md) · [复核](../../projects/astra/reviews/med-049/README.md) · [计划](../olympus/Olympus-Plan-1.94.xlsx)
+
+- 以 V0.48.0 为基线，比较原区、邻接与独立模块。提议 R01 负弧接收和隔离，保留 B1、原旋转接口及三间备用舱。
+- 复核双舷转运、两人换位、窄闸、医疗双签、缺包与补休。现役、存档、版本标签不变。等待舰长确认。
+
 ## 2026-12-26　V0.48.0 · 盖亚与人机协作　/　档案 1.93
 
 [体验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia) · [六阶段与限制](../olympus/gaia.md) · [验收](../olympus/acceptance/history/v0.48.0.json)。保留 1.91、1.92 评审、v0.47.0 和旧存档。住舱 16 间，5 → 8 → 13 人，五种底盘。M02 与 O2 分闸，共段失效待援。七日满编 35 次在岗协作。普通补能失电切除，生活收支独立。医疗与轮值进入下一轮设计。

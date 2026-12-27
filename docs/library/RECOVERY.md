@@ -1,5 +1,9 @@
 # 版本保留与恢复
 
+## 档案 1.94 · 医疗与轮值评审恢复
+
+独立体验取 03 的 med-049 网页或图册。在空目录还原 V0.48.0 完整包四卷（ff8f5e0），向副本叠加 1.94 评审增量 ZIP，核对 08 的同版校验报告。按[专项说明](../../projects/astra/reviews/med-049/README.md)离线复建。无新运行标签，不改任何个人存档。
+
 ## 档案 1.93 · V0.48.0 完整恢复
 
 GitHub 标签 `v0.48.0`。云盘 08 保留全量包分卷、独立六阶段源码、恢复说明、SHA-256 和报告。校验同名各卷，按 .001 起顺序拼接为 .zip.xz，比对整包摘要。用 `xz -dk` 解外层，`unzip -t` 后解到空目录。内含原档，无需覆盖任何旧工程。在 projects/astra 运行 `npm ci --ignore-scripts`、`node build-olympus.mjs`，重建结果应逐字节匹配 assets/olympus/versions/v0.48.0/index.html。全库 SHA256SUMS 还含本工程以外的其他作品，专项包按实际收录路径核验。
