@@ -15,6 +15,8 @@
 
 验收补记　矿料、首件的隔离测试改为等待实际库存写入，不把待写期间的模拟步数当作加工时间。新增[医疗交班联测](../../projects/astra/olympus/acceptance/medicalHandover.mjs)，检查带教、补休、生活恢复及新旧档兼容。
 
+发布留档　[运行提交 3378ccf](https://github.com/askio78/digital-universe/commit/3378ccf7bef03cda201ec38a22cb3a4294cbd885) 已用空目录恢复，源文件与分卷前工程包逐一相符。离线重建后复核医疗交班和关联专项，Pages 回读 11 项一致。[完整验收快照](../olympus/acceptance/history/v0.49.0.json)单列档案增量，恢复时覆盖在运行包副本上。云盘回读状态见同版私有校验报告。
+
 ## 2026-12-27 · 档案 1.94 · V0.49.0 医疗与轮值评审
 
 [三维视图](https://askio78.github.io/digital-universe/docs/olympus/med-049.html) · [方案](../olympus/med-049.md) · [复核](../../projects/astra/reviews/med-049/README.md) · [计划](../olympus/Olympus-Plan-1.94.xlsx)

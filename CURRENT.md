@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-27　档案 1.95　｜　现役 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) · 施工末段 [00ba9c9](https://github.com/askio78/digital-universe/commit/00ba9c9ff23e4490f993795e08559f2bfe43db2a)**　回退 [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0)。
+**2026-12-27　档案 1.95　｜　现役 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) · 发布 [3378ccf](https://github.com/askio78/digital-universe/commit/3378ccf7bef03cda201ec38a22cb3a4294cbd885) · 施工末段 [00ba9c9](https://github.com/askio78/digital-universe/commit/00ba9c9ff23e4490f993795e08559f2bfe43db2a)**　回退 [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0)。
 
 ## 已交付
 
