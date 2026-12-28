@@ -1,8 +1,10 @@
 # 数字宇宙 · 世界观与工程档案
 
-**[V0.50.0 宙斯与雅典娜 · 三维方案评审](https://askio78.github.io/digital-universe/docs/olympus/zeus-050.html#split)　/　档案 1.97　/　布局待舰长确认**　舰长始终拥有最高指挥权。已清点 32 组接口，建议主轴左右分舱。先完成两套系统与母舰收尾，再推进双舷机务及三艘子舰。现役 V0.49.0 未改。
+**[V0.50.0 宙斯与雅典娜 · 舰长指挥台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus)　/　档案 1.98　/　B 双舱已接通**
 
-[八页图册](zeus-050.pdf) · [设计与复算](zeus-050.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#zeus) · [26 页签计划表](Olympus-Plan-1.97.xlsx) · [母舰收尾](mother-audit.md) · [指挥权责](zeus.md) · [上一版计划](Olympus-Plan-1.96.xlsx)
+[雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [舰桥](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/bridge) · [手册](../../assets/olympus/Olympus-V050-Guide.pdf) · [工程与六阶段](zeus.md) · [全舰计划](roadmap.html) · [26 页签](Olympus-V050-Plan.xlsx) · [母舰排查](mother-audit.md) · [原评审](zeus-050.md)
+
+[![左舷核心调度舱与舰长指挥台](../../assets/olympus/za-core.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus)
 
 **V0.49.0 · 阿斯克勒庇俄斯医疗与轮值　/　B 方案已接入**　[满编演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [实体步行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#walk/asRx) · [接收与交班](medical.md) · [六页手册](../../assets/olympus/Olympus-V049-Guide.pdf) · [1.95 原表](Olympus-V049-Plan.xlsx) · [第五版全检](https://github.com/askio78/digital-universe/blob/main/docs/olympus/acceptance/history/v0.49.0.json) · [原始三维评审](med-049.md)
 
@@ -10,7 +12,7 @@
 
 [![AS 医疗台与接收组](../../assets/olympus/as-intake.jpg)](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical)
 
-**奥林匹斯号 · 档案 1.97**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
+**奥林匹斯号 · 档案 1.98**　[新会话入口](../../HANDOFF.md) → [当前状态](../../CURRENT.md)　｜　按需查[设计决定与复用入口](../../DECISIONS.md)
 
 **原始评审 · 档案 1.92　/　已确认**　[共同作业](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#work) · [应急避让](https://askio78.github.io/digital-universe/docs/olympus/crew-048.html#alert) · [图册](crew-048.pdf) · [方案](crew-048.md) · [国际名册](Olympus-Plan-1.92.xlsx)
 

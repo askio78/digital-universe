@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 母舰排查与收尾计划
 
-**档案 1.97　/　舰长确认优先顺序　/　待 V0.50.0 建造和验收后启动。尚未开展排查。**
+**档案 1.98　/　V0.50.0 已实装，下一项为十组母舰排查。收尾未签收。**
 
-[当前工作](zeus-050.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#closeout) · [检查工作表](Olympus-Plan-1.97.xlsx) · [设计规范](design-standard.md) · [历史证据](acceptance/history.md)
+[当前工作](zeus.md) · [建造计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#closeout) · [检查工作表](Olympus-V050-Plan.xlsx) · [设计规范](design-standard.md) · [历史证据](acceptance/history.md)
 
 **先完成母舰，再恢复后续计划。** 宙斯与雅典娜完工后暂停新扩展，先按原始设定核查整艘奥林匹斯号。全舰排查、修复、复验及舰长确认是单独的工作阶段。V0.50.0 的安全全检可供复用，不自动视作母舰收尾完成。
 

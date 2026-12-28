@@ -1,5 +1,13 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · 档案 1.98 · V0.50.0 宙斯与雅典娜
+
+[进入指挥台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus) · [独立直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [权责与实装](../olympus/zeus.md) · [计划表](../olympus/Olympus-V050-Plan.xlsx) · [恢复](RECOVERY.md#档案-198)
+
+舰长批准 B 双舱。六段提交止于 [7cdb4fc](https://github.com/askio78/digital-universe/commit/7cdb4fc9cf3207a7a218717e45f798970bf98296)。新增三处工作点，四座前室，供电支路共 16 条。保留 B1、P-01、双机库、医疗、工蚁、母港 C 与历次版本。两套系统由舰时驱动，撤权不重发。实走双停接管与主轴共因待援，记录舱口与救援限制。119 份 Node 测试，13 项选测规则，395,280 次路由和 288 次避难分列。公共系统按全检处理。六个源码包验 CRC 后在空目录重建，成品一致。
+
+按舰长指示，下一阶段为[全舰排查与母舰收尾](../olympus/mother-audit.md)，十组逐项登记。版本全检不等同母舰收尾验收。
+
 ## 2026-12-28 · V0.50.0 · 6/6 指挥台、人工交回、版本接入与联验
 
 Shift+Z 打开双舱、舰桥和直报，保留三维取景、F2、步行与独立记录。测试覆盖自动排程、回执、拒绝代签、单停双停、就地接管和对账。登记 33 个验收组与评审模型依赖。版本联验、离线恢复、校验摘要及母舰排查顺序见发行档案。

@@ -83,6 +83,7 @@ if __name__=='__main__':
     with sync_playwright() as pw:
         b=pw.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
         p=b.new_page(viewport={'width':1380,'height':846})
+        p.set_default_navigation_timeout(150000)
         errors=[]
         p.on('pageerror',lambda e:errors.append(e.stack))
         p.route('**/*',lambda r:r.fulfill(body=SHELL,content_type='text/html') if r.request.resource_type=='document' else r.abort())

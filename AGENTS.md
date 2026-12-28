@@ -1,5 +1,7 @@
 # Digital Universe
 
+V0.50.0 [宙斯与雅典娜](docs/olympus/zeus.md)采用 B 双舱，舰长始终最高指挥。按[母舰排查清单](docs/olympus/mother-audit.md)收尾后再经舰长确认恢复扩展。
+
 V0.49.0 [阿斯克勒庇俄斯](docs/olympus/medical.md)已接通。正式版按第五版周期全检，此后依增量规则。保留 B 方案单床、门禁、轮值与独立账。
 
 盖亚已按 [V0.48.0 六阶段](docs/olympus/gaia.md)接入。人员和工蚁按在岗与准入分别判断。交班记录独立于 V6，保留 V1 至 V5。首件实采见 [02 号板](docs/olympus/forge.md)。

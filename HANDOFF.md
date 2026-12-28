@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.49.0](docs/olympus/medical.md)　·　档案 1.97**　[医疗演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [盖亚入驻](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#gaiaHome)。R01 负弧 B 方案单床，G04 与 G07 护送，G08 接收。丙班 G11 需完成带教并获签发。Shift + M 医疗，Shift + J 盖亚。5 / 8 / 13 人含舰长，未满编只作防护待援。V6 实采分账，静稳医疗记录随盖亚主动交班。保留 B1、P-01、双机库与可改装母港 C。
+**现役 [V0.50.0](docs/olympus/zeus.md)　·　档案 1.98**　[宙斯调度](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus) · [雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [舰桥](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/bridge) · [医疗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#medical) · [盖亚](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#gaiaHome)。B 方案已接入。Shift+Z 指挥、Shift+M 医疗、Shift+J 盖亚。按授权调度，保留原账、双签、B1、P-01、上置双机库和可改装母港 C。
 
-**正在评审 [V0.50.0 宙斯与雅典娜](https://askio78.github.io/digital-universe/docs/olympus/zeus-050.html)，先看 [CURRENT](CURRENT.md)。** 舰长始终拥有最高指挥权。宙斯按授权统一调度，雅典娜独立复核并直报。第 1 段已清点接口，第 2 段提交三维比选。建议 B 双舱，四处主轴壁板未开。待舰长确认后才施工。完工后先做[全舰排查与母舰收尾](docs/olympus/mother-audit.md)，修复、复验并经舰长确认后再继续机务、地表和子舰计划。
+**下一步先做[母舰全舰排查与收尾](docs/olympus/mother-audit.md)，先读 [CURRENT](CURRENT.md)。** 舰长始终拥有最高指挥权。宙斯和雅典娜已完成六阶段基础建设，公共调度触发完整验收。按 26 页签计划表末页的十组逐项核查、修复、复验，舰长签收前暂停机务、地表、子舰和远航。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

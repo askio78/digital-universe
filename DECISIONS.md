@@ -6,11 +6,11 @@
 
 ## 指挥与授权
 
-**已确认 · 1.96**　[宙斯 ZEUS](docs/olympus/zeus.md)由舰桥授权候选转为母舰核心人工智能，尚未实装。舰长始终拥有最高指挥权。宙斯按授权协调各专业系统与任务，雅典娜 ATHENA 独立分析、监督、复核并直报舰长。沿用[首件原案](docs/olympus/forge.md)的证据与复扫流程，制造和维修仍归赫菲斯托斯。导航由赫尔墨斯规划，通信名称保留给伊里斯。
+**已确认 · 1.96**　[宙斯 ZEUS](docs/olympus/zeus.md)由舰桥授权候选转为母舰核心人工智能，V0.50.0 已实装。舰长始终拥有最高指挥权。宙斯按授权协调各专业系统与任务，雅典娜 ATHENA 独立分析、监督、复核并直报舰长。沿用[首件原案](docs/olympus/forge.md)的证据与复扫流程，制造和维修仍归赫菲斯托斯。导航由赫尔墨斯规划，通信名称保留给伊里斯。
 
 四级依次为常规自主、预授权执行并汇报、事前逐项批准、舰长专属。失联不扩权，紧急保护由本地独立触发。禁止代签、屏蔽异议、绕开联锁和重复入账。分歧时保持安全并报舰长，双系统停用时保留实体控制台。详见[设计规范](docs/olympus/design-standard.md#全舰指挥与独立监督)。
 
-**排期变更 · 1.97**　舰长确认先推进 [V0.50.0 宙斯与雅典娜](https://askio78.github.io/digital-universe/docs/olympus/zeus-050.html)的[六阶段](docs/olympus/zeus.md#六阶段建造计划)。完成后先[排查与收尾母舰](docs/olympus/mother-audit.md)，修复、复验及舰长确认前暂停后续扩展。V0.51 双舷机务与地表往返、V0.52–54 子舰按 01、02、03 依次接通。此顺序取代 1.96 的机务优先排期。B 分舱为[推荐方案](docs/olympus/zeus-050.md)，待舰长审定，未施工。
+**排期变更 · 1.97**　舰长确认先推进 [V0.50.0 宙斯与雅典娜](https://askio78.github.io/digital-universe/docs/olympus/zeus-050.html)的[六阶段](docs/olympus/zeus.md#六阶段建造计划)。完成后先[排查与收尾母舰](docs/olympus/mother-audit.md)，修复、复验及舰长确认前暂停后续扩展。V0.51 双舷机务与地表往返、V0.52–54 子舰按 01、02、03 依次接通。此顺序取代 1.96 的机务优先排期。舰长已批准 [B 双舱](docs/olympus/zeus-050.md)，见 [1.98 实装](docs/olympus/zeus.md)。
 
 ## 通行
 

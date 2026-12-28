@@ -1,5 +1,13 @@
 # 版本保留与恢复
 
+## 档案 1.98
+
+**V0.50.0 主轴邻接 B 双舱。** 08 的四卷工程包为本版独立基包，同时保留 V0.49.0 与档案 1.95–1.97。先按同版恢复说明和发布校验报告逐卷核 SHA-256，按 .001 至 .004 的顺序二进制合并，校验 XZ 和解压后的 ZIP，核 ZIP 注释和 CRC 后解到空目录。六阶段包单独解压，核验 CHECKPOINTS.sha256、PHASES.md 和每个源码 ZIP。发布后验收增量按说明叠加到本版新副本。单项目包不含其他作品成品，完整 SHA256SUMS 在全仓库验证。
+
+独立工程在 projects/astra 运行 npm ci --ignore-scripts，随后 node build-olympus.mjs，比较 assets/olympus/index.html 与 versions/v0.50.0/index.html。体验可直接打开 03 的独立 HTML。检查 Shift+Z、舱门、就地接管与 [六阶段](../olympus/zeus.md)。保留 [V0.49.0 回退入口](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/)。
+
+运行包不含用户库存与个人进度。关闭同源旧页，先按 J 导出 V6，盖亚和医疗另按 Shift+J 静稳交班。Shift+Z 的记录页主动保存双份本机记录 olympus.command.050.A 和 olympus.command.050.Z，或导出 JSON。只读历史，不能恢复控制、授权或工单。两份记录在同一浏览器内，清理站点数据前导出。
+
 ## 档案 1.97
 
 [宙斯与雅典娜三维评审](../olympus/zeus-050.md)独立运行。体验用 03 的三维 HTML，或打开同版图册。现役仍为 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)，没有新运行标签、个人存档迁移或全舰排查结论。

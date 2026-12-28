@@ -1,16 +1,39 @@
 # 宙斯与雅典娜 · 全舰指挥、调度与独立监督
 
-**工程档案 1.97　·　2026-12-27　·　职责已定，V0.50.0 布局评审中。未施工。**
+**工程档案 1.98　·　2026-12-28　·　V0.50.0 主轴邻接 B 方案已实装。**
 
-[全舰计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#zeus) · [命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html#zeus) · [设计规范](design-standard.md#全舰指挥与独立监督) · [计划表](Olympus-Plan-1.97.xlsx) · [1.96 权责摘要 · 排期以本页为准](Olympus-ZEUS-1.96.pdf)
+[全舰计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#zeus) · [命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html#zeus) · [设计规范](design-standard.md#全舰指挥与独立监督) · [计划表](Olympus-V050-Plan.xlsx) · [1.96 权责摘要 · 排期以本页为准](Olympus-ZEUS-1.96.pdf)
 
 **舰长始终拥有最高指挥权。** 舰长决定任务、授权范围和风险取舍，可随时暂停、撤销授权或转为人工指挥。宙斯负责在授权范围内组织执行。雅典娜独立评估风险、复核结果，对舰长保留独立报告通道。
 
 ## 决定与现役边界
 
 - [原始记录](https://github.com/askio78/digital-universe/blob/4e8d0c908c8a0cc8b888455753d9a3f1015ba1f5/docs/olympus/naming.html#L53)将 ZEUS 列为舰桥指挥与授权候选。本次将宙斯正式定为母舰核心人工智能，替代此前的候选定位，保留原始档案。
-- 现役 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) 保持不变。雅典娜已有[02 号装甲板压线护盖](forge.md)巡检、诊断和复扫。全舰监督、独立算力及宙斯调度待建设。第 1 段清点 32 组接口，第 2 段[提交三维比选](zeus-050.md)。未批准设备安装与程序接入。
+- [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) 为回退版。保留 [02 号板原工单](forge.md)、[三维比选](zeus-050.md)及原有验零和复扫。B 方案已获舰长批准并接入现役。
 - 舰长确认先推进 V0.50.0 宙斯与雅典娜。完成六阶段后，先[排查、修复并验收母舰](mother-audit.md)，再恢复 V0.51 双舷机务与地表往返、V0.52–54 的 01 远征探索舰、02 行星登陆舰、03 工程资源舰逐舰全面接通。保留中央 01 现役泊位。[1.96 原排期](https://github.com/askio78/digital-universe/blob/9398443a598e12f82a76d4e654e7cbb22c50afa4/docs/olympus/zeus.md)仅供追溯。
+
+## B 双舱实装记录
+
+[宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus) · [雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [舱务](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/plants) · [舰桥](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/bridge) · [工作信号](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/signals) · [手册](../../assets/olympus/Olympus-V050-Guide.pdf) · [发布验收](acceptance/history.md)
+
+舰内按 **Shift+Z**。可拖动三维视图，滚轮缩放，用 F2 收起。按「步行前往」沿实体通路移动。另可从 L01 选择[左舷](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#walk/zeusCore)、[右舷](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#walk/athenaCore)或[就地硬停](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#walk/ax118)。两舱不设直接传送。工作台关闭时设备继续随舰时运行。隐藏或关闭整个网页不累计离线产出。
+
+| 操作 | 验收观察 |
+|---|---|
+| 预留 G04 救援，再申请 L04 | 雅典娜直报异议，原单暂停。复查 01 架仍可派出。解除预留后按原号复核，或驳回。 |
+| 启用自动巡查 | 每 300 秒择空安排合格的 G04 与 L04，条件不符时检查 R02。无安全工位则顺延。失联不新增高权限。 |
+| 授权 Z 备用泵，或申请 A 储备泵 | 前者 300 秒内一次，工作 60 秒。后者仅本单且批准后限时 60 秒，工作 180 秒。各为 2 kW，不能充当新电源。01 离泊仍锁定。 |
+| 02 号板、医疗、B1 | 只启动现场首件取证，须在原专业台验零和签收。医疗沿用满编、到岗、补休与双人条件，只申请原床和召回，不代签。读 B1 实采原批，演练不进账。 |
+| 单停、双停、失联 | 闭锁超权限动作。两舱都停后，仍能步行至 X118 右壁就地硬停。复电、复冷、人工复位后，核对人员、设备、库存与工单，再交回。 |
+| 双份记录 | 记录页主动保存或导出 JSON。两份本机记录独立，可读历史，禁止从文件导入授权、控制或库存。双份记录共享浏览器存储故障域。 |
+
+**范围**　本地规则仿真，不连接外部模型。32 组观察信号只代表各行已提供的字段。缺失、逆时和满三秒的旧数据不得支持调度。全舰观测不意味着所有设备都可由宙斯直接控制。示例中未实装的战略航行、代驾、独立救援艇和新增工位继续留空。舰长控制权由模拟器角色表达，不提供多用户认证。
+
+**结构与余量**　左舷 X111–125 与右舷 X139–153，甲板 Y −1.70 m。入口 X114、122、142、150，前后相距 8 m。拆改主轴壁板和饰面，配置门袋、双侧支承、门楣及门槛。1.60 m 门宽、2.40 m 门心距。按 101 kPa × 1.5 × 1.60 × 2.32 ÷ 4，每角约 140.6 kN，模拟限值 160 kN。按 1.5 g 与偏载 1.25，4.8 t 每点约 22.07 kN，限值 28 kN。A 设备预算 3.6 t，增加 1.2 t 可卸舱底配重。局部横向质量矩归零，新增 9.6 t 相对 X340 的纵向矩 −1,996.8 t·m。每舱 7 用 1 空，抽盘 1.10 m 后与通行带尚余 0.50 m。B1、P-01、上置机库和母港 18 / 24 / 30 m 改装空间不变。
+
+**电热与待援**　两支路加入普罗米修斯，含试载共 16 路。Z 和 A 常态分别 42 / 24 kW，局部冷源 50 / 30 kW。备用电池额定 4 / 3 kWh，八成可用。保安 6 / 4 kW，热缓冲 12 / 9 MJ。从满电冷态断主电并失冷，保安上限 32 / 36 分钟。保安不等同正常调度。共用母线或散热故障会影响两舱。门口独立联锁按压差和人身占位判定。单口故障走另一口，X118 一侧封锁和 BR 共闸必须区分。主轴共因封闭时按舱内人数登记，单人独立余氧预算 1,800 秒，等待外援，不记为已撤。
+
+**验收边界**　上列为模拟参数与局部校核，不是实物试压、有限元分析、全舰配平结论或救援时限保证。四处门洞、单停、双停、复通和手动硬停见 [专项脚本](../../projects/astra/olympus/acceptance/zeusRelease.py)。[母舰收尾](mother-audit.md)继续核对整柜运输、整舰载荷、线束与火灾共因、主轴完整失压物理过程、待援补给及独立救援。不得以本次版本全检代替。
 
 ## 谁对什么负责
 
@@ -53,7 +76,7 @@
 
 ## 六阶段建造计划
 
-以下均为未来验收条件。每段复用现有系统，先看证据再开放下一项能力。第 2 段仅作三维设计评审，实装还须另获施工授权。
+六段按下表的原计划验收。舰长批准第 2 段 B 方案后开始施工。现场操作、实测和限制见本页实装记录。
 
 | 阶段 | 计划交付 | 通过条件 |
 |---|---|---|
@@ -70,4 +93,4 @@
 
 **医疗与轮值**　宙斯只能协调符合条件的双人护送、替岗和补休。G11 须经 G08 带教核准，腕带核对、床锁、双签、解除隔离与患者接收仍由原责任人完成。通道受阻或人员不足时按原规程保护待援。
 
-**统一运行**　全舰一体化与无缝通行继续有效。离岗、收起面板和切换镜头后沿用同一舰时、库存、能耗和联锁。保留两舷机库、可改装母港 C、B1 浓液回运线、P-01、生活空间及检修扩建余量。未来涉及公共调度、权限和跨区联锁时按[验收规则](acceptance/README.md)升级全检。本轮独立评审不计运行版本，不产生施工验收记录。
+**统一运行**　全舰一体化与无缝通行继续有效。离岗、收起面板和切换镜头后沿用同一舰时、库存、能耗和联锁。保留两舷机库、可改装母港 C、B1 浓液回运线、P-01、生活空间及检修扩建余量。未来涉及公共调度、权限和跨区联锁时按[验收规则](acceptance/README.md)升级全检。本轮公共系统变更执行全检。
