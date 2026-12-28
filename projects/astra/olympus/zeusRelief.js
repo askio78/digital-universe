@@ -1,22 +1,43 @@
 import {evidence} from './zeusSignals.js'
+import {ratings} from './powerSpec.js'
 import {actions} from './zeusPolicy.js'
 
 export function relief(d,z){
  const {s,audit,record}=z,c=d.cores
  let seal=null
+ function reset(){seal=null;s.inventory=null}
+ // Releasing automated dispatch requires at least one full 1,800 s
+ // refuge window, even if the main feeders have already returned.
+ function endurance(b){
+  return Math.floor(Math.min(b.cell*3600/b.hold,(b.buffer-b.heat)*1000/b.hold)+1e-7)
+ }
+ function blocker(){
+  const g=d.grid,m=d.medical
+  if(c.unsafe())return c.alarm()||'先撤出并完成清点'
+  if(c.abnormal()||d.pressure.busy())return '先复通气密与退路'
+  if(!s.link||!z.ready()||!z.review()||s.mute)return '恢复双舱和指挥链路'
+  if(!g.main()||!g.pumps()||g.s.protect||g.s.low||g.s.temperature>=ratings.warnK||
+    !['life','pump','zeus','athena'].every(g.powered))return '先恢复供能和冷却'
+  if(c.bays.some(b=>!b.cold||!(endurance(b)>=1800)))return '保安电热余量不足 1,800 秒'
+  if(m.s.alarm||m.s.waiting||m.run?.s.stopped||d.ants.s.job?.stop||d.mission.live.state.forge?.hold||
+    d.gaia.s.stores.blocked||audit.s.alarm)return '重大告警未解除'
+  if(d.mission.live.saving()||evidence(d).balance!==0)return '原账尚未核清'
+  return ''
+ }
  function snapshot(){
   const e=evidence(d)
-  return {people:e.people,b1:e.kg,inTransit:e.transit,lot:e.lot,draw:e.draw,plate:e.plate,medical:e.medical,
+  return {epoch:s.epoch,doors:c.s.revision,alarm:audit.s.revision,blocker:blocker(),
+   refuge:c.bays.map(b=>({id:b.id,people:[...b.occupants],air:b.air,incident:b.incident,
+    cleared:b.cleared,ready:endurance(b)>=1800})),people:e.people,b1:e.kg,inTransit:e.transit,lot:e.lot,draw:e.draw,plate:e.plate,medical:e.medical,
    owner:e.owner,kits:e.kits,unit:e.ant,serial:e.serial,job:d.ants.s.job?.done,pressure:d.pressure.s.id,
    current:s.active.map(q=>q.id),waiting:s.pending.map(q=>q.id),status:c.bays.map(b=>b.mode),
    grid:d.grid.bus(),locks:c.abnormal(),cargo:!!d.monitor.duty(),water:d.gaia.s.stores.water.toFixed(1)}
  }
- function safe(){
-  return s.link&&z.ready()&&z.review()&&!c.abnormal()&&!d.pressure.busy()&&d.grid.main()&&
-   !d.grid.s.protect&&!s.mute&&!d.mission.live.saving()&&!d.medical.s.alarm&&!d.medical.s.waiting&&
-   !d.ants.s.job?.stop&&!d.mission.live.state.forge?.hold&&evidence(d).balance===0
+ function mayReturn(){
+  return !!(seal&&s.inventory&&(s.check||s.manual)&&!blocker()&&seal===JSON.stringify(snapshot()))
  }
  function run(k,n){
+  if(['hard','take','mute','lost','seal','cut','cold','restart','feed','revoke'].includes(k))reset()
   if(k==='hard'){
    const p=d.position()
    if(!d.inside()||p.plane!=='axis'||Math.hypot(p.x-118,p.z)>1.1)return false
@@ -26,13 +47,16 @@ export function relief(d,z){
   if(!s.link&&k!=='lost')return false
   if(k==='inspect'){
    if(!s.check&&!s.manual)return false
-   seal=JSON.stringify(snapshot());s.inventory=snapshot();record('核对人员、物料、设备和工单 · 再确认交回');return true
+   s.inventory=snapshot()
+   seal=s.inventory.blocker?null:JSON.stringify(s.inventory)
+   record(s.inventory.blocker||'核对人员、物料、设备和工单 · 再确认交回')
+   return true
   }
   if(k==='return'){
-   if(!seal||!safe()||seal!==JSON.stringify(snapshot())){
-    seal=null;s.inventory=null;record('状态变化或未达复通条件 · 重新核对');return false
+   if(!mayReturn()){
+    reset();record(blocker()||'状态变化或未达复通条件 · 重新核对');return false
    }
-   seal=null;s.inventory=null;s.manual=s.check=false;s.epoch++;s.approval=s.grant=null
+   reset();s.manual=s.check=false;s.epoch++;s.approval=s.grant=null
    for(const r of [...s.pending])z.authority('cancel',r.id)
    record('舰长已交回 · 不重发历史动作');return true
   }
@@ -51,7 +75,7 @@ export function relief(d,z){
    if(k==='feed')d.grid.isolate(b.feed)
    if(k==='cold')b.cold=!b.cold
    if(k==='cut'){b.online=!b.online;b.trip=true}
-   if(k!=='tray'){s.check=true;seal=null;s.inventory=null;s.approval=s.grant=null}
+   if(k!=='tray'){s.check=true;s.approval=s.grant=null}
    record(b.label+' · '+({cut:b.online?'接通保安':'停用',cold:b.cold?'冷源复位':'隔离冷源',feed:'切换断路器',restart:'人工复位',tray:b.open?'抽盘':'收盘'})[k])
    return true
   }
@@ -83,5 +107,5 @@ export function relief(d,z){
    return !!entries.length
   }catch{record('本地存储不可写 · 请保留本页');return false}
  }
- return {run,archive,snapshot}
+ return {run,archive,snapshot,mayReturn,endurance,blocker}
 }

@@ -43,7 +43,7 @@ export function supervisor(d){
  let old=''
  function advance(){
   const t=d.watch.seconds
-  if(!powered(a)){s.alarm='雅典娜直报中断 · 仅现场保护';old='';return}
+  if(!powered(a)){s.alarm='雅典娜直报中断 · 仅现场保护';s.bayRevision=null;old='';return}
   if(t-s.last<.5&&s.bayRevision===d.cores.s.revision)return
   s.bayRevision=d.cores.s.revision
   s.last=t;s.feed=observe(d,t)
@@ -61,7 +61,7 @@ export function supervisor(d){
    grid.s.temperature>=ratings.warnK?'电热余量不足 · 建议错峰':''
   ].filter(Boolean)
   const alarm=hazards.join(' / ')
-  if(s.alarm!==alarm)report(alarm||'告警条件变化 · 复通仍需人工核准',0,!!alarm)
+  if(s.alarm!==alarm){s.revision=(s.revision||0)+1;report(alarm||'告警条件变化 · 复通仍需人工核准',0,!!alarm)}
   s.alarm=alarm
   const trace=[q.kg,q.free,q.transit,q.plate,q.medical,q.owner,q.cert].join('/')
   if(trace!==old){

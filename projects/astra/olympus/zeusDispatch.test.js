@@ -45,3 +45,41 @@ assert.ok(!z.issue('scan'))
 assert.ok(!z.issue('control'))
 assert.ok(!z.issue('depart'))
 assert.equal(q.active.length,0)
+
+import {relief} from './zeusRelief.js'
+import {supervisor} from './athena.js'
+// Exercise the handback controller itself, including stale or repeated calls.
+for(const i of [0,1]){
+ const g=prometheus(),dc={s:{revision:0},busy:()=>false},c=dc.cores=bayControl(dc,g),b=c.bays[i]
+ let pos={plane:'axis',x:b.x,z:b.d*6.5}
+ const dev={...d,cores:c,grid:g,pressure:dc,position:()=>pos,inside:()=>true,
+  gaia:{s:{stores:{water:432}}},mission:{live:{state:initial(),saving:()=>false}},watch:{...d.watch,seconds:0}}
+ const observer=supervisor(dev),cmd=commandWatch(dev,observer),handle=relief(dev,cmd)
+ const tick=t=>{dev.watch.seconds+=t;g.advance(t,c.demand());c.advance(t,pos);cmd.advance(t)}
+ tick(1)
+ const run=handle.run
+ assert.ok(run('take')&&run('inspect')&&handle.mayReturn(),handle.blocker())
+ assert.ok(run('seal',b.id+'2')&&run('seal',b.id+'1'))
+ tick(1);assert.match(observer.s.alarm,/待援/);assert.ok(!cmd.issue('scan'))
+ tick(1799);assert.equal(b.air,0)
+ assert.ok(run('seal',b.id+'1')&&run('seal',b.id+'2'))
+ tick(1)
+ assert.ok(run('take')&&run('inspect')&&run('ack'))
+ assert.ok(!handle.mayReturn()&&!run('return')&&cmd.s.manual)
+ assert.match(cmd.s.note,/余氧耗尽/);assert.equal(b.cleared,0)
+ pos={plane:'axis',x:b.x,z:0}
+ tick(1)
+ assert.equal(b.cleared,1);assert.ok(!run('return'))
+ assert.ok(run('inspect'))
+ b.cell=.096
+ assert.ok(!run('return')&&cmd.s.manual)
+ b.cell=b.battery*.8
+ assert.ok(run('inspect')&&run('seal',b.id+'1')&&run('seal',b.id+'1'))
+ assert.ok(!run('return'))
+ assert.ok(run('inspect')&&run('lost')&&run('lost'))
+ assert.ok(!run('return'))
+ assert.ok(run('inspect')&&run('return'),handle.blocker())
+ assert.ok(!cmd.s.manual&&!cmd.s.check&&!run('return'))
+ assert.equal(cmd.s.log.filter(r=>r.msg.includes('舰长已交回')).length,1)
+}
+console.log('PASS both bays: no release until safe exit, current inventory and sufficient standby')
