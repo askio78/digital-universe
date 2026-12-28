@@ -1,5 +1,13 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · 档案 2.01 · 收尾第二阶段三维评审
+
+[第二阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/review.pdf) · [方案与限制](../olympus/rescue-201/README.md) · [计划表第 41–43 页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/Olympus-Review-2.01.xlsx)
+
+从 2.00 的 53c6830 复用现役舱、路网和验收记录。新建独立视图、说明、图册、工作表副本与复算脚本。保留 X110.5 / X153.5 双侧接应候选，排除撞壳的 X157。校核 15 组拒绝条件、两条分向路线、电热上限、两侧火区穿舱点和 192 组单位质量工况。清单 #05–08、#10 保持未施工，未形成实装验收。
+
+13 项相关现役测试通过。独立网页在 1440、820 和 390 宽度检查，遍历八页 25 状态，未读取个人存档。云端 4 核、16 GiB，无 OOM。二级评审按[恢复说明](RECOVERY.md)保存 00、03、08 增量与回读记录。现役标签、验收周期、最高指挥权和历史文件保持。
+
 ## 2026-12-28 · 档案 2.00 · V0.50.1 母舰收尾第一阶段
 
 [四项修复与复验](../olympus/closeout-1.md) · [排查原案](https://askio78.github.io/digital-universe/docs/olympus/audit-199/) · [操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx) · [体验版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants)

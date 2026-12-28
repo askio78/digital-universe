@@ -1,10 +1,14 @@
 # 数字宇宙 · 世界观与工程档案
 
-**奥林匹斯号 V0.50.1　/　档案 2.00　/　母舰收尾第一阶段**
+**奥林匹斯号 V0.50.1　/　档案 2.01　/　母舰收尾第二阶段三维评审**
+
+[第二阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/review.pdf) · [方案与限制](rescue-201/README.md) · [计划表第 41–43 页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/Olympus-Review-2.01.xlsx)
+
+拟将前轴分段、双舱分向接应、雅典娜独立保障和线束分舷。配平仅做质量矩与灵敏度试算。等待舰长确认，现役及存档未改。
 
 [双舱舱务](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants) · [雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#athena) · [盖亚试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#gaiaHome) · [关闭传送步行至宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#walk/zeusCore) · [四页操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf) · [40 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx)
 
-[四项修复及复验记录](closeout-1.md) · [原始排查](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)　四项 P0 已完成程序复验，等待舰长签收。其余 16 项保留。主轴和救援接应、独立保安供电与热控、线束防火和配平仍需评审，未动工。
+[四项修复及复验记录](closeout-1.md) · [原始排查](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)　四项 P0 已完成程序复验，等待舰长签收。其余 16 项保留。第二阶段仅进入审议，未动工。
 
 **[母舰全舰排查 · 1.99](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)　/　十组已核对，待舰长确认修复范围**
 

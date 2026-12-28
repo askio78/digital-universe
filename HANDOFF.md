@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.1](docs/olympus/closeout-1.md)　·　档案 2.00**　[双舱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus) · [雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#athena) · [试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#gaiaHome)。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。保留 B 双舱、原账与双签、B1、P-01、上置双机库及可改装母港 C。
+**现役 [V0.50.1](docs/olympus/closeout-1.md)　·　档案 2.01**　[双舱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus) · [雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#athena) · [试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#gaiaHome)。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。保留 B 双舱、原账与双签、B1、P-01、上置双机库及可改装母港 C。
 
-**母舰收尾第一阶段已完成工程复验，待舰长签收。** [第一阶段记录](docs/olympus/closeout-1.md) · [工作表第 38–40 页](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx) · [十组原案](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)。#01–04 已修复，原故障证据保持不变。第二阶段先评审主轴救援、双舱能源热控与线束、质量和配平。其余 16 项尚未签收，未批准不得开工。舰长始终最高指挥。机务、地表、子舰全面接通及远航继续暂停。
+**母舰收尾第二阶段，等待舰长确认，未施工。** [三维稿](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [评审说明](docs/olympus/rescue-201/README.md)。拟设前后独立救援闸，分段隔离前轴，分舷直报并增设 A 保安供电与热控，先核全舰配平。#01–04 程序复验通过，待舰长签收。其余 16 项均未关闭。舰长始终最高指挥。机务、地表、子舰全面接通及远航暂停。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

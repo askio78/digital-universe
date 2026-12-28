@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-28　/　档案 2.00　/　母舰收尾第一阶段**
+**2026-12-28　/　档案 2.01　/　母舰收尾第二阶段三维评审，尚未施工**
 
 [V0.50.1](https://github.com/askio78/digital-universe/tree/v0.50.1) · [施工末段 aeda8ac](https://github.com/askio78/digital-universe/commit/aeda8ac9db5a967b855ab33ff72451282318d0f6) · [施工前 1.99](https://github.com/askio78/digital-universe/commit/dc81459677a22dbfa51005927b98225e638d91c4) · [回退 V0.50.0](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/)
 
@@ -21,6 +21,8 @@
 
 ## 下一步
 
-四项 P0 已完成程序复验，等待舰长签收。其余 16 项保留。主轴和救援接应、独立保安供电与热控、线束防火和配平仍需评审，未动工。 第 38–40 页签是本次复验、双舱矩阵和施工提交。请舰长体验第一阶段。下一阶段先做三维评审，确认后才施工。V0.51 机务及地表、三艘子舰全面接通与远航继续暂停。库存试算尚未包含主燃料续航，不能据此签收整船七日自足。
+[第二阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/review.pdf) · [方案与限制](docs/olympus/rescue-201/README.md) · [计划表第 41–43 页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/Olympus-Review-2.01.xlsx)
 
-V0.44.0 完整基线，V0.49.0 首轮周期全检。本修订涉及跨区联锁和共用生活账，执行全检。后续仍按规则检查发布计数及既定里程碑，不因本次加检跳过原周期。
+等待舰长审定 #05、#06、#07、#08 前轴部分及 #10。候选方案保留 B 双舱，X112–152 分两段，Z3 向 X100、A3 向 X161，A 独立供电、储热与分舷直报。先核端墙、穿舱、补氧和全舰质量，不移动配重。其他共因点仍待核。原 16 项未关闭，机务、地表、子舰全面接通与远航暂停。
+
+本次只做独立评审。V0.44.0 完整基线，V0.49.0 首轮周期全检。现役 V0.50.1 全检记录保留。确认后如改公共安全系统须全检。库存试算仍不含主燃料续航。

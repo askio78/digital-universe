@@ -4,6 +4,8 @@
 
 只登记有原始依据的结论。每个正式运行版一行、一份可追溯的输入快照。档案和评审另记，不占五版周期。完整记录按施工末段和正式发布标签交叉核对。
 
+**2026-12-28 · [2.01 二级独立评审](../rescue-201/README.md)**　复用 V0.50.1 验收快照，13 项现役关联测试通过。独立图稿和[复算数据](../rescue-201/verification.json)仅作选型依据，未验证实装，不占正式周期。
+
 | 日期 | 运行版 | 提交 | 范围 | 结论与证据 |
 |---|---|---|---|---|
 | 2026-12-25 | [V0.44.0](https://github.com/askio78/digital-universe/tree/v0.44.0) | [72ca795](https://github.com/askio78/digital-universe/commit/72ca795f1f998aa924118635bbd133e5eb4d59cd) | 全舰，周期起点 0 | 原发布通过 · [输入与摘要](history/v0.44.0.json) · [原日志](https://github.com/askio78/digital-universe/blob/v0.44.0/docs/library/LOG.md) · [实装边界](../poseidon.md) |
