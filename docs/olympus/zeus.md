@@ -1,5 +1,11 @@
 # 宙斯与雅典娜 · 全舰指挥、调度与独立监督
 
+## V0.50.2 双侧独立接应
+
+[救援、电热与配平](closeout-2.md)。Z 在 X118，向 X110.5 的 Z3 和 X100 接应。A 在 X146，向 X153.5 的 A3 和 X161 接应。原四口不变。A 独立 4.8 kW 保障直报，不新增调度权。双网断开时按现场保护，舰长在 X100、118、161 安全位置可硬停。下方为历版记录。
+
+[Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
+
 **[V0.50.1 更新](closeout-1.md)**　交回核对已增加实际在舱名册、未结待援、清点回执和双舱保安余量。下方保留原版记录。
 
 **工程档案 1.98　·　2026-12-28　·　V0.50.0 主轴邻接 B 方案已实装。**

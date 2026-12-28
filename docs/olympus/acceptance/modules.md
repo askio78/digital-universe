@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.50.2**　ZEUS 的前轴、短闸、电热、配平与 DC、GRID、NAV、GAIA、MED、PORT、HGR、B1、TIME 联动。保留 [foreRelease.py](../../../projects/astra/olympus/acceptance/foreRelease.py) 的双向步行、实位签收和双失联就地硬停。公共实现改变时全检。
+
 **V0.50.1 新增复验**　ZEUS / DC / NAV / MED / GRID / GAIA / TIME 联动时，运行 [closeoutRelease.py](../../../projects/astra/olympus/acceptance/closeoutRelease.py) 和原有专项。它复用 walk 的关传送实体路线及现役页面操作。双门次序、多人余氧、交回核对、短缺与断水扩编分别在 zeusBays、zeusDispatch 及 gaiaHome 测试中登记。
 
 [增量验收规则](README.md) · [历史验收记录](history.md) · [选测工具](../../../projects/astra/olympus/acceptance/plan.py)

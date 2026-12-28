@@ -1,5 +1,15 @@
 # 数字宇宙 · 世界观与工程档案
 
+**奥林匹斯号 V0.50.2　/　档案 2.02　/　母舰收尾第二阶段**
+
+[Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
+
+[步行至宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/zeusCore) · [步行至雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/athenaCore) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#aboard) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus)
+
+[施工与复验](closeout-2.md) · [三维原稿](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/)　双侧独立短闸已接通，等待舰长体验与签收。#08 只复验前轴两舱，#10 采用可替换的质量预算。桥端共因、实测质量和机动许可仍待核定。
+
+## 原评审与历史版本
+
 **奥林匹斯号 V0.50.1　/　档案 2.01　/　母舰收尾第二阶段三维评审**
 
 [第二阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/review.pdf) · [方案与限制](rescue-201/README.md) · [计划表第 41–43 页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/Olympus-Review-2.01.xlsx)

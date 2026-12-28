@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.50.2 母舰收尾第二阶段
+
+[前轴、保安与配平](../../../docs/olympus/closeout-2.md)由 foreStructure、forePressure、shortRescue、forePower、foreRig 和 shipBalance 对接现役。保留分舱独立接收、真实到达清点和本地硬停。不可因观测镜头、训练、复电、回档自动签收、充满或交权。负荷与补气计入原账。改动共享保护执行全检，含 acceptance/foreRelease.py、closeoutRelease.py、zeusRelease.py。配平预算与正式实测分开，不凭试算移动配重。
+
 ## V0.50.1 母舰收尾第一阶段
 
 [第一阶段](../../../docs/olympus/closeout-1.md)以实际可用出口、在舱名单和撤出清点为准。禁止通过传送、读历史或只开门解除受困。试住与批准都要核水务，短缺不停止其他账。修改相关模块时连同 zeusBays、zeusDispatch、gaiaHome 的测试运行 acceptance/closeoutRelease.py。保留 1.99 原始故障证据。

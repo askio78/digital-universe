@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.50.2 起**　共享前轴损管、保安与配平输入归入 ZEUS。全检及有关选测按计划运行 zeusRelease.py、closeoutRelease.py、foreRelease.py。核关闭传送的两端清点、失联就地硬停、配平 192 组与真实页面。原 2.01 评审仍保留。程序通过与舰长签收分列。
+
 **V0.50.1 起**　完整验收另运行 `python3 -B projects/astra/olympus/acceptance/closeoutRelease.py`，核四项安全修复。保留档案 1.99 的故障版复现脚本及历史输入，现役复验用[第一阶段方法](../closeout-1.md)。
 
 **V0.49.0**　MED 登记[依赖表](modules.md)。首轮五版周期覆盖 V0.45.0 至 V0.49.0。全检加 `python3 -B projects/astra/olympus/acceptance/medicalRelease.py`，检查四站通行、满编、护送和离岗监护。用 `node projects/astra/olympus/acceptance/medicalHandover.mjs` 联验现役班表、G11 授权、补休、静稳交班和旧档接入。下轮周期截止 V0.54.0，重大改动随时提前触发。

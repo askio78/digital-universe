@@ -1,5 +1,11 @@
 # 奥林匹斯号 V0.45.0 · 全舰通行与离岗验收
 
+## V0.50.2 前轴接应
+
+[步行至宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/zeusCore) · [步行至雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/athenaCore) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#aboard) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus)
+
+关闭传送。单一舰长步行入舱，X132 卡开后注入失压，Z3、A3 各自进入独立安全侧，到站清点后复压原路返回。最远单步 0.45 m，未穿破口。普通 131 + 2 个目的地不变，X161 由现场按钮选取，不增传送目的地。详见[复验](closeout-2.md)。
+
 **[V0.50.1 更新](closeout-1.md)**　在舱人员经可用前室步行到主轴才可完成撤出清点。原门停用及主轴封闭共用一个可用出口判据。下方保留原版记录。
 
 **V0.50.0**　[两舱和就地台](zeus.md)从主轴接入。131 个默认站点，另 2 个选装，126 个安全传送点。计算舱须步行。人员离开后原回执继续计时，失联和交接不能重放工单。

@@ -1,8 +1,10 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.1](docs/olympus/closeout-1.md)　·　档案 2.01**　[双舱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus) · [雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#athena) · [试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#gaiaHome)。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。保留 B 双舱、原账与双签、B1、P-01、上置双机库及可改装母港 C。
+**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.02**
 
-**母舰收尾第二阶段，等待舰长确认，未施工。** [三维稿](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [评审说明](docs/olympus/rescue-201/README.md)。拟设前后独立救援闸，分段隔离前轴，分舷直报并增设 A 保安供电与热控，先核全舰配平。#01–04 程序复验通过，待舰长签收。其余 16 项均未关闭。舰长始终最高指挥。机务、地表、子舰全面接通及远航暂停。
+[Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
+
+**母舰收尾第二阶段，已施工，待舰长签收。** 舰长最高指挥。保留 B 双舱、B1、P-01、原账与双签、上置双舷机库及可改装母港 C。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。#01–04 保留第一阶段复验，#05–07 已做模型复验，#08 仅前轴，#10 质量预算未标定。其余问题按表 28–29。机务、地表、子舰全面接通和远航继续暂停。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

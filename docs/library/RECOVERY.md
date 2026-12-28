@@ -1,5 +1,12 @@
 # 版本保留与恢复
 
+## V0.50.2 · 档案 2.02
+
+1. 在空目录取 [v0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) 或云盘 08 同短号的五个分卷、恢复说明和校验报告。校验各卷后按 .001 至 .005 顺序合并再解 XZ 和 ZIP。核 ZIP 注释中的发布提交。无须 2.01 以前的包。保留旧版，勿覆盖原个人档。
+2. 还原运行版后，向副本叠加 08 的验收档案增量，更新交接状态、日志、验收历史、输入和全库校验表。完整仓库用 sha256sum -c SHA256SUMS，独立工程包按收录路径验。六阶段源码独立保管，仅用于逐步复建和排查。
+3. 在 projects/astra 按锁定依赖 npm ci --ignore-scripts，然后 node build-olympus.mjs，产物与 assets/olympus/versions/v0.50.2/index.html 比较。参阅[施工记录](../olympus/closeout-2.md)。03 有离线页、手册、两模型与图集。00 有工程档案和 47 页签计划表。
+4. 个人实采用 J，盖亚静稳交班用 Shift+J，指挥证据用 Shift+Z。工程备份不收个人库存，不恢复执行权。退回 [V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/) 请用独立副本。
+
 ## 档案 2.01 · 收尾第二阶段三维评审
 
 [独立网页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/)、PDF 和海报另存 03。00 为工程档案、交接、工作表与专项数据。08 保留评审增量、清单和同短号私有校验报告。核副本大小、SHA-256、ZIP 注释与 CRC 后按下列顺序在空目录恢复，禁止覆盖常用工作区。

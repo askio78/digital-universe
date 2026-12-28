@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 母舰排查与收尾计划
 
+## 档案 2.02 · 第二阶段实装与全舰复验
+
+[施工和验收](closeout-2.md) · [计划表 28、29、44–47](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)。#05 供热、#06 火区、#07 失压在模拟版复验。双侧独立短闸已接通，等待舰长体验与签收。#08 只复验前轴两舱，#10 采用可替换的质量预算。桥端共因、实测质量和机动许可仍待核定。 #09 和第三批起的原清单保留。下列章节保留各自版本的初始状态。
+
 ## 档案 2.01 · 第二阶段候选方案
 
 [第二阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/review.pdf) · [方案与限制](rescue-201/README.md) · [计划表第 41–43 页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/Olympus-Review-2.01.xlsx)

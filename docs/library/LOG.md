@@ -1,5 +1,20 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · V0.50.2 · 档案 2.02　母舰收尾第二阶段
+
+舰长确认[双侧独立短闸](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/)。从 [2.01 / b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) 分六次施工。双侧独立短闸已接通，等待舰长体验与签收。#08 只复验前轴两舱，#10 采用可替换的质量预算。桥端共因、实测质量和机动许可仍待核定。
+
+[Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
+
+1. [3863d39](https://github.com/askio78/digital-universe/commit/3863d392763bc8bd3913b874a90897eb2c8a67c3)　独立门框与支座校核、线束称量预算和 K1 锁座取数
+2. [795dac2](https://github.com/askio78/digital-universe/commit/795dac29611d1d6b2e6c88bdd8433a6665022263)　前轴双区失压与排烟、实际储气扣减及复通双确认
+3. [cbd1781](https://github.com/askio78/digital-universe/commit/cbd1781cf04d58a27cb099fe7e6d352db53ed796)　接通 Z3 和 A3、独立补氧与接收复核，舰员排队和双护送联动
+4. [a40b25a](https://github.com/askio78/digital-universe/commit/a40b25a20547c2c53f2afc9799a037394600ea90)　雅典娜隔离保安岛、双闸蓄电与热控、分舷防火光路和就地硬停
+5. [8df04a0](https://github.com/askio78/digital-universe/commit/8df04a026e9371ea1bf0a4d3c9fd8a48587ca305)　全舰质量与惯量台账、192 种装卸工况、三机推力线分配模拟
+6. [96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433)　并发接收与火区降级、门槛边界、跨系统联锁和全舰复验入口
+
+[施工记录、全检与限制](../olympus/closeout-2.md)。保留第一阶段四项 P0、B1 原线、P-01、母港 C 和上置机库。复测时收紧端墙外步行边界，切除面板不再写零缩放矩阵，损管泵计入共享用电。12 人受困不能重复分配一位接收员。初次试验管窄屏点击超时，按独立成品重测。原归档不变。
+
 ## 2026-12-28 · 档案 2.01 · 收尾第二阶段三维评审
 
 [第二阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/review.pdf) · [方案与限制](../olympus/rescue-201/README.md) · [计划表第 41–43 页](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/Olympus-Review-2.01.xlsx)

@@ -1,5 +1,7 @@
 # Digital Universe
 
+[V0.50.2 收尾第二阶段](docs/olympus/closeout-2.md)接通前轴双区和双侧独立短闸。待舰长签收。#08 有其余共因点，#10 仍待实装取数。计划表 28、29、44–47 记录状态。
+
 [V0.50.1 收尾第一阶段](docs/olympus/closeout-1.md)保留原 B 双舱。四项 P0 已复验，舰长尚未签收。接下一阶段先看 [CURRENT](CURRENT.md) 和工作表末三页。
 
 V0.50.0 [宙斯与雅典娜](docs/olympus/zeus.md)采用 B 双舱，舰长始终最高指挥。按[母舰排查清单](docs/olympus/mother-audit.md)收尾后再经舰长确认恢复扩展。
