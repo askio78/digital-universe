@@ -17,7 +17,7 @@ export function observe(d,now){
   FRAME:()=>portOps.s.fit.rise+' m · C 弧底',
   TIME:()=>Number.isFinite(now)?shipTime(now):null,
   GRID:()=>g.bus()+' · '+w.draw.toFixed(3)+' MW / '+w.temperature.toFixed(1)+' K',
-  DC:()=>pressure.s.id|| (pressure.cores?.abnormal()?'计算舱封闭':pressure.busy()?'停梯':'气密正常'),
+  DC:()=>[pressure.s.id,pressure.cores?.alarm()].filter(Boolean).join(' / ')|| (pressure.cores?.abnormal()?'计算舱封闭':pressure.busy()?'停梯':'气密正常'),
   NAV:()=>p.plane+' · X '+p.x.toFixed(1)+' / Z '+p.z.toFixed(1),
   EVA:()=>lock.s.mode+' · '+lock.s.pressure.toFixed(1)+' kPa',
   MED:()=>steps[m.q.phase]+' · '+(m.q.id||'AS')+' / '+m.q.kits+' 套',

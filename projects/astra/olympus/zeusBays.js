@@ -19,30 +19,57 @@ export function loadCase(){
 }
 export function bayControl(dc,grid){
  const bays=decks.map((b,i)=>({...b,i,feed:i?'athena':'zeus',online:true,trip:false,cold:true,
-  boost:0,cell:b.battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,drawer:0,open:false,
+  boost:0,cell:b.battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,occupants:[],incident:0,cleared:0,drawer:0,open:false,
   locks:gates(b).map((x,n)=>({x,id:b.id+(n+1),p:ref,outer:0,inner:0,want:'',failed:false,cycles:0}))}))
  const all=bays.flatMap(b=>b.locks)
- const s={sealed:false}
+ const s={sealed:false,revision:0}
+ const available=l=>!s.sealed&&!l.failed
+ const exits=b=>b.locks.filter(available).length
+ const trapped=b=>!!b.persons&&!exits(b)
+ const pending=b=>b.incident!==b.cleared
+ const seconds=b=>Math.floor(b.air/Math.max(1,b.persons))
+ const unsafe=()=>bays.some(b=>pending(b)||b.persons&&(!b.air||!exits(b)))
+ function warning(b){
+  if(!b.persons&&!pending(b))return ''
+  const cause=!b.air?'余氧耗尽 · 外援紧急接应':trapped(b)?
+   (s.sealed?'主轴封闭':'双口中断')+' · 就地待援':pending(b)?'通路恢复 · 待撤出清点':''
+  return cause?b.id+' 舱 '+b.persons+' 人 · '+cause:''
+ }
+ const alarm=()=>bays.map(warning).filter(Boolean).join(' / ')
+ // A door can be restored before anyone is out. Only a measured return
+ // past the outer vestibule on a usable route closes that incident.
+ let crewPoints=[],lastPosition
+ const cabinNodes=new Set([...stations,...all.map(l=>l.id+'door')])
+ function census(b,p){
+  p??=lastPosition
+  const ids=room(p,b)?['舰长']:[]
+  for(const q of crewPoints)if(room(q.p,b))ids.push(q.id)
+  if(ids.length!==b.persons||ids.some((id,i)=>id!==b.occupants[i]))s.revision++
+  b.occupants=ids;b.persons=ids.length
+  if(trapped(b)&&!pending(b)){b.incident++;s.revision++}
+  if(pending(b)&&!b.persons&&exits(b)){b.cleared=b.incident;s.revision++}
+ }
  function locate(p){
   const b=bays.find(b=>room(p,b))
   if(!b)return {}
   return {b,l:b.locks.find(l=>Math.abs(p.x-l.x)<.85&&p.z*b.d<5.48)}
  }
  const abnormal=()=>s.sealed||all.some(l=>l.failed)
- function isolate(id,p){
+ function isolate(id,p=lastPosition){
   const l=all.find(a=>a.id===id)
   if(id!=='axis'&&!l)return false
-  if(locate(p).l||all.some(q=>q.inner||q.outer))return false
+  if(locate(p).l||crewPoints.some(q=>locate(q.p).l)||all.some(q=>q.inner||q.outer))return false
   if(l)l.failed=!l.failed
   else s.sealed=!s.sealed
   for(const q of all)q.want=''
-  dc.s.revision++
+  s.revision++;dc.s.revision++
+  for(const b of bays)census(b,p)
   return true
  }
  function allowed(a,b){
   if(a.plane!=='axis'||b.plane!=='axis')return true
   return bays.every(q=>q.locks.every(l=>{
-   if(!l.failed&&!s.sealed)return true
+   if(available(l))return true
    if(Math.abs(a.x-l.x)>.9||Math.abs(b.x-l.x)>.9)return true
    return (a.z*q.d-S.outer)*(b.z*q.d-S.outer)>=0
   }))
@@ -53,14 +80,14 @@ export function bayControl(dc,grid){
   if(Math.abs(x-b.x)>6.48||a>7.3)return false
   if(a>=5.63)return true
   const l=b.locks.find(q=>Math.abs(q.x-x)<=.47)
-  if(!l||s.sealed||l.failed)return false
+  if(!l||!available(l))return false
   return (clear(a,S.outer)||l.outer===1)&&(clear(a,S.inner)||l.inner===1)
  }
  // Presence requests a door. Pressure equality and the other seal, not a
  // timeline, release it. A person over the sill always keeps the leaf open.
  function request(p,dz){
   const {b,l}=locate(p)
-  if(!l||l.failed||s.sealed||!dz)return
+  if(!l||!available(l)||!dz)return
   const a=p.z*b.d,into=dz*b.d>0
   if(a<S.outer-.42&&!into||a>S.inner+.42&&into){l.want='';return}
   l.want=a<S.outer+.42?'outer':a>S.inner-.42?'inner':into?'inner':'outer'
@@ -68,12 +95,15 @@ export function bayControl(dc,grid){
  function hint(p){
   const {b,l}=locate(p)
   if(!b)return ''
-  if(s.sealed)return '主轴隔离 · 就地待援 · 余氧 '+Math.floor(b.air)+' s'
+  if(warning(b))return warning(b)+' · 余氧 '+seconds(b)+' s'
   return l?l.id+' · '+(l.failed?'故障 · 换另一口':l.p.toFixed(1)+' kPa · '+(l.inner?'内门':l.outer?'外门':'互锁均压')):''
  }
- function advance(dt,p){
+ function advance(dt,p,crew){
   if(!(dt>0&&Number.isFinite(dt)))return
+  if(p)lastPosition=p
   const current=locate(p)
+  if(crew?.location)crewPoints=crew.list.filter(a=>cabinNodes.has(a.id)||cabinNodes.has(a.leg?.id))
+   .map(a=>({id:a.r.id,p:crew.location(a)}))
   for(const b of bays){
    const powered=grid.main()>0&&grid.powered(b.feed)
    const cooling=!!(grid.pumps()&&grid.powered('pump')&&b.cold||powered&&b.boost>0)
@@ -89,11 +119,17 @@ export function bayControl(dc,grid){
    if(b.online&&(b.heat>=b.buffer-1e-9||b.temp>=322||!powered&&b.cell<1e-8))b.mode='断电'
    b.boost=Math.max(0,b.boost-dt)
    b.drawer=move(b.drawer,Number(b.open),dt*.5)
-   b.persons=Number(current.b===b)
-   if(s.sealed&&b.persons)b.air=Math.max(0,b.air-dt)
+   census(b,p)
+   // Shared bottle measured in person-seconds. No free refill on a
+   // door toggle, power cycle, panel change or crew change.
+   if(trapped(b)){
+    const before=b.air
+    b.air=Math.max(0,b.air-dt*b.persons)
+    if(before&&!b.air)s.revision++
+   }
    for(const l of b.locks){
     const a=l===current.l?p.z*b.d:Infinity
-    if(a===Infinity||s.sealed||l.failed)l.want=''
+    if(a===Infinity||!available(l))l.want=''
     const keep=!clear(a,S.outer)?'outer':!clear(a,S.inner)?'inner':l.want
     const prev=!!(l.inner||l.outer)
     for(const k of ['outer','inner']){
@@ -115,5 +151,5 @@ export function bayControl(dc,grid){
  function demand(){
   return Object.fromEntries(bays.map(b=>[b.feed,(b.online?(b.trip?b.hold:b.kw):0)+Number(b.cell<b.battery*.8)+2*Number(b.boost>0)]))
  }
- return {bays,s,advance,demand,request,hint,valid,locate,allowed,isolate,abnormal,recover}
+ return {bays,s,advance,demand,request,hint,valid,locate,allowed,isolate,abnormal,recover,exits,trapped,pending,seconds,unsafe,alarm,warning}
 }

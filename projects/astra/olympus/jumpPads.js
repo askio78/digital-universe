@@ -41,7 +41,7 @@ export function jumpHold(s){
  const {pressure,boat,grid,lock,lift,person,monitor}=s
  if(s.rail?.clinic?.state?.mobile||s.rail?.clinic?.state?.occupied)return '医疗转运在途 · 保持救援通道畅通'
  if(s.mission?.live?.forgeCargo)return '封匣随身 · 请沿主轴步行送至 M02，禁止传送'
- if(pressure.cores&&(pressure.cores.abnormal()||pressure.cores.locate(floorPosition(s)).b))return '计算舱与前室须步行通过'
+ if(pressure.cores&&(pressure.cores.abnormal()||pressure.cores.unsafe()||pressure.cores.locate(floorPosition(s)).b))return '计算舱与前室须步行通过'
  if(pressure.busy())return '隔离或主梯故障中 · 传送锁定，请按现场路线通行'
  if(!grid.main()||!grid.powered('crew')||!grid.powered('life'))return '保安供电 · 传送停用'
  if(s.seated()||boat.pilot())return '请先离席'
