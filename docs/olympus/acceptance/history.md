@@ -12,6 +12,7 @@
 | 2026-12-26 | [V0.47.0](https://github.com/askio78/digital-universe/tree/v0.47.0) | [147cf23](https://github.com/askio78/digital-universe/commit/147cf238146f4a801fd50fc347d380e5fd9eb6f7) | 共享舰时、电热、通行及库存触发全检 | [295 项输入](history/v0.47.0.json)，104 个测试文件、10 组场景、4 个专项。[首件与限制](../forge.md) |
 | 2026-12-26 | [V0.48.0](https://github.com/askio78/digital-universe/tree/v0.48.0) | [2c8af07](https://github.com/askio78/digital-universe/commit/2c8af0793912e5d23b6e072fc2fbc7e036e19956) | 入住里程碑、救援结构及公共系统触发合并全检 | [327 项输入](history/v0.48.0.json)，109 个测试文件、六岗撤离、124 + 2 站、三批试住与避让联锁。[盖亚与限制](../gaia.md) |
 | 2026-12-27 | [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) | [3378ccf](https://github.com/askio78/digital-universe/commit/3378ccf7bef03cda201ec38a22cb3a4294cbd885) | 第五版周期全检，合并结构、共享接口与医疗里程碑 | [342 项输入](history/v0.49.0.json)，115 个测试文件、128 + 2 站、双人转运、隔离接收、丙班带教和轮值补休。[医疗与边界](../medical.md) |
+| 2026-12-28 | [V0.50.0](https://github.com/askio78/digital-universe/tree/v0.50.0) | [8fce506](https://github.com/askio78/digital-universe/commit/8fce506df1999efcf5341179007f98cc15c6ac9d) | 第二轮第 1 版，公共调度、跨区结构及里程碑合并全检 | [357 项输入](history/v0.50.0.json)，119 个测试文件、131 + 2 站。双舱通行、原机派工、独立直报、双停接管与核账交回。[实装与边界](../zeus.md) |
 
 ## V0.44.0 完整验收基线
 

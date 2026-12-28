@@ -2,6 +2,8 @@
 
 **2026-12-28　档案 1.98　｜　现役 [V0.50.0](https://github.com/askio78/digital-universe/tree/v0.50.0) · 施工末段 [7cdb4fc](https://github.com/askio78/digital-universe/commit/7cdb4fc9cf3207a7a218717e45f798970bf98296)**　回退 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)，施工前 [1.97](https://github.com/askio78/digital-universe/commit/66b566dc312c4097dbb59c024eaa366cdeddc1fd)。
 
+正式发布 [8fce506](https://github.com/askio78/digital-universe/commit/8fce506df1999efcf5341179007f98cc15c6ac9d) · [完整验收快照](docs/olympus/acceptance/history/v0.50.0.json) · [历史](docs/olympus/acceptance/history.md)。第二轮第 1 版，母舰收尾待启动。
+
 ## 已交付
 
 [宙斯调度](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus) · [雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/bridge) · [全舰信号](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/signals) · [从 L01 步行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#walk/zeusCore) · [六页手册](assets/olympus/Olympus-V050-Guide.pdf) · [26 页签计划](docs/olympus/Olympus-V050-Plan.xlsx)
