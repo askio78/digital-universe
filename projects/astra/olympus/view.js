@@ -131,7 +131,7 @@ let stage=4,mode='all',turn=true,awake=0,frameDue=true
 function wake(){frameDue=true;awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
-const lift=liftState(()=>pressure.failed('L01'),(x,z)=>cores.valid(x,z)),person=lift.s,backup=rescueLift(person)
+const lift=liftState(()=>pressure.failed('L01'),(x,z)=>cores.valid(x,z),(x,z)=>cores.front.obstruct(x,z)),person=lift.s,backup=rescueLift(person)
 const portOps=portTransit(person,savedRise(),(fit,pos,unit)=>homePort.sync(fit.fleet,pos,unit))
 const emergencyRail=rescueRail(backup)
 scene.add(emergencyRail.root)

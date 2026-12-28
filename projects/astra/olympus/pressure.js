@@ -41,7 +41,7 @@ export function pressure(fit,gaia=false){
  function balance(){
   const t=state()
   const empty=t?(P-t.p)/P*zone().volume+t.gates.reduce((n,g)=>n+(P-g.pressure)/P*g.volume,0):0
-  return capacity+s.external-s.gas+empty-s.exhaust
+  return capacity+s.external-s.gas+empty+(s.foreVoid||0)-s.exhaust
  }
  function blocked(id,p){
   const z=zone(id)

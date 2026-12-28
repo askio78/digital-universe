@@ -1,3 +1,4 @@
+import {forePressure,cleanAir,matched} from './forePressure.js'
 import {decks,gates,study as S} from '../reviews/zeus-050/design.js'
 export {decks,gates}
 export const stations=['zeusCore','athenaCore']
@@ -19,11 +20,13 @@ export function loadCase(){
 }
 export function bayControl(dc,grid){
  const bays=decks.map((b,i)=>({...b,i,feed:i?'athena':'zeus',online:true,trip:false,cold:true,
-  boost:0,cell:b.battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,occupants:[],incident:0,cleared:0,drawer:0,open:false,
-  locks:gates(b).map((x,n)=>({x,id:b.id+(n+1),p:ref,outer:0,inner:0,want:'',failed:false,cycles:0}))}))
+  atmo:cleanAir(),boost:0,cell:b.battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,occupants:[],incident:0,cleared:0,drawer:0,open:false,
+  locks:gates(b).map((x,n)=>({x,id:b.id+(n+1),...cleanAir(),outer:0,inner:0,want:'',failed:false,cycles:0}))}))
  const all=bays.flatMap(b=>b.locks)
  const s={sealed:false,revision:0}
- const available=l=>!s.sealed&&!l.failed
+ const changed=()=>{s.revision++;dc.s.revision++}
+ const front=forePressure(dc,changed)
+ const available=l=>!s.sealed&&!l.failed&&!front.blocked(front.zones[l.id[0]==='Z'?0:1])
  const exits=b=>b.locks.filter(available).length
  const trapped=b=>!!b.persons&&!exits(b)
  const pending=b=>b.incident!==b.cleared
@@ -54,8 +57,15 @@ export function bayControl(dc,grid){
   if(!b)return {}
   return {b,l:b.locks.find(l=>Math.abs(p.x-l.x)<.85&&p.z*b.d<5.48)}
  }
- const abnormal=()=>s.sealed||all.some(l=>l.failed)
+ const abnormal=()=>front.busy()||s.sealed||all.some(l=>l.failed)
+ function fault(i,k,p=lastPosition){
+  if(s.sealed)return false
+  const ok=front.control(i,k,[p,...crewPoints.map(a=>a.p)],all.some(l=>l.outer||l.inner||l.want))
+  if(ok)for(const b of bays)census(b,p)
+  return ok
+ }
  function isolate(id,p=lastPosition){
+  if(id==='axis'&&front.busy())return false
   const l=all.find(a=>a.id===id)
   if(id!=='axis'&&!l)return false
   if(locate(p).l||crewPoints.some(q=>locate(q.p).l)||all.some(q=>q.inner||q.outer))return false
@@ -68,6 +78,7 @@ export function bayControl(dc,grid){
  }
  function allowed(a,b){
   if(a.plane!=='axis'||b.plane!=='axis')return true
+  if(!front.allowed(a,b))return false
   return bays.every(q=>q.locks.every(l=>{
    if(available(l))return true
    if(Math.abs(a.x-l.x)>.9||Math.abs(b.x-l.x)>.9)return true
@@ -102,7 +113,8 @@ export function bayControl(dc,grid){
   if(!(dt>0&&Number.isFinite(dt)))return
   if(p)lastPosition=p
   const current=locate(p)
-  if(crew?.location)crewPoints=crew.list.filter(a=>cabinNodes.has(a.id)||cabinNodes.has(a.leg?.id))
+  front.advance(dt);dc.s.foreVoid=front.empty()
+  if(crew?.location)crewPoints=crew.list.filter(a=>cabinNodes.has(a.id)||cabinNodes.has(a.leg?.id)||a.id?.startsWith('ax')||a.leg?.id?.startsWith('ax'))
    .map(a=>({id:a.r.id,p:crew.location(a)}))
   for(const b of bays){
    const powered=grid.main()>0&&grid.powered(b.feed)
@@ -133,7 +145,7 @@ export function bayControl(dc,grid){
     const keep=!clear(a,S.outer)?'outer':!clear(a,S.inner)?'inner':l.want
     const prev=!!(l.inner||l.outer)
     for(const k of ['outer','inner']){
-     const target=keep===k&&!l[k==='outer'?'inner':'outer']&&Math.abs(l.p-ref)<.25
+     const target=keep===k&&!l[k==='outer'?'inner':'outer']&&available(l)&&Math.abs(l.p-ref)<.25&&matched(l,k==='outer'?front.zones[b.i]:b.atmo)&&matched(b.atmo,front.zones[b.i])
      l[k]=move(l[k],Number(target),dt*1.8)
     }
     if(!l.inner&&!l.outer){
@@ -151,5 +163,5 @@ export function bayControl(dc,grid){
  function demand(){
   return Object.fromEntries(bays.map(b=>[b.feed,(b.online?(b.trip?b.hold:b.kw):0)+Number(b.cell<b.battery*.8)+2*Number(b.boost>0)]))
  }
- return {bays,s,advance,demand,request,hint,valid,locate,allowed,isolate,abnormal,recover,exits,trapped,pending,seconds,unsafe,alarm,warning}
+ return {bays,s,front,fault,advance,demand,request,hint,valid,locate,allowed,isolate,abnormal,recover,exits,trapped,pending,seconds,unsafe,alarm,warning}
 }

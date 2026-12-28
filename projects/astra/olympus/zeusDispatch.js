@@ -11,7 +11,7 @@ function clearance(d,k){
   const b=cores.bays[Number(k==='reserve')]
   return !b.online||b.boost||!g.powered(b.feed)?'支路停用或已有备用泵工作':''
  }
- if(pressure.s.id||cores.s.sealed||cores.unsafe())return '损管优先 · 通道隔离'
+ if(pressure.s.id||cores.front?.busy()||cores.s.sealed||cores.unsafe())return '损管优先 · 通道隔离'
  if(k==='scan')return !g.powered('scan')||rail.scanBay||monitor.duty()||rail.patrols[0].manual&&!rail.patrols[0].done?'仓储占用或支路停用':''
  if(!g.powered('crew')||!g.powered('shop')||m.q.bed||m.s.training)return '人员或工位受限'
  if(k==='medical'){
