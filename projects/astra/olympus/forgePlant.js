@@ -195,6 +195,7 @@ export function forgePlant({live,grid,pressure,repair,wake=()=>{},station=()=>''
    evidence:signal,advice:signal.volts.length===5?assess(signal):'采集 '+signal.volts.length+' / 5',
    stock:ledger(s),lot:s.ore?.metal?.id||'',needs:!demo&&k==='issue'&&!s.ore?.metal}
  }
- return {advance,hold,act,load,inject,use,verify,resume,reclaim,snapshot,
+ const canSurvey=()=>!demo&&!live.state.forge&&!why()
+ return {canSurvey,survey:()=>canSurvey()&&act(false),advance,hold,act,load,inject,use,verify,resume,reclaim,snapshot,
   get busy(){return running(bind())||recheck>0},get local(){return station()}}
 }

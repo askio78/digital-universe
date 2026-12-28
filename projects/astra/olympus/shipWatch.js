@@ -24,7 +24,7 @@ export function warehouseWatch(rail){
    const q=rail.patrols[i]=route.step(dt)
    if(q.done&&!prev.done){
     scans++
-    if(q.manual)reports[i]={id:q.id,done:true}
+    if(q.manual&&reports[i]?.id===q.id)reports[i].done=true
    }
   }
  }
@@ -74,6 +74,7 @@ export function shipWatch(devices){
   devices.ants?.advance(dt)
   devices.gaia?.advance(dt)
   devices.medical?.advance(dt,has('life'))
+  devices.zeus?.advance(dt)
   if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
   if(xport?.moving())xport.tick(dt)

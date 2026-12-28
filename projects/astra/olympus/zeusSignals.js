@@ -22,7 +22,7 @@ export function observe(d,now){
   EVA:()=>lock.s.mode+' · '+lock.s.pressure.toFixed(1)+' kPa',
   MED:()=>steps[m.q.phase]+' · '+(m.q.id||'AS')+' / '+m.q.kits+' 套',
   GAIA:()=>crew.list.length+' 人 · '+crew.list.filter((_,i)=>crew.onPost(i)).length+' 在岗',
-  HAB:()=>h.stores.water.toFixed(2)+' L · '+h.stores.oxygen.toFixed(2)+' kg O₂',
+  HAB:()=>h.stores.water.toFixed(2)+' kg 水 · '+h.stores.oxygen.toFixed(2)+' kg O₂',
   RING:()=>drive.map(v=>v?'转动':'停转').join(' / '),
   G01:()=>pressure.state('G01').p.toFixed(1)+' kPa',
   M01:()=>pressure.state('M01').p.toFixed(1)+' kPa · 舱压',

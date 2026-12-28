@@ -1,3 +1,4 @@
+import {commandWatch} from './zeusDispatch.js'
 import {observe,evidence} from './zeusSignals.js'
 import {commandRig} from './zeusRig.js'
 import {bayControl} from './zeusBays.js'
@@ -1726,6 +1727,8 @@ const trafficState={
 }
 const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()=>inside,wake})
 const guide=walkGuide(trafficState)
+devices.watch=watch;devices.chart=()=>guide.current()
+const zeus=devices.zeus=commandWatch(devices)
 const gaia=gaiaDesk({renderer,watch,home:homeWatch,crew,fleet:antsOnBoard,escape,guide,chooseRoute,release,wake,dc:pressure,position,inside:()=>inside})
 const asDesk=medicalDesk({renderer,watch,home:homeWatch,medical,guide,chooseRoute,release,wake,inside:()=>inside})
 const showCarry=clinicalPeople(scene,medical,()=>portOps.s.fit)
