@@ -1,5 +1,11 @@
 # 数字宇宙 · 世界观与工程档案
 
+**奥林匹斯号 V0.50.1　/　档案 2.00　/　母舰收尾第一阶段**
+
+[双舱舱务](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants) · [雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#athena) · [盖亚试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#gaiaHome) · [关闭传送步行至宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#walk/zeusCore) · [四页操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf) · [40 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx)
+
+[四项修复及复验记录](closeout-1.md) · [原始排查](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)　四项 P0 已完成程序复验，等待舰长签收。其余 16 项保留。主轴和救援接应、独立保安供电与热控、线束防火和配平仍需评审，未动工。
+
 **[母舰全舰排查 · 1.99](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)　/　十组已核对，待舰长确认修复范围**
 
 [四项故障](https://askio78.github.io/digital-universe/docs/olympus/audit-199/#findings) · [11 页 PDF](audit-199/Olympus-Audit-1.99.pdf) · [排查工作表](audit-199/Olympus-Audit-1.99.xlsx) · [证据与复现](audit-199/)　现役 V0.50.0 未改，母舰收尾未签收。

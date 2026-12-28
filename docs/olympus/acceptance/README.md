@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.50.1 起**　完整验收另运行 `python3 -B projects/astra/olympus/acceptance/closeoutRelease.py`，核四项安全修复。保留档案 1.99 的故障版复现脚本及历史输入，现役复验用[第一阶段方法](../closeout-1.md)。
+
 **V0.49.0**　MED 登记[依赖表](modules.md)。首轮五版周期覆盖 V0.45.0 至 V0.49.0。全检加 `python3 -B projects/astra/olympus/acceptance/medicalRelease.py`，检查四站通行、满编、护送和离岗监护。用 `node projects/astra/olympus/acceptance/medicalHandover.mjs` 联验现役班表、G11 授权、补休、静稳交班和旧档接入。下轮周期截止 V0.54.0，重大改动随时提前触发。
 
 **V0.48.0**　GAIA 为入驻里程碑，按既有规则合并全检。正式版新增 `python3 -B projects/astra/olympus/acceptance/gaiaRelease.py`。离线运行需 Python Playwright 和系统 Chromium。

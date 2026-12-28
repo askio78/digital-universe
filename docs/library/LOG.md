@@ -1,5 +1,11 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · 档案 2.00 · V0.50.1 母舰收尾第一阶段
+
+[四项修复与复验](../olympus/closeout-1.md) · [排查原案](https://askio78.github.io/digital-universe/docs/olympus/audit-199/) · [操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx) · [体验版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants)
+
+舰长批准先修 #01–04。从 [dc81459](https://github.com/askio78/digital-universe/commit/dc81459677a22dbfa51005927b98225e638d91c4) 分为六个施工提交，末段 [aeda8ac](https://github.com/askio78/digital-universe/commit/aeda8ac9db5a967b855ab33ff72451282318d0f6)。双门断路按人计氧，撤出清点后核账确认交回。生活水务停供拒绝扩编，复电作废旧结果。短缺按实际舰时分别计量并保留合格旧档。回退 v0.50.0，保留旧页、模型版本和 1.99 取证原稿。未推进其余 16 项。
+
 ## 2026-12-28 · 档案 1.99 · 母舰全舰排查
 
 [十组报告](https://askio78.github.io/digital-universe/docs/olympus/audit-199/) · [11 页审阅版](../olympus/audit-199/Olympus-Audit-1.99.pdf) · [排查表](../olympus/audit-199/Olympus-Audit-1.99.xlsx) · [问题与证据](../olympus/audit-199/) · [恢复](RECOVERY.md)

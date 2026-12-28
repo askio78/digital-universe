@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.50.1 新增复验**　ZEUS / DC / NAV / MED / GRID / GAIA / TIME 联动时，运行 [closeoutRelease.py](../../../projects/astra/olympus/acceptance/closeoutRelease.py) 和原有专项。它复用 walk 的关传送实体路线及现役页面操作。双门次序、多人余氧、交回核对、短缺与断水扩编分别在 zeusBays、zeusDispatch 及 gaiaHome 测试中登记。
+
 [增量验收规则](README.md) · [历史验收记录](history.md) · [选测工具](../../../projects/astra/olympus/acceptance/plan.py)
 
 **按实际接口选测。** 每行是一个施工范围。改动本组时检查本组和「关联」列指定的接口，按改动方向验证。关联组只取一层，避免从供电一路扩展到全舰。直接引用变更文件的测试自动加入。仅间接引用的测试单列待核，复查接口后决定补跑或引用旧证据。仅因为某设备用电，不触发全舰供电回归。改动公共配电逻辑则立即触发。

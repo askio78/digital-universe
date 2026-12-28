@@ -1,5 +1,14 @@
 # 版本保留与恢复
 
+## 档案 2.00 · V0.50.1 母舰收尾第一阶段
+
+本次使用新的完整工程包，独立于 1.98 工程包及 1.99 增量。保留全部旧版。先查 08 目录同版恢复说明和私有校验报告，按目录、大小和 SHA-256 核每一卷。在空目录按编号从 .001 起二进制合并全部分卷，核 XZ 和 ZIP 摘要。ZIP 注释须对应 [V0.50.1 运行版](https://github.com/askio78/digital-universe/tree/v0.50.1) 提交。核 CRC 和路径后，仅在新目录解压，叠加 08 同版五文件验收档案增量，取得完整验收快照及日志。不得向现有工作区或个人存档解压。
+
+1. 恢复运行。在 `projects/astra` 执行 `npm ci --ignore-scripts` 与 `node build-olympus.mjs`。比较 `assets/olympus/index.html` 和 `assets/olympus/versions/v0.50.1/index.html`，核验收快照输入及交付物。叠加增量后从副本根目录执行 `python3 -B projects/astra/olympus/acceptance/plan.py --json`，应识别 v0.50.1 且无运行变化。
+2. 恢复检查点。在另一空目录解开六阶段源码包，按 `stages/PHASES.md` 核六个 ZIP 的摘要、CRC 和注释提交。六个检查点均属母舰收尾第一阶段，未提前启动第二阶段。
+3. 体验与存档。03 另有独立 HTML、整舰与母港 GLB、[四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf)。Shift+J 沿用 `olympus.gaia.048` 交班，医疗需静稳。Shift+Z 证据沿用 `olympus.command.050.A` 与 `olympus.command.050.Z`，不得从记录恢复执行权。实采 V6 另按 J 导出。测试用隔离源，工程备份不含个人档。回退时优先使用旧版本的独立备份。
+4. 核对[四项修复](../olympus/closeout-1.md)。正式记录在工程包另附验收增量中，不把旧版故障复现结果当成新验收。
+
 ## 档案 1.99 · 母舰全舰排查
 
 **现役 V0.50.0 不变。** 直接取 [排查资料](../olympus/audit-199/) 所在的同一提交。离线恢复从 08 核各版校验报告，依次使用下面三份资料。每一步核 SHA-256、ZIP 注释提交号、CRC 和路径，只向独立空目录及其恢复副本解包。保留原有工程及存档。

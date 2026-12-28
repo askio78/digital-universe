@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.0](docs/olympus/zeus.md)　·　档案 1.99**　[宙斯调度](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus) · [雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [舰桥](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/bridge) · [医疗](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#medical) · [盖亚](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#gaiaHome)。B 方案已接入。Shift+Z 指挥、Shift+M 医疗、Shift+J 盖亚。按授权调度，保留原账、双签、B1、P-01、上置双机库和可改装母港 C。
+**现役 [V0.50.1](docs/olympus/closeout-1.md)　·　档案 2.00**　[双舱](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus) · [雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#athena) · [试住](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#gaiaHome)。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。保留 B 双舱、原账与双签、B1、P-01、上置双机库及可改装母港 C。
 
-**[十组排查](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)已出报告，先等舰长确认再施工。** [排查表](docs/olympus/audit-199/Olympus-Audit-1.99.xlsx)第 26 页汇总，后附 11 页证据。先看 #01–04 的双门受困、危险交权、断水扩编和停账。共用主轴、上游电热与线束、9.6 t 配平另审。舰长始终最高指挥。收尾签收前暂停机务、地表、子舰全面接通和远航。
+**母舰收尾第一阶段已完成工程复验，待舰长签收。** [第一阶段记录](docs/olympus/closeout-1.md) · [工作表第 38–40 页](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx) · [十组原案](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)。#01–04 已修复，原故障证据保持不变。第二阶段先评审主轴救援、双舱能源热控与线束、质量和配平。其余 16 项尚未签收，未批准不得开工。舰长始终最高指挥。机务、地表、子舰全面接通及远航继续暂停。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

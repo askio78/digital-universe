@@ -1,5 +1,11 @@
 # 奥林匹斯号 · 母舰排查与收尾计划
 
+**档案 2.00　/　[收尾第一阶段](closeout-1.md)　/　已完成 #01–04 的修复与程序复验，待舰长签收。**
+
+[当前工作表第 38–40 页](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx) · [操作与复验手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf)。三组更新为 03 双舱断路、05 危险交权、06 断水入住与分项停账。其他问题保留。下方 1.99 是初查时的原始范围和状态。
+
+## 1.99 初查原记录
+
 **档案 1.99　/　2026-12-28　/　十组初查完成，修复待确认，未施工、未签收。**
 
 [在线报告](https://askio78.github.io/digital-universe/docs/olympus/audit-199/) · [11 页 PDF](audit-199/Olympus-Audit-1.99.pdf) · [第 26 页签及证据](audit-199/Olympus-Audit-1.99.xlsx) · [复现和来源](audit-199/)

@@ -1,5 +1,7 @@
 # 宙斯与雅典娜 · 全舰指挥、调度与独立监督
 
+**[V0.50.1 更新](closeout-1.md)**　交回核对已增加实际在舱名册、未结待援、清点回执和双舱保安余量。下方保留原版记录。
+
 **工程档案 1.98　·　2026-12-28　·　V0.50.0 主轴邻接 B 方案已实装。**
 
 [全舰计划](https://askio78.github.io/digital-universe/docs/olympus/roadmap.html#zeus) · [命名册](https://askio78.github.io/digital-universe/docs/olympus/naming.html#zeus) · [设计规范](design-standard.md#全舰指挥与独立监督) · [计划表](Olympus-V050-Plan.xlsx) · [1.96 权责摘要 · 排期以本页为准](Olympus-ZEUS-1.96.pdf)

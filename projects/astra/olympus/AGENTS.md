@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.50.1 母舰收尾第一阶段
+
+[第一阶段](../../../docs/olympus/closeout-1.md)以实际可用出口、在舱名单和撤出清点为准。禁止通过传送、读历史或只开门解除受困。试住与批准都要核水务，短缺不停止其他账。修改相关模块时连同 zeusBays、zeusDispatch、gaiaHome 的测试运行 acceptance/closeoutRelease.py。保留 1.99 原始故障证据。
+
 ## V0.50.0 宙斯与雅典娜
 
 [权责与实装](../../../docs/olympus/zeus.md)以舰长最高指挥为前提。运行图启用 passages 第五实参。保留四处改框、前室压差与门槛联锁，主轴封闭按原位待援。zeusPolicy 绑定授权，zeusSignals 只读，zeusDispatch 复用原设备，athena 直接从现场读取，zeusRelief 处理交回。Shift+Z 打开指挥台。公共调度、权限、跨区保护须全检，运行 acceptance/zeusRelease.py 并核两个独立证据记录。下一项先做母舰排查，未经舰长收尾签收不进入机务和子舰。
