@@ -44,6 +44,15 @@ export function relief(d,z){
    z.takeover();record('X118 就地硬停 · 停止智能下单，保留现场保障',null,'本地')
    return true
   }
+  if(k==='fault'||k==='assist'){
+   if(!s.link||!Array.isArray(n)||!c.bays[n[0]])return false
+   const [i,key]=n
+   if(!c[k](i,key,d.inside()?d.position():undefined))return false
+   reset()
+   if(c.abnormal()){s.check=true;s.auto=false;s.approval=s.grant=null}
+   record(k==='fault'?c.front.state.note:c.bays[i].short.report,null,'舰长')
+   return true
+  }
   if(!s.link&&k!=='lost')return false
   if(k==='inspect'){
    if(!s.check&&!s.manual)return false

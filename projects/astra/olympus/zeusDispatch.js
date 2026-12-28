@@ -169,7 +169,7 @@ export function commandWatch(d,audit){
  }
  function advance(dt){
   s.now=d.watch.seconds
-  const emergency=d.cores.unsafe()
+  const emergency=d.cores.unsafe()||d.cores.front?.busy()
   if(emergency&&!inRescue){
    invalidate();s.check=true;s.auto=false;s.inventory=null
    record('计算舱人员待援 · 停止新单，撤出后核账',null,'本地')

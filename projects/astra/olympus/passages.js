@@ -23,6 +23,7 @@ export const groups=['指挥与主轴','双舷气闸','前环居住','后环生�
 export const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 export const deckId=(d,y)=>prefix(d)+y
 export const cabinPlane=stop=>stop==='axis'?'axis':'port-'+stop
+import {fore} from './foreStructure.js'
 import {decks,gates,stations} from './zeusBays.js'
 export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,command=false){
  const nodes=new Map(),segments=[],places=[]
@@ -48,14 +49,17 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  }
  function line(...ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i])}
  const axis=x=>'ax'+x
- const hall=[...(command?[...decks.flatMap(gates),118]:[]),...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
+ const hall=[...(command?[...decks.flatMap(gates),...fore.map(h=>h.xr),118]:[]),...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
  line(...hall.map(x=>add(axis(x),x,0)))
  place(0,axis(X),'主轴 · L01','舰桥升降机前，向舰尾通往各站')
  if(command){
+  Object.assign(byId(axis(161)),{name:'X161 · 后接应',tip:'雅典娜救援登记，Shift+Z 复核'})
   place(0,axis(118),'指挥 · 就地接管','右壁硬停 · Shift+Z')
   for(const [i,b] of decks.entries()){
    const id=add(stations[i],b.x,6.5*b.d)
    for(const [j,x] of gates(b).entries())line(axis(x),add(b.id+(j+1)+'door',x,6.5*b.d),id)
+   const h=fore[i]
+   line(axis(h.xr),add(h.id+'door',h.xr,6.5*b.d),b.id+(i?'2':'1')+'door')
    place(0,id,b.id+' · '+b.label+(i?'独立复核舱':'核心计算舱'),'两道互锁门 · 沿标线进出 · Shift+Z')
   }
  }

@@ -1,5 +1,7 @@
 import {T,box,group,title,css,pack,line} from '../reviews/flow-045/kit.js'
 import {deck,color,edge,ink,navy,steel,light,pi} from '../reviews/zeus-050/model.js'
+import {installFore,openEnd} from './foreRig.js'
+import {structuralProof,hardware} from './foreStructure.js'
 import {loadCase} from './zeusBays.js'
 
 // One installation. The cutaway cameras hide the outer skin only.
@@ -8,6 +10,7 @@ export function commandRig(scene,bridge,cores){
  const root=group(scene),terminals=group(bridge),parts=[]
  root.name='ZEUS + ATHENA / B'
  terminals.name='BR / direct channels'
+ const syncFore=installFore(root,cores)
  const stop=group(root,118,-.18,-1.658)
  box(stop,ink,0,0,0,2.16,.93,.115)
  title(stop,'LOCAL   /   就地接管   ·   ⇧ Z',[-.13,0,.06],1.68,.35)
@@ -15,6 +18,7 @@ export function commandRig(scene,bridge,cores){
  stop.traverse(o=>o.layers.set(1))
  for(const b of cores.bays){
   const i=b.i,c=color(i),bay=deck(root,i,{detail:true,people:false})
+  openEnd(bay)
   const rail=bay.draw.userData.rail
   delete bay.draw.userData.rail
   bay.hint.removeFromParent()
@@ -28,8 +32,12 @@ export function commandRig(scene,bridge,cores){
   }
   for(const x of [-1.36,1.36])box(pos,edge,x,-.404,0,.08,.224,.15)
   for(const side of [-1,1]){
-   box(skin,navy,side*6.965,2.14,8,.07,2.4,6)
-   box(skin,navy,side*5.98,1.68,5.045,2.02,3.36,.085)
+   if(side===1)box(skin,navy,side*6.965,2.14,8,.07,2.4,6)
+   else{
+    box(skin,navy,-6.965,2.14,9.46,.07,2.4,3.08)
+    box(skin,edge,-6.965,3.07,6.5,.18,.55,3.04)
+   }
+   box(skin,navy,side*(side>0?5.98:5.53),1.68,5.045,side>0?2.02:1.1,3.36,.085)
    box(skin,navy,side*4,2.92,4.96,2.1,.9,.1)
    box(skin,navy,side*4,2.92,2.42,2.18,.9,.1)
    box(skin,edge,side*4,3.34,3.71,2.2,.12,2.61)
@@ -65,6 +73,7 @@ export function commandRig(scene,bridge,cores){
  const ambient=new T.HemisphereLight(0xf1f9ff,0x90b1de,1.86)
  for(const a of [ambient,sun]){a.layers.set(10);a.layers.enable(11);scene.add(a)}
  function sync(){
+  syncFore()
   for(const {bay,b,rail,lamp} of parts){
    for(const [i,q] of b.locks.entries())bay.locks[b.i?1-i:i](q.outer,q.inner)
    bay.draw.position.z=-1.1*b.drawer;rail.position.z=-.55*b.drawer
@@ -75,6 +84,7 @@ export function commandRig(scene,bridge,cores){
   const shell=root.clone(),screens=terminals.clone()
   screens.position.y+=bridge.position.y
   copy.add(shell,screens)
+  copy.userData.fore={ports:['Z3','A3'],walls:[112,132,152],load:structuralProof(),equipment:hardware()}
   copy.userData.command={variant:'B',authority:'captain',loads:loadCase(),ports:['Z1','Z2','A1','A2'],access:['ax118','zeusCore','athenaCore']}
  }
  return {sync,root,terminals,addTo}

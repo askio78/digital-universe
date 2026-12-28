@@ -45,9 +45,9 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   text(pressure.cores.hint({plane:'axis',x,z})||'Shift+Z  指挥台',307,18,cyan,11,'right')
   line(6,151,308,26,'#355970');line(90,41,140,68,'#375367')
   line(96,py(6.5*b.d)-7,128,14,'#236a65')
-  for(const l of b.locks){
+  for(const l of [...b.locks,b.short]){
    line(px(l.x)-8,104,16,48,'#476076')
-   for(const [v,a] of [[2.48,l.outer],[4.88,l.inner]])line(px(l.x)-8,py(b.d*v),16,3,l.failed||pressure.cores.s.sealed?'#ff6349':a===1?cyan:orange)
+   for(const [v,a] of [[2.48,l.outer],[4.88,l.inner]])line(px(l.x)-8,py(b.d*v),16,3,!pressure.cores.available(l)?'#ff6349':a===1?cyan:orange)
    text(l.id,px(l.x)+13,131,white,11,'left')
   }
   for(let i=0;i<8;i++)line(116+i*11,51,9,17,i===7?'#637488':b.i?cyan:orange)

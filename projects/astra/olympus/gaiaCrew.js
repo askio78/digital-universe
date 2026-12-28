@@ -37,8 +37,10 @@ export function crewWatch(chart,dc,env={}){
    const hurt=zone?.contains(n),evac=hurt||zone?.contains(map.nodes.get(dest))||a.retreat===alarm&&!!alarm
    if(evac){dest=a.safe=hurt?dc.exit(n):a.safe||'dc1';a.retreat=alarm}
    else if(!alarm){a.retreat=a.safe=null}
-   const blocked=env.block?.(a,dest)
-   a.job=evac?'撤离清点':blocked||work.job
+   const refuge=dc.cores?.rescue?.target(a.r.id)
+   if(refuge)dest=refuge
+   const blocked=refuge?'':env.block?.(a,dest)
+   a.job=refuge?'独立救援 · 等待清点':evac?'撤离清点':blocked||work.job
    a.suit=evac?2:work.suit
    a.dest=dest
    if(a.wait>0){a.wait-=dt;continue}
@@ -65,7 +67,9 @@ export function crewWatch(chart,dc,env={}){
    }
    if(e.kind!=='walk'&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
-   e.t+=dt
+   const step=dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
+   if(step<dt)a.status='等候互锁闸'
+   e.t+=step
    if(e.t>=e.total){
     if(a.car){cars.delete(a.car);a.rides++;a.car=null}
     else a.metres+=e.cost

@@ -1,3 +1,4 @@
+import {frontNames} from './forePressure.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {actions} from './zeusPolicy.js'
@@ -35,7 +36,7 @@ body.zaOn #view{display:block!important;opacity:1!important;visibility:visible!i
 #zaBar{display:flex;align-items:center;justify-content:space-between;padding:19px 18px 10px;gap:4px}
 #zaClock,#za time{font:12px monospace;color:var(--ice);letter-spacing:.6px}
 #zaTabs{padding:0 16px 14px;border-bottom:1px solid #304958;gap:4px}
-#zaTabs button{flex:1;padding:6px 3px}
+#zaTabs button{flex:1 0 19%;padding:6px 3px}
 #zaData{padding:0 18px 20px;overflow:auto;overscroll-behavior:contain;flex:1;scrollbar-width:thin;scrollbar-color:#3c5c70 transparent;overflow-wrap:anywhere}
 #za .zaBlock{display:grid;gap:9px;border-bottom:1px solid #233b4c;padding:17px 0}
 #za .zaKV{display:flex;gap:10px;align-items:baseline;justify-content:space-between;font-size:13px}
@@ -68,7 +69,7 @@ body.zaOn #view{display:block!important;opacity:1!important;visibility:visible!i
  #zaKeys{max-width:60%}#zaInfo{font-size:11px}#zaTop{top:8px}
 }
 `
-const tabs={orders:'调度',safety:'直报',plants:'舱务',signals:'全舰',log:'记录'}
+const tabs={orders:'调度',safety:'直报',plants:'舱务',rescue:'救援',signals:'全舰',log:'记录'}
 const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const btn=(op,t,cl='',disabled=false)=>`<button data-za="${op}" class="${cl}" ${disabled?'disabled':''}>${esc(t)}</button>`
 const row=(...v)=>`<div class="zaRow">${v.join('')}</div>`
@@ -87,8 +88,8 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  <div id="zaFoot"><div id="zaInfo"></div><div id="zaScene"></div></div>
  <div id="zaPanel"><div id="zaBar"><h3>舰长指挥台</h3><time id="zaClock"></time></div><div id="zaTabs"></div><div id="zaData"></div><div id="zaMsg" role="status"></div></div>`
  document.body.append(host)
- const cam=new T.PerspectiveCamera(39,1,.05,80),orbit=new OrbitControls(cam,$('View'))
- orbit.enablePan=true;orbit.minDistance=2;orbit.maxDistance=44;orbit.enableDamping=true
+ const cam=new T.PerspectiveCamera(39,1,.05,220),orbit=new OrbitControls(cam,$('View'))
+ orbit.enablePan=true;orbit.minDistance=2;orbit.maxDistance=115;orbit.enableDamping=true
  let redraw=true,previous=''
  orbit.addEventListener('change',()=>{redraw=true})
  let tab='orders',idx=0,stamp=-1,pressed=false,zoom=0,last='',notice='',page=0,readA=false
@@ -100,7 +101,15 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   const r=$('View').getBoundingClientRect()
   const aspect=r.width/Math.max(1,r.height)
   cam.layers.set(idx===2?1:10+idx)
-  if(idx===2){
+  if(tab==='rescue'&&idx<2){
+   const u=b.short.x,scale=Math.max(1,1.62/aspect)
+   if(zoom){
+    cam.layers.enable(10);cam.layers.enable(11)
+    cam.fov=36;cam.position.set(132+8*scale,52*scale,42*scale);orbit.target.set(132,-1,0)
+   }else{
+    cam.fov=41;cam.position.set(u+11*scale*sign,13*scale,sign*(5-9*scale));orbit.target.set(u+2.5*sign,-.18,sign*4.3)
+   }
+  }else if(idx===2){
    cam.fov=92;cam.position.set(97.32,30.29,0);orbit.target.set(90.2,30.04,0)
   }else if(zoom){
    cam.fov=45;cam.position.set(x-2.1*sign,.78,sign*5.22);orbit.target.set(x+.4*sign,-.48,sign*9.25)
@@ -176,6 +185,30 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
     row(btn('route:ax118','步行至 X118'),btn('ctl:hard','就地硬停','stop')))+
    (s.manual||s.check?handover():'')+section('COMMS   /   指挥链','故障复核',row(btn('ctl:lost',s.link?'模拟失联':'恢复联系'),btn('ctl:mute',s.mute?'恢复采样':'中断 Z 采样')))
  }
+ function rescueView(){
+  const b=c.bays[idx]||c.bays[0],l=b.short,z=c.front.zones[b.i],v=c.front.state
+  const fb=(k,t,cls)=>btn('fault:'+k,t,cls),rb=(k,t,cls)=>btn('assist:'+k,t,cls)
+  return section('FORE   /   '+z.id+'     ·     X'+z.x+'–'+(z.x+20),b.label+'  ·  '+frontNames[z.phase],
+   kv('舱压 / 氧分压',z.p.toFixed(1)+' / '+z.o.toFixed(1)+' kPa'),bar(z.p/101),
+   kv('相对烟量 / 传感',(100*z.smoke).toFixed(2)+'% · '+(z.signal?'在线':'失联')),
+   kv('保压 / DC 余气',Math.min(5,z.timer).toFixed(1)+' s · '+d.pressure.s.gas.toFixed(1)+' m³'),
+   para(v.note),
+   z.phase==='normal'?row(fb('leak','前轴失压','stop'),fb('smoke','烟侵','stop'),fb('jam',v.jam?'修复中闸':'中闸卡开')):
+    row(fb('repair','封堵 / 排烟'),fb('sensor',z.signal?'断传感':'恢复探测'),fb('check','复核'),fb('release','确认复通','do')))+
+   section(l.id+'   /   RESCUE     ·     X'+l.x,'向'+(b.i?'舰尾':'舰首')+'接应  ·  X'+l.stop,
+    kv('短闸',l.failed?'落点隔离':l.drill?'联动演练':c.available(l)?'授权单列':l.receiver?'已接应':'闭锁待命'),
+    kv('在舱 / 可用氧',b.persons+' 人 · '+Math.floor(b.air)+' 人秒'),
+    kv('内 / 外门',Math.round(100*l.inner)+'% / '+Math.round(100*l.outer)+'%'),
+    para(l.report),
+    row(rb('oxygen',l.spare?'① 接氧验收':'已验氧'),rb('receiver',l.receiver?'撤回接应':'② 确认接收员'),rb('arm',l.armed?'解除授权':'③ 授权短闸','do')),
+    row(btn('route:ax'+l.stop,'步行至 X'+l.stop,'do'),rb('receipt','安全端签收'),rb('fail',l.failed?'落点复测':'落点失效')),
+    kv('待接应',l.waiting.join('、')||'无'),kv('已到 / 已签收',l.arrived.length+' / '+l.received.length),
+    para('失压前先步行进舱。单列等候双门互锁。撤出后须到接应点签收，再解除授权、撤回接应并复通。'))+
+   section('TEST   /   空舱联动','不计入真实人员回执',
+    l.drill?bar(l.drill.time/(l.drill.cart?234:270)):'',
+    row(rb('six','单列 6 人'),rb('cart','双护送担架'),rb('abort','停止演练')),
+    para('空舱完成接氧、接应和授权后可测试门序。人员占用或失去保障时停止。切换画面后仍按舰时运行。'))
+ }
  function safety(){
   const e=evidence(d)
   return section('02   /   ATHENA','直报舰长 · '+A.unread+' 条未阅',
@@ -203,7 +236,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   set('Info',A.alarm||'Z  '+c.bays[0].mode+'　 /　 A  '+c.bays[1].mode+'　 /　 '+status()+'　 ·　 '+(s.active.length+' 单执行中'))
   set('Msg',notice||s.note||'舰长拥有最高指挥权 · 点选任务可查看回执')
   if(pressed)return
-  const html=tab==='orders'?actionsView():tab==='safety'?safety():tab==='plants'?plant():tab==='log'?logs():
+  const html=tab==='orders'?actionsView():tab==='safety'?safety():tab==='plants'?plant():tab==='rescue'?rescueView():tab==='log'?logs():
    section('TELEMETRY   /   '+source.length,'专业系统只读汇总',para((idx===1?'A 独立直读':'Z 现场采样')+' · 3 秒后失效。折叠面板不影响运行。'))+
     source.map(r=>section(r.id+'   /   '+(fresh(source,r.id,s.now)?shipTime(r.time):'过期或缺失'),r.value,para(r.owner+' · '+r.stop))).join('')
   if(html!==last){
@@ -214,7 +247,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  }
  function controls(){
   $('Tabs').innerHTML=Object.keys(tabs).map(k=>btn('tab:'+k,tabs[k],tab===k?'on':'')).join('')
-  $('Scene').innerHTML=row(...['宙斯','雅典娜','舰桥'].map((t,i)=>btn('scene:'+i,t,i===idx?'on':'')),idx===2?'':btn('zoom',zoom?'全舱':'近看'),btn('route:'+(stations[idx]||'bridge'),'步行前往','do'))
+  $('Scene').innerHTML=row(...['宙斯','雅典娜','舰桥'].map((t,i)=>btn('scene:'+i,t,i===idx?'on':'')),idx===2?'':btn('zoom',tab==='rescue'?zoom?'近看':'看全轴':zoom?'全舱':'近看'),btn('route:'+(stations[idx]||'bridge'),'步行前往','do'))
  }
  function render(now){
   if(now-stamp>250||stamp<0){paint();stamp=now}
@@ -222,7 +255,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   if(v.width<1||v.height<1)return
   cam.aspect=v.width/v.height;cam.updateProjectionMatrix();orbit.update()
   const key=idx===2?Math.floor(now/1600):c.bays[idx].mode+' / '+c.bays[idx].drawer+' / '+c.bays[idx].locks.map(l=>l.inner+','+l.outer).join('|')
-  if(key===previous&&!redraw)return
+  if(key===previous&&!redraw&&tab!=='rescue')return
   previous=key;redraw=false
   const fog=scene.fog,background=scene.background
   renderer.setViewport(v.left,innerHeight-v.bottom,v.width,v.height)
@@ -250,12 +283,16 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   if(k==='close')return close()
   else if(k==='fold')return fold()
   else if(k==='reset'){zoom=0;reset()}
-  else if(k==='zoom'){zoom=1-zoom;reset()}
+  else if(k==='zoom'){zoom=1-zoom;reset();controls()}
   else if(k==='route')return route(u)
-  else if(k==='scene'){show(+u,tab==='plants'||tab==='signals'?tab:undefined);return}
-  else if(k==='tab'){tab=u;page=0;readA=idx===1;$('Data').scrollTop=0;controls()}
+  else if(k==='scene'){show(+u,tab==='plants'||tab==='signals'||tab==='rescue'&&+u!==2?tab:undefined);return}
+  else if(k==='tab'){if(idx===2&&u==='rescue')return show(0,u);tab=u;zoom=0;reset();page=0;readA=idx===1;$('Data').scrollTop=0;controls()}
   else if(k==='job'){ok=z.issue(u);if(s.pending.length&&tab==='orders')$('Data').scrollTop=0}
   else if(k==='ctl')ok=change.run(u,arg==null?undefined:+arg)
+  else if(k==='fault'||k==='assist'){
+   ok=change.run(k,[idx,u])
+   notice=k==='fault'?c.front.state.note:c.bays[idx].short.report
+  }
   else if(k==='seal')ok=change.run(k,u)
   else if(k==='save'||k==='load')ok=change.archive(k==='load')
   else if(k==='prev'||k==='next')page+=k==='prev'?-1:1
@@ -267,7 +304,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
   }
   if(ok&&k==='ctl'&&u==='take')$('Data').scrollTop=0
-  if(!ok)notice=k==='job'&&s.link||u==='return'?s.note:u==='hard'?'仅限本人到主轴 X118 操作':'条件不满足 · 请核对链路、电热和门位'
+  if(!ok&&!notice)notice=k==='job'&&s.link||u==='return'?s.note:u==='hard'?'仅限本人到主轴 X118 操作':'条件不满足 · 请核对链路、电热和门位'
   paint();wake()
  }
  window.addEventListener('keydown',e=>{

@@ -1,3 +1,4 @@
+import {fore} from './foreStructure.js'
 import {cuts} from './zeusBays.js'
 import {hoists} from './hangars.js'
 import {activeSides} from './hangarCrew.js'
@@ -57,10 +58,11 @@ export function corridor(){
   m.rotation.y=angle;m.position.set(x,y,z);scene.add(m)
  }
  for(const s of [-1,1]){
+  const ports=[...cuts(s),fore[s<0?1:0].xr].sort((a,b)=>a-b)
   box(dark,312,1.84*s,0,432,.12,4.6)
   for(const [a,b] of s<0?[[96,159],[163,243.2],[246.8,264],[272,311.2],[314.8,316.1],[319.9,320.59],[322.31,360],[368,385.2],[388.8,528]]:[[96,98],[102,159],[163,199],[203,264],[272,307.7],[311.3,312],[320,360],[368,429],[433,520]]){
    let pieces=[[a,b]]
-   for(const x of cuts(s))pieces=pieces.flatMap(([lo,hi])=>lo<x&&x<hi?[[lo,x-1.1],[x+1.1,hi]]:[[lo,hi]])
+   for(const x of ports)pieces=pieces.flatMap(([lo,hi])=>lo<x&&x<hi?[[lo,x-1.1],[x+1.1,hi]]:[[lo,hi]])
    if(activeSides.includes(s))for(const x of hoists)pieces=pieces.flatMap(([lo,hi])=>lo<x&&x<hi?[[lo,x-1.17],[x+1.17,hi]]:[[lo,hi]])
    for(const [lo,hi] of pieces){
     box(dark,(lo+hi)/2,0,2.26*s,hi-lo,3.7,.12)
@@ -69,7 +71,7 @@ export function corridor(){
   }
   box(orange,312,-1.69,1.17*s,432,.012,.055)
   let last=s<0?96:102
-  for(const x of [...cuts(s),529.1]){
+  for(const x of [...ports,529.1]){
    box(edge,(last+x-1.1)/2,-1.68,1.54*s,x-1.1-last,.09,.5)
    last=x+1.1
   }
@@ -81,6 +83,12 @@ export function corridor(){
    if((activeSides.includes(s)&&hoists.some(u=>Math.abs(x-u)<3.5))||(s<0&&[242,246,310,314,318,386,390].includes(x))||(s===1&&Math.abs(x-316)<4||s===1&&[306,310].includes(x))||Math.abs(x-268)<4||Math.abs(x-364)<4||(s===1&&x>=520)){
     box(white,x,1.72,s*1.04,3.92,.15,.92)
     box(light,x,1.62,s*.66,3.31,.07,.18)
+    continue
+   }
+   if(Math.abs(x-fore[s<0?1:0].xr)<1){
+    const xr=fore[s<0?1:0].xr
+    for(const [a,b] of [[x-2,xr-1.1],[xr+1.1,x+2]])box(grey,(a+b)/2,0,1.92*s,b-a,3.55,.24)
+    box(light,x,1.62,.66*s,3.31,.06,.11)
     continue
    }
    if(cuts(s).includes(x)){
