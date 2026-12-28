@@ -70,7 +70,7 @@ body.zaOn #view{display:block!important;opacity:1!important;visibility:visible!i
  #zaKeys{max-width:60%}#zaInfo{font-size:11px}#zaTop{top:8px}
 }
 `
-const tabs={orders:'调度',safety:'直报',plants:'舱务',rescue:'救援',power:'保障',signals:'全舰',log:'记录'}
+const tabs={orders:'调度',safety:'直报',plants:'舱务',rescue:'救援',power:'保障',trim:'配平',signals:'全舰',log:'记录'}
 const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const btn=(op,t,cl='',disabled=false)=>`<button data-za="${op}" class="${cl}" ${disabled?'disabled':''}>${esc(t)}</button>`
 const row=(...v)=>`<div class="zaRow">${v.join('')}</div>`
@@ -102,7 +102,14 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   const r=$('View').getBoundingClientRect()
   const aspect=r.width/Math.max(1,r.height)
   cam.layers.set(idx===2?1:10+idx)
-  if(tab==='power'&&idx<2){
+  orbit.maxDistance=tab==='trim'?2300:115
+  cam.far=tab==='trim'?4100:220
+  if(tab==='trim'){
+   const scale=Math.max(1,1.96/aspect)
+   cam.layers.set(0);cam.fov=34
+   cam.position.set(zoom?1050:340+154*scale,zoom?0:269*scale,zoom?0:589*scale)
+   orbit.target.set(340,-5,0)
+  }else if(tab==='power'&&idx<2){
    const scale=Math.max(1,1.75/aspect)
    if(zoom){
     cam.layers.enable(10);cam.layers.enable(11)
@@ -194,6 +201,29 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
     row(btn('route:ax118','步行至 X118'),btn('ctl:hard','就地硬停','stop')))+
    (s.manual||s.check?handover():'')+section('COMMS   /   指挥链','故障复核',row(btn('ctl:lost',s.link?'模拟失联':'恢复联系'),btn('ctl:mute',s.mute?'恢复采样':'中断 Z 采样')))
  }
+ function trimView(){
+  const t=d.balance,s=t.state,r=t.read(),f=r.forces
+  const n=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:3})
+  const bt=(key,label)=>btn('trim:'+key,label)
+  return section('MASS   /   X340',s.active?'配载试算 · 未改现役':'全舰配平 · 随舰时取数',
+   kv('模型质量',n(r.total)+' t'),
+   kv('重心 X / Y / Z',r.cg.map(n).join(' / ')+' m'),
+   kv('横向质量矩',n(r.first[2])+' t·m'),
+   kv('新增预算 / 支座峰值',n(t.proof.added)+' t · '+n(t.proof.peak*100)+'%'),
+   para('实装坐标与 K1 目录、在位和库存联动。干船、燃料、子舰及人员质量含假设。坐标为仿真估值，不能作为实测放行。'),
+   row(bt('rise','弧底 '+r.rise+' m'),bt('mask','在位 '+[1,2,4].map((v,i)=>r.mask&v?'0'+(i+1):'—').join(' '))),
+   row(bt('bays','机库 '+(s.active?['空','左满','右满','双满'][r.bays]:'现役')),bt('omit',s.active&&s.omit?'K1 空置':'K1 当前'),bt('live','回到实况')))+
+   section('TRIM   /   三机分配','按推力线抵消偏矩',
+   ...f.shares.flatMap((q,i)=>[kv('推进器 0'+(i+1),n(q*100)+'%'),bar(q)]),
+   kv('等推力偏矩',n(f.rawMoment)+' kN·m'),kv('分配后残差',n(f.residual)+' kN·m'),
+   kv('总推力上限',n(f.headroom*100)+'%'),
+   para('三机按安装点分配，保持合力。试算不控制实体。联动只调整现役模拟喷流，超限或损管期间停用。'),
+   row(bt('mix',s.mix?'解除模拟联动':'模拟喷流联动'),bt('report','导出 192 工况')))+
+   section('INERTIA   /   t·m²','重心惯量张量',
+    ...r.tensor.map((v,i)=>kv(['Ixx','Iyy','Izz','Ixy','Ixz','Iyz'][i],n(v))),
+    kv('环系角动量估值',n(r.angularX)+' t·m²/s'),
+    para('保留母港 C 与 B1。新增包独立支撑，机位、备用包络和空槽不计重。'))
+ }
  function energyView(){
   const b=c.bays[idx],l=b.short,p=c.power,q=p.lines[idx],e=change.endurance(b)
   const button=(k,t,cls)=>btn('branch:'+k,t,cls)
@@ -262,11 +292,16 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   set('Code',idx===2?'OLYMPUS–01     /     BR':(idx?'ATHENA    /    A':'ZEUS    /    Z')+'     ·     V0.50.1')
   set('Title',idx===2?'舰桥  ·  指挥席':idx?'雅典娜  ·  独立监督':'宙斯  ·  核心调度')
   set('Sub',b?(b.d>0?'左舷':'右舷')+'  X'+b.x+'　/　'+b.mode+'　/　'+(b.drawer*1.1).toFixed(2)+' m':status())
+  if(tab==='trim'){
+   set('Code','OLYMPUS–01     /     TRIM')
+   set('Title','全舰配平  ·  推力与惯量')
+   set('Sub','X 向舰尾   /   Y 向舰背   /   Z 向左舷     ·     工程试算')
+  }
   set('Clock',shipTime(s.now)+'  舰时')
   set('Info',A.alarm||'Z  '+c.bays[0].mode+'　 /　 A  '+c.bays[1].mode+'　 /　 '+status()+'　 ·　 '+(s.active.length+' 单执行中'))
   set('Msg',notice||s.note||'舰长拥有最高指挥权 · 点选任务可查看回执')
   if(pressed)return
-  const html=tab==='orders'?actionsView():tab==='safety'?safety():tab==='plants'?plant():tab==='power'?energyView():tab==='rescue'?rescueView():tab==='log'?logs():
+  const html=tab==='orders'?actionsView():tab==='safety'?safety():tab==='plants'?plant():tab==='trim'?trimView():tab==='power'?energyView():tab==='rescue'?rescueView():tab==='log'?logs():
    section('TELEMETRY   /   '+source.length,'专业系统只读汇总',para((idx===1?'A 独立直读':'Z 现场采样')+' · 3 秒后失效。折叠面板不影响运行。'))+
     source.map(r=>section(r.id+'   /   '+(fresh(source,r.id,s.now)?shipTime(r.time):'过期或缺失'),r.value,para(r.owner+' · '+r.stop))).join('')
   if(html!==last){
@@ -277,7 +312,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  }
  function controls(){
   $('Tabs').innerHTML=Object.keys(tabs).map(k=>btn('tab:'+k,tabs[k],tab===k?'on':'')).join('')
-  $('Scene').innerHTML=row(...['宙斯','雅典娜','舰桥'].map((t,i)=>btn('scene:'+i,t,i===idx?'on':'')),idx===2?'':btn('zoom',tab==='power'?zoom?'近看':'看线束':tab==='rescue'?zoom?'近看':'看全轴':zoom?'全舱':'近看'),btn('route:'+(stations[idx]||'bridge'),'步行前往','do'))
+  $('Scene').innerHTML=row(...['宙斯','雅典娜','舰桥'].map((t,i)=>btn('scene:'+i,t,i===idx?'on':'')),idx===2?'':btn('zoom',tab==='trim'?zoom?'全舰':'尾视':tab==='power'?zoom?'近看':'看线束':tab==='rescue'?zoom?'近看':'看全轴':zoom?'全舱':'近看'),btn('route:'+(stations[idx]||'bridge'),'步行前往','do'))
  }
  function render(now){
   if(now-stamp>250||stamp<0){paint();stamp=now}
@@ -285,7 +320,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   if(v.width<1||v.height<1)return
   cam.aspect=v.width/v.height;cam.updateProjectionMatrix();orbit.update()
   const key=idx===2?Math.floor(now/1600):c.bays[idx].mode+' / '+c.bays[idx].drawer+' / '+c.bays[idx].locks.map(l=>l.inner+','+l.outer).join('|')
-  if(key===previous&&!redraw&&tab!=='rescue'&&tab!=='power')return
+  if(key===previous&&!redraw&&tab!=='trim'&&tab!=='rescue'&&tab!=='power')return
   previous=key;redraw=false
   const fog=scene.fog,background=scene.background
   renderer.setViewport(v.left,innerHeight-v.bottom,v.width,v.height)
@@ -319,6 +354,13 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   else if(k==='tab'){if(idx===2&&['rescue','power'].includes(u))return show(0,u);tab=u;zoom=0;reset();page=0;readA=idx===1;$('Data').scrollTop=0;controls()}
   else if(k==='job'){ok=z.issue(u);if(s.pending.length&&tab==='orders')$('Data').scrollTop=0}
   else if(k==='ctl')ok=change.run(u,arg==null?undefined:+arg)
+  else if(k==='trim'){
+   if(u==='report'){
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(d.balance.export(),null,1)],{type:'application/json'}))
+    a.download='Olympus-0502-balance.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+   }else d.balance.change(u)
+  }
   else if(k==='branch'){ok=change.run(k,[idx,u]);notice=ok?c.power.local.failure:'隔离未解除，先核对冷却、验封和闸口'}
   else if(k==='fault'||k==='assist'){
    ok=change.run(k,[idx,u])

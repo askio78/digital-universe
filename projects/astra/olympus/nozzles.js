@@ -100,14 +100,14 @@ export function exhaust(scene,jets,materials){
  g.addColorStop(0,'#efffff');g.addColorStop(.23,'#68deff9a');g.addColorStop(1,'#137bff00')
  ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
  const glow=new T.SpriteMaterial({map:new T.CanvasTexture(halo),blending:T.AdditiveBlending,transparent:true,depthWrite:false})
- for(const {y,z} of jets){
+ for(const [index,{y,z}] of jets.entries()){
   for(const r of [13,9,5]){
    const jet=new T.Mesh(new T.CylinderGeometry(1,r,1,48,1,true).rotateZ(-Math.PI/2).translate(.5,0,0),mat)
-   jet.position.set(665,y,z);jet.userData.factor=r===13?1:r===9?.84:.68;group.add(jet)
+   jet.position.set(665,y,z);jet.userData.drive=index;jet.userData.factor=r===13?1:r===9?.84:.68;group.add(jet)
   }
   const sprite=new T.Sprite(glow);sprite.position.set(679,y,z);sprite.scale.setScalar(50);group.add(sprite)
  }
- return (dt,s,visible)=>{
+ return (dt,s,visible,mix)=>{
   const p=s.output/100,h=s.heat
   const flash=s.phase==='点火'?Math.sin(Math.PI*s.time):0
   group.visible=visible&&h>0
@@ -115,6 +115,6 @@ export function exhaust(scene,jets,materials){
   materials.coil.emissiveIntensity=.25+h*1.2+p*3
   glow.opacity=h*.17+p*.83+flash*.32
   uniforms.time.value+=dt;uniforms.power.value=Math.sqrt(p)+flash*.18
-  for(const m of group.children)if(m.isMesh)m.scale.x=(42+111*p)*m.userData.factor
+  for(const m of group.children)if(m.isMesh)m.scale.x=(42+111*p*(mix?.[m.userData.drive]??1))*m.userData.factor
  }
 }

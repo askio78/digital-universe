@@ -1,3 +1,4 @@
+import {shipBalance} from './shipBalance.js'
 import {zeusDesk} from './zeusDesk.js'
 import {supervisor} from './athena.js'
 import {relief} from './zeusRelief.js'
@@ -331,6 +332,7 @@ async function exportAssembly(portOnly){
   if(!portOnly&&n===4){
    copy.add(emergencyRail.root.clone())
    coreRig.addTo(copy)
+   copy.userData.balance={simulation:true,units:'m,t,kN',...trimBook.read(false)}
    const x=copy.getObjectByName(hades.root.name)
    if(x)x.visible=true
    const remove=[]
@@ -1719,6 +1721,7 @@ const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:ant
 homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
 const devices={cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
  panel:()=>inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
+const trimBook=devices.balance=shipBalance(devices,systems,ports,library,jets)
 const watch=shipWatch(devices)
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
@@ -1891,7 +1894,7 @@ if(location.hash==='#processWing'||location.hash==='#intake'||location.hash==='#
 }
 if(/^#(zeus|athena)/.test(location.hash)){
  const [name,page]=location.hash.slice(1).split('/')
- zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants','rescue','power'].includes(page)?page:undefined)
+ zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants','rescue','power','trim'].includes(page)?page:undefined)
 }
 if(location.hash.startsWith('#medical'))asDesk.show(location.hash.slice(8).toLowerCase()||'intake',false)
 if(location.hash.startsWith('#gaia'))gaia.show(location.hash.slice(5).toLowerCase()||'crew')
@@ -1951,7 +1954,7 @@ function simulate(dt){
  rail.delivery.ore=lot.demo?null:lot
  pipe.syncRig(pipeRig)
  crewHall.syncRoof(skyLift)
- plumes(dt,engineState,inside||stage>=3)
+ plumes(dt,engineState,inside||stage>=3,trimBook.mix(engineState.output))
  enginePanel()
 }
 function animate(now){
