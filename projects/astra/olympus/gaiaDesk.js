@@ -4,6 +4,7 @@ import {make} from '../reviews/crew-048/scenes.js'
 import {roster,palette,shifts} from './gaiaSpec.js'
 import {batches,clothes,displayTime} from './gaiaCrew.js'
 import {tasks} from './gaiaAnts.js'
+import {shortLabels} from './gaiaHome.js'
 import {crewScenario,rescue} from './escape.js'
 import {pathsTo} from './pathfinder.js'
 const pages={
@@ -138,12 +139,16 @@ export function gaiaDesk({renderer,watch,home,crew,fleet,escape,guide,chooseRout
    '<p>包含护送员和来访者，合计最多六人。共用桥井失效时留守供氧等援。主轴喉口 1.36 m。</p>'+group([walk('dc1','撤至 DC-01'),walk('dc2','后集结站')])
   }else if(id==='home'){
    headline='A01　/　A02　·　16 床，余 '+(16-batches[state.batch])+' 床'
-   tip='七日推演使用当前生活库存副本。不会快进主舰，水氧粮废独立记账。'
+   tip='七日试住按当前供电和回收率推演。批准时重算下批九日库存，不含主燃料续航保证。'
    const n=batches[state.batch]
    html='<h3>生活保障　'+n+' / 13 人</h3><p>舰长和甲班 → 加入乙班前三人 → 埃莱娜及丙班。前两批只开有人监护的工作窗口。</p>'+
+    row('水务回收',st.air?'有电 · '+Math.round(state.rate*100)+'%':'已停供 · 暂缓入住')+
+    (home.check()?'<p>'+home.check()+'</p>':'')+
     group([btn('trial','运行七日试住','go'),...(n<13?[btn('admit',n===5?'接入第二批':'批准 A02 入住')]:[])])+
-    (trial?'<h4>'+(trial.pass?'✓ 七日通过':'暂缓扩编')+' · '+trial.n+' 人</h4><p>'+(trial.pass?'每人 56 小时睡眠，'+trial.relays+' 次协作。另核两日储备。':trial.fail.join(' · '))+'</p>'+trial.days.map((v,j)=>row('D0'+(j+1),v.map(x=>x.toFixed(1)).join(' / '))).join(''):'')+
+    (trial?'<h4>'+(trial.pass?'✓ 七日库存及轮值通过':'暂缓扩编')+' · '+trial.n+' 人</h4><p>'+(trial.pass?'每人 56 小时睡眠，'+trial.relays+' 次协作。另核两日储备。':trial.fail.join(' · '))+'</p>'+trial.days.map((v,j)=>row('D0'+(j+1),v.map(x=>x.toFixed(1)).join(' / '))).join(''):'')+
     '<h4>净水 / 氧 / 干粮 / 固废余容　kg</h4>'+row('当前',[st.water,st.oxygen,st.food,st.capacity].map(x=>x.toFixed(2)).join(' / '))+
+    (st.blocked?'<p>当前短缺　'+shortLabels(st)+' · 其余物资继续计量</p>':'')+
+    (Object.values(st.shortage).some(x=>x>0)?row('累计缺口 kg',[st.shortage.water,st.shortage.oxygen,st.shortage.food,st.shortage.capacity].map(x=>x.toFixed(3)).join(' / ')):'')+
     row('在途回水',st.delay.reduce((a,b)=>a+b,st.due).toFixed(2)+' kg · 24 h')+row('E02 种植批次','01 · 收成未签收')+
     group([btn('rate','回收率 '+Math.round(state.rate*100)+'%　切换'),btn('export','导出记录'),btn('save','保存交班'),btn('load','读取交班')])+
     '<h4>前环实体路线</h4>'+group([walk('room1','舰长室'),walk('room9','A02'),walk('mess','餐厅'),walk('wash','卫浴'),walk('bayB','侧退座')])
@@ -214,7 +219,7 @@ export function gaiaDesk({renderer,watch,home,crew,fleet,escape,guide,chooseRout
    close();chooseRoute(n);if(!guide.walking&&!guide.view()?.arrived&&!guide.view()?.block)guide.toggle()
    return
   }
-  if(key==='trial'){home.trial();info(state.reason||'七日模拟通过 · 主舰时钟和库存未快进')}
+  if(key==='trial'){home.trial();info(state.reason||'七日库存及轮值通过 · 扩编时重核九日余量')}
   if(key==='rate'){state.rate=state.rate===.8?.6:.8;state.trial=null}
   if(key==='admit')info(home.admit()?'已登记 · 新舰员从 P01 排队登舰':state.reason)
   if(key==='jam'||key==='break'||key==='normal'||key==='manual'){

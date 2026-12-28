@@ -153,22 +153,26 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  function handover(){
   const u=s.inventory
   return section('BR   /   交接','核对后才可交回',u?para(u.people)+kv('原批 / 在途',u.b1+' / '+u.inTransit+' kg')+kv('医疗 / 医材',u.medical+' / '+u.kits)+kv('设备与原单',u.status.join(' · ')+' / '+u.current.length+' 单')+para(u.plate+' · '+u.lot):para('核对人员位置、在途设备和资源。授权不转移，旧单不重发。'),
-   row(btn('ctl:inspect','核对实况'),btn('ctl:return','确认交回','do',!u)))
+   ...c.bays.map(b=>kv(b.id+' 舱 · 清点',b.persons+' 人 · '+(c.pending(b)?'撤离未完成':b.cleared?'已撤出 #'+b.cleared:'无受困记录'))),
+   para(change.blocker()||(u&&!change.mayReturn()?'条件变化 · 重新核对':'复通须双舱各保有 1,800 秒应急电热余量。')),
+   row(btn('ctl:inspect','核对实况'),btn('ctl:return','确认交回','do',!change.mayReturn())))
  }
  function plant(){
   const b=c.bays[idx===1?1:0],q=b.i
   return section('PM   /   '+b.id+' · '+b.mode,b.label+'独立设备',
    kv('支路实供',((d.grid.s.feeds[b.feed]?.actual||0)*1000).toFixed(1)+' kW'),kv('可用电量',b.cell.toFixed(3)+' / '+(b.battery*.8).toFixed(1)+' kWh'),
-   bar(b.cell/(b.battery*.8)),kv('蓄热',b.heat.toFixed(2)+' / '+b.buffer+' MJ'),bar(b.heat/b.buffer),
+   bar(b.cell/(b.battery*.8)),kv('失电失冷可保',change.endurance(b)+' 秒 · 静态估算'),kv('蓄热',b.heat.toFixed(2)+' / '+b.buffer+' MJ'),bar(b.heat/b.buffer),
    kv('冷源 / 储备泵',(b.cold?b.cool+' kW':'停冷')+' / '+Math.ceil(b.boost)+' s'),
    row(btn('ctl:cut:'+q,b.online?'停用'+b.label:'接通保安','stop'),btn('ctl:restart:'+q,'人工复位'),btn('ctl:feed:'+q,d.grid.s.isolated.has(b.feed)?'合闸':'断路')),
    row(btn('ctl:cold:'+q,b.cold?'隔离冷源':'恢复冷源'),btn('ctl:tray:'+q,b.open?'收回托盘':'抽盘 1.10 m')),
    para('失电后只保告警与保护。恢复电热，再人工复位、核账和交回。'))+
    section('DC   /   主轴双闸','人员与撤离',
-    kv('在舱 / 独立余氧',b.persons+' 人 · '+Math.floor(b.air)+' 秒'),
+    kv('在舱 / 独立余氧',b.persons+' 人 · '+c.seconds(b)+' 秒'),
+    kv('可用出口',c.exits(b)+' / 2 · '+(b.occupants.join('、')||'空舱')),
+    para(c.warning(b)||(b.cleared?'撤出清点 #'+b.cleared+' 已登记 · 独立氧未补充':'单口故障时原路改道，双口封闭时就地待援。')),
     ...b.locks.map(l=>kv(l.id+' · '+l.p.toFixed(1)+' kPa',l.failed?'关闭':l.outer?'外门动作':l.inner?'内门动作':'双门闭锁')),
     row(...b.locks.map(l=>btn('seal:'+l.id,l.id+(l.failed?' 复通':' 停用'))),btn('seal:axis',c.s.sealed?'主轴复通':'主轴封闭','stop')),
-    para('单口停用走另一口。两口封闭时就地待援，禁止以传送代替撤离。'),
+    para('复通后经可用前室步行返回主轴。人员撤出后重新核对，传送不能代替撤离。'),
     row(btn('route:ax118','步行至 X118'),btn('ctl:hard','就地硬停','stop')))+
    (s.manual||s.check?handover():'')+section('COMMS   /   指挥链','故障复核',row(btn('ctl:lost',s.link?'模拟失联':'恢复联系'),btn('ctl:mute',s.mute?'恢复采样':'中断 Z 采样')))
  }

@@ -54,6 +54,7 @@ export function supervisor(d){
    a.mode==='保安'?'仅保安直报 · 暂停高级复核':'',
    !grid.main()?'主电中断 · 现场保供':'',
    pressure.s.id?pressure.s.id+' 隔离 · 按损管台撤离':'',
+   d.gaia.s.stores.blocked?'生活保障短缺 · 核对分项缺口':'',
    cores.alarm()||(cores.s.sealed?'主轴封闭 · 核人数、余氧，就地待援':''),
    m.s.waiting||m.s.alarm||m.run?.s.stopped?'医疗等待 · 禁止占用救援通道':'',
    q.balance!==0||b.free<0?'原批不平 · 停止流转':'',
