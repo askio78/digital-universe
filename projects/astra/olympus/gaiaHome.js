@@ -59,7 +59,7 @@ export function reserve(q,n,days=2,rate=.8){
 // Continuous simulated residency. Discrete transport queues use the same
 // routes, assignments and interlocks. The engineering run cannot advance
 // the captain's watch, credit a harvest or generate external cargo.
-export function endurance(map,n,rate=.8,initial=stocks()){
+export function endurance(map,n,rate=.8,initial=stocks(),powered=true){
  const dc=pressure(map.fit,true),crew=crewWatch(()=>map,dc)
  const stores=structuredClone(initial),days=[],fail=new Set(),sleep=Array(n-1).fill(0)
  const team=ants(crew)
@@ -82,7 +82,7 @@ export function endurance(map,n,rate=.8,initial=stocks()){
    if(u>=23.75&&u<23.7528&&!crew.onPost(a.i))fail.add(a.r.name+' 延迟交接')
   }
   if(t%3600===0){
-   if(!consume(stores,n,3600,rate)){fail.add('保障不足');break}
+   if(!consume(stores,n,3600,rate,powered)){fail.add('保障不足');break}
    const op=windows[Math.floor(h)]
    if(op){
     // Real qualified windows only, no simulated stand-ins on the first two manifests.
@@ -103,36 +103,48 @@ export function endurance(map,n,rate=.8,initial=stocks()){
 }
 export function gaiaHome({crew,ants,grid,dc,chart,escape}){
  const s={batch:0,stores:stocks(),rate:.8,trial:null,reason:'',seconds:0}
+ const reclaiming=()=>grid.powered('life')&&grid.powered('water')
+ const basis=()=>[s.batch,s.rate,grid.s?.trips,grid.s?.supplyRevision,dc.s?.revision].join('/')
  function check(){
   if(dc.busy()||escape.state.jam||!escape.state.span)return '先复通退路'
   if(!grid.main()||!grid.powered('life')||!grid.powered('shop')||ants.s.shutdown)return '检查生命保障和消防状态'
+  if(!reclaiming())return '水务停供 · 恢复回水后重新试住'
+  if(dc.cores?.unsafe())return '计算舱人员待援'
   if(ants.s.job&&!ants.s.job.done)return '等待机器人回座'
-  if(s.stores.blocked)return '需外部补给'
+  if(s.stores.blocked)return shortLabels(s.stores)+'不足 · 先补给'
   return ''
  }
  function trial(){
-  s.reason=check()
+  s.trial=null;s.reason=check()
   if(s.reason)return false
-  s.trial=endurance(chart(),batches[s.batch],s.rate,s.stores)
+  s.trial=endurance(chart(),batches[s.batch],s.rate,s.stores,reclaiming())
+  s.trial.basis=basis()
   if(!s.trial.pass)s.reason=s.trial.fail.join(' · ')
   return s.trial.pass
  }
  function admit(){
   if(s.batch>=2)return false
   s.reason=check()
-  if(s.reason)return false
+  if(s.reason){s.trial=null;return false}
+  if(s.trial&&s.trial.basis!==basis())s.trial=null
   if(!s.trial?.pass||s.trial.n!==batches[s.batch]||s.trial.rate!==s.rate){s.reason='先通过本批七日试住';return false}
   const next=batches[s.batch+1],future=structuredClone(s.stores)
-  if(!consume(future,next,9*day,s.rate)){s.reason='下批九日保障不足';return false}
+  // Recompute from the current ledger including all pending returns.
+  if(!consume(future,next,9*day,s.rate,reclaiming())){
+   s.trial=null;s.reason='下批九日保障不足 · 请补给后重试';return false
+  }
   if(!ants.expand(s.batch+1))return false
   s.batch++;crew.add(next);s.trial=null
   return true
  }
  function advance(dt){
-  if(!(dt>0))return
+  if(!(dt>0&&Number.isFinite(dt)))return
   s.seconds+=dt
   const power=grid.powered('life'),before=s.stores.shortage.oxygen
-  consume(s.stores,batches[s.batch],dt,s.rate,power&&grid.powered('water'))
+  consume(s.stores,batches[s.batch],dt,s.rate,reclaiming())
+  if(s.trial&&(s.trial.basis!==basis()||!grid.main()||!reclaiming()||!grid.powered('shop')||s.stores.blocked||dc.cores?.unsafe())){
+   s.trial=null;s.reason=check()||'保障条件变化 · 请重新试住'
+  }
   const shortSeconds=(s.stores.shortage.oxygen-before)*day/(.84*batches[s.batch])
   for(const a of crew.list){
    const sleep=a.job==='睡眠'&&!a.leg

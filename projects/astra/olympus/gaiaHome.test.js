@@ -98,3 +98,33 @@ oldRecord.stores.shortage={water:-100,oxygen:0,food:0,capacity:0}
 oldRecord.stores.missing=[];raw=JSON.stringify(oldRecord)
 assert.match(fresh().home.handover(true,storage),/校验失败/)
 console.log('PASS independent deficits, no back-billing, 175 h time, capped returns, older V1 and corrupt records')
+
+import {prometheus} from './prometheus.js'
+{
+ const grid=prometheus(),dc=pressure(m.fit,true),crew=crewWatch(()=>m,dc)
+ crew.add(5,true);grid.advance(.1)
+ const fleet=ants(crew)
+ const h=gaiaHome({chart:()=>m,crew,dc,ants:fleet,grid,escape:{state:{span:true}}})
+ assert.ok(h.trial())
+ grid.isolate('water')
+ assert.ok(!h.admit()&&!h.trial());assert.match(h.s.reason,/水务/)
+ assert.equal(h.s.trial,null);assert.equal(crew.list.length,4)
+ grid.isolate('water');grid.advance(.1);assert.ok(!h.admit())
+ assert.ok(h.trial())
+ grid.isolate('water');grid.isolate('water')
+ assert.ok(!h.admit(),'power cycle between clicks invalidates old permit')
+ assert.ok(h.trial());h.advance(.1);assert.ok(h.admit())
+ assert.equal(crew.list.length,7);assert.equal(fleet.s.batch,1)
+ assert.ok(h.trial());grid.isolate('water');h.advance(2)
+ assert.equal(h.s.trial,null);assert.ok(!h.admit())
+ grid.isolate('water');grid.advance(.2);h.advance(.2)
+ h.s.rate=.6;h.trial();assert.ok(!h.admit())
+ h.s.rate=.8;assert.ok(h.trial())
+ const water=h.s.stores.water
+ h.s.stores.water=1
+ assert.ok(!h.admit());assert.equal(crew.list.length,7)
+ h.s.stores.water=water;assert.ok(!h.admit())
+ assert.ok(h.trial()&&h.admit());assert.equal(crew.list.length,12)
+ assert.equal(fleet.s.batch,2);assert.ok(!h.admit())
+ console.log('PASS failed water at both gates, old approvals, 60%, live shortage, 5 → 8 → 13')
+}

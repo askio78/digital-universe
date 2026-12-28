@@ -9,7 +9,7 @@ const initial=()=>({
  time:0,online:[true,true],coolers:[true,true],lead:0,assist:false,temperature:R.inletK,
  fuel:R.fuelMJ,auxFuel:R.auxFuelMJ,battery:R.batteryMJ,ups:R.upsMJ,exhaust:0,
  start:0,starting:false,staging:0,level:3,auxTime:0,external:false,
- trips:0,starts:0,protect:false,low:false,bench:false,spare:false,isolated:new Set(),events:[],
+ supplyRevision:0,trips:0,starts:0,protect:false,low:false,bench:false,spare:false,isolated:new Set(),events:[],
  history:[],draw:0,demand:0,generated:0,aux:0,shore:0,charge:0,buffer:0,
  rejected:0,heat:0,banks:[0,0,0],feeds:{},delivered:0,effort:0,
  fuelUsed:0,auxUsed:0,provided:0,vented:0,overload:0,peak:0,lastTrip:''
@@ -80,6 +80,7 @@ export function prometheus(){
   if(!b||!b.stage||['bench','spare'].includes(id))return false
   if(s.isolated.has(id))s.isolated.delete(id)
   else s.isolated.add(id)
+  if(id==='water'||id==='shop')s.supplyRevision++
   note(b.title+(s.isolated.has(id)?' · 人工断开':' · 合闸'))
   return true
  }
@@ -136,6 +137,7 @@ export function prometheus(){
    const old=s.feeds[id]
    if(old&&!old.block&&block&&request>0&&block==='容量不足')note(b.title+' · 卸载')
    if(block&&(id==='bench'||id==='spare'))s[id]=false
+   if(old&&!old.block&&block&&['water','life','shop'].includes(id))s.supplyRevision++
    s.feeds[id]={request,actual,block}
    used+=actual
    if(id==='drive')lag+=actual*heat
