@@ -1,5 +1,11 @@
 # 数字宇宙 · 世界观与工程档案
 
+**档案 2.05 · 阿波罗第二轮比选**　建议舰尾上层内置双舱，舰背展开分瓣式光电帆。外形与能力均待评审。保留 2.04 外挂稿，现役 V0.50.2 未施工改装。
+
+[新版三维](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/review.pdf) · [工作表 54–56](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/Olympus-Review-2.05.xlsx) · [空间、热控与风险](apollo-205/README.md)
+
+### 第一轮方案 · 保留原稿
+
 **档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。
 
 [三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx) · [职责与待审范围](apollo-204/README.md)

@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.04**
+**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.05**
 
-**档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。 [三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx) · [边界](docs/olympus/apollo-204/README.md)。先评四处穿壳、承力、热控与共同失压。2.03 试住及水务仍待确认。
+**阿波罗 2.05 · 第二轮比选，待确认，未施工。** 内部自产与外部获取职责已定，普罗米修斯管受电、储能、配电、热控和保安。拟由[外挂原稿](docs/olympus/apollo-204/README.md)改为原壳内置双舱与分瓣光电帆。[新版三维](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/review.pdf) · [工作表 54–56](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/Olympus-Review-2.05.xlsx) · [限制](docs/olympus/apollo-205/README.md)。2.03 试住及水务待确认。
 
 [Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
 
