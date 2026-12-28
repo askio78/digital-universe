@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-28　档案 1.98　｜　现役 [V0.50.0](https://github.com/askio78/digital-universe/tree/v0.50.0) · 施工末段 [7cdb4fc](https://github.com/askio78/digital-universe/commit/7cdb4fc9cf3207a7a218717e45f798970bf98296)**　回退 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)，施工前 [1.97](https://github.com/askio78/digital-universe/commit/66b566dc312c4097dbb59c024eaa366cdeddc1fd)。
+**2026-12-28　档案 1.99　｜　现役 [V0.50.0](https://github.com/askio78/digital-universe/tree/v0.50.0) · 施工末段 [7cdb4fc](https://github.com/askio78/digital-universe/commit/7cdb4fc9cf3207a7a218717e45f798970bf98296)**　回退 [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0)，施工前 [1.97](https://github.com/askio78/digital-universe/commit/66b566dc312c4097dbb59c024eaa366cdeddc1fd)。
 
-正式发布 [8fce506](https://github.com/askio78/digital-universe/commit/8fce506df1999efcf5341179007f98cc15c6ac9d) · [完整验收快照](docs/olympus/acceptance/history/v0.50.0.json) · [历史](docs/olympus/acceptance/history.md)。第二轮第 1 版，母舰收尾待启动。
+正式发布 [8fce506](https://github.com/askio78/digital-universe/commit/8fce506df1999efcf5341179007f98cc15c6ac9d) · [完整验收快照](docs/olympus/acceptance/history/v0.50.0.json) · [历史](docs/olympus/acceptance/history.md)。第二轮第 1 版。母舰十组排查已出报告，修复待确认，未签收。
 
 ## 已交付
 
@@ -16,4 +16,6 @@
 
 ## 下一步
 
-**先做[母舰全舰排查与收尾](docs/olympus/mother-audit.md)。** 用第 26 页签按十组核对原始设定与实装，列出已运行、局部试验、静态、预留、缺失和故障。先查安全、实体通行与离岗，修复后复验并提交舰长。不得用本版软件全检代替收尾签收。暂停 V0.51 机务及地表、V0.52–54 三艘子舰和远航。
+**等待舰长审阅[排查报告](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)。** [十组清单](docs/olympus/mother-audit.md) · [11 页 PDF](docs/olympus/audit-199/Olympus-Audit-1.99.pdf) · [37 页签工作表](docs/olympus/audit-199/Olympus-Audit-1.99.xlsx) · [复现](docs/olympus/audit-199/)。档案 1.99 未改运行版。常态关传送路线可复用，故障时仍有受困与保障缺口。
+
+20 项中四项为已复现故障，建议先修 #01–04。逐门停用后受困未计时，余氧耗尽仍可交回调度，水务断开可扩至 13 人，缺水后其他生活消耗停账。另有十项安全与能力问题、六项完善与复验。主轴救援、线束与电热独立性、全舰配平先评审。等舰长批准再施工，公共安全联锁改动须全检。签收前继续暂停 V0.51 机务及地表、V0.52–54 三艘子舰全面接通和远航。

@@ -1,0 +1,4231 @@
+{
+  "release": "8fce506df1999efcf5341179007f98cc15c6ac9d",
+  "inputs": 357,
+  "artifacts": 12,
+  "structure": {
+    "pads": [
+      {
+        "x": 118,
+        "z": 8,
+        "t": 4.8,
+        "force": 22.0725,
+        "capacity": 28
+      },
+      {
+        "x": 146,
+        "z": -8,
+        "t": 4.8,
+        "force": 22.0725,
+        "capacity": 28
+      }
+    ],
+    "mass": 9.6,
+    "moment": 0,
+    "about340": -1996.7999999999997,
+    "inertiaX": 653.568,
+    "proof": 140.59199999999998,
+    "corner": 160
+  },
+  "stops": [
+    {
+      "id": "ax100",
+      "name": "主轴 · L01",
+      "plane": "axis",
+      "x": 100,
+      "z": 0,
+      "group": 0,
+      "option": false,
+      "go": 0,
+      "back": 0,
+      "returnFromZone": [],
+      "pad": "ax100",
+      "via": []
+    },
+    {
+      "id": "ax118",
+      "name": "指挥 · 就地接管",
+      "plane": "axis",
+      "x": 118,
+      "z": 0,
+      "group": 0,
+      "option": false,
+      "go": 2,
+      "back": 2,
+      "returnFromZone": [],
+      "pad": "ax118",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "zeusCore",
+      "name": "Z · 宙斯核心计算舱",
+      "plane": "axis",
+      "x": 118,
+      "z": 6.5,
+      "group": 0,
+      "option": false,
+      "go": 3,
+      "back": 3,
+      "returnFromZone": [],
+      "pad": null,
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "athenaCore",
+      "name": "A · 雅典娜独立复核舱",
+      "plane": "axis",
+      "x": 146,
+      "z": -6.5,
+      "group": 0,
+      "option": false,
+      "go": 6,
+      "back": 6,
+      "returnFromZone": [],
+      "pad": null,
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "ax316",
+      "name": "中段 · 316 m",
+      "plane": "axis",
+      "x": 316,
+      "z": 0,
+      "group": 0,
+      "option": false,
+      "go": 13,
+      "back": 13,
+      "returnFromZone": [],
+      "pad": "ax316",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "ax350",
+      "name": "AX · 中段隔离区",
+      "plane": "axis",
+      "x": 350,
+      "z": 0,
+      "group": 0,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "AX"
+      ],
+      "pad": "ax350",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "dc1",
+      "name": "DC-01 · 前集结站",
+      "plane": "axis",
+      "x": 334,
+      "z": 0.53,
+      "group": 0,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [],
+      "pad": "dc1",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "dc2",
+      "name": "DC-02 · 后集结站",
+      "plane": "axis",
+      "x": 372,
+      "z": -0.53,
+      "group": 0,
+      "option": false,
+      "go": 23,
+      "back": 23,
+      "returnFromZone": [],
+      "pad": "dc2",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "rescueLift",
+      "name": "L01-B · 舰桥应急梯",
+      "plane": "axis",
+      "x": 100,
+      "z": -4.55,
+      "group": 0,
+      "option": false,
+      "go": 1,
+      "back": 1,
+      "returnFromZone": [],
+      "pad": "rescueLift",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "舰桥 · 舰长席",
+      "plane": "bridge",
+      "x": 92.8,
+      "z": 0,
+      "group": 0,
+      "option": false,
+      "go": 4,
+      "back": 4,
+      "returnFromZone": [
+        "BR"
+      ],
+      "pad": "bridge",
+      "via": [
+        "walk",
+        "lift"
+      ]
+    },
+    {
+      "id": "emergency",
+      "name": "PM-E · 舰桥应急席",
+      "plane": "bridge",
+      "x": 87,
+      "z": 2.65,
+      "group": 0,
+      "option": false,
+      "go": 6,
+      "back": 6,
+      "returnFromZone": [
+        "BR"
+      ],
+      "pad": "emergency",
+      "via": [
+        "walk",
+        "lift"
+      ]
+    },
+    {
+      "id": "bow",
+      "name": "舰首观察窗",
+      "plane": "bridge",
+      "x": 81,
+      "z": 2.65,
+      "group": 0,
+      "option": false,
+      "go": 7,
+      "back": 7,
+      "returnFromZone": [
+        "BR"
+      ],
+      "pad": "bow",
+      "via": [
+        "walk",
+        "lift"
+      ]
+    },
+    {
+      "id": "P01",
+      "name": "P01 · 左舷气闸",
+      "plane": "axis",
+      "x": 161,
+      "z": 24.4,
+      "group": 1,
+      "option": false,
+      "go": 7,
+      "back": 7,
+      "returnFromZone": [
+        "P01"
+      ],
+      "pad": "P01",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "P01-out",
+      "name": "左舷出舰",
+      "plane": "axis",
+      "x": 161,
+      "z": 36.08,
+      "group": 1,
+      "option": false,
+      "go": 9,
+      "back": 9,
+      "returnFromZone": [
+        "P01"
+      ],
+      "pad": null,
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "S01",
+      "name": "S01 · 右舷气闸",
+      "plane": "axis",
+      "x": 161,
+      "z": -24.4,
+      "group": 1,
+      "option": false,
+      "go": 7,
+      "back": 7,
+      "returnFromZone": [
+        "S01"
+      ],
+      "pad": "S01",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "S01-out",
+      "name": "右舷出舰",
+      "plane": "axis",
+      "x": 161,
+      "z": -36.08,
+      "group": 1,
+      "option": false,
+      "go": 9,
+      "back": 9,
+      "returnFromZone": [
+        "S01"
+      ],
+      "pad": null,
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "R01",
+      "name": "R01 · 居住大厅",
+      "plane": "R01",
+      "x": 201,
+      "z": 100,
+      "group": 2,
+      "option": false,
+      "go": 10,
+      "back": 10,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "R01",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room9",
+      "name": "A02 · 01 号住舱",
+      "plane": "R01",
+      "x": 214.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 12,
+      "back": 12,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room9",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room10",
+      "name": "A02 · 02 号住舱",
+      "plane": "R01",
+      "x": 217.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 13,
+      "back": 13,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room10",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room11",
+      "name": "A02 · 03 号住舱",
+      "plane": "R01",
+      "x": 220.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room11",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room12",
+      "name": "A02 · 04 号住舱",
+      "plane": "R01",
+      "x": 223.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room12",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room13",
+      "name": "A02 · 05 号住舱",
+      "plane": "R01",
+      "x": 214.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 12,
+      "back": 12,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room13",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room14",
+      "name": "A02 · 06 号住舱 · 预留",
+      "plane": "R01",
+      "x": 217.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 13,
+      "back": 13,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room14",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room15",
+      "name": "A02 · 07 号住舱 · 预留",
+      "plane": "R01",
+      "x": 220.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room15",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room16",
+      "name": "A02 · 08 号住舱 · 预留",
+      "plane": "R01",
+      "x": 223.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room16",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "mess",
+      "name": "R01 · 八席餐厅",
+      "plane": "R01",
+      "x": 232.5,
+      "z": 96.53,
+      "group": 2,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "mess",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "bayB",
+      "name": "R01 · 退避座前",
+      "plane": "R01",
+      "x": 232.5,
+      "z": 101.13,
+      "group": 2,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "bayB",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "R01-arc",
+      "name": "R01 · 环廊",
+      "plane": "R01",
+      "x": 233,
+      "z": 100,
+      "group": 2,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "R01-arc",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "asRx",
+      "name": "AS-R · 医疗接收",
+      "plane": "R01",
+      "x": 155.4,
+      "z": 96.35,
+      "group": 2,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "asRx",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "asBed",
+      "name": "AS-I · 隔离监护",
+      "plane": "R01",
+      "x": 144.6,
+      "z": 96.35,
+      "group": 2,
+      "option": false,
+      "go": 21,
+      "back": 21,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": null,
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "asSupply",
+      "name": "AS-S · 清洁补给",
+      "plane": "R01",
+      "x": 158.4,
+      "z": 103.65,
+      "group": 2,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "asSupply",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "asSafe",
+      "name": "AS-E · 保护等待",
+      "plane": "R01",
+      "x": 142.5,
+      "z": 100,
+      "group": 2,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "asSafe",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "wash",
+      "name": "R01 · 卫浴与洗衣",
+      "plane": "R01",
+      "x": 169.5,
+      "z": 96.53,
+      "group": 2,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "wash",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room1",
+      "name": "A01 · 01 号住舱",
+      "plane": "R01",
+      "x": 187.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 12,
+      "back": 12,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room1",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room2",
+      "name": "A01 · 02 号住舱",
+      "plane": "R01",
+      "x": 184.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 13,
+      "back": 13,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room2",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room3",
+      "name": "A01 · 03 号住舱",
+      "plane": "R01",
+      "x": 181.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room3",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room4",
+      "name": "A01 · 04 号住舱",
+      "plane": "R01",
+      "x": 178.5,
+      "z": 96.9,
+      "group": 2,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room4",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room5",
+      "name": "A01 · 05 号住舱",
+      "plane": "R01",
+      "x": 187.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 12,
+      "back": 12,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room5",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room6",
+      "name": "A01 · 06 号住舱",
+      "plane": "R01",
+      "x": 184.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 13,
+      "back": 13,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room6",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room7",
+      "name": "A01 · 07 号住舱",
+      "plane": "R01",
+      "x": 181.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room7",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "room8",
+      "name": "A01 · 08 号住舱",
+      "plane": "R01",
+      "x": 178.5,
+      "z": 103.1,
+      "group": 2,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [
+        "R01"
+      ],
+      "pad": "room8",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "R02 · 生态大厅",
+      "plane": "R02",
+      "x": 431,
+      "z": 100,
+      "group": 3,
+      "option": false,
+      "go": 27,
+      "back": 27,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "R02",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "R02-arc",
+      "name": "R02 · 环廊",
+      "plane": "R02",
+      "x": 463,
+      "z": 100,
+      "group": 3,
+      "option": false,
+      "go": 29,
+      "back": 29,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "R02-arc",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "E02",
+      "name": "E02 · 育苗水站",
+      "plane": "R02",
+      "x": 435,
+      "z": 100,
+      "group": 3,
+      "option": false,
+      "go": 28,
+      "back": 28,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "E02",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "depot",
+      "name": "R02 · 总仓入口",
+      "plane": "R02",
+      "x": 431,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 28,
+      "back": 28,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "depot",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack1",
+      "name": "总仓 · S01 货区",
+      "plane": "R02",
+      "x": 444.125,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 32,
+      "back": 32,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack1",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack2",
+      "name": "总仓 · S02 货区",
+      "plane": "R02",
+      "x": 440.375,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 31,
+      "back": 31,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack2",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack3",
+      "name": "总仓 · S03 货区",
+      "plane": "R02",
+      "x": 436.625,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 30,
+      "back": 30,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack3",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack4",
+      "name": "总仓 · S04 货区",
+      "plane": "R02",
+      "x": 432.875,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 29,
+      "back": 29,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack4",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack5",
+      "name": "总仓 · S05 货区",
+      "plane": "R02",
+      "x": 429.125,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 29,
+      "back": 29,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack5",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack6",
+      "name": "总仓 · S06 货区",
+      "plane": "R02",
+      "x": 425.375,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 30,
+      "back": 30,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack6",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack7",
+      "name": "总仓 · S07 货区",
+      "plane": "R02",
+      "x": 421.625,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 31,
+      "back": 31,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack7",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "rack8",
+      "name": "总仓 · S08 货区",
+      "plane": "R02",
+      "x": 417.875,
+      "z": 106,
+      "group": 3,
+      "option": false,
+      "go": 32,
+      "back": 32,
+      "returnFromZone": [
+        "R02"
+      ],
+      "pad": "rack8",
+      "via": [
+        "walk",
+        "ring"
+      ]
+    },
+    {
+      "id": "HX-A",
+      "name": "HX-A · 主井入口",
+      "plane": "axis",
+      "x": 304.5,
+      "z": -18.5,
+      "group": 10,
+      "option": false,
+      "go": 11,
+      "back": 11,
+      "returnFromZone": [
+        "G01"
+      ],
+      "pad": "HX-A",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "HX-B",
+      "name": "HX-B · 备用井入口",
+      "plane": "axis",
+      "x": 317.12,
+      "z": -18.5,
+      "group": 10,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "G01"
+      ],
+      "pad": "HX-B",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "had1",
+      "name": "HAD-01 · 接收查箱岗",
+      "plane": "hades",
+      "x": 304.5,
+      "z": -50.93,
+      "group": 10,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [
+        "HAD"
+      ],
+      "pad": "had1",
+      "via": [
+        "walk",
+        "hades"
+      ]
+    },
+    {
+      "id": "had2",
+      "name": "HAD-01 · 分流复核岗",
+      "plane": "hades",
+      "x": 317.12,
+      "z": -50.93,
+      "group": 10,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [
+        "HAD"
+      ],
+      "pad": "had2",
+      "via": [
+        "walk",
+        "hades"
+      ]
+    },
+    {
+      "id": "hadService",
+      "name": "X02 · 侧轨检修位",
+      "plane": "hades",
+      "x": 311.56,
+      "z": -47.48,
+      "group": 10,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "HAD"
+      ],
+      "pad": "hadService",
+      "via": [
+        "walk",
+        "hades"
+      ]
+    },
+    {
+      "id": "hadShift",
+      "name": "X02 · 交班区",
+      "plane": "hades",
+      "x": 325.5,
+      "z": -47.72,
+      "group": 10,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "HAD"
+      ],
+      "pad": "hadShift",
+      "via": [
+        "walk",
+        "hades"
+      ]
+    },
+    {
+      "id": "hadGear",
+      "name": "X02 · 工具与换装",
+      "plane": "hades",
+      "x": 331.88,
+      "z": -51.29,
+      "group": 10,
+      "option": false,
+      "go": 20,
+      "back": 20,
+      "returnFromZone": [
+        "HAD"
+      ],
+      "pad": "hadGear",
+      "via": [
+        "walk",
+        "hades"
+      ]
+    },
+    {
+      "id": "shelter",
+      "name": "X02 · 四人避难位",
+      "plane": "hades",
+      "x": 329.85,
+      "z": -45.76,
+      "group": 10,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "HAD"
+      ],
+      "pad": "shelter",
+      "via": [
+        "walk",
+        "hades"
+      ]
+    },
+    {
+      "id": "g245",
+      "name": "G01 · 前段 245 m",
+      "plane": "axis",
+      "x": 245,
+      "z": -18.5,
+      "group": 4,
+      "option": false,
+      "go": 9,
+      "back": 9,
+      "returnFromZone": [
+        "G01"
+      ],
+      "pad": "g245",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "g313",
+      "name": "G01 · 中段 313 m",
+      "plane": "axis",
+      "x": 313,
+      "z": -18.5,
+      "group": 4,
+      "option": false,
+      "go": 13,
+      "back": 13,
+      "returnFromZone": [
+        "G01"
+      ],
+      "pad": "g313",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "g387",
+      "name": "G01 · 后段 387 m",
+      "plane": "axis",
+      "x": 387,
+      "z": -18.5,
+      "group": 4,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "G01"
+      ],
+      "pad": "g387",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "M01",
+      "name": "M01 · 样本分析",
+      "plane": "axis",
+      "x": 285,
+      "z": -24.12,
+      "group": 4,
+      "option": false,
+      "go": 11,
+      "back": 11,
+      "returnFromZone": [
+        "M01",
+        "G01"
+      ],
+      "pad": "M01",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "labWater",
+      "name": "M01 · 清洗水站",
+      "plane": "axis",
+      "x": 288.66,
+      "z": -24.12,
+      "group": 4,
+      "option": false,
+      "go": 12,
+      "back": 12,
+      "returnFromZone": [
+        "M01",
+        "G01"
+      ],
+      "pad": "labWater",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "forgeDuty",
+      "name": "雅典娜 · 交班台",
+      "plane": "axis",
+      "x": 349.9,
+      "z": -22.86,
+      "group": 4,
+      "option": false,
+      "go": 20,
+      "back": 20,
+      "returnFromZone": [
+        "M02",
+        "G01"
+      ],
+      "pad": "forgeDuty",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "forgeMill",
+      "name": "赫菲斯托斯 · 制件台",
+      "plane": "axis",
+      "x": 354.98,
+      "z": -25.28,
+      "group": 4,
+      "option": false,
+      "go": 21,
+      "back": 21,
+      "returnFromZone": [
+        "M02",
+        "G01"
+      ],
+      "pad": "forgeMill",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "forgeWatch",
+      "name": "O2 · 02 换件监护",
+      "plane": "axis",
+      "x": 345,
+      "z": -31,
+      "group": 4,
+      "option": false,
+      "go": 20,
+      "back": 20,
+      "returnFromZone": [
+        "M02",
+        "G01"
+      ],
+      "pad": "forgeWatch",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "M02",
+      "name": "M02 · 工程维修",
+      "plane": "axis",
+      "x": 339.5,
+      "z": -23.95,
+      "group": 4,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "M02",
+        "G01"
+      ],
+      "pad": "M02",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "shopWater",
+      "name": "M02 · 工具水站",
+      "plane": "axis",
+      "x": 344.18,
+      "z": -23.95,
+      "group": 4,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [
+        "M02",
+        "G01"
+      ],
+      "pad": "shopWater",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "O2",
+      "name": "O2 · 外甲板观察",
+      "plane": "axis",
+      "x": 347,
+      "z": -31,
+      "group": 4,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "M02",
+        "G01"
+      ],
+      "pad": "O2",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "O1",
+      "name": "O1 · 坞顶观察",
+      "plane": "roof",
+      "x": 309.5,
+      "z": 55.4,
+      "group": 4,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "O1"
+      ],
+      "pad": "O1",
+      "via": [
+        "walk",
+        "roof"
+      ]
+    },
+    {
+      "id": "LC-01",
+      "name": "LC-01 · 调度厅",
+      "plane": "axis",
+      "x": 316,
+      "z": 18,
+      "group": 5,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "LC-01",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "window",
+      "name": "LC-01 · 转接井观察",
+      "plane": "axis",
+      "x": 324.65,
+      "z": 39,
+      "group": 5,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "window",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "Q01",
+      "name": "Q01 · 检疫加工窗",
+      "plane": "process",
+      "x": 307.6,
+      "z": 21,
+      "group": 5,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "Q01",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "C01",
+      "name": "C01 · 来料交接窗",
+      "plane": "process",
+      "x": 307.6,
+      "z": 10.3,
+      "group": 5,
+      "option": false,
+      "go": 20,
+      "back": 20,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "C01",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "B1",
+      "name": "B1 · 密封接收窗",
+      "plane": "process",
+      "x": 304.5,
+      "z": 9.42,
+      "group": 5,
+      "option": false,
+      "go": 21,
+      "back": 21,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "B1",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "cargoRail",
+      "name": "独立货运轨道",
+      "plane": "freight",
+      "x": 321.25,
+      "z": 32.5,
+      "group": 5,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "cargoRail",
+      "via": [
+        "walk",
+        "car"
+      ]
+    },
+    {
+      "id": "freight",
+      "name": "LC-01 · 货运层",
+      "plane": "freight",
+      "x": 321.25,
+      "z": 38.1,
+      "group": 5,
+      "option": false,
+      "go": 20,
+      "back": 20,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "freight",
+      "via": [
+        "walk",
+        "car"
+      ]
+    },
+    {
+      "id": "cold",
+      "name": "TK-01 · 低温接收窗",
+      "plane": "freight",
+      "x": 321.25,
+      "z": 18,
+      "group": 5,
+      "option": false,
+      "go": 20,
+      "back": 20,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "cold",
+      "via": [
+        "walk",
+        "car"
+      ]
+    },
+    {
+      "id": "H01",
+      "name": "H01 · 卷扬设备间",
+      "plane": "freight",
+      "x": 332,
+      "z": 38.1,
+      "group": 5,
+      "option": false,
+      "go": 21,
+      "back": 21,
+      "returnFromZone": [
+        "LC"
+      ],
+      "pad": "H01",
+      "via": [
+        "walk",
+        "car"
+      ]
+    },
+    {
+      "id": "HLlift0",
+      "name": "HL · 主梯",
+      "plane": "axis",
+      "x": 324.5,
+      "z": 4.4,
+      "group": 6,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [],
+      "pad": "HLlift0",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "HLlift1",
+      "name": "HL · 备用梯",
+      "plane": "axis",
+      "x": 303.4,
+      "z": 4.4,
+      "group": 6,
+      "option": false,
+      "go": 11,
+      "back": 11,
+      "returnFromZone": [],
+      "pad": "HLlift1",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "HL28.5wait",
+      "name": "HL 下层 · 候船厅",
+      "plane": "HL28.5",
+      "x": 324.5,
+      "z": 37,
+      "group": 6,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "HL1"
+      ],
+      "pad": "HL28.5wait",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL28.5shop",
+      "name": "HL 下层 · 通高机务",
+      "plane": "HL28.5",
+      "x": 286,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HL1"
+      ],
+      "pad": "HL28.5shop",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-01",
+      "name": "HL-01 · 下层泊位",
+      "plane": "HL28.5",
+      "x": 307.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HL1"
+      ],
+      "pad": "HL-01",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-02",
+      "name": "HL-02 · 下层泊位",
+      "plane": "HL28.5",
+      "x": 324.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 20,
+      "back": 15,
+      "returnFromZone": [
+        "HL1"
+      ],
+      "pad": "HL-02",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-03",
+      "name": "HL-03 · 下层泊位",
+      "plane": "HL28.5",
+      "x": 341.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 21,
+      "back": 16,
+      "returnFromZone": [
+        "HL1"
+      ],
+      "pad": "HL-03",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-04",
+      "name": "HL-04 · 下层泊位",
+      "plane": "HL28.5",
+      "x": 358.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 22,
+      "back": 17,
+      "returnFromZone": [
+        "HL1"
+      ],
+      "pad": "HL-04",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL41.5wait",
+      "name": "HL 上层 · 候船厅",
+      "plane": "HL41.5",
+      "x": 324.5,
+      "z": 37,
+      "group": 6,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "HL2"
+      ],
+      "pad": "HL41.5wait",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL41.5shop",
+      "name": "HL 上层 · 通高机务",
+      "plane": "HL41.5",
+      "x": 286,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HL2"
+      ],
+      "pad": "HL41.5shop",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-05",
+      "name": "HL-05 · 上层泊位",
+      "plane": "HL41.5",
+      "x": 307.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HL2"
+      ],
+      "pad": "HL-05",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-06",
+      "name": "HL-06 · 上层泊位",
+      "plane": "HL41.5",
+      "x": 324.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 20,
+      "back": 15,
+      "returnFromZone": [
+        "HL2"
+      ],
+      "pad": "HL-06",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-07",
+      "name": "HL-07 · 上层泊位",
+      "plane": "HL41.5",
+      "x": 341.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 21,
+      "back": 16,
+      "returnFromZone": [
+        "HL2"
+      ],
+      "pad": "HL-07",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HL-08",
+      "name": "HL-08 · 上层泊位",
+      "plane": "HL41.5",
+      "x": 358.5,
+      "z": 43.5,
+      "group": 6,
+      "option": false,
+      "go": 22,
+      "back": 17,
+      "returnFromZone": [
+        "HL2"
+      ],
+      "pad": "HL-08",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HRlift0",
+      "name": "HR · 主梯",
+      "plane": "axis",
+      "x": 324.5,
+      "z": -4.4,
+      "group": 7,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [],
+      "pad": "HRlift0",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "HRlift1",
+      "name": "HR · 备用梯",
+      "plane": "axis",
+      "x": 303.4,
+      "z": -4.4,
+      "group": 7,
+      "option": false,
+      "go": 11,
+      "back": 11,
+      "returnFromZone": [],
+      "pad": "HRlift1",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "HR28.5wait",
+      "name": "HR 下层 · 候船厅",
+      "plane": "HR28.5",
+      "x": 324.5,
+      "z": -37,
+      "group": 7,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "HR28.5wait",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR28.5shop",
+      "name": "HR 下层 · 通高机务",
+      "plane": "HR28.5",
+      "x": 286,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "HR28.5shop",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-01",
+      "name": "HR-01 · 下层泊位",
+      "plane": "HR28.5",
+      "x": 307.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "HR-01",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-02",
+      "name": "HR-02 · 下层泊位",
+      "plane": "HR28.5",
+      "x": 324.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 20,
+      "back": 15,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "HR-02",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-03",
+      "name": "HR-03 · 下层泊位",
+      "plane": "HR28.5",
+      "x": 341.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 21,
+      "back": 16,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "HR-03",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-04",
+      "name": "HR-04 · 下层泊位",
+      "plane": "HR28.5",
+      "x": 358.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 22,
+      "back": 17,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "HR-04",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR41.5wait",
+      "name": "HR 上层 · 候船厅",
+      "plane": "HR41.5",
+      "x": 324.5,
+      "z": -37,
+      "group": 7,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "HR2"
+      ],
+      "pad": "HR41.5wait",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR41.5shop",
+      "name": "HR 上层 · 通高机务",
+      "plane": "HR41.5",
+      "x": 286,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HR2"
+      ],
+      "pad": "HR41.5shop",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-05",
+      "name": "HR-05 · 上层泊位",
+      "plane": "HR41.5",
+      "x": 307.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 14,
+      "back": 14,
+      "returnFromZone": [
+        "HR2"
+      ],
+      "pad": "HR-05",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-06",
+      "name": "HR-06 · 上层泊位",
+      "plane": "HR41.5",
+      "x": 324.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 20,
+      "back": 15,
+      "returnFromZone": [
+        "HR2"
+      ],
+      "pad": "HR-06",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-07",
+      "name": "HR-07 · 上层泊位",
+      "plane": "HR41.5",
+      "x": 341.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 21,
+      "back": 16,
+      "returnFromZone": [
+        "HR2"
+      ],
+      "pad": "HR-07",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "HR-08",
+      "name": "HR-08 · 上层泊位",
+      "plane": "HR41.5",
+      "x": 358.5,
+      "z": -43.5,
+      "group": 7,
+      "option": false,
+      "go": 22,
+      "back": 17,
+      "returnFromZone": [
+        "HR2"
+      ],
+      "pad": "HR-08",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "gangway",
+      "name": "EX-01 · 登艇廊",
+      "plane": "HR28.5",
+      "x": 307.5,
+      "z": -49.1,
+      "group": 7,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "gangway",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "equipment",
+      "name": "EX-01 · 装备柜",
+      "plane": "HR28.5",
+      "x": 307.5,
+      "z": -54.3,
+      "group": 7,
+      "option": false,
+      "go": 16,
+      "back": 16,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "gangway",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "EX-01",
+      "name": "EX-01 · 驾驶位",
+      "plane": "HR28.5",
+      "x": 307.5,
+      "z": -60,
+      "group": 7,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [
+        "HR1"
+      ],
+      "pad": "gangway",
+      "via": [
+        "walk",
+        "hangar"
+      ]
+    },
+    {
+      "id": "pc-axis",
+      "name": "L03 · 母港入口",
+      "plane": "axis",
+      "x": 318,
+      "z": -4.4,
+      "group": 8,
+      "option": false,
+      "go": 15,
+      "back": 15,
+      "returnFromZone": [],
+      "pad": "pc-axis",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "service",
+      "name": "短颈 · 检修层",
+      "plane": "port-service",
+      "x": 318,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [],
+      "pad": "service",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "check0",
+      "name": "前承力架 · 检修点",
+      "plane": "port-service",
+      "x": 304.65,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [],
+      "pad": "check0",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "check1",
+      "name": "后承力架 · 检修点",
+      "plane": "port-service",
+      "x": 327.15,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [],
+      "pad": "check1",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "hall",
+      "name": "弧顶接驳厅",
+      "plane": "port-hall",
+      "x": 322,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 17,
+      "back": 17,
+      "returnFromZone": [
+        "C0"
+      ],
+      "pad": "hall",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "lower",
+      "name": "中央泊位",
+      "plane": "port-lower",
+      "x": 322,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "C1"
+      ],
+      "pad": "lower",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "safety01",
+      "name": "01 泊位安全台",
+      "plane": "port-lower",
+      "x": 330.4,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [
+        "C1"
+      ],
+      "pad": "safety01",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "port",
+      "name": "左舷登舰廊",
+      "plane": "port-port",
+      "x": 316,
+      "z": 49,
+      "group": 8,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "C2"
+      ],
+      "pad": "port",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "starboard",
+      "name": "右舷登舰廊",
+      "plane": "port-starboard",
+      "x": 316,
+      "z": -49,
+      "group": 8,
+      "option": false,
+      "go": 18,
+      "back": 18,
+      "returnFromZone": [
+        "C3"
+      ],
+      "pad": "starboard",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "ship0",
+      "name": "01 探索舰 · 接收舱",
+      "plane": "port-ship0",
+      "x": 321,
+      "z": 0,
+      "group": 8,
+      "option": false,
+      "go": 19,
+      "back": 19,
+      "returnFromZone": [],
+      "pad": "ship0",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "ship1",
+      "name": "02 登陆舰 · 接收舱",
+      "plane": "port-ship1",
+      "x": 321,
+      "z": 62,
+      "group": 8,
+      "option": false,
+      "go": 21,
+      "back": 21,
+      "returnFromZone": [
+        "C2"
+      ],
+      "pad": "ship1",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "ship2",
+      "name": "03 资源舰 · 接收舱",
+      "plane": "port-ship2",
+      "x": 321,
+      "z": -62,
+      "group": 8,
+      "option": false,
+      "go": 21,
+      "back": 21,
+      "returnFromZone": [
+        "C3"
+      ],
+      "pad": "ship2",
+      "via": [
+        "walk",
+        "port"
+      ]
+    },
+    {
+      "id": "KA1",
+      "name": "K1 · A1 检修",
+      "plane": "axis",
+      "x": 268,
+      "z": 7.2,
+      "group": 9,
+      "option": false,
+      "go": 10,
+      "back": 10,
+      "returnFromZone": [],
+      "pad": "KA1",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "KA2",
+      "name": "K1 · A2 检修",
+      "plane": "axis",
+      "x": 364,
+      "z": 7.2,
+      "group": 9,
+      "option": false,
+      "go": 22,
+      "back": 22,
+      "returnFromZone": [],
+      "pad": "KA2",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "KB1",
+      "name": "K1 · B1 检修",
+      "plane": "axis",
+      "x": 268,
+      "z": -7.2,
+      "group": 9,
+      "option": true,
+      "go": 10,
+      "back": 10,
+      "returnFromZone": [],
+      "pad": "KB1",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "KB2",
+      "name": "K1 · B2 检修",
+      "plane": "axis",
+      "x": 364,
+      "z": -7.2,
+      "group": 9,
+      "option": true,
+      "go": 22,
+      "back": 22,
+      "returnFromZone": [],
+      "pad": "KB2",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "grid",
+      "name": "PM-01 · 普罗米修斯配电台",
+      "plane": "axis",
+      "x": 523.3,
+      "z": 8,
+      "group": 9,
+      "option": false,
+      "go": 27,
+      "back": 27,
+      "returnFromZone": [
+        "PM"
+      ],
+      "pad": "grid",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "engine",
+      "name": "动力间 · 主机控制",
+      "plane": "axis",
+      "x": 524,
+      "z": 8,
+      "group": 9,
+      "option": false,
+      "go": 26,
+      "back": 26,
+      "returnFromZone": [
+        "PM"
+      ],
+      "pad": "engine",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "cool",
+      "name": "动力间 · 冷却总管",
+      "plane": "axis",
+      "x": 524,
+      "z": 11,
+      "group": 9,
+      "option": false,
+      "go": 27,
+      "back": 27,
+      "returnFromZone": [
+        "PM"
+      ],
+      "pad": "cool",
+      "via": [
+        "walk"
+      ]
+    },
+    {
+      "id": "P3",
+      "name": "P3 · 三联主机检修",
+      "plane": "axis",
+      "x": 612,
+      "z": 8,
+      "group": 9,
+      "option": false,
+      "go": 27,
+      "back": 27,
+      "returnFromZone": [
+        "PM"
+      ],
+      "pad": "P3",
+      "via": [
+        "walk"
+      ]
+    }
+  ],
+  "route": {
+    "all": 133,
+    "default": 131,
+    "jumpDefault": 126,
+    "noZone": 21,
+    "dualZone": 8,
+    "zones": [
+      "HR1",
+      "HR2",
+      "HL1",
+      "HL2",
+      "AX",
+      "BR",
+      "P01",
+      "S01",
+      "R01",
+      "R02",
+      "M01",
+      "M02",
+      "LC",
+      "O1",
+      "PM",
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "HAD",
+      "G01"
+    ],
+    "noPad": [
+      "zeusCore",
+      "athenaCore",
+      "P01-out",
+      "S01-out",
+      "asBed"
+    ],
+    "scenarios": 48,
+    "roundTrips": 6384,
+    "unreachable": []
+  },
+  "bays": [
+    {
+      "id": "zeusCore",
+      "mode": "normal",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "Z1door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "zeusCore",
+      "mode": "single",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "Z2door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          true,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "zeusCore",
+      "mode": "both",
+      "escape": [],
+      "exit": null,
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          true,
+          101
+        ],
+        [
+          true,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "zeusCore",
+      "mode": "axis",
+      "escape": [],
+      "exit": null,
+      "atRisk": 1,
+      "air": 1740,
+      "message": "主轴隔离 · 就地待援 · 余氧 1740 s",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "zeusCore",
+      "mode": "AX-leak",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "Z1door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "AX",
+      "axis100to161": true
+    },
+    {
+      "id": "zeusCore",
+      "mode": "BR-fire",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "Z1door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "BR",
+      "axis100to161": true
+    },
+    {
+      "id": "athenaCore",
+      "mode": "normal",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "A1door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "athenaCore",
+      "mode": "single",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "A2door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          true,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "athenaCore",
+      "mode": "both",
+      "escape": [],
+      "exit": null,
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          true,
+          101
+        ],
+        [
+          true,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "athenaCore",
+      "mode": "axis",
+      "escape": [],
+      "exit": null,
+      "atRisk": 1,
+      "air": 1740,
+      "message": "主轴隔离 · 就地待援 · 余氧 1740 s",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "-",
+      "axis100to161": true
+    },
+    {
+      "id": "athenaCore",
+      "mode": "AX-leak",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "A1door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "AX",
+      "axis100to161": true
+    },
+    {
+      "id": "athenaCore",
+      "mode": "BR-fire",
+      "escape": [
+        "ax100",
+        "ax118",
+        "dc1",
+        "dc2"
+      ],
+      "exit": "A1door",
+      "atRisk": 1,
+      "air": 1800,
+      "message": "",
+      "hatch": [
+        [
+          false,
+          101
+        ],
+        [
+          false,
+          101
+        ]
+      ],
+      "dc": "BR",
+      "axis100to161": true
+    }
+  ],
+  "config": {
+    "signals": [
+      "FRAME",
+      "TIME",
+      "GRID",
+      "DC",
+      "NAV",
+      "EVA",
+      "MED",
+      "GAIA",
+      "HAB",
+      "RING",
+      "G01",
+      "M01",
+      "FORGE",
+      "M02",
+      "R02",
+      "W05",
+      "W06",
+      "STOCK",
+      "B1",
+      "ORE",
+      "FLOW",
+      "P-01",
+      "HAD",
+      "PORT",
+      "BERTH",
+      "HGR",
+      "FLIGHT",
+      "BOT",
+      "CARGO",
+      "DRIVE",
+      "UI",
+      "LOOK"
+    ],
+    "people": 12,
+    "robotTypes": [
+      "磁吸四轮",
+      "平衡球轮",
+      "双足操作",
+      "四足越障",
+      "舱外推进"
+    ],
+    "units": [
+      10,
+      13,
+      16
+    ],
+    "roster": [
+      {
+        "id": "G01",
+        "name": "陆遥",
+        "country": "中国",
+        "sex": "女",
+        "post": "bridge",
+        "room": "A01–02",
+        "shift": 0
+      },
+      {
+        "id": "G02",
+        "name": "卢卡斯·席尔瓦",
+        "country": "巴西",
+        "sex": "男",
+        "post": "forgeDuty",
+        "room": "A01–03",
+        "shift": 0
+      },
+      {
+        "id": "G03",
+        "name": "佐藤美咲",
+        "country": "日本",
+        "sex": "女",
+        "post": "E02",
+        "room": "A01–04",
+        "shift": 0
+      },
+      {
+        "id": "G04",
+        "name": "奥马尔·哈桑",
+        "country": "埃及",
+        "sex": "男",
+        "post": "dc1",
+        "room": "A01–05",
+        "shift": 0
+      },
+      {
+        "id": "G05",
+        "name": "丹尼尔·威尔逊",
+        "country": "加拿大",
+        "sex": "男",
+        "post": "bridge",
+        "room": "A01–06",
+        "shift": 1
+      },
+      {
+        "id": "G06",
+        "name": "格蕾丝·卡马乌",
+        "country": "肯尼亚",
+        "sex": "女",
+        "post": "HL28.5shop",
+        "room": "A01–07",
+        "shift": 1
+      },
+      {
+        "id": "G07",
+        "name": "阿琼·帕特尔",
+        "country": "印度",
+        "sex": "男",
+        "post": "LC-01",
+        "room": "A01–08",
+        "shift": 1
+      },
+      {
+        "id": "G08",
+        "name": "埃莱娜·加西亚",
+        "country": "西班牙",
+        "sex": "女",
+        "post": "dc2",
+        "room": "A02–01",
+        "shift": 1
+      },
+      {
+        "id": "G09",
+        "name": "安娜·韦伯",
+        "country": "德国",
+        "sex": "女",
+        "post": "grid",
+        "room": "A02–02",
+        "shift": 2
+      },
+      {
+        "id": "G10",
+        "name": "金俊昊",
+        "country": "韩国",
+        "sex": "男",
+        "post": "bridge",
+        "room": "A02–03",
+        "shift": 2
+      },
+      {
+        "id": "G11",
+        "name": "索菲娅·罗哈斯",
+        "country": "智利",
+        "sex": "女",
+        "post": "rack4",
+        "room": "A02–04",
+        "shift": 2
+      },
+      {
+        "id": "G12",
+        "name": "诺亚·威廉姆斯",
+        "country": "新西兰",
+        "sex": "男",
+        "post": "E02",
+        "room": "A02–05",
+        "shift": 2
+      }
+    ],
+    "robots": [
+      {
+        "core": "MYR-01",
+        "type": "W01",
+        "role": "LC-01 接货",
+        "active": true
+      },
+      {
+        "core": "MYR-02",
+        "type": "W01",
+        "role": "W02 出料",
+        "active": true
+      },
+      {
+        "core": "MYR-03",
+        "type": "W01",
+        "role": "W03 巡库",
+        "active": true
+      },
+      {
+        "core": "MYR-04",
+        "type": "W01",
+        "role": "W04 巡库",
+        "active": true
+      },
+      {
+        "core": "MYR-05",
+        "type": "W01",
+        "role": "W05 取罐",
+        "active": true
+      },
+      {
+        "core": "MYR-06",
+        "type": "W01",
+        "role": "W06 工程",
+        "active": true
+      },
+      {
+        "core": "MYR-07",
+        "type": "W01",
+        "role": "W06 育苗",
+        "active": true
+      },
+      {
+        "core": "MYR-08",
+        "type": "W01",
+        "role": "W06 分析",
+        "active": true
+      },
+      {
+        "core": "MYR-09",
+        "type": "W01",
+        "role": "TK-01 冷链",
+        "active": false
+      },
+      {
+        "core": "MYR-10",
+        "type": "W01",
+        "role": "HF-02 外轨",
+        "active": false
+      },
+      {
+        "core": "MYR-11",
+        "type": "B01",
+        "role": "机动 1",
+        "active": true
+      },
+      {
+        "core": "MYR-12",
+        "type": "B01",
+        "role": "机动 2",
+        "active": true
+      },
+      {
+        "core": "MYR-13",
+        "type": "B01",
+        "role": "机动 3",
+        "active": true
+      },
+      {
+        "core": "MYR-21",
+        "type": "L02",
+        "role": "机动 1",
+        "active": true
+      },
+      {
+        "core": "MYR-22",
+        "type": "L02",
+        "role": "机动 2",
+        "active": true
+      },
+      {
+        "core": "MYR-31",
+        "type": "L04",
+        "role": "机动 1",
+        "active": true
+      },
+      {
+        "core": "MYR-32",
+        "type": "L04",
+        "role": "机动 2",
+        "active": true
+      },
+      {
+        "core": "MYR-41",
+        "type": "T01",
+        "role": "机动 1",
+        "active": true
+      }
+    ]
+  },
+  "power": {
+    "normal": {
+      "after5": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.236,
+        "nodes": [
+          [
+            "运行",
+            3.2,
+            0,
+            false
+          ],
+          [
+            "运行",
+            2.4,
+            0,
+            false
+          ]
+        ],
+        "balance": 0
+      }
+    },
+    "Z-only": {
+      "after5": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.194,
+        "nodes": [
+          [
+            "保安",
+            3.191667,
+            0,
+            true
+          ],
+          [
+            "运行",
+            2.4,
+            0,
+            false
+          ]
+        ],
+        "balance": 0
+      }
+    },
+    "A-only": {
+      "after5": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.212,
+        "nodes": [
+          [
+            "运行",
+            3.2,
+            0,
+            false
+          ],
+          [
+            "保安",
+            2.394444,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      }
+    },
+    "one-pump": {
+      "after5": {
+        "bus": "双机并网",
+        "pumps": 1,
+        "main": 2,
+        "life": true,
+        "load": 2.236,
+        "nodes": [
+          [
+            "运行",
+            3.2,
+            0,
+            false
+          ],
+          [
+            "运行",
+            2.4,
+            0,
+            false
+          ]
+        ],
+        "balance": 0
+      }
+    },
+    "two-pumps": {
+      "after5": {
+        "bus": "应急机供电",
+        "pumps": 0,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "保安",
+            3.191667,
+            0.03,
+            true
+          ],
+          [
+            "保安",
+            2.394444,
+            0.02,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after1920": {
+        "bus": "应急机供电",
+        "pumps": 0,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "断电",
+            0,
+            11.52,
+            true
+          ],
+          [
+            "保安",
+            0.266667,
+            7.68,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after2160": {
+        "bus": "应急机供电",
+        "pumps": 0,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "断电",
+            0,
+            11.52,
+            true
+          ],
+          [
+            "断电",
+            0,
+            8.64,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "Z1outer": 1,
+      "startBeforeCooling": false,
+      "startAfterCooling": true,
+      "beforeReset": {
+        "bus": "双机并网",
+        "pumps": 1,
+        "main": 2,
+        "life": true,
+        "load": 2.182,
+        "nodes": [
+          [
+            "保安",
+            0.00575,
+            10.158,
+            true
+          ],
+          [
+            "保安",
+            0.00575,
+            7.8324,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "resets": [
+        false,
+        false
+      ],
+      "afterReset": {
+        "bus": "双机并网",
+        "pumps": 1,
+        "main": 2,
+        "life": true,
+        "load": 2.182,
+        "nodes": [
+          [
+            "保安",
+            0.005875,
+            10.136,
+            true
+          ],
+          [
+            "保安",
+            0.005875,
+            7.8194,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "recoverAfterCooling": [
+        true,
+        true
+      ],
+      "afterCooling": {
+        "bus": "双机并网",
+        "pumps": 1,
+        "main": 2,
+        "life": true,
+        "load": 2.238,
+        "nodes": [
+          [
+            "运行",
+            0.096125,
+            0,
+            false
+          ],
+          [
+            "运行",
+            0.096125,
+            0,
+            false
+          ]
+        ],
+        "balance": 0
+      },
+      "secondLossZ": 58,
+      "secondLossA": 87,
+      "afterSecondLoss": {
+        "bus": "应急机供电",
+        "pumps": 0,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "断电",
+            0,
+            0.3462,
+            true
+          ],
+          [
+            "断电",
+            0,
+            0.3464,
+            true
+          ]
+        ],
+        "balance": 0
+      }
+    },
+    "main-loss": {
+      "after5": {
+        "bus": "应急机供电",
+        "pumps": 2,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "保安",
+            3.191667,
+            0,
+            true
+          ],
+          [
+            "保安",
+            2.394444,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after1920": {
+        "bus": "应急机供电",
+        "pumps": 2,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "断电",
+            0,
+            0,
+            true
+          ],
+          [
+            "保安",
+            0.266667,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after2160": {
+        "bus": "应急机供电",
+        "pumps": 2,
+        "main": 0,
+        "life": true,
+        "load": 1.61,
+        "nodes": [
+          [
+            "断电",
+            0,
+            0,
+            true
+          ],
+          [
+            "断电",
+            0,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "Z1outer": 1
+    },
+    "both-hot": {
+      "after5": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.18,
+        "nodes": [
+          [
+            "保安",
+            3.2,
+            0.03,
+            true
+          ],
+          [
+            "保安",
+            2.4,
+            0.02,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after1920": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.18,
+        "nodes": [
+          [
+            "保安",
+            3.2,
+            11.52,
+            true
+          ],
+          [
+            "保安",
+            2.4,
+            7.68,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after2160": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.18,
+        "nodes": [
+          [
+            "断电",
+            3.2,
+            12,
+            true
+          ],
+          [
+            "保安",
+            2.4,
+            8.64,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "Z1outer": 1
+    },
+    "manual-off": {
+      "after5": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.17,
+        "nodes": [
+          [
+            "停用",
+            3.2,
+            0,
+            true
+          ],
+          [
+            "停用",
+            2.4,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after1920": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.17,
+        "nodes": [
+          [
+            "停用",
+            3.2,
+            0,
+            true
+          ],
+          [
+            "停用",
+            2.4,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "after2160": {
+        "bus": "双机并网",
+        "pumps": 2,
+        "main": 2,
+        "life": true,
+        "load": 2.17,
+        "nodes": [
+          [
+            "停用",
+            3.2,
+            0,
+            true
+          ],
+          [
+            "停用",
+            2.4,
+            0,
+            true
+          ]
+        ],
+        "balance": 0
+      },
+      "Z1outer": 1
+    }
+  },
+  "circuits": [
+    {
+      "id": "life",
+      "title": "生命保障与导航",
+      "stage": 0,
+      "request": 1.05,
+      "initial": 1.05,
+      "switched": false,
+      "blocked": 1.05,
+      "restored": 1.05,
+      "balance": 0
+    },
+    {
+      "id": "crew",
+      "title": "升降、气闸与返航",
+      "stage": 0,
+      "request": 1.5300000000000002,
+      "initial": 1.5300000000000002,
+      "switched": false,
+      "blocked": 1.5300000000000002,
+      "restored": 1.5300000000000002,
+      "balance": 0
+    },
+    {
+      "id": "pump",
+      "title": "热控泵与双环",
+      "stage": 0,
+      "request": 0.8800000000000001,
+      "initial": 0.8800000000000001,
+      "switched": false,
+      "blocked": 0.8800000000000001,
+      "restored": 0.8800000000000001,
+      "balance": 0
+    },
+    {
+      "id": "port",
+      "title": "母港 C 机构",
+      "stage": 1,
+      "request": 1.85,
+      "initial": 1.85,
+      "switched": true,
+      "blocked": 0,
+      "restored": 1.85,
+      "balance": 0
+    },
+    {
+      "id": "line",
+      "title": "B1 密封回运",
+      "stage": 1,
+      "request": 0.51,
+      "initial": 0.51,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.51,
+      "balance": 0
+    },
+    {
+      "id": "cargo",
+      "title": "双舷转运与入库",
+      "stage": 1,
+      "request": 1.67,
+      "initial": 1.67,
+      "switched": true,
+      "blocked": 0,
+      "restored": 1.67,
+      "balance": 0
+    },
+    {
+      "id": "water",
+      "title": "净水与回收",
+      "stage": 2,
+      "request": 0.9400000000000001,
+      "initial": 0.9400000000000001,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.9400000000000001,
+      "balance": 0
+    },
+    {
+      "id": "shop",
+      "title": "机务与检修臂",
+      "stage": 2,
+      "request": 2.63,
+      "initial": 2.63,
+      "switched": true,
+      "blocked": 0,
+      "restored": 2.63,
+      "balance": 0
+    },
+    {
+      "id": "scan",
+      "title": "总仓巡检",
+      "stage": 2,
+      "request": 0.16,
+      "initial": 0.16,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.16,
+      "balance": 0
+    },
+    {
+      "id": "pilot",
+      "title": "波塞冬固定试验管",
+      "stage": 2,
+      "request": 0.06,
+      "initial": 0.06,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.06,
+      "balance": 0
+    },
+    {
+      "id": "hades",
+      "title": "X02 密封接收",
+      "stage": 2,
+      "request": 0.4,
+      "initial": 0.4,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.4,
+      "balance": 0
+    },
+    {
+      "id": "zeus",
+      "title": "宙斯 Z 计算舱",
+      "stage": 2,
+      "request": 0.042,
+      "initial": 0.042,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.007,
+      "balance": 0
+    },
+    {
+      "id": "athena",
+      "title": "雅典娜 A 监督舱",
+      "stage": 2,
+      "request": 0.024,
+      "initial": 0.024,
+      "switched": true,
+      "blocked": 0,
+      "restored": 0.005,
+      "balance": 0
+    },
+    {
+      "id": "drive",
+      "title": "P3 三联主机",
+      "stage": 3,
+      "request": 3.85,
+      "initial": 3.85,
+      "switched": true,
+      "blocked": 0,
+      "restored": 3.85,
+      "balance": 0
+    },
+    {
+      "id": "bench",
+      "title": "制造试载",
+      "stage": 3,
+      "request": 6,
+      "initial": 6,
+      "switched": false,
+      "blocked": 6,
+      "restored": 6,
+      "balance": 0
+    },
+    {
+      "id": "spare",
+      "title": "扩建接口试载",
+      "stage": 3,
+      "request": 3,
+      "initial": 3,
+      "switched": false,
+      "blocked": 3,
+      "restored": 3,
+      "balance": 0
+    }
+  ],
+  "gaia": [
+    {
+      "n": 5,
+      "power": true,
+      "rate": 0.8,
+      "h168": [
+        300,
+        82.6,
+        70.8,
+        40.7,
+        288,
+        168,
+        0
+      ],
+      "h216": [
+        276,
+        74.2,
+        63.6,
+        36.9,
+        384,
+        216,
+        0
+      ],
+      "completedHours": 639,
+      "stalled": [
+        66.5,
+        0.175,
+        0.15,
+        3.4125,
+        1232,
+        639,
+        0
+      ],
+      "next": [
+        66.5,
+        0.175,
+        0.15,
+        3.4125,
+        1232,
+        639,
+        0
+      ]
+    },
+    {
+      "n": 5,
+      "power": true,
+      "rate": 0.6,
+      "h168": [
+        228,
+        82.6,
+        70.8,
+        40.7,
+        216,
+        168,
+        0
+      ],
+      "h216": [
+        180,
+        74.2,
+        63.6,
+        36.9,
+        288,
+        216,
+        0
+      ],
+      "completedHours": 396,
+      "stalled": [
+        1.5,
+        42.7,
+        36.6,
+        22.65,
+        559.5,
+        396,
+        0
+      ],
+      "next": [
+        1.5,
+        42.7,
+        36.6,
+        22.65,
+        559.5,
+        396,
+        0
+      ]
+    },
+    {
+      "n": 5,
+      "power": false,
+      "rate": 0.8,
+      "h168": [
+        12,
+        82.6,
+        70.8,
+        40.7,
+        0,
+        168,
+        0
+      ],
+      "completedHours": 172,
+      "stalled": [
+        2,
+        81.9,
+        70.2,
+        40.383333,
+        0,
+        172,
+        0
+      ],
+      "next": [
+        2,
+        81.9,
+        70.2,
+        40.383333,
+        0,
+        172,
+        0
+      ]
+    },
+    {
+      "n": 8,
+      "power": true,
+      "rate": 0.8,
+      "h168": [
+        220.8,
+        64.96,
+        55.68,
+        32.72,
+        460.8,
+        168,
+        0
+      ],
+      "h216": [
+        182.4,
+        51.52,
+        44.16,
+        26.64,
+        614.4,
+        216,
+        0
+      ],
+      "completedHours": 399,
+      "stalled": [
+        39.2,
+        0.28,
+        0.24,
+        3.46,
+        1203.2,
+        399,
+        0
+      ],
+      "next": [
+        39.2,
+        0.28,
+        0.24,
+        3.46,
+        1203.2,
+        399,
+        0
+      ]
+    },
+    {
+      "n": 8,
+      "power": true,
+      "rate": 0.6,
+      "h168": [
+        105.6,
+        64.96,
+        55.68,
+        32.72,
+        345.6,
+        168,
+        0
+      ],
+      "h216": [
+        28.8,
+        51.52,
+        44.16,
+        26.64,
+        460.8,
+        216,
+        0
+      ],
+      "completedHours": 233,
+      "stalled": [
+        4,
+        46.76,
+        40.08,
+        24.486667,
+        504,
+        233,
+        0
+      ],
+      "next": [
+        4,
+        46.76,
+        40.08,
+        24.486667,
+        504,
+        233,
+        0
+      ]
+    },
+    {
+      "n": 8,
+      "power": false,
+      "rate": 0.8,
+      "completedHours": 108,
+      "stalled": [
+        0,
+        81.76,
+        70.08,
+        40.32,
+        0,
+        108,
+        0
+      ],
+      "next": [
+        0,
+        81.76,
+        70.08,
+        40.32,
+        0,
+        108,
+        0
+      ]
+    },
+    {
+      "n": 13,
+      "power": true,
+      "rate": 0.8,
+      "h168": [
+        88.8,
+        35.56,
+        30.48,
+        19.42,
+        748.8,
+        168,
+        0
+      ],
+      "h216": [
+        26.4,
+        13.72,
+        11.76,
+        9.54,
+        998.4,
+        216,
+        0
+      ],
+      "completedHours": 236,
+      "stalled": [
+        5.6,
+        4.62,
+        3.96,
+        5.423333,
+        1107.6,
+        236,
+        0
+      ],
+      "next": [
+        5.6,
+        4.62,
+        3.96,
+        5.423333,
+        1107.6,
+        236,
+        0
+      ]
+    },
+    {
+      "n": 13,
+      "power": true,
+      "rate": 0.6,
+      "completedHours": 130,
+      "stalled": [
+        4.3,
+        52.85,
+        45.3,
+        27.241667,
+        417.3,
+        130,
+        0
+      ],
+      "next": [
+        4.3,
+        52.85,
+        45.3,
+        27.241667,
+        417.3,
+        130,
+        0
+      ]
+    },
+    {
+      "n": 13,
+      "power": false,
+      "rate": 0.8,
+      "completedHours": 66,
+      "stalled": [
+        3,
+        81.97,
+        70.26,
+        40.415,
+        0,
+        66,
+        0
+      ],
+      "next": [
+        3,
+        81.97,
+        70.26,
+        40.415,
+        0,
+        66,
+        0
+      ]
+    }
+  ],
+  "noWater": {
+    "water": false,
+    "check": "",
+    "first": true,
+    "admit": true,
+    "batch": 1
+  },
+  "plan": {
+    "sections": 42,
+    "port": 9,
+    "sectionNames": [],
+    "fitted": 346,
+    "boxes": [],
+    "modulesFacingBays": []
+  },
+  "fleet": [
+    {
+      "rise": 18,
+      "hulls": [
+        {
+          "name": "远征探索舰",
+          "at": [
+            316,
+            -94,
+            0
+          ],
+          "roll": 0,
+          "drop": 46
+        },
+        {
+          "name": "行星登陆舰",
+          "at": [
+            316,
+            -66,
+            62
+          ],
+          "roll": 0,
+          "drop": 46
+        },
+        {
+          "name": "工程资源舰",
+          "at": [
+            316,
+            -66,
+            -62
+          ],
+          "roll": 0,
+          "drop": 46
+        }
+      ]
+    },
+    {
+      "rise": 24,
+      "hulls": [
+        {
+          "name": "远征探索舰",
+          "at": [
+            316,
+            -88,
+            0
+          ],
+          "roll": 0,
+          "drop": 46
+        },
+        {
+          "name": "行星登陆舰",
+          "at": [
+            316,
+            -66,
+            62
+          ],
+          "roll": 0,
+          "drop": 46
+        },
+        {
+          "name": "工程资源舰",
+          "at": [
+            316,
+            -66,
+            -62
+          ],
+          "roll": 0,
+          "drop": 46
+        }
+      ]
+    },
+    {
+      "rise": 30,
+      "hulls": [
+        {
+          "name": "远征探索舰",
+          "at": [
+            316,
+            -82,
+            0
+          ],
+          "roll": 0,
+          "drop": 46
+        },
+        {
+          "name": "行星登陆舰",
+          "at": [
+            316,
+            -66,
+            62
+          ],
+          "roll": 0,
+          "drop": 46
+        },
+        {
+          "name": "工程资源舰",
+          "at": [
+            316,
+            -66,
+            -62
+          ],
+          "roll": 0,
+          "drop": 46
+        }
+      ]
+    }
+  ],
+  "hangars": {
+    "jobs": [
+      "吊架自检",
+      "救援接收演练",
+      "隔离清洁",
+      "消防自检"
+    ],
+    "home": "HR-01",
+    "berths": [
+      "HL-01",
+      "HL-02",
+      "HL-03",
+      "HL-04",
+      "HL-05",
+      "HL-06",
+      "HL-07",
+      "HL-08",
+      "HR-01",
+      "HR-02",
+      "HR-03",
+      "HR-04",
+      "HR-05",
+      "HR-06",
+      "HR-07",
+      "HR-08"
+    ]
+  },
+  "bed": {
+    "clear": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "water": 0,
+    "waste": 16
+  },
+  "short": {
+    "accountHours": 172,
+    "elapsedHours": 175,
+    "blocked": true,
+    "life": true,
+    "staticOxygen": true,
+    "staticFood": true,
+    "health": 100
+  }
+}

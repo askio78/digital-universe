@@ -1,5 +1,9 @@
 # Digital Universe · 三维资产库
 
+**[母舰全舰排查 · 1.99](https://askio78.github.io/digital-universe/docs/olympus/audit-199/)　/　十组已核对，待舰长确认修复范围**
+
+[四项故障](https://askio78.github.io/digital-universe/docs/olympus/audit-199/#findings) · [11 页 PDF](docs/olympus/audit-199/Olympus-Audit-1.99.pdf) · [排查工作表](docs/olympus/audit-199/Olympus-Audit-1.99.xlsx) · [证据与复现](docs/olympus/audit-199/)　现役 V0.50.0 未改，母舰收尾未签收。
+
 **[V0.50.0 宙斯与雅典娜 · 舰长指挥台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus)　/　档案 1.98　/　B 双舱已接通**
 
 [雅典娜直报](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#athena) · [舰桥](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.0/#zeus/bridge) · [手册](assets/olympus/Olympus-V050-Guide.pdf) · [工程与六阶段](docs/olympus/zeus.md) · [全舰计划](docs/olympus/roadmap.html) · [26 页签](docs/olympus/Olympus-V050-Plan.xlsx) · [母舰排查](docs/olympus/mother-audit.md) · [原评审](docs/olympus/zeus-050.md)

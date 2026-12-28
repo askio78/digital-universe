@@ -1,0 +1,35 @@
+[
+  {
+    "rings": 2,
+    "baseMW": 2.6159999999999997,
+    "thermalMJps": 4.360000000000005,
+    "budgetMJ": 1296000,
+    "days": 5.733944954128441,
+    "shortMJ": 286156.7999999998,
+    "startsAt": "fresh",
+    "dropAfterMinutes": 8257,
+    "shortage": 9441,
+    "h168": {
+      "bus": "应急机供电",
+      "life": true,
+      "water": false,
+      "waterKg": 0.05333333339242936,
+      "oxygenKg": 40.413333333349506,
+      "foodKg": 34.639999999975316,
+      "blocked": true,
+      "reserveMJ": 644619.9590203539,
+      "fuel": 19.81202672441394,
+      "minutes": 10079.999998849828,
+      "balanceMJ": -0.00005414473844211898
+    }
+  },
+  {
+    "rings": 0,
+    "baseMW": 2.236,
+    "thermalMJps": 3.7266666666666466,
+    "budgetMJ": 1296000,
+    "days": 6.708407871198568,
+    "shortMJ": 56332.80000000005,
+    "startsAt": "fresh"
+  }
+]
