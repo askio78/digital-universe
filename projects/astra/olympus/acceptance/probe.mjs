@@ -11,6 +11,7 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ signals:()=>({all:observe(devices,watch.seconds),live:evidence(devices),power:grid.s.draw,b1:mission.live.state.bLine?.loads||[],crew:crew.list.length,scan:rail.patrols[0].id}),
  med:()=>({s:medical.s,w:medical.w,q:medical.q,d:medical.board.s,run:medical.run?.s}),
  medWatch:n=>{while(n-->0)watch.advance(.25)},
  medStep:(...v)=>medical.command(...v),

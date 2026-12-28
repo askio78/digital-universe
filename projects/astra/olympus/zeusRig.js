@@ -53,7 +53,7 @@ export function commandRig(scene,bridge,cores){
   const lamp=box(room,c,0,2.74,8.95,8.88,.085,.105,true)
   lamp.material=lamp.material.clone()
   pack(lining)
-  room.traverse(o=>{o.layers.set(1);o.layers.enable(25+i)})
+  room.traverse(o=>{o.layers.set(1);o.layers.enable(10+i)})
   skin.traverse(o=>o.layers.set(1))
   parts.push({bay,b,rail,lamp})
   const service=new T.PointLight(0xd9eeff,16,10,1.5)
@@ -63,7 +63,7 @@ export function commandRig(scene,bridge,cores){
  const sun=new T.DirectionalLight(0xd9eaff,2.3)
  sun.position.set(3,8,4)
  const ambient=new T.HemisphereLight(0xf1f9ff,0x90b1de,1.86)
- for(const a of [ambient,sun]){a.layers.set(25);a.layers.enable(26);scene.add(a)}
+ for(const a of [ambient,sun]){a.layers.set(10);a.layers.enable(11);scene.add(a)}
  function sync(){
   for(const {bay,b,rail,lamp} of parts){
    for(const [i,q] of b.locks.entries())bay.locks[b.i?1-i:i](q.outer,q.inner)
