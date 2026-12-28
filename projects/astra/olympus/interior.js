@@ -1,3 +1,4 @@
+import {cuts} from './zeusBays.js'
 import {hoists} from './hangars.js'
 import {activeSides} from './hangarCrew.js'
 import {service} from './service.js'
@@ -59,6 +60,7 @@ export function corridor(){
   box(dark,312,1.84*s,0,432,.12,4.6)
   for(const [a,b] of s<0?[[96,159],[163,243.2],[246.8,264],[272,311.2],[314.8,316.1],[319.9,320.59],[322.31,360],[368,385.2],[388.8,528]]:[[96,98],[102,159],[163,199],[203,264],[272,307.7],[311.3,312],[320,360],[368,429],[433,520]]){
    let pieces=[[a,b]]
+   for(const x of cuts(s))pieces=pieces.flatMap(([lo,hi])=>lo<x&&x<hi?[[lo,x-1.1],[x+1.1,hi]]:[[lo,hi]])
    if(activeSides.includes(s))for(const x of hoists)pieces=pieces.flatMap(([lo,hi])=>lo<x&&x<hi?[[lo,x-1.17],[x+1.17,hi]]:[[lo,hi]])
    for(const [lo,hi] of pieces){
     box(dark,(lo+hi)/2,0,2.26*s,hi-lo,3.7,.12)
@@ -66,7 +68,11 @@ export function corridor(){
    }
   }
   box(orange,312,-1.69,1.17*s,432,.012,.055)
-  box(edge,s<0?312:315,-1.68,1.54*s,s<0?432:426,.09,.5)
+  let last=s<0?96:102
+  for(const x of [...cuts(s),529.1]){
+   box(edge,(last+x-1.1)/2,-1.68,1.54*s,x-1.1-last,.09,.5)
+   last=x+1.1
+  }
  }
  for(let x=98;x<528;x+=4){
   box(edge,x,-1.75,0,3.96,.1,2.8)
@@ -75,6 +81,19 @@ export function corridor(){
    if((activeSides.includes(s)&&hoists.some(u=>Math.abs(x-u)<3.5))||(s<0&&[242,246,310,314,318,386,390].includes(x))||(s===1&&Math.abs(x-316)<4||s===1&&[306,310].includes(x))||Math.abs(x-268)<4||Math.abs(x-364)<4||(s===1&&x>=520)){
     box(white,x,1.72,s*1.04,3.92,.15,.92)
     box(light,x,1.62,s*.66,3.31,.07,.18)
+    continue
+   }
+   if(cuts(s).includes(x)){
+    const c=s>0?orange:blue
+    for(const d of [-1,1]){
+     box(grey,x+d*1.52,0,1.99*s,.92,3.56,.55)
+     box(edge,x+d*.99,-.55,1.92*s,.2,2.32,.94)
+     box(c,x+d*.89,-.53,1.68*s,.038,2.28,.38)
+    }
+    box(edge,x,1.24,s*1.98,2.2,1.2,.8)
+    box(edge,x,-1.76,s*1.92,2.2,.12,1.1)
+    box(light,x,1.6,s*.66,3.31,.06,.11)
+    label((s>0?'Z':'A')+(1+cuts(s).indexOf(x))+'    '+(s>0?'ZEUS':'ATHENA'),x,1,s*1.565,1.68,.34,s>0?Math.PI:0)
     continue
    }
    if(s<0&&x===322){

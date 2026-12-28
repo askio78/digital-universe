@@ -1,3 +1,5 @@
+import {commandRig} from './zeusRig.js'
+import {bayControl} from './zeusBays.js'
 import {medicalDesk} from './medicalDesk.js'
 import {clinicalPeople} from './medicalScenes.js'
 import {gaiaDesk} from './gaiaDesk.js'
@@ -124,7 +126,7 @@ let stage=4,mode='all',turn=true,awake=0,frameDue=true
 function wake(){frameDue=true;awake=performance.now()+2000}
 orbit.addEventListener('change',wake)
 orbit.addEventListener('start',()=>{orbit.autoRotate=false;$('auto').classList.remove('on')})
-const lift=liftState(()=>pressure.failed('L01')),person=lift.s,backup=rescueLift(person)
+const lift=liftState(()=>pressure.failed('L01'),(x,z)=>cores.valid(x,z)),person=lift.s,backup=rescueLift(person)
 const portOps=portTransit(person,savedRise(),(fit,pos,unit)=>homePort.sync(fit.fleet,pos,unit))
 const emergencyRail=rescueRail(backup)
 scene.add(emergencyRail.root)
@@ -238,6 +240,8 @@ function syncRadiators(dt=0){
  emergencyStrips.color.setHex(loopLamp(grid,2))
 }
 syncRadiators()
+const cores=pressure.cores=bayControl(pressure,grid)
+const coreRig=commandRig(scene,command.room,cores)
 const pm=powerDesk({grid,frame,camera,orbit,person,wake,release,walk:chooseRoute,
  aboard:()=>inside&&!seated&&!boat.pilot()&&!monitor.inFlight()&&!landing.alive()&&!mission.active()&&!mission.paused(),
  canStudy:()=>!inside&&!monitor.active()&&!landing.alive()&&['all','bow','mid','aft','side','hatch','measure','drydock'].includes(mode),
@@ -321,6 +325,7 @@ async function exportAssembly(portOnly){
   }
   if(!portOnly&&n===4){
    copy.add(emergencyRail.root.clone())
+   coreRig.addTo(copy)
    const x=copy.getObjectByName(hades.root.name)
    if(x)x.visible=true
    const remove=[]
@@ -1236,6 +1241,7 @@ function walk(dt){
    if(remaining<=dx)c.phase='finish'
   }else if(Math.sin(yaw)<-.999){yaw=-Math.PI/2;circuit=null}
  }
+ cores.request(position(),dz)
  if(pressure.s.id)({dx,dz}=clipMotion(pressure,position(),dx,dz))
  if(lock.outside()||air.auto){
   const guiding=air.auto,focus=air.tour?Math.min(680,sites[air.site][1]):PORT
@@ -1706,7 +1712,7 @@ const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:ant
  occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
   (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
 homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
-const watch=shipWatch({medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
+const watch=shipWatch({cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute})
 const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
@@ -1898,6 +1904,7 @@ function simulate(dt){
  rail.atRack=inside&&inWarehouse()
  if(!inside&&mode!=='pilotRun'&&mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot&&!waterRoute.training.state.flow)waterRoute.use(false)
  watch.advance(dt)
+ coreRig.sync()
  rescueView()
  asDesk.advance(dt)
  showCrew(inside,position(),watch.seconds)

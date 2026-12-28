@@ -1,3 +1,4 @@
+import {stations} from './zeusBays.js'
 import {apron} from './hadesSpec.js'
 import {TOP} from './lift.js'
 import {levels} from './hangars.js'
@@ -13,7 +14,7 @@ import {faceStop} from './walkGuide.js'
 // the live walk graph (including C refits and EX-01 changes of berth).
 export function jumpSite(map,id){
  const node=map.nodes.get(id)
- if(id==='asBed'||!node?.name||id.endsWith('-out'))return
+ if(stations.includes(id)||id==='asBed'||!node?.name||id.endsWith('-out'))return
  const n=['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
  const {plane,x}=n
  let z=n.z,y=0,label='传送'
@@ -40,6 +41,7 @@ export function jumpHold(s){
  const {pressure,boat,grid,lock,lift,person,monitor}=s
  if(s.rail?.clinic?.state?.mobile||s.rail?.clinic?.state?.occupied)return '医疗转运在途 · 保持救援通道畅通'
  if(s.mission?.live?.forgeCargo)return '封匣随身 · 请沿主轴步行送至 M02，禁止传送'
+ if(pressure.cores&&(pressure.cores.abnormal()||pressure.cores.locate(floorPosition(s)).b))return '计算舱与前室须步行通过'
  if(pressure.busy())return '隔离或主梯故障中 · 传送锁定，请按现场路线通行'
  if(!grid.main()||!grid.powered('crew')||!grid.powered('life'))return '保安供电 · 传送停用'
  if(s.seated()||boat.pilot())return '请先离席'
@@ -53,6 +55,7 @@ export function jumpHold(s){
 }
 export function padBlock(s,id,hold=jumpHold(s)){
  if(hold)return hold
+ if(stations.includes(id))return '计算舱必须通过互锁门'
  if(id==='asBed')return '医疗隔离 · 仅可从 AS-R 按门禁步行进入'
  if(id.endsWith('-out'))return '必须经气闸本人确认出舱'
  const node=s.graph.nodes.get(id)

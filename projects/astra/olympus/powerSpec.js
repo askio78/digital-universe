@@ -26,6 +26,8 @@ export const branches=[
  ['scan','总仓巡检',2,.75],
  ['pilot','波塞冬固定试验管',2,.88],
  ['hades','X02 密封接收',2,.86],
+ ['zeus','宙斯 Z 计算舱',2,1],
+ ['athena','雅典娜 A 监督舱',2,1],
  ['drive','P3 三联主机',3,.32],
  ['bench','制造试载',3,.90],
  ['spare','扩建接口试载',3,.90]
@@ -55,6 +57,7 @@ export function demands(v={}){
   pilot:Math.min(.060,Math.max(0,n('pilot'))),
   hades:Math.min(.54,Math.max(0,n('hades'))),
   scan:.16,
+  zeus:Math.max(0,Math.min(45,n("zeus")))/1000,athena:Math.max(0,Math.min(27,n("athena")))/1000,
   drive:drive?(v.phase==='预热'?2.4:.85+10*Math.min(1,Math.max(0,n('output')/100))):0
  }
 }

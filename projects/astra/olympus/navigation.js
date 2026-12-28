@@ -39,6 +39,21 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
  ctx.setTransform(3,0,0,3,0,0)
  ctx.clearRect(0,0,320,196)
  const d=Math.sign(z)
+ if(!air.flight&&y===0&&x>=109&&x<=155&&Math.abs(z)<=12&&pressure?.cores){
+  const b=pressure.cores.bays[x<132?0:1],px=u=>160+(u-b.x)*10,py=v=>164-v*b.d*11.2
+  text(b.id+'  /  '+b.label+'    '+b.mode,12,18,white,13,'left')
+  text(pressure.cores.hint({plane:'axis',x,z})||'Shift+Z  指挥台',307,18,cyan,11,'right')
+  line(6,151,308,26,'#355970');line(90,41,140,68,'#375367')
+  line(96,py(6.5*b.d)-7,128,14,'#236a65')
+  for(const l of b.locks){
+   line(px(l.x)-8,104,16,48,'#476076')
+   for(const [v,a] of [[2.48,l.outer],[4.88,l.inner]])line(px(l.x)-8,py(b.d*v),16,3,l.failed||pressure.cores.s.sealed?'#ff6349':a===1?cyan:orange)
+   text(l.id,px(l.x)+13,131,white,11,'left')
+  }
+  for(let i=0;i<8;i++)line(116+i*11,51,9,17,i===7?'#637488':b.i?cyan:orange)
+  text('主轴    /    X '+x.toFixed(1),160,188,muted,11);locate(px,py)
+  return
+ }
  if(!air.flight&&y<0&&y>=apron&&z<=-20&&x>=296&&x<=336){
   const px=u=>160+(u-316)*7.5,py=v=>36+(v+21)*-4.13
   const fail=pressure?.s.id==='G01',held=pressure?.s.id==='HAD'

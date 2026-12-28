@@ -20,6 +20,7 @@ export function faceStop(target){
  if(id.startsWith('rack'))return [Math.PI/2,-.09]
  if(['cold','freight','cargoRail'].includes(id))return [Math.PI,-.14]
  return ({safety01:[0,0],B1:[.09,-.14],C01:[-.24,-.32],Q01:[.05,-.2],window:[2.32,-.09],
+  zeusCore:[Math.PI/2,-.12],athenaCore:[-Math.PI/2,-.12],ax118:[-Math.PI/2,-.15],
   M01:[-Math.PI/2,.055],labWater:[-Math.PI/2,-.21],M02:[-.115,-.09],shopWater:[-Math.PI/2,-.21],
   forgeDuty:[Math.PI/2,-.08],forgeMill:[-Math.PI/2,-.08],forgeWatch:[-Math.PI/2,-.24],
   E02:[-Math.PI/2,-.11],O2:[-Math.PI/2,-.21],O1:[Math.PI/2,.05],
@@ -33,7 +34,7 @@ export function walkGuide(s){
  const visited=new Set()
  function current(){
   if(map?.home!==boat.desk.s.home||map?.fit!==portOps.s.fit){
-   s.graph=map=passages(portOps.s.fit,boat.desk.s.home,!!s.escape,!!s.escape)
+   s.graph=map=passages(portOps.s.fit,boat.desk.s.home,!!s.escape,!!s.escape,!!pressure?.cores)
    revision=-1
   }
   if(revision!==(pressure?.s.revision??0)){
@@ -111,7 +112,7 @@ export function walkGuide(s){
    return {...req,action:'board',hint:'E 打开信使号双门'}
   if(s.xport?.nearCar()?.trip)return {...req,wait:true,hint:'呼叫 '+s.xport.current().id+' · 等候平台到站'}
   if(backup?.near()&&backup.moving())return {...req,wait:true,hint:'呼叫 L01-B · 等候应急梯'}
-  const chamber=chamberHint(pressure,p)
+  const chamber=pressure?.cores?.hint(p)||chamberHint(pressure,p)
   if(chamber)req.hint=chamber
   if(climb.station()?.trip)return {...req,wait:true,hint:'已呼叫机库梯 · 等候到站'}
   if(note)req.hint=note
@@ -150,7 +151,7 @@ export function walkGuide(s){
   }
   if(step.leg.kind!=='walk'){ride(step.leg);return}
   const {p,leg,angle}=step
-  if(!chamberHint(pressure,p)&&last&&last.plane===p.plane&&gap(p,last)<1e-5)stall+=dt
+  if(!pressure?.cores?.hint(p)&&!chamberHint(pressure,p)&&last&&last.plane===p.plane&&gap(p,last)<1e-5)stall+=dt
   else stall=0
   if(stall>2.5){stop('通道受阻 · 请退回标线后继续');return}
   last=p

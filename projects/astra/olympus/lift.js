@@ -10,15 +10,15 @@ function clear(x,z){
  return x>=79.6&&x<=101.5&&Math.abs(z)<=8.55&&(x<97.6||z<=1.2&&z>=-2.1)&&
   furniture.every(([cx,cz,l,w])=>Math.abs(x-cx)>l/2+.32||Math.abs(z-cz)>w/2+.32)
 }
-export function liftState(failed=()=>false){
+export function liftState(failed=()=>false,side=()=>false){
  const s={x:X,z:-.88,y:0,target:0,open:0,want:0}
  let cabY=0,call=null
  const away=()=>cabY!==s.y
  const calling=()=>call!==null
  const cabin=()=>({y:cabY,open:s.open,target:call??s.target})
- const inside=()=>!onBridge(s)&&s.z>=3.05
+ const inside=()=>near()&&!onBridge(s)&&s.z>=3.05
  const near=()=>Math.abs(s.x-X)<3.1
- const inDoor=()=>!onBridge(s)&&s.z>1.2&&s.z<3.05
+ const inDoor=()=>near()&&!onBridge(s)&&s.z>1.2&&s.z<3.05
  function door(){
   if(s.y!==s.target||!near()||calling())return
   if(away()){
@@ -50,6 +50,7 @@ export function liftState(failed=()=>false){
      if(clear(x,z))return true
      if(x<97.6||z<=1.2)return false
     }
+    if(!s.y&&!s.target&&side(x,z))return true
     if(failed()&&s.z<=1.2&&z>1.2)return false
     if(z<=1.2)return !s.y&&x>=96.6&&x<=527.4&&z>=-1.2
     if(z>=3.05)return Math.abs(x-X)<=1.48&&z<=5.94
