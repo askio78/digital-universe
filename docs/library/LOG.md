@@ -1,5 +1,9 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · V0.50.0 · 1/6 舰长专属权与按单授权
+
+舰长确认 B 方案，接续档案 1.97 的 32 组接口。策略按动作锁定等级，二级限对象、次数和舰时，三级绑定具体单号，失联不升级。中央 01 仍禁出航。已测失效、撤销、时限、伪造级别、代签及错单。
+
 ## 2026-12-27 · 档案 1.97 · V0.50.0 宙斯与雅典娜三维评审
 
 [三维评审](https://askio78.github.io/digital-universe/docs/olympus/zeus-050.html) · [八页图册](../olympus/zeus-050.pdf) · [接口与方案](../olympus/zeus-050.md) · [复算](../../projects/astra/reviews/zeus-050/README.md) · [母舰收尾清单](../olympus/mother-audit.md) · [恢复](RECOVERY.md#档案-197)
