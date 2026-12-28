@@ -1,3 +1,4 @@
+import {remaining} from './forePower.js'
 import {frontNames} from './forePressure.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -69,7 +70,7 @@ body.zaOn #view{display:block!important;opacity:1!important;visibility:visible!i
  #zaKeys{max-width:60%}#zaInfo{font-size:11px}#zaTop{top:8px}
 }
 `
-const tabs={orders:'调度',safety:'直报',plants:'舱务',rescue:'救援',signals:'全舰',log:'记录'}
+const tabs={orders:'调度',safety:'直报',plants:'舱务',rescue:'救援',power:'保障',signals:'全舰',log:'记录'}
 const esc=v=>String(v??'—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const btn=(op,t,cl='',disabled=false)=>`<button data-za="${op}" class="${cl}" ${disabled?'disabled':''}>${esc(t)}</button>`
 const row=(...v)=>`<div class="zaRow">${v.join('')}</div>`
@@ -101,7 +102,15 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   const r=$('View').getBoundingClientRect()
   const aspect=r.width/Math.max(1,r.height)
   cam.layers.set(idx===2?1:10+idx)
-  if(tab==='rescue'&&idx<2){
+  if(tab==='power'&&idx<2){
+   const scale=Math.max(1,1.75/aspect)
+   if(zoom){
+    cam.layers.enable(10);cam.layers.enable(11)
+    cam.fov=42;cam.position.set(119+24*scale,13+54*scale,74*scale);orbit.target.set(119,13,0)
+   }else{
+    cam.fov=43;cam.position.set(x-7*scale*sign,8*scale,(12+7*scale)*sign);orbit.target.set(x,-.48,11.9*sign)
+   }
+  }else if(tab==='rescue'&&idx<2){
    const u=b.short.x,scale=Math.max(1,1.62/aspect)
    if(zoom){
     cam.layers.enable(10);cam.layers.enable(11)
@@ -177,13 +186,34 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
    para('失电后只保告警与保护。恢复电热，再人工复位、核账和交回。'))+
    section('DC   /   主轴双闸','人员与撤离',
     kv('在舱 / 独立余氧',b.persons+' 人 · '+c.seconds(b)+' 秒'),
-    kv('可用出口',c.exits(b)+' / 2 · '+(b.occupants.join('、')||'空舱')),
+    kv('可用出口',c.exits(b)+' / '+(b.short.armed?3:2)+' · '+(b.occupants.join('、')||'空舱')),
     para(c.warning(b)||(b.cleared?'撤出清点 #'+b.cleared+' 已登记 · 独立氧未补充':'单口故障时原路改道，双口封闭时就地待援。')),
     ...b.locks.map(l=>kv(l.id+' · '+l.p.toFixed(1)+' kPa',l.failed?'关闭':l.outer?'外门动作':l.inner?'内门动作':'双门闭锁')),
     row(...b.locks.map(l=>btn('seal:'+l.id,l.id+(l.failed?' 复通':' 停用'))),btn('seal:axis',c.s.sealed?'主轴复通':'主轴封闭','stop')),
     para('复通后经可用前室步行返回主轴。人员撤出后重新核对，传送不能代替撤离。'),
     row(btn('route:ax118','步行至 X118'),btn('ctl:hard','就地硬停','stop')))+
    (s.manual||s.check?handover():'')+section('COMMS   /   指挥链','故障复核',row(btn('ctl:lost',s.link?'模拟失联':'恢复联系'),btn('ctl:mute',s.mute?'恢复采样':'中断 Z 采样')))
+ }
+ function energyView(){
+  const b=c.bays[idx],l=b.short,p=c.power,q=p.lines[idx],e=change.endurance(b)
+  const button=(k,t,cls)=>btn('branch:'+k,t,cls)
+  return section('POWER   /   '+b.id,b.label+' · '+b.mode,
+   kv('可用电量',b.cell.toFixed(3)+' / '+(b.battery*.8).toFixed(2)+' kWh'),bar(b.cell/(b.battery*.8)),
+   kv('可吸收热量',(b.buffer-b.heat).toFixed(2)+' / '+b.buffer+' MJ'),bar(1-b.heat/b.buffer),
+   kv('失电失冷可保',(!b.loop?'停流':e+' s')+' · '+b.hold+' kW'),
+   kv(l.id+' 预扣六轮动作',remaining(l)+' s'),
+   para((e<1800||remaining(l)<300?'低于复归条件 · 保留救援。':'')+(idx?'独立循环和 18 MJ 热储。原电池已替换。':'本地保安。主电或主泵失去后停止派工。')),
+   row(btn('ctl:feed:'+idx,d.grid.s.isolated.has(b.feed)?'合闸':'切断主供'),btn('ctl:cold:'+idx,b.cold?'断主冷却':'恢复主冷'),btn('ctl:restart:'+idx,'人工复位')),
+   row(idx?button('loop',b.loop?'停独立泵':'复位独立泵'):'',button('gate',l.breaker?'隔离短闸电源':'短闸复电')))+
+   section('FIRE   /   '+(idx?'右舷 X94':'左舷 X90'),'分舷隔离与直报',
+    ...p.lines.map((a,i)=>kv((i?'A':'Z')+' · '+(a.fire?'火区':a.tested?'监视中':'待检查'),(a.fuse?'馈电接通':'熔断')+' / '+(p.data(i)?'光路正常':'光路断开'))),
+    para(p.local.failure||'按本舷注入故障。灭火后冷却 18 秒，再验封、复接光路和馈电，最后回舱务复位。'),
+    row(button('fire','本舷失火','stop'),button('fight','灭火'),button('test',q.temperature?'冷却 '+Math.ceil(q.temperature*18)+' s':'验封绝缘')),
+    row(button('optic',q.optic?'断光路':'复通光路'),button('fuse',q.fuse?'断馈电':'复通馈电')),
+    kv('桥端报告',p.data(1)?'A 独立直报':'失去 A · 不允许代报'),
+    para('双网断开时就地保全。至 X100、118 或 161 的现场按钮硬停，不能反向授权。'),
+    row(btn('route:ax'+l.stop,'前往 X'+l.stop),btn('ctl:hard','就地硬停','stop')),
+    ...q.records.slice(0,3).map(r=>para(shipTime(r.time)+' '+r.msg)))
  }
  function rescueView(){
   const b=c.bays[idx]||c.bays[0],l=b.short,z=c.front.zones[b.i],v=c.front.state
@@ -236,7 +266,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   set('Info',A.alarm||'Z  '+c.bays[0].mode+'　 /　 A  '+c.bays[1].mode+'　 /　 '+status()+'　 ·　 '+(s.active.length+' 单执行中'))
   set('Msg',notice||s.note||'舰长拥有最高指挥权 · 点选任务可查看回执')
   if(pressed)return
-  const html=tab==='orders'?actionsView():tab==='safety'?safety():tab==='plants'?plant():tab==='rescue'?rescueView():tab==='log'?logs():
+  const html=tab==='orders'?actionsView():tab==='safety'?safety():tab==='plants'?plant():tab==='power'?energyView():tab==='rescue'?rescueView():tab==='log'?logs():
    section('TELEMETRY   /   '+source.length,'专业系统只读汇总',para((idx===1?'A 独立直读':'Z 现场采样')+' · 3 秒后失效。折叠面板不影响运行。'))+
     source.map(r=>section(r.id+'   /   '+(fresh(source,r.id,s.now)?shipTime(r.time):'过期或缺失'),r.value,para(r.owner+' · '+r.stop))).join('')
   if(html!==last){
@@ -247,7 +277,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  }
  function controls(){
   $('Tabs').innerHTML=Object.keys(tabs).map(k=>btn('tab:'+k,tabs[k],tab===k?'on':'')).join('')
-  $('Scene').innerHTML=row(...['宙斯','雅典娜','舰桥'].map((t,i)=>btn('scene:'+i,t,i===idx?'on':'')),idx===2?'':btn('zoom',tab==='rescue'?zoom?'近看':'看全轴':zoom?'全舱':'近看'),btn('route:'+(stations[idx]||'bridge'),'步行前往','do'))
+  $('Scene').innerHTML=row(...['宙斯','雅典娜','舰桥'].map((t,i)=>btn('scene:'+i,t,i===idx?'on':'')),idx===2?'':btn('zoom',tab==='power'?zoom?'近看':'看线束':tab==='rescue'?zoom?'近看':'看全轴':zoom?'全舱':'近看'),btn('route:'+(stations[idx]||'bridge'),'步行前往','do'))
  }
  function render(now){
   if(now-stamp>250||stamp<0){paint();stamp=now}
@@ -255,7 +285,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   if(v.width<1||v.height<1)return
   cam.aspect=v.width/v.height;cam.updateProjectionMatrix();orbit.update()
   const key=idx===2?Math.floor(now/1600):c.bays[idx].mode+' / '+c.bays[idx].drawer+' / '+c.bays[idx].locks.map(l=>l.inner+','+l.outer).join('|')
-  if(key===previous&&!redraw&&tab!=='rescue')return
+  if(key===previous&&!redraw&&tab!=='rescue'&&tab!=='power')return
   previous=key;redraw=false
   const fog=scene.fog,background=scene.background
   renderer.setViewport(v.left,innerHeight-v.bottom,v.width,v.height)
@@ -285,10 +315,11 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   else if(k==='reset'){zoom=0;reset()}
   else if(k==='zoom'){zoom=1-zoom;reset();controls()}
   else if(k==='route')return route(u)
-  else if(k==='scene'){show(+u,tab==='plants'||tab==='signals'||tab==='rescue'&&+u!==2?tab:undefined);return}
-  else if(k==='tab'){if(idx===2&&u==='rescue')return show(0,u);tab=u;zoom=0;reset();page=0;readA=idx===1;$('Data').scrollTop=0;controls()}
+  else if(k==='scene'){show(+u,tab==='plants'||tab==='signals'||['rescue','power'].includes(tab)&&+u!==2?tab:undefined);return}
+  else if(k==='tab'){if(idx===2&&['rescue','power'].includes(u))return show(0,u);tab=u;zoom=0;reset();page=0;readA=idx===1;$('Data').scrollTop=0;controls()}
   else if(k==='job'){ok=z.issue(u);if(s.pending.length&&tab==='orders')$('Data').scrollTop=0}
   else if(k==='ctl')ok=change.run(u,arg==null?undefined:+arg)
+  else if(k==='branch'){ok=change.run(k,[idx,u]);notice=ok?c.power.local.failure:'隔离未解除，先核对冷却、验封和闸口'}
   else if(k==='fault'||k==='assist'){
    ok=change.run(k,[idx,u])
    notice=k==='fault'?c.front.state.note:c.bays[idx].short.report
@@ -304,7 +335,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
   }
   if(ok&&k==='ctl'&&u==='take')$('Data').scrollTop=0
-  if(!ok&&!notice)notice=k==='job'&&s.link||u==='return'?s.note:u==='hard'?'仅限本人到主轴 X118 操作':'条件不满足 · 请核对链路、电热和门位'
+  if(!ok&&!notice)notice=k==='job'&&s.link||u==='return'?s.note:u==='hard'?'限本人在 X100、118、161 现场操作':'条件不满足 · 请核对链路、电热和门位'
   paint();wake()
  }
  window.addEventListener('keydown',e=>{

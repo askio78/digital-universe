@@ -1,3 +1,4 @@
+import {duration,remaining} from './forePower.js'
 import {evidence} from './zeusSignals.js'
 import {ratings} from './powerSpec.js'
 import {actions} from './zeusPolicy.js'
@@ -9,11 +10,13 @@ export function relief(d,z){
  // Releasing automated dispatch requires at least one full 1,800 s
  // refuge window, even if the main feeders have already returned.
  function endurance(b){
-  return Math.floor(Math.min(b.cell*3600/b.hold,(b.buffer-b.heat)*1000/b.hold)+1e-7)
+  return duration(b)
  }
  function blocker(){
   const g=d.grid,m=d.medical
   if(c.unsafe())return c.alarm()||'先撤出并完成清点'
+  if(c.power?.abnormal())return '先复通光路、分支与独立保安'
+  if(c.bays.some(b=>b.short&&remaining(b.short)<300))return '救援闸保安余量不足 300 秒'
   if(c.abnormal()||d.pressure.busy())return '先复通气密与退路'
   if(!s.link||!z.ready()||!z.review()||s.mute)return '恢复双舱和指挥链路'
   if(!g.main()||!g.pumps()||g.s.protect||g.s.low||g.s.temperature>=ratings.warnK||
@@ -40,9 +43,15 @@ export function relief(d,z){
   if(['hard','take','mute','lost','seal','cut','cold','restart','feed','revoke'].includes(k))reset()
   if(k==='hard'){
    const p=d.position()
-   if(!d.inside()||p.plane!=='axis'||Math.hypot(p.x-118,p.z)>1.1)return false
-   z.takeover();record('X118 就地硬停 · 停止智能下单，保留现场保障',null,'本地')
+   const x=[100,118,161].find(x=>Math.hypot(p.x-x,p.z)<=(x===118?1.1:.6))
+   if(!d.inside()||p.plane!=='axis'||!x||c.front?.unsafe(p))return false
+   z.takeover();record('X'+x+' 就地硬停 · 停止智能下单，保留现场保障',null,'本地')
    return true
+  }
+  if(k==='branch'){
+   if(!Array.isArray(n)||!c.power?.command(...n))return false
+   reset();s.check=true;s.auto=false;s.approval=s.grant=null
+   record(c.power.local.failure,null,'本地');return true
   }
   if(k==='fault'||k==='assist'){
    if(!s.link||!Array.isArray(n)||!c.bays[n[0]])return false
@@ -54,6 +63,7 @@ export function relief(d,z){
    return true
   }
   if(!s.link&&k!=='lost')return false
+  if(!['ack','lost','inspect','return','take'].includes(k)&&c.power?.data(0)===false)return false
   if(k==='inspect'){
    if(!s.check&&!s.manual)return false
    s.inventory=snapshot()
@@ -81,7 +91,7 @@ export function relief(d,z){
    if(!b)return false
    if(k==='restart'){if(!c.recover(b))return false}
    if(k==='tray')b.open=!b.open
-   if(k==='feed')d.grid.isolate(b.feed)
+   if(k==='feed'){if(!c.power.lines[n].fuse)return false;d.grid.isolate(b.feed)}
    if(k==='cold')b.cold=!b.cold
    if(k==='cut'){b.online=!b.online;b.trip=true}
    if(k!=='tray'){s.check=true;s.approval=s.grant=null}

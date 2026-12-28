@@ -158,6 +158,7 @@ function barrier(g,x){
 export function installFore(root,c){
  const entire=group(root),pressure=group(entire),service=group(entire),model=group(entire)
  entire.name='FZ + FA / 前轴分段救援'
+ const cableSync=cablePlant(entire,c)
  const walls=partitions.map(x=>barrier(pressure,x))
  skin(model,130.5,0,63,3.64,blue)
  const marks=partitions.slice(0,2).map((x,i)=>{
@@ -217,8 +218,47 @@ export function installFore(root,c){
  pressure.traverse(o=>{o.layers.set(1);o.layers.enable(10);o.layers.enable(11)})
  model.traverse(o=>{o.layers.set(10);o.layers.enable(11)})
  return ()=>{
+  cableSync()
   walls.forEach((update,i)=>update(c.front.closed(partitions[i])))
   marks.forEach((m,i)=>m.material.color.setHex(c.front.blocked(c.front.zones[i])?red:mint))
   for(const update of list)update()
  }
+}
+
+// Optical and power routes have separate sleeves. The optical display
+// lights only the live path. The bridge is still a shared endpoint.
+function cablePlant(root,c){
+ const tracks=fore.map(h=>{
+  const space=group(root),optic=group(space),feed=group(space),mark=group(space)
+  space.name=h.id+' / 分舷隔火套管'
+  const pts=dz=>h.wire.map(([x,y,z])=>[x,y,z+dz*h.d])
+  line(mark,h.wire,edge,.052)
+  line(optic,pts(.075),color(h.i),.041,true)
+  line(feed,pts(-.075),ice,.043,true)
+  for(const x of h.penetrations){
+   tube(mark,navy,[x-.12,1.75,-16.5],[x+.12,1.75,-16.5],.39)
+   for(const s of [-1,1])tube(mark,gold,[x+s*.11,1.75,-16.5],[x+s*.14,1.75,-16.5],.36,true)
+  }
+  for(const y of [24,25,26,28,28.33]){
+   tube(mark,steel,[h.terminal,y-.1,7.7*h.d],[h.terminal,y+.1,7.7*h.d],.39)
+   tube(mark,blue,[h.terminal,y,7.7*h.d],[h.terminal,y+.035,7.7*h.d],.4,true)
+  }
+  for(const a of [0,3,5,7])box(mark,navy,...h.wire[a],.53,.52,.56)
+  const fire=group(space)
+  for(const u of [0,3,5])box(fire,red,...h.wire[u],1.12,.85,.93,true)
+  for(const x of [h.stop]){
+   const d=h.i?1:-1
+   box(mark,navy,x+.88,-.26,1.43*d,.48,.79,.15)
+   box(mark,red,x+.88,-.2,1.34*d,.27,.21,.05,true)
+  }
+  pack(mark)
+  space.traverse(o=>{o.layers.set(1);o.layers.enable(10+h.i)})
+  return ()=>{
+   const a=c.power.lines[h.i]
+   optic.visible=c.power.data(h.i)
+   feed.visible=c.power.supply(c.bays[h.i])
+   fire.visible=a.fire
+  }
+ })
+ return ()=>tracks.forEach(f=>f())
 }

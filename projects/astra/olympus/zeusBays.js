@@ -1,3 +1,4 @@
+import {forePower,bankRating} from './forePower.js'
 import {shortLock,shortRescue} from './shortRescue.js'
 import {forePressure,cleanAir,matched} from './forePressure.js'
 import {decks,gates,study as S} from '../reviews/zeus-050/design.js'
@@ -20,13 +21,14 @@ export function loadCase(){
   inertiaX:sum(p=>p.t*(p.z**2+(6**2+3.6**2)/12)),proof:1.5*ref*1.6*2.32/4,corner:160}
 }
 export function bayControl(dc,grid){
- const bays=decks.map((b,i)=>({...b,i,feed:i?'athena':'zeus',online:true,trip:false,cold:true,
-  atmo:cleanAir(),short:shortLock(i),boost:0,cell:b.battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,occupants:[],incident:0,cleared:0,drawer:0,open:false,
+ const bays=decks.map((b,i)=>({...b,...(i?bankRating:{}),loop:true,i,feed:i?'athena':'zeus',online:true,trip:false,cold:true,
+  atmo:cleanAir(),short:shortLock(i),boost:0,cell:(i?bankRating:b).battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,occupants:[],incident:0,cleared:0,drawer:0,open:false,
   locks:gates(b).map((x,n)=>({x,id:b.id+(n+1),...cleanAir(),outer:0,inner:0,want:'',failed:false,cycles:0}))}))
  const locks=b=>[...b.locks,b.short]
  const all=bays.flatMap(locks)
  const s={sealed:false,revision:0}
  const changed=()=>{s.revision++;dc.s.revision++}
+ const power=forePower(bays,grid,changed)
  const front=forePressure(dc,changed)
  const rescue=shortRescue(bays,front,changed)
  const available=l=>l.short?rescue.enabled(bays[l.i]):!s.sealed&&!l.failed&&!front.blocked(front.zones[l.id[0]==='Z'?0:1])
@@ -73,7 +75,7 @@ export function bayControl(dc,grid){
   if(ok)census(b,p)
   return ok
  }
- const abnormal=()=>front.busy()||bays.some(b=>b.short.armed||b.short.receiver||b.short.drill)||s.sealed||all.some(l=>l.failed)
+ const abnormal=()=>power.abnormal()||front.busy()||bays.some(b=>b.short.armed||b.short.receiver||b.short.drill)||s.sealed||all.some(l=>l.failed)
  function fault(i,k,p=lastPosition){
   if(s.sealed||bays.some(b=>b.short.drill))return false
   const ok=front.control(i,k,[p,...crewPoints.map(a=>a.p)],all.some(l=>l.outer||l.inner||l.want))
@@ -152,19 +154,7 @@ export function bayControl(dc,grid){
   if(crew?.location)crewPoints=crew.list.filter(a=>cabinNodes.has(a.id)||cabinNodes.has(a.leg?.id)||a.id?.startsWith('ax')||a.leg?.id?.startsWith('ax'))
    .map(a=>({id:a.r.id,p:crew.location(a)}))
   for(const b of bays){
-   const powered=grid.main()>0&&grid.powered(b.feed)
-   const cooling=!!(grid.pumps()&&grid.powered('pump')&&b.cold||powered&&b.boost>0)
-   const running=b.online&&!b.trip&&powered&&cooling
-   if(!powered||!cooling)b.trip=true
-   b.mode=!b.online?'停用':running?'运行':powered||b.cell>0?'保安':'断电'
-   const hold=b.mode==='保安'
-   if(hold&&!powered)b.cell=Math.max(0,b.cell-b.hold*dt/3600)
-   if(powered&&b.cell<b.battery*.8)b.cell=Math.min(b.battery*.8,b.cell+dt*.9/3600)
-   const loss=running?b.kw:hold?b.hold:0
-   b.heat=Math.min(b.buffer,Math.max(0,b.heat+(loss-(cooling?b.cool:0))*dt/1000))
-   b.temp=298+24*b.heat/b.buffer
-   if(b.online&&(b.heat>=b.buffer-1e-9||b.temp>=322||!powered&&b.cell<1e-8))b.mode='断电'
-   b.boost=Math.max(0,b.boost-dt)
+   power.advance(b,dt)
    b.drawer=move(b.drawer,Number(b.open),dt*.5)
    census(b,p)
    // Shared bottle measured in person-seconds. No free refill on a
@@ -175,7 +165,9 @@ export function bayControl(dc,grid){
     b.air=Math.max(0,b.air-dt*b.persons)
     if(before&&!b.air)s.revision++
    }
+   const cycles=b.short.cycles
    const drill=rescue.run(b,dt)
+   if(drill)power.actuate(b,2*(b.short.cycles-cycles))
    for(const l of locks(b)){
     if(l.short&&drill)continue
     const a=l===current.l?p.z*b.d:Infinity
@@ -191,7 +183,7 @@ export function bayControl(dc,grid){
     }
     if(l.short&&(l.inner||l.outer))l.hold=0
     if(!l.inner&&!l.outer){
-     if(prev)l.cycles++
+     if(prev){l.cycles++;if(l.short)power.actuate(b,1)}
      if(l.short)l.hold=prev||!matched(l,side)||!available(l)?0:Math.min(5,l.hold+dt)
      l.p=move(l.p,ref,dt*2)
     }
@@ -199,12 +191,10 @@ export function bayControl(dc,grid){
   }
  }
  function recover(b){
-  if(!grid.main()||!grid.powered(b.feed)||!grid.pumps()||!grid.powered('pump')||!b.cold||b.heat>.1||!b.online)return false
+  if(!power.supply(b)||!power.cold(b)||!power.data(b.i)||!b.loop||b.heat>.1||!b.online)return false
   b.trip=false
   return true
  }
- function demand(){
-  return Object.fromEntries(bays.map(b=>[b.feed,(b.online?(b.trip?b.hold:b.kw):0)+Number(b.cell<b.battery*.8)+2*Number(b.boost>0)]))
- }
- return {bays,s,front,fault,rescue,assist,available,crewStep,advance,demand,request,hint,valid,locate,allowed,isolate,abnormal,recover,exits,trapped,pending,seconds,unsafe,alarm,warning}
+ const demand=power.demand
+ return {bays,s,power,front,fault,rescue,assist,available,crewStep,advance,demand,request,hint,valid,locate,allowed,isolate,abnormal,recover,exits,trapped,pending,seconds,unsafe,alarm,warning}
 }

@@ -24,7 +24,10 @@ test('Four proof-loaded frames, two separate feeders, no automatic restart',()=>
  grid.trip();q.bays.forEach(b=>b.cold=false)
  q.advance(1919);assert.deepEqual(q.bays.map(b=>b.mode),['保安','保安'])
  q.advance(1);assert.deepEqual(q.bays.map(b=>b.mode),['断电','保安'])
- q.advance(240);assert.deepEqual(q.bays.map(b=>b.mode),['断电','断电'])
+ q.advance(240);assert.deepEqual(q.bays.map(b=>b.mode),['断电','保安'])
+ // The old 3 kWh cell was replaced; never credit 2,160 s + 3,600 s.
+ q.advance(1439);assert.equal(q.bays[1].mode,'保安')
+ q.advance(1);assert.deepEqual(q.bays.map(b=>b.mode),['断电','断电'])
 })
 for(const [i,b] of decks.entries())test(b.id+' automatic pressure locks, alternate physical route and refuge',()=>{
  const {dc,control:q}=rig(),node=chart.nodes.get(stations[i])

@@ -11,6 +11,7 @@ function clearance(d,k){
   const b=cores.bays[Number(k==='reserve')]
   return !b.online||b.boost||!g.powered(b.feed)?'支路停用或已有备用泵工作':''
  }
+ if(cores.power?.low()||cores.power?.abnormal())return '保安余量或独立直报未恢复'
  if(pressure.s.id||cores.front?.busy()||cores.s.sealed||cores.unsafe())return '损管优先 · 通道隔离'
  if(k==='scan')return !g.powered('scan')||rail.scanBay||monitor.duty()||rail.patrols[0].manual&&!rail.patrols[0].done?'仓储占用或支路停用':''
  if(!g.powered('crew')||!g.powered('shop')||m.q.bed||m.s.training)return '人员或工位受限'
@@ -69,8 +70,8 @@ export function commandWatch(d,audit){
  const s={now:0,routine:true,link:true,epoch:1,serial:0,log:[],pending:[],active:[],history:[],manual:false,
   auto:false,paused:false,check:false,halt:false,grant:null,approval:null,feed:[],mute:false,next:0,note:''}
  let sampleAt=-1,hadMain=true,inRescue=false
- const ready=()=>z.mode==='运行'&&z.online&&!z.trip
- const review=()=>a.mode==='运行'&&a.online&&!a.trip
+ const ready=()=>d.cores.power?.data(0)!==false&&z.mode==='运行'&&z.online&&!z.trip
+ const review=()=>d.cores.power?.data(1)!==false&&a.mode==='运行'&&a.online&&!a.trip
  function sample(){
   if(!s.mute&&ready()){s.feed=observe(d,s.now);sampleAt=s.now}
  }
@@ -169,10 +170,10 @@ export function commandWatch(d,audit){
  }
  function advance(dt){
   s.now=d.watch.seconds
-  const emergency=d.cores.unsafe()||d.cores.front?.busy()
+  const emergency=d.cores.unsafe()||d.cores.front?.busy()||d.cores.power?.abnormal()||d.cores.power?.low()
   if(emergency&&!inRescue){
    invalidate();s.check=true;s.auto=false;s.inventory=null
-   record('计算舱人员待援 · 停止新单，撤出后核账',null,'本地')
+   record(d.cores.unsafe()?'计算舱人员待援 · 停止新单，撤出后核账':'前轴或保障降级 · 停止新单，复通后核账',null,'本地')
   }
   inRescue=emergency
   if(hadMain&&(!ready()||!review())){

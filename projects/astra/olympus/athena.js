@@ -43,13 +43,17 @@ export function supervisor(d){
  let old=''
  function advance(){
   const t=d.watch.seconds
-  if(!powered(a)){s.alarm='雅典娜直报中断 · 仅现场保护';s.bayRevision=null;old='';return}
+  if(!powered(a)||d.cores.power?.data(1)===false){s.alarm='雅典娜直报中断 · 仅现场保护';s.bayRevision=null;old='';return}
   if(t-s.last<.5&&s.bayRevision===d.cores.s.revision)return
   s.bayRevision=d.cores.s.revision
   s.last=t;s.feed=observe(d,t)
   const {grid,pressure,medical:m,mission,cores}=d,state=mission.live.state
   const q=evidence(d),b=manifest(state),j=state.forge
   const hazards=[
+   cores.power?.data(0)===false?'宙斯光路断开 · 雅典娜独立直报':'',
+   cores.front?.busy()?'前轴损管 · 禁止穿越故障段':'',
+   cores.power?.abnormal()?'核实火区、电源和本地保护':'',
+   cores.power?.low()?'保安时限不足 · 暂停新单':'',
    !powered(z)||z.mode!=='运行'?'宙斯离线 · 现场保持，人工接管':'',
    a.mode==='保安'?'仅保安直报 · 暂停高级复核':'',
    !grid.main()?'主电中断 · 现场保供':'',

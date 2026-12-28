@@ -1891,7 +1891,7 @@ if(location.hash==='#processWing'||location.hash==='#intake'||location.hash==='#
 }
 if(/^#(zeus|athena)/.test(location.hash)){
  const [name,page]=location.hash.slice(1).split('/')
- zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants','rescue'].includes(page)?page:undefined)
+ zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants','rescue','power'].includes(page)?page:undefined)
 }
 if(location.hash.startsWith('#medical'))asDesk.show(location.hash.slice(8).toLowerCase()||'intake',false)
 if(location.hash.startsWith('#gaia'))gaia.show(location.hash.slice(5).toLowerCase()||'crew')
