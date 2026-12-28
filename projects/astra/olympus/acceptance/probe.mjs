@@ -11,6 +11,8 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ relief:(...a)=>changeWatch.run(...a),
+ archive:read=>changeWatch.archive(read),
  dispatch:(kind,...p)=>zeus[kind](...p),
  command:()=>({s:zeus.s,bays:cores.bays,report:zeus.audit?.s,job:antsOnBoard.s.job}),
  signals:()=>({all:observe(devices,watch.seconds),live:evidence(devices),power:grid.s.draw,b1:mission.live.state.bLine?.loads||[],crew:crew.list.length,scan:rail.patrols[0].id}),

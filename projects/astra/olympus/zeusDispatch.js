@@ -68,7 +68,7 @@ export function commandWatch(d,audit){
  const [z,a]=d.cores.bays
  const s={now:0,routine:true,link:true,epoch:1,serial:0,log:[],pending:[],active:[],history:[],manual:false,
   auto:false,paused:false,check:false,halt:false,grant:null,approval:null,feed:[],mute:false,next:0,note:''}
- let sampleAt=-1
+ let sampleAt=-1,hadMain=true
  const ready=()=>z.mode==='运行'&&z.online&&!z.trip
  const review=()=>a.mode==='运行'&&a.online&&!a.trip
  function sample(){
@@ -116,7 +116,7 @@ export function commandWatch(d,audit){
   return true
  }
  function issue(kind,by='舰长'){
-  if(!Object.hasOwn(actions,kind))return false
+  if(!Object.hasOwn(actions,kind)||by!=='ZEUS'&&!s.link)return false
   const old=[...s.active,...s.pending].find(r=>r.kind===kind)
   if(old){record('已存在 · 仅查原单',old,by);return false}
   const r={kind,actor:'ZEUS',id:++s.serial,at:s.now,epoch:s.epoch,initiator:by}
@@ -169,6 +169,12 @@ export function commandWatch(d,audit){
  }
  function advance(dt){
   s.now=d.watch.seconds
+  if(hadMain&&(!ready()||!review())){
+   s.approval=s.grant=null
+   if(!ready())s.check=true
+   record('计算舱降级 · 复查在途设备',null,'本地')
+  }
+  hadMain=ready()&&review()
   if(s.now-sampleAt>=1||sampleAt<0)sample()
   audit?.advance(s,dt)
   for(const r of [...s.active]){

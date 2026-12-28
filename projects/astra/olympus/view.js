@@ -1,3 +1,5 @@
+import {supervisor} from './athena.js'
+import {relief} from './zeusRelief.js'
 import {commandWatch} from './zeusDispatch.js'
 import {observe,evidence} from './zeusSignals.js'
 import {commandRig} from './zeusRig.js'
@@ -316,7 +318,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.49.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.50.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()
@@ -1728,7 +1730,10 @@ const trafficState={
 const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()=>inside,wake})
 const guide=walkGuide(trafficState)
 devices.watch=watch;devices.chart=()=>guide.current()
-const zeus=devices.zeus=commandWatch(devices)
+devices.inside=()=>inside
+const athena=supervisor(devices)
+const zeus=devices.zeus=commandWatch(devices,athena)
+const changeWatch=relief(devices,zeus)
 const gaia=gaiaDesk({renderer,watch,home:homeWatch,crew,fleet:antsOnBoard,escape,guide,chooseRoute,release,wake,dc:pressure,position,inside:()=>inside})
 const asDesk=medicalDesk({renderer,watch,home:homeWatch,medical,guide,chooseRoute,release,wake,inside:()=>inside})
 const showCarry=clinicalPeople(scene,medical,()=>portOps.s.fit)
