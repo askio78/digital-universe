@@ -22,7 +22,7 @@ export function bayControl(dc,grid){
   boost:0,cell:b.battery*.8,heat:0,temp:298,mode:'运行',air:1800,persons:0,drawer:0,open:false,
   locks:gates(b).map((x,n)=>({x,id:b.id+(n+1),p:ref,outer:0,inner:0,want:'',failed:false,cycles:0}))}))
  const all=bays.flatMap(b=>b.locks)
- const s={sealed:false,verified:false}
+ const s={sealed:false}
  function locate(p){
   const b=bays.find(b=>room(p,b))
   if(!b)return {}

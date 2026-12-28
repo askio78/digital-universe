@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.50.0 宙斯与雅典娜
+
+[权责与实装](../../../docs/olympus/zeus.md)以舰长最高指挥为前提。运行图启用 passages 第五实参。保留四处改框、前室压差与门槛联锁，主轴封闭按原位待援。zeusPolicy 绑定授权，zeusSignals 只读，zeusDispatch 复用原设备，athena 直接从现场读取，zeusRelief 处理交回。Shift+Z 打开指挥台。公共调度、权限、跨区保护须全检，运行 acceptance/zeusRelease.py 并核两个独立证据记录。下一项先做母舰排查，未经舰长收尾签收不进入机务和子舰。
+
 ## V0.49.0 医疗与轮值
 
 [AS 医务段](../../../docs/olympus/medical.md)沿前环负弧部署。现役 passages 同时启用第三和第四实参。medicalSpec 控制坐标，medicalRoute 管护送，medicalPlant 用舰时，medicalIsolation 管门与电，medicalLedger 和 medicalWatch 分管工单和资格。隔离位禁传送，演练不改现役。复测 medical*.test.js、acceptance/medicalRelease.py 和 acceptance/medicalHandover.mjs，相关规则见依赖表。

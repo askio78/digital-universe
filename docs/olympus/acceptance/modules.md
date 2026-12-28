@@ -11,7 +11,7 @@
 | 编号 | 设施与职责 | 源文件 | 测试文件 | 关联 | 浏览器 | 触发完整验收的源文件 |
 |---|---|---|---|---|---|---|
 | FRAME | 舰体、龙骨与 K1 扩建 | hull keel keelPlan kits scale | keel kits scale | PORT HGR RING B1 | walk berth | hull keel |
-| TIME | 全舰舰时与主循环 | shipWatch view | shipWatch watch | GRID DC STOCK NAV | energy pilot | shipWatch view |
+| TIME | 全舰舰时与主循环 | shipWatch view | shipWatch watch | GRID DC STOCK NAV ZEUS | energy pilot | shipWatch view |
 | GRID | 普罗米修斯供能与散热 | powerDeck powerLink powerPanel powerScreen powerSpec powerView prometheus | powerBatch powerDeck powerEndurance powerLink prometheus | TIME DC DRIVE | energy | powerSpec powerLink prometheus |
 | DC | 舱压、双闸与损管 | damageKit damageOps damagePanel damageView pressure pressureBoundary pressureRig pressureSpec | damageOps evacuation pressure pressureRig | NAV EVA GRID | pressure | pressure pressureSpec pressureBoundary damageOps |
 | NAV | 全舰路网、换乘与工作点 | navigation passagePlot passages pathfinder walkGuide jumpPads travelPanel lift rescueLift rescueRail | passages passagePlot navigation jumpPads lift | DC EVA RING | walk pads | passages pathfinder navigation walkGuide |
@@ -41,6 +41,7 @@
 | CARGO | 物流、加工、检疫与卸料 | backhaul cargoCell cargoDeck cargoView dispatch feeder freight isolation logisticsHull processWing quarantine receiving refining supply | backhaul cargoCell cargoDeck dispatch freight isolation processWing quarantine receiving refining | R02 STOCK FLIGHT | water | — |
 | DRIVE | 推进、点火与设备间 | engineering service serviceDrive nozzles propulsion pulse | engineering propulsion pulse | GRID EVA | energy | — |
 | UI | 界面、三维规划与剖视 | atlas bridge hud shipPlan workHud | hud shipPlan workHud | NAV | — | — |
+| ZEUS | 宙斯调度与雅典娜监督 | zeusPolicy zeusBays zeusRig zeusSignals zeusDispatch athena zeusRelief zeusDesk | zeusPolicy zeusBays zeusSignals zeusDispatch | TIME GRID DC NAV GAIA R02 MED BOT FORGE B1 STOCK | walk pressure energy | zeusPolicy zeusBays zeusDispatch athena zeusRelief |
 | LOOK | 局部照明与材质 | lighting | — | — | — | — |
 
 ## 表外输入与现场检查
@@ -48,5 +49,6 @@
 - 全舰入口 `view.js`、公共库存与迁移、统一舰时、主电热控、全舰气密边界、主通路及主结构变更需立即完整验收。修改构建脚本或包锁、被运行版引用的星渊号工作台或原评审共用几何时，先按共享输入处理。单纯修改历史评审说明不改变实装。界面模板 `index.html` 需复核按钮、键位、窄屏、收放和现场操作。只改外观也要确认未改变尺寸、碰撞体、状态或可读性。
 - 水务与物流核查实采和演练隔离、领用与回收、计量、断点和唯一签收。M02、P-01、B1、HAD 共用 W06 柜，禁止一批两用。支根盲板、X02 封帽及断口保持原状。改动空间时查原位、抽换、移动包络和人员通路。母港 C 保留双侧短颈、加强筋、中央居中和侧舰水平。上置机库 B 保留人员、货运和直出分路。
 - G01、双井、通行面和密封边界涉及真实绕行与待援。HX-A 与 HX-B 共用上层，G01 全段隔离时下层到 HX-S。保留 R01 生活预留、A02 扩舱、工作面和检修位。新增人员后另核多人负荷，不能复用单人结论。
+- **V0.50.0 起**　双舱实体通行、备用电热、四级权限、独立直报与人工交回。另跑 acceptance/zeusRelease.py。改动授权、调度或跨区边界须全检。复查实采与演练隔离、舰长接管、B1 唯一签收、首件验零和双人护送。
 - **V0.45.0 起**　M01 固定分管、R02 / E02 旋转接口、W05 洁净罐、W06 回收、B1 和 P-01。核污物隔离、旋转扫掠、接驳与候车、罐号、清洗与复用、托盘及残料去向。新接口须新建专项。沿用原环驱动与改动全舰转动控制有不同风险，后者必须升级。已确认部分见[实装](../flow.md)，运行 acceptance/flowRelease.py。新布局仍须三维评审。
 - **V0.46.0 起**　ORE 在 LC-01 座下，实采单批。复用 C01、Q01、K01、R02 与货运支路。对 W05 锁轨、S04 顶口和 W06 首枚样件核原批、保位、读档、行程和人员侧操作。执行 [oreRelease.py](../../../projects/astra/olympus/acceptance/oreRelease.py)。B1 与 P-01 不收矿料。左舷工业舱保留。

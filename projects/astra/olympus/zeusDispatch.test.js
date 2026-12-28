@@ -7,7 +7,7 @@ import {initial} from './water.js'
 const grid=prometheus(),rail={},warehouse=warehouseWatch(rail)
 const pressure={s:{},busy:()=>false},cores=bayControl(pressure,grid)
 const d={grid,rail,pressure,cores,mission:{live:{state:initial()}},crew:{list:[]},watch:{seconds:0,warehouse},
- monitor:{duty:()=>null},medical:{q:{},board:{s:{}}},ants:{s:{}}}
+ monitor:{duty:()=>null},medical:{q:{},s:{},board:{s:{}}},ants:{s:{}}}
 const z=commandWatch(d),q=z.s
 function time(n){
  for(let i=0;i<n*4;i++){
@@ -32,6 +32,14 @@ assert.ok(!z.authority('approve',id))
 time(181)
 assert.equal(q.active.length,0)
 assert.equal(q.history.length,4)
+assert.ok(z.authority('auto'))
+time(1)
+assert.equal(q.active[0].initiator,'ZEUS')
+assert.ok(z.authority('lost'))
+time(25)
+assert.match(q.history[0].outcome.msg,/扫描完成/)
+assert.ok(z.authority('lost'))
+assert.ok(!z.issue('scan'))
 assert.ok(z.authority('take'))
 assert.ok(!z.issue('scan'))
 assert.ok(!z.issue('control'))

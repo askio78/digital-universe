@@ -19,7 +19,7 @@ REL = "projects/astra/olympus/"
 ANCHOR = "v0.44.0"
 BASE = "72ca795f1f998aa924118635bbd133e5eb4d59cd"
 REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "links", "limits")
-GEOMETRY = set("FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR".split())
+GEOMETRY = set("ZEUS FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR".split())
 # Actual build inputs outside olympus/ (including modules imported from reviews).
 EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",
@@ -39,7 +39,9 @@ EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "reviews/hades-043/baseline.js",
             "reviews/hades-043/illustration.js",
             "reviews/hades-043/surface.js",
-            "reviews/poseidon-044/plan.js")
+            "reviews/poseidon-044/plan.js",
+            "reviews/zeus-050/design.js", "reviews/zeus-050/interfaces.js",
+            "reviews/zeus-050/model.js")
 CORE = set("safety shipWatch powerLink pressure stores pilotLedger passages".split())
 RISKS = {"shared": "公共系统", "structure": "重大结构或跨区边界",
          "milestone": "里程碑", "uncertain": "无法界定影响"}

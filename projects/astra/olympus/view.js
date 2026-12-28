@@ -1,3 +1,4 @@
+import {zeusDesk} from './zeusDesk.js'
 import {supervisor} from './athena.js'
 import {relief} from './zeusRelief.js'
 import {commandWatch} from './zeusDispatch.js'
@@ -1736,6 +1737,9 @@ const zeus=devices.zeus=commandWatch(devices,athena)
 const changeWatch=relief(devices,zeus)
 const gaia=gaiaDesk({renderer,watch,home:homeWatch,crew,fleet:antsOnBoard,escape,guide,chooseRoute,release,wake,dc:pressure,position,inside:()=>inside})
 const asDesk=medicalDesk({renderer,watch,home:homeWatch,medical,guide,chooseRoute,release,wake,inside:()=>inside})
+const zaDesk=zeusDesk({scene,renderer,d:devices,change:changeWatch,chooseRoute,release,guide,wake,
+ available:()=>inside&&!boat.pilot()&&!gaia.open()&&!asDesk.open()&&!hf.open()&&!mission.active()&&!monitor.active()})
+$('zaEntry').onclick=$('zaOn').onclick=()=>zaDesk.show()
 const showCarry=clinicalPeople(scene,medical,()=>portOps.s.fit)
 $('medEntry').onclick=()=>asDesk.show('intake',false)
 $('medOn').onclick=()=>asDesk.show('intake',true)
@@ -1885,6 +1889,10 @@ if(location.hash==='#processWing'||location.hash==='#intake'||location.hash==='#
  if(location.hash==='#intake'){person.x=307.6;person.z=10.25;yaw=-.24;pitch=-.32}
  if(location.hash==='#wingEntry'){person.x=316;person.z=18;yaw=Math.PI;pitch=0}
 }
+if(/^#(zeus|athena)/.test(location.hash)){
+ const [name,page]=location.hash.slice(1).split('/')
+ zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants'].includes(page)?page:undefined)
+}
 if(location.hash.startsWith('#medical'))asDesk.show(location.hash.slice(8).toLowerCase()||'intake',false)
 if(location.hash.startsWith('#gaia'))gaia.show(location.hash.slice(5).toLowerCase()||'crew')
 if(location.hash==='#watch'){$('enter').click();visitStop(false)}
@@ -1960,6 +1968,7 @@ function animate(now){
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
  $('hfLocal').hidden=!inside||!forge.local
+ if(zaDesk.open()){if(mission.live.mining)monitor.draw(dt);zaDesk.render(now);return}
  if(asDesk.open()){if(mission.live.mining)monitor.draw(dt);asDesk.draw(now);return}
  if(gaia.open()){if(mission.live.mining)monitor.draw(dt);gaia.draw(now);return}
  if(hf.open()){if(mission.live.mining)monitor.draw(dt);hf.draw(now);return}

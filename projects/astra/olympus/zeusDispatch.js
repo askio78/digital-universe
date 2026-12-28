@@ -20,7 +20,7 @@ function clearance(d,k){
   return ''
  }
  const i=k==='ant'?3:1
- if(!m.board.eligible(i)||!crew.onPost(i))return '监护员离岗、疲劳或需补休'
+ if(!crew?.onPost?.(i)||!m.board.eligible(i))return '监护员离岗、疲劳或需补休'
  if(!pathsTo(d.chart(),crew.list[i].r.post,pressure).costs.has(d.chart().nodes.get('ax100')))return '监护岗通路中断'
  if(k==='ant')return ants.reason('steps')
  return !d.forge.canSurvey()?'首件已开单、演练占用或设备受限':''
