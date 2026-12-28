@@ -26,7 +26,13 @@ export function forePressure(dc,changed){
   if(Math.min(Math.abs(p.z),Math.abs(q.z))>1.25)return true
   return !zones.some(a=>blocked(a)&&Math.max(p.x,q.x)>=a.x-.43&&Math.min(p.x,q.x)<=a.x+20.43)
  }
- const note=(msg,ok=false)=>{state.note=msg;if(ok)changed();return ok}
+ const sync=()=>{
+  dc.s.foreActive=zones.some(active)
+  dc.s.forePumping=zones.some(z=>['fill','purge'].includes(z.phase))
+  dc.s.foreVoid=empty()
+ }
+ dc.s.foreStatus=()=>({zones:zones.map(z=>({...z})),...state})
+ const note=(msg,ok=false)=>{state.note=msg;if(ok){sync();changed()}return ok}
  function control(i,k,people=[],moving=false){
   if(!zones[i])return false
   const group=affected(i),z=zones[i]
@@ -104,6 +110,7 @@ export function forePressure(dc,changed){
    }
    if(zones.every(a=>!active(a)||a.phase==='ready'))break
   }
+  sync()
  }
  const empty=()=>zones.reduce((v,z)=>v+(P-z.p)*V/P,0)
  const closed=x=>zones.some(z=>blocked(z)&&(z.x===x||z.x+20===x))&&!(x===132&&state.jam)

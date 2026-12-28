@@ -240,7 +240,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
     para(p.local.failure||'按本舷注入故障。灭火后冷却 18 秒，再验封、复接光路和馈电，最后回舱务复位。'),
     row(button('fire','本舷失火','stop'),button('fight','灭火'),button('test',q.temperature?'冷却 '+Math.ceil(q.temperature*18)+' s':'验封绝缘')),
     row(button('optic',q.optic?'断光路':'复通光路'),button('fuse',q.fuse?'断馈电':'复通馈电')),
-    kv('桥端报告',p.data(1)?'A 独立直报':'失去 A · 不允许代报'),
+    kv('桥端报告',p.data(1)&&['保安','运行'].includes(c.bays[1].mode)?'A 独立直报':'失去 A · 不允许代报'),
     para('双网断开时就地保全。至 X100、118 或 161 的现场按钮硬停，不能反向授权。'),
     row(btn('route:ax'+l.stop,'前往 X'+l.stop),btn('ctl:hard','就地硬停','stop')),
     ...q.records.slice(0,3).map(r=>para(shipTime(r.time)+' '+r.msg)))
@@ -289,7 +289,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  }
  function paint(){
   const b=c.bays[idx],source=idx===1?A.feed:s.feed
-  set('Code',idx===2?'OLYMPUS–01     /     BR':(idx?'ATHENA    /    A':'ZEUS    /    Z')+'     ·     V0.50.1')
+  set('Code',idx===2?'OLYMPUS–01     /     BR':(idx?'ATHENA    /    A':'ZEUS    /    Z')+'     ·     V0.50.2')
   set('Title',idx===2?'舰桥  ·  指挥席':idx?'雅典娜  ·  独立监督':'宙斯  ·  核心调度')
   set('Sub',b?(b.d>0?'左舷':'右舷')+'  X'+b.x+'　/　'+b.mode+'　/　'+(b.drawer*1.1).toFixed(2)+' m':status())
   if(tab==='trim'){
@@ -319,8 +319,12 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   const v=$('View').getBoundingClientRect()
   if(v.width<1||v.height<1)return
   cam.aspect=v.width/v.height;cam.updateProjectionMatrix();orbit.update()
-  const key=idx===2?Math.floor(now/1600):c.bays[idx].mode+' / '+c.bays[idx].drawer+' / '+c.bays[idx].locks.map(l=>l.inner+','+l.outer).join('|')
-  if(key===previous&&!redraw&&tab!=='trim'&&tab!=='rescue'&&tab!=='power')return
+  // Telemetry and ship time are independent of the cutaway. Refresh on
+  // changed geometry or camera motion, including an opposite-side rescue.
+  const key=tab==='trim'?Math.floor(now/125):idx===2?Math.floor(now/1600):
+   c.s.revision+' / '+c.bays.map(b=>[b.mode,b.drawer,b.short.drill?.time,
+    ...[...b.locks,b.short].flatMap(l=>[l.inner,l.outer])].join(',')).join('|')
+  if(key===previous&&!redraw)return
   previous=key;redraw=false
   const fog=scene.fog,background=scene.background
   renderer.setViewport(v.left,innerHeight-v.bottom,v.width,v.height)
@@ -371,8 +375,8 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
   else if(k==='prev'||k==='next')page+=k==='prev'?-1:1
   else if(k==='alog'||k==='zlog'){page=0;readA=k==='alog'}
   else if(k==='export'){
-   const data={version:'0.50.1',shipTime:s.now,orders:[...s.active,...s.pending,...s.history],log:s.log,athena:A.log,actual:change.snapshot()}
-   const link=document.createElement('a');link.download='Olympus-0501-command.json'
+   const data={version:'0.50.2',shipTime:s.now,orders:[...s.active,...s.pending,...s.history],log:s.log,athena:A.log,actual:change.snapshot()}
+   const link=document.createElement('a');link.download='Olympus-0502-command.json'
    link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
   }

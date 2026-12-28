@@ -47,7 +47,7 @@ export function bayControl(dc,grid){
  const alarm=()=>bays.map(warning).filter(Boolean).join(' / ')
  // A door can be restored before anyone is out. Only a measured return
  // past the outer vestibule on a usable route closes that incident.
- let crewPoints=[],lastPosition
+ let crewPoints=[],lastPosition,complement
  const cabinNodes=new Set([...stations,...all.map(l=>l.id+'door')])
  function census(b,p){
   p??=lastPosition
@@ -70,12 +70,20 @@ export function bayControl(dc,grid){
   const b=bays[i]
   if(!b)return false
   census(b,p)
+  if(k==='receiver'&&!b.short.receiver&&complement!=null){
+   const occupied=new Set(bays.flatMap(q=>[...q.occupants,...q.short.waiting]))
+   const reserved=bays.filter(q=>q.short.receiver).length
+   if(complement-occupied.size<=reserved){
+    b.short.report='无独立接收员 · 保持闭锁并请求外援'
+    return false
+   }
+  }
   const near=q=>locate(q).l===b.short
   const ok=rescue.command(b,k,near(p)||crewPoints.some(q=>near(q.p)),normal(b))
   if(ok)census(b,p)
   return ok
  }
- const abnormal=()=>power.abnormal()||front.busy()||bays.some(b=>b.short.armed||b.short.receiver||b.short.drill)||s.sealed||all.some(l=>l.failed)
+ const abnormal=()=>power.abnormal()||front.busy()||bays.some(b=>b.short.failed||b.short.armed||b.short.receiver||b.short.drill)||s.sealed||all.some(l=>l.failed)
  function fault(i,k,p=lastPosition){
   if(s.sealed||bays.some(b=>b.short.drill))return false
   const ok=front.control(i,k,[p,...crewPoints.map(a=>a.p)],all.some(l=>l.outer||l.inner||l.want))
@@ -107,7 +115,8 @@ export function bayControl(dc,grid){
  function valid(x,z){
   if(Math.abs(z)<=S.axis)return false
   const b=bays[z<0?1:0],a=Math.abs(z)
-  if((Math.abs(x-b.x)>6.48&&Math.abs(x-b.short.x)>.85&&Math.abs(x-b.x)>7.5)||a>7.3)return false
+  const reach=(x-b.x)*b.d
+  if(reach>6.48||reach< -8.35||a>7.3)return false
   if(a>=5.63)return true
   const l=locks(b).find(q=>Math.abs(q.x-x)<=.47)
   if(!l||!available(l)||l.queue)return false
@@ -150,7 +159,8 @@ export function bayControl(dc,grid){
   if(!(dt>0&&Number.isFinite(dt)))return
   if(p)lastPosition=p
   const current=locate(p)
-  front.advance(dt);dc.s.foreVoid=front.empty()
+  front.advance(dt)
+  if(crew?.location)complement=1+crew.list.filter(a=>!a.transport).length
   if(crew?.location)crewPoints=crew.list.filter(a=>cabinNodes.has(a.id)||cabinNodes.has(a.leg?.id)||a.id?.startsWith('ax')||a.leg?.id?.startsWith('ax'))
    .map(a=>({id:a.r.id,p:crew.location(a)}))
   for(const b of bays){
@@ -178,7 +188,7 @@ export function bayControl(dc,grid){
     const prev=!!(l.inner||l.outer)
     for(const k of ['outer','inner']){
      const straddle=!clear(a,k==='outer'?outer:inner)||crewPoints.some(q=>locate(q.p).l===l&&!clear(q.p.z*b.d,k==='outer'?outer:inner))
-     const target=straddle&&l[k]===1||keep===k&&!l[k==='outer'?'inner':'outer']&&available(l)&&Math.abs(l.p-ref)<.25&&matched(l,k==='outer'?side:b.atmo)&&matched(b.atmo,side)&&(!l.short||l[k]>0||l.hold>=5)
+     const target=straddle&&l[k]===1||keep===k&&!l[k==='outer'?'inner':'outer']&&available(l)&&(l.short||Math.abs(l.p-ref)<.25)&&matched(l,k==='outer'?side:b.atmo)&&matched(b.atmo,side)&&(!l.short||l[k]>0||l.hold>=5)
      l[k]=move(l[k],Number(target),dt*1.8)
     }
     if(l.short&&(l.inner||l.outer))l.hold=0

@@ -82,6 +82,7 @@ export function forePower(bays,grid,changed){
   if(l.breaker){
    if(powered){
     l.cell=Math.min(.8,l.cell+dt*.45/3600)
+    if(!cooled&&l.online)l.heat=Math.min(4,l.heat+dt*.0008)
    }else if(l.online){
     const seconds=Math.min(dt,l.cell*3600/.8,cooled?dt:(4-l.heat)*1000/.8)
     l.cell=Math.max(0,l.cell-.8*seconds/3600)

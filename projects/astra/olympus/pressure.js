@@ -46,6 +46,7 @@ export function pressure(fit,gaia=false){
  function blocked(id,p){
   const z=zone(id)
   if(!z)return '未知气密区'
+  if(s.foreActive)return '请先完成前轴隔离与复通'
   if(s.id)return '请先完成 '+s.id+' 的隔离与复通'
   if(!s.powered)return '须先恢复保安电源'
   if(s.mask<600)return '个人氧不足 10 分钟 · 请先换瓶'
@@ -191,6 +192,7 @@ export function pressure(fit,gaia=false){
   let n=0
   if(t)n=['fill','fight'].includes(t.phase)||t.gates.some(g=>['clean','match'].includes(g.mode)) ? .28:.09
   if(s.lifts.size)n+=.08
+  if(s.foreActive)n+=s.forePumping?.28:.09
   return n
  }
  function tick(dt,p,powered){
@@ -298,7 +300,7 @@ export function pressure(fit,gaia=false){
  function snapshot(){
   return {mode:'simulation',shipSeconds:s.time,active:s.id,events:s.events.slice(),lifts:[...s.lifts.keys()],
    shelter:{...s.shelter},masked:s.masked,oxygenSeconds:s.mask,rescued:s.rescued,overdue:s.overdue,cycles:s.cycles,gasM3:s.gas,gasUsedM3:s.exhaust,
-   externalM3:s.external,balanceM3:balance(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
+   externalM3:s.external,balanceM3:balance(),front:s.foreStatus?.(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
     oxygenKPa:state(z.id).frac*state(z.id).p}))}
  }
  return {s,get zones(){return zones},zone,state,inside,busy,refit,blocked,isolate,fail,failed,fixLift,repair,

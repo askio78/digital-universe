@@ -1,4 +1,4 @@
-"""V0.50.1 safety interlocks. Disposable origin and ship clock, no real saves."""
+"""V0.50.2 safety interlocks. Disposable origin and ship clock, no real saves."""
 from walk import SHELL, WALK, sync_playwright
 import shutil
 

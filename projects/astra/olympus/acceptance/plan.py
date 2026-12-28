@@ -41,7 +41,7 @@ EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "reviews/hades-043/surface.js",
             "reviews/poseidon-044/plan.js",
             "reviews/zeus-050/design.js", "reviews/zeus-050/interfaces.js",
-            "reviews/zeus-050/model.js")
+            "reviews/zeus-050/model.js","reviews/rescue-201/design.js")
 CORE = set("safety shipWatch powerLink pressure stores pilotLedger passages".split())
 RISKS = {"shared": "公共系统", "structure": "重大结构或跨区边界",
          "milestone": "里程碑", "uncertain": "无法界定影响"}
@@ -275,6 +275,9 @@ def commands(result):
             lines.append(f"python3 -B {REL}acceptance/{script}Release.py")
     if result["core"] or "MED" in impacted:
         lines.append(f"node {REL}acceptance/medicalHandover.mjs")
+    if result["core"] or "ZEUS" in impacted:
+        for name in ("zeus", "closeout", "fore"):
+            lines.append(f"python3 -B {REL}acceptance/{name}Release.py")
     return lines
 
 

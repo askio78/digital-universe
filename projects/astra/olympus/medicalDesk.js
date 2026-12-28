@@ -55,7 +55,7 @@ const $=id=>document.getElementById('md'+id)
 export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,release,wake,inside}){
  const style=document.createElement('style');style.textContent=css;document.head.append(style)
  const host=document.createElement('div');host.id='medicalDesk';host.hidden=true
- host.innerHTML=`<div id="mdStage"></div><div id="mdTop"><div><div><small>OLYMPUS–01　 /　 ASCLĒPIOS　　 V0.50.1</small><h2 id="mdTitle"></h2></div>
+ host.innerHTML=`<div id="mdStage"></div><div id="mdTop"><div><div><small>OLYMPUS–01　 /　 ASCLĒPIOS　　 V0.50.2</small><h2 id="mdTitle"></h2></div>
  <div class="mdButtons">${btn('reset','复位')}${btn('close','返回母舰 ×')}</div></div><div id="mdNav"></div></div>
  <div id="mdFoot"><div><div id="mdState"></div><p id="mdTip"></p></div><div id="mdModes"></div></div>
  <div id="mdPanel"><div><small id="mdCode"></small><span id="mdClock"></span></div><div id="mdData"></div><div id="mdMsg" aria-live="polite"></div></div>`
@@ -212,7 +212,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   else if(k==='switch'){const o=v in w?w:s;o[v]=!o[v]}
   else if(k==='admit')info(home.trial()&&home.admit()?'已从 P01 登舰，等待抵达':home.s.reason)
   else if(k==='export'){
-   const blob=new Blob([JSON.stringify({version:'0.50.1',exercise:!live,clock:m.clock(),episode:q,ward:w,watch:m.board.s,legs:s.totals,journey:m.run?.s},null,2)],{type:'application/json'})
+   const blob=new Blob([JSON.stringify({version:'0.50.2',exercise:!live,clock:m.clock(),episode:q,ward:w,watch:m.board.s,legs:s.totals,journey:m.run?.s},null,2)],{type:'application/json'})
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Olympus-AS-049-'+(live?'watch':'practice')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
   }else if(k==='until'&&!live){m.until(+v);return show(+v<18?'duty':'iso')}
   else if(k==='meet'&&!live)m.tick(115)

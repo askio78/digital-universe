@@ -9,7 +9,7 @@ function clearance(d,k){
   g.s.temperature>=ratings.warnK||g.s.demand+.15>g.main()*ratings.mainMW)return '电热余量不足'
  if(k==='cool'||k==='reserve'){
   const b=cores.bays[Number(k==='reserve')]
-  return !b.online||b.boost||!g.powered(b.feed)?'支路停用或已有备用泵工作':''
+  return !b.online||b.boost||cores.power&&!cores.power.supply(b)||!g.powered(b.feed)?'支路停用或已有备用泵工作':''
  }
  if(cores.power?.low()||cores.power?.abnormal())return '保安余量或独立直报未恢复'
  if(pressure.s.id||cores.front?.busy()||cores.s.sealed||cores.unsafe())return '损管优先 · 通道隔离'

@@ -56,3 +56,15 @@ test('Low gas and air quality each block the command, the retained AX zone is in
  assert.equal(f.zones[0].phase,'fill')
  assert(!c.fault(0,'release'))
 })
+
+test('Existing life bus is charged for the shared pump, and DC snapshots retain both front sections',()=>{
+ const {dc,c}=rig()
+ assert.equal(dc.load(),0)
+ assert(c.fault(1,'smoke'));assert.equal(dc.load(),.09)
+ assert(dc.blocked('AX'))
+ assert(c.fault(1,'repair'));c.advance(1)
+ assert.equal(dc.load(),.28)
+ assert.equal(dc.snapshot().front.zones.length,2)
+ c.advance(40);assert(c.fault(1,'check'));assert(c.fault(1,'release'))
+ assert.equal(dc.load(),0);assert(!dc.blocked('AX'))
+})

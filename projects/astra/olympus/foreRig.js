@@ -56,7 +56,7 @@ function pod(g,b){
   tube(v,navy,[0,2,z],[0,2.3,z],.124)
  }
  line(v,[[0,2.25,.8],[0,2.25,-.8],[0,2.25,-1.25*d],[0,1.2,-1.25*d],[0,1.2,-1.44*d]],blue,.066)
- stencil(p,b.id+'3',x,-1.65,d*6.5,1.27,.69,mint)
+ stencil(p,b.id,x,-1.65,d*6.5,1.27,.69,mint)
  pack(p)
  return u=>{first(u?.inner??0);second(u?.outer??0)}
 }
@@ -95,12 +95,21 @@ export function openEnd(h){
   const inv=h.root.matrixWorld.clone().invert(),m=new T.Matrix4(),v=new T.Vector3()
   h.root.traverse(o=>{
    if(!o.isInstancedMesh)return
-   for(let j=0;j<o.count;j++){
+   const before=o.count
+   for(let j=before-1;j>=0;j--){
     o.getMatrixAt(j,m)
     v.setFromMatrixPosition(m.clone().premultiply(o.matrixWorld).premultiply(inv))
-    if(v.x< -6.84&&v.z>5.17&&v.z<7.88&&v.y<1.03)o.setMatrixAt(j,new T.Matrix4().makeScale(0,0,0))
+    if(v.x< -6.84&&v.z>5.17&&v.z<7.88&&v.y<1.03){
+     // Remove cut panels outright. Singular matrices corrupt GLB rotations.
+     o.getMatrixAt(--o.count,m)
+     if(j!==o.count)o.setMatrixAt(j,m)
+    }
    }
-   o.instanceMatrix.needsUpdate=true
+   if(o.count!==before){
+    o.instanceMatrix.needsUpdate=true
+    o.boundingBox=o.boundingSphere=null
+    if(!o.count)o.visible=false
+   }
   })
 
 }

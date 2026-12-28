@@ -80,3 +80,39 @@ test('Six real crew queue at Z3 and wait at X100 until individually accounted fo
  assert.equal(l.received.length,6)
  assert(!c.pending(b))
 })
+
+test('Twelve occupants need two independent receivers. Neither a second signature nor a robot replaces one.',()=>{
+ const {dc,c}=setup(),crew=crewWatch(()=>map,dc)
+ crew.add(13,true);crew.advance(.01,0)
+ for(const [j,a] of crew.list.entries()){a.id=stations[Number(j>=6)];a.wait=0;a.leg=null}
+ c.advance(.1,node('ax100'),crew)
+ assert(c.fault(0,'jam'));assert(c.fault(0,'leak'))
+ assert.deepEqual(c.bays.map(b=>b.persons),[6,6])
+ arm(c,0)
+ assert(!c.assist(1,'receiver'))
+ assert(!c.assist(1,'receipt'))
+ assert(c.assist(1,'fail'))
+ assert(!c.assist(1,'arm'))
+ assert(c.assist(0,'fail'))
+ assert(!c.assist(0,'receipt'))
+ c.advance(2,node('ax100'),crew)
+ for(const b of c.bays){
+  assert(c.trapped(b));assert(c.pending(b));assert.equal(b.short.received.length,0)
+  assert(!c.valid(b.x+b.d*6.79,b.d*6.5))
+ }
+})
+test('Two sides work concurrently when two independent operators are available',()=>{
+ const {dc,c}=setup(),crew=crewWatch(()=>map,dc)
+ crew.add(13,true);crew.advance(.01,0)
+ for(const [j,a] of crew.list.entries()){a.id=j<10?stations[j%2]:'ax161';a.wait=j<10?0:500;a.leg=null}
+ c.advance(.1,node('ax100'),crew)
+ assert(c.fault(0,'jam'));assert(c.fault(0,'smoke'))
+ arm(c,0);arm(c,1)
+ for(let k=0;k<2700&&!c.bays.every(b=>b.short.arrived.length===5);k++){
+  crew.advance(.1,k*.1);c.advance(.1,node('ax100'),crew)
+  for(const b of c.bays)assert(!b.short.inner||!b.short.outer)
+ }
+ assert.deepEqual(c.bays.map(b=>b.short.arrived.length),[5,5])
+ assert(c.assist(1,'receipt'));assert(c.pending(c.bays[0]))
+ assert(c.assist(0,'receipt'));assert(!c.unsafe())
+})

@@ -43,7 +43,7 @@
 | CARGO | 物流、加工、检疫与卸料 | backhaul cargoCell cargoDeck cargoView dispatch feeder freight isolation logisticsHull processWing quarantine receiving refining supply | backhaul cargoCell cargoDeck dispatch freight isolation processWing quarantine receiving refining | R02 STOCK FLIGHT | water | — |
 | DRIVE | 推进、点火与设备间 | engineering service serviceDrive nozzles propulsion pulse | engineering propulsion pulse | GRID EVA | energy | — |
 | UI | 界面、三维规划与剖视 | atlas bridge hud shipPlan workHud | hud shipPlan workHud | NAV | — | — |
-| ZEUS | 宙斯调度与雅典娜监督 | zeusPolicy zeusBays zeusRig zeusSignals zeusDispatch athena zeusRelief zeusDesk | zeusPolicy zeusBays zeusSignals zeusDispatch | TIME GRID DC NAV GAIA R02 MED BOT FORGE B1 STOCK | walk pressure energy | zeusPolicy zeusBays zeusDispatch athena zeusRelief |
+| ZEUS | 宙斯调度与雅典娜监督 | zeusPolicy zeusBays zeusRig zeusSignals zeusDispatch athena zeusRelief zeusDesk foreStructure forePressure foreRig forePower shortRescue shipBalance | zeusPolicy zeusBays zeusSignals zeusDispatch foreStructure forePressure forePower shortRescue shipBalance | TIME GRID DC NAV GAIA R02 MED BOT FORGE B1 STOCK | walk pressure energy | zeusPolicy zeusBays zeusDispatch athena zeusRelief foreStructure forePressure foreRig forePower shortRescue shipBalance |
 | LOOK | 局部照明与材质 | lighting | — | — | — | — |
 
 ## 表外输入与现场检查
