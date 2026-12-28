@@ -2,6 +2,10 @@
 
 ## 2026-12-28 · V0.50.2 · 档案 2.02　母舰收尾第二阶段
 
+发布 [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) · [验收输入](../olympus/acceptance/history/v0.50.2.json)。公共结构全检，369 项输入、34 项交付指纹。最末修正短闸地板编号、静态剖面重绘，复核门序、界面和模型。独立重建 863 个文件与正式版相同，重跑 35 个关键测试文件及医疗交班。旧版本保留。云盘回读取同版本私有报告。
+
+云端体检（UTC）　施工基线 b0de6a4，05:18 开始，06:05 复查，06:13 终检。4 核、16 GiB，终检使用 2.27 GiB，峰值 7.89 GiB。未出现内存耗尽，交换 0，可用盘从 4.75 到 3.52 GiB。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件渲染。固定管窄屏首轮超时，分组独立复跑桌面、窄屏和两个步行入口均通过。允许发布。
+
 舰长确认[双侧独立短闸](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/)。从 [2.01 / b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) 分六次施工。双侧独立短闸已接通，等待舰长体验与签收。#08 只复验前轴两舱，#10 采用可替换的质量预算。桥端共因、实测质量和机动许可仍待核定。
 
 [Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)

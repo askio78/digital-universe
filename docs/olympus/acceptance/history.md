@@ -16,6 +16,7 @@
 | 2026-12-27 | [V0.49.0](https://github.com/askio78/digital-universe/tree/v0.49.0) | [3378ccf](https://github.com/askio78/digital-universe/commit/3378ccf7bef03cda201ec38a22cb3a4294cbd885) | 第五版周期全检，合并结构、共享接口与医疗里程碑 | [342 项输入](history/v0.49.0.json)，115 个测试文件、128 + 2 站、双人转运、隔离接收、丙班带教和轮值补休。[医疗与边界](../medical.md) |
 | 2026-12-28 | [V0.50.0](https://github.com/askio78/digital-universe/tree/v0.50.0) | [8fce506](https://github.com/askio78/digital-universe/commit/8fce506df1999efcf5341179007f98cc15c6ac9d) | 第二轮第 1 版，公共调度、跨区结构及里程碑合并全检 | [357 项输入](history/v0.50.0.json)，119 个测试文件、131 + 2 站。双舱通行、原机派工、独立直报、双停接管与核账交回。[实装与边界](../zeus.md) |
 | 2026-12-28 | [V0.50.1](https://github.com/askio78/digital-universe/tree/v0.50.1) | [4f5c4d7](https://github.com/askio78/digital-universe/commit/4f5c4d77947d9aa059ca36869ff07e60b435fee6) | 母舰收尾第一阶段，公共联锁及生活账全检 | [357 项输入、17 项交付物](history/v0.50.1.json)，119 个源码测试文件、131 + 2 站。双口受困、交回、断水扩编和 175 小时短缺均复验。[结论与边界](../closeout-1.md) |
+| 2026-12-28 | [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) | [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) | 收尾第二阶段，前轴与跨系统结构全检 | [369 项输入、34 项交付指纹](history/v0.50.2.json)，124 个测试文件，10 个浏览器场景，Z3 / A3 实走，电热与双失联，192 组配平。[结论与边界](../closeout-2.md) |
 
 ## V0.44.0 完整验收基线
 

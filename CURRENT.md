@@ -10,6 +10,8 @@
 
 [六阶段与复验](docs/olympus/closeout-2.md) · [十组清单](docs/olympus/mother-audit.md) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)
 
+正式发布 [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) · [完整验收快照](docs/olympus/acceptance/history/v0.50.2.json) · [恢复](docs/library/RECOVERY.md)。程序复验通过，待舰长签收。
+
 ## 已交付
 
 - 关闭传送，先步行入双舱之一，等门闭合。Shift+Z → 救援，试中闸卡开、前轴失压。X112／132／152 分段，原 AX 保留。接氧、确认接收员、授权，经 Z3 至 X100 或 A3 至 X161，实际到达再签收。退授权、撤接应、封堵、保压、复核、确认复通，修复中闸。双护送是空舱演练。
