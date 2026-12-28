@@ -1,5 +1,24 @@
 # 数字宇宙 · 世界观与工程档案
 
+**档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [八阶段、取数与限制](space-206/README.md)
+
+### 母舰优先升级计划 · 2026-12-28
+
+1. **全舰空间总体规划**　复核双环、320 人日常及岗位、分区撤离与改装空间。先选剖面，保留原壳。
+2. **舰首综合指挥中心**　先修复 L01 穿门并复验，再评审双层分舱、专业操作台和紧急实体控制。
+3. **全舰实体通行**　统一舰长、舰员、工蚁、担架和货运的门禁、排队、占用、到站与绕行。
+4. **室内建筑与照明**　灯具有模型和供电，核昼夜、检修、应急、间接光和断电状态。
+5. **舰员与工蚁协作**　复用十二名国际舰员与五型工蚁，验证接班、进餐、休息、工单、避让与签收。
+6. **阿波罗与全舰能源**　重算满编与失效负荷。核内置双舱、十二瓣帆、普罗米修斯并网与排热。
+7. **生活保障与分批扩编**　按 13、40、80、160、320 人逐级核床位、工位、交通、物资、医疗、热控与撤离。
+8. **自主检查与综合验收**　自第二阶段持续接入。宙斯调度、雅典娜独立复核、舰长裁决，完成全检和恢复。
+
+优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。 2.03、2.05 原稿不撤销，继续暂停机务扩展、地表、子舰全面接通和远航。
+
+### 先前方案 · 档案 2.05
+
 **档案 2.05 · 阿波罗第二轮比选**　建议舰尾上层内置双舱，舰背展开分瓣式光电帆。外形与能力均待评审。保留 2.04 外挂稿，现役 V0.50.2 未施工改装。
 
 [新版三维](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/review.pdf) · [工作表 54–56](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/Olympus-Review-2.05.xlsx) · [空间、热控与风险](apollo-205/README.md)

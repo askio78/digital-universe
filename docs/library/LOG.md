@@ -1,5 +1,15 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · 档案 2.06 · 全舰空间与多层舰首
+
+**档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx)
+
+基线 ff240c4。登记八阶段与统一通行、交互、灯具标准，新增 8 章 24 视图、8 页图册和 57–61 页签。优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。
+
+10:44–10:55 UTC 体检，4 核上限、16 GiB，内存约 0.60 → 0.83 GiB，累计峰值 7.89 GiB，磁盘约 5.49 → 5.47 GiB 空闲，无交换，OOM 与强制终止 0。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 SwiftShader。8 项关联测试、133 个目的地图往返、静态几何及 24 视图专项通过，具备独立评审发布条件。无运行版修改。按原 00、03、08 增量留档，最终状态以独享报告为准。
+
 ## 2026-12-28 · 档案 2.05　阿波罗舰尾与外部获取比选
 
 **档案 2.05 · 阿波罗第二轮比选**　建议舰尾上层内置双舱，舰背展开分瓣式光电帆。外形与能力均待评审。保留 2.04 外挂稿，现役 V0.50.2 未施工改装。

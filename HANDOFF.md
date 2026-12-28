@@ -1,8 +1,12 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.05**
+**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.06**
 
-**阿波罗 2.05 · 第二轮比选，待确认，未施工。** 内部自产与外部获取职责已定，普罗米修斯管受电、储能、配电、热控和保安。拟由[外挂原稿](docs/olympus/apollo-204/README.md)改为原壳内置双舱与分瓣光电帆。[新版三维](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/review.pdf) · [工作表 54–56](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/Olympus-Review-2.05.xlsx) · [限制](docs/olympus/apollo-205/README.md)。2.03 试住及水务待确认。
+**档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
+
+全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。L01 穿门先修后开新站。人员离岗仍运行，禁用传送实走。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [八阶段与待确认项](docs/olympus/space-206/README.md) · [保留 2.05](docs/olympus/apollo-205/README.md)
 
 [Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
 

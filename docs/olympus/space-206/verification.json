@@ -1,0 +1,635 @@
+{
+  "edition": "2.06",
+  "basedOn": "ff240c47a3a25274ddf90f6ff645647114d5a68c",
+  "runtime": "v0.50.2",
+  "approvedForBuild": false,
+  "sha": "0583221f2fb1d27259a151f16a1ed8747c543654f3f3d0c2dff2873ae0ad0516",
+  "parts": 15183,
+  "registered": 380,
+  "survey": [
+    {
+      "choice": "A",
+      "cases": [
+        {
+          "margin": 0,
+          "bounds": [
+            90.5,
+            18,
+            0,
+            23,
+            4,
+            18
+          ],
+          "triangleHits": {
+            "L01 · 舰桥升降井": 134,
+            "01 · 舰首 / 指挥与导航": 6,
+            "L01-B · 右舷应急升降井": 388
+          },
+          "occupied": [
+            "L01",
+            "L01-B"
+          ],
+          "insideMainHullCentralBand": true
+        }
+      ]
+    },
+    {
+      "choice": "B",
+      "cases": [
+        {
+          "margin": 0,
+          "bounds": [
+            88.5,
+            26,
+            0,
+            13,
+            4,
+            16
+          ],
+          "triangleHits": {
+            "01 · 舰首 / 指挥与导航": 20,
+            "ZEUS + ATHENA / B": 1122
+          },
+          "occupied": [
+            "Z3-line5",
+            "Z3-firestop",
+            "A3-line5",
+            "A3-firestop"
+          ],
+          "insideMainHullCentralBand": false
+        }
+      ]
+    },
+    {
+      "choice": "C",
+      "cases": [
+        {
+          "margin": 0,
+          "bounds": [
+            88.5,
+            17,
+            0,
+            13,
+            4,
+            16
+          ],
+          "triangleHits": {},
+          "occupied": [],
+          "insideMainHullCentralBand": true
+        },
+        {
+          "margin": 1,
+          "bounds": [
+            88.5,
+            17,
+            0,
+            15,
+            6,
+            18
+          ],
+          "triangleHits": {},
+          "occupied": [],
+          "insideMainHullCentralBand": true
+        },
+        {
+          "margin": 2,
+          "bounds": [
+            88.5,
+            17,
+            0,
+            17,
+            8,
+            20
+          ],
+          "triangleHits": {},
+          "occupied": [],
+          "insideMainHullCentralBand": true
+        },
+        {
+          "margin": 2.5,
+          "bounds": [
+            88.5,
+            17,
+            0,
+            18,
+            9,
+            21
+          ],
+          "triangleHits": {},
+          "occupied": [],
+          "insideMainHullCentralBand": true
+        },
+        {
+          "margin": 3,
+          "bounds": [
+            88.5,
+            17,
+            0,
+            19,
+            10,
+            22
+          ],
+          "triangleHits": {
+            "L01 · 舰桥升降井": 13,
+            "01 · 舰首 / 指挥与导航": 8,
+            "L01-B · 右舷应急升降井": 4,
+            "ZEUS + ATHENA / B": 1498
+          },
+          "occupied": [
+            "L01",
+            "L01-B",
+            "Z3-line4",
+            "Z3-line5",
+            "A3-line4",
+            "A3-line5"
+          ],
+          "insideMainHullCentralBand": true
+        }
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "margin": 0,
+      "bounds": [
+        97.5,
+        17,
+        4.5,
+        5,
+        3.1,
+        2.42
+      ],
+      "triangleHits": {
+        "L01 · 舰桥升降井": 32
+      },
+      "occupied": [
+        "L01"
+      ],
+      "insideMainHullCentralBand": true
+    },
+    {
+      "margin": 0,
+      "bounds": [
+        97.5,
+        17,
+        -4.55,
+        5,
+        3.1,
+        2.42
+      ],
+      "triangleHits": {
+        "L01-B · 右舷应急升降井": 32
+      },
+      "occupied": [
+        "L01-B"
+      ],
+      "insideMainHullCentralBand": true
+    }
+  ],
+  "rings": [
+    {
+      "counts": {
+        "T": 16,
+        "H": 40,
+        "D": 12,
+        "M": 8,
+        "S": 8,
+        "L": 8,
+        "Q": 1,
+        "F": 3
+      },
+      "sectors": [
+        "THHHHHTDMSLQTHHHHHTDMSLFTHHHHHTDMSLFTHHHHHTDMSLF",
+        "THHHHHTDDMSLTHHHHHTDDMSLTHHHHHTDDMSLTHHHHHTDDMSL"
+      ],
+      "quarters": [
+        "THHHHHTDMSLQTHHHHHTDDMSL",
+        "THHHHHTDMSLFTHHHHHTDDMSL",
+        "THHHHHTDMSLFTHHHHHTDDMSL",
+        "THHHHHTDMSLFTHHHHHTDDMSL"
+      ],
+      "gross": 15360
+    },
+    {
+      "counts": {
+        "T": 16,
+        "G": 36,
+        "W": 16,
+        "B": 12,
+        "I": 8,
+        "F": 8
+      },
+      "sectors": [
+        "TGGGGWTWBBIFTGGGGWTWBBIFTGGGGWTWBBIFTGGGGWTWBBIF",
+        "TGGGGGTWWBIFTGGGGGTWWBIFTGGGGGTWWBIFTGGGGGTWWBIF"
+      ],
+      "quarters": [
+        "TGGGGWTWBBIFTGGGGGTWWBIF",
+        "TGGGGWTWBBIFTGGGGGTWWBIF",
+        "TGGGGWTWBBIFTGGGGGTWWBIF",
+        "TGGGGWTWBBIFTGGGGGTWWBIF"
+      ],
+      "gross": 15360
+    }
+  ],
+  "geometry": [
+    {
+      "floor": 97,
+      "ceiling": 94,
+      "arcAtCeiling": 12.304571226560023,
+      "accelMS2": 2.4832
+    },
+    {
+      "floor": 101,
+      "ceiling": 98,
+      "arcAtCeiling": 12.828170002158322,
+      "accelMS2": 2.5856000000000003
+    }
+  ],
+  "axial": [
+    {
+      "x": 201,
+      "interval": [
+        193,
+        209
+      ],
+      "radialPeak": 101.00000000000001
+    },
+    {
+      "x": 431,
+      "interval": [
+        423,
+        439
+      ],
+      "radialPeak": 101.00000000000001
+    }
+  ],
+  "rotationSamples": 361,
+  "area": 192,
+  "rooms": 328,
+  "accommodation": {
+    "assigned": 320,
+    "preserved": 3,
+    "float": 5,
+    "old": 317,
+    "dining": 128,
+    "peakWaitPerCommunity": 22
+  },
+  "shift": [
+    [
+      "舰桥与通讯",
+      12,
+      4,
+      4,
+      4,
+      8
+    ],
+    [
+      "动力与维修",
+      42,
+      14,
+      14,
+      14,
+      28
+    ],
+    [
+      "航空与机务",
+      36,
+      12,
+      12,
+      12,
+      24
+    ],
+    [
+      "生态与循环",
+      54,
+      18,
+      18,
+      18,
+      36
+    ],
+    [
+      "工业与物流",
+      48,
+      16,
+      16,
+      16,
+      32
+    ],
+    [
+      "医疗与损管",
+      30,
+      10,
+      10,
+      10,
+      20
+    ],
+    [
+      "生活服务",
+      42,
+      14,
+      14,
+      14,
+      28
+    ],
+    [
+      "科研与任务",
+      54,
+      18,
+      18,
+      18,
+      36
+    ]
+  ],
+  "loads": [
+    [
+      "前环社区",
+      28
+    ],
+    [
+      "后环生产",
+      26
+    ],
+    [
+      "舰首值守",
+      4
+    ],
+    [
+      "轴线及工业",
+      22
+    ],
+    [
+      "机库及母港",
+      12
+    ],
+    [
+      "医疗及机动",
+      14
+    ]
+  ],
+  "transit": [
+    {
+      "n": 78,
+      "cars": 1,
+      "cap": 1,
+      "cycle": 24,
+      "capacity": 37,
+      "minutes": 31.2
+    },
+    {
+      "n": 78,
+      "cars": 2,
+      "cap": 6,
+      "cycle": 60,
+      "capacity": 180,
+      "minutes": 7
+    },
+    {
+      "n": 78,
+      "cars": 1,
+      "cap": 6,
+      "cycle": 60,
+      "capacity": 90,
+      "minutes": 13
+    }
+  ],
+  "provisions": [
+    {
+      "rate": 0.8,
+      "n": 13,
+      "gross": 156,
+      "net": 31.2,
+      "oxygen": 10.92,
+      "food": 9.36,
+      "waste": 4.94,
+      "first7": 343.2,
+      "dry2": 312
+    },
+    {
+      "rate": 0.6,
+      "n": 13,
+      "gross": 156,
+      "net": 62.4,
+      "oxygen": 10.92,
+      "food": 9.36,
+      "waste": 4.94,
+      "first7": 530.4,
+      "dry2": 312
+    },
+    {
+      "rate": 0,
+      "n": 13,
+      "gross": 156,
+      "net": 156,
+      "oxygen": 10.92,
+      "food": 9.36,
+      "waste": 4.94,
+      "first7": 1092,
+      "dry2": 312
+    },
+    {
+      "rate": 0.8,
+      "n": 40,
+      "gross": 480,
+      "net": 96,
+      "oxygen": 33.6,
+      "food": 28.8,
+      "waste": 15.2,
+      "first7": 1056,
+      "dry2": 960
+    },
+    {
+      "rate": 0.6,
+      "n": 40,
+      "gross": 480,
+      "net": 192,
+      "oxygen": 33.6,
+      "food": 28.8,
+      "waste": 15.2,
+      "first7": 1632,
+      "dry2": 960
+    },
+    {
+      "rate": 0,
+      "n": 40,
+      "gross": 480,
+      "net": 480,
+      "oxygen": 33.6,
+      "food": 28.8,
+      "waste": 15.2,
+      "first7": 3360,
+      "dry2": 960
+    },
+    {
+      "rate": 0.8,
+      "n": 80,
+      "gross": 960,
+      "net": 192,
+      "oxygen": 67.2,
+      "food": 57.6,
+      "waste": 30.4,
+      "first7": 2112,
+      "dry2": 1920
+    },
+    {
+      "rate": 0.6,
+      "n": 80,
+      "gross": 960,
+      "net": 384,
+      "oxygen": 67.2,
+      "food": 57.6,
+      "waste": 30.4,
+      "first7": 3264,
+      "dry2": 1920
+    },
+    {
+      "rate": 0,
+      "n": 80,
+      "gross": 960,
+      "net": 960,
+      "oxygen": 67.2,
+      "food": 57.6,
+      "waste": 30.4,
+      "first7": 6720,
+      "dry2": 1920
+    },
+    {
+      "rate": 0.8,
+      "n": 160,
+      "gross": 1920,
+      "net": 384,
+      "oxygen": 134.4,
+      "food": 115.2,
+      "waste": 60.8,
+      "first7": 4224,
+      "dry2": 3840
+    },
+    {
+      "rate": 0.6,
+      "n": 160,
+      "gross": 1920,
+      "net": 768,
+      "oxygen": 134.4,
+      "food": 115.2,
+      "waste": 60.8,
+      "first7": 6528,
+      "dry2": 3840
+    },
+    {
+      "rate": 0,
+      "n": 160,
+      "gross": 1920,
+      "net": 1920,
+      "oxygen": 134.4,
+      "food": 115.2,
+      "waste": 60.8,
+      "first7": 13440,
+      "dry2": 3840
+    },
+    {
+      "rate": 0.8,
+      "n": 320,
+      "gross": 3840,
+      "net": 768,
+      "oxygen": 268.8,
+      "food": 230.4,
+      "waste": 121.6,
+      "first7": 8448,
+      "dry2": 7680
+    },
+    {
+      "rate": 0.6,
+      "n": 320,
+      "gross": 3840,
+      "net": 1536,
+      "oxygen": 268.8,
+      "food": 230.4,
+      "waste": 121.6,
+      "first7": 13056,
+      "dry2": 7680
+    },
+    {
+      "rate": 0,
+      "n": 320,
+      "gross": 3840,
+      "net": 3840,
+      "oxygen": 268.8,
+      "food": 230.4,
+      "waste": 121.6,
+      "first7": 26880,
+      "dry2": 7680
+    }
+  ],
+  "plan": [
+    [
+      "全舰空间总体规划",
+      "复核双环、320 人日常及岗位、分区撤离与改装空间。先选剖面，保留原壳。"
+    ],
+    [
+      "舰首综合指挥中心",
+      "先修复 L01 穿门并复验，再评审双层分舱、专业操作台和紧急实体控制。"
+    ],
+    [
+      "全舰实体通行",
+      "统一舰长、舰员、工蚁、担架和货运的门禁、排队、占用、到站与绕行。"
+    ],
+    [
+      "室内建筑与照明",
+      "灯具有模型和供电，核昼夜、检修、应急、间接光和断电状态。"
+    ],
+    [
+      "舰员与工蚁协作",
+      "复用十二名国际舰员与五型工蚁，验证接班、进餐、休息、工单、避让与签收。"
+    ],
+    [
+      "阿波罗与全舰能源",
+      "重算满编与失效负荷。核内置双舱、十二瓣帆、普罗米修斯并网与排热。"
+    ],
+    [
+      "生活保障与分批扩编",
+      "按 13、40、80、160、320 人逐级核床位、工位、交通、物资、医疗、热控与撤离。"
+    ],
+    [
+      "自主检查与综合验收",
+      "自第二阶段持续接入。宙斯调度、雅典娜独立复核、舰长裁决，完成全检和恢复。"
+    ]
+  ],
+  "views": 24,
+  "routes": {
+    "existingRoundTrips": 133,
+    "check": [
+      "P01",
+      "S01",
+      "room1",
+      "room9",
+      "mess",
+      "wash",
+      "E02",
+      "bridge",
+      "emergency",
+      "dc1",
+      "dc2"
+    ],
+    "mainOff": true,
+    "bothOff": false,
+    "newLandingsTested": false
+  },
+  "outstandingL01": [
+    {
+      "hz": 10,
+      "time": 83.9,
+      "open": 0
+    },
+    {
+      "hz": 30,
+      "time": 83.733,
+      "open": 0
+    },
+    {
+      "hz": 60,
+      "time": 83.6,
+      "open": 0
+    }
+  ],
+  "limits": "静态三角面、占位、环面包络与现役图可达性。未验证新停站、承压、承力或载人。"
+}

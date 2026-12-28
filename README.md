@@ -1,5 +1,11 @@
 # Digital Universe · 三维资产库
 
+**档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [八阶段、取数与限制](docs/olympus/space-206/README.md)
+
+### 先前方案 · 档案 2.05
+
 **档案 2.05 · 阿波罗第二轮比选**　建议舰尾上层内置双舱，舰背展开分瓣式光电帆。外形与能力均待评审。保留 2.04 外挂稿，现役 V0.50.2 未施工改装。
 
 [新版三维](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/review.pdf) · [工作表 54–56](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/Olympus-Review-2.05.xlsx) · [空间、热控与风险](docs/olympus/apollo-205/README.md)

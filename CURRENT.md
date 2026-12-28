@@ -1,28 +1,12 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-28　/　档案 2.05　/　阿波罗舰尾比选**
+**2026-12-28　/　档案 2.06　/　全舰空间与多层舰首三维评审**
 
 [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) · [施工末段 96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433) · [原评审 2.01](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [施工前 b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) · [回退 V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/)
 
-[Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
+**档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
 
-[步行至宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/zeusCore) · [步行至雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/athenaCore) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#aboard) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus)
-
-[六阶段与复验](docs/olympus/closeout-2.md) · [十组清单](docs/olympus/mother-audit.md) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)
-
-正式发布 [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) · [完整验收快照](docs/olympus/acceptance/history/v0.50.2.json) · [恢复](docs/library/RECOVERY.md)。程序复验通过，待舰长签收。
-
-**档案 2.05 · 阿波罗第二轮比选**　建议舰尾上层内置双舱，舰背展开分瓣式光电帆。外形与能力均待评审。保留 2.04 外挂稿，现役 V0.50.2 未施工改装。
-
-[新版三维](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/review.pdf) · [工作表 54–56](https://askio78.github.io/digital-universe/docs/olympus/apollo-205/Olympus-Review-2.05.xlsx) · [候选与复核](docs/olympus/apollo-205/README.md)
-
-**档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。
-
-[三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx) · [分工与核算](docs/olympus/apollo-204/README.md)
-
-**档案 2.03 · 母舰收尾第三阶段，待舰长确认，未施工。** 现役 V0.50.2。#09 联算能源与试住，#14 验证生活和工业交接。推荐 B，优先局部双柜与应急保水，离泊先试三天另留两天。七加二目标不变，C 靠泊补能另审。
-
-[第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx) · [设计和取数](docs/olympus/life-203/README.md)。
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [专项取数](docs/olympus/space-206/README.md)
 
 ## 已交付
 
@@ -33,6 +17,6 @@
 
 ## 下一步
 
-等舰长审阅内置双舱、进坞重修与十二瓣采能。先核承力、质量与热控。405 K 假设下单侧散热不足以支撑原试住负荷，需原 G 组接替。另核登降与主轴共因、升降座卡滞、收纳和换装。2.04 外挂稿另有四道穿壳廊。两稿互斥，均未施工。PM-X1、X2 留空。全舰连续通行、B1 和人员离开后持续运行不变。
+全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。本轮只完成评审资料。优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。
 
-2.03 试住与水务保留。13 人预算 2.67765 MW，九日缺 786.14 GJ。能源混合方案 C 与靠泊补能 C 各自评审。沿用 #08、#09、#10、#14 和此前签收状态。机务、地表、三舰全面接通和远航继续暂停。
+等舰长确认再施工。保留 2.03 生活水务、2.05 内置双舱与十二瓣帆优先方向，未装机。#08、#09、#10、#14 等不销项。先完成容量、能源与自主运行验收，再由舰长决定是否恢复机务扩展、地表、三舰全面接通及远航。

@@ -1,5 +1,11 @@
 # 奥林匹斯号 · 母舰排查与收尾计划
 
+## 2.06 · 全舰空间优先，新增 L01 穿门 P0
+
+优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。 10、30、60 Hz 闭门穿越均复现，原 #01–04 独立保留。新站开通前复验防夹、断电、转运、到岗和低帧清点。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [八阶段计划](space-206/README.md)
+
 ## 2.05 · #09 舰尾与采能比选，未销项
 
 **档案 2.05 · 阿波罗第二轮比选**　建议舰尾上层内置双舱，舰背展开分瓣式光电帆。外形与能力均待评审。保留 2.04 外挂稿，现役 V0.50.2 未施工改装。 [比较与复算](apollo-205/README.md)。单侧排热与主轴共因仍未解决。#08、#10、#14 签收不变。
