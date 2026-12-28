@@ -1,5 +1,13 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-28 · 档案 2.04　阿波罗能源系统总体三维评审
+
+**档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx)
+
+更新工程档案、规范、命名、接口、建造表、决定、交接和恢复说明。复用现役机电层、舰体、通路图及 2.03 负荷。定位四个穿壳点，比较五组电量情景。复核 26 个视图，12 个关联测试通过。按二级方案记录并追加备份。未更新运行版。
+
 ## 2026-12-28 · 档案 2.03　母舰收尾第三阶段三维评审
 
 [第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx) · [评审依据](../olympus/life-203/README.md)。沿用 V0.50.2，施工和签收待确认。先按原包字节核对，清除 14 处临时恢复目录中 7,674 份解压副本，约 2.91 GiB。可用盘 2.68 → 5.60 GiB。原工程包、历史标签、用户存档和云盘备份不变。

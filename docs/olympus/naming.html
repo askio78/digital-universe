@@ -23,7 +23,7 @@ article:target{outline:2px solid var(--ice);outline-offset:2px;background:#10263
 <header><code>OLYMPUS-01　/　2.02</code><a href="https://askio78.github.io/digital-universe/docs/olympus/roadmap.html?rev=202">全舰建造计划 ↗</a></header>
 <main>
 <h1>全舰命名册</h1>
-<p>奥林匹斯级深空潜航母舰　·　V0.49.0 工程基线</p>
+<p>奥林匹斯级深空潜航母舰　·　V0.50.2 工程基线</p>
 <aside><b>一个名称对应一项职责。</b>　系统名说明谁负责，设施名说明在哪里处理，设备编号指向具体对象。现役 V0.50.2。定名不代表已建。<a href="roadmap.html#zeus">查看指挥权限和六阶段计划 ↗</a> · <a href="../../assets/olympus/versions/v0.50.2/#zeus/rescue">FZ / FA 救援 ↗</a> · <a href="../../assets/olympus/versions/v0.50.2/#zeus/bridge">舰桥指挥 ↗</a></aside>
 <div class="bar"><input type="search" id="query" aria-label="检索全舰命名册" placeholder="输入雅典娜、ATHENA、H01 或职责" autocomplete="off"><button id="clear">重置</button><output id="count" aria-live="polite"></output></div>
 <nav aria-label="名称类别">
@@ -58,7 +58,7 @@ article:target{outline:2px solid var(--ice);outline-offset:2px;background:#10263
 <article data-type="unit" data-alias="MYRMIDON"><b>工蚁<code>MYR-01</code></b><span>机器人型号。W01 至 W06 区分作业岗位，H01 三指手、H02 重载夹具属于末端工具。</span><i>已有作业演练</i></article>
 <article data-type="unit"><b>船坞设备位<code>H01 / H02</code></b><span>船坞 H01 为卷扬机组，船坞 H02 为重装预留位。调度或检索时须带上「船坞」。</span><i>静态模型 / 预留</i></article>
 <article data-type="reserve"><b>伊里斯<code>IRIS</code></b><span>通信系统。赫尔墨斯只负责导航和远航规划。</span><em>储备</em></article>
-<article data-type="reserve"><b>阿波罗<code>APOLLO</code></b><span>恒星能源采集，拟作为普罗米修斯的能源来源之一。</span><em>储备</em></article>
+<article data-type="system" data-alias="核聚变能源舱 恒星采集翼 内部自产 外部获取"><b>阿波罗<code>APOLLO</code></b><span>内部自产与外部获取。统管核聚变能源舱及恒星采集翼，净电交普罗米修斯受电。<a href="apollo-204/">三维评审</a></span><em>已定未建</em></article>
 <article data-type="reserve"><b>阿特拉斯<code>ATLAS</code></b><span>舰体结构管理。</span><em>储备</em></article>
 <article data-type="reserve"><b>谟涅摩叙涅<code>MNEMOSYNE</code></b><span>资产档案与历史记录。</span><em>储备</em></article>
 </div>
@@ -77,7 +77,7 @@ article:target{outline:2px solid var(--ice);outline-offset:2px;background:#10263
 <p><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.46.0/#oreDrill">V0.46.0 得墨忒耳 ↗</a>　S04 货侧分趟领出，D–01 复秤，D–02 样件拆解。独立工业舱保留。</p>
 <p><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.47.0/#forgeDrill">V0.47.0 雅典娜与赫菲斯托斯 ↗</a>　雅典娜巡检和复扫，赫菲斯托斯制件。O2 的 02 号板压线护盖首件已验。</p>
 <aside style="width:min(94%,1080px);margin:1.5em auto">盖亚 · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaia">国际舰员与中文名册</a> · <a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.48.0/#gaiaFleet">工蚁机务</a> · <a href="gaia.md">实装说明</a>。员 G01 与外廊 G01 分属不同系统。W01 至 W06 为岗位，MYR 编号是调度本体。</aside>
-<footer><span>档案版 1.95　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/v0.43.0/docs/olympus/README.md#L44-L60">原始职责表 ↗</a></footer>
+<footer><span>档案版 2.04　·　储备名称的中文译名暂定</span><a href="https://github.com/askio78/digital-universe/blob/v0.43.0/docs/olympus/README.md#L44-L60">原始职责表 ↗</a></footer>
 <script>
 const query=document.querySelector('#query'),tabs=[...document.querySelectorAll('nav button')],rows=[...document.querySelectorAll('article')]
 let type='all'

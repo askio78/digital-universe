@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-28　/　档案 2.03　/　第三阶段三维评审**
+**2026-12-28　/　档案 2.04　/　阿波罗总体评审**
 
 [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) · [施工末段 96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433) · [原评审 2.01](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [施工前 b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) · [回退 V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/)
 
@@ -11,6 +11,10 @@
 [六阶段与复验](docs/olympus/closeout-2.md) · [十组清单](docs/olympus/mother-audit.md) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)
 
 正式发布 [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) · [完整验收快照](docs/olympus/acceptance/history/v0.50.2.json) · [恢复](docs/library/RECOVERY.md)。程序复验通过，待舰长签收。
+
+**档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx) · [分工与核算](docs/olympus/apollo-204/README.md)
 
 **档案 2.03 · 母舰收尾第三阶段，待舰长确认，未施工。** 现役 V0.50.2。#09 联算能源与试住，#14 验证生活和工业交接。推荐 B，优先局部双柜与应急保水，离泊先试三天另留两天。七加二目标不变，C 靠泊补能另审。
 
@@ -25,6 +29,6 @@
 
 ## 下一步
 
-待舰长确认 B 的范围。双环双舱基准在第 8,257 分钟停水务。离泊负荷预算 2.67765 MW，主供约 134.45 h，先试三日加两日。若七天靠泊净供 1.40 MW，再过两天可余 60.58 GJ，仅为另审条件。回水柜和净水柜拟占用前环两个角位，保留主廊，必须先核承载、回水功耗、支路与转运。工作表 28、29、48–50。
+等舰长评审双舷能源舱、独立折翼和分侧受电。尚未授权实装。四道短廊均需改壳，前部碰轴向承力节点。先核质量和承力、失压独立救援、余热与翼根净空。PM-X1、X2 留空。全舰连续通行、B1 和人员离开后持续运行不变。
 
-本次只读仿真，未批准入住、岸供或实装。#08 前轴以外共因、#10 实测配平和之前的签收状态保留。母舰优先，机务、地表、三舰全面接通和远航继续暂停。
+2.03 试住与水务保留。13 人预算 2.67765 MW，九日缺 786.14 GJ。能源混合方案 C 与靠泊补能 C 各自评审。沿用 #08、#09、#10、#14 和此前签收状态。机务、地表、三舰全面接通和远航继续暂停。

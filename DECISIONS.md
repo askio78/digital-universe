@@ -1,5 +1,13 @@
 # 奥林匹斯号 · 设计决定与复用入口
 
+## 阿波罗能源职责 · 2026-12-28
+
+**档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。
+
+舰长最高指挥。宙斯依授权调度，雅典娜独立核账并直报。阿波罗管理分舱库存、调理、采集、隔离及本地余热处置，普罗米修斯决定是否接入。按受电端净电结算一次，旧燃料、保安库存、未签收外供和预留试载不得重复或提前计入。
+
+[工程分工与接口](docs/olympus/apollo-204/README.md) · [三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx)。C 为自产结合采集的方向。双舱位置、翼展、库存、净功率、对接方式及试住条件均未签收。
+
 ## 母舰收尾第二阶段 · 2026-12-28
 
 舰长确认[档案 2.01 双侧独立短闸](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/)方案，按六阶段[接入 V0.50.2](docs/olympus/closeout-2.md)。原四口负责日常，Z3、A3 分向接应，保持原 AX。独立热储和分舷线路不改变最高指挥权。维护位、闲置槽与未装设备不计质量。力学、热控和烟气阈值是仿真输入，不能依据估算移动配重或宣布远航。

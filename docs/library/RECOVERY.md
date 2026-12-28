@@ -1,5 +1,9 @@
 # 版本保留与恢复
 
+## 档案 2.04 · 阿波罗三维评审
+
+保留前版，按下节恢复至 2.03（3486142），其增量 SHA-256 为 `cf70a5674dd712c3cea3d88f0e4404bab5f31031c4017c649240e242c6dad0c1`。再按本次短号核 08 目录的增量包、ZIP 注释、CRC 和逐文件摘要，叠加至独立目录，执行[离线复核](../../projects/astra/reviews/apollo-204/README.md)。回退止于 2.03。00 放设定、索引、工作表与复算，03 放三维、总图与图册，08 放增量、校验文件和独享报告。保留现役版本及全部历史。
+
 ## 档案 2.03　／　母舰收尾第三阶段评审
 
 [第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx)。独享原目录 00 放工程档案、手册索引、工作表和专项数据，03 放独立三维页、总图与 PDF，08 放评审增量、摘要和私有校验报告。按文件名短号取齐，核 SHA-256、ZIP 注释和 CRC 后恢复到空目录，勿覆盖个人项目。

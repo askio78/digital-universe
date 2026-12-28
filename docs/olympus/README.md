@@ -1,5 +1,11 @@
 # 数字宇宙 · 世界观与工程档案
 
+**档案 2.04 · 阿波罗 APOLLO**　舰长已确定内部自产与外部获取统一管理。双核聚变能源舱归内部，恒星采集翼归外部。普罗米修斯负责受电、配电、储能、整舰热控与保安，保留现役 G1、G2。布局待确认，未施工。
+
+[三维评审](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/review.pdf) · [计划表 51–53](https://askio78.github.io/digital-universe/docs/olympus/apollo-204/Olympus-Review-2.04.xlsx) · [职责与待审范围](apollo-204/README.md)
+
+### 前次评审 · 保留原记录
+
 **档案 2.03 · 母舰收尾第三阶段，待舰长确认，未施工。** 现役 V0.50.2。#09 联算能源与试住，#14 验证生活和工业交接。推荐 B，优先局部双柜与应急保水，离泊先试三天另留两天。七加二目标不变，C 靠泊补能另审。
 
 [第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx)
@@ -205,7 +211,7 @@ V0.45.0 洁污分流与旋转接口先按 M01、R02 / E02、W05、W06、B1 与 P
 | HERMES · 赫尔墨斯 | 导航与远航规划 | 用航程、可用能源与补给点估算航段余量 |
 | ASCLEPIUS · 阿斯克勒庇俄斯 | 医疗与长期健康 | 跟踪医疗物资消耗与补充周期 |
 
-命名储备包括通信系统 IRIS、恒星能源采集 APOLLO、结构管理 ATLAS 和资产档案 MNEMOSYNE。工坊平台与舰载制造系统共用赫菲斯托斯的名字，前者供创作者使用，后者属于舰内设定。
+阿波罗 APOLLO 已定名为内部自产与外部获取的统一能源系统，详见[总体评审](apollo-204/README.md)。命名储备包括通信系统 IRIS、结构管理 ATLAS 和资产档案 MNEMOSYNE。工坊平台与舰载制造系统共用赫菲斯托斯的名字，前者供创作者使用，后者属于舰内设定。
 
 ## 奥林匹斯号 · 工程版本记录
 
