@@ -1,0 +1,3357 @@
+{
+  "revision": "2.03",
+  "status": "review-only",
+  "baseline": "v0.50.2",
+  "live": {
+    "rings": 2,
+    "baseMW": 2.6159999999999997,
+    "thermalMJps": 4.360000000000005,
+    "budgetMJ": 1296000,
+    "days": 5.733944954128441,
+    "shortMJ": 286156.7999999998,
+    "startsAt": "fresh",
+    "dropAfterMinutes": 8257,
+    "shortage": 9441,
+    "h168": {
+      "bus": "应急机供电",
+      "life": true,
+      "water": false,
+      "waterKg": 0,
+      "oxygenKg": 35.56000000001422,
+      "foodKg": 30.479999999974474,
+      "blocked": true,
+      "reserveMJ": 644619.9590203539,
+      "fuel": 19.81202672441394,
+      "minutes": 10079.999998849828,
+      "balanceMJ": -0.00005414473844211898
+    }
+  },
+  "drop": {
+    "water": false,
+    "drawMW": 1.99,
+    "auxBudgetMJ": 540000
+  },
+  "peakMW": 4.4689,
+  "pumps": {
+    "essentialMW": 1.99,
+    "proposedMW": 2.0309,
+    "auxUpperHours": 73.859,
+    "startupMJ": 5.077,
+    "upsOutputMJ": 45.599999999999994,
+    "heatUpperMW": 4.062,
+    "radiation405": 6.578,
+    "limitMW": 11
+  },
+  "idle": 2.616,
+  "service": 2.67765,
+  "extraMJ": 5326.5599999999995,
+  "budget": 1296000,
+  "shoreMJ": 846720,
+  "minFeedMW": 1.299836,
+  "needMJ": 786140.64,
+  "directH": 134.446,
+  "supplies": [
+    [
+      5,
+      276,
+      180
+    ],
+    [
+      8,
+      182.4,
+      28.8
+    ],
+    [
+      13,
+      26.4,
+      -223.2
+    ]
+  ],
+  "cases": [
+    {
+      "policy": "A",
+      "n": 5,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 79,
+      "veto": [
+        "主供不足",
+        "待验超限",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 48,
+          "sealed": 12,
+          "electricMargin": 1069977.6,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 360,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 48,
+          "sealed": 24,
+          "electricMargin": 843955.2,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 348,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 48,
+          "sealed": 36,
+          "electricMargin": 617932.8,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 336,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 48,
+          "sealed": 48,
+          "electricMargin": 391910.4,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 324,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 48,
+          "sealed": 60,
+          "electricMargin": 165888,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 298,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 62,
+          "sealed": 72,
+          "electricMargin": -60134.4,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 238,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 110,
+          "sealed": 84,
+          "electricMargin": -286156.8,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 178,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 158,
+          "sealed": 96,
+          "electricMargin": -512179.2,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 118,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 206,
+          "sealed": 108,
+          "electricMargin": -738201.6,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "A",
+      "n": 5,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 79,
+      "veto": [
+        "主供不足",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 36,
+          "sealed": 24,
+          "electricMargin": 1069977.6,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 348,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 36,
+          "sealed": 48,
+          "electricMargin": 843955.2,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 324,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 36,
+          "sealed": 72,
+          "electricMargin": 617932.8,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 300,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 36,
+          "sealed": 96,
+          "electricMargin": 391910.4,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 276,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 36,
+          "sealed": 120,
+          "electricMargin": 165888,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 241.5,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 46.5,
+          "sealed": 144,
+          "electricMargin": -60134.4,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 181.5,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 82.5,
+          "sealed": 168,
+          "electricMargin": -286156.8,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 121.5,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 118.5,
+          "sealed": 192,
+          "electricMargin": -512179.2,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 61.5,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 154.5,
+          "sealed": 216,
+          "electricMargin": -738201.6,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "A",
+      "n": 8,
+      "rate": 0.8,
+      "firstShortHour": 199,
+      "blockedHours": 79,
+      "veto": [
+        "主供不足",
+        "待验超限",
+        "生活短缺",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 76.8,
+          "sealed": 19.2,
+          "electricMargin": 1069977.6,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 316.8,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 76.8,
+          "sealed": 38.4,
+          "electricMargin": 843955.2,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 297.6,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 76.8,
+          "sealed": 57.6,
+          "electricMargin": 617932.8,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 278.4,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 76.8,
+          "sealed": 76.8,
+          "electricMargin": 391910.4,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 259.2,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 76.8,
+          "sealed": 96,
+          "electricMargin": 165888,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 217.6,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 99.2,
+          "sealed": 115.2,
+          "electricMargin": -60134.4,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 121.6,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 176,
+          "sealed": 134.4,
+          "electricMargin": -286156.8,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 25.6,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 252.8,
+          "sealed": 153.6,
+          "electricMargin": -512179.2,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 273.28,
+          "sealed": 158.72,
+          "electricMargin": -738201.6,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "A",
+      "n": 8,
+      "rate": 0.6,
+      "firstShortHour": 176,
+      "blockedHours": 79,
+      "veto": [
+        "主供不足",
+        "生活短缺",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 57.6,
+          "sealed": 38.4,
+          "electricMargin": 1069977.6,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 297.6,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 57.6,
+          "sealed": 76.8,
+          "electricMargin": 843955.2,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 259.2,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 57.6,
+          "sealed": 115.2,
+          "electricMargin": 617932.8,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 220.8,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 57.6,
+          "sealed": 153.6,
+          "electricMargin": 391910.4,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 182.4,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 57.6,
+          "sealed": 192,
+          "electricMargin": 165888,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 127.2,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 74.4,
+          "sealed": 230.4,
+          "electricMargin": -60134.4,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 31.2,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 132,
+          "sealed": 268.8,
+          "electricMargin": -286156.8,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 0,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 150.72,
+          "sealed": 281.28,
+          "electricMargin": -512179.2,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 150.72,
+          "sealed": 281.28,
+          "electricMargin": -738201.6,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "A",
+      "n": 13,
+      "rate": 0.8,
+      "firstShortHour": 157,
+      "blockedHours": 79,
+      "veto": [
+        "主供不足",
+        "待验超限",
+        "生活短缺",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 124.8,
+          "sealed": 31.2,
+          "electricMargin": 1069977.6,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 244.8,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 124.8,
+          "sealed": 62.4,
+          "electricMargin": 843955.2,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 213.6,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 124.8,
+          "sealed": 93.6,
+          "electricMargin": 617932.8,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 182.4,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 124.8,
+          "sealed": 124.8,
+          "electricMargin": 391910.4,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 151.2,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 124.8,
+          "sealed": 156,
+          "electricMargin": 165888,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 83.6,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 161.2,
+          "sealed": 187.2,
+          "electricMargin": -60134.4,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 0,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 228.08,
+          "sealed": 203.92,
+          "electricMargin": -286156.8,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 0,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 228.08,
+          "sealed": 203.92,
+          "electricMargin": -512179.2,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 228.08,
+          "sealed": 203.92,
+          "electricMargin": -738201.6,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "A",
+      "n": 13,
+      "rate": 0.6,
+      "firstShortHour": 131,
+      "blockedHours": 79,
+      "veto": [
+        "封存超限",
+        "生活短缺",
+        "主供不足",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 93.6,
+          "sealed": 62.4,
+          "electricMargin": 1069977.6,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 213.6,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 93.6,
+          "sealed": 124.8,
+          "electricMargin": 843955.2,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 151.2,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 93.6,
+          "sealed": 187.2,
+          "electricMargin": 617932.8,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 88.8,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 93.6,
+          "sealed": 249.6,
+          "electricMargin": 391910.4,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 26.4,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 93.6,
+          "sealed": 312,
+          "electricMargin": 165888,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 0,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 82.92,
+          "sealed": 349.08,
+          "electricMargin": -60134.4,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 0,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 82.92,
+          "sealed": 349.08,
+          "electricMargin": -286156.8,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 0,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 82.92,
+          "sealed": 349.08,
+          "electricMargin": -512179.2,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 82.92,
+          "sealed": 349.08,
+          "electricMargin": -738201.6,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "B",
+      "n": 5,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 8,
+      "veto": [
+        "主供不足",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 48,
+          "sealed": 12,
+          "electricMargin": 1064651.04,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 360,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 48,
+          "sealed": 24,
+          "electricMargin": 833302.08,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 348,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 48,
+          "sealed": 36,
+          "electricMargin": 601953.12,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 336,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 48,
+          "sealed": 48,
+          "electricMargin": 370604.16,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 324,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 48,
+          "sealed": 60,
+          "electricMargin": 139255.2,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 312,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 48,
+          "sealed": 72,
+          "electricMargin": -92093.76,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 300,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 48,
+          "sealed": 84,
+          "electricMargin": -323442.72,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 288,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 48,
+          "sealed": 96,
+          "electricMargin": -554791.68,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 260,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 64,
+          "sealed": 108,
+          "electricMargin": -786140.64,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "B",
+      "n": 5,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 8,
+      "veto": [
+        "主供不足",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 36,
+          "sealed": 24,
+          "electricMargin": 1064651.04,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 348,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 36,
+          "sealed": 48,
+          "electricMargin": 833302.08,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 324,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 36,
+          "sealed": 72,
+          "electricMargin": 601953.12,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 300,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 36,
+          "sealed": 96,
+          "electricMargin": 370604.16,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 276,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 36,
+          "sealed": 120,
+          "electricMargin": 139255.2,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 252,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 36,
+          "sealed": 144,
+          "electricMargin": -92093.76,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 228,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 36,
+          "sealed": 168,
+          "electricMargin": -323442.72,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 204,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 36,
+          "sealed": 192,
+          "electricMargin": -554791.68,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 168,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 48,
+          "sealed": 216,
+          "electricMargin": -786140.64,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "B",
+      "n": 8,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 8,
+      "veto": [
+        "主供不足",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 76.8,
+          "sealed": 19.2,
+          "electricMargin": 1064651.04,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 316.8,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 76.8,
+          "sealed": 38.4,
+          "electricMargin": 833302.08,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 297.6,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 76.8,
+          "sealed": 57.6,
+          "electricMargin": 601953.12,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 278.4,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 76.8,
+          "sealed": 76.8,
+          "electricMargin": 370604.16,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 259.2,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 76.8,
+          "sealed": 96,
+          "electricMargin": 139255.2,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 240,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 76.8,
+          "sealed": 115.2,
+          "electricMargin": -92093.76,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 220.8,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 76.8,
+          "sealed": 134.4,
+          "electricMargin": -323442.72,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 201.6,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 76.8,
+          "sealed": 153.6,
+          "electricMargin": -554791.68,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 156.8,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 102.4,
+          "sealed": 172.8,
+          "electricMargin": -786140.64,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "B",
+      "n": 8,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 8,
+      "veto": [
+        "主供不足",
+        "封存超限",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 57.6,
+          "sealed": 38.4,
+          "electricMargin": 1064651.04,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 297.6,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 57.6,
+          "sealed": 76.8,
+          "electricMargin": 833302.08,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 259.2,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 57.6,
+          "sealed": 115.2,
+          "electricMargin": 601953.12,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 220.8,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 57.6,
+          "sealed": 153.6,
+          "electricMargin": 370604.16,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 182.4,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 57.6,
+          "sealed": 192,
+          "electricMargin": 139255.2,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 144,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 57.6,
+          "sealed": 230.4,
+          "electricMargin": -92093.76,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 105.6,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 57.6,
+          "sealed": 268.8,
+          "electricMargin": -323442.72,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 67.2,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 57.6,
+          "sealed": 307.2,
+          "electricMargin": -554791.68,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 9.6,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 76.8,
+          "sealed": 345.6,
+          "electricMargin": -786140.64,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "B",
+      "n": 13,
+      "rate": 0.8,
+      "firstShortHour": 214,
+      "blockedHours": 8,
+      "veto": [
+        "主供不足",
+        "保安耗尽",
+        "生活短缺"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 124.8,
+          "sealed": 31.2,
+          "electricMargin": 1064651.04,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 244.8,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 124.8,
+          "sealed": 62.4,
+          "electricMargin": 833302.08,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 213.6,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 124.8,
+          "sealed": 93.6,
+          "electricMargin": 601953.12,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 182.4,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 124.8,
+          "sealed": 124.8,
+          "electricMargin": 370604.16,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 151.2,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 124.8,
+          "sealed": 156,
+          "electricMargin": 139255.2,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 120,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 124.8,
+          "sealed": 187.2,
+          "electricMargin": -92093.76,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 88.8,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 124.8,
+          "sealed": 218.4,
+          "electricMargin": -323442.72,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 57.6,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 124.8,
+          "sealed": 249.6,
+          "electricMargin": -554791.68,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 154.24,
+          "sealed": 277.76,
+          "electricMargin": -786140.64,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "B",
+      "n": 13,
+      "rate": 0.6,
+      "firstShortHour": 131,
+      "blockedHours": 8,
+      "veto": [
+        "封存超限",
+        "生活短缺",
+        "主供不足",
+        "保安耗尽"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 93.6,
+          "sealed": 62.4,
+          "electricMargin": 1064651.04,
+          "inlet": 0
+        },
+        {
+          "day": 2,
+          "water": 213.6,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 93.6,
+          "sealed": 124.8,
+          "electricMargin": 833302.08,
+          "inlet": 0
+        },
+        {
+          "day": 3,
+          "water": 151.2,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 93.6,
+          "sealed": 187.2,
+          "electricMargin": 601953.12,
+          "inlet": 0
+        },
+        {
+          "day": 4,
+          "water": 88.8,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 93.6,
+          "sealed": 249.6,
+          "electricMargin": 370604.16,
+          "inlet": 0
+        },
+        {
+          "day": 5,
+          "water": 26.4,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 93.6,
+          "sealed": 312,
+          "electricMargin": 139255.2,
+          "inlet": 0
+        },
+        {
+          "day": 6,
+          "water": 0,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 72,
+          "sealed": 360,
+          "electricMargin": -92093.76,
+          "inlet": 0
+        },
+        {
+          "day": 7,
+          "water": 0,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 43.2,
+          "sealed": 388.8,
+          "electricMargin": -323442.72,
+          "inlet": 0
+        },
+        {
+          "day": 8,
+          "water": 0,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 25.92,
+          "sealed": 406.08,
+          "electricMargin": -554791.68,
+          "inlet": 0
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 18.248,
+          "sealed": 413.752,
+          "electricMargin": -786140.64,
+          "inlet": 0
+        }
+      ]
+    },
+    {
+      "policy": "C",
+      "n": 5,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 48,
+          "sealed": 12,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 360,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 48,
+          "sealed": 24,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 348,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 48,
+          "sealed": 36,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 336,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 48,
+          "sealed": 48,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 324,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 48,
+          "sealed": 60,
+          "electricMargin": 744055.2,
+          "inlet": 604800
+        },
+        {
+          "day": 6,
+          "water": 312,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 48,
+          "sealed": 72,
+          "electricMargin": 633666.24,
+          "inlet": 725760
+        },
+        {
+          "day": 7,
+          "water": 300,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 48,
+          "sealed": 84,
+          "electricMargin": 523277.28,
+          "inlet": 846720
+        },
+        {
+          "day": 8,
+          "water": 288,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 48,
+          "sealed": 96,
+          "electricMargin": 291928.32,
+          "inlet": 846720
+        },
+        {
+          "day": 9,
+          "water": 276,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 48,
+          "sealed": 108,
+          "electricMargin": 60579.36,
+          "inlet": 846720
+        }
+      ]
+    },
+    {
+      "policy": "C",
+      "n": 5,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 36,
+          "sealed": 24,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 348,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 36,
+          "sealed": 48,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 324,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 36,
+          "sealed": 72,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 300,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 36,
+          "sealed": 96,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 276,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 36,
+          "sealed": 120,
+          "electricMargin": 744055.2,
+          "inlet": 604800
+        },
+        {
+          "day": 6,
+          "water": 252,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 36,
+          "sealed": 144,
+          "electricMargin": 633666.24,
+          "inlet": 725760
+        },
+        {
+          "day": 7,
+          "water": 228,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 36,
+          "sealed": 168,
+          "electricMargin": 523277.28,
+          "inlet": 846720
+        },
+        {
+          "day": 8,
+          "water": 204,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 36,
+          "sealed": 192,
+          "electricMargin": 291928.32,
+          "inlet": 846720
+        },
+        {
+          "day": 9,
+          "water": 180,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 36,
+          "sealed": 216,
+          "electricMargin": 60579.36,
+          "inlet": 846720
+        }
+      ]
+    },
+    {
+      "policy": "C",
+      "n": 8,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 76.8,
+          "sealed": 19.2,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 316.8,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 76.8,
+          "sealed": 38.4,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 297.6,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 76.8,
+          "sealed": 57.6,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 278.4,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 76.8,
+          "sealed": 76.8,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 259.2,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 76.8,
+          "sealed": 96,
+          "electricMargin": 744055.2,
+          "inlet": 604800
+        },
+        {
+          "day": 6,
+          "water": 240,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 76.8,
+          "sealed": 115.2,
+          "electricMargin": 633666.24,
+          "inlet": 725760
+        },
+        {
+          "day": 7,
+          "water": 220.8,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 76.8,
+          "sealed": 134.4,
+          "electricMargin": 523277.28,
+          "inlet": 846720
+        },
+        {
+          "day": 8,
+          "water": 201.6,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 76.8,
+          "sealed": 153.6,
+          "electricMargin": 291928.32,
+          "inlet": 846720
+        },
+        {
+          "day": 9,
+          "water": 182.4,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 76.8,
+          "sealed": 172.8,
+          "electricMargin": 60579.36,
+          "inlet": 846720
+        }
+      ]
+    },
+    {
+      "policy": "C",
+      "n": 8,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [
+        "封存超限"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 57.6,
+          "sealed": 38.4,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 297.6,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 57.6,
+          "sealed": 76.8,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 259.2,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 57.6,
+          "sealed": 115.2,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 220.8,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 57.6,
+          "sealed": 153.6,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 182.4,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 57.6,
+          "sealed": 192,
+          "electricMargin": 744055.2,
+          "inlet": 604800
+        },
+        {
+          "day": 6,
+          "water": 144,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 57.6,
+          "sealed": 230.4,
+          "electricMargin": 633666.24,
+          "inlet": 725760
+        },
+        {
+          "day": 7,
+          "water": 105.6,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 57.6,
+          "sealed": 268.8,
+          "electricMargin": 523277.28,
+          "inlet": 846720
+        },
+        {
+          "day": 8,
+          "water": 67.2,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 57.6,
+          "sealed": 307.2,
+          "electricMargin": 291928.32,
+          "inlet": 846720
+        },
+        {
+          "day": 9,
+          "water": 28.8,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 57.6,
+          "sealed": 345.6,
+          "electricMargin": 60579.36,
+          "inlet": 846720
+        }
+      ]
+    },
+    {
+      "policy": "C",
+      "n": 13,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 124.8,
+          "sealed": 31.2,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 244.8,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 124.8,
+          "sealed": 62.4,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 213.6,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 124.8,
+          "sealed": 93.6,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 182.4,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 124.8,
+          "sealed": 124.8,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 151.2,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 124.8,
+          "sealed": 156,
+          "electricMargin": 744055.2,
+          "inlet": 604800
+        },
+        {
+          "day": 6,
+          "water": 120,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 124.8,
+          "sealed": 187.2,
+          "electricMargin": 633666.24,
+          "inlet": 725760
+        },
+        {
+          "day": 7,
+          "water": 88.8,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 124.8,
+          "sealed": 218.4,
+          "electricMargin": 523277.28,
+          "inlet": 846720
+        },
+        {
+          "day": 8,
+          "water": 57.6,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 124.8,
+          "sealed": 249.6,
+          "electricMargin": 291928.32,
+          "inlet": 846720
+        },
+        {
+          "day": 9,
+          "water": 26.4,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 124.8,
+          "sealed": 280.8,
+          "electricMargin": 60579.36,
+          "inlet": 846720
+        }
+      ]
+    },
+    {
+      "policy": "C",
+      "n": 13,
+      "rate": 0.6,
+      "firstShortHour": 131,
+      "blockedHours": 0,
+      "veto": [
+        "封存超限",
+        "生活短缺"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 93.6,
+          "sealed": 62.4,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 213.6,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 93.6,
+          "sealed": 124.8,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 151.2,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 93.6,
+          "sealed": 187.2,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 88.8,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 93.6,
+          "sealed": 249.6,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 26.4,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 93.6,
+          "sealed": 312,
+          "electricMargin": 744055.2,
+          "inlet": 604800
+        },
+        {
+          "day": 6,
+          "water": 0,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 72,
+          "sealed": 360,
+          "electricMargin": 633666.24,
+          "inlet": 725760
+        },
+        {
+          "day": 7,
+          "water": 0,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 43.2,
+          "sealed": 388.8,
+          "electricMargin": 523277.28,
+          "inlet": 846720
+        },
+        {
+          "day": 8,
+          "water": 0,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 25.92,
+          "sealed": 406.08,
+          "electricMargin": 291928.32,
+          "inlet": 846720
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 15.552,
+          "sealed": 416.448,
+          "electricMargin": 60579.36,
+          "inlet": 846720
+        }
+      ]
+    },
+    {
+      "policy": "C−",
+      "n": 5,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [
+        "主供不足"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 48,
+          "sealed": 12,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 360,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 48,
+          "sealed": 24,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 348,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 48,
+          "sealed": 36,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 336,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 48,
+          "sealed": 48,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 324,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 48,
+          "sealed": 60,
+          "electricMargin": 623095.2,
+          "inlet": 483840
+        },
+        {
+          "day": 6,
+          "water": 312,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 48,
+          "sealed": 72,
+          "electricMargin": 391746.24,
+          "inlet": 483840
+        },
+        {
+          "day": 7,
+          "water": 300,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 48,
+          "sealed": 84,
+          "electricMargin": 160397.28,
+          "inlet": 483840
+        },
+        {
+          "day": 8,
+          "water": 288,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 48,
+          "sealed": 96,
+          "electricMargin": -70951.68,
+          "inlet": 483840
+        },
+        {
+          "day": 9,
+          "water": 276,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 48,
+          "sealed": 108,
+          "electricMargin": -302300.64,
+          "inlet": 483840
+        }
+      ]
+    },
+    {
+      "policy": "C−",
+      "n": 5,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [
+        "主供不足"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 372,
+          "oxygen": 107.8,
+          "food": 92.4,
+          "space": 52.1,
+          "pending": 36,
+          "sealed": 24,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 348,
+          "oxygen": 103.6,
+          "food": 88.8,
+          "space": 50.2,
+          "pending": 36,
+          "sealed": 48,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 324,
+          "oxygen": 99.4,
+          "food": 85.2,
+          "space": 48.3,
+          "pending": 36,
+          "sealed": 72,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 300,
+          "oxygen": 95.2,
+          "food": 81.6,
+          "space": 46.4,
+          "pending": 36,
+          "sealed": 96,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 276,
+          "oxygen": 91,
+          "food": 78,
+          "space": 44.5,
+          "pending": 36,
+          "sealed": 120,
+          "electricMargin": 623095.2,
+          "inlet": 483840
+        },
+        {
+          "day": 6,
+          "water": 252,
+          "oxygen": 86.8,
+          "food": 74.4,
+          "space": 42.6,
+          "pending": 36,
+          "sealed": 144,
+          "electricMargin": 391746.24,
+          "inlet": 483840
+        },
+        {
+          "day": 7,
+          "water": 228,
+          "oxygen": 82.6,
+          "food": 70.8,
+          "space": 40.7,
+          "pending": 36,
+          "sealed": 168,
+          "electricMargin": 160397.28,
+          "inlet": 483840
+        },
+        {
+          "day": 8,
+          "water": 204,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 36,
+          "sealed": 192,
+          "electricMargin": -70951.68,
+          "inlet": 483840
+        },
+        {
+          "day": 9,
+          "water": 180,
+          "oxygen": 74.2,
+          "food": 63.6,
+          "space": 36.9,
+          "pending": 36,
+          "sealed": 216,
+          "electricMargin": -302300.64,
+          "inlet": 483840
+        }
+      ]
+    },
+    {
+      "policy": "C−",
+      "n": 8,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [
+        "主供不足"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 76.8,
+          "sealed": 19.2,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 316.8,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 76.8,
+          "sealed": 38.4,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 297.6,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 76.8,
+          "sealed": 57.6,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 278.4,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 76.8,
+          "sealed": 76.8,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 259.2,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 76.8,
+          "sealed": 96,
+          "electricMargin": 623095.2,
+          "inlet": 483840
+        },
+        {
+          "day": 6,
+          "water": 240,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 76.8,
+          "sealed": 115.2,
+          "electricMargin": 391746.24,
+          "inlet": 483840
+        },
+        {
+          "day": 7,
+          "water": 220.8,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 76.8,
+          "sealed": 134.4,
+          "electricMargin": 160397.28,
+          "inlet": 483840
+        },
+        {
+          "day": 8,
+          "water": 201.6,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 76.8,
+          "sealed": 153.6,
+          "electricMargin": -70951.68,
+          "inlet": 483840
+        },
+        {
+          "day": 9,
+          "water": 182.4,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 76.8,
+          "sealed": 172.8,
+          "electricMargin": -302300.64,
+          "inlet": 483840
+        }
+      ]
+    },
+    {
+      "policy": "C−",
+      "n": 8,
+      "rate": 0.6,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [
+        "主供不足",
+        "封存超限"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 336,
+          "oxygen": 105.28,
+          "food": 90.24,
+          "space": 50.96,
+          "pending": 57.6,
+          "sealed": 38.4,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 297.6,
+          "oxygen": 98.56,
+          "food": 84.48,
+          "space": 47.92,
+          "pending": 57.6,
+          "sealed": 76.8,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 259.2,
+          "oxygen": 91.84,
+          "food": 78.72,
+          "space": 44.88,
+          "pending": 57.6,
+          "sealed": 115.2,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 220.8,
+          "oxygen": 85.12,
+          "food": 72.96,
+          "space": 41.84,
+          "pending": 57.6,
+          "sealed": 153.6,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 182.4,
+          "oxygen": 78.4,
+          "food": 67.2,
+          "space": 38.8,
+          "pending": 57.6,
+          "sealed": 192,
+          "electricMargin": 623095.2,
+          "inlet": 483840
+        },
+        {
+          "day": 6,
+          "water": 144,
+          "oxygen": 71.68,
+          "food": 61.44,
+          "space": 35.76,
+          "pending": 57.6,
+          "sealed": 230.4,
+          "electricMargin": 391746.24,
+          "inlet": 483840
+        },
+        {
+          "day": 7,
+          "water": 105.6,
+          "oxygen": 64.96,
+          "food": 55.68,
+          "space": 32.72,
+          "pending": 57.6,
+          "sealed": 268.8,
+          "electricMargin": 160397.28,
+          "inlet": 483840
+        },
+        {
+          "day": 8,
+          "water": 67.2,
+          "oxygen": 58.24,
+          "food": 49.92,
+          "space": 29.68,
+          "pending": 57.6,
+          "sealed": 307.2,
+          "electricMargin": -70951.68,
+          "inlet": 483840
+        },
+        {
+          "day": 9,
+          "water": 28.8,
+          "oxygen": 51.52,
+          "food": 44.16,
+          "space": 26.64,
+          "pending": 57.6,
+          "sealed": 345.6,
+          "electricMargin": -302300.64,
+          "inlet": 483840
+        }
+      ]
+    },
+    {
+      "policy": "C−",
+      "n": 13,
+      "rate": 0.8,
+      "firstShortHour": null,
+      "blockedHours": 0,
+      "veto": [
+        "主供不足"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 124.8,
+          "sealed": 31.2,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 244.8,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 124.8,
+          "sealed": 62.4,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 213.6,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 124.8,
+          "sealed": 93.6,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 182.4,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 124.8,
+          "sealed": 124.8,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 151.2,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 124.8,
+          "sealed": 156,
+          "electricMargin": 623095.2,
+          "inlet": 483840
+        },
+        {
+          "day": 6,
+          "water": 120,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 124.8,
+          "sealed": 187.2,
+          "electricMargin": 391746.24,
+          "inlet": 483840
+        },
+        {
+          "day": 7,
+          "water": 88.8,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 124.8,
+          "sealed": 218.4,
+          "electricMargin": 160397.28,
+          "inlet": 483840
+        },
+        {
+          "day": 8,
+          "water": 57.6,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 124.8,
+          "sealed": 249.6,
+          "electricMargin": -70951.68,
+          "inlet": 483840
+        },
+        {
+          "day": 9,
+          "water": 26.4,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 124.8,
+          "sealed": 280.8,
+          "electricMargin": -302300.64,
+          "inlet": 483840
+        }
+      ]
+    },
+    {
+      "policy": "C−",
+      "n": 13,
+      "rate": 0.6,
+      "firstShortHour": 131,
+      "blockedHours": 0,
+      "veto": [
+        "封存超限",
+        "生活短缺",
+        "主供不足"
+      ],
+      "days": [
+        {
+          "day": 1,
+          "water": 276,
+          "oxygen": 101.08,
+          "food": 86.64,
+          "space": 49.06,
+          "pending": 93.6,
+          "sealed": 62.4,
+          "electricMargin": 1185611.04,
+          "inlet": 120960
+        },
+        {
+          "day": 2,
+          "water": 213.6,
+          "oxygen": 90.16,
+          "food": 77.28,
+          "space": 44.12,
+          "pending": 93.6,
+          "sealed": 124.8,
+          "electricMargin": 1075222.08,
+          "inlet": 241920
+        },
+        {
+          "day": 3,
+          "water": 151.2,
+          "oxygen": 79.24,
+          "food": 67.92,
+          "space": 39.18,
+          "pending": 93.6,
+          "sealed": 187.2,
+          "electricMargin": 964833.12,
+          "inlet": 362880
+        },
+        {
+          "day": 4,
+          "water": 88.8,
+          "oxygen": 68.32,
+          "food": 58.56,
+          "space": 34.24,
+          "pending": 93.6,
+          "sealed": 249.6,
+          "electricMargin": 854444.16,
+          "inlet": 483840
+        },
+        {
+          "day": 5,
+          "water": 26.4,
+          "oxygen": 57.4,
+          "food": 49.2,
+          "space": 29.3,
+          "pending": 93.6,
+          "sealed": 312,
+          "electricMargin": 623095.2,
+          "inlet": 483840
+        },
+        {
+          "day": 6,
+          "water": 0,
+          "oxygen": 46.48,
+          "food": 39.84,
+          "space": 24.36,
+          "pending": 72,
+          "sealed": 360,
+          "electricMargin": 391746.24,
+          "inlet": 483840
+        },
+        {
+          "day": 7,
+          "water": 0,
+          "oxygen": 35.56,
+          "food": 30.48,
+          "space": 19.42,
+          "pending": 43.2,
+          "sealed": 388.8,
+          "electricMargin": 160397.28,
+          "inlet": 483840
+        },
+        {
+          "day": 8,
+          "water": 0,
+          "oxygen": 24.64,
+          "food": 21.12,
+          "space": 14.48,
+          "pending": 25.92,
+          "sealed": 406.08,
+          "electricMargin": -70951.68,
+          "inlet": 483840
+        },
+        {
+          "day": 9,
+          "water": 0,
+          "oxygen": 13.72,
+          "food": 11.76,
+          "space": 9.54,
+          "pending": 15.552,
+          "sealed": 416.448,
+          "electricMargin": -302300.64,
+          "inlet": 483840
+        }
+      ]
+    }
+  ],
+  "geometry": {
+    "boxes": 330,
+    "space": {
+      "clean": [
+        25.04,
+        -4.68
+      ],
+      "grey": [
+        -25.04,
+        -4.68
+      ],
+      "wall": 0.28000000000000114,
+      "wet": 0.19499999999999962,
+      "dry": 0.670000000000001,
+      "back": 0.23500000000000004,
+      "lane": 1.7499999999999998
+    },
+    "seat": {
+      "x": 25.04,
+      "z": -4.68,
+      "w": 1.4,
+      "d": 0.86,
+      "h": 2.48,
+      "stroke": 0.7,
+      "stand": -3.05,
+      "clear": 1.05
+    },
+    "tank": {
+      "each": 180,
+      "limit": 162,
+      "seal": 324,
+      "r": 0.19,
+      "height": 1.6
+    },
+    "tests": [
+      {
+        "arc": -25.04,
+        "strokes": 71,
+        "bodySamples": 62,
+        "existingSideEntry": false,
+        "extraCentrelineM": 1.65,
+        "offAxisM": 3.05
+      },
+      {
+        "arc": 25.04,
+        "strokes": 71,
+        "bodySamples": 62,
+        "existingSideEntry": false,
+        "extraCentrelineM": 1.65,
+        "offAxisM": 3.05
+      }
+    ],
+    "places": 133,
+    "routes": [
+      {
+        "k": "depot",
+        "target": "R01QC",
+        "out": [
+          "depot",
+          "R02",
+          "R02-car",
+          "R02-base",
+          "ax431",
+          "ax387",
+          "g387",
+          "shopDoor",
+          "HX-B",
+          "g313",
+          "HX-A",
+          "labDoor",
+          "g245",
+          "ax245",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "ad0",
+          "ad1",
+          "ad2",
+          "ad3",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "ad3",
+          "ad2",
+          "ad1",
+          "ad0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax245",
+          "g245",
+          "labDoor",
+          "HX-A",
+          "g313",
+          "HX-B",
+          "shopDoor",
+          "g387",
+          "ax387",
+          "ax431",
+          "R02-base",
+          "R02-car",
+          "R02",
+          "depot"
+        ]
+      },
+      {
+        "k": "labWater",
+        "target": "R01QC",
+        "out": [
+          "labWater",
+          "M01",
+          "labDoor",
+          "g245",
+          "ax245",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "ad0",
+          "ad1",
+          "ad2",
+          "ad3",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "ad3",
+          "ad2",
+          "ad1",
+          "ad0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax245",
+          "g245",
+          "labDoor",
+          "M01",
+          "labWater"
+        ]
+      },
+      {
+        "k": "E02",
+        "target": "R01HOLD",
+        "out": [
+          "E02",
+          "R02",
+          "R02-car",
+          "R02-base",
+          "ax431",
+          "ax387",
+          "g387",
+          "shopDoor",
+          "HX-B",
+          "g313",
+          "HX-A",
+          "labDoor",
+          "g245",
+          "ax245",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "door0",
+          "door1",
+          "door2",
+          "door3",
+          "R01HOLD-turn",
+          "R01HOLD"
+        ],
+        "back": [
+          "R01HOLD",
+          "R01HOLD-turn",
+          "door3",
+          "door2",
+          "door1",
+          "door0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax245",
+          "g245",
+          "labDoor",
+          "HX-A",
+          "g313",
+          "HX-B",
+          "shopDoor",
+          "g387",
+          "ax387",
+          "ax431",
+          "R02-base",
+          "R02-car",
+          "R02",
+          "E02"
+        ]
+      },
+      {
+        "k": "grid",
+        "target": "R01QC",
+        "out": [
+          "grid",
+          "engine",
+          "ax524",
+          "ax431",
+          "ax387",
+          "g387",
+          "shopDoor",
+          "HX-B",
+          "g313",
+          "HX-A",
+          "labDoor",
+          "g245",
+          "ax245",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "ad0",
+          "ad1",
+          "ad2",
+          "ad3",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "ad3",
+          "ad2",
+          "ad1",
+          "ad0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax245",
+          "g245",
+          "labDoor",
+          "HX-A",
+          "g313",
+          "HX-B",
+          "shopDoor",
+          "g387",
+          "ax387",
+          "ax431",
+          "ax524",
+          "engine",
+          "grid"
+        ]
+      },
+      {
+        "k": "B1",
+        "target": "R01HOLD",
+        "out": [
+          "B1",
+          "ramp",
+          "junction",
+          "Q01",
+          "aisle",
+          "turn",
+          "landing",
+          "LC-01",
+          "ax316",
+          "ax313",
+          "ax309.5",
+          "ax303.4",
+          "ax268",
+          "ax245",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "door0",
+          "door1",
+          "door2",
+          "door3",
+          "R01HOLD-turn",
+          "R01HOLD"
+        ],
+        "back": [
+          "R01HOLD",
+          "R01HOLD-turn",
+          "door3",
+          "door2",
+          "door1",
+          "door0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax245",
+          "ax268",
+          "ax303.4",
+          "ax309.5",
+          "ax313",
+          "ax316",
+          "LC-01",
+          "landing",
+          "turn",
+          "aisle",
+          "Q01",
+          "junction",
+          "ramp",
+          "B1"
+        ]
+      },
+      {
+        "k": "room1",
+        "target": "R01QC",
+        "out": [
+          "room1",
+          "door0",
+          "R01",
+          "ad0",
+          "ad1",
+          "ad2",
+          "ad3",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "ad3",
+          "ad2",
+          "ad1",
+          "ad0",
+          "R01",
+          "door0",
+          "room1"
+        ]
+      },
+      {
+        "k": "mess",
+        "target": "R01QC",
+        "out": [
+          "mess",
+          "diningDoor",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "diningDoor",
+          "mess"
+        ]
+      },
+      {
+        "k": "wash",
+        "target": "R01HOLD",
+        "out": [
+          "wash",
+          "washDoor",
+          "R01HOLD-turn",
+          "R01HOLD"
+        ],
+        "back": [
+          "R01HOLD",
+          "R01HOLD-turn",
+          "washDoor",
+          "wash"
+        ]
+      },
+      {
+        "k": "zeusCore",
+        "target": "R01QC",
+        "out": [
+          "zeusCore",
+          "Z2door",
+          "ax122",
+          "ax142",
+          "ax150",
+          "ax153.5",
+          "ax161",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "ad0",
+          "ad1",
+          "ad2",
+          "ad3",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "ad3",
+          "ad2",
+          "ad1",
+          "ad0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax161",
+          "ax153.5",
+          "ax150",
+          "ax142",
+          "ax122",
+          "Z2door",
+          "zeusCore"
+        ]
+      },
+      {
+        "k": "athenaCore",
+        "target": "R01QC",
+        "out": [
+          "athenaCore",
+          "A2door",
+          "ax150",
+          "ax153.5",
+          "ax161",
+          "ax201",
+          "R01-base",
+          "R01-car",
+          "R01",
+          "ad0",
+          "ad1",
+          "ad2",
+          "ad3",
+          "R01QC-turn",
+          "R01QC"
+        ],
+        "back": [
+          "R01QC",
+          "R01QC-turn",
+          "ad3",
+          "ad2",
+          "ad1",
+          "ad0",
+          "R01",
+          "R01-car",
+          "R01-base",
+          "ax201",
+          "ax161",
+          "ax153.5",
+          "ax150",
+          "A2door",
+          "athenaCore"
+        ]
+      }
+    ],
+    "blockedBy": [
+      "R01-car",
+      "R02-car"
+    ],
+    "installed": {
+      "branch": 49.82200000000003,
+      "clean": 74.95,
+      "grey": 130.45000000000002,
+      "cleanTurn": 102.21999999999996,
+      "greyTurn": 123.61001077719088,
+      "labPath": 89.42200000000008
+    },
+    "flange": {
+      "clean": 436.1,
+      "waste": 437.34000000000003,
+      "pitch": 1.240000000000009,
+      "old": 5.8,
+      "axis": 6.2,
+      "inner": 6.55,
+      "seal": 7.15,
+      "outer": 7.78,
+      "width": 0.46,
+      "stroke": 1.45,
+      "turn": 39.269908169872416
+    },
+    "spareSeats": [
+      {
+        "k": 4,
+        "x": 438.58000000000004
+      },
+      {
+        "k": 1,
+        "x": 439.82000000000005
+      }
+    ],
+    "phases": 720
+  },
+  "lots": [
+    {
+      "id": "W05-α/01",
+      "lot": 15000,
+      "locked": 0,
+      "transit": 0,
+      "lab": 0,
+      "retain": 0,
+      "tail": 0,
+      "accepted": 0,
+      "quarantine": 0,
+      "state": 0,
+      "sign": "",
+      "hold": false,
+      "revision": 0
+    },
+    {
+      "id": "W05-α/01",
+      "lot": 10000,
+      "locked": 5000,
+      "transit": 0,
+      "lab": 0,
+      "retain": 0,
+      "tail": 0,
+      "accepted": 0,
+      "quarantine": 0,
+      "state": 1,
+      "sign": "",
+      "hold": false,
+      "revision": 1
+    },
+    {
+      "id": "W05-α/01",
+      "lot": 10000,
+      "locked": 0,
+      "transit": 0,
+      "lab": 4900,
+      "retain": 50,
+      "tail": 50,
+      "accepted": 0,
+      "quarantine": 0,
+      "state": 2,
+      "sign": "",
+      "hold": false,
+      "revision": 2
+    },
+    {
+      "id": "W05-α/01",
+      "lot": 10000,
+      "locked": 0,
+      "transit": 4900,
+      "lab": 0,
+      "retain": 50,
+      "tail": 50,
+      "accepted": 0,
+      "quarantine": 0,
+      "state": 3,
+      "sign": "",
+      "hold": false,
+      "revision": 3
+    },
+    {
+      "id": "W05-α/01",
+      "lot": 10000,
+      "locked": 0,
+      "transit": 0,
+      "lab": 0,
+      "retain": 50,
+      "tail": 50,
+      "accepted": 4900,
+      "quarantine": 0,
+      "state": 4,
+      "sign": "W05-α/01",
+      "hold": false,
+      "revision": 4
+    },
+    {
+      "id": "W05-α/01",
+      "lot": 10000,
+      "locked": 0,
+      "transit": 0,
+      "lab": 0,
+      "retain": 50,
+      "tail": 50,
+      "accepted": 0,
+      "quarantine": 4900,
+      "state": 5,
+      "sign": "W05-α/01-Q",
+      "hold": false,
+      "revision": 3
+    },
+    {
+      "id": "W05-α/01",
+      "lot": 10000,
+      "locked": 0,
+      "transit": 4900,
+      "lab": 0,
+      "retain": 50,
+      "tail": 50,
+      "accepted": 0,
+      "quarantine": 0,
+      "state": 3,
+      "sign": "",
+      "hold": true,
+      "revision": 3
+    }
+  ],
+  "grey": {
+    "capacity": 24,
+    "steps": 321
+  }
+}

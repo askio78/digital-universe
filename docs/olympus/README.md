@@ -1,5 +1,11 @@
 # 数字宇宙 · 世界观与工程档案
 
+**档案 2.03 · 母舰收尾第三阶段，待舰长确认，未施工。** 现役 V0.50.2。#09 联算能源与试住，#14 验证生活和工业交接。推荐 B，优先局部双柜与应急保水，离泊先试三天另留两天。七加二目标不变，C 靠泊补能另审。
+
+[第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx)
+
+### 现役运行基线
+
 **奥林匹斯号 V0.50.2　/　档案 2.02　/　母舰收尾第二阶段**
 
 [Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)

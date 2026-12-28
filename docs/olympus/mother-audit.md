@@ -1,5 +1,11 @@
 # 奥林匹斯号 · 母舰排查与收尾计划
 
+## 第三阶段评审　／　2026-12-28
+
+**档案 2.03 · 母舰收尾第三阶段，待舰长确认，未施工。** 现役 V0.50.2。#09 联算能源与试住，#14 验证生活和工业交接。推荐 B，优先局部双柜与应急保水，离泊先试三天另留两天。七加二目标不变，C 靠泊补能另审。
+
+[第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx) · [复算和后续安排](life-203/README.md)。第 29 页第 03 批。#09、#14 仅评审，未关闭。保留 1.99 原证据。
+
 ## 档案 2.02 · 第二阶段实装与全舰复验
 
 [施工和验收](closeout-2.md) · [计划表 28、29、44–47](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)。#05 供热、#06 火区、#07 失压在模拟版复验。双侧独立短闸已接通，等待舰长体验与签收。#08 只复验前轴两舱，#10 采用可替换的质量预算。桥端共因、实测质量和机动许可仍待核定。 #09 和第三批起的原清单保留。下列章节保留各自版本的初始状态。

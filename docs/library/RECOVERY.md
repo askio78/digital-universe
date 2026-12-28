@@ -1,5 +1,13 @@
 # 版本保留与恢复
 
+## 档案 2.03　／　母舰收尾第三阶段评审
+
+[第三阶段三维评审](https://askio78.github.io/digital-universe/docs/olympus/life-203/) · [图册](https://askio78.github.io/digital-universe/docs/olympus/life-203/review.pdf) · [计划表 48–50](https://askio78.github.io/digital-universe/docs/olympus/life-203/Olympus-Review-2.03.xlsx)。独享原目录 00 放工程档案、手册索引、工作表和专项数据，03 放独立三维页、总图与 PDF，08 放评审增量、摘要和私有校验报告。按文件名短号取齐，核 SHA-256、ZIP 注释和 CRC 后恢复到空目录，勿覆盖个人项目。
+
+1. 按下节合并 V0.50.2 五卷。解压所得 ZIP 对应 81d5f57，SHA-256 为 `40eab65467929a851a815441be99fd3aad82020b4b100a7eb6347d8adf2bf65c`。
+2. 叠加 2.02 验收增量 fe8c33b，SHA-256 为 `629a4606fba10721e0c6d45f9a7c1886cb7c9372e2abd0adde342a0cdfc56c61`。回退止于此步。
+3. 叠加 2.03 评审增量，核此次增量清单和[离线重建](../../projects/astra/reviews/life-203/README.md)。不变更运行标签。
+
 ## V0.50.2 · 档案 2.02
 
 1. 在空目录取 [v0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) 或云盘 08 同短号的五个分卷、恢复说明和校验报告。校验各卷后按 .001 至 .005 顺序合并再解 XZ 和 ZIP。核 ZIP 注释中的发布提交。无须 2.01 以前的包。保留旧版，勿覆盖原个人档。
