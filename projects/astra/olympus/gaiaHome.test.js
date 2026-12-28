@@ -48,3 +48,53 @@ raw=raw.replace('"oxygen":','"oxygen":999,"wrong":')
 assert.match(fresh().home.handover(true,storage),/校验失败/)
 assert.equal(b.home.s.stores.oxygen,a.home.s.stores.oxygen)
 console.log('PASS signed-out roster and conserved supplies, malformed stock refused')
+
+const near=(x,y)=>assert.ok(Math.abs(x-y)<1e-6,x+' ≠ '+y)
+const rates={water:12,oxygen:.84,food:.72,capacity:.38}
+function conserved(s){
+ near(s.water+s.gross-s.returned,432)
+ near(s.used+s.returned+s.due+s.delay.reduce((a,b)=>a+b,0),s.gross)
+ near(s.capacity+s.solid,54)
+}
+// The 175 h reproduction, with three different frame partitions.
+for(const step of [3600,60,301]){
+ const z=stocks()
+ for(let t=0;t<175*3600;t+=step)consume(z,5,Math.min(step,175*3600-t),.8,false)
+ assert.equal(z.hour,175);near(z.clock,0)
+ near(z.water,0);near(z.shortage.water,5.5);near(z.oxygen,112-.84*5*175/24)
+ near(z.food,96-.72*5*175/24);near(z.solid,.38*5*175/24)
+ assert.deepEqual(z.missing,['water']);conserved(z)
+ const old=z.shortage.water
+ consume(z,5,3600,.8,true)
+ near(z.shortage.water-old,.5);near(z.returned,2);conserved(z)
+}
+for(const [k,rate] of Object.entries(rates)){
+ const z=stocks(),initial=stocks()
+ z[k]=0
+ assert.ok(!consume(z,5,3600,.8,false))
+ near(z.shortage[k],5*rate/24)
+ assert.deepEqual(z.missing,[k])
+ for(const j of Object.keys(rates))if(k!==j)near(z[j],initial[j]-5*rates[j]/24)
+ z[k]=10
+ assert.ok(consume(z,5,3600,.8,false));assert.ok(!z.blocked)
+ near(z[k],10-5*rate/24);near(z.shortage[k],5*rate/24)
+}
+const interrupted=stocks()
+consume(interrupted,5,86400)
+consume(interrupted,5,3599,.8,false)
+const due=interrupted.due
+consume(interrupted,5,1,.8,true)
+assert.ok(due>=1.99&&interrupted.returned<=2/3600+1e-7)
+conserved(interrupted)
+const oldFile=JSON.parse(JSON.stringify(a.home.s.stores))
+delete oldFile.shortage;delete oldFile.missing
+assert.match(a.home.handover(false,storage),/已保存/)
+const oldRecord=JSON.parse(raw)
+oldRecord.stores=oldFile;raw=JSON.stringify(oldRecord)
+const oldHome=fresh().home
+assert.match(oldHome.handover(true,storage),/已接班/)
+oldHome.advance(1);assert.equal(oldHome.s.stores.shortage.water,0)
+oldRecord.stores.shortage={water:-100,oxygen:0,food:0,capacity:0}
+oldRecord.stores.missing=[];raw=JSON.stringify(oldRecord)
+assert.match(fresh().home.handover(true,storage),/校验失败/)
+console.log('PASS independent deficits, no back-billing, 175 h time, capped returns, older V1 and corrupt records')

@@ -3,24 +3,41 @@ import {pressure} from './pressure.js'
 import {ants,team} from './gaiaAnts.js'
 // Commissioning stores (kg), distinct from mined water, flight samples,
 // the P-01 tank and the B1 shipment ledger. No offline accrual.
+const deficits=()=>({water:0,oxygen:0,food:0,capacity:0})
+const labels={water:'净水',oxygen:'氧气',food:'干粮',capacity:'固废余容'}
+export const shortLabels=q=>Object.keys(labels).filter(k=>q.missing.includes(k)).map(k=>labels[k]).join('、')
 export const stocks=()=>({water:432,oxygen:112,food:96,capacity:54,used:0,returned:0,solid:0,
- gross:0,due:0,delay:Array(24).fill(0),hour:0,clock:0,air:true,meals:0,refits:0,blocked:false,
+ gross:0,due:0,delay:Array(24).fill(0),hour:0,clock:0,air:true,meals:0,refits:0,blocked:false,shortage:deficits(),missing:[],
  plant:{batch:1,water:0,nutrients:0,light:0,harvest:0,residue:0,accepted:false}})
 const day=86400
 export function consume(q,n,dt,reclaim=.8,powered=true){
  if(!(dt>0&&Number.isFinite(dt)&&batches.includes(n)&&[.6,.8].includes(reclaim)))return false
  q.air=powered
+ let supplied=true
+ // Record unmet demand once. Never back-bill past shortages on resupply.
+ function issue(k,need){
+  const got=Math.min(q[k],need)
+  q[k]-=got
+  if(need-got>1e-10){
+   q.shortage[k]+=need-got;q.missing.push(k);supplied=false
+  }
+  return got
+ }
  while(dt>1e-7){
   const step=Math.min(dt,3600-q.clock),amount=n*step/day,w=12*amount
   const i=q.hour%24
-  if(q.clock===0&&powered){q.due=q.delay[i];q.delay[i]=0}
+  if(q.clock===0){q.due+=q.delay[i];q.delay[i]=0}
   if(q.due&&powered){
-   const release=q.due*step/(3600-q.clock)
+   // Pause the mature lot on outages. Throttle release on restoration.
+   const release=Math.min(q.due,w*reclaim,q.due*step/(3600-q.clock))
    q.due-=release;q.water+=release;q.returned+=release
   }
-  if(q.water<w||q.oxygen<.84*amount||q.food<.72*amount||q.capacity<.38*amount){q.blocked=true;return false}
-  q.water-=w;q.gross+=w;q.delay[i]+=w*reclaim;q.used+=w*(1-reclaim)
-  q.oxygen-=.84*amount;q.food-=.72*amount;q.solid+=.38*amount;q.capacity-=.38*amount
+  q.missing.length=0
+  const delivered=issue('water',w)
+  q.gross+=delivered;q.delay[i]+=delivered*reclaim;q.used+=delivered*(1-reclaim)
+  issue('oxygen',.84*amount);issue('food',.72*amount)
+  q.solid+=issue('capacity',.38*amount)
+  q.blocked=!!q.missing.length
   // A separate 2 kg test reservoir, 40 g nutrient charge. No food/oxygen credit.
   const p=q.plant
   if(powered&&p.light<16*7&&q.hour%24<16){
@@ -30,10 +47,10 @@ export function consume(q,n,dt,reclaim=.8,powered=true){
   q.clock+=step;dt-=step
   if(q.clock>3599.999999){
    q.delay[i]+=q.due;q.due=0;q.hour++;q.clock=0
-   if(q.hour%8===0)q.meals+=n
+   if(q.hour%8===0&&!q.missing.includes('food'))q.meals+=n
   }
  }
- return !q.blocked
+ return supplied
 }
 export function reserve(q,n,days=2,rate=.8){
  // Do not credit pending or uninspected product.
@@ -114,16 +131,19 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
  function advance(dt){
   if(!(dt>0))return
   s.seconds+=dt
-  const power=grid.powered('life')
+  const power=grid.powered('life'),before=s.stores.shortage.oxygen
   consume(s.stores,batches[s.batch],dt,s.rate,power&&grid.powered('water'))
+  const shortSeconds=(s.stores.shortage.oxygen-before)*day/(.84*batches[s.batch])
   for(const a of crew.list){
    const sleep=a.job==='睡眠'&&!a.leg
    a.stamina=Math.min(100,Math.max(0,(a.stamina??100)+dt*(sleep?1/600:-1/1200)))
    a.health??=100;a.air??=900
    const n=chart().nodes.get(a.id)
-   if(dc.zone()?.contains(n)||!power){
-    a.air=Math.max(0,a.air-dt)
-    if(!a.air)a.health=Math.max(0,a.health-dt/6)
+   const exposure=dc.zone()?.contains(n)||!power?dt:shortSeconds
+   if(exposure>0){
+    const exhausted=Math.max(0,exposure-a.air)
+    a.air=Math.max(0,a.air-exposure)
+    a.health=Math.max(0,a.health-exhausted/6)
    }
    a.counted=!a.leg&&['dc1','dc2','ax100'].includes(a.id)
   }
@@ -170,7 +190,14 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
    test(Array.isArray(z.delay)&&z.delay.length===24&&z.delay.every(n=>valid(n,1e4)))
    test(close(z.water+z.gross-z.returned,432)&&close(z.used+z.due+z.returned+z.delay.reduce((a,b)=>a+b,0),z.gross))
    test(close(z.hour*3600+z.clock,seconds)&&z.clock<3600&&Number.isInteger(z.hour))
-   test(close(z.oxygen+z.gross*.84/12,112)&&close(z.food+z.gross*.72/12,96)&&close(z.solid+z.capacity,54)&&close(z.solid,z.gross*.38/12))
+   // Older V1 records predate independent shortage accounting.
+   if(!('shortage' in z)&&!('missing' in z)){z.shortage=deficits();z.missing=[]}
+   test(z.blocked===false&&Array.isArray(z.missing)&&!z.missing.length)
+   for(const k of Object.keys(labels))test(valid(z.shortage[k],1e5))
+   const total=(z.gross+z.shortage.water)/12
+   test(total>=seconds/day*5-.0001&&total<=seconds/day*batches[batch]+.0001)
+   test(close(z.oxygen+.84*total,112+z.shortage.oxygen)&&close(z.food+.72*total,96+z.shortage.food))
+   test(close(z.solid+z.capacity,54)&&close(z.solid+z.shortage.capacity,.38*total))
    test(valid(z.plant.light,112)&&valid(z.plant.water,2.0001)&&valid(z.plant.nutrients,.041)&&!z.plant.accepted&&!z.plant.harvest)
    if(record.medical)test(!!s.medical?.validate(record.medical,batch))
    crew.add(batches[batch])
