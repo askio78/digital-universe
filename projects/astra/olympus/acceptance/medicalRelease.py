@@ -42,7 +42,7 @@ def physical(b,errors):
 def product(b,errors):
     for width in [1440,390]:
         p=start(b,errors,True,width)
-        assert 'V0.50.0' in p.title() and p.evaluate('!window.checkShip')
+        assert 'V0.50.1' in p.title() and p.evaluate('!window.checkShip')
         def tap(code):p.locator('[data-md="'+code+'"]').click()
         tap('page/ward');tap('source/3');tap('reserve')
         assert p.evaluate('mdPanel.scrollWidth<=mdPanel.clientWidth+1')

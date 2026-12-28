@@ -94,7 +94,7 @@ def shifts(browser,errors):
 def product(browser,errors):
     for w in [1440,390]:
         p=page(browser,errors,True,w)
-        assert 'V0.50.0' in p.title()
+        assert 'V0.50.1' in p.title()
         assert p.evaluate('!window.checkShip')
         for code in ['page/work','page/home','trial','admit','page/joint','page/crew']:
             p.locator(('#ggNav ' if code.startswith('page/') else '')+'[data-gg="'+code+'"]').click()
