@@ -8,6 +8,8 @@
 
 [修复与复验](docs/olympus/closeout-1.md) · [十组清单](docs/olympus/mother-audit.md) · [原始排查](https://askio78.github.io/digital-universe/docs/olympus/audit-199/) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)
 
+正式发布 [4f5c4d7](https://github.com/askio78/digital-universe/commit/4f5c4d77947d9aa059ca36869ff07e60b435fee6) · [完整验收快照](docs/olympus/acceptance/history/v0.50.1.json) · [恢复](docs/library/RECOVERY.md)。程序复验通过，待舰长签收。
+
 ## 已交付
 
 - **#01 双门受困**　按实际可用出口和在舱人员确定待援。单口改道，两口均断时按人数计氧并告警。至少复通一口后经前室步行撤出，清点完成才记为脱险。

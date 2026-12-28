@@ -4,6 +4,10 @@
 
 [四项修复与复验](../olympus/closeout-1.md) · [排查原案](https://askio78.github.io/digital-universe/docs/olympus/audit-199/) · [操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0501-Guide.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0501-Plan.xlsx) · [体验版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/#zeus/plants)
 
+云端体检（UTC）　从 dc81459 开始，03:42 启动，04:05 复查，04:18 完成发布前终检。4 核配额、16 GiB，终检时用量 3.03 GiB，累计峰值 7.89 GiB，交换为零，无内存耗尽。可用磁盘 7.36 → 5.64 GiB。Node 24.22.3、esbuild 0.25.11、Chromium 156、WebGL 2 软件绘制。补记计划表发布页后重新打包并从空目录复核，允许发布。
+
+正式发布 [4f5c4d7](https://github.com/askio78/digital-universe/commit/4f5c4d77947d9aa059ca36869ff07e60b435fee6)，已登记[验收快照](../olympus/acceptance/history/v0.50.1.json)。357 项输入、17 项交付物，10 项浏览器场景及专项通过。32 组隔离组合、12 组保安临界值和 8,910 个混合供给时点复核相符。完整工程在空目录核对 828 个文件，离线重建与固定网页相同，重跑 30 个关联测试文件和医疗交班通过。
+
 舰长批准先修 #01–04。从 [dc81459](https://github.com/askio78/digital-universe/commit/dc81459677a22dbfa51005927b98225e638d91c4) 分为六个施工提交，末段 [aeda8ac](https://github.com/askio78/digital-universe/commit/aeda8ac9db5a967b855ab33ff72451282318d0f6)。双门断路按人计氧，撤出清点后核账确认交回。生活水务停供拒绝扩编，复电作废旧结果。短缺按实际舰时分别计量并保留合格旧档。回退 v0.50.0，保留旧页、模型版本和 1.99 取证原稿。未推进其余 16 项。
 
 ## 2026-12-28 · 档案 1.99 · 母舰全舰排查
