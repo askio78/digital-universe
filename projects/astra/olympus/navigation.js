@@ -7,7 +7,8 @@ import {bays,power,thermal} from './engineering.js'
 import {radius} from './loop.js'
 import {inBypass} from './escape.js'
 import {rooms,annex} from './habitat.js'
-import {TOP,X,Z,furniture} from './lift.js'
+import {TOP,X,Z} from './lift.js'
+import {stations as bridgeSeats,rails,midStair,aftStair,ramp,table} from './flagFloor.js'
 import {nameOf,PORT,INNER,OUTER} from './eva.js'
 import {here as onHangar,hoists,levels,prefix,commissioned} from './hangars.js'
 import {seats} from './sortie.js'
@@ -412,17 +413,32 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
  for(let i=0;i<20;i++)line(10+16*i,30,1,104,'#21374a')
  for(let i=0;i<7;i++)line(10,32+i*16,300,1,'#21374a')
  if(bridge){
-  const px=t=>160+(t-91)*6,py=t=>82+t*5.35
-  line(px(79),py(-9),138,96,'#25475e')
-  line(px(97.6),py(1.3),27,44,'#0c1b2a')
-  line(px(98),py(1.3),24,27,'#297684')
-  line(px(79),py(-9),2,96,cyan)
-  for(const [a,b,l,w] of furniture)line(px(a-l/2),py(b-w/2),6*l,5.35*w,b?muted:cyan)
-  text('舷窗',82,85,cyan,11,'right');text('舰长席',160,70)
-  line(px(86),py(4),12,3,orange);text('PM-E',136,124,orange,11)
-  text('L01',241,110,pressure?.failed('L01')?orange:cyan,11,'left')
-  line(px(98),py(-6.45),24,21,'#297684');text('L01-B',241,62,cyan,11,'left')
-  if(pressure?.s.id==='BR')for(const a of [97.38,94.68])line(px(a)-1,py(-9),2,96,orange)
+  const px=t=>49+(t-79)*9.5,py=t=>82+t*6.7
+  const tile=(u,v,w,h,c)=>line(px(v+79),py(-u-w/2),9.5*h,6.7*w,c)
+  tile(0,.45,14.48,15.23,'#25475e')
+  tile(0,15.68,3.1,3.32,'#3b5668')
+  tile(0,19,2.5,4,'#305169')
+  for(const d of [-1,1]){
+   tile(d*ramp.u,ramp.start,ramp.w,ramp.end-ramp.start,'#297684')
+   tile(d*4.19,16.18,5.46,1.7,'#355969')
+   tile(d*3.83,20.08,5.15,1.84,'#297684')
+   for(const v of [15.68,18.38])tile(d*.74,v,1.48,.18,pressure?.s.id==='BR'?orange:cyan)
+   for(const s of d>0?[aftStair,midStair]:[aftStair]){
+    for(let j=0;j<s.n;j++)tile(s.u*d,s.start+j*(s.end-s.start)/s.n,s.w,.15,cyan)
+   }
+  }
+  for(const {p,q} of rails)line(px(p[2]+79),py(-p[0]),(q[2]-p[2])*9.5||1,(p[0]-q[0])*6.7||1,'#80a3bd')
+  tile(0,.45,13.54,.19,cyan)
+  tile(0,table.v-.52,1.04,1.04,cyan)
+  for(const r of bridgeSeats){
+   tile(r.x,r.z-1.30*r.depth,1.31*r.span,.65,r.i>=14?orange:muted)
+   tile(r.x,r.z-.22,.64,.48,'#81a6bd')
+  }
+  tile(-3.42,15.33,1.22,.23,orange)
+  text('舷窗',42,86,cyan,11,'right')
+  text('PM-E',194,131,orange,10)
+  text('L01',269,115,pressure?.failed('L01')?orange:cyan,11,'left')
+  text('L01-B',269,57,cyan,11,'left')
   locate(px,py)
  }else if(rising){
   line(154,41,12,81,'#30556c')

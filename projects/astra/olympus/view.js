@@ -895,13 +895,12 @@ for(const [id,d] of [['up',1],['down',-1]]){
 }
 $('door').onclick=()=>{if(lock.near())lock.action();else lift.door();wake()}
 $('ride').onclick=()=>{if(portOps.inside()||atO1())return;if(xport.aboard())xport.ride();else if(backup.aboard())backup.ride();else if(atRing())tram.ride();else if(!lock.near()&&!inService()&&!inDock())lift.ride();wake()}
-let approach=false
-function heading(){
- const side=X-person.x
- return Math.abs(side)<.48?Math.atan2(4.5-person.z,side):Math.atan2(-person.z,side)
+$('locate').onclick=()=>{
+ if(!onBridge(person)||seated)return
+ chooseRoute('upper')
+ if(!guide.walking)guide.toggle()
 }
-$('locate').onclick=()=>{approach=true;yaw=heading();pitch=0;wake()}
-$('face').onclick=()=>{approach=false;yaw=Math.PI;pitch=0;wake()}
+$('face').onclick=()=>{yaw=Math.PI;pitch=0;wake()}
 $('control').onclick=()=>{if(onBridge(person))$('spin').click()}
 $('seat').onclick=()=>{
  if(!seated&&pressure.s.id==='BR')return
@@ -946,7 +945,7 @@ $('locker').onclick=()=>{
  }
  wake()
 }
-$('reverse').onclick=()=>{skyLift.track=false;approach=false;yaw+=Math.PI;pitch=0;wake()}
+$('reverse').onclick=()=>{skyLift.track=false;yaw+=Math.PI;pitch=0;wake()}
 for(const [id,d] of [['back',-1],['forward',1]]){
  $(id).onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);held=d;wake()}
  $(id).onlostpointercapture=()=>held=0
@@ -1035,7 +1034,7 @@ canvas.onlostpointercapture=()=>drag=null
 canvas.onpointermove=e=>{
  if(!drag)return
  guide.stop();arrivalLook=null
- rail.delivery.lineView='';rail.delivery.follow=false;skyLift.track=false;approach=false
+ rail.delivery.lineView='';rail.delivery.follow=false;skyLift.track=false
  if(tailCam&&(boat.flying()||flight.phase==='就座')){
   tailYaw=clamp(tailYaw-(e.clientX-drag[0])*.006,-1.32,1.32)
   tailPitch=clamp(tailPitch+(e.clientY-drag[1])*.006,-1,1)
@@ -1213,14 +1212,6 @@ function walk(dt){
  const f=held+Number(keys.has('KeyW'))-Number(keys.has('KeyS')),r=Number(keys.has('KeyD'))-Number(keys.has('KeyA'))
  const dist=seated?0:dt*(keys.has('ShiftLeft')||keys.has('ShiftRight')?4.5:1.4)/Math.max(1,Math.hypot(f,r))
  if(f||r){rail.delivery.follow=false;rail.delivery.lineView=''}
- if(approach){
-  if(person.y!==TOP||lift.inside()||r||f<0||seated)approach=false
-  else if(f>0){
-   const a=heading()-yaw
-   const delta=Math.atan2(Math.sin(a),Math.cos(a))
-   yaw+=clamp(delta,-dt*5,dt*5)
-  }
- }
  const forward=f*Math.cos(yaw)-r*Math.sin(yaw),lateral=f*Math.sin(yaw)+r*Math.cos(yaw)
  let dx=dist*forward,dz=dist*lateral
  if(f||r||circuit||mission.paused()||seated||boat.pilot()||drag){
@@ -1343,9 +1334,8 @@ function walk(dt){
  $('control').textContent=turn?'暂停双环 G':'启动双环 G'
  $('guide').textContent=upper?'拖动环视　WASD 移动　F 入座或离席　G 控制双环　Esc 总装视图':'拖动环视　WASD 移动　Shift 加速　Esc 总装视图　·　N 舰内导航　K 沿线行走'
  if(upper){
-  $('info').textContent=aboard?(seated?'舰长席已就位 · 按 F 离席':'靠近中央座椅按 F 入座 · 返程可点「朝向升降口」'):(moving?'正在关闭舱门':want?'转身直走至通道中央，再点「面向舰首」':'按 E 开门')
-  if(approach)$('info').textContent='按住 W 沿引导进舱 · 拖动视角取消引导'
-  else if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
+  $('info').textContent=aboard?(seated?'舰长席已就位 · 按 F 离席':'靠近中央座椅按 F 入座 · 返程可点「步行至梯口」'):(moving?'正在关闭舱门':want?'转身直走至通道中央，再点「面向舰首」':'按 E 开门')
+  if(aboard&&z>.25&&x>98)$('info').textContent='再往外走一步，离开门框后点「面向舰首」'
   if(aboard)$('readout').textContent=(seated?'舰长席':'指挥舰桥')+'　·　'+(drive.every(Boolean)?'双环运行中':turn?drive[0]?'前环运行':'后环运行':'双环已暂停')
  }
  if(backup.near()&&z< -1.2||backup.s.trip?.ride){
@@ -1737,7 +1727,7 @@ const trafficState={
  escape,intake,xport,pressure,backup,position,grid,mission,landing,rings,person,rail,boat,portOps,climb,lift,lock,skyLift,tram,lookout,monitor,systems,hot,seated:()=>seated,
  face(aim){arrivalLook=aim;wake()},
  prepare(){
-  arrivalLook=null;release();circuit=null;approach=skyLift.track=rail.delivery.follow=false;rail.delivery.lineView=''
+  arrivalLook=null;release();circuit=null;skyLift.track=rail.delivery.follow=false;rail.delivery.lineView=''
   if(monitor.duty()?.follow)monitor.follow(false)
  }
 }

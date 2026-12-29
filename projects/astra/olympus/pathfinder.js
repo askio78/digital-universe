@@ -1,3 +1,4 @@
+import {clearLane} from './flagDeck.js'
 import {apron} from './hadesSpec.js'
 import {gap,deckId,cabinPlane} from './passages.js'
 import {edgeOpen,closedStop} from './pressureBoundary.js'
@@ -60,6 +61,7 @@ export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
 }
 const EPS=.035
 export function nextLeg(graph,path,p){
+ const inHall=p.plane==='bridge'&&p.x<=94.24&&graph.nodes.has('brFront')
  let near=Infinity,left=Infinity,anchor,turn
  for(const {from:a,to:b,planes} of graph.segments){
   if(!planes.includes(p.plane))continue
@@ -67,7 +69,7 @@ export function nextLeg(graph,path,p){
   const t=Math.min(1,Math.max(0,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz)))
   const foot={x:a.x+dx*t,z:a.z+dz*t}
   const d=gap(foot,p)
-  if(d>near+.001)continue
+  if(d>near+.001||inHall&&d>.015&&!clearLane(p,foot))continue
   for(const node of [a,b]){
    if(!path.costs.has(node)||!edgeOpen(path.pressure,p,node))continue
    const cost=d+gap(node,foot)+path.costs.get(node)

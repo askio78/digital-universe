@@ -5,6 +5,11 @@ export function joinBridge({add,line,link,place}){
  const station=(id,x,z)=>add(id,x,z,'bridge')
  line('bridgeCar',station('upper',100,0),station('brRear',98.25,0))
  station('brFront',94.16,0)
+ // Use the stair landings and the two cross-aisles in both directions.
+ // The central table and the forward ramp are on opposite sides of rails.
+ line(station('brRearCross',90.49,0),station('brPtableBack',90.49,.96),
+  station('brPtableFore',87.68,.96),station('brForeCross',87.68,0),
+  station('brStableFore',87.68,-.96),station('brStableBack',90.49,-.96),'brRearCross')
  for(const d of [1,-1]){
   const label=d===1?'P':'S',tag='br'+label
   const spot=(name,x,z)=>station(tag+name,x,z*d)
@@ -17,12 +22,24 @@ export function joinBridge({add,line,link,place}){
    line(before,station('emergency',pmStop.x,pmStop.z))
    before='emergency'
   }
-  line(before,spot('ramp',94.16,6.42),spot('toe',82.68,6.42),spot('branch',82.68,5.03),
+  line(before,spot('stair',94.16,4.82),spot('ramp',94.16,6.42),spot('toe',82.68,6.42),spot('branch',82.68,5.03),
    spot('elbow',85.065,5.03),spot('systems',85.065,3.31))
+  line(tag+'stair',spot('lower',90.49,4.82),spot('aisle',87.68,4.82),tag+'tableFore')
+  link(tag+'lower',tag+'tableBack')
   place(0,tag+'systems',label+' · 综合值更席','沿侧坡返回，舷壁为态势屏')
   if(d===1)line(tag+'toe',spot('fore',80.36,6.42),station('brCross',80.36,-4.90),
-   station('brFlight',81.69,-4.90),station('bow',81.69,0))
+   station('brFlight',81.69,-4.90),station('brSconsole',81.69,-4.0),station('bow',81.69,0),'brForeCross')
  }
+ line('bow',station('brPconsole',81.69,4),station('brPpilot',83.85,4))
+ link('brSconsole',station('brSpilot',83.85,-4))
+}
+// A free walker can rejoin a marked lane only on the same side of furniture.
+// Test a body swept over the connector, not just its destination.
+export function clearLane(a,b){
+ if(b.x>94.24)return false
+ const dx=b.x-a.x,dz=b.z-a.z,n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.03))
+ for(let i=1;i<=n;i++)if(!clearFloor(-a.z-dz*i/n,a.x-79+dx*i/n))return false
+ return true
 }
 export const height=(x,z)=>surfaceLevel(-z,x-79)
 export const eyeHeight=(x,z)=>surfaceLevel(-z,x-79,true)

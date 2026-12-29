@@ -1,5 +1,6 @@
 // Two self-contained locks, breathing packs and sealed rescue carriers.
 // Coordinates for *every* occupant use hull metres. No timers credit arrival.
+import {clearFloor} from './flagFloor.js'
 import {design as D,gate,pressure as P} from './flagSpec.js'
 import {breathable,cleanAir} from './forePressure.js'
 const move=(x,y,t)=>x+Math.sign(y-x)*Math.min(t,Math.abs(y-x))
@@ -85,7 +86,8 @@ export function flagRescue(dc,person){
   const n=Math.max(1,Math.ceil(Math.min(t*1.3,len)/.04))
   for(let i=1;i<=n;i++){
    const f=Math.min(t*1.3/len,1)*i/n
-   if(!valid(p.x+dx*f,p.z+dz*f,id))return t*(i-1)/n
+   const x=p.x+dx*f,z=p.z+dz*f
+   if(x<entry-maxGap&&!clearFloor(-z,x-79)||!valid(x,z,id))return t*(i-1)/n
   }
   return t
  }

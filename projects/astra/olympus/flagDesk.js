@@ -1,8 +1,8 @@
 import * as T from 'three'
 import {windowStatus} from './flagWindows.js'
 import {remaining} from './flagRescue.js'
-const views={capt:'舰长席',hall:'全景',flight:'航行席',reverse:'回望',gate:'短闸',hold:'待援室',outside:'舰首'}
-const presets={capt:[-1.01,1.18,13.62,-.143,-.106,64],hall:[0,2.86,15.31,-.218,0,59],flight:[-1.33,-.32,5.04,.036,-.12,72],
+const views={capt:'舰长席',hall:'全景',stairs:'阶梯',flight:'航行席',reverse:'回望',gate:'短闸',hold:'待援室',outside:'舰首'}
+const presets={capt:[-1.01,1.18,13.62,-.143,-.106,64],hall:[0,2.86,15.31,-.218,0,59],stairs:[-4.5,1.65,14.1,-.795,0,75],flight:[-1.53,-.32,4.72,.036,-.12,72],
  reverse:[0,.21,2.67,.17,Math.PI,61],gate:[0,1.58,20.89,-.14,0,69],hold:[-5.18,1.67,16.28,-.19,-1.81,76],
  outside:[-10,3.1,-12,-.10,Math.PI+.64,57]}
 const style=`
@@ -49,7 +49,7 @@ export function flagshipDesk({command,flag,windows,scene,renderer,dc,grid,watch,
  row([['cut','切换供电'],['manual','手轮模式'],['block','隔离 X100'],['refill','换装补给']])+
  '<p>失压后先穿压力服，服从现场压差联锁。在待援室到位后发舱。到站核对身份，人工清点。故障修复与复通使用 O 损管台。</p><hr>'+
  '<small>03　 /　LOCAL ACCESS</small>'+row([['pm','步行 PM-E'],['nav','步行航行席'],['watch','步行综合席']])+'</div>'+
- '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('board','实走至舰长席','primary')+'</div></div>'
+ '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('nav','实走至航行区')+btn('board','实走至舰长席','primary')+'</div></div>'
  document.body.appendChild(ui)
  let view='capt',selected=1,d=1,pending='',until=0,drag=null,pan=0,tilt=0,zoom=1,last=0,oldStage
  let lastFrame=''

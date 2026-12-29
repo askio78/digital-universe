@@ -72,7 +72,11 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  }
  link(axis(X),add('l01',X,Z))
  link('l01',add('bridgeCar',X,Z,'bridge'),'lift',TOP)
- if(command)joinBridge({add,line,link,place})
+ if(command){
+  joinBridge({add,line,link,place})
+  // Local return button targets the upper landing without adding a fast-travel pad.
+  Object.assign(byId('upper'),{name:'L01 上层梯口',tip:'面向左舷按 E 呼梯，右舷为 L01-B 备用梯'})
+ }
  else line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,servicePoints.emergency.z,'bridge'),add('emergency',servicePoints.emergency.x,servicePoints.emergency.z,'bridge'),add('bow',81,servicePoints.emergency.z,'bridge'))
  link(axis(X),add('rescueLift',backupX,backupZ))
  link('rescueLift',add('upperB',backupX,backupZ,'bridge'),'rescue',TOP+10)
@@ -80,7 +84,7 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  place(0,'rescueLift','L01-B · 舰桥应急梯','右舷独立导轨 · 自动呼梯后按 R 升降')
  place(0,'bridge','舰桥 · 舰长席','F 入座或离席，G 控制双环')
  place(0,'emergency','PM-E · 舰桥应急席','E 监控应急供电、执行黑启动')
- place(0,'bow','舰首观察窗','穿过仪表与中央投影之间的走道','观察')
+ place(0,'bow','舰首观察窗','沿舷梯、横向通道和中央梯前往观察窗','观察')
  for(const d of [1,-1]){
   const id=d===1?'P01':'S01'
   line(axis(PORT),add(id,PORT,24.4*d),add(id+'-lock',PORT,30.2*d),add(id+'-out',PORT,36.08*d))
