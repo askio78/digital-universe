@@ -1980,7 +1980,8 @@ function animate(now){
  const redraw=frameDue||now<=awake
  frameDue=false
  simulate(dt)
- const telemetry=projector.update(flagDesk.open()||inside&&onBridge(person))
+ const atConsole=inside&&onBridge(person)
+ const telemetry=projector.update(flagDesk.open()||atConsole,flagDesk.open()?flagDesk.inspect():atConsole&&nearTable(position()))
  if(telemetry&&projector.mount.visible&&inside&&!flagDesk.open()&&Math.floor(watch.seconds*8)!==lastHolo){
   lastHolo=Math.floor(watch.seconds*8);frameDue=true
  }

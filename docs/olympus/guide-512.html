@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥林匹斯号 V0.51.2 · 全息态势台舰长验收手册</title>
+<style>
+@page{size:1200px 780px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#152c40;color:#102d40;font:18px/1.66 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{margin:20px auto;background:#f5f8f9;width:1200px;height:780px;position:relative;padding:38px 52px 42px;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:1.2px;font-weight:600}
+header{border-top:3px solid #126476;padding-top:12px;color:#125c6b}
+footer{position:absolute;bottom:24px;left:52px;right:52px;border-top:1px solid #b7ccd6;padding-top:12px;color:#516c7a;font-size:13px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:41px;line-height:1.35;margin:22px 0 24px;letter-spacing:1px;font-weight:700}
+h3{font-size:21px;color:#075f6a;line-height:1.46;margin:0 0 7px}
+p{margin:0 0 20px}
+a{color:#006670;text-decoration:none;border-bottom:1px solid #79aab0}
+img{width:100%;display:block}
+.split{display:grid;grid-template-columns:740px 1fr;gap:32px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dual h3{margin:16px 0 7px}
+figcaption{font-size:15px;line-height:1.6;margin-top:12px;color:#476375}
+kbd{display:inline-block;font:600 16px/1.7 monospace;padding:0 7px;background:#deebec;border:1px solid #b8d3d7;border-radius:4px;color:#0c5361}
+.cover{background:#081c2d;color:#effafd}
+.cover header,.cover a,.cover h3{color:#8ee2db}
+.cover header{border-color:#65cec7}
+.cover footer,.cover figcaption{color:#b0c9d8;border-color:#376072}
+.cover h1{font-size:46px;margin-top:18px}
+.cover p{color:#d0e1e9}
+.note{font-size:16px;border-left:3px solid #d28b3e;padding:3px 0 3px 14px}
+.red{color:#9c392d}.amber{color:#8f5013}
+.cols{display:grid;grid-template-columns:240px 1fr;gap:34px}
+.cols img{width:236px}
+.cols h3{margin-top:4px}
+table{width:100%;border-collapse:collapse;text-align:left;margin-bottom:22px;font-size:17px}
+th,td{border-bottom:1px solid #bfd2d8;line-height:1.6;padding:12px 15px}
+th{background:#10394e;color:#fff;font-weight:500}
+td:first-child{color:#065f69;font-weight:600;width:18%}
+td:nth-child(2){width:25%}
+@media print{section{margin:0}}
+@media screen and (max-width:1199px){section{width:100%;height:auto;padding:26px}footer{position:static;margin-top:20px}.split,.dual,.cols{display:block}img{max-width:800px}h1,h2,.cover h1{font-size:30px}figure{margin-bottom:18px}.cols img{margin-bottom:22px}table{font-size:14px}td,th{padding:7px}}
+</style>
+<section class="cover">
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长验收手册　 ·　 V0.51.2</span></header>
+<h1>从舰长席看全息态势台</h1>
+<div class="split">
+<figure><img alt="舰长席前方可见横向投影与窗外星空" src="../../assets/olympus/versions/v0.51.2/capt.jpg"><figcaption>固定舰长席视角。投影位于前窗下缘与主控屏上缘之间。画面来自运行版。</figcaption></figure>
+<div>
+<h3>先看视野</h3>
+<p>在<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/capt">舰长席</a>依次看前窗、舰影和主控屏。整艘母舰横向展开，舰首朝左。按 H 收起，再按一次展开，比较前方视野。</p>
+<h3>确认原位安装</h3>
+<p>沿用原有圆柱台。投影轴线距台面 0.60 m，比例为 1∶800。680 m 级母舰的标称投影长度为 0.85 m。</p>
+<h3>继续复验</h3>
+<p><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/holo">进入全息台</a>　·　<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#walk/brHolo">实走至圆台</a></p>
+</div></div>
+<footer><span>工程档案 2.15　 /　 2026.12.29</span><span>舰长席　 /　 01</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 舰桥值更</span><span>V0.51.2　 ·　 现场操作</span></header>
+<h2>观察同一航次的母舰</h2>
+<div class="split">
+<figure><img alt="中央圆台与正常运行状态" src="../../assets/olympus/versions/v0.51.2/normal.jpg"><figcaption>左上角显示监测分区数、母线与负载、温度、舰桥舱压、双环和主推试车输出。</figcaption></figure>
+<div>
+<h3>从现场进入</h3>
+<p>选择“实走至圆台”，在步行入口按 <kbd>K</kbd>。到台旁按 <kbd>E</kbd> 近看。可从两侧靠近，圆台不开放传送。</p>
+<h3>从观察席进入</h3>
+<p>按 <kbd>Shift+B</kbd>，选择“全息台”。切换视角不会移动舰长。按 <kbd>Esc</kbd> 返回原位置。</p>
+<h3>核对读数</h3>
+<p>21 个气密分区与原损管共用数据。前后重力环跟随各自转角。主推百分比只表示试车输出。</p>
+</div></div>
+<footer><span>航次数据随舰钟更新　 /　 截图中的温度和负载只代表采样时刻</span><span>正常监测　 /　 02</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 结构辨认</span><span>V0.51.2　 ·　 观察操作</span></header>
+<h2>转动舰影，查看内部通路</h2>
+<div class="dual">
+<figure><img alt="拖动旋转后的舰影" src="../../assets/olympus/versions/v0.51.2/rotate.jpg"><h3>换一个观察角度</h3><p>左右拖动或按方向键旋转，上下拖动调整俯仰。滚轮缩放。可启动自动旋转，手动拖动即停。按 <kbd>R</kbd> 恢复横向视角。</p></figure>
+<figure><img alt="结构透视与主轴引导线" src="../../assets/olympus/versions/v0.51.2/xray.jpg"><h3>按 X 切换结构透视</h3><p>舰壳淡出，金色主轴、升降井和薄荷色通路更清楚。透视表达结构关系。是否能通行，仍须核对现场门禁和舱压。</p></figure>
+</div>
+<footer><span>模型随 K1 配装与母港弧高更新　 /　 保留原舰桥与双环</span><span>旋转与透视　 /　 03</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 损管联动</span><span>V0.51.2　 ·　 独立测试航次实拍</span></header>
+<h2>同一扇窗，两种风险</h2>
+<div class="dual">
+<figure><img alt="琥珀色中窗外片失效" src="../../assets/olympus/versions/v0.51.2/fault.jpg"><h3 class="amber">琥珀色　中窗外片失效</h3><p>查看夹层气压和装甲行程。装甲闭合后仍需封堵检漏，回到有效读数才解除告警。装甲本身不具备止漏能力。</p></figure>
+<figure><img alt="红色双片贯穿和舰桥失压" src="../../assets/olympus/versions/v0.51.2/damage.jpg"><h3 class="red">红色　双层贯穿与舰桥失压</h3><p>窗口破损与分区失压同时保留。用“下一项”逐条查看。人员按原损管流程撤离，复通须满足条件并由人确认。</p></figure>
+</div>
+<footer><span>安全台的双确认操作会改变本航次　 /　 只看效果可直接使用本页</span><span>故障与损伤　 /　 04</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 告警判读</span><span>V0.51.2　 ·　 多项并发</span></header>
+<h2>查清受影响的分区和设备</h2>
+<div class="cols">
+<img alt="移动端实时告警与分区定位" src="../../assets/olympus/versions/v0.51.2/mobile.jpg">
+<div>
+<h3>先看级别，再读细项</h3>
+<p>新故障或严重度变化时，系统先显示风险最高的项目。红色表示危险，琥珀色表示注意或处理中，紫色表示隔离，灰色表示信号失效。光圈指向报告区域或设备，不能量出破口的大小和确切位置。</p>
+<h3>一个事件可能出现多项提示</h3>
+<p>例如左舷上层人员廊起火并伴随主梯故障，先核对烟气、舱压和闸位，再查看停梯提示。操作台保留两项记录。改变视角或收起投影不会修复设备。</p>
+<h3>亲自复验外片故障</h3>
+<p>在独立测试航次打开安全台，选中窗，连续确认两次“外层”。查看装甲闭合，再执行“封堵检漏”。检漏期间切换视角或收起，复查原程序持续运行。</p>
+<p class="note">失压场景需要实际撤离。请勿在保留的航次中为查看颜色而触发双层贯穿。</p>
+</div></div>
+<footer><span>无有效坐标时保留文字提示　 /　 检查门位与人员状态后再操作</span><span>移动端　 /　 05</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 待机与复验</span><span>V0.51.2　 ·　 原舰桥通行保留</span></header>
+<h2>收起投影，复查原通道</h2>
+<div class="split">
+<figure><img alt="投影已收起并显示待机" src="../../assets/olympus/versions/v0.51.2/fold.jpg"><figcaption>原有圆台和周围席位全部保留。待机时舰钟、门禁、告警与检漏继续工作。</figcaption></figure>
+<div>
+<h3>按 H 或点“收起”</h3>
+<p>生命保障与导航支路按展开 120 W、待机 4 W 计量。主电源退出、热保护或低储能保底时卸载到 0 W。</p>
+<h3>离开引导线</h3>
+<p>从圆台两侧走向阶梯、航行席和梯口。核实梯脚、前排座椅和护栏没有截断返程，台阶边缘看不到舱外。</p>
+<h3>需要舰长确认</h3>
+<p>请一并复验舰长席视线和上版自由通行修复。第三阶段另行确认。</p>
+</div></div>
+<footer><span>只验证软件模型　 /　 多人交错、担架和满编疏散未签收</span><span>收起与复验　 /　 06</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 工程记录</span><span>V0.51.2　 ·　 三级施工</span></header>
+<h2>验收范围和恢复入口</h2>
+<table>
+<tr><th>检查项</th><th>样本或口径</th><th>记录</th></tr>
+<tr><td>遥测定位</td><td>21 区 × 3 档 × 3 类</td><td>189 组覆盖火警、失压和预防隔离，另核窗口、主梯、供电和核心舱。</td></tr>
+<tr><td>实体站位</td><td>4 cm 取样</td><td>61,513 处站位，未发现脚底缺失或躯干与静态障碍物相交。</td></tr>
+<tr><td>双向连通</td><td>138 个目的地 × 48 种配置</td><td>6,624 组。包含 136 个常设点和两个选装点，保留原检查落点。</td></tr>
+<tr><td>应急路径</td><td>410,400 组撤离</td><td>另有 288 组待援条件。单人路径结果不能代替多人疏散验证。</td></tr>
+<tr><td>结构余量</td><td>33 处净空及 192 组配平</td><td>不改变舱体与原有装配。全息显示不进入实体模型或碰撞计算。</td></tr>
+</table>
+<h3>保留旧版和个人存档</h3>
+<p>恢复时先核对同版分卷和 SHA-256，在独立目录还原完整工程包，再叠加验收增量。源码快照用于复核六个阶段。静态 GLB 只包含实体模型，查看运行态势请用网页。</p>
+<p><a href="https://github.com/askio78/digital-universe/tree/v0.51.2">固定版本</a>　·　<a href="https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0512-Plan.xlsx">工程计划第 84、85 页</a>　·　<a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/flagship-512.md">技术记录</a>　·　<a href="https://github.com/askio78/digital-universe/blob/main/docs/library/RECOVERY.md">恢复说明</a></p>
+<footer><span>工程档案 2.15　 /　 V0.51.1 和 2.14 评审独立保留</span><span>工程记录　 /　 07</span></footer>
+</section>
+</html>

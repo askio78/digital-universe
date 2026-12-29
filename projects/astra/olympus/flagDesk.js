@@ -24,6 +24,11 @@ const style=`
  #flagUI .holoControls{margin-bottom:4px}
  #flagUI:has(.fpanel:not([hidden])) .holoData{display:none}
 }
+@media(max-width:530px) and (min-height:660px){
+ #flagUI .holoControls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+ #flagUI .holoControls button{padding:0 4px}
+ #flagUI .holoControls [data-f=next][hidden]+button{grid-column:span 2}
+}
 @media(max-height:590px){#flagUI .holoData .nums,#flagUI .holoData small,#flagUI .fread{display:none}#flagUI .holoData{top:58px}#flagUI .ftop{top:5px!important}#flagUI .fbase{bottom:6px!important}}
 
 body.dpp> :not(#flagUI):not(#view):not(#sky){display:none!important}
@@ -177,7 +182,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
    if(now>until)q('.fmsg').hidden=true
    q('.fread').innerHTML='<span class="fu">'+views[view]+'　/　实时观察</span>　BR '+dc.state('BR').p.toFixed(1)+' kPa　'+(dc.s.id==='BR'?'隔离中':'')+
     '<span class="wide">　'+windows.cells.map(o=>o.name+' '+(o.kind==='sound'?Math.round(o.travel*100)+'%':windowStatus[o.kind])).join('　')+'　·　拖动环视　R 复位　⇧B 收起</span>'
-   if(view==='holo')q('.fread').textContent='拖动旋转与俯仰　·　滚轮缩放　·　指示范围为报告分区'
+   if(view==='holo')q('.fread').textContent=innerWidth<=530?'拖动旋转与俯仰　·　光圈指示报告区域':'拖动旋转与俯仰　·　滚轮缩放　·　指示范围为报告分区'
    q('#fglass').textContent=c.name+'　'+windowStatus[c.kind]+'　夹层 '+(c.gap==null?'失信':c.gap.toFixed(1)+' kPa')+'\n装甲 '+Math.round(c.travel*100)+'%　'+(c.test?'保压检漏 '+Math.ceil(c.test)+' s':'双片各 180 mm　净间隙 62 mm')
    q('#flane').textContent=l.name+'　'+(l.feed?'母线':'独立电池')+'　'+(l.manual?'手轮':'电动')+'　'+(flag.isolated()?'X100 隔断':'双井在位')+
     '\n'+l.p.toFixed(1)+' kPa　气 '+l.air.toFixed(1)+' m³　电 '+l.kwh.toFixed(3)+' kWh\n热 '+l.heat.toFixed(2)+' MJ　单人值守估算 '+Math.floor(remaining(l)/60)+' min\n'+
@@ -207,5 +212,5 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   if(view==='outside')cam.layers.enable(0)
   try{renderer.render(scene,cam)}finally{scene.fog=fog;renderer.toneMappingExposure=exposure}
  }
- return {show,open,render,close}
+ return {show,open,render,close,inspect:()=>['holo','capt','hall'].includes(view)}
 }

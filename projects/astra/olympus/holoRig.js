@@ -109,17 +109,17 @@ function mark(i){
  band.rotation.y=Math.PI/2
  target.add(dot);fx.add(target,band)
  for(const obj of [area,target,dot,band]){layers(obj);obj.renderOrder=14}
-  // Face the actual observing camera, including free walking and the captain.
-  target.onBeforeRender=(_,__,camera)=>{
-   hull.getWorldQuaternion(eye).invert()
-   target.quaternion.copy(eye).multiply(camera.getWorldQuaternion(facing))
-   target.updateMatrixWorld(true)
-  }
+ // Face the actual observing camera, including free walking and the captain.
+ target.onBeforeRender=(_,__,camera)=>{
+  hull.getWorldQuaternion(eye).invert()
+  target.quaternion.copy(eye).multiply(camera.getWorldQuaternion(facing))
+  target.updateMatrixWorld(true)
+ }
  return icons[i]={area,target,band}
 }
 let config='',mode,shown=0
 const eye=new T.Quaternion(),facing=new T.Quaternion()
-function update(enabled){
+function update(enabled,inspect=false){
  mount.visible=enabled&&projection.powered()&&!s.folded
  if(!enabled)return
  const data=projection.sample()
@@ -134,6 +134,7 @@ function update(enabled){
   hull.traverse(layers);config=version;mode=null
  }
  if(mode!==s.xray){mode=s.xray;palette(mode)}
+ if(s.xray)for(const path of detail.children)path.material.depthTest=!inspect
  clock.value=data.time;pivot.rotation.y=s.yaw
  for(const {spin,mesh,lines} of entries)if(spin>=0)mesh.rotation.x=lines.rotation.x=data.rings[spin].angle
  shown=0
@@ -141,12 +142,16 @@ function update(enabled){
   if(!alert.at)continue
   const {area,target,band}=mark(shown++),active=alert===data.active
   const colour=colours[alert.level]
+  // Keep the complete reticle above the miniature in inspection views.
+  // A walking observer behind bulkheads must not see it through the wall.
+  area.material.depthTest=target.material.depthTest=!inspect
+  target.renderOrder=active?18:15
+  target.children[0].renderOrder=target.renderOrder
   area.material.color.setHex(colour);target.material.color.setHex(colour)
   target.material.opacity=active?1:.68;area.material.opacity=active?.95:.55
   for(const obj of [area,target,band])obj.position.set(...alert.at)
   area.scale.set(...alert.size);area.visible=!alert.ring;band.visible=!!alert.ring
   target.visible=true;target.scale.setScalar(active?23+4*Math.sin(data.time*4):12)
-
  }
  for(let i=shown;i<icons.length;i++)for(const obj of Object.values(icons[i]))obj.visible=false
  return data

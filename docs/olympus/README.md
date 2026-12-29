@@ -1,8 +1,14 @@
 # 数字宇宙 · 世界观与工程档案
 
-**独立评审 2.14 · [全息态势台](holo-214/README.md)**　[三维页](holo-214/index.html) · [舰长席升高横向对照](holo-214/index.html#capt/normal/high/side)。保留 V0.51.1 与工程档案 2.13，故障为演示，待舰长确认。
+**现役 V0.51.2　·　档案 2.15　·　D++ 全息态势台**　待舰长复验。原圆台上方 0.60 m 横向展示本航次母舰，双环随动，故障和损伤按设备或报告分区定位。保留十六岗、三级甲板、双闸接应和上版通行修复。
 
-**现役 V0.51.1　·　档案 2.13　·　舰桥阶梯与自由通行修复**　待舰长复验。D++ 保留十六岗、三级甲板与 B 方案救援系统。翼席让出梯脚，三段楼梯增加踢面和侧封板，坡道下方补齐内底。
+[全息态势台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/holo) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/capt) · [实走至圆台，按 K 开始](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#walk/brHolo) · [阶梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/stairs) · [施工与验收](flagship-512.md) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0512-Guide.pdf) · [工程计划第 84、85 页](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0512-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.2)
+
+Shift+B → 全息台，或步行到圆台旁按 E。拖动旋转与俯仰，X 透视，R 横向复位，H 收起或展开。退出观察保留人员位置。安全台的故障操作需要二次确认，会改变本航次。评审 2.14 的示例故障只留在历史页。全舰实体通行工程仍待舰长确认。
+
+**历史评审 2.14 · [全息态势台](holo-214/README.md)**　[三维页](holo-214/index.html) · [舰长席升高横向对照](holo-214/index.html#capt/normal/high/side)。保留 V0.51.1 与工程档案 2.13，故障为演示，待舰长确认。
+
+**前版 V0.51.1　·　档案 2.13　·　舰桥阶梯与自由通行修复**　待舰长复验。D++ 保留十六岗、三级甲板与 B 方案救援系统。翼席让出梯脚，三段楼梯增加踢面和侧封板，坡道下方补齐内底。
 
 [阶梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/stairs) · [实走到舰首，按 K 开始](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#walk/bow) · [全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0511-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0511-Plan.xlsx) · [实装与边界](flagship-511.md)
 

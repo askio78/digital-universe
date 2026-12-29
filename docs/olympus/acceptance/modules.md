@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.51.2**　FLAG 接入原舰体投影与真实遥测。改动该模块时由计划工具选取 [圆台联动测试](../../../projects/astra/olympus/acceptance/holoRelease.py)。通行、主循环或供电公共代码变更按整舰范围验收。
+
 **V0.50.2**　ZEUS 的前轴、短闸、电热、配平与 DC、GRID、NAV、GAIA、MED、PORT、HGR、B1、TIME 联动。保留 [foreRelease.py](../../../projects/astra/olympus/acceptance/foreRelease.py) 的双向步行、实位签收和双失联就地硬停。公共实现改变时全检。
 
 **V0.50.1 新增复验**　ZEUS / DC / NAV / MED / GRID / GAIA / TIME 联动时，运行 [closeoutRelease.py](../../../projects/astra/olympus/acceptance/closeoutRelease.py) 和原有专项。它复用 walk 的关传送实体路线及现役页面操作。双门次序、多人余氧、交回核对、短缺与断水扩编分别在 zeusBays、zeusDispatch 及 gaiaHome 测试中登记。
@@ -44,7 +46,7 @@
 | BOT | 工蚁、工具与检修 | arm ballDrive biped face jetDrive legDrive myrmidon reaction robotView workshop | arm ballDrive biped face jetDrive legDrive myrmidon reaction workshop | CARGO HGR | flight | — |
 | CARGO | 物流、加工、检疫与卸料 | backhaul cargoCell cargoDeck cargoView dispatch feeder freight isolation logisticsHull processWing quarantine receiving refining supply | backhaul cargoCell cargoDeck dispatch freight isolation processWing quarantine receiving refining | R02 STOCK FLIGHT | water | — |
 | DRIVE | 推进、点火与设备间 | engineering service serviceDrive nozzles propulsion pulse | engineering propulsion pulse | GRID EVA | energy | — |
-| FLAG | D++ 全景指挥、双层承压、独立接应 | flagSpec flagFrame flagGlass flagWindows flagRig flagRescue flagDeck flagFloor flagRoom flagWall flagDesk holoSignals holoControl holoMesh holoRig | flagSpec flagWindows flagRescue flagFloor crewLift holoSignals holoControl | FRAME GRID DC NAV GAIA ZEUS UI | walk pressure energy pads | flagSpec flagWindows flagRescue flagDeck flagFloor |
+| FLAG | D++ 全景指挥、双层承压、独立接应、态势台 | flagSpec flagFrame flagGlass flagWindows flagRig flagRescue flagDeck flagFloor flagRoom flagWall flagDesk holoSignals holoControl holoMesh holoRig | flagSpec flagWindows flagRescue flagFloor crewLift holoSignals holoControl | FRAME GRID DC NAV GAIA ZEUS UI | walk pressure energy pads | flagSpec flagWindows flagRescue flagDeck flagFloor |
 | UI | 界面、三维规划与剖视 | atlas bridge hud shipPlan workHud | hud shipPlan workHud | NAV | — | — |
 | ZEUS | 宙斯调度与雅典娜监督 | zeusPolicy zeusBays zeusRig zeusSignals zeusDispatch athena zeusRelief zeusDesk foreStructure forePressure foreRig forePower shortRescue shipBalance | zeusPolicy zeusBays zeusSignals zeusDispatch foreStructure forePressure forePower shortRescue shipBalance | TIME GRID DC NAV GAIA R02 MED BOT FORGE B1 STOCK | walk pressure energy | zeusPolicy zeusBays zeusDispatch athena zeusRelief foreStructure forePressure foreRig forePower shortRescue shipBalance |
 | LOOK | 局部照明与材质 | lighting | — | — | — | — |

@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.51.2 全息态势台
+
+[施工记录](../../../docs/olympus/flagship-512.md)记录舰长选定的台面上方 0.60 m 横向方案。holoMesh 从当次配装提取几何，holoSignals 读取原设备，holoControl 处理显示和用电，holoRig 挂在场景内。保留原通道、船体导出和同一舰钟。涉及显示、控制或遥测时复跑 acceptance/holoRelease.py，观察切换不得改变人员位置、触发演练或清除故障。
+
 ## V0.51.1 自由通行
 
 舰桥尺寸统一取自 flagFloor.js。更改座椅、桌面、坡梯、围壁和碰撞时查 flagFloor.test.js 与 acceptance/flagSkin.mjs。改动引导或通行后运行 acceptance/flagWalk.py，保留验收探针仅用于测试。实机走离引导线再回接，沿护栏看向甲板，用同机位对比确认没有通向舱外的开口。
