@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.51.0 舰首 D++
+
+[现役工程](../../../docs/olympus/flagship.md)按 flagSpec、flagDeck、flagRig、flagRescue、flagWindows 和 flagDesk 分工。保留审核过的历史评审输入。舰员与玩家用同一轿厢与门。镜头不改位置，临时隔离、到达与签收分开。改动共享系统跑全检及 acceptance/flagshipRelease.py。导出整舰后跑 acceptance/flagClearance.mjs，保留左右列独立命名。
+
 ## V0.50.2 母舰收尾第二阶段
 
 [前轴、保安与配平](../../../docs/olympus/closeout-2.md)由 foreStructure、forePressure、shortRescue、forePower、foreRig 和 shipBalance 对接现役。保留分舱独立接收、真实到达清点和本地硬停。不可因观测镜头、训练、复电、回档自动签收、充满或交权。负荷与补气计入原账。改动共享保护执行全检，含 acceptance/foreRelease.py、closeoutRelease.py、zeusRelease.py。配平预算与正式实测分开，不凭试算移动配重。

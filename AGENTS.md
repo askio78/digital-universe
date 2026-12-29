@@ -1,5 +1,7 @@
 # Digital Universe
 
+[V0.51.0 全景式旗舰指挥中心](docs/olympus/flagship.md)已接入，使用 2.12 计划表末三页。保留双轨 X154／158、L01 门禁与现役舰桥。涉及公共通行或压力边界须全检。
+
 [V0.50.2 收尾第二阶段](docs/olympus/closeout-2.md)接通前轴双区和双侧独立短闸。待舰长签收。#08 有其余共因点，#10 仍待实装取数。计划表 28、29、44–47 记录状态。
 
 [V0.50.1 收尾第一阶段](docs/olympus/closeout-1.md)保留原 B 双舱。四项 P0 已复验，舰长尚未签收。接下一阶段先看 [CURRENT](CURRENT.md) 和工作表末三页。

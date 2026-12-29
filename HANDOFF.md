@@ -1,18 +1,10 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.11**
+**现役 V0.51.0　·　档案 2.12　·　D++ 全景式旗舰指挥中心**　已按 B 方案接入母舰，待舰长验收。三段双层承压窗、双列短闸、双侧待援室与 L01 实位门禁共用同一艘船的运行状态。X100 隔断时分别接往 X154 和 X158。
 
-**档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。 320 人为长期目标，现役试住上限 13 人。 建议 B 外绕深箱梁、三段独立双层承压与原 BR 位双列短闸。X100 失压时只进侧室待援。装甲不止漏，到达前室或暂避均不计救援签收。
+[全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0510-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0510-Plan.xlsx) · [工程与限度](docs/olympus/flagship.md) · [八阶段](docs/olympus/space-206/README.md)
 
-先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
-
-全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。L01 穿门先修后开新站。人员离岗仍运行，禁用传送实走。
-
-[承力框](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#frame/deep) · [原壳叠合](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#skin/deep) · [双层气密](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#seal/outer/1) · [失电手动](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#lane/manual) · [X100 隔离](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#plan/hold) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/safety-211/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/safety-211/Olympus-Review-2.11.xlsx) · [专项复核](docs/olympus/safety-211/README.md) · [2.10 已定布局](docs/olympus/panorama-210/README.md) · [八阶段](docs/olympus/space-206/README.md)
-
-[Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
-
-**母舰收尾第二阶段，已施工，待舰长签收。** 舰长最高指挥。保留 B 双舱、B1、P-01、原账与双签、上置双舷机库及可改装母港 C。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。#01–04 保留第一阶段复验，#05–07 已做模型复验，#08 仅前轴，#10 质量预算未标定。其余问题按表 28–29。机务、地表、子舰全面接通和远航继续暂停。
+关闭快捷传送也须能从舰外进入同一艘母舰，往返所有开放功能区。观察镜头不得移动人员，离岗、切镜或收面板后系统照常运行。保持舰长最高指挥，雅典娜独立直报，宙斯按授权执行。 保留 B1 回运、P-01、上置双舷机库、母港 C 可拆接口、前轴 FZ／FA、存档分代与既有批准。暂不推进子舰全面接通和远航。
 
 **接着读 [CURRENT.md](CURRENT.md)，即可回答进度与下一步。** 从 [仓库 main](https://github.com/askio78/digital-universe) 读取同一提交的两份短文。一般讨论到此即可。免读整卷档案、日志、打包网页与模型。
 

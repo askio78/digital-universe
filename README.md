@@ -1,5 +1,11 @@
 # Digital Universe · 三维资产库
 
+**现役 V0.51.0　·　档案 2.12　·　D++ 全景式旗舰指挥中心**　已按 B 方案接入母舰，待舰长验收。三段双层承压窗、双列短闸、双侧待援室与 L01 实位门禁共用同一艘船的运行状态。X100 隔断时分别接往 X154 和 X158。
+
+[全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0510-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0510-Plan.xlsx) · [实装与边界](docs/olympus/flagship.md)
+
+### 前序评审 · 2.11
+
 **档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。
 
 [承力框](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#frame/deep) · [原壳叠合](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#skin/deep) · [双层气密](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#seal/outer/1) · [失电手动](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#lane/manual) · [X100 隔离](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#plan/hold) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/safety-211/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/safety-211/Olympus-Review-2.11.xlsx) · [方案与复核边界](docs/olympus/safety-211/README.md)

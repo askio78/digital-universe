@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 2.12 · V0.51.0
+
+从 08 取同版恢复说明、完整工程包各分卷、验收档案增量和校验报告。核文件 SHA-256，按三位序号二进制拼接为 ZIP.XZ，先校验 XZ，解压为 ZIP 再校验。解入空目录，核 ZIP 注释与 v0.51.0 标签提交。再叠加五文件验收档案。原始阶段包仅供追溯，阶段四旧端点已由阶段六取代。
+
+在 projects/astra 安装锁定依赖，运行 node build-olympus.mjs，比对 assets/olympus/index.html 与 versions/v0.51.0/index.html。运行 node olympus/acceptance/flagClearance.mjs 并比对 docs/olympus/Olympus-V0510-Balance.json。用全新浏览器数据打开 #flagship/hall 与 #flagship/gate。旧版用独立目录和旧标签 v0.50.2 恢复。保留 2.11 ea892fd 与所有原始包。
+
 ## 档案 2.11 · 舰首安全专项
 
 按下文从空目录先还原至 2.10 的 693807a（该增量 SHA-256 为 `5a36886efd98283764735a8d7177be195783bcabf049a163aa35235517f2f9b7`）。从 08 取 2.11 同一短号的增量 ZIP、恢复清单、仓库校验表和校验报告，核注释与 CRC 后叠加，逐项验摘要并[离线重建](../../projects/astra/reviews/safety-211/README.md)。00 追加工程档案、工作簿与复算，03 追加独立三维页、总图、图册。回退停在 693807a，旧版和运行标签保留。

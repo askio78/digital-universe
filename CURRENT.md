@@ -1,26 +1,14 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-29　/　档案 2.11　/　D++ 舰首安全专项**
+2026-12-29　/　**现役 V0.51.0　·　档案 2.12　·　D++ 全景式旗舰指挥中心**　已按 B 方案接入母舰，待舰长验收。三段双层承压窗、双列短闸、双侧待援室与 L01 实位门禁共用同一艘船的运行状态。X100 隔断时分别接往 X154 和 X158。
 
-[V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) · [施工末段 96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433) · [原评审 2.01](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [施工前 b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) · [回退 V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/)
+[全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0510-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0510-Plan.xlsx) · [六段记录](docs/olympus/flagship.md) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.0) · [原专项](docs/olympus/safety-211/README.md)
 
-**档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。 320 人为长期目标，现役试住上限 13 人。
-
-先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
-
-[承力框](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#frame/deep) · [原壳叠合](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#skin/deep) · [双层气密](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#seal/outer/1) · [失电手动](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#lane/manual) · [X100 隔离](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#plan/hold) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/safety-211/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/safety-211/Olympus-Review-2.11.xlsx) · [专项复核](docs/olympus/safety-211/README.md) · [2.10 已定布局](docs/olympus/panorama-210/README.md) · [八阶段](docs/olympus/space-206/README.md)
-
-## 已交付
-
-- 关闭传送，先步行入双舱之一，等门闭合。Shift+Z → 救援，试中闸卡开、前轴失压。X112／132／152 分段，原 AX 保留。接氧、确认接收员、授权，经 Z3 至 X100 或 A3 至 X161，实际到达再签收。退授权、撤接应、封堵、保压、复核、确认复通，修复中闸。双护送是空舱演练。
-- A 改用独立 6 kWh 与 18 MJ，保安模式 4.8 kW。Z、A 冷态上限 1,920／3,600 秒，短闸预扣六轮后 3,510 秒。分舷火区、独立光电和现场硬停。断电、火灾或通信中断不扩大授权。
-- K1 按锁座和目录取数，新增预算 3.61652 t。配平读当前配置，也能导出 192 组装卸试算。三机仅联动模拟喷流，原 1.2 t 配重不动，未批准机动。双舱外各留 1.60 m 检修带和备用柜位。
-- 第一阶段四项 P0 保持复验。131 个常设目的地及两个选装点、126 个默认安全落点、B1、P-01、上置双机库、母港 C 和分档存储全部保留。保留 V0.44.0 基线，V0.49.0 周期全检。本次因公共系统与结构变化全检，下一周期仍按 V0.54.0。
+- 十六岗、三级高差 1.50 m、舷壁双屏。Shift+B 打开安全台。实走至舰长席，F 落座。Shift+Z 指挥、Shift+J 盖亚、Shift+M 医疗。
+- 区分镜头与人员，区分暂避、到站与清点。两井共用 X100，独立接应位于 X154／158，早期 X170／174 作废。三段各配 180 mm 双片，装甲不止漏。L01 与 L01-B 共用实位门禁逻辑。保留改装、检修与通行空间。
+- 保留 B1 回运、P-01、上置双舷机库、母港 C 可拆接口、前轴 FZ／FA、存档分代与既有批准。暂不推进子舰全面接通和远航。 试住上限仍为 12 名舰员加舰长。只确认软件模型。材料、气密、热容量和载荷均为仿真假定，未取得实物认证。逐人接应不代表担架、满编疏散或 320 人长期入住获准。
+- [增量规则](docs/olympus/acceptance/README.md)遇结构和公共系统触发全检。基线 V0.44.0，上次周期 V0.49.0，下次 V0.54.0。旧版 v0.50.2，施工前 ea892fd。#08、#09、#10、#14 等未整体销项。
 
 ## 下一步
 
-固定 D++ 三段窗 2.4 / 9 / 2.4 米、两道 0.30 米分隔框、舷壁双屏、16 岗和 1.50 米三级高差。舰长眼高 1.18 米，距前壁 13.62 米。 建议 B 外绕深箱梁、三段独立双层承压与原 BR 位双列短闸。X100 失压时只进侧室待援。装甲不止漏，到达前室或暂避均不计救援签收。 下梁、回接与原壳仍有交叠。34 毫米仅占位。须核强度、漏率、独立供气与续航、临时隔离、异地接应、伤员转运和无传送实走。
-
-全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。本轮只完成评审资料。优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。
-
-等舰长确认再施工。保留 2.03 生活水务、2.05 内置双舱与十二瓣帆优先方向，未装机。#08、#09、#10、#14 等不销项。先完成容量、能源与自主运行验收，再由舰长决定是否恢复机务扩展、地表、三舰全面接通及远航。
+舰长签收后，建议进入八阶段的第三项，检查全舰实体通行、多人排队、受伤人员窄闸护送、担架转弯和接应端共同失效。再依次推进室内与照明、人机协作、阿波罗与能源、生活保障与分批扩编、自检总验。 2.03 水务与 2.05 内置双聚变舱、十二瓣采集帆仍属方案。

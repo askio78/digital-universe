@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.51.0 起**　FLAG 登记 D++。共享升降机、损管或重大结构变化按全检执行。实页验收含 flagshipRelease.py。用正式页导出整舰后运行 flagClearance.mjs，核定左右闸、三段窗、梁、接应线与配平。V0.49.0 的五版周期不变。
+
 **V0.50.2 起**　共享前轴损管、保安与配平输入归入 ZEUS。全检及有关选测按计划运行 zeusRelease.py、closeoutRelease.py、foreRelease.py。核关闭传送的两端清点、失联就地硬停、配平 192 组与真实页面。原 2.01 评审仍保留。程序通过与舰长签收分列。
 
 **V0.50.1 起**　完整验收另运行 `python3 -B projects/astra/olympus/acceptance/closeoutRelease.py`，核四项安全修复。保留档案 1.99 的故障版复现脚本及历史输入，现役复验用[第一阶段方法](../closeout-1.md)。

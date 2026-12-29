@@ -1,5 +1,9 @@
 # 奥林匹斯号 V0.45.0 · 全舰通行与离岗验收
 
+## V0.51.0 舰首接入
+
+[全景指挥中心](flagship.md)　保留 135 个常设点及 KB1、KB2 选装点。128 个检查落点不含侧室。关闭传送核实 BR 双列和两井。X100 隔断时经 X154／158 接应。L01 舰员先共乘平层再过门。
+
 ## V0.50.2 前轴接应
 
 [步行至宙斯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/zeusCore) · [步行至雅典娜](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#walk/athenaCore) · [登舰](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#aboard) · [舰长台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus)

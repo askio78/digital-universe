@@ -1,5 +1,22 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-29 · V0.51.0 · 档案 2.12
+
+**现役 V0.51.0　·　档案 2.12　·　D++ 全景式旗舰指挥中心**　已按 B 方案接入母舰，待舰长验收。三段双层承压窗、双列短闸、双侧待援室与 L01 实位门禁共用同一艘船的运行状态。X100 隔断时分别接往 X154 和 X158。
+
+[全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0510-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0510-Plan.xlsx) · [工程记录](../olympus/flagship.md)
+
+|阶段|交付|变更|提交|
+|---|---|---|---|
+| 1 | 结构让位与取数 | 切除旧壳冲突面，外绕深箱梁上下分担，八处向原肋框回接。六片窗体、梁、短闸与轨道加入配平预算。 | [f493c79](https://github.com/askio78/digital-universe/commit/f493c79fd5ca4bfeef72e720edc65cdc0527cc3b) |
+| 2 | L01 门禁与随动 | 升降机由舰长、舰员共用。先到层开门，再跨门槛。预约、占位、防夹和备用井随动按实体位置判断。 | [43250b8](https://github.com/askio78/digital-universe/commit/43250b8c4095af07e3b7e1d9c482ff99b0c5371b) |
+| 3 | 三窗与失压隔离 | 每段配两片独立承压窗、夹层测压、分区装甲。贯穿触发 BR 隔离，封堵检漏后才可进入损管修复。 | [0bc1bff](https://github.com/askio78/digital-universe/commit/0bc1bff8c8fd561fca961db2605ac0bdabe5a74b) |
+| 4 | 双闸与双侧待援 | 每侧独立跟压、补气、储电与热容量。接应和清点分开。此阶段 X170／174 为候选位，已在第六段撤销。 | [676134e](https://github.com/askio78/digital-universe/commit/676134ed91aebb249749c195fabdbd2e416d9328) |
+| 5 | 同舰接入 | 保留十六岗、三级甲板、舷壁屏和舰长席。连通双井、步道、PM-E、指挥直报和现场安全台。 | [f34a1a2](https://github.com/askio78/digital-universe/commit/f34a1a22595de42d9a276e2ef3067a247036e8d2) |
+| 6 | 避让与全舰复验 | 接应端前移至 X154／158，避开前环。核对整舰模型、事故通行、实页、配平预算、六次提交与恢复。 | [d747f78](https://github.com/askio78/digital-universe/commit/d747f785d21e4ba048e9259b5b86da1f0beb526a) |
+
+只确认软件模型。材料、气密、热容量和载荷均为仿真假定，未取得实物认证。逐人接应不代表担架、满编疏散或 320 人长期入住获准。
+
 ## 2026-12-29 · 档案 2.11 · D++ 舰首安全专项
 
 **档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。
