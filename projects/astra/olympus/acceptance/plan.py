@@ -280,6 +280,7 @@ def commands(result):
     if result["core"] or "FLAG" in impacted:
         lines.append(f"python3 -B {REL}acceptance/flagshipRelease.py")
         lines.append(f"node {REL}acceptance/flagClearance.mjs")
+        lines.append(f"node {REL}acceptance/flagSkin.mjs")
     if result["core"] or "ZEUS" in impacted:
         for name in ("zeus", "closeout", "fore"):
             lines.append(f"python3 -B {REL}acceptance/{name}Release.py")
