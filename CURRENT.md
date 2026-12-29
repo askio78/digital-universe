@@ -1,12 +1,14 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-28　/　档案 2.06　/　全舰空间与多层舰首三维评审**
+**2026-12-29　/　档案 2.07　/　舰首指挥中心专项评审**
 
 [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) · [施工末段 96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433) · [原评审 2.01](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [施工前 b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) · [回退 V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/)
 
-**档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
+**档案 2.07 · 舰首指挥中心专项三维评审**　现役 V0.50.2 未动。推荐 B 环抱浅阶，待舰长确认。保留 2.06 总体规划及八阶段顺序，尚未授权施工。 320 人含舰长为长期目标，现役上限 13 人。
 
-[三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [专项取数](docs/olympus/space-206/README.md)
+先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
+
+[四案同屏](https://askio78.github.io/digital-universe/docs/olympus/command-207/#all/top) · [B 案](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/iso) · [舰长落座](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/capt) · [十二页图册](https://askio78.github.io/digital-universe/docs/olympus/command-207/review.pdf) · [工作表 62–65](https://askio78.github.io/digital-universe/docs/olympus/command-207/Olympus-Review-2.07.xlsx) · [专项说明](docs/olympus/command-207/README.md) · [2.06 八阶段与选址](docs/olympus/space-206/README.md)
 
 ## 已交付
 
@@ -16,6 +18,8 @@
 - 第一阶段四项 P0 保持复验。131 个常设目的地及两个选装点、126 个默认安全落点、B1、P-01、上置双机库、母港 C 和分档存储全部保留。保留 V0.44.0 基线，V0.49.0 周期全检。本次因公共系统与结构变化全检，下一周期仍按 V0.54.0。
 
 ## 下一步
+
+本轮 A 直列、B 环抱、C 挑空均按 16 席对比。B 采用 4 前排、6 中排、4 侧翼、2 指挥，升高 0 / 0.20 / 0.40 m。优先收起中央投影，保留独立任务层 8 席的候选空间。16 席是未来容量，现役 12 名国际舰员加舰长。2.06 的 C 是任务层选址，与本轮 C 布局分开。 先听取舰长评审意见。
 
 全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。本轮只完成评审资料。优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。
 

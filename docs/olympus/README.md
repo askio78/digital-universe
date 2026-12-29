@@ -1,5 +1,13 @@
 # 数字宇宙 · 世界观与工程档案
 
+**档案 2.07 · 舰首指挥中心专项三维评审**　现役 V0.50.2 未动。推荐 B 环抱浅阶，待舰长确认。保留 2.06 总体规划及八阶段顺序，尚未授权施工。
+
+[四案同屏](https://askio78.github.io/digital-universe/docs/olympus/command-207/#all/top) · [B 案](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/iso) · [舰长落座](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/capt) · [十二页图册](https://askio78.github.io/digital-universe/docs/olympus/command-207/review.pdf) · [工作表 62–65](https://askio78.github.io/digital-universe/docs/olympus/command-207/Olympus-Review-2.07.xlsx) · [岗位表与验证边界](command-207/README.md)
+
+本轮 A 直列、B 环抱、C 挑空均按 16 席对比。B 采用 4 前排、6 中排、4 侧翼、2 指挥，升高 0 / 0.20 / 0.40 m。优先收起中央投影，保留独立任务层 8 席的候选空间。16 席是未来容量，现役 12 名国际舰员加舰长。2.06 的 C 是任务层选址，与本轮 C 布局分开。 先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
+
+### 前序规划 · 档案 2.06
+
 **档案 2.06 · 全舰空间与多层舰首**　八阶段升级计划已定。第一阶段方案待舰长确认，未施工。现役 V0.50.2。320 人含舰长为设计目标，现役试住上限 13 人。
 
 [三维评审](https://askio78.github.io/digital-universe/docs/olympus/space-206/) · [舰首选址](https://askio78.github.io/digital-universe/docs/olympus/space-206/#fit) · [八页图册](https://askio78.github.io/digital-universe/docs/olympus/space-206/review.pdf) · [工作表 57–61](https://askio78.github.io/digital-universe/docs/olympus/space-206/Olympus-Review-2.06.xlsx) · [八阶段、取数与限制](space-206/README.md)
