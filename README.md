@@ -1,5 +1,11 @@
 # Digital Universe · 三维资产库
 
+**档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。
+
+[承力框](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#frame/deep) · [原壳叠合](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#skin/deep) · [双层气密](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#seal/outer/1) · [失电手动](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#lane/manual) · [X100 隔离](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#plan/hold) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/safety-211/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/safety-211/Olympus-Review-2.11.xlsx) · [方案与复核边界](docs/olympus/safety-211/README.md)
+
+### 前序评审 · 2.10
+
 **档案 2.10 · D++ 全景式旗舰指挥中心评审**　现役 V0.50.2 未改。保留 D+ 布局与双舷壁屏，只评审三段宽景窗、外装甲和失压隔离。待舰长确认，未施工。
 
 [舰长开闭演示](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/capt/demo) · [同镜头](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#wipe/capt) · [大厅纵深](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/hall) · [双闸回放](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/lock/breach) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/Olympus-Review-2.10.xlsx) · [方案与复核边界](docs/olympus/panorama-210/README.md)

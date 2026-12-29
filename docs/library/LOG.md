@@ -1,5 +1,13 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-29 · 档案 2.11 · D++ 舰首安全专项
+
+**档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。
+
+[承力框](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#frame/deep) · [原壳叠合](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#skin/deep) · [双层气密](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#seal/outer/1) · [失电手动](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#lane/manual) · [X100 隔离](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#plan/hold) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/safety-211/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/safety-211/Olympus-Review-2.11.xlsx)
+
+固定 D++ 三段窗 2.4 / 9 / 2.4 米、两道 0.30 米分隔框、舷壁双屏、16 岗和 1.50 米三级高差。舰长眼高 1.18 米，距前壁 13.62 米。 建议 B 外绕深箱梁、三段独立双层承压与原 BR 位双列短闸。X100 失压时只进侧室待援。装甲不止漏，到达前室或暂避均不计救援签收。 新增 A / B 载荷比选、原壳叠合、三段五工况气密及九种通行与救援情景。下部接头改为先下折后回接。新增九页图册、复算和三张工作表。下梁、回接与原壳仍有交叠。34 毫米仅占位。须核强度、漏率、独立供气与续航、临时隔离、异地接应、伤员转运和无传送实走。 第二级独立评审，旧版、现役与存档均保留。
+
 ## 2026-12-29 · 档案 2.10 · D++ 全景式旗舰指挥中心
 
 **档案 2.10 · D++ 全景式旗舰指挥中心评审**　现役 V0.50.2 未改。保留 D+ 布局与双舷壁屏，只评审三段宽景窗、外装甲和失压隔离。待舰长确认，未施工。

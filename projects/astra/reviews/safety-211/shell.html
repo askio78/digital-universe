@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07131e"><title>奥林匹斯号 · 舰首安全专项三维评审 | 2.11</title>
+<style>/*CSS*/</style></head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 52 52" height="48" width="48" fill="none" stroke="#ffba70" stroke-width="1.7"><circle cx="26" cy="26" r="22"/><path d="M7 37 26 4 45 37 26 25Z"/><path stroke="#a3eeff" d="M14 40 26 33 38 40M26 17v8"/></svg><div><small>OLYMPUS–01　　 /　　 D++　　·　　2.11</small><h1>舰首安全专项评审</h1></div></div>
+ <nav id="chapters" aria-label="专项"></nav>
+ <div class="status"><i></i>布局已定　·　未施工</div>
+</header>
+<main>
+ <section id="stage" aria-label="独立三维方案，拖动旋转，滚轮或双指缩放">
+  <canvas id="canvas" tabindex="0"></canvas>
+  <div id="tags"></div>
+  <div id="tools"><button id="labels" aria-pressed="true">标注</button><button id="reset">↺ 复位</button><button id="focus">⛶ 专注</button></div>
+  <div id="stamp"></div>
+  <div id="hint">拖动旋转　·　滚轮缩放　·　F2 专注</div>
+  <div id="keyline"></div>
+  <div id="loading"><div id="message">正在装配评审模型…</div><a href="review.pdf">查看离线图册 ↗</a></div>
+ </section>
+ <aside>
+  <div id="title"></div><div id="alternatives"></div>
+  <div id="choices"></div><div id="metrics"></div>
+  <div id="state"></div><div id="explain"></div>
+ </aside>
+ <section id="desk">
+  <div id="views"></div>
+  <div class="actions"><button id="play">▶ 演示</button><label id="scrub"><span id="what">行程</span><input type="range" id="range" min="0" max="1000" value="0"><output id="value"></output></label><div id="switches"></div></div>
+ </section>
+</main>
+<section id="lower">
+ <div><h2 id="intro"></h2><p id="rationale"></p></div>
+ <div><h2>全舰一体化与无缝通行</h2><p>岗位、舷壁大屏、三段窗和双井原位保留。全程不用传送。门槛有占用时禁止夹闭，未到达、未清点不得签收。断电后的手动操作仍受压差及互锁约束。</p></div>
+ <div><h2>工程资料</h2><div id="links"><a href="review.pdf" target="_blank" rel="noopener">九页图册 ↗</a><a href="Olympus-Review-2.11.xlsx">工作簿 ↓</a><a href="verification.json">复算 ↗</a><a href="../panorama-210/#D++/capt/demo">D++ 原稿 ↗</a></div></div>
+</section>
+<footer>OLYMPUS　/　02　　·　　档案 2.11　　·　　V0.50.2 保持原状　　·　　仅供方案评审，不控制现役设备或存档</footer>
+<noscript><a href="review.pdf">请启用 JavaScript 或查看离线图册</a></noscript>
+<script>/*JS*/</script></body></html>

@@ -1,14 +1,14 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-29　/　档案 2.10　/　D++ 全景式旗舰指挥中心**
+**2026-12-29　/　档案 2.11　/　D++ 舰首安全专项**
 
 [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) · [施工末段 96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433) · [原评审 2.01](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [施工前 b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) · [回退 V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/)
 
-**档案 2.10 · D++ 全景式旗舰指挥中心评审**　现役 V0.50.2 未改。保留 D+ 布局与双舷壁屏，只评审三段宽景窗、外装甲和失压隔离。待舰长确认，未施工。 320 人为长期目标，现役试住上限 13 人。
+**档案 2.11 · D++ 布局确定，舰首安全专项待审**　舰长正式确定 2.10 全景式布局。仅评审结构承力、双层气密和失电救援。现役 V0.50.2 未改，未获施工授权。 320 人为长期目标，现役试住上限 13 人。
 
 先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
 
-[舰长开闭演示](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/capt/demo) · [同镜头](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#wipe/capt) · [大厅纵深](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/hall) · [双闸回放](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/lock/breach) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/Olympus-Review-2.10.xlsx) · [专项复核](docs/olympus/panorama-210/README.md) · [2.09 原案](docs/olympus/bulkhead-209/README.md) · [八阶段](docs/olympus/space-206/README.md)
+[承力框](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#frame/deep) · [原壳叠合](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#skin/deep) · [双层气密](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#seal/outer/1) · [失电手动](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#lane/manual) · [X100 隔离](https://askio78.github.io/digital-universe/docs/olympus/safety-211/#plan/hold) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/safety-211/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/safety-211/Olympus-Review-2.11.xlsx) · [专项复核](docs/olympus/safety-211/README.md) · [2.10 已定布局](docs/olympus/panorama-210/README.md) · [八阶段](docs/olympus/space-206/README.md)
 
 ## 已交付
 
@@ -19,7 +19,7 @@
 
 ## 下一步
 
-中央 9 米、翼窗各 2.4 米，分隔框各 0.30 米。D+ 舰长原位水平开口角约 22.3°，D++ 三窗合计约 53.3°。双层独立承压为设计目标，三组装甲仅作遮护。 按 101 kPa 估算总推力 3.955 MN。装甲盒与原舰首表面交叠，承力、气密未放行。BR 失电可封闸但样例未脱险。须补独立救援、占闸与多区故障、L01 闭门、X100 共因、PM-E 操作及宽件无传送实走。 原 D、D+ 均保留。
+固定 D++ 三段窗 2.4 / 9 / 2.4 米、两道 0.30 米分隔框、舷壁双屏、16 岗和 1.50 米三级高差。舰长眼高 1.18 米，距前壁 13.62 米。 建议 B 外绕深箱梁、三段独立双层承压与原 BR 位双列短闸。X100 失压时只进侧室待援。装甲不止漏，到达前室或暂避均不计救援签收。 下梁、回接与原壳仍有交叠。34 毫米仅占位。须核强度、漏率、独立供气与续航、临时隔离、异地接应、伤员转运和无传送实走。
 
 全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。本轮只完成评审资料。优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。
 
