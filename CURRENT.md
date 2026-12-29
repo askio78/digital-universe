@@ -6,6 +6,8 @@
 
 Shift+B → 全息台，或步行到圆台旁按 E。拖动旋转与俯仰，X 透视，R 横向复位，H 收起或展开。退出观察保留人员位置。安全台的故障操作需要二次确认，会改变本航次。评审 2.14 的示例故障只留在历史页。全舰实体通行工程仍待舰长确认。
 
+运行提交 [835f4c3](https://github.com/askio78/digital-universe/commit/835f4c3904dcaf0949976431b8719b291c54de01)。全舰程序验收、实页操作和两次独立重建通过。[2.15 验收证据](docs/olympus/acceptance/history/v0.51.2.json) · [验收历史](docs/olympus/acceptance/history.md)
+
 [V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) · [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945) 全检和独立恢复通过。[验收证据](docs/olympus/acceptance/history/v0.51.1.json) · [同机位对照](docs/olympus/flagship-511.md)
 
 [原版 V0.51.0 验收及适用范围](docs/olympus/acceptance/history/v0.51.0.json) · [恢复说明](docs/library/RECOVERY.md)

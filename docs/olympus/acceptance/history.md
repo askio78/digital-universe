@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-29 · 2.15 · 全息态势台
+
+[V0.51.2](https://github.com/askio78/digital-universe/tree/v0.51.2) · [835f4c3](https://github.com/askio78/digital-universe/commit/835f4c3904dcaf0949976431b8719b291c54de01)　[完整验收证据](history/v0.51.2.json) · [操作和实拍](../flagship-512.md)。共享通行、配电和主循环触发完整验收。131 项源码测试、13 项工具测试、10 组浏览器工况，189 组定位和 6,624 组圆台往返。完整包和末阶段源码分别重建通过。待舰长复验高位横向视线与上版自由通行。
+
 ## 2026-12-29 · 2.13 · 通行修复
 
 [V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) · [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945)　[完整验收证据](history/v0.51.1.json) · [同机位对照与复现](../flagship-511.md)。舰桥加入自由步行和实装表面回归，周期仍为 V0.54.0。
