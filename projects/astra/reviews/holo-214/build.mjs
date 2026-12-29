@@ -13,7 +13,7 @@ assert.equal(sha,'37aad92d6c8b6d111c0506ec2cffcf081134fd1a9edf091bd4a81ee1934daf
 const pose=utf('../../olympus/flagDesk.js').match(/const presets=\{capt:(\[[^\]]+\]),hall:(\[[^\]]+\])/)
 const parse=s=>s.slice(1,-1).split(',').map(Number)
 const camera={capt:parse(pose[1]),hall:parse(pose[2])}
-const out=await build({entryPoints:['viewer.js'],bundle:true,write:false,format:'iife',target:'es2022',minify:true,legalComments:'none',define:{POSE:JSON.stringify(camera)}})
+const out=await build({absWorkingDir:process.cwd(),entryPoints:['viewer.js'],bundle:true,write:false,format:'iife',target:'es2022',minify:true,legalComments:'none',define:{POSE:JSON.stringify(camera)}})
 const html=utf('shell.html').replace('/*STYLE*/',()=>utf('review.css')).replace('/*MODEL*/',()=>JSON.stringify(raw)).replace('/*CODE*/',()=>out.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'))+
 '\n<!--\n'+['../../node_modules/three/LICENSE',base+'LICENSE',base+'LICENSE-ASSETS.md'].map(utf).join('\n').replaceAll('--','- -')+'\n-->\n'
 write(dst+'/index.html',html.replace(/[ \t]+$/gm,''))
