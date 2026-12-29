@@ -39,7 +39,7 @@ for(const r of [18,24,30])for(const b of commissioned){
  const graph=passages(fittings(r),b,true,true,true),base=graph.nodes.get('ax100'),back=pathsTo(graph,base.id)
  for(const p of graph.places){assert(back.costs.has(p)&&pathsTo(graph,p.id).costs.has(base));trips++}
 }
-assert.equal(trips,6576)
+assert.equal(trips,6624)
 assert.equal(cases.length,192)
 assert(cases.every(c=>c.forces.feasible))
 assert.equal(tests.length,33)

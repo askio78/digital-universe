@@ -1,5 +1,5 @@
 // Physical D++ deck, X measured aft, +Z port. Reference walking plane at eye Y=30.
-import {clearFloor,surfaceLevel} from './flagFloor.js'
+import {clearFloor,surfaceLevel,table} from './flagFloor.js'
 export const pmStop={x:94.12,z:3.42}
 export function joinBridge({add,line,link,place}){
  const station=(id,x,z)=>add(id,x,z,'bridge')
@@ -8,8 +8,9 @@ export function joinBridge({add,line,link,place}){
  // Use the stair landings and the two cross-aisles in both directions.
  // The central table and the forward ramp are on opposite sides of rails.
  line(station('brRearCross',90.49,0),station('brPtableBack',90.49,.96),
-  station('brPtableFore',87.68,.96),station('brForeCross',87.68,0),
+  station('brHolo',79+table.v,.96),station('brPtableFore',87.68,.96),station('brForeCross',87.68,0),
   station('brStableFore',87.68,-.96),station('brStableBack',90.49,-.96),'brRearCross')
+ place(0,'brHolo','中央 · 全息态势台','E 观察舰况 · H 收起或展开')
  for(const d of [1,-1]){
   const label=d===1?'P':'S',tag='br'+label
   const spot=(name,x,z)=>station(tag+name,x,z*d)
