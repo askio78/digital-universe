@@ -118,15 +118,33 @@ for(const [x,b,c] of [[79,127,silver],[128,135,rust],[136,155,steel],[156,169,gr
   box(graphite,(x+b)/2,25.2,s*14,b-x-3,.55,2.7)
  }
 }
-shell(75,119,2,2,11,17,graphite,26)
-shell(102.5,114,2,2,14,15,ink,30)
+// D++ saddle. The prior continuous deck shell, mullions and blind nose
+// wedge penetrated the new lower beam, seats and transverse ramp. Use two
+// perimeter girders and a stepped crown, leaving the two lift wells clear.
+shell(102.5,119,2,2,14,15,ink,30)
 for(const d of sides){
- box(graphite,90.7,30,d*9.25,24,4,.55)
- box(steel,90.7,28.44,d*10,24,.88,2)
+ box(graphite,90.5,29.22,d*9.31,24,8.06,.4)
+ box(steel,90.5,26.5,d*10,24,2.86,1)
+ box(steel,90.5,32.96,d*8.02,24,.54,2.97)
+ box(rust,90.5,31.39,d*9.54,23.8,.22,.1)
+ box(ink,90.5,29.13,d*9.54,23.8,2.3,.1)
+ for(let j=0;j<8;j++){
+  box(steel,79.12+j*3.19,29.24,d*9.72,.29,6.26,.54)
+  box(lit,80.66+j*3.19,29.9,d*9.62,1.75,.12,.12)
+ }
+ box(steel,78.88,29.68,d*8.77,.6,6.9,1.16)
+ // Four hardpoints per side. Pad back faces mate at X82.11.
+ for(const y of [26.01,32.68]){
+  box(graphite,82.23,y,d*6.55,.24,.44,5.26)
+  box(steel,82.23,y,d*8.94,.68,.62,.44)
+ }
 }
-for(const z of [-9,-6,-3,3,6,9])box(graphite,79,30,z,.44,4,.24)
-for(const y of [28.55,31.65])box(graphite,79,y,0,.62,.8,18)
-shell(78,115,1,1,12,16,steel,33)
+box(graphite,88.1,25.28,0,19.6,.46,18.38)
+box(steel,78.62,26.36,0,.48,1.7,16.38)
+box(steel,78.93,33.26,0,.77,1.16,16.4)
+box(steel,90.5,34.38,0,24,.64,13.33)
+for(const d of sides)box(graphite,90.5,33.61,d*6.64,24,1.68,.34)
+shell(102.5,115,1,1,12,16,steel,33)
 tube(graphite,12,1.7,22);tube(rust,1,1,2)
 for(const s of sides){
  tube(steel,22,1,38,0,9*s);tube(rust,4,1.25,2,0,9*s)
@@ -138,9 +156,9 @@ for(const s of sides){
  for(let i=0;i<3;i++)box(steel,91+i*13,-15,s*30,11,4,.75,-s*.84)
 }
 // Recessed forward observation deck and paired lateral docking collars.
-shell(69,82,1.3,3,7,10,graphite,26)
-shell(72,80,1,1,7,9,ink,28)
-for(let k=-3;k<=3;k++)box(lit,71.9,28,k*1.7,.25,1,1.24)
+shell(69,77.94,.55,1.22,7,9,graphite,25.94)
+shell(72,77.9,.53,.72,7,8,ink,26.1)
+for(let k=-3;k<=3;k++)box(lit,71.9,26,k*1.7,.25,.33,1.24)
 for(const s of sides){
  strut(graphite,[102,32,9*s],[119,47,9*s],.65)
  box(steel,119,46,9*s,7,1.3,3)

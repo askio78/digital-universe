@@ -1,3 +1,4 @@
+import {bridgeManifest} from './flagSpec.js'
 import {manifest} from './crossLine.js'
 import {hardware,mounted,structuralProof} from './foreStructure.js'
 import {layoutOf,defaults,riseOptions} from './harbour.js'
@@ -8,7 +9,7 @@ import {ratings} from './powerSpec.js'
 
 // A replaceable simulation loading book. Never infer an installed mass from
 // a proof force, the HAD test parent's 50,000 t, or the unrolled crew map.
-const fixed=hardware()
+const fixed=[...hardware(),...bridgeManifest()]
 const dims=(id,t,at,size,source='设计估算')=>({id,t,at,size,source})
 export const trialBook=Object.freeze({
  spine:12500,bow:3600,engines:6900,ring:4800,hangar:930,harbour:1750,propellant:3100,
