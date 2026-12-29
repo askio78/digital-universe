@@ -50,7 +50,7 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  }
  function line(...ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i])}
  const axis=x=>'ax'+x
- const hall=[...(command?[...decks.flatMap(gates),...fore.map(h=>h.xr),118,170,174]:[]),...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
+ const hall=[...(command?[...decks.flatMap(gates),...fore.map(h=>h.xr),118,154,158]:[]),...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
  line(...hall.map(x=>add(axis(x),x,0)))
  place(0,axis(X),'主轴 · L01','舰桥升降机前，向舰尾通往各站')
  if(command){

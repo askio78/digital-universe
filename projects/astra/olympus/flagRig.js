@@ -103,14 +103,15 @@ function lane(g,d){
  const sidemen=both.map(s=>panel(g,.546,green,true))
  cassettes(f,d);pack(f)
  return (u,kind)=>{
-  const active=d===u.d
+  const active=-d===u.d
   a(active?u.entry:0);b(active?u.exit:0)
   sidemen.forEach((v,i)=>v.position.set(d*2.44,0,mid+both[i]*(.273+(active?u.side:0)*.566)))
  }
 }
 
 export function liveLock(parent,l,index){
- const d=l.d
+ // A positive hull Z is a negative local X after the quarter turn.
+ const d=-l.d
  parent.position.set(79,28.3,0);parent.rotation.y=pi/2
  const fixed=group(parent),drive=lane(parent,d)
  if(!index)box(fixed,navy,0,1.62,mid,.16,3.24,2.89)
@@ -149,12 +150,15 @@ export function liveLock(parent,l,index){
   box(pod,pane(0x99e4ff,.15),s*.59,-.52,0,.04,2,1.18)
  }
  pack(tracks);pack(fixed);pack(pod)
+ const covers=both.map(s=>box(parent,slate,d*4.19+s*.425,-.119,mid,.85,.19,1.70))
  const status=box(parent,green,d*4.19,1.98,mid+.86,1.91,.041,.054,true)
  status.material=status.material.clone()
  return ()=>{
   drive(l)
+  const hatch=l.ticket&&l.at[1]>27.1
+  covers.forEach((v,j)=>{v.position.x=d*4.19+both[j]*(hatch?1.29:.425);v.position.y=hatch?-.32:-.119})
   pod.visible=!!l.ticket
-  pod.position.set(-l.at[2],l.at[1]-28.3,l.at[0]-79)
+  pod.position.set(-l.at[2],l.at[1]-28.3+.07,l.at[0]-79)
   status.material.color.setHex(!l.valid||l.expired?red:l.cut||l.locked?orange:green)
  }
 }

@@ -84,3 +84,33 @@ for(const d of [1,-1]){
  assert.ok(!l.expired&&remaining(l)>0)
  run(3000);assert.ok(l.expired)
 }
+// Wait under local power for 30 minutes with both rooms occupied, then
+// lose just the starboard receiving signal. The other receipt must stand.
+{
+ const {f,p,dc}=setup()
+ Object.assign(p,{x:96.03,z:4.19})
+ const actor={r:{id:'G05'},id:'brShold'}
+ const crew={list:[actor],location:a=>graph.nodes.get(a.id)}
+ const left=f.by(1),right=f.by(-1)
+ assert(f.block(true))
+ const step=n=>{for(let i=0;i<10*n;i++){dc.advance(.1,p,false);f.advance(.1,p,crew,false)}}
+ step(1800)
+ for(const l of f.lanes){
+  assert(!l.feed&&!l.expired)
+  assert.ok(Math.abs(l.kwh-.31)<1e-6&&Math.abs(l.heat-.756)<1e-6)
+  assert.ok(Math.abs(l.oxygen-218.4)<1e-6&&Math.abs(l.scrub-192)<1e-6)
+ }
+ assert(f.dispatch(1)&&f.dispatch(-1,actor.r.id))
+ step(3);right.receiver.signal=false
+ step(65)
+ assert(f.receive(1)&&!f.receive(-1))
+ assert.equal(left.receipts[0].x,154)
+ assert(actor.transport&&right.ticket.state==='out')
+ right.receiver.signal=true
+ step(70)
+ assert(f.receive(-1)&&!f.receive(-1)&&!actor.transport)
+ assert.equal(actor.id,'ax158')
+ step(80)
+ for(const l of f.lanes)assert(!l.ticket&&l.kwh>0&&l.receipts.length===1)
+ console.log('Dual independent receipt after 1800 s power loss',f.lanes.map(l=>[l.stop,l.kwh,l.heat]))
+}

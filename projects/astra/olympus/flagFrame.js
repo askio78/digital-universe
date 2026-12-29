@@ -122,7 +122,7 @@ export function skeleton(key){
   beam(body,[d*4.65,y,.39],[d*7.51,y+(y>1?.26:0),2.78],.132,.169,0x7798aa)
   beam(body,[d*7.37,y,.39],[d*4.85,y+(y>1?.26:0),2.78],.132,.169,0x476981)
  }
- nameplate(body,'OLYMPUS   /   FWD   01',0,c.top,.445,2.63,.28,ice)
+ // No second sign in front of the active heading tape.
  nameplate(body,key==='deep'?'B   /   DEEP':'A   /   SLIM',0,c.low,.445,1.92,.267,orange)
  pack(body);pack(pads);g.remove(flow)
  return {g,flow,pads,body,c}

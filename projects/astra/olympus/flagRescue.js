@@ -9,7 +9,7 @@ const maxGap=.435
 const sideOf=p=>p.z>=0?1:-1
 const at=(p,x,z,r=.35)=>p?.plane==='bridge'&&Math.hypot(p.x-x,p.z-z)<r
 export const carrierPath=d=>{
- const x=d===1?170:174
+ const x=d===1?154:158
  return [[mid,30,d*4.19],[mid,16,d*4.19],[mid,16,d*10],[x,16,d*10],[x,16,d*3.6],[x,0,d*3.6],[x,0,0]]
 }
 const supply=()=>({air:D.air,kwh:D.voltageHours,heat:0,oxygen:D.oxygenL,scrub:D.absorbL,
@@ -106,12 +106,12 @@ export function flagRescue(dc,person){
  function tick(l,h){
   const t=dc.state('BR'),front=alarm()?t.p:P
   l.feed=fed&&!l.cut
-  const inside=points.some(({p})=>inRoom(p)&&sideOf(p)===l.d)||l.ticket&&l.ticket.state!=='return'
+  const inside=points.filter(({p})=>inRoom(p)&&sideOf(p)===l.d).length+Number(!!l.ticket&&l.ticket.state!=='return')
   const holding=inside||!!l.owner
   if(!pay(l,holding?D.holdKW:D.standbyKW,h)&&holding&&!l.manual)l.expired=true
   if(inside){
    l.seconds+=h
-   l.oxygen=Math.max(0,l.oxygen-D.breath*h);l.scrub=Math.max(0,l.scrub-D.co2*h)
+   l.oxygen=Math.max(0,l.oxygen-D.breath*h*inside);l.scrub=Math.max(0,l.scrub-D.co2*h*inside)
    if(!l.oxygen||!l.scrub)l.expired=true
   }
   l.delay=Math.max(0,l.delay-h)
@@ -160,12 +160,15 @@ export function flagRescue(dc,person){
  }
  function dispatch(d,id='舰长'){
   const l=by(d),p=get(id)
-  if(l.ticket||!at(p,mid,d*4.19,.24)||!closed(l)||!safe(l)||l.expired||!l.valid||
-    l.smoke||Math.abs(l.p-P)>D.limit||remaining(l)<180||l.kwh<.13)return false
+  if(l.ticket||(!isolated()&&!alarm())||!at(p,mid,d*4.19,.24)||!closed(l)||!safe(l)||l.expired||!l.valid||
+    l.smoke||Math.abs(l.p-P)>D.limit||remaining(l)<180||l.kwh<.20)return false
   const actor=crewList.find(a=>a.r.id===id)
   if(id!=='舰长'&&(!actor||actor.transport))return false
   if(actor)actor.transport='D++ 独立接应'
   l.ticket={id,index:1,state:'out',actor}
+  // Store no rider position until the first physical step. The short
+  // alignment from the marked spot is included in the measured path.
+  if(id==='舰长')l.at=[person.x,30,person.z]
   return true
  }
  function shuttle(l,h){
@@ -175,7 +178,8 @@ export function flagRescue(dc,person){
   if(!back&&(!safe(l)||t.state==='arrived'))return
   if(!closed(l)||!pay(l,4,h))return
   const goal=l.path[t.index]
-  for(const j of [0,1,2])l.at[j]=move(l.at[j],goal[j],h*1.8)
+  const step=Math.min(1,h*1.8/(Math.hypot(...goal.map((x,i)=>x-l.at[i]))||1e-9))
+  for(const j of [0,1,2])l.at[j]=step===1?goal[j]:l.at[j]+(goal[j]-l.at[j])*step
   if(!back&&t.id==='舰长')Object.assign(person,{x:l.at[0],y:l.at[1],target:l.at[1],z:l.at[2]})
   if(l.at.every((v,i)=>v===goal[i])){
    if(back&&!t.index){l.ticket=null;return}

@@ -16,7 +16,7 @@ function surface(g,x,z,y,w,d,top=0x394e60){
 function gates(g){
  for(const d of both){
   const x=d*4.55
-  box(g,ink,x,1.65,22.88,4.44,3.3,.19)
+  box(g,ink,x,1.65,22.98,4.44,3.3,.14)
   box(g,navy,x,1.15,19.05,6.60,2.3,.17)
   box(g,steel,x,2.806,19.05,6.6,1.02,.17)
   box(g,ink,d*1.865,2.821,21,1.23,1.20,3.97)
@@ -42,8 +42,9 @@ function solid(g,x0,x1,z,y1,y2,c){
 }
 function guard(g,p,q,h=.90){
  const offset=(v,x)=>[v[0],v[1]+x,v[2]]
- beam(g,offset(p,h),offset(q,h),.068,.079,chrome)
- beam(g,offset(p,h-.053),offset(q,h-.053),.030,.04,ice,true)
+ const helm=p[2]===11.66
+ beam(g,offset(p,h),offset(q,h),helm?.042:.068,helm?.054:.079,helm?slate:chrome)
+ if(!helm)beam(g,offset(p,h-.053),offset(q,h-.053),.030,.04,ice,true)
  beam(g,offset(p,.111),offset(q,.111),.075,.078,iron)
  beam(g,offset(p,.49),offset(q,.49),.034,.038,steel)
  const span=Math.ceil(Math.hypot(q[0]-p[0],q[2]-p[2])/1.65)
@@ -75,7 +76,9 @@ function steps(g,x,w,z,l,y,h,n){
 }
 // A 1:12 fore transfer connects the two sunken tiers without a teleport.
 function flagship(g){
- deck(g,-9,9,15.68,19,0,0x2b3c4a)
+ // True side well cutouts with sliding covers. Seal under-deck spaces at the perimeter.
+ for(const [lo,hi] of [[15.68,16.18],[17.88,19]])deck(g,-9,9,lo,hi,0,0x2b3c4a)
+ for(const [lo,hi] of [[-9,-5.04],[-3.34,3.34],[5.04,9]])deck(g,lo,hi,16.18,17.88,0,0x2b3c4a)
  deck(g,-7.24,7.24,14.5,15.68,0,0x384650)
  deck(g,-5.60,5.60,12.92,14.5,0,0x3f515d)
  deck(g,-2.47,2.47,11.64,12.92,0,0x405160)

@@ -44,7 +44,7 @@ export function flagshipDesk({command,flag,windows,scene,renderer,dc,grid,watch,
  '<div class="fpanel" hidden><small>01　 /　PRESSURE</small><h3>三段双层承压窗</h3>'+row([['w0','左窗 P'],['w1','中窗 C'],['w2','右窗 S']])+
  '<p id="fglass"></p>'+row([['close','合拢'],['open','收起'],['all','全闭'],['none','全开'],['service','封堵检漏']])+
  '<p>装甲只防碎片。故障注入影响当前航次，连续点两次确认。</p>'+row([['outer','外层'],['inner','内层'],['probe','测压'],['both','双层贯穿']])+
- '<hr><small>02　 /　RESCUE</small><h3>气密短闸与独立接应</h3>'+row([['left','左列 → X170'],['right','右列 → X174']])+
+ '<hr><small>02　 /　RESCUE</small><h3>气密短闸与独立接应</h3>'+row([['left','左列 → X154'],['right','右列 → X158']])+
  '<p id="flane"></p>'+row([['walk','步行待援'],['send','发出接应舱'],['ack','现场清点']])+
  row([['cut','切换供电'],['manual','手轮模式'],['block','隔离 X100'],['refill','换装补给']])+
  '<p>失压后先穿压力服，服从现场压差联锁。在待援室到位后发舱。到站核对身份，人工清点。故障修复与复通使用 O 损管台。</p><hr>'+

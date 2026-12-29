@@ -23,7 +23,7 @@ GEOMETRY = set("ZEUS FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE G
 # Actual build inputs outside olympus/ (including modules imported from reviews).
 EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
             "reviews/command-207/design.js","reviews/command-207/equipment.js","reviews/flagship-208/design.js",
-            "reviews/flagship-208/systems.js","reviews/bulkhead-209/spec.js","reviews/safety-211/spec.js","reviews/panorama-210/protection.js",
+            "reviews/flagship-208/systems.js","reviews/bulkhead-209/spec.js","reviews/safety-211/spec.js","reviews/space-206/survey.mjs","reviews/panorama-210/protection.js",
             "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",
             "reviews/hades-043/structure.js", "reviews/hades-043/workshop.js",
             "reviews/crew-048/design.js",
@@ -277,6 +277,9 @@ def commands(result):
             lines.append(f"python3 -B {REL}acceptance/{script}Release.py")
     if result["core"] or "MED" in impacted:
         lines.append(f"node {REL}acceptance/medicalHandover.mjs")
+    if result["core"] or "FLAG" in impacted:
+        lines.append(f"python3 -B {REL}acceptance/flagshipRelease.py")
+        lines.append(f"node {REL}acceptance/flagClearance.mjs")
     if result["core"] or "ZEUS" in impacted:
         for name in ("zeus", "closeout", "fore"):
             lines.append(f"python3 -B {REL}acceptance/{name}Release.py")

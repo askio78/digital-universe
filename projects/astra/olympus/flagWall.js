@@ -130,7 +130,7 @@ export function fit(g,boards,pan=false){
   mounted.push(monitor(g,d,stock[i].materials))
  }
  const {x,y,z,w,h}=cornice
- box(g,midnight,0,3.811,.24,9.15,1,.32)
+ box(g,midnight,0,3.811,.395,9.15,1,.029)
  const materials=stock[2].materials
  mounted.push({surface:face(g,materials[0],x,y,z,w,h),materials})
  return mounted

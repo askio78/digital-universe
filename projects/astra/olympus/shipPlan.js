@@ -79,7 +79,7 @@ export function layout(fit){
  put('舰桥',0,[90.5,29.9,0,24.4,8.6,18.8])
  for(const d of [-1,1]){
   put(d>0?'P 待援室':'S 待援室',1,[96.03,29.4,4.19*d,2.5,2.2,3.7])
-  put(d>0?'P 接应 · X170':'S 接应 · X174',1,[d>0?133:135,16,d*10,d>0?74:78,2.32,1.5])
+  put(d>0?'P 接应 · X154':'S 接应 · X158',1,[d>0?125:127,16,d*10,d>0?58:62,2.32,1.5])
  }
  put('L01',0,[100,15,4.5,4,33.6,4.1])
  put('L01-B',0,[100,15,-4.55,4,33.6,4])
@@ -87,7 +87,9 @@ export function layout(fit){
  for(const r of reserve)put(r.id+' 预留',6,[r.x,r.y,r.z,...r.size],true)
  for(const b of banks)put(b.id+' 储气',6,b.box)
  for(const z of compartments(fit||fittings()))if(!z.stop){
-  for(const g of z.gates)put(z.id+' 双闸',1,gateBox(g),false,z.ring||0)
+  if(z.id==='BR'){
+   for(const d of [-1,1])put('BR '+(d>0?'P':'S')+' 短闸',1,[96.03,29.4,d*1.26,2.9,2.2,2.52])
+  }else for(const g of z.gates)put(z.id+' 双闸',1,gateBox(g),false,z.ring||0)
   if(z.primary)put(z.id+' 主梯隔离门',1,gateBox(z.primary))
  }
  put('主轴',1,[312,0,0,432,3.7,4.6])

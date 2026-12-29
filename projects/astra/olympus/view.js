@@ -331,6 +331,9 @@ async function exportAssembly(portOnly){
    rig.sync()
    const hardware=rig.root.clone()
    if(portOnly)hardware.children.slice().filter(o=>!o.name.startsWith('DC / C')).forEach(o=>hardware.remove(o))
+   // Preserve the two independently surveyed BR groups at hull level so
+   // clearance tests still see every other pressure boundary.
+   if(!portOnly)for(const part of [...hardware.children])if(part.name.startsWith('DC / BR /'))copy.add(part)
    copy.add(hardware)
    copy.userData.damageControl={...pressure.snapshot(),reserve,banks,l01B:backup.s.y,
     boundaries:pressure.zones.filter(z=>!portOnly||z.stop).map(({id,gates,primary})=>({id,gates,primary}))}

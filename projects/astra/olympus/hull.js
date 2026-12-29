@@ -65,13 +65,15 @@ function shell(x,end,h,h2,w,w2,c,y=0){
   if(x<X-2&&end>X+2&&(i===7||(i===3&&y>0))){
    const sign=i===7?1:-1
    const f=(a,b,t)=>a+(b-a)*(t-x)/(end-x)
-   for(const [l,r] of [[x,X-2],[X-2,X+2],[X+2,end]]){
-    const cuts=l===X-2?[[-1,0],[1,2]]:[[-1,2]]
+   const spans=sign>0&&x<95.15?[[x,95.15],[95.15,96.91],[96.91,X-2]]:[[x,X-2]]
+   for(const [l,r] of [...spans,[X-2,X+2],[X+2,end]]){
+    const cuts=l===X-2||l===95.15?[[-1,0],[1,2],[3,4]]:[[-1,4]]
     for(const [lo,hi] of cuts){
      const base=points.length/3
      for(const t of [l,r]){
       const w0=f(w,w2,t)*.55
-      for(const k of sign>0?[lo,hi]:[hi,lo])points.push(t,y+sign*f(h,h2,t),[-w0,Z-1.9,Z+1.9,w0][k+1])
+      const lip=l===95.15?[-w0,-5.07,-3.31,3.31,5.07,w0]:[-w0,-6.45,-2.65,Z-1.9,Z+1.9,w0]
+      for(const k of sign>0?[lo,hi]:[hi,lo])points.push(t,y+sign*f(h,h2,t),lip[k+1])
      }
      idx.push(base,base+1,base+2,base+1,base+3,base+2)
     }
@@ -79,7 +81,21 @@ function shell(x,end,h,h2,w,w2,c,y=0){
    continue
   }
   idx.push(i,j,i+8,j,j+8,i+8)}
- for(let i=1;i<7;i++)idx.push(0,i+1,i,8,i+8,i+9)
+ // The external armour courses have closed end faces. Retain each end
+ // and cut only the two collar apertures traversed by the sealed carriers.
+ for(const [offset,t] of [[0,x],[8,end]]){
+  const mask=sides.filter(d=>t>96.9&&t<(d>0?153.1:157.1)&&h>=24&&h2>=24)
+  if(!mask.length){
+   for(let i=1;i<7;i++)idx.push(offset,offset+i+(offset?0:1),offset+i+(offset?1:0))
+   continue
+  }
+  const edge=Array.from({length:8},(_,j)=>new T.Vector2(points[(j+offset)*3+1],points[(j+offset)*3+2]))
+  const ids=Array.from({length:8},(_,j)=>offset+j)
+  const ports=mask.map(d=>[[14.12,-.96],[14.12,.96],[16.86,.96],[16.86,-.96]].map(([y,z])=>{
+   ids.push(points.length/3);points.push(t,y,10*d+z);return new T.Vector2(y,10*d+z)
+  }))
+  for(const [a,b,c] of T.ShapeUtils.triangulateShape(edge,ports))idx.push(ids[a],ids[offset?b:c],ids[offset?c:b])
+ }
  const g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(points,3));g.setIndex(idx)
  const flat=g.toNonIndexed();flat.computeVertexNormals();put(flat,c,0,0,0)
 }
@@ -125,7 +141,8 @@ shell(102.5,119,2,2,14,15,ink,30)
 for(const d of sides){
  box(graphite,90.5,29.22,d*9.31,24,8.06,.4)
  box(steel,90.5,26.5,d*10,24,2.86,1)
- box(steel,90.5,32.96,d*8.02,24,.54,2.97)
+ box(steel,90.5,33.47,d*7.84,24,.48,3.13)
+ box(graphite,90.5,33.17,d*9.30,24,.52,.34)
  box(rust,90.5,31.39,d*9.54,23.8,.22,.1)
  box(ink,90.5,29.13,d*9.54,23.8,2.3,.1)
  for(let j=0;j<8;j++){
@@ -139,11 +156,12 @@ for(const d of sides){
   box(steel,82.23,y,d*8.94,.68,.62,.44)
  }
 }
-box(graphite,88.1,25.28,0,19.6,.46,18.38)
+for(const [lo,hi] of [[78.3,95.15],[96.91,97.9]])box(graphite,(lo+hi)/2,25.28,0,hi-lo,.46,18.38)
+for(const [lo,hi] of [[-9.19,-5.07],[-3.31,3.31],[5.07,9.19]])box(graphite,96.03,25.28,(lo+hi)/2,1.76,.46,hi-lo)
 box(steel,78.62,26.36,0,.48,1.7,16.38)
 box(steel,78.93,33.26,0,.77,1.16,16.4)
 box(steel,90.5,34.38,0,24,.64,13.33)
-for(const d of sides)box(graphite,90.5,33.61,d*6.64,24,1.68,.34)
+for(const d of sides)box(graphite,90.5,33.93,d*6.58,24,.44,.34)
 shell(102.5,115,1,1,12,16,steel,33)
 tube(graphite,12,1.7,22);tube(rust,1,1,2)
 for(const s of sides){
@@ -154,6 +172,15 @@ for(const s of sides){
  for(let i=0;i<6;i++)box(ink,139+2.5*i,6,s*32,1.2,7,.8)
  for(let i=0;i<2;i++)tube(copper,134,1,70,-15-i*3,(30-i*3)*s)
  for(let i=0;i<3;i++)box(steel,91+i*13,-15,s*30,11,4,.75,-s*.84)
+}
+// Each cutout has its own coaming above the transfer rail. Neither route
+// touches the original Atlas trunk starting at X165 or the X175 bearing.
+for(const t of [127,128,135,136,155,156])for(const d of sides){
+ if(t>(d>0?153.1:157.1))continue
+ for(const side of sides){
+  box(graphite,t,15.49+side*1.47,d*10,.20,.20,2.32)
+  box(steel,t,15.49,d*10+side*1.06,.20,2.74,.20)
+ }
 }
 // Recessed forward observation deck and paired lateral docking collars.
 shell(69,77.94,.55,1.22,7,9,graphite,25.94)

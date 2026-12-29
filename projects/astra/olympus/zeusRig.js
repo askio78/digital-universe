@@ -24,7 +24,7 @@ export function commandRig(scene,bridge,cores){
   bay.hint.removeFromParent()
   const room=bay.root,skin=group(room),lining=group(room)
   room.name=b.id+' / '+b.label
-  const pos=group(terminals,93.72,1.01,7.18*b.d)
+  const pos=group(terminals,92.54,1.01,7.18*b.d)
   box(pos,ink,0,0,0,3,.612,.22)
   for(const z of [-1,1]){
    title(pos,i?'ATHENA   /   独立直报':'ZEUS   /   调度请求',[0,.01,z*.121],2.79,.434,'#0e2336',css(c),[0,z<0?pi:0,0])

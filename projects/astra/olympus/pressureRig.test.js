@@ -32,7 +32,14 @@ for(const rise of [18,24,30]){
   const z=dc.zone(item.id),g=item.primary?z.primary:z.gates[item.j]
   const xyz=item.parent.localToWorld(new T.Vector3(0,0,g.length))
   assert.ok(xyz.distanceTo(new T.Vector3(...gatePoint(g,g.length)))<1e-6)
-  assert.ok(list.some(b=>b.box.every((v,i)=>v===gateBox(g)[i])))
+  if(item.id==='BR'){
+   // The original controller remains available for frozen drills. The live
+   // drawing replaces the single aggregate envelope with two physical locks.
+   assert.deepEqual(list.filter(b=>/^BR [PS] 短闸/.test(b.id)).map(b=>b.box),[
+    [96.03,29.4,-1.26,2.9,2.2,2.52],[96.03,29.4,1.26,2.9,2.2,2.52]])
+   assert.equal(list.filter(b=>/^[PS] 待援室/.test(b.id)).length,2)
+   assert(!list.some(b=>b.id==='BR 双闸'))
+  }else assert.ok(list.some(b=>b.box.every((v,i)=>v===gateBox(g)[i])))
   if(item.primary)continue
   assert.equal(rig.study(z.id,0,item.j),item.parent)
   assert.ok(item.parent.layers.isEnabled(inspectionLayer))

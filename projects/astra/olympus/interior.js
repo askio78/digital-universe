@@ -58,7 +58,7 @@ export function corridor(){
   m.rotation.y=angle;m.position.set(x,y,z);scene.add(m)
  }
  for(const s of [-1,1]){
-  const ports=[...cuts(s),fore[s<0?1:0].xr].sort((a,b)=>a-b)
+  const ports=[...cuts(s),fore[s<0?1:0].xr,s>0?154:158].sort((a,b)=>a-b)
   box(dark,312,1.84*s,0,432,.12,4.6)
   for(const [a,b] of s<0?[[96,159],[163,243.2],[246.8,264],[272,311.2],[314.8,316.1],[319.9,320.59],[322.31,360],[368,385.2],[388.8,528]]:[[96,98],[102,159],[163,199],[203,264],[272,307.7],[311.3,312],[320,360],[368,429],[433,520]]){
    let pieces=[[a,b]]
@@ -83,6 +83,19 @@ export function corridor(){
    if((activeSides.includes(s)&&hoists.some(u=>Math.abs(x-u)<3.5))||(s<0&&[242,246,310,314,318,386,390].includes(x))||(s===1&&Math.abs(x-316)<4||s===1&&[306,310].includes(x))||Math.abs(x-268)<4||Math.abs(x-364)<4||(s===1&&x>=520)){
     box(white,x,1.72,s*1.04,3.92,.15,.92)
     box(light,x,1.62,s*.66,3.31,.07,.18)
+    continue
+   }
+   if(x===(s>0?154:158)){
+    // The sealed carrier turns into this docking pocket only after matching pressure.
+    for(const j of [-1,1]){
+     box(grey,x+j*1.51,0,1.92*s,.98,3.55,.24)
+     box(edge,x+j*1.04,-.32,2.85*s,.16,2.78,2.28)
+     box(blue,x+j*.94,-.34,1.78*s,.05,2.70,.05)
+    }
+    box(edge,x,1.39,2.82*s,2.22,.74,2.64)
+    box(grey,x,-1.79,2.83*s,2.22,.16,2.66)
+    box(dark,x,-.25,4.44*s,2.24,3.12,.16)
+    label('BR    /    X'+x,x,1.31,s*1.41,1.59,.31,s>0?Math.PI:0)
     continue
    }
    if(Math.abs(x-fore[s<0?1:0].xr)<1){
