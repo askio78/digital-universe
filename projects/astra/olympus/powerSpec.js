@@ -71,3 +71,7 @@ export function powerStation(p){
  }
  return ''
 }
+
+// Existing BR navigation table, incl. scanning and local readout inside its
+// chassis. The instrument blanks before black start. No draw from rescue cells.
+export const holoRating=Object.freeze({branch:'life',watts:120,standby:4,heat:1})
