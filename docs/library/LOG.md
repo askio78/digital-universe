@@ -1,5 +1,13 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-29 · 档案 2.09 · D+ 舷壁式旗舰指挥中心
+
+**档案 2.09 · D+ 舷壁式旗舰指挥中心评审**　现役 V0.50.2 未动。舰长认可 D 的整体布局，D+ 改为左右舷壁嵌屏。待确认，未施工。
+
+[舰长同镜头](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#wipe/capt) · [大厅对照](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#all/hall) · [D+ 全景](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#D+/hall) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/review.pdf) · [工作表 70–72](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/Olympus-Review-2.09.xlsx)
+
+沿用 2.08 的 D 方案、16 岗、三级甲板及中央前窗。两侧显示面各 4.72 × 2.25 米，沿舰体纵向平装。前窗两翼封闭收边，保留顶部状态条。 新增共用相机的滑动和双画面对照、两侧坐姿观察、两舷近景及检修范围。以短行程 0.24 米比较整屏前抽 0.42 米，静态余宽从 0.8125 米改善至 0.9925 米。舷壁屏框初筛未触及原舰壳。前窗内衬、下沉区与拱顶仍命中原舰首表面。L01、X100、PM-E 与宽件转运未解决，严禁据此放行。 复用 2.08，按[追加归档规则](RECOVERY.md)保留原案与历次备份。
+
 ## 2026-12-29 · 档案 2.08 · 旗舰指挥中心
 
 **档案 2.08 · 旗舰指挥中心三案评审**　现役 V0.50.2 未动。对照 B、B+ 与 D，D 为重点候选。待舰长确认，未施工。

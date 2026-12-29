@@ -1,5 +1,11 @@
 # 数字宇宙 · 资产总目录
 
+**档案 2.09 · D+ 舷壁式旗舰指挥中心评审**　现役 V0.50.2 未动。舰长认可 D 的整体布局，D+ 改为左右舷壁嵌屏。待确认，未施工。
+
+[舰长同镜头](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#wipe/capt) · [大厅对照](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#all/hall) · [D+ 全景](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#D+/hall) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/review.pdf) · [工作表 70–72](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/Olympus-Review-2.09.xlsx) · [方案与复核边界](../olympus/bulkhead-209/README.md)
+
+### 前序评审 · 2.08
+
 **档案 2.08 · 旗舰指挥中心三案评审**　现役 V0.50.2 未动。对照 B、B+ 与 D，D 为重点候选。待舰长确认，未施工。
 
 [三案同屏](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#all/hall) · [D 全景](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/hall) · [侧廊](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/side) · [十四页图册](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/review.pdf) · [工作表 66–69](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/Olympus-Review-2.08.xlsx) · [方案与复核边界](../olympus/flagship-208/README.md)
