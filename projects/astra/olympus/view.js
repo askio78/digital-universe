@@ -983,7 +983,7 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();fl.show(true,({labWater:'lab',shopWater:'path',B1:'end',depot:'cargo',rack4:'cargo'})[fl.local()]);return
  }
  if(e.code==='KeyV'&&!e.repeat&&!boat.pilot()&&pl.local()){e.preventDefault();return}
- if(!e.repeat&&onBridge(person)&&!boat.pilot()){
+ if(!e.repeat&&!flagDesk.open()&&onBridge(person)&&!boat.pilot()){
   if(e.code==='KeyH'){e.preventDefault();projection.action('fold');wake();return}
   if(e.code==='KeyE'&&nearTable(position())){e.preventDefault();flagDesk.show('holo');return}
  }

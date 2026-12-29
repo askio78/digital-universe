@@ -55,6 +55,7 @@ export function jumpHold(s){
 }
 export function padBlock(s,id,hold=jumpHold(s)){
  if(hold)return hold
+ if(id==='brHolo')return '态势台沿舰桥通道实走抵达'
  if(id==='brPhold'||id==='brShold')return '待援室必须通过实体短闸'
  if(stations.includes(id))return '计算舱必须通过互锁门'
  if(id==='asBed')return '医疗隔离 · 仅可从 AS-R 按门禁步行进入'

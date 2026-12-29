@@ -109,10 +109,16 @@ function mark(i){
  band.rotation.y=Math.PI/2
  target.add(dot);fx.add(target,band)
  for(const obj of [area,target,dot,band]){layers(obj);obj.renderOrder=14}
+  // Face the actual observing camera, including free walking and the captain.
+  target.onBeforeRender=(_,__,camera)=>{
+   hull.getWorldQuaternion(eye).invert()
+   target.quaternion.copy(eye).multiply(camera.getWorldQuaternion(facing))
+   target.updateMatrixWorld(true)
+  }
  return icons[i]={area,target,band}
 }
 let config='',mode,shown=0
-const eye=new T.Quaternion()
+const eye=new T.Quaternion(),facing=new T.Quaternion()
 function update(enabled){
  mount.visible=enabled&&projection.powered()&&!s.folded
  if(!enabled)return
@@ -140,12 +146,7 @@ function update(enabled){
   for(const obj of [area,target,band])obj.position.set(...alert.at)
   area.scale.set(...alert.size);area.visible=!alert.ring;band.visible=!!alert.ring
   target.visible=true;target.scale.setScalar(active?23+4*Math.sin(data.time*4):12)
-  // Face the actual observing camera, including free walking and the captain.
-  target.onBeforeRender=(_,__,camera)=>{
-   hull.getWorldQuaternion(eye).invert()
-   target.quaternion.copy(eye).multiply(camera.getWorldQuaternion(new T.Quaternion()))
-   target.updateMatrixWorld(true)
-  }
+
  }
  for(let i=shown;i<icons.length;i++)for(const obj of Object.values(icons[i]))obj.visible=false
  return data

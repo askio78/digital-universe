@@ -11,6 +11,9 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ holo:()=>({...projection.sample(),...projection.s,visible:projector.mount.visible,
+  groups:projector.entries.map(({k,spin,mesh})=>[k,spin,mesh.geometry.attributes.position.count/3,mesh.rotation.x]),
+  position:projector.mount.position.toArray(),inShip:!!ship.getObjectByName(projector.mount.name)}),
  turn:a=>{yaw=a;pitch=0},eye:()=>deck.cam.position.y,
  relief:(...a)=>changeWatch.run(...a),
  archive:read=>changeWatch.archive(read),

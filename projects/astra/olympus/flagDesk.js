@@ -73,7 +73,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="holoControls" hidden>'+btn('spin','自动旋转')+btn('xray','透视 X')+btn('home','横向复位')+btn('fold','收起 H')+btn('next','下一项')+btn('walkHolo','实走至圆台')+'</div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('nav','实走至航行区')+btn('board','实走至舰长席','primary')+'</div></div>'
  document.body.appendChild(ui)
  let view='capt',selected=1,d=1,pending='',until=0,drag=null,pan=0,tilt=0,zoom=1,last=0,oldStage
- let lastFrame=''
+ let lastFrame='',lastRevision=-1
  const open=()=>!ui.hidden
  function msg(s){q('.fmsg').hidden=false;q('.fmsg').textContent=s;until=performance.now()+4500}
  function look(k){view=k in views?k:'capt';pan=tilt=0;zoom=1;last=0;wake()}
@@ -164,13 +164,14 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   const h=q('.holoData b');if(h.textContent!==title)h.textContent=title
   q('.holoData .detail').textContent=a?a.detail:''
   const value=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—'
-  q('.holoData .nums').textContent=table?bus+'　'+value(draw,3)+' MW　'+value(temp)+' K\nBR '+value(bridge)+' kPa　环 '+rings.map(r=>r.run?'运行':'停转').join('/')+'　T+'+Math.floor(time)+' s':''
+  q('.holoData .nums').textContent=table?bus+'　'+value(draw,3)+' MW　'+value(temp)+' K\nBR '+value(bridge)+' kPa　环 '+rings.map(r=>r.run?'运行':'停转').join('/')+'\n主推试车 '+data.engine+' '+value(data.output,0)+'%　T+'+Math.floor(time)+' s':''
  }
  function render(now,data){
   if(!open())return
   command.update(lift.cabin(),windows,dc,grid,true)
   const l=flag.by(d),c=windows.cells[selected]
-  if(now-last>120||!last){
+  if(now-last>120||!last||lastRevision!==projection.s.rev){
+   lastRevision=projection.s.rev
    for(const b of ui.querySelectorAll('button'))b.setAttribute('aria-pressed',String([view,'w'+selected,d===1?'left':'right',l.manual?'manual':'',l.cut?'cut':'',flag.isolated()?'block':'',q('.fpanel').hidden?'':'panel'].includes(b.dataset.f)))
    readout(data)
    if(now>until)q('.fmsg').hidden=true
@@ -200,10 +201,11 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   if(lastFrame===key)return
   lastFrame=key
   cam.layers.set(27)
-  const fog=scene.fog
+  const fog=scene.fog,exposure=renderer.toneMappingExposure
+  if(view==='holo'&&data.powered&&!projection.s.folded)renderer.toneMappingExposure=exposure*.52
   scene.fog=null
   if(view==='outside')cam.layers.enable(0)
-  try{renderer.render(scene,cam)}finally{scene.fog=fog}
+  try{renderer.render(scene,cam)}finally{scene.fog=fog;renderer.toneMappingExposure=exposure}
  }
  return {show,open,render,close}
 }
