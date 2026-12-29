@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 当前状态
 
+[V0.51.0](https://github.com/askio78/digital-universe/tree/v0.51.0) · [05463f2](https://github.com/askio78/digital-universe/commit/05463f22aef26f1befb01499cc7b4f3eaa869eba) 已完成全检及离线恢复。[验收记录](docs/olympus/acceptance/history/v0.51.0.json) · [恢复说明](docs/library/RECOVERY.md)
+
 2026-12-29　/　**现役 V0.51.0　·　档案 2.12　·　D++ 全景式旗舰指挥中心**　已按 B 方案接入母舰，待舰长验收。三段双层承压窗、双列短闸、双侧待援室与 L01 实位门禁共用同一艘船的运行状态。X100 隔断时分别接往 X154 和 X158。
 
 [全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0510-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0510-Plan.xlsx) · [六段记录](docs/olympus/flagship.md) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.0) · [原专项](docs/olympus/safety-211/README.md)

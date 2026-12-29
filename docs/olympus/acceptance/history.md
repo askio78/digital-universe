@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-29 · 2.12 · 正式版
+
+[V0.51.0](https://github.com/askio78/digital-universe/tree/v0.51.0) · [05463f2](https://github.com/askio78/digital-universe/commit/05463f22aef26f1befb01499cc7b4f3eaa869eba)　[完整验收证据](history/v0.51.0.json) · [实装与边界](../flagship.md)。L01 与 D++ 纳入常规验收。下一次周期仍为 V0.54.0。
+
 ## 2026-12-29 · 2.11 · 三维评审
 
 [复算](../safety-211/verification.json) · [结论](../safety-211/README.md)。原 2.10 复算逐字节一致。核 380 个登记框、舰首原网格、两种主梁、三窗五种边界、两侧短闸 9 种场景。12 组关联测试通过，浏览器 61 个视图，原稿同视口下舰长、大厅和侧廊相机一致。下梁、回接与原壳仍有交叠。34 毫米仅占位。须核强度、漏率、独立供气与续航、临时隔离、异地接应、伤员转运和无传送实走。 第二级，不计正式版周期，未关闭 P0。
@@ -45,6 +49,7 @@
 | 2026-12-28 | [V0.50.0](https://github.com/askio78/digital-universe/tree/v0.50.0) | [8fce506](https://github.com/askio78/digital-universe/commit/8fce506df1999efcf5341179007f98cc15c6ac9d) | 第二轮第 1 版，公共调度、跨区结构及里程碑合并全检 | [357 项输入](history/v0.50.0.json)，119 个测试文件、131 + 2 站。双舱通行、原机派工、独立直报、双停接管与核账交回。[实装与边界](../zeus.md) |
 | 2026-12-28 | [V0.50.1](https://github.com/askio78/digital-universe/tree/v0.50.1) | [4f5c4d7](https://github.com/askio78/digital-universe/commit/4f5c4d77947d9aa059ca36869ff07e60b435fee6) | 母舰收尾第一阶段，公共联锁及生活账全检 | [357 项输入、17 项交付物](history/v0.50.1.json)，119 个源码测试文件、131 + 2 站。双口受困、交回、断水扩编和 175 小时短缺均复验。[结论与边界](../closeout-1.md) |
 | 2026-12-28 | [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) | [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) | 收尾第二阶段，前轴与跨系统结构全检 | [369 项输入、34 项交付指纹](history/v0.50.2.json)，124 个测试文件，10 个浏览器场景，Z3 / A3 实走，电热与双失联，192 组配平。[结论与边界](../closeout-2.md) |
+| 2026-12-29 | [V0.51.0](https://github.com/askio78/digital-universe/tree/v0.51.0) | [05463f2](https://github.com/askio78/digital-universe/commit/05463f22aef26f1befb01499cc7b4f3eaa869eba) | 舰首 D++ 与 L01，重大结构及共享系统全检 | [391 项输入、44 项交付指纹](history/v0.51.0.json)，128 个测试文件、10 个操作场景、双室离网、X154／158 实位及 33 处净空。[实装与边界](../flagship.md) |
 
 ## V0.44.0 完整验收基线
 
