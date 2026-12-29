@@ -11,6 +11,7 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ turn:a=>{yaw=a;pitch=0},eye:()=>deck.cam.position.y,
  relief:(...a)=>changeWatch.run(...a),
  archive:read=>changeWatch.archive(read),
  dispatch:(kind,...p)=>zeus[kind](...p),
