@@ -39,8 +39,8 @@ export function height(x,z){
 export function walkable(x,z,locks,id){
  const a=x-79,u=Math.abs(z)
  if(x<79.82||x>101.5||u>6.94)return false
- if(x>=97.72)return z>=-2.1&&z<=1.2
- if(x>94.33)return locks.valid(x,z,id)
+ if(x>=97.816)return z>=-2.1&&z<=1.2
+ if(x>94.24)return locks.valid(x,z,id)
  if(a>14.53)return true
  if(u>5.86)return true
  if(a>=4.03&&u>5.33)return false

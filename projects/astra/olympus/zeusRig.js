@@ -24,7 +24,7 @@ export function commandRig(scene,bridge,cores){
   bay.hint.removeFromParent()
   const room=bay.root,skin=group(room),lining=group(room)
   room.name=b.id+' / '+b.label
-  const pos=group(terminals,92,.634,5*b.d)
+  const pos=group(terminals,93.72,1.01,7.18*b.d)
   box(pos,ink,0,0,0,3,.612,.22)
   for(const z of [-1,1]){
    title(pos,i?'ATHENA   /   独立直报':'ZEUS   /   调度请求',[0,.01,z*.121],2.79,.434,'#0e2336',css(c),[0,z<0?pi:0,0])
@@ -67,7 +67,7 @@ export function commandRig(scene,bridge,cores){
   const service=new T.PointLight(0xd9eeff,16,10,1.5)
   service.position.set(0,2.87,6.55);service.layers.set(1);room.add(service)
  }
- terminals.traverse(o=>o.layers.set(1))
+ terminals.traverse(o=>{o.layers.set(1);o.layers.enable(27)})
  const sun=new T.DirectionalLight(0xd9eaff,2.3)
  sun.position.set(3,8,4)
  const ambient=new T.HemisphereLight(0xf1f9ff,0x90b1de,1.86)

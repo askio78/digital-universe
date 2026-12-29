@@ -96,7 +96,7 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function location(a){
-  const n=map.nodes.get(a.id),e=a.leg
+  const n=(map??chart()).nodes.get(a.id),e=a.leg
   if(!e)return {...n,angle:0}
   const b=map.nodes.get(e.id),q=e.t/e.total
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}

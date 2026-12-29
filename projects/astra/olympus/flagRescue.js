@@ -5,7 +5,7 @@ import {breathable,cleanAir} from './forePressure.js'
 const move=(x,y,t)=>x+Math.sign(y-x)*Math.min(t,Math.abs(y-x))
 const entry=79+gate.near,exit=79+gate.far,mid=79+gate.mid
 const keys=['entry','exit','side'],closed=l=>keys.every(k=>l[k]===0)
-const maxGap=.34
+const maxGap=.435
 const sideOf=p=>p.z>=0?1:-1
 const at=(p,x,z,r=.35)=>p?.plane==='bridge'&&Math.hypot(p.x-x,p.z-z)<r
 export const carrierPath=d=>{
@@ -23,7 +23,7 @@ function lane(d){
 }
 export const remaining=l=>Math.floor(Math.max(0,Math.min(
  l.kwh*3600/D.holdKW,(D.heatMJ-l.heat)*1000/D.holdKW,l.oxygen/D.breath,l.scrub/D.co2)))
-const inRoom=p=>p?.plane==='bridge'&&p.x>=entry-.35&&p.x<=exit+.35
+const inRoom=p=>p?.plane==='bridge'&&p.x>=entry-.40&&p.x<=exit+.40
 export function flagRescue(dc,person){
  const lanes=[lane(1),lane(-1)]
  const by=d=>lanes[d===1?0:1]
@@ -73,7 +73,7 @@ export function flagRescue(dc,person){
    if(Math.abs(x-a)<maxGap)return live(l,k)&&Math.abs(u-gate.axis)<=gate.clear/2-gate.radius
   }
   if(u<.35||u>5.32)return false
-  if(Math.abs(u-gate.side)<.37)return live(l,'side')&&Math.abs(x-mid)<=.27
+  if(Math.abs(u-gate.side)<.415)return live(l,'side')&&Math.abs(x-mid)<=.27
   if(u>gate.side)return x>mid-.94&&x<mid+.15
   return u<=1.44||Math.abs(x-mid)<=.28
  }

@@ -1,3 +1,4 @@
+import {flagshipDesk} from './flagDesk.js'
 import {shipBalance} from './shipBalance.js'
 import {zeusDesk} from './zeusDesk.js'
 import {supervisor} from './athena.js'
@@ -325,7 +326,7 @@ async function exportAssembly(portOnly){
   const copy=(portOnly?homePort.world:ship).clone()
   const {rise}=portOps.s.fit
   copy.name=portOnly?'OLYMPUS-01 / C':'OLYMPUS-01'
-  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.50.2',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
+  if(portOnly||stage===4)copy.userData={...copy.userData,version:'0.51.0',rise,units:'m',central01:portOps.central.snapshot(),berths:portOps.sim.pos.map((_,i)=>portOps.stroke(i).drop)}
   if(portOnly||n===4){
    rig.sync()
    const hardware=rig.root.clone()
@@ -365,9 +366,8 @@ async function exportAssembly(portOnly){
    copy.userData.hades={variant:'B revised',unit:'X02',service:'HAD-01',shell:[316,-16,-60,40,22,36],
     wells:xport.cars.map(q=>({x:q.x,y:q.y,z:-22,id:q.id})),branch:'hades',capacity:{industrial:6,quarantine:6},
     reserve:['HAD-02','HAD-03','HAD-04','HAD-05','26x26x7 m','Poseidon capped'],inventory:'excluded'}
-   const seat=command.emergency.clone()
-   seat.position.y+=command.room.position.y
-   copy.add(seat)
+   copy.add(command.exportModel())
+   copy.userData.flagship={revision:'D++',posts:16,viewports:windows.snapshot(),locks:flag.snapshot()}
    copy.userData.prometheus={...grid.snapshot(),equipment,datum:'centre x,y,z then length,height,width (m)'}
    copy.userData.hangars={plan:'B',standard:boat.desk.online.map(b=>b.id),service:['HL','HR'],
     vehicle:'EX-01',berth:boat.desk.s.home.id,cargo:'LC-01',levels:[...levels],k1:[...systems.slots]}
@@ -425,7 +425,7 @@ const evaHold=()=>pressure.zone()?.air===air.side||!grid.main()||!grid.powered('
 const lock=airlock(person,portOps.safeRadius,evaHold,d=>pressure.zone()?.air===d),air=lock.s
 let vertical=0,slide=0
 const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
-for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21,plantLayer,inspectionLayer,deckLayer,wellLayer,trackLayer,outerLayer,31])m.layers.enable(layer)
+for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21,27,plantLayer,inspectionLayer,deckLayer,wellLayer,trackLayer,outerLayer,31])m.layers.enable(layer)
 // Legacy deep links can select a starting scene while the page is loading.
 // From then on the default is continuous travel, including job shortcuts.
 let loadingEntry=true
@@ -1294,7 +1294,7 @@ function walk(dt){
  if(!xport.here()&&!above(person)&&!portOps.inside()&&!climb.inside())deck.sync(lift.cabin())
  const {x,y,z,open,want,target}=person
  const upper=y===TOP,aboard=onBridge(person)
- command.update(lift.cabin(),turn,rings,drive,thermal(systems),driveText(engineState),grid)
+ command.update(lift.cabin(),windows,pressure,grid,inside&&person.y>24||mode==="insidePlan")
  scene.fog.density=inPassage()?.00045:upper?.006:.036
  if(seated)cam.position.set(92.62,29.48,1.01)
  else cam.position.set(x+rail.shift,y+(aboard?height(x,z):0)+air.height-.05-car.depth-boat.wing.depth,z)
@@ -1755,6 +1755,9 @@ $('medEntry').onclick=()=>asDesk.show('intake',false)
 $('medOn').onclick=()=>asDesk.show('intake',true)
 $('gaiaEntry').onclick=()=>gaia.show()
 $('gaiaOn').onclick=()=>gaia.show()
+const flagDesk=flagshipDesk({command,flag,windows,scene,renderer,dc:pressure,grid,watch,lift,guide,route:chooseRoute,position,wake,release,inside:()=>inside,seated:()=>seated,
+ available:()=>!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()})
+$('flagEntry').onclick=$('flagOn').onclick=()=>flagDesk.show('capt')
 const damage=damageOps(trafficState,guide,()=>{if(!inside)$('enter').click()})
 const nav=travelPanel(guide,trafficState,wake,quick,({block,site},dest)=>{
  if(block){say(block);return}
@@ -1978,6 +1981,7 @@ function animate(now){
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
  $('hfLocal').hidden=!inside||!forge.local
+ if(flagDesk.open()){flagDesk.render(now);return}
  if(zaDesk.open()){if(mission.live.mining)monitor.draw(dt);zaDesk.render(now);return}
  if(asDesk.open()){if(mission.live.mining)monitor.draw(dt);asDesk.draw(now);return}
  if(gaia.open()){if(mission.live.mining)monitor.draw(dt);gaia.draw(now);return}
@@ -2017,7 +2021,7 @@ function animate(now){
  // Simulation, workstations and crew movement above keep running.
  if(exportView===mode)return
  if(!forge.busy&&!intake.inspection&&mode!=='pressure'&&mode!=='prometheus'&&!pressure.busy()&&!repair.active&&!waterRoute.active&&!hot()&&!turn&&!orbit.autoRotate&&!redraw)return
- command.update(lift.cabin(),turn,rings,drive,thermal(systems),driveText(engineState),grid)
+ command.update(lift.cabin(),windows,pressure,grid,inside&&person.y>24||mode==="insidePlan")
  if(orbit.enabled)orbit.update(dt)
  pm.draw()
  dcPanel.draw()
@@ -2030,6 +2034,7 @@ function animate(now){
  else renderer.render(scene,orbit.enabled?camera:ortho)
 }
 requestAnimationFrame(animate)
+if(location.hash.startsWith('#flagship'))flagDesk.show(location.hash.split('/')[1]||'capt')
 if(location.hash==='#jet'){$('antVisit').click();$('jetBase').click()}
 if(location.hash==='#legs'){$('antVisit').click();$('legBase').click()}
 if(location.hash==='#biped'){$('antVisit').click();$('twoBase').click()}

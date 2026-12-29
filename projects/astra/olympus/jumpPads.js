@@ -55,6 +55,7 @@ export function jumpHold(s){
 }
 export function padBlock(s,id,hold=jumpHold(s)){
  if(hold)return hold
+ if(id==='brPhold'||id==='brShold')return '待援室必须通过实体短闸'
  if(stations.includes(id))return '计算舱必须通过互锁门'
  if(id==='asBed')return '医疗隔离 · 仅可从 AS-R 按门禁步行进入'
  if(id.endsWith('-out'))return '必须经气闸本人确认出舱'

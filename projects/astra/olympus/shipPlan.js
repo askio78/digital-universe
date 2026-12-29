@@ -31,7 +31,7 @@ export function outfitted(fit){
   .map((box,i)=>({id:names[i],k:11,box,hub:0,angle:0,planned:i>=4})))
 }
 export const groups=[
- ['指挥',0xb4a0ff,'舰桥、L01 主井与右舷 L01-B 应急井'],
+ ['指挥',0xb4a0ff,'D++ 三层指挥台、双侧待援室与双井'],
  ['交通',0x3ddfff,'主轴、双舷气闸、G01 外廊与两环接驳'],
  ['居住',0x5797ff,'前环步道、十六间住舱、公共设施与 AS 医务段'],
  ['生态',0x4ae598,'后环步道、绿植区与观景平台'],
@@ -76,7 +76,11 @@ export function equipped(fit){
 export function layout(fit){
  const list=[]
  const put=(id,k,box,planned=false,hub=0,angle=0)=>list.push({id,k,box,planned,hub,angle})
- put('舰桥',0,[90.5,30,0,23,3.8,18])
+ put('舰桥',0,[90.5,29.9,0,24.4,8.6,18.8])
+ for(const d of [-1,1]){
+  put(d>0?'P 待援室':'S 待援室',1,[96.03,29.4,4.19*d,2.5,2.2,3.7])
+  put(d>0?'P 接应 · X170':'S 接应 · X174',1,[d>0?133:135,16,d*10,d>0?74:78,2.32,1.5])
+ }
  put('L01',0,[100,15,4.5,4,33.6,4.1])
  put('L01-B',0,[100,15,-4.55,4,33.6,4])
  for(const s of muster)put(s.name,1,[s.x,0,s.postZ,2.15,3,.42])

@@ -64,7 +64,7 @@ const $=id=>document.getElementById('gg'+id)
 export function gaiaDesk({renderer,watch,home,crew,fleet,escape,guide,chooseRoute,release,wake,dc,position,inside}){
  const style=document.createElement('style');style.textContent=css;document.head.append(style)
  const host=document.createElement('div');host.id='gaiaDesk';host.hidden=true
- host.innerHTML=`<div id="ggStage"></div><div id="ggTop"><div><div><small>OLYMPUS–01　 /　 GAIA　　 V0.50.2</small><h2 id="ggTitle"></h2></div>
+ host.innerHTML=`<div id="ggStage"></div><div id="ggTop"><div><div><small>OLYMPUS–01　 /　 GAIA　　 V0.51.0</small><h2 id="ggTitle"></h2></div>
  <div class="ggButtons">${btn('reset','复位')}${btn('close','返回母舰 ×')}</div></div><div id="ggNav"></div></div>
  <div id="ggFoot"><div><div id="ggState"></div><p id="ggTip"></p></div><div id="ggModes"></div></div>
  <div id="ggPanel"><div><small id="ggCode"></small><span id="ggClock"></span></div><div id="ggData"></div><div id="ggMsg" aria-live="polite"></div></div>`
@@ -242,7 +242,7 @@ export function gaiaDesk({renderer,watch,home,crew,fleet,escape,guide,chooseRout
   if(key==='fire')info(fleet.fire(!q.shutdown)?q.shutdown?'停止派工与补能':'隔离解除，停单须另行复核':'先复查供电和压力')
   if(key==='load'||key==='save')info(home.handover(key==='load'))
   if(key==='export'){
-   const report={version:'0.50.2',seconds:watch.seconds,simulation:true,home:state,pass,roster:crew.list,robots:q}
+   const report={version:'0.51.0',seconds:watch.seconds,simulation:true,home:state,pass,roster:crew.list,robots:q}
    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}))
    const a=document.createElement('a');a.href=url;a.download='Olympus-Gaia-048.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
   }

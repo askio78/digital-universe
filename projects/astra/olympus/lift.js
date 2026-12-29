@@ -75,7 +75,7 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
    function valid(x,z){
     if(s.y===TOP&&s.target===TOP){
      if(deck?deck(x,z):clear(x,z))return true
-     if(x<97.72||z<=1.2)return false
+     if(x<97.816||z<=1.2)return false
     }
     if(!s.y&&!s.target&&blocked(x,z))return false
     if(!s.y&&!s.target&&side(x,z))return true

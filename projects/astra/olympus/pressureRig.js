@@ -126,7 +126,7 @@ export function pressureRig(dc,emergencyRail){
   if(z.id==='BR'&&dc.flag){
    dc.flag.lanes.forEach((l,j)=>{
     const parent=group('DC / BR / '+l.name,root),update=liveLock(parent,l,j)
-    parent.traverse(o=>{o.layers.set(1);o.layers.enable(dcLayer)})
+    parent.traverse(o=>{o.layers.set(1);o.layers.enable(dcLayer);o.layers.enable(27)})
     update();entries.push({parent,update,id:z.id,j,primary:false,g:z.gates[j]})
    })
   }else z.gates.forEach((g,j)=>build(z,g,j))

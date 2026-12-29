@@ -75,6 +75,7 @@ export function closedStop(dc,node){
  if(dc?.cores?.front?.unsafe(node))return '前轴损管隔离 · 禁止穿越'
  if(!dc?.busy()||!node)return ''
  if(dc.s.id==='G01'&&node.plane==='hades'&&node.id!=='shelter')return 'G01 共用井口隔离 · 请到避难位'
+ if(dc.s.id==='BR'&&dc.flag&&/^br[PS]hold$/.test(node.id))return ''
  if(dc.zone()?.contains(node))return dc.s.id+' 隔离 · 只可撤出'
  if(/^H[LR]lift0$/.test(node.id)&&dc.failed(node.id.slice(0,2)))return '主梯停运 · 请乘同舷备用梯'
  return ''

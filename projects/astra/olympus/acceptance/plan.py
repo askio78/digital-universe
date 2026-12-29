@@ -22,6 +22,8 @@ REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "l
 GEOMETRY = set("ZEUS FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR".split())
 # Actual build inputs outside olympus/ (including modules imported from reviews).
 EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
+            "reviews/command-207/design.js","reviews/command-207/equipment.js","reviews/flagship-208/design.js",
+            "reviews/flagship-208/systems.js","reviews/bulkhead-209/spec.js","reviews/safety-211/spec.js","reviews/panorama-210/protection.js",
             "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",
             "reviews/hades-043/structure.js", "reviews/hades-043/workshop.js",
             "reviews/crew-048/design.js",
