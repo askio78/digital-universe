@@ -84,6 +84,8 @@ export function pressure(fit,gaia=false){
  }
  function repairBlock(p){
   if(!s.id)return '未隔离'
+  if(s.id==='BR'&&s.bridgeOccupied?.())return '舰桥尚有人员或正在接应'
+  if(s.id==='BR'&&s.windowBlock?.())return s.windowBlock()
   if(!s.powered)return '等待保安电源'
   if(inside(p)||s.masked)return '人员未撤出 · 请先通过缓冲舱'
   if(s.shelter.active&&!inShelter(p))return '请先沿清洁廊进入四人避难位'
