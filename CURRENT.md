@@ -1,14 +1,14 @@
 # 奥林匹斯号 · 当前状态
 
-**2026-12-29　/　档案 2.07　/　舰首指挥中心专项评审**
+**2026-12-29　/　档案 2.08　/　旗舰指挥中心三案评审**
 
 [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) · [施工末段 96b8206](https://github.com/askio78/digital-universe/commit/96b8206baca91728326f2b0a7cee9d0edcc87433) · [原评审 2.01](https://askio78.github.io/digital-universe/docs/olympus/rescue-201/) · [施工前 b0de6a4](https://github.com/askio78/digital-universe/commit/b0de6a4ffb0311c62d5d59146e7f10d9b7d0bc66) · [回退 V0.50.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.1/)
 
-**档案 2.07 · 舰首指挥中心专项三维评审**　现役 V0.50.2 未动。推荐 B 环抱浅阶，待舰长确认。保留 2.06 总体规划及八阶段顺序，尚未授权施工。 320 人含舰长为长期目标，现役上限 13 人。
+**档案 2.08 · 旗舰指挥中心三案评审**　现役 V0.50.2 未动。对照 B、B+ 与 D，D 为重点候选。待舰长确认，未施工。 320 人为长期目标，现役试住上限 13 人。
 
 先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
 
-[四案同屏](https://askio78.github.io/digital-universe/docs/olympus/command-207/#all/top) · [B 案](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/iso) · [舰长落座](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/capt) · [十二页图册](https://askio78.github.io/digital-universe/docs/olympus/command-207/review.pdf) · [工作表 62–65](https://askio78.github.io/digital-universe/docs/olympus/command-207/Olympus-Review-2.07.xlsx) · [专项说明](docs/olympus/command-207/README.md) · [2.06 八阶段与选址](docs/olympus/space-206/README.md)
+[三案同屏](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#all/hall) · [D 全景](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/hall) · [侧廊](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/side) · [十四页图册](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/review.pdf) · [工作表 66–69](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/Olympus-Review-2.08.xlsx) · [评审边界](docs/olympus/flagship-208/README.md) · [2.07 原稿](docs/olympus/command-207/README.md) · [八阶段](docs/olympus/space-206/README.md)
 
 ## 已交付
 
@@ -19,7 +19,7 @@
 
 ## 下一步
 
-本轮 A 直列、B 环抱、C 挑空均按 16 席对比。B 采用 4 前排、6 中排、4 侧翼、2 指挥，升高 0 / 0.20 / 0.40 m。优先收起中央投影，保留独立任务层 8 席的候选空间。16 席是未来容量，现役 12 名国际舰员加舰长。2.06 的 C 是任务层选址，与本轮 C 布局分开。 先听取舰长评审意见。
+原 B 高差 0.40 m，B+ 高台 0.60 m，D 从井前平层进入指挥台，综合与两翼下沉 0.85 m、航行下沉 1.50 m。保留独立任务层和原有 16 岗设定。D 的下沉区与拱顶仍命中原舰首表面，须先核承压结构。 补入原位封堵后，B 旧绕行线冲突，B+ 单人最窄余量 20 mm。D 下层转运仍受限。L01 闭门穿越、X100 共因与 PM-E 高度、救援尚未放行。 先等舰长评审意见。
 
 全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。本轮只完成评审资料。优先在原壳内布置。保留 A02 三间预留，拟用一段机动位增设八间，常住 320、周转 5。舰桥下移任务层 C 仅为 208 m² 候选。先修 L01 穿门，核双井 X100 共同失效。现役、试算和已验收能力分记。
 

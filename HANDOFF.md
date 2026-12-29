@@ -1,14 +1,14 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.07**
+**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.08**
 
-**档案 2.07 · 舰首指挥中心专项三维评审**　现役 V0.50.2 未动。推荐 B 环抱浅阶，待舰长确认。保留 2.06 总体规划及八阶段顺序，尚未授权施工。 320 人含舰长为长期目标，现役上限 13 人。
+**档案 2.08 · 旗舰指挥中心三案评审**　现役 V0.50.2 未动。对照 B、B+ 与 D，D 为重点候选。待舰长确认，未施工。 320 人为长期目标，现役试住上限 13 人。
 
 先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
 
 全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。L01 穿门先修后开新站。人员离岗仍运行，禁用传送实走。
 
-[四案同屏](https://askio78.github.io/digital-universe/docs/olympus/command-207/#all/top) · [B 案](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/iso) · [舰长落座](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/capt) · [十二页图册](https://askio78.github.io/digital-universe/docs/olympus/command-207/review.pdf) · [工作表 62–65](https://askio78.github.io/digital-universe/docs/olympus/command-207/Olympus-Review-2.07.xlsx) · [专项说明](docs/olympus/command-207/README.md) · [2.06 八阶段与选址](docs/olympus/space-206/README.md)
+[三案同屏](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#all/hall) · [D 全景](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/hall) · [侧廊](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/side) · [十四页图册](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/review.pdf) · [工作表 66–69](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/Olympus-Review-2.08.xlsx) · [评审边界](docs/olympus/flagship-208/README.md) · [2.07 原稿](docs/olympus/command-207/README.md) · [八阶段](docs/olympus/space-206/README.md)
 
 [Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
 

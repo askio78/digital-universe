@@ -1,5 +1,13 @@
 # 数字宇宙 · 世界观与工程档案
 
+**档案 2.08 · 旗舰指挥中心三案评审**　现役 V0.50.2 未动。对照 B、B+ 与 D，D 为重点候选。待舰长确认，未施工。
+
+[三案同屏](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#all/hall) · [D 全景](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/hall) · [侧廊](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/#D/side) · [十四页图册](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/review.pdf) · [工作表 66–69](https://askio78.github.io/digital-universe/docs/olympus/flagship-208/Olympus-Review-2.08.xlsx) · [方案与复核边界](flagship-208/README.md)
+
+原 B 高差 0.40 m，B+ 高台 0.60 m，D 从井前平层进入指挥台，综合与两翼下沉 0.85 m、航行下沉 1.50 m。保留独立任务层和原有 16 岗设定。D 的下沉区与拱顶仍命中原舰首表面，须先核承压结构。 补入原位封堵后，B 旧绕行线冲突，B+ 单人最窄余量 20 mm。D 下层转运仍受限。L01 闭门穿越、X100 共因与 PM-E 高度、救援尚未放行。
+
+### 前序评审 · 2.07
+
 **档案 2.07 · 舰首指挥中心专项三维评审**　现役 V0.50.2 未动。推荐 B 环抱浅阶，待舰长确认。保留 2.06 总体规划及八阶段顺序，尚未授权施工。
 
 [四案同屏](https://askio78.github.io/digital-universe/docs/olympus/command-207/#all/top) · [B 案](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/iso) · [舰长落座](https://askio78.github.io/digital-universe/docs/olympus/command-207/#B/capt) · [十二页图册](https://askio78.github.io/digital-universe/docs/olympus/command-207/review.pdf) · [工作表 62–65](https://askio78.github.io/digital-universe/docs/olympus/command-207/Olympus-Review-2.07.xlsx) · [岗位表与验证边界](command-207/README.md)
