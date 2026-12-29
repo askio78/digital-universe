@@ -1,3 +1,5 @@
+import {hologram,nearTable} from './holoControl.js'
+import {holoRig} from './holoRig.js'
 import {flagshipDesk} from './flagDesk.js'
 import {shipBalance} from './shipBalance.js'
 import {zeusDesk} from './zeusDesk.js'
@@ -981,6 +983,10 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();fl.show(true,({labWater:'lab',shopWater:'path',B1:'end',depot:'cargo',rack4:'cargo'})[fl.local()]);return
  }
  if(e.code==='KeyV'&&!e.repeat&&!boat.pilot()&&pl.local()){e.preventDefault();return}
+ if(!e.repeat&&onBridge(person)&&!boat.pilot()){
+  if(e.code==='KeyH'){e.preventDefault();projection.action('fold');wake();return}
+  if(e.code==='KeyE'&&nearTable(position())){e.preventDefault();flagDesk.show('holo');return}
+ }
  if(e.code==='KeyE'&&!e.repeat&&escape.local()&&escape.ride()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&hx.local()){e.preventDefault();return}
  if(e.code==='KeyE'&&!e.repeat&&dcPanel.local()){e.preventDefault();return}
@@ -1617,6 +1623,10 @@ function walk(dt){
   $('info').textContent=localPM==='grid'?'E 操作 PM-01 配电台 · 对面为 P3 检修廊':'E 操作 PM-E 应急席 · 沿走道返回 L01'
   $('readout').textContent=grid.bus()+'　·　'+grid.s.draw.toFixed(2)+' MW　·　'+grid.s.temperature.toFixed(1)+' K'
  }
+ if(aboard&&nearTable(position())){
+  $('info').textContent='E 查看全息态势台 · H 收起／展开'
+  $('readout').textContent=!projection.powered()?'投影失电':projection.s.folded?'投影待机':'母舰在线 · 同步本航次'
+ }
  if(!lock.outside())transitHints(person,xport,pressure,intake,scene)
  const post=stationAt(position())
  if(post){$('readout').textContent=post.name;$('info').textContent='按 E 操作损管台 · 核对舱压与备用通道'}
@@ -1748,7 +1758,9 @@ $('medEntry').onclick=()=>asDesk.show('intake',false)
 $('medOn').onclick=()=>asDesk.show('intake',true)
 $('gaiaEntry').onclick=()=>gaia.show()
 $('gaiaOn').onclick=()=>gaia.show()
-const flagDesk=flagshipDesk({command,flag,windows,scene,renderer,dc:pressure,grid,watch,lift,guide,route:chooseRoute,position,wake,release,inside:()=>inside,seated:()=>seated,
+const projection=devices.projection=hologram(devices)
+const projector=holoRig(scene,ship,devices,systems)
+const flagDesk=flagshipDesk({projection,command,flag,windows,scene,renderer,dc:pressure,grid,watch,lift,guide,route:chooseRoute,position,wake,release,inside:()=>inside,seated:()=>seated,
  available:()=>!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()})
 $('flagEntry').onclick=$('flagOn').onclick=()=>flagDesk.show('capt')
 const damage=damageOps(trafficState,guide,()=>{if(!inside)$('enter').click()})
@@ -1960,6 +1972,7 @@ function simulate(dt){
  plumes(dt,engineState,inside||stage>=3,trimBook.mix(engineState.output))
  enginePanel()
 }
+let lastHolo=-1
 function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.max(0,Math.min(.1,(now-tick)/1000));tick=now
@@ -1967,6 +1980,10 @@ function animate(now){
  const redraw=frameDue||now<=awake
  frameDue=false
  simulate(dt)
+ const telemetry=projector.update(flagDesk.open()||inside&&onBridge(person))
+ if(telemetry&&projector.mount.visible&&inside&&!flagDesk.open()&&Math.floor(watch.seconds*8)!==lastHolo){
+  lastHolo=Math.floor(watch.seconds*8);frameDue=true
+ }
  localDesk.refresh()
  if(portDesk.safety.local())portDesk.safety.refresh()
  updateHud(now)
@@ -1974,7 +1991,7 @@ function animate(now){
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
  $('hfLocal').hidden=!inside||!forge.local
- if(flagDesk.open()){flagDesk.render(now);return}
+ if(flagDesk.open()){flagDesk.render(now,telemetry);return}
  if(zaDesk.open()){if(mission.live.mining)monitor.draw(dt);zaDesk.render(now);return}
  if(asDesk.open()){if(mission.live.mining)monitor.draw(dt);asDesk.draw(now);return}
  if(gaia.open()){if(mission.live.mining)monitor.draw(dt);gaia.draw(now);return}

@@ -1,11 +1,31 @@
+import {centre} from './holoControl.js'
+import {colours,severity} from './holoSignals.js'
 import * as T from 'three'
 import {windowStatus} from './flagWindows.js'
 import {remaining} from './flagRescue.js'
-const views={capt:'舰长席',hall:'全景',stairs:'阶梯',flight:'航行席',reverse:'回望',gate:'短闸',hold:'待援室',outside:'舰首'}
+const views={capt:'舰长席',holo:'全息台',hall:'全景',stairs:'阶梯',flight:'航行席',reverse:'回望',gate:'短闸',hold:'待援室',outside:'舰首'}
 const presets={capt:[-1.01,1.18,13.62,-.143,-.106,64],hall:[0,2.86,15.31,-.218,0,59],stairs:[-4.5,1.65,14.1,-.795,0,75],flight:[-1.53,-.32,4.72,.036,-.12,72],
  reverse:[0,.21,2.67,.17,Math.PI,61],gate:[0,1.58,20.89,-.14,0,69],hold:[-5.18,1.67,16.28,-.19,-1.81,76],
  outside:[-10,3.1,-12,-.10,Math.PI+.64,57]}
 const style=`
+#flagUI .holoData{position:absolute;left:3%;top:95px;max-width:94%;padding:12px 16px 13px;color:#d6ecf5;background:linear-gradient(100deg,#04121df5,#061621de);border-left:2px solid var(--signal);border-radius:0 5px 5px 0;pointer-events:none;font-size:13px;line-height:1.75;font-variant-numeric:tabular-nums}
+#flagUI .holoData b{display:block;color:var(--signal);font-size:16px;letter-spacing:.5px}
+#flagUI .holoData .nums{font:12px/1.8 ui-monospace,monospace;color:#b6cfdf;white-space:pre-line}
+#flagUI .holoData small{font-size:11px;color:#85c5da}
+#flagUI .holoControls{margin-bottom:9px;display:flex;gap:6px;overflow:auto;touch-action:pan-x;scrollbar-width:none}
+#flagUI .holoControls button{color:#a5f7ec;border-color:#53d8ce77}
+#flagUI .holoControls [hidden],#flagUI .holoControls[hidden],#flagUI .holoData[hidden]{display:none}
+#flagUI .fpanel{z-index:3}
+@media(max-width:760px),(max-height:600px){
+ #flagUI .holoData{top:69px;padding:6px 10px;font-size:12px}
+ #flagUI .holoData b{font-size:14px}
+ #flagUI .holoData .nums{font-size:11px;line-height:1.55}
+ #flagUI .holoControls button{padding:0 8px;font-size:12px}
+ #flagUI .holoControls{margin-bottom:4px}
+ #flagUI:has(.fpanel:not([hidden])) .holoData{display:none}
+}
+@media(max-height:590px){#flagUI .holoData .nums,#flagUI .holoData small,#flagUI .fread{display:none}#flagUI .holoData{top:58px}#flagUI .ftop{top:5px!important}#flagUI .fbase{bottom:6px!important}}
+
 body.dpp> :not(#flagUI):not(#view):not(#sky){display:none!important}
 body.dpp #view{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none}
 #flagUI{position:fixed;inset:0;color:#e7f1f5;z-index:80;font:14px/1.5 system-ui,sans-serif;touch-action:none;--a:#f6af70;--c:#80e6da;background:linear-gradient(#03101cd9,transparent 16%,transparent 78%,#04111ef7);user-select:none}
@@ -34,13 +54,14 @@ body.dpp #view{display:block!important;visibility:visible!important;opacity:1!im
 `
 const btn=(k,label,cls='')=>'<button data-f="'+k+'" class="'+cls+'">'+label+'</button>'
 const row=(items)=>'<div class="fb">'+items.map(([k,v])=>btn(k,v)).join('')+'</div>'
-export function flagshipDesk({command,flag,windows,scene,renderer,dc,grid,watch,lift,guide,route,position,wake,available,release,inside,seated}){
+export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,grid,watch,lift,guide,route,position,wake,available,release,inside,seated}){
  const cam=new T.PerspectiveCamera(63,1,.025,5200),ui=document.createElement('section')
  const css=document.createElement('style');css.textContent=style;document.head.appendChild(css)
  ui.id='flagUI';ui.hidden=true
  const q=s=>ui.querySelector(s)
  const pairs=Object.entries(views)
  ui.innerHTML='<div class="ftop"><div><small>OLYMPUS–01　/　D++</small><br><strong>全景式旗舰指挥中心</strong></div><div class="fr fb">'+btn('panel','安全台')+btn('return','返回')+'</div></div>'+
+ '<div class="holoData" hidden><small>OLYMPUS　/　LIVE</small><b role="status"></b><div class="detail"></div><div class="nums"></div></div>'+
  '<div class="fpanel" hidden><small>01　 /　PRESSURE</small><h3>三段双层承压窗</h3>'+row([['w0','左窗 P'],['w1','中窗 C'],['w2','右窗 S']])+
  '<p id="fglass"></p>'+row([['close','合拢'],['open','收起'],['all','全闭'],['none','全开'],['service','封堵检漏']])+
  '<p>装甲只防碎片。故障注入影响当前航次，连续点两次确认。</p>'+row([['outer','外层'],['inner','内层'],['probe','测压'],['both','双层贯穿']])+
@@ -48,8 +69,8 @@ export function flagshipDesk({command,flag,windows,scene,renderer,dc,grid,watch,
  '<p id="flane"></p>'+row([['walk','步行待援'],['send','发出接应舱'],['ack','现场清点']])+
  row([['cut','切换供电'],['manual','手轮模式'],['block','隔离 X100'],['refill','换装补给']])+
  '<p>失压后先穿压力服，服从现场压差联锁。在待援室到位后发舱。到站核对身份，人工清点。故障修复与复通使用 O 损管台。</p><hr>'+
- '<small>03　 /　LOCAL ACCESS</small>'+row([['pm','步行 PM-E'],['nav','步行航行席'],['watch','步行综合席']])+'</div>'+
- '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('nav','实走至航行区')+btn('board','实走至舰长席','primary')+'</div></div>'
+ '<small>03　 /　LOCAL ACCESS</small>'+row([['pm','步行 PM-E'],['nav','步行航行席'],['watch','步行综合席'],['walkHolo','步行至圆台']])+'</div>'+
+ '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="holoControls" hidden>'+btn('spin','自动旋转')+btn('xray','透视 X')+btn('home','横向复位')+btn('fold','收起 H')+btn('next','下一项')+btn('walkHolo','实走至圆台')+'</div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('nav','实走至航行区')+btn('board','实走至舰长席','primary')+'</div></div>'
  document.body.appendChild(ui)
  let view='capt',selected=1,d=1,pending='',until=0,drag=null,pan=0,tilt=0,zoom=1,last=0,oldStage
  let lastFrame=''
@@ -68,13 +89,17 @@ export function flagshipDesk({command,flag,windows,scene,renderer,dc,grid,watch,
   command.room.visible=oldStage;wake()
  }
  function action(k){
-  if(k in views){look(k);return}
+  if(k in views){look(k);if(k==='holo')q('.fpanel').hidden=true;return}
+  if(['spin','xray','home','fold','next'].includes(k)){
+   projection.action(k);if(k==='home')look(view)
+   wake();return
+  }
   if(k==='return'){close();return}
   if(k==='panel'){const a=q('.fpanel');a.hidden=!a.hidden;return}
   if(/^w[012]$/.test(k)){selected=Number(k[1]);return}
   if(k==='left'||k==='right'){d=k==='left'?1:-1;return}
   const l=flag.by(d),tag=d>0?'brP':'brS'
-  const stop=({board:'bridge',pm:'emergency',nav:'bow',watch:tag+'systems',walk:tag+'hold'})[k]
+  const stop=({board:'bridge',walkHolo:'brHolo',pm:'emergency',nav:'bow',watch:tag+'systems',walk:tag+'hold'})[k]
   if(stop){
    if(seated()||flag.riding()){msg('先离席，或等候接应交接');return}
    if(dc.s.id==='BR'&&k!=='walk'){msg('舰桥隔离中 · 请从短闸撤离或前往待援室');return}
@@ -99,35 +124,77 @@ export function flagshipDesk({command,flag,windows,scene,renderer,dc,grid,watch,
  }
  ui.addEventListener('click',e=>{if(e.target.dataset.f){action(e.target.dataset.f);last=0}})
  ui.addEventListener('pointerdown',e=>{if(e.target!==ui)return;drag=[e.clientX,e.clientY,pan,tilt];ui.setPointerCapture(e.pointerId)})
- ui.addEventListener('pointermove',e=>{if(!drag)return;pan=drag[2]-(e.clientX-drag[0])*.003;tilt=Math.min(1,Math.max(-1,drag[3]-(e.clientY-drag[1])*.003));wake()})
+ ui.addEventListener('pointermove',e=>{if(!drag)return
+  if(view==='holo'){
+   projection.action((e.clientX-drag[0])*.009);drag[0]=e.clientX
+   tilt=Math.min(.74,Math.max(-.48,drag[3]+(e.clientY-drag[1])*.004));wake();return
+  }
+  pan=drag[2]-(e.clientX-drag[0])*.003;tilt=Math.min(1,Math.max(-1,drag[3]-(e.clientY-drag[1])*.003));wake()})
  ui.onpointercancel=ui.onpointerup=()=>{drag=null}
  ui.onwheel=e=>{if(e.target===ui)zoom=Math.min(1.4,Math.max(.55,zoom+e.deltaY*.0006))}
  window.addEventListener('keydown',e=>{
   if(!open()&&!(e.shiftKey&&e.code==='KeyB'))return
   e.stopImmediatePropagation();if(!e.repeat&&e.code==='KeyB'&&e.shiftKey){open()?close():show('capt');return}
   if(e.code==='Escape')close()
-  if(e.code==='KeyR')look(view)
+  if(e.code==='KeyR'){look(view);projection.action('home')}
+  if(!e.repeat&&e.code==='KeyH')action('fold')
+  if(view==='holo'){
+   if(!e.repeat&&e.code==='KeyX')action('xray')
+   if(['ArrowRight','ArrowLeft'].includes(e.code)){e.preventDefault();projection.action(e.code==='ArrowRight'?.12:-.12)}
+  }
  },true)
- function render(now){
+ const keyButton=k=>q('[data-f="'+k+'"]')
+ function readout(data){
+  const {active:a,alerts,powered,time,bus,draw,temp,bridge,monitored,count,watts,rings}=data
+  const {xray,spinning,folded}=projection.s
+  const table=view==='holo',card=q('.holoData')
+  card.hidden=!table&&(!a||!['capt','hall'].includes(view))
+  q('.holoControls').hidden=!table
+  keyButton('spin').textContent=spinning?'暂停旋转':'自动旋转'
+  keyButton('spin').setAttribute('aria-pressed',String(spinning))
+  keyButton('xray').setAttribute('aria-pressed',String(xray))
+  keyButton('xray').textContent=xray?'实体 X':'透视 X'
+  keyButton('fold').textContent=folded?'展开 H':'收起 H'
+  keyButton('next').hidden=alerts.length<2
+  if(card.hidden)return
+  card.style.setProperty('--signal',a?'#'+colours[a.level].toString(16):powered?'#7bf3d2':'#f4ba75')
+  const status=!powered?'投影失电':folded?'已收起':xray?'结构透视':'舰体投影'
+  q('.holoData small').textContent='OLYMPUS  /  '+status+'　'+watts+' W'
+  const title=a?severity[a.level]+' '+(alerts.indexOf(a)+1)+'/'+alerts.length+'　'+a.title:powered?'监测正常　'+monitored+' / '+count+' 区':'应急卸载 · 等待复电'
+  const h=q('.holoData b');if(h.textContent!==title)h.textContent=title
+  q('.holoData .detail').textContent=a?a.detail:''
+  const value=(n,d=1)=>Number.isFinite(n)?n.toFixed(d):'—'
+  q('.holoData .nums').textContent=table?bus+'　'+value(draw,3)+' MW　'+value(temp)+' K\nBR '+value(bridge)+' kPa　环 '+rings.map(r=>r.run?'运行':'停转').join('/')+'　T+'+Math.floor(time)+' s':''
+ }
+ function render(now,data){
   if(!open())return
   command.update(lift.cabin(),windows,dc,grid,true)
   const l=flag.by(d),c=windows.cells[selected]
   if(now-last>120||!last){
    for(const b of ui.querySelectorAll('button'))b.setAttribute('aria-pressed',String([view,'w'+selected,d===1?'left':'right',l.manual?'manual':'',l.cut?'cut':'',flag.isolated()?'block':'',q('.fpanel').hidden?'':'panel'].includes(b.dataset.f)))
+   readout(data)
    if(now>until)q('.fmsg').hidden=true
    q('.fread').innerHTML='<span class="fu">'+views[view]+'　/　实时观察</span>　BR '+dc.state('BR').p.toFixed(1)+' kPa　'+(dc.s.id==='BR'?'隔离中':'')+
     '<span class="wide">　'+windows.cells.map(o=>o.name+' '+(o.kind==='sound'?Math.round(o.travel*100)+'%':windowStatus[o.kind])).join('　')+'　·　拖动环视　R 复位　⇧B 收起</span>'
+   if(view==='holo')q('.fread').textContent='拖动旋转与俯仰　·　滚轮缩放　·　指示范围为报告分区'
    q('#fglass').textContent=c.name+'　'+windowStatus[c.kind]+'　夹层 '+(c.gap==null?'失信':c.gap.toFixed(1)+' kPa')+'\n装甲 '+Math.round(c.travel*100)+'%　'+(c.test?'保压检漏 '+Math.ceil(c.test)+' s':'双片各 180 mm　净间隙 62 mm')
    q('#flane').textContent=l.name+'　'+(l.feed?'母线':'独立电池')+'　'+(l.manual?'手轮':'电动')+'　'+(flag.isolated()?'X100 隔断':'双井在位')+
     '\n'+l.p.toFixed(1)+' kPa　气 '+l.air.toFixed(1)+' m³　电 '+l.kwh.toFixed(3)+' kWh\n热 '+l.heat.toFixed(2)+' MJ　单人值守估算 '+Math.floor(remaining(l)/60)+' min\n'+
     (l.ticket?l.ticket.id+' · '+({out:'接应途中',arrived:'已到达，待人工清点',return:'已清点 · 空舱返回'})[l.ticket.state]+'　X'+l.at[0].toFixed(1):'室内 '+(flag.occupants(d).join('、')||'无人'))+'　已交接 '+l.receipts.length
    last=now
   }
-  const [x,y,z,rx,ry,f]=presets[view],a=innerWidth/innerHeight
+  const a=innerWidth/innerHeight
+  if(view==='holo'){
+   const r=1.58*zoom*Math.max(1,1.10/a),e=.31+tilt
+   cam.position.set(centre[0]+Math.cos(.33)*r*Math.cos(e),centre[1]-.08+r*Math.sin(e),Math.sin(.33)*r*Math.cos(e))
+   cam.lookAt(centre[0],centre[1]-.08,0);cam.fov=35;cam.aspect=a;cam.updateProjectionMatrix()
+  }else{
+  const [x,y,z,rx,ry,f]=presets[view]
   cam.position.set(79+z,28.3+y,-(view==='hold'?x*d:x))
   cam.rotation.set(rx+tilt,Math.PI/2+(view==='hold'?ry*d:ry)+pan,0,'YXZ')
   cam.aspect=a;cam.fov=Math.min(109,Math.max(f,2*Math.atan(1.04/a)*180/Math.PI)*zoom);cam.updateProjectionMatrix()
-  const key=[view,innerWidth,innerHeight,pan,tilt,zoom,grid.powered('life'),dc.s.id,lift.cabin().open,
+  }
+  const key=[view,projection.s.rev,!projection.s.folded&&data.powered&&Math.floor(data.time*(projection.s.spinning?30:8)),innerWidth,innerHeight,pan,tilt,zoom,grid.powered('life'),dc.s.id,lift.cabin().open,
    ...flag.lanes.flatMap(x=>[x.side,x.entry,x.exit,x.ticket?.state,x.at[1],x.cut]),
    ...windows.cells.flatMap(c=>[c.travel,c.kind,c.blind])].join('/')
   if(lastFrame===key)return
