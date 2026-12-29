@@ -1315,7 +1315,7 @@ function walk(dt){
  const i=stops.findIndex(([p])=>Math.abs(x-p)<5)
  const moving=y!==target
  $('door').hidden=!lift.near()||moving||z< -2
- $('door').disabled=lift.inDoor()||lift.calling()||pressure.failed('L01')&&!lift.inside()
+ $('door').disabled=lift.reserved()||lift.inDoor()||lift.calling()||pressure.failed('L01')&&!lift.inside()
  $('door').textContent=lift.calling()?'正在呼梯':lift.away()?'呼梯 E':lift.inDoor()?'通行中':want?'关门 E':'开门 E'
  $('ride').hidden=!lift.inside()&&!backup.aboard()
  $('ride').disabled=moving||lift.inside()&&pressure.failed('L01')
@@ -1705,7 +1705,7 @@ const forge=forgePlant({live:mission.live,grid,pressure,repair,wake,station:()=>
   const n=map.nodes.get(id);return n&&n.plane===p.plane&&Math.hypot(n.x-p.x,n.z-p.z)<1.12
  })||''
 }})
-const crew=crewWatch(()=>guide.current(),pressure,{
+const crew=crewWatch(()=>guide.current(),pressure,{lift,backup,
  power:()=>grid.powered('crew'),occupied:k=>medical.run?.step()?.edge===k||
   (k==='ring'?rail.moving:k==='lift'?person.y!==person.target:k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip)})
 crew.add(5,true)

@@ -1,3 +1,5 @@
+import {liftState} from './lift.js'
+import {rescueLift} from './rescueLift.js'
 import {roster,duty} from './gaiaSpec.js'
 import {pathsTo} from './pathfinder.js'
 import {edgeOpen} from './pressureBoundary.js'
@@ -17,6 +19,8 @@ export function assignment(i,h){
 // P01. The first watch is already on duty when the simulation opens.
 export function crewWatch(chart,dc,env={}){
  const list=[],paths=new Map(),cars=new Map()
+ const lift=env.lift??liftState(()=>dc.failed('L01')),backup=env.backup??rescueLift(lift.s)
+ const service=id=>id==='l01'||id==='bridgeCar'?lift:id==='rescueLift'||id==='upperB'?backup:null
  let map,revision
  function add(n,initial=false){
   for(let i=list.length;i<n-1;i++){
@@ -25,6 +29,8 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function advance(dt,time){
+  if(!env.lift)lift.step(dt,0,0)
+  if(!env.backup&&backup.moving())backup.tick(dt)
   const next=chart(),h=hour(time)
   if(map!==next||revision!==dc.s.revision){
    map=next;revision=dc.s.revision;paths.clear()
@@ -44,12 +50,19 @@ export function crewWatch(chart,dc,env={}){
    a.suit=evac?2:work.suit
    a.dest=dest
    if(a.wait>0){a.wait-=dt;continue}
+   // Finish leaving a reserved car even during a route or shift change.
+   if(!a.leg&&lift.owns(a)&&dc.failed('L01')&&(n.id==='l01'||n.id==='bridgeCar')){
+    const exit=n.id==='l01'?'ax100':'upper'
+    a.leg={id:exit,t:0,total:4.5/1.3,cost:4.5,kind:'walk'}
+   }
    if(!a.leg&&n.id===dest){a.status=evac?'已到集合站':blocked||a.job;continue}
    if(!a.leg){
     if(!paths.has(dest))paths.set(dest,pathsTo(map,dest,dc))
     const e=paths.get(dest).via.get(n)
     if(!e){a.status='待援 · 保持供氧';continue}
     if(blocked&&!evac){a.status=blocked;continue}
+    const cab=service(n.id)||service(e.to.id)
+    if(cab&&!cab.owns(a)&&[...list].some(b=>cab.owns(b))){a.status='候梯';continue}
     if(e.kind!=='walk'){
      const key=e.kind+':'+Math.min(e.to.x,n.x)
      if(cars.has(key)||env.occupied?.(e.kind)){a.status='排队候车';continue}
@@ -59,18 +72,19 @@ export function crewWatch(chart,dc,env={}){
     a.leg={id:e.to.id,t:0,total:e.kind==='walk'?e.cost/1.3+(chamber?22:0):e.kind==='ring'?24:e.kind==='cross'?16:12,kind:e.kind,cost:e.cost}
    }
    const e=a.leg,to=map.nodes.get(e.id)
-   if(!edgeOpen(dc,n,to,e.kind)){
+   const cab=service(n.id)||service(to.id)
+   if(!cab?.owns(a)&&!edgeOpen(dc,n,to,e.kind)){
     // Reverse on the same continuous edge. Never skip across a closed door.
     if(e.t<=dt){if(a.car)cars.delete(a.car);a.car=a.leg=null}
     else e.t-=dt
     a.status='退到安全侧';continue
    }
-   if(e.kind!=='walk'&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
+   if((cab||e.kind!=='walk')&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
-   const step=dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
+   const step=cab?cab.passage(a,n,to,e,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
    if(step<dt)a.status='等候互锁闸'
    e.t+=step
-   if(e.t>=e.total){
+   if(e.t>=e.total-1e-9){
     if(a.car){cars.delete(a.car);a.rides++;a.car=null}
     else a.metres+=e.cost
     a.id=e.id;a.leg=null

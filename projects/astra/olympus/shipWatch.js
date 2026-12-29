@@ -84,7 +84,7 @@ export function shipWatch(devices){
   if(lookout.s.moving)lookout.step(person,dt,0,0)
   const cover=lookout.s
   cover.cover+=Math.max(-dt*.65,Math.min(dt*.65,Number(cover.closed)-cover.cover))
-  if(lift.calling?.()||lift.near()&&!lock.outside()&&(person.open!==person.want||!backup?.moving()&&person.y!==person.target))lift.step(dt,0,0)
+  if(lift.reserved?.()||lift.calling?.()||person.open!==person.want||lift.near()&&!lock.outside()&&(person.open!==person.want||!backup?.moving()&&person.y!==person.target))lift.step(dt,0,0)
   if(rail.moving||!lock.outside()&&tram.near())tram.step(dt,0,0,true,rings[rail.hub===431?1:0].rotation.x)
   else if(rail.open)rail.open=Math.max(0,rail.open-dt*1.6)
   rail.animating=advanceDoors(rail,dt)

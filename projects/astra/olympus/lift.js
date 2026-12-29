@@ -19,8 +19,35 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
  const inside=()=>near()&&!onBridge(s)&&s.z>=3.05
  const near=()=>Math.abs(s.x-X)<3.1
  const inDoor=()=>near()&&!onBridge(s)&&s.z>1.2&&s.z<3.05
+ // A reservation spans approach, door sweep, ride and disembarkation.
+ // This never moves the player. The same motor lowers an empty car for a call.
+ let owner=null
+ const reserved=()=>owner!==null
+ function passage(a,n,to,e,dt){
+  const ride=e.kind==='lift',floor=n.plane==='bridge'?TOP:0
+  const leaving=['bridgeCar','l01'].includes(n.id)&&!ride
+  if(!owner){
+   if(inside()||inDoor()||s.y!==s.target||calling()||failed())return 0
+   owner=a
+  }
+  if(owner!==a||inside()||inDoor())return 0
+  if(!ride){
+   if(calling())return 0
+   if(cabY!==floor){s.want=0;call=floor;return 0}
+   s.want=1
+   if(s.open!==1)return 0
+   if(leaving&&e.t+dt>=e.total){owner=null;s.want=0}
+   return dt
+  }
+  if(cabY===floor&&!calling()){
+   if(failed())return 0
+   s.want=0;call=TOP-floor
+  }
+  // Interpolate the crew model from the actual car encoder, never a second clock.
+  return Math.max(0,e.total*Math.abs(cabY-floor)/TOP-e.t)
+ }
  function door(){
-  if(s.y!==s.target||!near()||calling())return
+  if(owner||s.y!==s.target||!near()||calling())return
   if(away()){
    if(!failed()&&(s.y===0||s.y===TOP)){s.want=0;call=s.y}
    return
@@ -28,7 +55,7 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
   s.want=inDoor()?1:1-s.want
  }
  function ride(){
-  if(calling()||away()||failed()||!inside()||s.y!==s.target)return
+  if(owner||calling()||away()||failed()||!inside()||s.y!==s.target)return
   s.want=0;s.target=s.y?0:TOP
  }
  function step(dt,dx,dz){
@@ -52,7 +79,7 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
     }
     if(!s.y&&!s.target&&blocked(x,z))return false
     if(!s.y&&!s.target&&side(x,z))return true
-    if(failed()&&s.z<=1.2&&z>1.2)return false
+    if((owner||failed())&&s.z<=1.2&&z>1.2)return false
     if(z<=1.2)return !s.y&&x>=96.6&&x<=527.4&&z>=-1.2
     if(z>=3.05)return Math.abs(x-X)<=1.48&&z<=5.94
     return !away()&&!calling()&&s.target===s.y&&Math.abs(x-X)<=s.open*.9-.34
@@ -61,5 +88,5 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
    if(valid(s.x,s.z+dz/n))s.z+=dz/n
   }
  }
- return {s,calling,cabin,away,near,inside,inDoor,door,ride,step}
+ return {s,calling,cabin,reserved,passage,owns:a=>a===owner,away,near,inside,inDoor,door,ride,step}
 }

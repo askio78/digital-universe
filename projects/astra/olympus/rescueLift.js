@@ -17,8 +17,26 @@ export function rescueLift(p){
   if(ride)p.target=to
   return true
  }
+ let owner=null
+ function passage(a,n,to,e,dt){
+  const floor=n.plane==='bridge'?TOP:0
+  if(!owner){
+   if(aboard()||near()||moving())return 0
+   owner=a
+  }
+  if(owner!==a)return 0
+  if(e.kind==='rescue'){
+   if(!moving()&&s.y===floor)start(TOP-floor,false)
+   return Math.max(0,e.total*(moving()?Math.min(.99999,Math.abs(s.y-floor)/TOP):1)-e.t)
+  }
+  if(moving())return 0
+  if(s.y!==floor){start(floor,false);return 0}
+  if(s.gate!==1)return 0
+  if((n.id==='rescueLift'||n.id==='upperB')&&e.t+dt>=e.total)owner=null
+  return dt
+ }
  function ride(){
-  return aboard()&&start(s.y===0?TOP:0,true)
+  return !owner&&aboard()&&start(s.y===0?TOP:0,true)
  }
  function tick(dt){
   const t=s.trip
@@ -36,7 +54,7 @@ export function rescueLift(p){
    if(p.y===0&&z>=-1.2)return z<=1.2&&x>=96.6
    if(p.y===TOP&&z>=-2.1)return x<=101.5
    if(z>=-2.33)return a<=.91
-   if(s.trip||s.y!==p.y)return false
+   if(owner||s.trip||s.y!==p.y)return false
    return z>=-6&&a<=(z>=-3.04?.85:1.28)
   }
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.04))
@@ -44,7 +62,7 @@ export function rescueLift(p){
    if(valid(p.x+dx/n,p.z))p.x+=dx/n
    if(valid(p.x,p.z+dz/n))p.z+=dz/n
   }
-  if(near()&&p.z< -1.55&&Math.abs(p.x-X)<1.24)start(p.y,false)
+  if(!owner&&near()&&p.z< -1.55&&Math.abs(p.x-X)<1.24)start(p.y,false)
  }
- return {s,moving,aboard,near,handles,ride,tick,step}
+ return {s,passage,owns:a=>a===owner,moving,aboard,near,handles,ride,tick,step}
 }
