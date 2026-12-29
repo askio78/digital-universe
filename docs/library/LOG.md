@@ -1,5 +1,13 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-29 · 档案 2.10 · D++ 全景式旗舰指挥中心
+
+**档案 2.10 · D++ 全景式旗舰指挥中心评审**　现役 V0.50.2 未改。保留 D+ 布局与双舷壁屏，只评审三段宽景窗、外装甲和失压隔离。待舰长确认，未施工。
+
+[舰长开闭演示](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/capt/demo) · [同镜头](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#wipe/capt) · [大厅纵深](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/hall) · [双闸回放](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/lock/breach) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/Olympus-Review-2.10.xlsx)
+
+中央 9 米、翼窗各 2.4 米，分隔框各 0.30 米。D+ 舰长原位水平开口角约 22.3°，D++ 三窗合计约 53.3°。双层独立承压为设计目标，三组装甲仅作遮护。 新增三段独立开合、分解、外部影像模拟、故障与双闸回放，附总图、九页图册、复算及三张新表。按 101 kPa 估算总推力 3.955 MN。装甲盒与原舰首表面交叠，承力、气密未放行。BR 失电可封闸但样例未脱险。须补独立救援、占闸与多区故障、L01 闭门、X100 共因、PM-E 操作及宽件无传送实走。 按第二级增量归档，保留全部历史。
+
 ## 2026-12-29 · 档案 2.09 · D+ 舷壁式旗舰指挥中心
 
 **档案 2.09 · D+ 舷壁式旗舰指挥中心评审**　现役 V0.50.2 未动。舰长认可 D 的整体布局，D+ 改为左右舷壁嵌屏。待确认，未施工。

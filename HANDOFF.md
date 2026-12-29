@@ -1,14 +1,14 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.09**
+**现役 [V0.50.2](docs/olympus/closeout-2.md)　·　档案 2.10**
 
-**档案 2.09 · D+ 舷壁式旗舰指挥中心评审**　现役 V0.50.2 未动。舰长认可 D 的整体布局，D+ 改为左右舷壁嵌屏。待确认，未施工。 320 人为长期目标，现役试住上限 13 人。
+**档案 2.10 · D++ 全景式旗舰指挥中心评审**　现役 V0.50.2 未改。保留 D+ 布局与双舷壁屏，只评审三段宽景窗、外装甲和失压隔离。待舰长确认，未施工。 320 人为长期目标，现役试住上限 13 人。 装甲不能止漏，失电救援与框座复核未通过。
 
 先修 L01 闭门穿越，再核双井共用 X100、PM-E 操作和宽件转运。全舰一体化与无缝通行优先。保留 B1、母港 C、上置双舷机库、改装边界和现役权限。
 
 全舰空间总体规划 → 舰首综合指挥中心 → 全舰实体通行 → 室内建筑与照明 → 舰员与工蚁协作 → 阿波罗与全舰能源 → 生活保障与分批扩编 → 自主检查与综合验收。L01 穿门先修后开新站。人员离岗仍运行，禁用传送实走。
 
-[舰长同镜头](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#wipe/capt) · [大厅对照](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#all/hall) · [D+ 全景](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/#D+/hall) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/review.pdf) · [工作表 70–72](https://askio78.github.io/digital-universe/docs/olympus/bulkhead-209/Olympus-Review-2.09.xlsx) · [复核边界](docs/olympus/bulkhead-209/README.md) · [2.08 原案](docs/olympus/flagship-208/README.md) · [八阶段](docs/olympus/space-206/README.md)
+[舰长开闭演示](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/capt/demo) · [同镜头](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#wipe/capt) · [大厅纵深](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/hall) · [双闸回放](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/#D++/lock/breach) · [九页图册](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/review.pdf) · [工作表](https://askio78.github.io/digital-universe/docs/olympus/panorama-210/Olympus-Review-2.10.xlsx) · [专项复核](docs/olympus/panorama-210/README.md) · [2.09 原案](docs/olympus/bulkhead-209/README.md) · [八阶段](docs/olympus/space-206/README.md)
 
 [Z3 前接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/rescue) · [A3 后接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/rescue) · [电热与防火](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#athena/power) · [全舰配平](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.50.2/#zeus/trim) · [四页手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0502-Guide.pdf) · [47 页签计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0502-Plan.xlsx)
 
