@@ -1,0 +1,63 @@
+:root{color-scheme:dark;--edge:rgba(158,207,242,.23);--ice:#9ceafa;--orange:#ffb269;--glass:rgba(8,19,30,.88);--accent:#7bf5e1}
+*{box-sizing:border-box}
+body{background:#030911;color:#f0f8ff;margin:0;overflow:hidden;user-select:none;font:14px system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+#world,.shade,#marks,#loading{position:fixed;inset:0;width:100%;height:100%}
+#world{touch-action:none;outline:0;cursor:grab}
+#world:active{cursor:grabbing}
+.shade,#marks,#pins,#leader{pointer-events:none}
+.shade{background:linear-gradient(180deg,#02101bf2 0,transparent 19%,transparent 78%,#010912cf 100%)}
+#leader{position:absolute;inset:0;overflow:visible}
+#leader path{stroke:var(--accent);opacity:.85;fill:none;stroke-width:1.2}
+#leader circle{stroke:var(--accent);stroke-width:1.5;fill:#091825}
+.pin{position:absolute;white-space:nowrap;padding:7px 11px;border-left:2px solid var(--accent);background:#061320e8;color:var(--accent);font-size:13px;letter-spacing:1px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 3px 20px #05142144}
+.pin em{font:11px ui-monospace,monospace;color:#d6eff7;display:block;margin-top:3px;letter-spacing:0}
+svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;flex:none}
+header,.brand,nav,button,footer,.modes,#loading{display:flex;align-items:center}
+header{position:fixed;left:26px;top:22px;right:85px;justify-content:space-between;gap:12px}
+.brand{gap:13px;filter:drop-shadow(0 2px 6px #010711)}
+.logo{color:var(--ice);width:44px;height:44px;stroke-width:1.1}
+strong{font-size:19px;letter-spacing:1.3px;font-weight:600}
+strong span{font-weight:300;color:#78b0c8;margin:0 4px}
+small{display:block;color:#99c3d7;font:11px ui-monospace,monospace;letter-spacing:1px;margin-top:4px}
+.glass{border:1px solid var(--edge);border-radius:12px;background:var(--glass);backdrop-filter:blur(12px);box-shadow:0 8px 24px #0107104d}
+button{background:none;justify-content:center;gap:7px;border:none;color:#d7eaf5;cursor:pointer;font:inherit;font-weight:500;border-radius:8px;padding:0 16px;height:38px;transition:background .18s,color .18s;white-space:nowrap}
+button:hover{background:#30506588;color:white}
+button:focus-visible{outline:2px solid var(--orange)}
+button[aria-pressed=true]{color:#09141e;background:var(--orange);font-weight:650}
+nav,aside,.modes{padding:4px;gap:3px}
+nav button[aria-pressed=true],aside button[aria-pressed=true]{color:var(--ice);background:#19374b;box-shadow:inset 0 0 0 1px #74d5f23b}
+aside,#ui{position:fixed;right:24px}
+aside{top:50%;transform:translateY(-50%);display:grid}
+#ui{top:22px;height:48px;width:48px;padding:0}
+aside button{width:38px;padding:0}
+aside hr{width:70%;border:none;border-top:1px solid var(--edge);margin:2px auto}
+footer{position:fixed;bottom:21px;left:50%;transform:translateX(-50%);flex-direction:column;gap:10px}
+.modes{border-radius:14px;padding:6px}
+.modes i{height:22px;width:1px;background:var(--edge);margin:0 5px}
+.modes button{height:42px;padding:0 21px;font-size:15px}
+#fold{font-size:13px;padding:0 13px}
+#hint,#badge{white-space:nowrap;color:#c7ddea;font-size:12px;text-shadow:0 1px 6px #000;letter-spacing:.55px}
+#badge{position:fixed;bottom:27px;left:26px;letter-spacing:1px;font-family:monospace}
+#readout{position:fixed;left:29px;top:90px;color:#e6f7ff;line-height:1.65;border-left:2px solid var(--accent);padding:6px 16px 7px 12px;background:linear-gradient(90deg,#071523ee,#071523ae);border-radius:0 7px 7px 0;font-size:12px}
+#readout b{font-size:14px;color:var(--accent);font-weight:550;letter-spacing:1px}
+#readout div{font-variant-numeric:tabular-nums}
+body.clean :is(.ui,.shade,#marks){display:none}
+body.clean #ui{opacity:.35}
+body.clean #ui:hover{opacity:1}
+#loading{flex-direction:column;justify-content:center;background:#06111c;z-index:10;gap:15px;color:#b0ccdc}
+#loading svg{width:64px;height:64px;color:var(--ice)}
+#loading b{font-size:19px;letter-spacing:5px;color:white}
+@media(max-width:880px){header{left:16px;right:65px;top:14px}.brand{gap:6px}.logo{width:31px}strong{font-size:16px}small{font-size:10px}nav button{padding:0 10px}aside,#ui{right:12px}#ui{width:42px;height:46px;top:14px}#readout{top:75px;left:16px}#badge{display:none}}
+@media(max-width:680px){header{display:block;right:12px;left:12px;top:max(12px,env(safe-area-inset-top))}nav{margin-top:12px;width:max-content}nav button{height:33px;font-size:13px;padding:0 13px}#readout{top:calc(120px + env(safe-area-inset-top));left:12px;font-size:11px}#readout b{font-size:13px}aside{top:auto;bottom:106px;right:12px;transform:none;display:flex}aside button{height:32px;width:34px}aside hr{width:1px;height:20px;background:var(--edge);border:none}footer{bottom:max(12px,env(safe-area-inset-bottom))}.modes{padding:4px;gap:1px}.modes button,#fold{height:40px;font-size:13px;padding:0 10px;gap:4px}.modes i{margin:0 2px}.modes svg{width:16px}.pin{font-size:11px;padding:5px 6px}.pin em{font-size:10px}#hint{font-size:11px;letter-spacing:0}}
+@media(max-width:369px){.modes button,#fold{padding:0 7px}#fold svg{display:none}}
+@media(max-height:530px){header{display:flex;top:9px;left:12px;right:62px}nav{margin:0}nav button{height:31px;font-size:12px;padding:0 8px}#ui{top:9px;height:41px;width:41px}#readout{top:60px;left:13px;padding:3px 8px;font-size:11px}#readout b{font-size:12px}footer{bottom:9px}#hint,#badge,.logo,small{display:none}.modes{padding:3px}.modes button{height:32px;font-size:13px;padding:0 13px}aside{display:grid;top:50%;bottom:auto;transform:translateY(-50%)}aside button{width:30px;height:28px}aside hr{display:none}.pin{font-size:11px;padding:4px 7px}}
+#comparison{position:fixed;right:24px;bottom:23px;padding:3px;display:flex;gap:1px}
+#comparison[hidden],body.clean #comparison{display:none}
+#comparison button{font-size:12px;height:34px;color:var(--ice);padding:0 11px}
+#comparison button+button{border-left:1px solid var(--edge);border-radius:0 6px 6px 0}
+@media(max-width:970px){#comparison{right:12px;bottom:110px}}
+@media(max-width:680px){#comparison{right:auto;left:12px;bottom:106px}#comparison button{font-size:11px;padding:0 6px}}
+@media(max-width:387px){#comparison{bottom:156px}}
+@media(max-height:530px){#comparison{bottom:58px;left:auto;right:10px}#comparison button{height:26px;font-size:11px;padding:0 5px}}
+@media(max-width:387px) and (min-height:531px){.logo{display:none}.brand{max-width:calc(100vw - 70px)}strong{font-size:15px;letter-spacing:.65px}small{letter-spacing:0;font-size:9px;white-space:nowrap}.brand{min-height:42px}#readout{top:calc(118px + env(safe-area-inset-top))}}
+@media(max-height:530px){strong{font-size:14px}header{gap:4px}.brand{flex-shrink:1}#comparison{bottom:58px}}

@@ -1,5 +1,9 @@
 # 数字宇宙 · 长期开发记录
 
+## 2026-12-29 · 二级评审 2.14 · D++ 中央全息态势台
+
+[评审稿及复算](../olympus/holo-214/README.md)沿用 490656d 舰桥和整舰 GLB。正常、HL2 故障和结构透视可切换。原舰长席对照发现 0.30 m 受控制台遮挡，增加 0.60 m 与横向展示。保留运行标签和个人档。仅评审分支留档，未批准正式施工。
+
 ## 2026-12-29 · V0.51.1 修复发布复验
 
 [V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) · [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945)　[验收证据](../olympus/acceptance/history/v0.51.1.json) · [工程边界](../olympus/flagship-511.md)

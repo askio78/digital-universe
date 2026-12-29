@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,"><title>奥林匹斯号 · 全息态势台 | D++ 舰桥评审</title>
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="world" aria-label="奥林匹斯号三维投影与 D++ 指挥室"></canvas>
+<div class="shade"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ship" viewBox="0 0 24 24"><path d="M2 12h20M5 8l-3 4 3 4m15-7v6"/><ellipse cx="9" cy="12" rx="2.5" ry="9"/><ellipse cx="15" cy="12" rx="2.5" ry="9"/></symbol>
+<symbol id="alarm" viewBox="0 0 24 24"><path d="M12 3 1.7 21h20.6ZM12 9v5m0 3v.2"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M15 6c4 .7 7 2.6 7 5s-4 5-10 5S2 14 2 11s3-4.4 7-5M6 3l4 3-3.4 4M12 2v20"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M1.5 12q10.5-16 21 0-10.5 16-21 0Z"/><circle cx="12" cy="12" r="3.3"/></symbol>
+<symbol id="collapse" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6m3-2h10"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6m3-2h10m-5-5v10"/></symbol>
+</defs></svg>
+<div id="marks"><svg id="leader" width="100%" height="100%"></svg><div id="pins"></div></div>
+<header class="ui">
+<div class="brand"><svg class="logo"><use href="#ship"/></svg><div><strong>奥林匹斯号 <span>/</span> 全息态势台</strong><small>OLYMPUS &nbsp;·&nbsp; D++ &nbsp; / &nbsp; 二级评审 &nbsp;·&nbsp; 模拟数据</small></div></div>
+<nav class="glass" aria-label="观察位置"><button data-view="table">圆台近景</button><button data-view="capt">舰长席</button><button data-view="hall">指挥室全景</button></nav>
+</header>
+<button id="ui" class="glass" title="隐藏界面 (F2)" aria-label="隐藏界面"><svg><use href="#collapse"/></svg></button>
+<div class="ui" id="readout" aria-live="polite"></div>
+<div id="comparison" class="ui glass"><button id="raise" title="切换投影中心高度">台面上方 0.30 m</button><button id="side">横向展示</button></div>
+<aside class="glass ui">
+<button id="spin" title="旋转舰体 (空格)" aria-label="旋转舰体"><svg><use href="#rotate"/></svg></button>
+<button id="reset" title="恢复原视角及舰艏方向 (R)" aria-label="恢复原视角"><svg><use href="#focus"/></svg></button>
+<hr>
+<button id="plusBtn" title="放大" aria-label="放大"><svg><use href="#plus"/></svg></button>
+<button id="minusBtn" title="缩小" aria-label="缩小"><svg><use href="#minus"/></svg></button>
+</aside>
+<footer class="ui"><div class="glass modes" role="group" aria-label="投影模式">
+<button data-mode="normal"><svg><use href="#ship"/></svg>正常</button>
+<button data-mode="fault"><svg><use href="#alarm"/></svg>故障</button>
+<button data-mode="xray"><svg><use href="#layers"/></svg>透视</button>
+<i></i><button id="fold" title="同机位收放全息投影 (H)"><svg><use href="#eye"/></svg><span>收起投影</span></button>
+</div>
+<div id="hint"></div></footer>
+<div id="badge" class="ui">1 ∶ 800 &nbsp; / &nbsp; 0.85 m</div>
+<div id="loading"><svg><use href="#ship"/></svg><b>奥林匹斯号</b><span>正在装载 D++ 舰桥与母舰模型</span></div>
+<script>
+window.addEventListener('error',ev=>{document.querySelector('#loading span').textContent='加载中断，请使用支持 WebGL 2 的浏览器并开启硬件加速。';console.error(ev.message)})
+const meshData=/*MODEL*/;
+</script>
+<script>/*CODE*/</script>
+</body></html>

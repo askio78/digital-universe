@@ -1,0 +1,25 @@
+{
+  "baseline": "490656d",
+  "modelFaces": 106359,
+  "nominalLength": 0.85,
+  "ringDiameter": 0.2625,
+  "rotatingRadiusBound": 0.44480508371645205,
+  "baseRadius": 0.4978,
+  "margin": 0.052994916283547966,
+  "eyeDistance": 3.7775256451809813,
+  "lowerWindowEdge": 0.17500000000000004,
+  "trials": [
+    {
+      "height": 0.3,
+      "topMetres": 0.43725,
+      "conservativeWindowClearanceMetres": 0.4311903537047047
+    },
+    {
+      "height": 0.6,
+      "topMetres": 0.73725,
+      "conservativeWindowClearanceMetres": 0.13119035370470478
+    }
+  ],
+  "samples": 564,
+  "walkingMargin": 0.14719999999999994
+}
