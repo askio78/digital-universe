@@ -1,3 +1,4 @@
+import {liveLock} from './flagRig.js'
 import * as T from 'three'
 import {damageKit,dcLayer,ink,rail,alloy,ceramic,copper,amber,ice,mint,red} from './damageKit.js'
 import {muster,reserve,banks,capacity,gatePoint} from './pressureSpec.js'
@@ -122,7 +123,13 @@ export function pressureRig(dc,emergencyRail){
   return item
  }
  for(const z of dc.zones){
-  z.gates.forEach((g,j)=>build(z,g,j))
+  if(z.id==='BR'&&dc.flag){
+   dc.flag.lanes.forEach((l,j)=>{
+    const parent=group('DC / BR / '+l.name,root),update=liveLock(parent,l,j)
+    parent.traverse(o=>{o.layers.set(1);o.layers.enable(dcLayer)})
+    update();entries.push({parent,update,id:z.id,j,primary:false,g:z.gates[j]})
+   })
+  }else z.gates.forEach((g,j)=>build(z,g,j))
   if(z.primary)build(z,z.primary,0,true)
  }
  for(const [i,p] of muster.entries()){

@@ -27,7 +27,7 @@ export function pressure(fit,gaia=false){
  let sample=0
  const zone=id=>zones.find(q=>q.id===(id??s.id))
  const state=id=>zonesById.get(id??s.id)
- const busy=()=>!!s.id||!!s.lifts.size
+ const busy=()=>!!s.id||!!s.lifts.size||!!s.bridgeBusy?.()
  const failed=id=>s.lifts.has(id)
  const inside=p=>!!p&&refuge(zone(),p)
  function note(message){
@@ -36,12 +36,12 @@ export function pressure(fit,gaia=false){
  }
  function refit(value){
   if(value===fit)return
-  fit=value;zones=compartments(fit,gaia);s.revision++
+  fit=value;zones=compartments(fit,gaia);s.rezone?.();s.revision++
  }
  function balance(){
   const t=state()
-  const empty=t?(P-t.p)/P*zone().volume+t.gates.reduce((n,g)=>n+(P-g.pressure)/P*g.volume,0):0
-  return capacity+s.external-s.gas+empty+(s.foreVoid||0)-s.exhaust
+  const empty=t?(P-t.p)/P*zone().volume+(t.id==='BR'&&s.carried?0:t.gates.reduce((n,g)=>n+(P-g.pressure)/P*g.volume,0)):0
+  return capacity+s.external-s.gas-(s.bridgeGas||0)+empty+(s.foreVoid||0)-s.exhaust
  }
  function blocked(id,p){
   const z=zone(id)
@@ -220,13 +220,13 @@ export function pressure(fit,gaia=false){
    }
   }
   if(s.masked){
-   if(p&&!inside(p)){
+   if(p&&!inside(p)&&!(t.id==='BR'&&s.carried&&(s.carried()||p.plane!=='axis'||Math.abs(p.z)>1.2))){
     s.masked=false
     if(s.mask){s.rescued++;note(t.id+' · 已撤至安全侧')}
     else{s.overdue++;note(t.id+' · 已越界，供氧超时，撤离未通过')}
    }else{
     const before=s.mask
-    s.mask=Math.max(0,s.mask-dt)
+    if(!(t.id==='BR'&&s.sheltered?.()))s.mask=Math.max(0,s.mask-dt)
     if(before>120&&s.mask<=120)note('个人应急氧低 · 请立即撤离')
     if(before>0&&!s.mask)note('个人瓶已耗尽 · 立即撤往安全侧')
    }
@@ -283,7 +283,7 @@ export function pressure(fit,gaia=false){
     }
    }
   }
-  if(!['seal','opening'].includes(t.phase)){
+  if(!(t.id==='BR'&&s.carried)&&!['seal','opening'].includes(t.phase)){
    for(const [i,g] of z.gates.entries())cycle(t.gates[i],g,t,p,dt,p?.plane===g.plane&&g===activeGate(z,p))
   }
   if(s.time>=sample){
@@ -302,7 +302,7 @@ export function pressure(fit,gaia=false){
  function snapshot(){
   return {mode:'simulation',shipSeconds:s.time,active:s.id,events:s.events.slice(),lifts:[...s.lifts.keys()],
    shelter:{...s.shelter},masked:s.masked,oxygenSeconds:s.mask,rescued:s.rescued,overdue:s.overdue,cycles:s.cycles,gasM3:s.gas,gasUsedM3:s.exhaust,
-   externalM3:s.external,balanceM3:balance(),front:s.foreStatus?.(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
+   externalM3:s.external,balanceM3:balance(),front:s.foreStatus?.(),flagship:s.lockSnapshot?.(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
     oxygenKPa:state(z.id).frac*state(z.id).p}))}
  }
  return {s,get zones(){return zones},zone,state,inside,busy,refit,blocked,isolate,fail,failed,fixLift,repair,

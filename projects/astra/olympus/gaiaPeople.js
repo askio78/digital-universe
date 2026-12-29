@@ -1,3 +1,4 @@
+import {height} from './flagDeck.js'
 import {person} from './gaiaPerson.js'
 import {group,title} from '../reviews/flow-045/kit.js'
 import {worldPoint} from './passagePlot.js'
@@ -23,7 +24,7 @@ export function watchModels(scene,crew,fit){
    const [x,y,z]=q.plane.startsWith('R0')?[q.x,0,q.z]:worldPoint(q,fit())
    const riding=a.car&&q.to
    const liftY=riding?(worldPoint(q.to,fit())[1]-y)*q.q:0
-   o.visible=true;o.position.set(x,y-1.66+liftY,z)
+   o.visible=true;o.position.set(x,y-1.7+liftY+(q.plane==='bridge'?height(x,z):0),z)
    o.rotation.set(0,a.leg?q.angle:Math.atan2(p.x-x,p.z-z),0)
    f.pose(a.leg&&!a.car?'walk':a.job==='睡眠'?'stand':a.suit!==3?'use':'stand',time*(a.leg?6:1.4))
    if(!a.leg&&a.job==='睡眠'){

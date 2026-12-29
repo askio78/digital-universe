@@ -43,7 +43,7 @@ export function crewWatch(chart,dc,env={}){
    const hurt=zone?.contains(n),evac=hurt||zone?.contains(map.nodes.get(dest))||a.retreat===alarm&&!!alarm
    if(evac){dest=a.safe=hurt?dc.exit(n):a.safe||'dc1';a.retreat=alarm}
    else if(!alarm){a.retreat=a.safe=null}
-   const refuge=dc.cores?.rescue?.target(a.r.id)
+   const refuge=dc.flag?.shelter(a,n)||dc.cores?.rescue?.target(a.r.id)
    if(refuge)dest=refuge
    const blocked=refuge?'':env.block?.(a,dest)
    a.job=refuge?'独立救援 · 等待清点':evac?'撤离清点':blocked||work.job
@@ -74,6 +74,10 @@ export function crewWatch(chart,dc,env={}){
    const e=a.leg,to=map.nodes.get(e.id)
    const cab=service(n.id)||service(to.id)
    if(!cab?.owns(a)&&!edgeOpen(dc,n,to,e.kind)){
+    if(n.plane==='bridge'&&dc.flag&&e.t>0){
+     const t=dc.flag.crewStep(a.r.id,location(a),n,dt)
+     if(t<dt){a.status='等待退回';e.t-=t;continue}
+    }
     // Reverse on the same continuous edge. Never skip across a closed door.
     if(e.t<=dt){if(a.car)cars.delete(a.car);a.car=a.leg=null}
     else e.t-=dt
@@ -81,7 +85,7 @@ export function crewWatch(chart,dc,env={}){
    }
    if((cab||e.kind!=='walk')&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
-   const step=cab?cab.passage(a,n,to,e,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
+   const step=cab?cab.passage(a,n,to,e,dt):dc.flag&&n.plane==='bridge'?dc.flag.crewStep(a.r.id,location(a),to,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
    if(step<dt)a.status='等候互锁闸'
    e.t+=step
    if(e.t>=e.total-1e-9){

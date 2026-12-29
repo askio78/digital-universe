@@ -6,6 +6,7 @@ import {lockNames} from './pressure.js'
 // only its component through a shut leaf. The deck still resolves walls,
 // machinery and all other collisions at its normal 4–5 cm resolution.
 export function clipMotion(dc,p,dx,dz){
+ if(dc?.flag&&dc.s.id==='BR')return {dx,dz}
  const z=dc?.zone()
  if(!z||(!dx&&!dz))return {dx,dz}
  const t=dc.state()
@@ -42,6 +43,7 @@ export function clipMotion(dc,p,dx,dz){
  return {dx,dz}
 }
 export function chamberHint(dc,p){
+ if(dc?.flag&&p?.plane==='bridge')return dc.flag.hint(p)
  if(!dc?.s.masked)return ''
  const z=dc.zone(),g=activeGate(z,p)
  if(p.plane!==g.plane||Math.abs(crossAt(g,p))>g.width/2+.18)return ''
@@ -53,6 +55,7 @@ export function chamberHint(dc,p){
 }
 
 export function edgeOpen(dc,from,to,kind='walk'){
+ if(dc?.flag&&!dc.flag.allowed(from,to))return false
  if(dc?.cores&&!dc.cores.allowed(from,to))return false
  if(dc?.escape&&!dc.escape.allowed(from,to))return false
  if(!dc?.busy())return true

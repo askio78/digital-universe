@@ -105,6 +105,7 @@ export function walkGuide(s){
    }
    if(!['ready','vacuum','entry'].includes(mode))return {...req,wait:true,hint:'气闸联锁中 · 等待开门'}
   }
+  if(lift.reserved?.()&&lift.near()&&Math.max(p.z,to.z)>2.7)return {...req,wait:true,hint:'等候舰员离开 L01'}
   if(lift.calling?.()&&lift.near())return {...req,wait:true,hint:'已呼叫 L01 · 等候到站'}
   if(lift.near()&&Math.max(p.z,to.z)>3&&Math.min(p.z,to.z)<1.3&&(lift.away?.()||person.open<1))
    return {...req,action:'door',hint:'E 打开 L01 舱门'}

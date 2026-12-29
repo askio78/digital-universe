@@ -18,7 +18,7 @@ export const equipment=[
  ['PM-E',[538,Y,0,15,6,5]],
  ['PM-UPS',[577,Y,0,13,6,5]],
  ['PM-01',[521.65,0,8,.5,1.5,2.6]],
- ['PM-E 舰桥',[87,29.75,5,3.6,1,1.2]]
+ ['PM-E 舰桥',[94.49,29.62,3.42,.16,.9,1.22]]
 ]
 export function loopLamp(grid,i){
  const s=grid.s

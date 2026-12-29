@@ -46,7 +46,7 @@ export function demands(v={}){
  const rate=k=>Math.min(4,Math.max(0,n(k)))
  const drive=v.phase&&v.phase!=='待机'&&v.phase!=='冷却'
  return {
-  life:1.05+Math.min(900,Math.max(0,n('asWatts')))/1e6+Math.min(.36,Math.max(0,n('damage'))), // evacuation pumps + independent lift test
+  life:1.05+Math.max(0,n('flagWatts'))/1e6+Math.min(900,Math.max(0,n('asWatts')))/1e6+Math.min(.36,Math.max(0,n('damage'))), // evacuation pumps + independent lift test
   crew:.25+.48*Number(!!v.lift||!!v.cross)+.35*Number(!!v.lock)+.33*Number(!!v.recovery)+.12*Number(!!v.doors),
   pump:.18+.19*Math.min(2,n('rings')),
   port:.05+(v.port?(v.central?1.8:1.2):0),
@@ -63,7 +63,7 @@ export function demands(v={}){
 }
 export const servicePoints=Object.freeze({
  grid:{x:523.3,y:0,z:8,role:'PM-01 配电台'},
- emergency:{x:87,y:30,z:2.65,role:'PM-E 舰桥应急席'}
+ emergency:{x:94.12,y:30,z:3.42,role:'PM-E 舰桥应急席'}
 })
 export function powerStation(p){
  for(const [id,q] of Object.entries(servicePoints)){

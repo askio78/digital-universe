@@ -12,7 +12,7 @@ function clear(x,z){
 }
 export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
  const s={x:X,z:-.88,y:0,target:0,open:0,want:0}
- let cabY=0,call=null
+ let cabY=0,call=null,deck=null
  const away=()=>cabY!==s.y
  const calling=()=>call!==null
  const cabin=()=>({y:cabY,open:s.open,target:call??s.target})
@@ -74,8 +74,8 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
    }
    function valid(x,z){
     if(s.y===TOP&&s.target===TOP){
-     if(clear(x,z))return true
-     if(x<97.6||z<=1.2)return false
+     if(deck?deck(x,z):clear(x,z))return true
+     if(x<97.72||z<=1.2)return false
     }
     if(!s.y&&!s.target&&blocked(x,z))return false
     if(!s.y&&!s.target&&side(x,z))return true
@@ -88,5 +88,5 @@ export function liftState(failed=()=>false,side=()=>false,blocked=()=>false){
    if(valid(s.x,s.z+dz/n))s.z+=dz/n
   }
  }
- return {s,calling,cabin,reserved,passage,owns:a=>a===owner,away,near,inside,inDoor,door,ride,step}
+ return {s,deck:f=>{deck=f},calling,cabin,reserved,passage,owns:a=>a===owner,away,near,inside,inDoor,door,ride,step}
 }

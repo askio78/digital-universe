@@ -1,3 +1,4 @@
+import {joinBridge} from './flagDeck.js'
 import {clinicalWing} from './medicalSpec.js'
 import {connectRescue,N} from './escape.js'
 import {lifts as hx,apron,upper as landing,floor} from './hadesSpec.js'
@@ -49,7 +50,7 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  }
  function line(...ids){for(let i=1;i<ids.length;i++)link(ids[i-1],ids[i])}
  const axis=x=>'ax'+x
- const hall=[...(command?[...decks.flatMap(gates),...fore.map(h=>h.xr),118]:[]),...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
+ const hall=[...(command?[...decks.flatMap(gates),...fore.map(h=>h.xr),118,170,174]:[]),...(gaia?[N]:[]),334,339,350,361,372,X,PORT,HUB,268,364,431,524,316,318,shaftX,...hoists,...links].sort((a,b)=>a-b)
  line(...hall.map(x=>add(axis(x),x,0)))
  place(0,axis(X),'主轴 · L01','舰桥升降机前，向舰尾通往各站')
  if(command){
@@ -71,7 +72,8 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  }
  link(axis(X),add('l01',X,Z))
  link('l01',add('bridgeCar',X,Z,'bridge'),'lift',TOP)
- line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,2.65,'bridge'),add('emergency',servicePoints.emergency.x,servicePoints.emergency.z,'bridge'),add('bow',81,2.65,'bridge'))
+ if(command)joinBridge({add,line,link,place})
+ else line('bridgeCar',add('upper',X,0,'bridge'),add('bridge',92.8,0,'bridge'),add('bridgeSide',92.8,servicePoints.emergency.z,'bridge'),add('emergency',servicePoints.emergency.x,servicePoints.emergency.z,'bridge'),add('bow',81,servicePoints.emergency.z,'bridge'))
  link(axis(X),add('rescueLift',backupX,backupZ))
  link('rescueLift',add('upperB',backupX,backupZ,'bridge'),'rescue',TOP+10)
  link('upperB','upper')

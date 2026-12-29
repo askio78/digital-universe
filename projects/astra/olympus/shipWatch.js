@@ -54,6 +54,8 @@ export function shipWatch(devices){
   const transit=has('crew')
   pressure?.refit(portOps.s.fit)
   pressure?.advance(dt,position?.(),has('life'))
+  devices.windows?.advance(dt,has('life'))
+  devices.flag?.advance(dt,position?.(),devices.crew,has('life'))
   const fault=pressure?.s.id
   if(has('pump'))advanceRings(rings,dt,drive[0],drive[1])
   if((!has('drive')||fault==='PM')&&motor.s.phase!=='待机')motor.toggle(true)

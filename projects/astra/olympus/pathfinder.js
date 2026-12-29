@@ -108,6 +108,7 @@ export function changeName(leg){
  return ({rescue:'L01-B 舰桥应急梯',lift:'L01 舰桥升降机',ring:'重力环接驳舱',roof:'L02 坞顶梯',car:'货运观察梯'})[kind]||''
 }
 export function movement(state){
+ if(state.pressure?.flag?.riding())return '气密接应舱运行中'
  const {person,rail,skyLift,portOps,boat,climb}=state
  if(state.escape?.state.trip)return '救援短井运行中'
  if(state.xport?.riding())return state.xport.riding().id+' 升降中'

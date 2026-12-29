@@ -104,6 +104,7 @@ export function exitFor(zone,p){
 }
 export function activeGate(zone,p){
  if(!zone)return
+ if(zone.id==='BR'&&zone.gates.length===2)return zone.gates[+(p.z<0)]
  if(zone.id==='M02'&&zone.gates.length===3)return zone.gates[p.z< -27.5?2:p.z< -22.75?1:0]
  if(['G01','HAD'].includes(zone.id))return zone.gates.reduce((a,b)=>Math.abs(a.x-p.x)<Math.abs(b.x-p.x)?a:b)
  return zone.gates[zone.id==='AX'&&p.x>350?1:0]

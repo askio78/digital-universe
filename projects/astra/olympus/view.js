@@ -78,6 +78,9 @@ import {planner} from './capacity.js'
 import {survey} from './scale.js'
 import {airlock,sites,nameOf,PORT,INNER,OUTER} from './eva.js'
 import {port} from './port.js'
+import {flagRescue} from './flagRescue.js'
+import {flagWindows} from './flagWindows.js'
+import {height,walkable} from './flagDeck.js'
 import {bridge,sky} from './bridge.js'
 import {pressure as damageControl} from './pressure.js'
 import {jumpHold} from './jumpPads.js'
@@ -137,6 +140,8 @@ const portOps=portTransit(person,savedRise(),(fit,pos,unit)=>homePort.sync(fit.f
 const emergencyRail=rescueRail(backup)
 scene.add(emergencyRail.root)
 const pressure=damageControl(portOps.s.fit,true)
+const flag=flagRescue(pressure,person),windows=flagWindows(pressure)
+lift.deck((x,z)=>walkable(x,z,flag))
 const rig=pressureRig(pressure,emergencyRail)
 scene.add(rig.root,rig.inspection.root)
 let portRooms
@@ -897,9 +902,9 @@ $('face').onclick=()=>{approach=false;yaw=Math.PI;pitch=0;wake()}
 $('control').onclick=()=>{if(onBridge(person))$('spin').click()}
 $('seat').onclick=()=>{
  if(!seated&&pressure.s.id==='BR')return
- if(!onBridge(person)||Math.hypot(person.x-91,person.z)>2.45)return
+ if(!onBridge(person)||Math.hypot(person.x-93.86,person.z-1.01)>1.12)return
  seated=!seated
- if(seated){yaw=Math.PI;pitch=-.03}
+ if(seated){yaw=Math.PI+.106;pitch=-.143}
  wake()
 }
 const inHall=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
@@ -1248,9 +1253,11 @@ function walk(dt){
    if(remaining<=dx)c.phase='finish'
   }else if(Math.sin(yaw)<-.999){yaw=-Math.PI/2;circuit=null}
  }
+ if(!flag.riding())flag.request(position(),dx,dz)
  cores.request(position(),dz)
  if(pressure.s.id)({dx,dz}=clipMotion(pressure,position(),dx,dz))
- if(lock.outside()||air.auto){
+ if(flag.riding()){dx=dz=0}
+ else if(lock.outside()||air.auto){
   const guiding=air.auto,focus=air.tour?Math.min(680,sites[air.site][1]):PORT
   lock.fly(dt,[forward,vertical+Number(keys.has('Space'))-Number(keys.has('KeyQ')),lateral],keys.has('ShiftLeft')||keys.has('ShiftRight'))
   if(guiding){
@@ -1289,8 +1296,8 @@ function walk(dt){
  const upper=y===TOP,aboard=onBridge(person)
  command.update(lift.cabin(),turn,rings,drive,thermal(systems),driveText(engineState),grid)
  scene.fog.density=inPassage()?.00045:upper?.006:.036
- if(seated)cam.position.set(90.92,TOP-.46,0)
- else cam.position.set(x+rail.shift,y+air.height-.05-car.depth-boat.wing.depth,z)
+ if(seated)cam.position.set(92.62,29.48,1.01)
+ else cam.position.set(x+rail.shift,y+(aboard?height(x,z):0)+air.height-.05-car.depth-boat.wing.depth,z)
  cam.far=rail.offset===90?65:5100
  cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight
  const localPM=pm.at(),pmOpen=localPM&&innerWidth>860&&!$('pmDock').hidden&&!document.body.classList.contains('folded')
@@ -1324,7 +1331,7 @@ function walk(dt){
  $('info').textContent=i<0?'沿龙骨通行 · 距离从舰首起算':i?stops[i][2]:moving?'抬头可见井道与天窗':lift.inside()?'按 R 上行 · 转身后可原路返回':want?'向前走进升降舱，门槛有人时保持开启':'按 E 开门 · 按住 W 走进升降舱'
  $('stations').hidden=upper
  $('deckName').textContent=upper?'奥林匹斯号　 /　指挥甲板':'奥林匹斯号　 /　轴向通道'
- $('seat').hidden=!seated&&pressure.s.id==='BR'||!aboard||Math.hypot(x-91,z)>2.45
+ $('seat').hidden=!seated&&pressure.s.id==='BR'||!aboard||Math.hypot(x-93.86,z-1.01)>1.12
  $('seat').textContent=seated?'离席 F':'入座 F'
  $('face').hidden=!aboard||seated
  $('locate').hidden=!aboard||seated
@@ -1719,7 +1726,7 @@ const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:ant
  occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
   (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
 homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
-const devices={cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
+const devices={flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
  panel:()=>inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
 const trimBook=devices.balance=shipBalance(devices,systems,ports,library,jets)
 const watch=shipWatch(devices)
