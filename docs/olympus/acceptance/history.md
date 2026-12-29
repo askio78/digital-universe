@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-29 · 2.13 · 通行修复
+
+[V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) · [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945)　[完整验收证据](history/v0.51.1.json) · [同机位对照与复现](../flagship-511.md)。舰桥加入自由步行和实装表面回归，周期仍为 V0.54.0。
+
 ## 2026-12-29 · 2.12 · 正式版
 
 [V0.51.0](https://github.com/askio78/digital-universe/tree/v0.51.0) · [05463f2](https://github.com/askio78/digital-universe/commit/05463f22aef26f1befb01499cc7b4f3eaa869eba)　[完整验收证据](history/v0.51.0.json) · [实装与边界](../flagship.md)。L01 与 D++ 纳入常规验收。下一次周期仍为 V0.54.0。
@@ -50,6 +54,7 @@
 | 2026-12-28 | [V0.50.1](https://github.com/askio78/digital-universe/tree/v0.50.1) | [4f5c4d7](https://github.com/askio78/digital-universe/commit/4f5c4d77947d9aa059ca36869ff07e60b435fee6) | 母舰收尾第一阶段，公共联锁及生活账全检 | [357 项输入、17 项交付物](history/v0.50.1.json)，119 个源码测试文件、131 + 2 站。双口受困、交回、断水扩编和 175 小时短缺均复验。[结论与边界](../closeout-1.md) |
 | 2026-12-28 | [V0.50.2](https://github.com/askio78/digital-universe/tree/v0.50.2) | [81d5f57](https://github.com/askio78/digital-universe/commit/81d5f57a1ae939caf70c599d642331d1cbf9bcf7) | 收尾第二阶段，前轴与跨系统结构全检 | [369 项输入、34 项交付指纹](history/v0.50.2.json)，124 个测试文件，10 个浏览器场景，Z3 / A3 实走，电热与双失联，192 组配平。[结论与边界](../closeout-2.md) |
 | 2026-12-29 | [V0.51.0](https://github.com/askio78/digital-universe/tree/v0.51.0) | [05463f2](https://github.com/askio78/digital-universe/commit/05463f22aef26f1befb01499cc7b4f3eaa869eba) | 舰首 D++ 与 L01，重大结构及共享系统全检 | [391 项输入、44 项交付指纹](history/v0.51.0.json)，128 个测试文件、10 个操作场景、双室离网、X154／158 实位及 33 处净空。[实装与边界](../flagship.md) |
+| 2026-12-29 | [V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) | [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945) | 舰桥阶梯及自由通行，共享逻辑全检 | [393 项输入、49 项交付指纹](history/v0.51.1.json)，新增实装网格检查与 146.97 m 按键实走。[现场复验](../flagship-511.md) |
 
 ## V0.44.0 完整验收基线
 

@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 当前状态
 
+[V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) · [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945) 全检和独立恢复通过。[验收证据](docs/olympus/acceptance/history/v0.51.1.json) · [同机位对照](docs/olympus/flagship-511.md)
+
 [原版 V0.51.0 验收及适用范围](docs/olympus/acceptance/history/v0.51.0.json) · [恢复说明](docs/library/RECOVERY.md)
 
 **现役 V0.51.1　·　档案 2.13　·　舰桥阶梯与自由通行修复**　待舰长复验。D++ 保留十六岗、三级甲板与 B 方案救援系统。翼席让出梯脚，三段楼梯增加踢面和侧封板，坡道下方补齐内底。
