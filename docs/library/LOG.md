@@ -1,5 +1,11 @@
 # 数字宇宙 · 长期开发记录
 
+## V0.51.1 · 2026-12-29 · 舰桥梯口与自由通行
+
+保留 D++ 旗舰布局和全部岗位。原有引导线路能通，但靠梯座椅与护栏使手动通道被截断，台阶旁还可透见星空。改为以同一组尺寸生成走道、护栏、台阶高度及碰撞，补齐梯下封板、坡侧和内底。出入口保留压力与升降门联锁。新增离线实走、网格连通、设备净空和回程检查。
+
+[修复报告](../olympus/flagship-511.md) · [固定视角](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/stairs) · [两版对照](https://github.com/askio78/digital-universe/compare/v0.51.0...v0.51.1)。历史标签、评审和开工前档案 f9cab9b 保留。
+
 ## 2026-12-29 · V0.51.0 发布复验
 
 [V0.51.0](https://github.com/askio78/digital-universe/tree/v0.51.0) · [05463f2](https://github.com/askio78/digital-universe/commit/05463f22aef26f1befb01499cc7b4f3eaa869eba)　[验收证据](../olympus/acceptance/history/v0.51.0.json) · [工程边界](../olympus/flagship.md)

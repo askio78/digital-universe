@@ -1,5 +1,10 @@
 # 版本保留与恢复
 
+## 档案 2.13 · V0.51.1
+
+在独立目录按 08 的同版恢复说明校验并拼接分卷，校验 XZ、解压 ZIP，核对 ZIP 内提交号和 v0.51.1。还原后在副本叠加同版五文件验收增量，核对 SHA256SUMS。六阶段源码包保留独立检查点。
+在 projects/astra 按锁文件安装依赖。用 node build-olympus.mjs 重建，逐字节对比 assets/olympus/versions/v0.51.1/index.html。运行 node olympus/acceptance/flagSkin.mjs 和 node olympus/acceptance/flagClearance.mjs，与同版 Skin、Balance 记录比较。用独立浏览器复测 #flagship/stairs 的实走。旧版取 v0.51.0 及 f9cab9b，禁止覆盖旧档。
+
 ## 档案 2.12 · V0.51.0
 
 从 08 取同版恢复说明、完整工程包各分卷、验收档案增量和校验报告。核文件 SHA-256，按三位序号二进制拼接为 ZIP.XZ，先校验 XZ，解压为 ZIP 再校验。解入空目录，核 ZIP 注释与 v0.51.0 标签提交。再叠加五文件验收档案。原始阶段包仅供追溯，阶段四旧端点已由阶段六取代。

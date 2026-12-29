@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.51.1 自由通行
+
+舰桥尺寸统一取自 flagFloor.js。更改座椅、桌面、坡梯、围壁和碰撞时查 flagFloor.test.js 与 acceptance/flagSkin.mjs。改动引导或通行后运行 acceptance/flagWalk.py，保留验收探针仅用于测试。实机走离引导线再回接，沿护栏看向甲板，用同机位对比确认没有通向舱外的开口。
+
 ## V0.51.0 舰首 D++
 
 [现役工程](../../../docs/olympus/flagship.md)按 flagSpec、flagDeck、flagRig、flagRescue、flagWindows 和 flagDesk 分工。保留审核过的历史评审输入。舰员与玩家用同一轿厢与门。镜头不改位置，临时隔离、到达与签收分开。改动共享系统跑全检及 acceptance/flagshipRelease.py。导出整舰后跑 acceptance/flagClearance.mjs，保留左右列独立命名。

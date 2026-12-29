@@ -1,8 +1,8 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 V0.51.0　·　档案 2.12　·　D++ 全景式旗舰指挥中心**　已按 B 方案接入母舰，待舰长验收。三段双层承压窗、双列短闸、双侧待援室与 L01 实位门禁共用同一艘船的运行状态。X100 隔断时分别接往 X154 和 X158。
+**现役 V0.51.1　·　档案 2.13　·　舰桥阶梯与自由通行修复**　待舰长复验。D++ 保留十六岗、三级甲板与 B 方案救援系统。翼席让出梯脚，三段楼梯增加踢面和侧封板，坡道下方补齐内底。
 
-[全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.0/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0510-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0510-Plan.xlsx) · [工程与限度](docs/olympus/flagship.md) · [八阶段](docs/olympus/space-206/README.md)
+[阶梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/stairs) · [实走到舰首，按 K 开始](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#walk/bow) · [全景](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/hall) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/capt) · [短闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/gate) · [待援室](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.1/#flagship/hold) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0511-Guide.pdf) · [工程计划表](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0511-Plan.xlsx) · [工程与限度](docs/olympus/flagship-511.md) · [八阶段](docs/olympus/space-206/README.md)
 
 关闭快捷传送也须能从舰外进入同一艘母舰，往返所有开放功能区。观察镜头不得移动人员，离岗、切镜或收面板后系统照常运行。保持舰长最高指挥，雅典娜独立直报，宙斯按授权执行。 保留 B1 回运、P-01、上置双舷机库、母港 C 可拆接口、前轴 FZ／FA、存档分代与既有批准。暂不推进子舰全面接通和远航。
 
