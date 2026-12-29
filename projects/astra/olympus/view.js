@@ -81,7 +81,7 @@ import {airlock,sites,nameOf,PORT,INNER,OUTER} from './eva.js'
 import {port} from './port.js'
 import {flagRescue} from './flagRescue.js'
 import {flagWindows} from './flagWindows.js'
-import {height,walkable} from './flagDeck.js'
+import {eyeHeight,walkable} from './flagDeck.js'
 import {bridge,sky} from './bridge.js'
 import {pressure as damageControl} from './pressure.js'
 import {jumpHold} from './jumpPads.js'
@@ -1300,7 +1300,7 @@ function walk(dt){
  command.update(lift.cabin(),windows,pressure,grid,inside&&person.y>24||mode==="insidePlan")
  scene.fog.density=inPassage()?.00045:upper?.006:.036
  if(seated)cam.position.set(92.62,29.48,1.01)
- else cam.position.set(x+rail.shift,y+(aboard?height(x,z):0)+air.height-.05-car.depth-boat.wing.depth,z)
+ else cam.position.set(x+rail.shift,y+(aboard?eyeHeight(x,z):0)+air.height-.05-car.depth-boat.wing.depth,z)
  cam.far=rail.offset===90?65:5100
  cam.fov=seated?60:74;cam.aspect=innerWidth/innerHeight
  const localPM=pm.at(),pmOpen=localPM&&innerWidth>860&&!$('pmDock').hidden&&!document.body.classList.contains('folded')

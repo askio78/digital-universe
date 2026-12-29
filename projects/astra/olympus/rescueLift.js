@@ -52,8 +52,8 @@ export function rescueLift(p){
   const valid=(x,z)=>{
    const a=Math.abs(x-X)
    if(p.y===0&&z>=-1.2)return z<=1.2&&x>=96.6
-   if(p.y===TOP&&z>=-2.1)return x<=101.5
-   if(z>=-2.33)return a<=.91
+   if(p.y===TOP&&z>=-2.1)return z>=-.93?x<=101.5:a<=.59
+   if(z>=-2.33)return a<=(p.y===TOP?.59:.91)
    if(owner||s.trip||s.y!==p.y)return false
    return z>=-6&&a<=(z>=-3.04?.85:1.28)
   }

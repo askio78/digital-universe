@@ -6,10 +6,10 @@ export const ramp={u:6.42,w:1.64,start:4.30,end:14.50,low:-.85,high:0}
 export const cross={half:3.9,front:.45,back:forward,from:-.85,to:-1.5}
 export const aftStair={u:4.70,w:1.60,start:helm,end:13.70,low:-.85,high:0,n:5}
 export const midStair={u:0,w:1.72,start:5.15,end:6.35,low:-1.5,high:-.85,n:4}
-export const table={v:9.98,scale:.72}
+export const table={v:9.98,scale:.655}
 export const rim=4.51,turn=3.09
 export const radius=.30
-// Shallow the consoles, narrowing only the four flight consoles. All chair,
+// Shallow the consoles, narrowing the flight and wing consoles. All chair,
 // crew, command-console and eye dimensions are retained.
 export const stations=seats('D').map(r=>{
  const i=r.i,side=Math.sign(r.x)
@@ -17,10 +17,10 @@ export const stations=seats('D').map(r=>{
  const pos={
   0:[2.96,4.58,.158],1:[1.53,4.72,.088],
   4:[4.65,7.65,.105],5:[3.15,7.68,.076],6:[1.65,7.74,.05],
-  10:[3.78,10.48,.131],11:[2.28,10.52,.093]
+  10:[3.70,10.48,.14],11:[2.23,10.52,.093]
  }[half]
  if(i<14){r.x=pos[0]*side;r.z=pos[1];r.yaw=pos[2]*side}
- return {...r,span:i<4?.91:1,depth:i<14?.91:1}
+ return {...r,span:i<4?.91:i>=10&&i<14?.94:1,depth:i<14?.91:1}
 })
 export const offset=(p,x,z)=>[p.x+x*Math.cos(p.yaw)+z*Math.sin(p.yaw),p.z+z*Math.cos(p.yaw)-x*Math.sin(p.yaw)]
 const unit=s=>Math.min(1,Math.max(0,s))
@@ -74,6 +74,8 @@ function touches(x,z,x0,x1,z0,z1,r){
 export function clearFloor(u,v){
  const x=Math.abs(u)
  if(v<.82||x>outer-radius-.06)return false
+ // The recessed PM-E face sits just forward of the aft pressure wall.
+ if(v>15.18&&touches(u,v,-4.03,-2.81,15.49,15.58,radius+.009))return false
  // Glass, the centre plinth, armrests and the railings have different envelopes.
  for(const [a,b,c,d] of bars)if(touches(u,v,a,b,c,d,radius+.056))return false
  if(u*u+(v-table.v)**2<(table.scale*.76+radius+.015)**2)return false

@@ -1,7 +1,8 @@
 import {fit} from './flagWall.js'
 import {T,group,box,tube,line,pack,pane,ball,steel,ink,slate,white,edge,navy,orange,light,clean,mint,alu,paper,gold,violet,dark,coal,pi,both,cyl,ring,texture,face,nameplate,station,staff} from '../reviews/command-207/equipment.js'
 // D++ production fork of the approved room. The original comparisons stay reproducible.
-import {ramps,tiers,eye,seats,route,branches,obstacles,levels,band} from '../reviews/flagship-208/design.js'
+import {width,outer,forward,foreEdge,helm,ramp,cross,aftStair,midStair,table,rim,turn,stations,rails} from './flagFloor.js'
+import {band} from '../reviews/flagship-208/design.js'
 import {ice,amber,fire,cyan,copper,chrome,midnight,iron,galaxy,boards,beam,plank,holoTable} from '../reviews/flagship-208/systems.js'
 const strip=ice
 function surface(g,x,z,y,w,d,top=0x394e60){
@@ -42,9 +43,9 @@ function solid(g,x0,x1,z,y1,y2,c){
 }
 function guard(g,p,q,h=.90){
  const offset=(v,x)=>[v[0],v[1]+x,v[2]]
- const helm=p[2]===11.66
- beam(g,offset(p,h),offset(q,h),helm?.042:.068,helm?.054:.079,helm?slate:chrome)
- if(!helm)beam(g,offset(p,h-.053),offset(q,h-.053),.030,.04,ice,true)
+ const low=p[2]===helm&&p[1]===0
+ beam(g,offset(p,h),offset(q,h),low?.042:.068,low?.054:.079,low?slate:chrome)
+ if(!low)beam(g,offset(p,h-.053),offset(q,h-.053),.030,.04,ice,true)
  beam(g,offset(p,.111),offset(q,.111),.075,.078,iron)
  beam(g,offset(p,.49),offset(q,.49),.034,.038,steel)
  const span=Math.ceil(Math.hypot(q[0]-p[0],q[2]-p[2])/1.65)
@@ -65,83 +66,116 @@ function slope(g,x,w,a,b,y,v,band=ice){
  const n=Math.floor(len/.218)
  for(let i=0;i<n;i++)box(q,slate,0,.003,(i+.5)*len/n-len/2,w-.33,.006,.042)
 }
-function steps(g,x,w,z,l,y,h,n){
- for(let i=0;i<n;i++){
-  const v=(i+1)*h/n
-  box(g,0x556374,x,y+v/2-.035,z+(i+.5)*l/n,w,v+.07,l/n)
-  box(g,i===0||i===n-1?amber:ice,x,y+v-.025,z+i*l/n-.009,w-.07,.029,.026,true)
-  box(g,iron,x,y+v+.001,z+(i+.22)*l/n,w-.13,.004,.039)
- }
- for(const d of both)guard(g,[x+d*w*.48,y+.068,z],[x+d*w*.48,y+h,z+l],.78)
+// Extruded return on the open side of a sloped tread. The profile, not an
+// overlay texture, carries all the way down to the landing below.
+function skirt(g,p,q,bottom,c,t=.055){
+ const dx=q[0]-p[0],dz=q[2]-p[2],length=Math.hypot(dx,dz)
+ const profile=new T.Shape()
+ profile.moveTo(0,bottom);profile.lineTo(length,bottom)
+ profile.lineTo(length,q[1]);profile.lineTo(0,p[1]);profile.closePath()
+ const geo=new T.ExtrudeGeometry(profile,{depth:t,bevelEnabled:false})
+ geo.translate(0,0,-t/2)
+ const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:c,metalness:.43,roughness:.64}))
+ mesh.rotation.y=-Math.atan2(dz,dx);mesh.position.set(p[0],0,p[2]);g.add(mesh)
 }
-// A 1:12 fore transfer connects the two sunken tiers without a teleport.
+function stairs(g,s,d=1){
+ const {w,n,low,high,start,end}=s,x=s.u*d
+ const run=(end-start)/n,h=(high-low)/n
+ for(let i=0;i<n;i++){
+  const nose=start+i*run,top=low+(i+1)*h
+  // A closed riser meets the previous tread. No coplanar front or underside.
+  box(g,0x536578,x,(low-.16+top)/2,nose+run/2,w,top-low+.16,run)
+  box(g,i===0||i===n-1?amber:ice,x,top-.032,nose-.006,w-.085,.029,.015,true)
+  for(const f of [.18,.37,.56])box(g,iron,x,top+.001,nose+run*f,w-.18,.004,.018)
+  for(const side of both)box(g,steel,x+side*(w*.5-.032),top+.014,nose+run/2,.064,.038,run)
+ }
+ for(const side of both){
+  const a=x+side*w/2
+  skirt(g,[a,low+.16,start],[a,high+.04,end],low-.16,navy,.058)
+ }
+}
 function flagship(g){
- // True side well cutouts with sliding covers. Seal under-deck spaces at the perimeter.
+ const S=aftStair,M=midStair,B=foreEdge,A=helm,J=S.u-S.w/2
+ const sym=(u,v,w,d,y,c)=>{for(const s of both)deck(g,s<0?-v:u,s<0?-u:v,w,d,y,c)}
+ // Continuous inner sole behind joints. It stops before both rescue wells,
+ // clears the nose bearing pads and never blankets the animated covers.
+ const lining=group(g)
+ lining.name='D++ / 连续内底与围壁'
+ const liner=(x,y,z,w,h,d)=>{
+  const o=box(lining,0x243546,x,y,z,w,h,d)
+  o.name='D++ / 内底衬板'
+ }
+ liner(0,-1.78,7.965,17.92,.10,15.75)
+ liner(0,-.864,.415,17.94,1.75,.070)
+ liner(0,-.85,15.70,17.94,1.75,.115)
+ for(const d of both)liner(d*8.89,-.84,7.956,.16,1.82,15.78)
+ // The actual deck, including the two square openings under the pressure hatches.
  for(const [lo,hi] of [[15.68,16.18],[17.88,19]])deck(g,-9,9,lo,hi,0,0x2b3c4a)
  for(const [lo,hi] of [[-9,-5.04],[-3.34,3.34],[5.04,9]])deck(g,lo,hi,16.18,17.88,0,0x2b3c4a)
- deck(g,-7.24,7.24,14.5,15.68,0,0x384650)
- deck(g,-5.60,5.60,12.92,14.5,0,0x3f515d)
- deck(g,-2.47,2.47,11.64,12.92,0,0x405160)
- deck(g,-5.6,5.60,6.33,11.64,-.85,0x2b4152)
- deck(g,-4.51,4.51,2.20,5.60,-1.5,0x354958)
- // Main deck joins the inner walkway at 5.60 m. A middle stair cuts the edge.
+ deck(g,-outer,outer,ramp.end,15.68,0,0x384650)
+ deck(g,-width,width,S.end,ramp.end,0,0x3f515d)
+ deck(g,-J,J,A,S.end,0,0x405160)
+ deck(g,-width,width,M.end,A,-.85,0x2b4152)
+ sym(M.w/2,width,B,M.end,-.85,0x3c5261)
+ deck(g,-rim,rim,forward,M.start,-1.5,0x354958)
+ sym(M.w/2,rim,M.start,B,-1.5,0x354958)
+ // Low-level transverse link. A solid tapered web closes the varying height
+ // at the foot of the glass. The starboard end turns onto the flight floor.
+ const link=group(g,0,0,(cross.back+cross.front)/2);link.rotation.y=pi/2
+ slope(link,0,cross.back-cross.front,-cross.half,cross.half,cross.from,cross.to)
+ skirt(g,[-cross.half,cross.from,forward],[cross.half,cross.to,forward],-1.713,slate)
+ box(g,iron,-(rim+cross.half)/2,-1.18,forward,rim-cross.half,.68,.057)
  for(const d of both){
   const tile=(a,b,c,e,y,mat)=>deck(g,d<0?-b:a,d<0?-a:b,c,e,y,mat)
-  tile(2.47,5.60,11.64,12.92,-.85,0x2b4152)
-  tile(7.24,9,.45,15.68,0,0x293949)
-  tile(5.6,7.24,.45,4.30,-.85,0x3c5261)
-  tile(4.51,5.60,3.0,5.60,-.85,0x3c5261)
-  tile(.79,5.60,5.60,6.33,-.85,0x3c5261)
-  if(d===-1){
-   tile(3.9,5.6,.45,2.20,-.85,0x425767)
-   tile(4.51,5.6,2.20,3,-.85,0x3c5261)
-  }else{
-   tile(3.9,5.60,.45,2.20,-1.50,0x425767)
-   tile(4.51,5.6,2.20,3,-1.5,0x354958)
-   box(g,iron,5.594,-1.18,1.73,.043,.66,2.54)
-   guard(g,[5.58,-.85,.63],[5.58,-.85,3.04],.69)
+  tile(outer,9,.45,15.68,0,0x293949)
+  tile(width,outer,.45,ramp.start,-.85,0x3c5261)
+  tile(cross.half,width,cross.front,forward,d<0?-.85:-1.50,0x425767)
+  const split=d<0?forward:turn
+  tile(rim,width,split,B,-.85,0x3c5261)
+  if(d>0){
+   tile(rim,width,forward,turn,-1.5,0x354958)
+   box(g,iron,width,-1.179,(cross.front+turn)/2,.05,.66,turn-cross.front)
+   box(g,iron,(rim+width)/2,-1.179,turn,width-rim,.66,.05)
   }
-  solid(g,d<0?-5.6:.79,d<0?-.79:5.6,5.60,-1.50,-.85,ice)
-  box(g,iron,d*4.51,-1.183,4.38,.044,.657,2.7)
-  guard(g,[4.50*d,-.85,3.1],[4.50*d,-.85,5.58],.84)
-  guard(g,[1.0*d,-.85,5.64],[4.5*d,-.85,5.64],.73)
-  slope(g,6.42*d,1.64,4.30,14.50,-.85,0,ice)
-  guard(g,[7.23*d,-.85,4.30],[7.23*d,0,14.5],.86)
-  guard(g,[5.61*d,-.85,4.30],[5.61*d,0,14.5],.84)
+  box(g,iron,d*rim,-1.179,(split+B)/2,.056,.66,B-split+.035)
+  solid(g,d<0?-rim:M.w/2,d<0?-M.w/2:rim,B,-1.50,-.85,ice)
+  slope(g,ramp.u*d,ramp.w,ramp.start,ramp.end,ramp.low,ramp.high,ice)
+  skirt(g,[d*width,ramp.low,ramp.start],[d*width,ramp.high,ramp.end],-1.067,steel)
   box(g,iron,d*7.26,-.45,7.67,.055,1.04,14.45)
   for(let j=0;j<8;j++){
    const z=1.43+1.8*j
    box(g,slate,d*7.93,.031,z,1.03,.061,1.64)
    for(const b of both)box(g,edge,d*7.93,.067,z+b*.61,.66,.01,.043)
   }
-  guard(g,[d*7.22,-.85,.6],[d*7.22,-.85,4.28])
-  // Recess the cable columns within the untouchable maintenance strip.
   const z=d<0?11:15
   box(g,iron,7.70*d,1.29,z,.65,2.58,.66)
   for(let j=-1;j<=1;j++)box(g,j?copper:amber,7.364*d,1.27,z+.142*j,.025,2.41,.049,j===0)
   nameplate(g,d<0?'Z3   /   KEEP':'A3   /   KEEP',d*7.694,2.604,z,.584,.113,amber,-pi/2)
-  // Bridge wings are reached from the high level by two physical stairways.
-  steps(g,d*3.94,1.45,11.33,1.59,-.85,.85,5)
-  solid(g,d<0?-5.60:2.47,d<0?-2.47:5.60,12.92,-.85,0,amber)
-  guard(g,[d*2.46,0,11.67],[d*2.46,0,12.91],.91)
-  guard(g,[d*4.77,0,12.99],[d*5.53,0,12.99],.86)
-  for(const u of [2.32,5.25])box(g,chrome,d*u,-.42,u<3?11.588:12.856,.16,.817,.11)
-  box(g,amber,d*2.20,.009,13.21,.033,.009,2.56,true)
+  // A triangular return follows each run. No opening beside the first step.
+  stairs(g,S,d)
+  box(g,steel,d*J,-.45,(S.start+S.end)/2,.075,.9,S.end-S.start)
+  box(g,slate,d*(width-.05),-.453,(A+S.end)/2,.105,.912,S.end-A)
+  box(g,amber,d*2.20,.009,13.48,.033,.009,2.56,true)
   box(g,edge,d*2.22,.009,14.53,3.1,.009,.046)
   for(let j=0;j<12;j++)box(g,j===5?amber:steel,d*(2.52+j*.239),.015,14.705,.099,.015,.05,j===5)
  }
- const cross=group(g,0,0,1.325);cross.rotation.y=pi/2
- slope(cross,0,1.75,-3.90,3.90,-.85,-1.50)
- guard(g,[-3.90,-.85,2.161],[3.90,-1.50,2.161],.76)
- box(g,iron,0,-1.42,2.17,7.8,.154,.048)
- steps(g,0,1.58,5.35,.98,-1.50,.65,4)
- solid(g,-2.47,2.47,11.64,-.85,0,amber)
- guard(g,[-2.44,0,11.66],[2.44,0,11.66],.78)
- nameplate(g,'OLYMPUS    /    01',0,-.39,11.592,2.94,.411,amber,0,pi)
+ stairs(g,M)
+ solid(g,-J,J,A,-.85,0,amber)
+ for(const r of rails)guard(g,r.p,r.q,r.h)
+ nameplate(g,'OLYMPUS    /    01',0,-.39,A-.043,2.94,.411,amber,0,pi)
  for(const d of both){
-  for(let j=0;j<5;j++)box(g,j===2?amber:edge,d*(1.65+.11*j),-.407,11.57,.043,.46,.045,j===2)
-  for(const z of [2.44,5.54])box(g,ice,d*2.77,-1.496,z,3.29,.008,.021,true)
-  box(g,cyan,5.29*d,-.845,9.021,.03,.009,5.06,true)
+  for(let j=0;j<5;j++)box(g,j===2?amber:edge,d*(1.65+.11*j),-.407,A-.041,.043,.46,.024,j===2)
+  for(const z of [2.44,5.30])box(g,ice,d*2.77,-1.496,z,3.29,.008,.021,true)
+  // Flush lane inlays mark the route through both landings.
+  box(g,cyan,4.80*d,-.844,9.86,.035,.012,4.15,true)
+  for(const z of [8.64,11.49]){
+   box(g,edge,2.34*d,-.844,z,4.67,.009,.029)
+   for(let j=0;j<3;j++)box(g,cyan,d*(4.28+.17*j),-.843,z,.078,.013,.068,true)
+  }
+  // The two forward seats share an accessible, flush service pedestal.
+  box(g,slate,2.25*d,-1.24,4.615,.32,.52,1.23)
+  box(g,ink,2.25*d,-.965,4.615,.32,.054,1.204)
+  box(g,cyan,2.25*d,-1.138,5.237,.138,.025,.018,true)
  }
 }
 function sideWalls(g,k,wall,pan){
@@ -267,7 +301,7 @@ function ceiling(g,D){
   box(g,chrome,x,4.585,z,.132,.163,.548).rotation.y=p
  }
 }
-const point=(r,x,y,z)=>[r.x+x*Math.cos(r.yaw)+z*Math.sin(r.yaw),r.y+y,r.z+z*Math.cos(r.yaw)-x*Math.sin(r.yaw)]
+const point=(r,x,y,z)=>[r.x+x*r.span*Math.cos(r.yaw)+z*r.depth*Math.sin(r.yaw),r.y+y,r.z+z*r.depth*Math.cos(r.yaw)-x*r.span*Math.sin(r.yaw)]
 function joinTeams(g,list,D){
  for(let i=0;i<4;i++){
   for(const side of i===3?[0]:both){
@@ -276,11 +310,12 @@ function joinTeams(g,list,D){
     const r=seats[j],s=seats[j+1],c=r.color
     if(s){
      for(const [y,z,d,h,m] of [[.22,-.93,.344,.31,iron],[.50,-1.13,.13,.44,slate],[.724,-.917,.76,.07,steel],[.791,-.916,.756,.06,ink],[.834,-.889,.617,.024,midnight],[.849,-.692,.029,.009,c]]){
-      plank(g,point(r,.53,D&&i===3?y*.80:y,z),point(s,-.53,D&&i===3?y*.8:y,z),d,h,m)
+      plank(g,point(r,.53,D&&i===3?y*.80:y,z),point(s,-.53,D&&i===3?y*.8:y,z),d*r.depth,h,m)
      }
      for(const y of [.249,.339,.442,.541])beam(g,point(r,.499,y,-1.15),point(s,-.50,y,-1.15),.056,.054,y===.339?copper:iron)
     }
-    const q=group(g,r.x,r.y,r.z);q.rotation.y=r.yaw
+    const chair=group(g,r.x,r.y,r.z);chair.rotation.y=r.yaw
+    const q=group(chair);q.scale.set(r.span,1,r.depth)
     box(q,ink,0,.466,-1.218,1.29,.621,.065)
     box(q,chrome,0,.761,-1.286,1.376,.054,.033)
     for(const d of both){
@@ -291,6 +326,7 @@ function joinTeams(g,list,D){
     box(q,iron,0,.618,-1.289,1.06,.083,.033)
     box(q,c,0,.637,-1.313,.915,.019,.016,true)
     if(D){
+     const q=chair
      box(q,ink,0,.852,.375,.525,.549,.092)
      box(q,slate,0,.778,.426,.417,.226,.054)
      for(let a=0;a<4;a++)box(q,midnight,0,.709+.047*a,.459,.327,.021,.028)
@@ -330,13 +366,18 @@ const shadeMaterial=()=>{
 export function build(k,wall=false,pan=false){
  const D=k==='D',scene=new T.Group(),g=group(scene),roof=group(scene),slice=group(scene),wire=group(scene)
  const space=group(scene),paths=group(scene),holo=group(scene),people=group(scene)
- const positions=seats(k),pods=[],actors=[],signals=[]
+ const positions=stations,pods=[],actors=[],signals=[]
  sideWalls(g,k,wall,pan);ceiling(roof,D);gates(g)
  patch(g,-1.25,1.25,19,23,0,slate)
+ // Continuous upper landing sill between the shell and the two moving cars.
+ for(const d of both)patch(g,d>0?1.25:-2.62,d>0?2.62:-1.25,20.07,21.93,0,slate)
  for(const d of both)patch(g,d<0?-9:6.6,d<0?-6.6:9,19,23,0,iron)
  flagship(g)
  joinTeams(g,positions,D)
- holoTable(g,holo,k)
+ const mount=group(g,0,0,table.v-8.99*table.scale)
+ mount.scale.set(table.scale,1,table.scale)
+ holoTable(mount,holo,k)
+ holo.position.copy(mount.position);holo.scale.copy(mount.scale)
  const dials=wall?fit(g,boards,pan):boards(g,D)
  for(const d of both){
   const lamp=new T.PointLight(0x63c6ff,D?38:19,13,1.82);lamp.position.set(d*4.65,2.7,1.35);scene.add(lamp)
@@ -347,10 +388,11 @@ export function build(k,wall=false,pan=false){
  pool.position.set(0,D?4.47:3.13,8.20);scene.add(pool)
  for(const r of positions){
   const p=station(scene,r)
-  if(D&&r.i>=14){
-   // Lower only the console. The seat and the measured eye point stay fixed.
-   p.children[0].scale.y=.80
-   const m=new T.Matrix4(),scale=new T.Matrix4().makeScale(1,.80,1)
+  {
+   // Both unbatched screens and their instanced hardware use the same transform.
+   // Keep the crew, chair, headrest and approved command eye at full scale.
+   const m=new T.Matrix4(),scale=new T.Matrix4().makeScale(r.span,r.i>=14?.80:1,r.depth)
+   p.children[0].applyMatrix4(scale)
    for(const obj of p.children)if(obj.isInstancedMesh){
     for(let i=0;i<obj.count;i++){
      obj.getMatrixAt(i,m)
