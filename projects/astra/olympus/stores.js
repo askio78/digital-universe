@@ -182,7 +182,11 @@ export function stores(scene,boat,systems,release,wake,berth,monitor,inside,outb
   }
   $('balance').textContent='累计采集 '+s.total+' kg　 /　现存 '+(s.total-s.loss)+' kg　 /　累计损耗 '+s.loss+' kg'
   $('logbook').textContent=message||(!s.total?'前往上置机库，驾驶信使号离舰后按 Z 前往冰体。':s.cargo?blocked.unload||'样品已就位，可以卸货。':'每 10 kg 灰水可回收 9 kg 净水。')
-  $('persist').textContent=log.message()||(log.generation()===4?'当前使用 V4 库存 · 旧代独立保留，禁止叠加':log.generation()===3?'当前使用 V3 库存 · 保留旧代，禁止叠加':log.extended()?'当前使用 V2 库存 · 旧版 V1 独立保留，切勿叠加':'库存自动保存于本浏览器')
+  const generation=log.generation()
+  $('persist').textContent=log.message()||(
+   generation>=4?'当前使用 V'+generation+' 库存 · 旧代独立保留，禁止叠加':
+   generation===3?'当前使用 V3 库存 · 保留旧代，禁止叠加':
+   generation===2?'当前使用 V2 库存 · 旧版 V1 独立保留，切勿叠加':'库存自动保存于本浏览器')
   $('supplyVisitJ').disabled=reserved||!berthed()
   $('restoreWater').disabled=!!s.forge&&!s.forge.returned||reserved||!berthed()||live.processing||!!s.pilot?.job||s.flow?.job||!!s.bLine?.had?.job
   if(batch)$('logbook').textContent=batchText()

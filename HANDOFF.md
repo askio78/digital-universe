@@ -1,14 +1,16 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 V0.51.4　·　工程档案 2.19　·　第 03 阶段全舰实体通行二级评审**
+**现役 V0.51.5　·　工程档案 2.20　·　工程瘦身与架构整理**
+
+[舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [方案与复算](docs/olympus/transit-219/README.md)
 
-先从 [main](https://github.com/askio78/digital-universe) 的同一提交读取本页和 [CURRENT.md](CURRENT.md)。日常问进度读到这里即可。涉及开发顺序、已有能力和未结项目，查 2.18 的[行动方针](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [工程计划表](docs/olympus/plan-218/Olympus-Plan-2.18.xlsx)。历史评审按原日期留存。
+先从 [main](https://github.com/askio78/digital-universe) 的同一提交读取本页和 [CURRENT.md](CURRENT.md)。日常问进度读到这里即可。涉及开发顺序、已有能力和未结项目，查 2.18 的[行动方针](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [2.18 原计划表](docs/olympus/plan-218/Olympus-Plan-2.18.xlsx)。历史评审按原日期留存。
 
 奥林匹斯号是 680 米级深空潜航母舰，星渊号是原型。目标是脱离母星持续补给后，仍能维持生活、维修、生产和跨星系探索。**全舰一体化与无缝通行优先。** 关闭传送，同一名舰员须能经气闸出入并往返全部开放区。镜头不移动人员，离岗、切镜或收面板后，系统仍按舰时和安全联锁运行。
 
-舰长已确认 2.18 行动方针，批准第 03 阶段二级评审。D++ 仍待舰长复验。第三阶段方案待确认，未施工。自动诊断另列待施工。保留舰长最高指挥、宙斯按授权执行、雅典娜独立直报。沿用既有设计与实装，暂停子舰全面接通与远航。
+舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与本次整理待舰长复验。复验前不启动第 03 阶段施工。自动诊断另列待施工。保留舰长最高指挥、宙斯按授权执行、雅典娜独立直报。沿用既有设计与实装，暂停子舰全面接通与远航。
 
 大型功能区先评估独立模块，与原区改造、邻接扩建同条件比较。核通行、载荷、电热、隔离、运动和检修余量，随改动更新台账。远期预留须单独评审。
 
@@ -29,5 +31,5 @@
 ## 按需查阅
 
 - 查设定或接口时，只取 [DECISIONS.md](DECISIONS.md) 对应小节及所引资料。先复用既有模块和测试。
-- 动工前核对 `git status -sb` 和 [建造原则](projects/astra/olympus/AGENTS.md)。有差异先查相关变更。大型布局先交可旋转三维方案，舰长确认后施工。
+- 动工前核对 `git status -sb` 和 [建造原则](projects/astra/olympus/AGENTS.md)。开发可用[独立日常工作树](projects/astra/workspace.py)，发布与完整验收使用全量副本。有差异先查相关变更。大型布局先交可旋转三维方案，舰长确认后施工。
 - [工程档案](docs/olympus/README.md) · [八阶段行动方针](docs/olympus/plan-218/README.md) · [历版计划](docs/olympus/roadmap.html) · [资产](docs/library/README.md) · [日志](docs/library/LOG.md) · [备份与交接维护](docs/library/RECOVERY.md#交接维护)

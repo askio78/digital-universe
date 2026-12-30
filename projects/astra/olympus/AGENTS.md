@@ -1,5 +1,11 @@
 # 奥林匹斯号长期建造原则
 
+## V0.51.5 维护与通行边界
+
+[六批整理与复验](../../../docs/olympus/maintenance-220.md)。第 03 阶段采用 B，等待舰长复验。现役部件在 parts，保留各自原案。view 组装 runtime 下的设备、输入、行走和主循环。不要让页面依赖历史评审或测试。共用站点、人物、舰时和联锁。路网基础函数在 routeGeometry，passages 兼容原接口。通行实装改动须复查路线签名差异的原因与授权，再更新契约。
+
+运行版本取自 projects/astra/package.json 的 olympus.version。保留星渊包版本及原存档代际。按模块表登记嵌套源文件。用 Node 24 在 projects/astra 下运行 `npm run build:olympus` 与 `npm run check:olympus`，依赖按锁文件安装。验收探针只供临时页面，实页另查。
+
 ## V0.51.4 整板与单机告警
 
 [工程档案](../../../docs/olympus/flagship-514.md)。holoModules 读取装甲板号与 P3 机号，只用整件几何。新旧版冲突时以整件显示为准。实际轮廓保留在 armourViewer 和外表面。propulsion 管理共用台架，p3Panel 登记逐机报障与合格复测。演练不得写入本航次，失电和实况告警结束演练。改动后联测 acceptance/moduleRelease.py、armourRelease.py 和 holoRelease.py。

@@ -35,5 +35,26 @@ for(const action of ['unload','through','voyage','tank']){
  assert.equal(runs,action==='unload'?0:1)
  assert.equal(!!duty,action!=='unload')
 }
+
+// A restored payload can live in a later storage slot. Show the active slot,
+// preserve earlier generations and give a journal warning priority over the label.
+for(let n=1;n<=6;n++){
+ const elements={accounts:{replaceChildren(){},append(){}},stores:{showModal(){this.open=true}}}
+ globalThis.document={getElementById:id=>elements[id]??={},createElement:()=>({})}
+ const slots=new Map()
+ for(let i=1;i<=n;i++)slots.set('olympus.water.v'+i,encode(initial()))
+ globalThis.localStorage={getItem:key=>slots.get(key)??null,setItem:()=>assert.fail('reading inventory must not write')}
+ const berth={depot:{stock(){}},bay:{update(){}}}
+ stores({add(){}},sortie({x:307.5,y:28.5,z:-60.1}),{slots:['TK-01']},()=>{},()=>{},berth,{duty:()=>null},()=>true)
+ elements.inventory.onclick()
+ assert(elements.stores.open)
+ const label=elements.persist.textContent
+ if(n===1)assert.equal(label,'库存自动保存于本浏览器')
+ else assert(label.startsWith('当前使用 V'+n+' 库存'),label)
+ elements.inventory.classList={add(){}}
+ slots.set('olympus.water.v'+n,encode({...initial(),ice:20,total:20}))
+ elements.inventory.onclick()
+ assert.match(elements.persist.textContent,/另一页面已更新库存/)
+}
 delete globalThis.document
 delete globalThis.localStorage

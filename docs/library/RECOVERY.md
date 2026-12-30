@@ -1,5 +1,14 @@
 # 版本保留与恢复
 
+## 档案 2.20 · V0.51.5 工程整理
+
+先保留个人存档、配装与检修导出。需要对照时使用[上一固定页](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/capt)或以 2.19 的 e34c121 建立新工作树。禁止在当前航次目录上解包。旧档 2.17、2.18、2.19 的恢复顺序维持原记录。
+
+1. 在 08 内以版本和提交短号配套读取校验报告。取齐同一运行提交的完整工程分卷，逐卷验 SHA-256，按三位卷号升序合并。先验合卷与 XZ，再解出 ZIP，核 CRC、完整提交注释和文件校验表。在独立空目录解包。
+2. 先确认原始工程包，再单独叠加同版的验收记录增量。工程包与增量的提交号不同。增量只更新验收和交接资料。整仓库历史和其他作品另由 Git 保存。工程包按同版清单校验，不能拿缺件的日常工作树代替。
+3. 用 Node 24 在 projects/astra 下执行 `npm ci --ignore-scripts`、`npm run build:olympus` 与 `npm run check:olympus`。核对主入口和 versions/v0.51.5 的 index.html，须与原版字节一致。根目录运行 `python3 -B projects/astra/olympus/acceptance/plan.py --json`，叠加后应无运行输入差异。再用隔离浏览器复验[现场步骤](../olympus/maintenance-220.md)。
+4. 六批源码包另核 CHECKPOINTS.sha256、ZIP 注释和批次顺序。每批用不同空目录，先建 assets/olympus，按各自锁文件重建。01 至 05 只供复算。06 与正式版同源，完整模型、说明与固定页仍从工程包恢复。不要单独回退入口、路网或设备文件。
+
 ## 档案 2.19 · 第三阶段评审增量
 
 先按下节恢复至 2.18 的 6f433f4 独立副本。核 08 同版 ZIP 的摘要、CRC 与提交注释，再按原路径叠加，只更新交接、索引和评审文件。按增量表逐件核对，完整仓库另验 SHA256SUMS。单独查看可直接打开 03 的独立 HTML。00 存说明、交接、目录与日志，08 保留私有报告。保留旧工程与个人存档。
@@ -269,7 +278,7 @@ sha256sum -c SHA256SUMS --quiet
 set -e
 zipfile="../Olympus-$(git rev-parse --short HEAD).zip"
 test ! -e "$zipfile"
-git archive -o "$zipfile" HEAD projects/astra assets/astra assets/olympus docs/olympus docs/library LICENSE LICENSE-ASSETS.md README.md AGENTS.md HANDOFF.md CURRENT.md DECISIONS.md projects/youlin/licenses
+git archive --format=zip -0 -o "$zipfile" HEAD projects/astra assets/astra assets/olympus docs/olympus docs/library LICENSE LICENSE-ASSETS.md README.md index.html AGENTS.md HANDOFF.md CURRENT.md DECISIONS.md SHA256SUMS projects/youlin/licenses
 unzip -tq "$zipfile"
 sha256sum "$zipfile"
 ```
@@ -278,7 +287,7 @@ sha256sum "$zipfile"
 
 - **体验**　打开对应版本的 HTML。GLB 是静态导出，不包含飞行、操作与库存逻辑。
 - **完整复原**　从 GitHub 克隆到新目录，切到指定提交，例如 `git switch --detach v0.44.0`。旧版本的项目说明随该提交恢复，最新资产目录在 main。用 `sha256sum -c SHA256SUMS` 校验发布文件。
-- **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。此包不含 Git 历史、依赖目录或全库校验表。
+- **离线快照**　在云盘 08 找到相同版本和提交号的 ZIP，比对 SHA-256 后解压到新目录。先用 `unzip -tq` 检查内部文件。工程包不含 Git 历史或已安装依赖。历版附件范围以同版清单为准。2.20 同时纳入根目录入口和仓库校验表。其他作品的大型素材仍在完整仓库内。单独验奥林匹斯工程包请用同版工程文件清单，全库校验表在完整仓库使用。
 - **重建网页**　使用 Node.js 24，在 `projects/astra` 执行 `npm ci` 和 `node build-olympus.mjs`。然后按该次验收范围复测，完整验收运行上方全部测试。完整复原时核对 #aboard、#crewRoutes、#walk/ship0、#walk/P01-out、#hangars、#hangarFront、#hangarCargo、#hangarWalk、#dock、#portC、#portWalk、#supply 与 #surface。导出 GLB 需要在网页中操作。
 - **重绘游鳞**　依照[游鳞构建指南](../../projects/youlin/README.md)使用 movie.mjs、score.py 和 encode.sh。完整重绘需预留约 2 GB 临时空间。不同渲染环境可能产生像素差异。
 

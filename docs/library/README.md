@@ -1,10 +1,14 @@
 # 数字宇宙 · 资产总目录
 
-**现役 V0.51.4　·　工程档案 2.19　·　第 03 阶段全舰实体通行二级评审**　舰长已确认 2.18 行动方针，批准第 03 阶段二级评审。D++ 仍待舰长复验。第三阶段方案待确认，未施工。
+**现役 V0.51.5　·　工程档案 2.20　·　工程瘦身与架构整理**　舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与本次整理待舰长复验。复验前不启动第 03 阶段施工。
+
+[舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](../olympus/maintenance-220.md) · [工程计划表第 96 页](../olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
+
+**2.19 通行评审**　12 处核查点、17 组路线，仅供方案复核。
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [方案与复算](../olympus/transit-219/README.md) · [行动方针 2.18](../olympus/plan-218/README.md) · [自动诊断待建](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)
 
-**运行基线 V0.51.4　·　施工档案 2.17　·　D++ 整板与单机告警**　待舰长复验。全息台上，故障推进器或受损装甲板整件红色缓闪。保留 0.60 m 横向展示、三台独立定位、676 个现役板面和检修测绘。
+**历史 V0.51.4　·　施工档案 2.17　·　D++ 整板与单机告警**　待舰长复验。全息台上，故障推进器或受损装甲板整件红色缓闪。保留 0.60 m 横向展示、三台独立定位、676 个现役板面和检修测绘。
 
 [01 号推进器演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/p3) · [整板演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/plate) · [正常全息台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/holo) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#walk/brHolo) · [施工与复验](../olympus/flagship-514.md) · [手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0514-Guide.pdf) · [工程计划第 88、89 页](../olympus/Olympus-V0514-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.4)
 
