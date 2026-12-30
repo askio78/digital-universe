@@ -62,6 +62,12 @@ export function viewer(d,state,map,window3d,anchor){
  const groups=[],ghost=[],marks=[],dynamic=[],targets=[]
  const pane=new T.Group(),shown=new T.Group(),overlay=new T.Group()
  scene.add(pane,shown,overlay)
+ const path=new T.BufferGeometry(),vertices=new T.Float32BufferAttribute(new Float32Array(128*3),3)
+ path.setAttribute('position',vertices)
+ const wire=new T.Line(path,lineMat(0xfff4be,1)),pins=new T.Points(path,new T.PointsMaterial({color:0xffd673,size:6,depthTest:false,toneMapped:false,transparent:true}))
+ wire.material.depthTest=false;wire.renderOrder=12;pins.renderOrder=13
+ wire.frustumCulled=pins.frustumCulled=false
+ scene.add(wire,pins)
  const markerWorld=new T.Group(),markerHolo=new T.Group()
  projector.hull.add(markerHolo);d.scene.add(markerWorld)
  const pose=new T.Vector3(),aim=new T.Vector3(),frame=new T.Vector4(),eye=new T.Vector3()
@@ -91,14 +97,13 @@ export function viewer(d,state,map,window3d,anchor){
    mesh.userData={host,plates:g.lookup};groups.push(mesh);shown.add(mesh);targets.push(mesh)
   }
   for(const e of projector.entries){
-   if(e.k==='inside')continue
    const o=pair(e,backdrop,backwire,0)
-   o.userData={spin:e.spin};pane.add(o);ghost.push(o)
+   o.userData={spin:e.spin,interior:e.k==='inside'};pane.add(o);ghost.push(o)
   }
  }
  function highlight(p,f,selected){
   const g=shape([p]),color=f?.area?colors[f.worst]:0x64ffdb
-  const mat=new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,opacity:selected?.56:.33,depthTest:false,depthWrite:false,toneMapped:false,forceSinglePass:true})
+  const mat=new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,opacity:f?.area?(selected?.19:.11):.35,depthTest:false,depthWrite:false,toneMapped:false,forceSinglePass:true})
   const multi=pair(g,mat,lineMat(selected?0xffedd1:color,1),6)
   multi.children[0].material.depthTest=false
   if(f?.area){
@@ -109,14 +114,14 @@ export function viewer(d,state,map,window3d,anchor){
    // The emissive overlay belongs to the projection. The separate exterior
    // layer is depth-tested, and never enters the physical model or export.
    if(!map.trial&&!map.historical){
-   const emblem=multi.clone()
-   emblem.traverse(o=>{o.material=o.material.clone();o.layers.set(1);o.layers.enable(27);o.renderOrder+=15})
-   markerHolo.add(emblem)
-   const skin=actual.clone()
-   skin.material=actual.material.clone();skin.material.depthTest=true
-   skin.material.polygonOffset=true;skin.material.polygonOffsetFactor=-3;skin.material.polygonOffsetUnits=-3
-   skin.matrixAutoUpdate=false;markerWorld.add(skin)
-   dynamic.push({p,emblem,skin})
+    const emblem=multi.clone()
+    emblem.traverse(o=>{o.material=o.material.clone();o.layers.set(1);o.layers.enable(27);o.renderOrder+=15})
+    emblem.material.opacity=.38;markerHolo.add(emblem)
+    const skin=actual.clone()
+    skin.material=actual.material.clone();skin.material.depthTest=true
+    skin.material.polygonOffset=true;skin.material.polygonOffsetFactor=-3;skin.material.polygonOffsetUnits=-3
+    skin.matrixAutoUpdate=false;markerWorld.add(skin)
+    dynamic.push({p,emblem,skin})
    }
   }
   multi.userData={host:p.host};marks.push(multi);overlay.add(multi)
@@ -138,6 +143,7 @@ export function viewer(d,state,map,window3d,anchor){
    emblem.matrix.copy(m);skin.matrix.copy(m)
    emblem.matrixWorldNeedsUpdate=skin.matrixWorldNeedsUpdate=true
    emblem.visible=skin.visible=Math.abs(m.determinant())>1e-7
+   for(let host=p.host;host&&skin.visible;host=host.parent)if(!host.visible)skin.visible=false
   }
  }
  function align(p){
@@ -164,18 +170,25 @@ export function viewer(d,state,map,window3d,anchor){
   const step=Math.floor(now/100)
   if(!dirty&&step===last)return
   dirty=false;last=step
-  for(const o of ghost){o.matrix.makeRotationX(d.devices.rings[o.userData.spin]?.rotation.x||0);o.matrixWorldNeedsUpdate=true}
+  for(const o of ghost){o.visible=!o.userData.interior||state.xray;o.matrix.makeRotationX(d.devices.rings[o.userData.spin]?.rotation.x||0);o.matrixWorldNeedsUpdate=true}
   for(const m of [...groups,...marks]){
    const host=m.userData.host
    host.updateWorldMatrix(true,false)
    m.matrix.copy(host.matrixWorld);m.matrixWorldNeedsUpdate=true
    m.visible=Math.abs(m.matrix.determinant())>1e-7
   }
+  const trace=state.trace||[]
+  for(const [i,[id,u,v]] of trace.entries()){
+   const plate=map.live.get(id),p=point(plate,u,v).applyMatrix4(plate.host.matrixWorld)
+   vertices.setXYZ(i,p.x,p.y,p.z)
+  }
+  if(trace.length)vertices.needsUpdate=true
+  path.setDrawRange(0,trace.length)
   const transparent=state.xray||focus
   for(const mat of [surface,backdrop])mat.depthWrite=!transparent
-  surface.uniforms.opacity.value=transparent?.13:.99
-  backdrop.uniforms.opacity.value=transparent?.055:.88
-  outlines.opacity=transparent?.34:.77;backwire.opacity=transparent?.1:.38
+  surface.uniforms.opacity.value=state.xray?.065:focus?.18:.99
+  backdrop.uniforms.opacity.value=state.xray?.035:focus?.065:.88
+  outlines.opacity=state.xray?.19:focus?.34:.77;backwire.opacity=state.xray?.18:focus?.1:.38
   const span=(focus?Math.max(p.w*1.65,p.h*1.9*r.width/r.height,1):Math.max(759,254*r.width/r.height))/zoom
   const height=span*r.height/r.width
   cam.left=-span/2;cam.right=span/2;cam.top=height/2;cam.bottom=-height/2
@@ -207,8 +220,9 @@ export function viewer(d,state,map,window3d,anchor){
   for(const h of pick.intersectObjects(targets,false)){
    if(!h.object.visible)continue
    const p=h.object.userData.plates[h.faceIndex]
-   if(focus&&p.id!==state.id)continue
-   return {id:p.id,uv:[h.uv.x*p.w,h.uv.y*p.h]}
+   if(focus&&p.id!==state.id&&!(state.trace&&p.group===map.live.get(state.id).group))continue
+   const uv=[h.uv.x*p.w,h.uv.y*p.h]
+   if(point(p,...uv))return {id:p.id,uv}
   }
  }
  return {render,update,hit,setFocus,get focused(){return focus},dirty(){dirty=true},

@@ -3,6 +3,7 @@ export const template=`<div class="aTop">
  <div class="aMetrics"><div>登记板面 <strong id="aTotal">—</strong></div><div>受损 <strong id="aHurt">0</strong></div><div>贯穿 <strong id="aHole">0</strong></div></div>
  <div class="aSpace"></div>
  <div class="aReview"><span id="aMode">本航次</span><em id="aTime">T+ 0 s</em></div>
+ <button data-a="fold" aria-label="一键收起投影">收起 <span>H</span></button>
  <button data-a="exit">返回圆台 <span>Esc</span></button>
 </div>
 <div class="aBody">
@@ -186,7 +187,7 @@ export const style=`#flagUI[data-survey="open"]{background:none;touch-action:pan
 #ams .aScan button{font-size:11px;height:25px;padding:0 7px}
 #ams .aLine button{padding:0 5px}
 #ams #aRecords .aNote{display:block;color:#96bed3;font:12px/1.6 system-ui,sans-serif}
-#ams .aPointer,.aHint,#ams .aCorner{pointer-events:none}
+#ams .aPointer,#ams .aHint,#ams .aCorner{pointer-events:none}
 #flagUI #aLaunch.alarm{color:#ffad87;border-color:#f98c64}
 #flagUI #ams .aExperiment button[data-a=mode]{color:#7af6d7}
 #flagUI[data-survey="open"] #ams strong{letter-spacing:0}
@@ -194,6 +195,7 @@ export const style=`#flagUI[data-survey="open"]{background:none;touch-action:pan
 #ams[data-off="1"] .aScan,#ams[data-off="1"] .aAside{visibility:hidden}
 #ams[data-off="1"]{background:#061422}
 @media(max-width:760px){
+ #ams .aTop{position:sticky;top:0;z-index:6}
  #ams .aBrand{min-width:max-content}
  #ams .aScan .aK{font-size:0}
  #ams .aScan .aK:after{content:"展开图";font-size:11px}
@@ -203,5 +205,5 @@ export const style=`#flagUI[data-survey="open"]{background:none;touch-action:pan
  #ams .aScan .aBand strong{font-size:12px}
  #ams .aFoot{font-size:10px}
 }
-@media(max-width:395px){#ams .aScan .aK{display:none}#ams .aFoot{font-size:9px}}
+@media(max-width:395px){#ams .aTop{gap:5px;padding:0 8px}#ams .aTop button{padding:0 5px}#ams .aBrand span{letter-spacing:.5px;font-size:8px}#ams .aScan .aK{display:none}#ams .aFoot{font-size:9px}}
 `

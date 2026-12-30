@@ -7,10 +7,12 @@ import {fileURLToPath} from 'node:url'
 const dir=fileURLToPath(new URL('../',import.meta.url))
 const source=file=>readFileSync(dir+file,'utf8')
 const contents=source('view.js').replaceAll('requestAnimationFrame(animate)','')+`
+import {point as platePoint,center as plateCenter} from "./armourPlates.js"
 renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ armour:()=>({plates:devices.armour,point:platePoint,center:plateCenter,refit:portOps.refit,repair,grid,ship,projector,projection}),
  holo:()=>({...projection.sample(),...projection.s,visible:projector.mount.visible,
   groups:projector.entries.map(({k,spin,mesh})=>[k,spin,mesh.geometry.attributes.position.count/3,mesh.rotation.x]),
   position:projector.mount.position.toArray(),inShip:!!ship.getObjectByName(projector.mount.name)}),

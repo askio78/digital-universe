@@ -1,5 +1,6 @@
 import {categories,point,center} from './armourPlates.js'
 import {schema,grid,colors,kinds} from './armourField.js'
+import {measuredPath} from './armourContour.js'
 import {armourWatch} from './armourWatch.js'
 import {viewer} from './armourViewer.js'
 import {plot} from './armourPlot.js'
@@ -29,7 +30,7 @@ export function attachArmour(d){
  const board=()=>map.live.get(state.id)
  const read=()=>map.read(state.id)
  const current=()=>map.source
- const dirty=()=>{flags='';view?.dirty();wake()}
+ const dirty=()=>{state.trace=trace;flags='';view?.dirty();wake()}
  const message=(s,fail=false)=>{set($('Message'),s);$('Message').dataset.fail=fail?'1':'0'}
  const standard=()=>message(map.historical?'历史快照 · 只读。点「返回当前」退出。':map.trial?'独立演练，记录与本航次隔离。点展开图选定冲击位置。':'导入板内实测轮廓，或在展开图上手描。离页前请导出留档。')
  const cancel=()=>{trace=null;seal='';request++;dirty()}
@@ -44,19 +45,23 @@ export function attachArmour(d){
   if(view?.focused&&adjust)view.setFocus(true)
   standard()
  }
- function at(uv){
+ function at(uv,id=state.id){
   if(!uv)return message('该点在开口或板外，请在有效面内选点。',true)
-  state.uv=uv;seal=''
+  if(id===state.id)state.uv=uv
+  seal=''
   if(trace){
    if(trace.length===128)return message('已达 128 点，请闭合轮廓。',true)
-   trace.push(uv);message('已描 '+trace.length+' 点 · 沿破损边缘取点，至少 3 点。')
+   const next=[...trace,[id,...uv]]
+   try{measuredPath(map.live,state.id,next)}catch(e){message(e.message,true);return}
+   trace=next;message('已描 '+trace.length+' 点 · '+id+'　可在上方舰体跨同平面板缝取点。')
   }else standard()
   dirty()
  }
  function example(ring=false){
   map.select(true)
   const id=ring?'RA-01':'F04-P',p=map.live.get(id),uv=ring?[p.w*.5,p.h-.3]:[47.35,13.2]
-  const hit=current().impact(id,...uv,4,ring?2.3:5.6)
+  $('Kind').value=4;$('Kind').onchange();$('Radius').value=ring?2.3:5.6
+  const hit=current().impact(id,...uv,4,+$('Radius').value)
   select(id,uv);view.setFocus(ring)
   message('独立演练 · 同一冲击波及 '+hit.boards.length+' 块。点损伤记录可逐板核对。')
  }
@@ -68,7 +73,7 @@ export function attachArmour(d){
   sync()
   view??=viewer(d,state,map,orbit,$('Pointer'))
   ui.dataset.survey='open';box.hidden=false;box.scrollTop=0
-  map.select(false);state.xray=projection.s.xray
+  chosen=null;map.select(false);state.xray=projection.s.xray
   const id=map.live.has(route)?route:flight.active().find(f=>'plate-'+f.id===projection.s.selection)?.id||flight.active()[0]?.id||'F04-P'
   select(id);view.setFocus(false)
   if(route==='seam'||route==='ring')example(route==='ring')
@@ -157,17 +162,18 @@ export function attachArmour(d){
   for(const k of ['impact','trace','retest','import'])action(k).disabled=!!history||k==='retest'&&!f?.area||k==='import'&&!!trace
   set(action('retest'),seal?'确认已复测':'换板复测')
   $('Percent').disabled=$('Kind').value==='4'
-  chart.draw(p,f,state.uv,trace,detail)
+  chart.draw(p,f,state.uv,trace&&measuredPath(map.live,p.id,trace),detail)
   list()
  }
  function report(){
   const id=state.id,kind=+$('Kind').value,loss=+$('Percent').value
   const key='manual-'+Date.now()+'-'+(current().log.length+1)
-  current().ingest({schema,scans:[{plate:id,key,kind,loss,uv:trace}]},true)
-  cancel();message(id+' · 已登记手描轮廓，按板面网格估算面积。')
+  const result=current().ingest({schema,outline:{plate:id,key,kind,loss,points:trace}},true)
+  cancel();message(id+' · 已登记 '+result.boards.length+' 块板，缝隙和开口不计面积。')
  }
  function button(k){
   if(k==='exit'){close();return}
+  if(k==='fold'){close();if(!projection.s.folded)projection.action('fold');wake();return}
   if(!projection.powered())return
   if(k!=='retest')seal=''
   switch(k){
@@ -178,7 +184,7 @@ export function attachArmour(d){
    case 'history':if(map.historical||chosen){chosen=null;today();select(state.id)}else{cancel();chosen='history'}break
    case 'mode':chosen=null;map.select(!map.trial);select(map.active()[0]?.id||state.id);break
    case 'example':example();break
-   case 'trace':trace=[];message('在展开图上沿轮廓依次点选至少 3 点，再闭合登记。');break
+   case 'trace':trace=[];view.setFocus(true);message('点舰体或展开图描边，至少 3 点。同平面可跨缝。');break
    case 'cancel':cancel();standard();break
    case 'undo':trace.pop();message('已描 '+trace.length+' 点');break
    case 'close':report();break
@@ -245,7 +251,7 @@ export function attachArmour(d){
   if(drag&&drag.moved<=3){
    const hit=view.hit(e.clientX,e.clientY)
    if(!hit)message('此处未选中登记板面。可用右侧板号查找。')
-   else if(hit.id===state.id)at(hit.uv)
+   else if(trace||hit.id===state.id)at(hit.uv,hit.id)
    else select(hit.id,hit.uv)
   }
   drag=null
@@ -260,7 +266,7 @@ export function attachArmour(d){
   if(e.repeat)return
   if(e.code==='Escape'){if(trace){cancel();standard()}else close();return}
   if(e.code==='KeyB'&&e.shiftKey){close();flagDesk.close();return}
-  if(e.code==='KeyH'){close();if(!projection.s.folded)projection.action('fold');wake();return}
+  if(e.code==='KeyH'){button('fold');return}
   if(e.code==='KeyX')button('xray')
   if(e.code==='KeyR')button('overview')
  },true)
@@ -269,7 +275,7 @@ export function attachArmour(d){
   if(opened()&&!flagDesk.open())close()
   if(opened()&&!board())select('F04-P')
   if(flight.revision!==generation||counts!==projection.powered()){
-   generation=flight.revision;counts=projection.powered()
+   generation=flight.revision;counts=projection.powered();wake()
    const n=flight.active().length
    set(launch,!counts?'装甲测绘 · 失电':'装甲测绘'+(n?' · '+n+' 块受损':''))
    launch.classList.toggle('alarm',n>0)

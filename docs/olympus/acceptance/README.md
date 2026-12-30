@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.51.3 起**　FLAG 增加 [逐板测绘](../flagship-513.md)。运行 acceptance/armourRelease.py 检查三档配型、板号、开口、独立演练、单板复测、巡检和原位返回。用正式页补验跨缝描边、恢复测绘及导出模型。
+
 **V0.51.2 起**　FLAG 增加 holoSignals、holoControl、holoMesh、holoRig 和 acceptance/holoRelease.py。共用电力、主循环或通行变更按规则升级全检。在独立浏览器内走到 brHolo，核对观察位置、双环相位、外片故障与检漏、机库火警和主梯故障。成品另查真实 WebGL、舰长席和手机布局。新增站点不开放传送，现为 138 个目的地、128 个可选传送点。
 
 **V0.51.1 起**　FLAG 加入三层检查。flagFloor.test.js 从舱内各站位检查连通与离开引导线后的返程。flagSkin.mjs 对实装三角面检查脚下支撑、身体和底衬。flagWalk.py 关闭传送并用真实输入通行。保留原有门禁、独立接应、整舰外部净空与线路测试。共享通行变更触发全检。详见[适用边界和复现](../flagship-511.md)。

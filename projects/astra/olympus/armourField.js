@@ -1,6 +1,7 @@
 // Ship-local surface measurements. Per-cell masks are allocated on a hit only.
 // A pressure alarm, a failed light or a closed shutter is never a surface reading.
 import * as T from 'three'
+import {splitContour} from './armourContour.js'
 import {onFace,point} from './armourPlates.js'
 export const kinds=['无采样','擦蚀','凹损','裂纹','贯穿']
 export const colors=['#193445','#f4d46e','#ff9b49','#ff705e','#ff3648']
@@ -9,7 +10,7 @@ const eq=(a,b)=>Math.abs(a-b)<1e-6
 const EPS=1e-6
 export function grid(p){
  const pitch=Math.max(.005,Math.max(p.w,p.h)/640)
- const w=Math.ceil(p.w/pitch),h=Math.ceil(p.h/pitch)
+ const w=Math.ceil(p.w/pitch-1e-8),h=Math.ceil(p.h/pitch-1e-8)
  return {w,h,dx:p.w/w,dy:p.h/h}
 }
 function field(p){
@@ -150,6 +151,10 @@ export function survey(clock,trial=false){
  // damage. Validate and stage the whole batch before publishing any part of it.
  function ingest(data,manual=false){
   ensure(!data?.mode||data.mode===mode,'演练与本航次不可混用')
+  if(data?.outline){
+   ensure(!data.scans&&data.schema===schema,'请单独提交跨板轮廓')
+   data={...data,scans:splitContour(live,data.outline)}
+  }
   ensure(data?.schema===schema&&Array.isArray(data.scans)&&data.scans.length>0&&data.scans.length<=128,'需导入 surface/1 测量文件')
   const queued=new Map(),keys=new Set()
   let work=0
@@ -169,7 +174,7 @@ export function survey(clock,trial=false){
    ensure(added,'轮廓中无有效板面采样')
   }
   for(const key of keys)seen.add(key)
-  return stamp({source:manual?'手描轮廓':'导入轮廓',id:data.scans[0].plate,scans:structuredClone(data.scans)},[...queued])
+  return stamp({source:manual?'手描轮廓':'导入轮廓',id:data.outline?.plate||data.scans[0].plate,scans:structuredClone(data.scans),outline:structuredClone(data.outline)},[...queued])
  }
  // Only a positive, separately recorded retest can retire an active record.
  function retest(id,confirmed){

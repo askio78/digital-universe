@@ -281,6 +281,7 @@ def commands(result):
         lines.append(f"python3 -B {REL}acceptance/flagshipRelease.py")
         lines.append(f"python3 -B {REL}acceptance/flagWalk.py")
         lines.append(f"python3 -B {REL}acceptance/holoRelease.py")
+        lines.append(f"python3 -B {REL}acceptance/armourRelease.py")
         lines.append(f"node {REL}acceptance/flagClearance.mjs")
         lines.append(f"node {REL}acceptance/flagSkin.mjs")
     if result["core"] or "ZEUS" in impacted:

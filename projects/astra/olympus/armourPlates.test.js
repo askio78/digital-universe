@@ -17,8 +17,8 @@ const curved=strip(ship,'RA','RA-01','curve','RA',stripRows)
 assert(Math.abs(curved.h-Math.sqrt(.4)-Math.sqrt(.8))<1e-8)
 assert(point(curved,.25,Math.sqrt(.4)).distanceTo(new T.Vector3(.25,.8,.6))<1e-8)
 const curve=Array.from({length:6},(_,i)=>r=>[i,r])
-for(const rise of [20,24,28])arc(ship,rise,curve,286,2,0,5,1,2.46)
-for(const rise of [20,24,28]){
+for(const rise of [18,24,30])arc(ship,rise,curve,286,2,0,5,1,2.46)
+for(const rise of [18,24,30]){
  const installed=activePlates([ship],rise)
  assert.equal(installed.length,4)
  assert.equal(installed.find(p=>p.code==='C').id,'C'+rise+'-FO-01')
