@@ -3,6 +3,7 @@ import {hoists,levels,centres,lounge} from './hangars.js'
 import {colours} from './holoSignals.js'
 import {centre} from './holoControl.js'
 import {hullMeshes} from './holoMesh.js'
+import {moduleWarnings} from './holoModules.js'
 
 // Reuse the 2.14 projection in the room's world coordinates, outside the
 // physical ship export. No new walking surfaces, colliders or light sources.
@@ -14,14 +15,14 @@ mount.name='D++ · 全息态势台'
 mount.position.set(...centre);mount.position.y-=.30;pivot.position.y=.30
 mount.visible=false;scene.add(mount);mount.add(pivot);pivot.add(hull);hull.add(detail,fx)
 pivot.scale.setScalar(1/800);hull.position.x=-340
-const entries=[]
+const entries=[],warnings=moduleWarnings(hull)
 const clock={value:0}
-function install({k,spin,geometry,edge}){
- const uni={tick:clock,col:{value:new T.Color()},strength:{value:1}}
+function install({k,spin,p3,geometry,edge}){
+ const uni={warning:{value:-1},tick:clock,col:{value:new T.Color()},strength:{value:1}}
  const material=new T.ShaderMaterial({uniforms:uni,transparent:true,depthWrite:true,side:T.DoubleSide,forceSinglePass:true,
  vertexShader:`varying vec3 N;varying vec3 P;varying vec3 local;
  void main(){vec4 pos=modelViewMatrix*vec4(position,1.);P=-pos.xyz;N=normalMatrix*normal;local=position;gl_Position=projectionMatrix*pos;}`,
- fragmentShader:`uniform float tick,strength; uniform vec3 col;
+ fragmentShader:`uniform float tick,strength,warning; uniform vec3 col;
  varying vec3 N;varying vec3 P;varying vec3 local;
  void main(){
  vec3 n=normalize(N);
@@ -32,11 +33,19 @@ function install({k,spin,geometry,edge}){
  vec3 c=col*(lit+bands+.28*scan)+vec3(.16,.34,.36)*edge+.08*scan;
  gl_FragColor=vec4(c,strength*(.76+.20*edge+.1*scan));
  #include <colorspace_fragment>
+ if(warning>=0.0){
+  float l=clamp(lit,0.,1.);
+  float modulate=.8+.18*l+bands*.66;
+  vec3 lo=vec3(.49+.35*l,.009+.064*l,.055+.08*l);
+  vec3 hi=vec3(1.,.026+.094*l,.032+.06*l);
+  vec3 red=mix(lo,hi,warning)*modulate+edge*vec3(.17,.17,.104);
+  gl_FragColor=vec4(mix(gl_FragColor.rgb,red,.82+.18*warning),.95);
+ }
  }`})
  const mesh=new T.Mesh(geometry,material);mesh.renderOrder=2;hull.add(mesh)
  const lines=new T.LineSegments(edge,new T.LineBasicMaterial({color:0x80e6ff,transparent:true,opacity:.48,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}))
  lines.renderOrder=6;hull.add(lines)
- entries.push({k,spin,mesh,lines,uni,geometry,edge})
+ entries.push({k,spin,p3,mesh,lines,uni,geometry,edge})
 }
 const palettes={
  ring:[0x2eacfa,0x99eeff],truss:[0x258be2,0x6de4ff],drive:[0x239beb,0x96f3ff],
@@ -135,6 +144,7 @@ function update(enabled,inspect=false){
  }
  if(mode!==s.xray){mode=s.xray;palette(mode)}
  if(s.xray)for(const path of detail.children)path.material.depthTest=!inspect
+ warnings(data,entries,devices.armour?.live,inspect,s.xray)
  clock.value=data.time;pivot.rotation.y=s.yaw
  for(const {spin,mesh,lines} of entries)if(spin>=0)mesh.rotation.x=lines.rotation.x=data.rings[spin].angle
  shown=0

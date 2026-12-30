@@ -2,27 +2,7 @@ import * as T from 'three'
 import {point,center} from './armourPlates.js'
 import {colors} from './armourField.js'
 
-function shape(plates){
- const pos=[],uv=[],edge=[],lookup=[]
- for(const p of plates){
-  const lines=new Map()
-  for(const f of p.faces){
-   lookup.push(p)
-   for(let i=0;i<3;i++){
-    const a=f.p[i],b=f.p[(i+1)%3],key=[a.toArray().join(','),b.toArray().join(',')].sort().join('/')
-    if(lines.has(key))lines.delete(key);else lines.set(key,[...a.toArray(),...b.toArray()])
-    pos.push(...a.toArray());uv.push(f.uv[i][0]/p.w,f.uv[i][1]/p.h)
-   }
-  }
-  for(const line of lines.values())edge.push(...line)
- }
- const geo=new T.BufferGeometry()
- geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
- geo.computeVertexNormals()
- const wire=new T.BufferGeometry()
- wire.setAttribute('position',new T.Float32BufferAttribute(edge,3))
- return {geo,wire,lookup}
-}
+import {shape} from './armourShape.js'
 const ink=colors.map(c=>[...c.matchAll(/[\da-f]{2}/gi)].map(m=>parseInt(m[0],16)))
 export function pixels(f){
  const rgba=new Uint8ClampedArray(f.w*f.h*4)
@@ -68,8 +48,8 @@ export function viewer(d,state,map,window3d,anchor){
  wire.material.depthTest=false;wire.renderOrder=12;pins.renderOrder=13
  wire.frustumCulled=pins.frustumCulled=false
  scene.add(wire,pins)
- const markerWorld=new T.Group(),markerHolo=new T.Group()
- projector.hull.add(markerHolo);d.scene.add(markerWorld)
+ const markerWorld=new T.Group();markerWorld.name='装甲实测表面'
+ d.scene.add(markerWorld)
  const pose=new T.Vector3(),aim=new T.Vector3(),frame=new T.Vector4(),eye=new T.Vector3()
  let picked='',revision=-1,last=-1,config=null,focus=false,spin=0,yaw=-.34,pitch=.40,zoom=1,dirty=true
  const shared=[surface,outlines,backdrop,backwire]
@@ -111,17 +91,13 @@ export function viewer(d,state,map,window3d,anchor){
    tex.colorSpace=T.SRGBColorSpace;tex.needsUpdate=true
    const actual=new T.Mesh(g.geo,new T.MeshBasicMaterial({map:tex,side:T.DoubleSide,transparent:true,alphaTest:.4,depthTest:false,depthWrite:false,toneMapped:false,forceSinglePass:true}))
    actual.renderOrder=9;multi.add(actual)
-   // The emissive overlay belongs to the projection. The separate exterior
-   // layer is depth-tested, and never enters the physical model or export.
+   // Keep the fine mask on the exterior and in this instrument only.
    if(!map.trial&&!map.historical){
-    const emblem=multi.clone()
-    emblem.traverse(o=>{o.material=o.material.clone();o.layers.set(1);o.layers.enable(27);o.renderOrder+=15})
-    emblem.material.opacity=.38;markerHolo.add(emblem)
     const skin=actual.clone()
     skin.material=actual.material.clone();skin.material.depthTest=true
     skin.material.polygonOffset=true;skin.material.polygonOffsetFactor=-3;skin.material.polygonOffsetUnits=-3
     skin.matrixAutoUpdate=false;markerWorld.add(skin)
-    dynamic.push({p,emblem,skin})
+    dynamic.push({p,skin})
    }
   }
   multi.userData={host:p.host};marks.push(multi);overlay.add(multi)
@@ -129,20 +105,19 @@ export function viewer(d,state,map,window3d,anchor){
  function update(){
   if(!map.live.size)return
   if(map.revision!==revision||picked!==state.id){
-   for(const a of dynamic){a.skin.material.dispose();a.emblem.traverse(o=>o.material.dispose())}
-   markerHolo.clear();markerWorld.clear();dynamic.length=0
+   for(const a of dynamic)a.skin.material.dispose()
+   markerWorld.clear();dynamic.length=0
    dispose(marks,overlay,true)
    const ids=new Set(map.active().map(f=>f.id));ids.add(state.id)
    for(const id of ids)if(map.live.has(id))highlight(map.live.get(id),map.read(id),id===state.id)
    revision=map.revision;picked=state.id;dirty=true
   }
-  for(const {p,emblem,skin} of dynamic){
+  for(const {p,skin} of dynamic){
    p.host.updateWorldMatrix(true,false)
    const m=p.host.matrixWorld
-   emblem.traverse(o=>o.material.depthTest=!(d.flagDesk.open()&&d.flagDesk.inspect()))
-   emblem.matrix.copy(m);skin.matrix.copy(m)
-   emblem.matrixWorldNeedsUpdate=skin.matrixWorldNeedsUpdate=true
-   emblem.visible=skin.visible=Math.abs(m.determinant())>1e-7
+   skin.matrix.copy(m)
+   skin.matrixWorldNeedsUpdate=true
+   skin.visible=Math.abs(m.determinant())>1e-7
    for(let host=p.host;host&&skin.visible;host=host.parent)if(!host.visible)skin.visible=false
   }
  }

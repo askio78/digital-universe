@@ -2,6 +2,7 @@
 // visibility: the bridge camera hides most of the source objects. A stowed
 // alternative port structure, in contrast, is physically absent.
 import * as T from 'three'
+import {p3Names} from './propulsion.js'
 export function hullMeshes(ship,rings){
  const map=new Map(),a=new T.Vector3(),b=a.clone(),c=a.clone(),tri=new T.Triangle(a,b,c)
  ship.updateWorldMatrix(true,true)
@@ -12,8 +13,9 @@ export function hullMeshes(ship,rings){
    /机库/.test(name)?'bay':/母港/.test(name)?'port':/舰首|阿特拉斯|普罗米修斯|^K1|^[AB][12]$/.test(name)?'skin':
    /D\+\+|ZEUS|POSEIDON|HADES|DEMETER|船员外廊|赫菲斯托斯|LC-01/.test(name)?'inside':''
   if(!k)continue
-  const key=k+spin
-  if(!map.has(key))map.set(key,{k,spin,points:[]})
+  const p3=k==='drive'?top.children.find(o=>p3Names.includes(o.name))?.name:''
+  const key=k+spin+(p3||'')
+  if(!map.has(key))map.set(key,{k,spin,p3,points:[]})
   const {points}=map.get(key),threshold=k==='inside'?.95:spin>=0?2.5:1.7
   const frame=spin<0?local:new T.Matrix4().makeRotationX(-top.rotation.x).multiply(local)
   function collect(o){
@@ -38,7 +40,7 @@ export function hullMeshes(ship,rings){
   collect(top)
  }
  const build=pts=>new T.BufferGeometry().setAttribute('position',new T.Float32BufferAttribute(pts,3))
- return [...map.values()].filter(t=>t.points.length).map(({k,spin,points})=>{
+ return [...map.values()].filter(t=>t.points.length).map(({k,spin,p3,points})=>{
   const geometry=build(points),edges=new T.EdgesGeometry(geometry,38),p=edges.attributes.position,lines=[]
   geometry.computeVertexNormals()
   for(let i=0;i<p.count;i+=2){
@@ -46,6 +48,6 @@ export function hullMeshes(ship,rings){
    if(a.distanceTo(b)>=(k==='inside'?3:6))lines.push(a.x,a.y,a.z,b.x,b.y,b.z)
   }
   edges.dispose()
-  return {k,spin,geometry,edge:build(lines)}
+  return {k,spin,p3,geometry,edge:build(lines)}
  })
 }

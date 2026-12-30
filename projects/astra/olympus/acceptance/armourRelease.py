@@ -49,8 +49,10 @@ CHECK = r"""()=>{
  s.ingest(report);step()
  check(Math.abs(s.read('O2-02').area-.5)<.005&&aFlag.textContent==='贯穿'&&aHurt.textContent==='1','metric sensor polygon')
  check(q.holo().active.id==='plate-O2-02'&&!q.holo().active.at,'no area reticle')
- const skin=projector.hull.children.find(g=>g.isGroup&&g.children.some(o=>o.children.some(m=>m.material?.map?.isDataTexture)))
- check(skin?.children.length===1&&!ship.getObjectById(skin.id),'exact holo mask, no export geometry')
+ const skin=projector.hull.getObjectByName('整板告警'),board=skin?.children[0]
+ check(skin?.children.length===1&&board?.name==='O2-02'&&!ship.getObjectById(skin.id),'one live plate, no export geometry')
+ check(board.geometry.attributes.position.count===s.live.get('O2-02').faces.length*3&&!board.material.map&&board.children.length===1&&board.children[0].isLineSegments,'whole module, no damage mask')
+ check(projector.mount.parent.getObjectByName('装甲实测表面')?.children[0]?.material.map?.isDataTexture,'preserve exterior mask')
  check(repair.start(),'O2 arm')
  step(75)
  check(repair.pose.count===1&&s.active().length===1,'scan not interpreted as a repair')
