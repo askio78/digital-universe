@@ -1,3 +1,4 @@
+import {propulsion} from './propulsion.js'
 import assert from 'node:assert/strict'
 import {hologram,nearTable,centre} from './holoControl.js'
 import {prometheus} from './prometheus.js'
@@ -30,3 +31,16 @@ assert(h.s.folded);grid.trip();assert(!h.sample().powered&&h.watts()===0)
 h.action('home');h.action('fold');assert(!h.sample().powered)
 assert.equal(h.s.yaw,Math.PI/2)
 console.log('Physical approach, horizontal home, loss of power, folding, alarm priority and ship clock OK')
+
+const motor=propulsion(),bench=prometheus(),live=hologram({grid:bench,motor,watch,windows,pressure:dc})
+motor.report('P3 / 02')
+const engines=()=>live.sample().alerts.filter(a=>a.engine)
+assert.equal(engines().length,1)
+assert.equal(engines()[0].engine,'P3 / 02')
+assert.equal(engines()[0].at,null)
+live.action('fold');bench.trip()
+assert.equal(engines().length,1)
+assert(motor.retest('P3 / 02',true))
+assert.equal(engines().length,0)
+assert(live.sample().alerts.length>0)
+console.log('Power, bridge and propulsion signals remain independent OK')

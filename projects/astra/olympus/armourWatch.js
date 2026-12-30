@@ -47,6 +47,6 @@ export function plateAlerts(source){
  return (source?.active()||[]).map(f=>({
   id:'plate-'+f.id,at:null,level:f.breach?'critical':'warning',
   title:'装甲 '+f.id+' · '+kinds[f.worst],
-  detail:'受损 '+f.area.toFixed(3)+' m² · 贯穿 '+f.breach.toFixed(3)+' m²'
+  plate:f.id,detail:'整板告警 · 轮廓与复测见装甲测绘'
  }))
 }

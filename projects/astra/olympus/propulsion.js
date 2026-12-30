@@ -1,10 +1,23 @@
 // Normalized bench-test controls. These values never move the ship.
+export const p3Names=Object.freeze(['P3 / 01','P3 / 02','P3 / 03'])
 export function propulsion(){
+ // The three fitted units share one bench. Its aggregate output, power and
+ // temperature cannot tell us which assembly failed. Only accept a named report.
+ const failed=new Set()
+ function report(id){
+  if(!p3Names.includes(id)||failed.has(id))return false
+  failed.add(id)
+  if(!['待机','冷却'].includes(s.phase))phase('冷却')
+  return true
+ }
+ function retest(id,passed){
+  return s.phase==='待机'&&passed===true&&failed.delete(id)
+ }
  const s={phase:'待机',target:45,output:0,heat:0,time:0}
  function phase(name){s.phase=name;s.time=0}
  function toggle(blocked){
   if(s.phase==='待机'){
-   if(!blocked)phase('预热')
+   if(!blocked&&!failed.size)phase('预热')
   }else if(s.phase!=='冷却')phase('冷却')
  }
  function tick(dt){
@@ -26,6 +39,6 @@ export function propulsion(){
     if(!s.output&&!s.heat)phase('待机')
   }
  }
- return {s,tick,toggle}
+ return {s,tick,toggle,report,retest,faults:()=>p3Names.filter(id=>failed.has(id)),held:()=>failed.size>0}
 }
 export const driveText=s=>'主推 '+s.phase+' '+Math.round(s.output)+'%'

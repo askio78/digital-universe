@@ -39,6 +39,10 @@ export function readHull(d){
  }
  const missing=(id,at,title)=>add(id,at,'unknown',title,'无有效读数')
  const zoneAt=id=>{const z=dc?.zone(id);return z?zonePosition(z,fit):null}
+ for(const id of motor?.faults?.()||[]){
+  alerts.push({id,at:null,level:'critical',title:id+' · 推进器故障',
+   detail:'主推试车联锁 · 检修后单机复测',engine:id})
+ }
  let monitored=0
  for(const z of dc?.zones||[]){
   const t=dc.state(z.id),at=zonePosition(z,fit)
