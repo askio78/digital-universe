@@ -1,4 +1,4 @@
-import {C,group,box,title,pack} from '../reviews/flow-045/kit.js'
+import {C,group,box,title,pack} from './parts/model/primitives.js'
 import {S,X,Y,Z,N} from './escape.js'
 // Open ends join the pre-cut shop, observation bay and spine. Top and
 // bottom landings have no fixed ceiling/floor across the lift aperture.

@@ -1,6 +1,6 @@
-import {C,group,box,ball,tube,title,pack} from '../reviews/flow-045/kit.js'
+import {C,group,box,ball,tube} from './parts/model/primitives.js'
 import {person} from './gaiaPerson.js'
-import {ant} from '../reviews/crew-048/equipment.js'
+import {ant} from './parts/crew/equipment.js'
 import {ease,meal} from './gaiaSpec.js'
 const {ink,steel,edge,white,mint:m,lab:a,clean:b,violet:v,drain:d}=C
 function carrier(g){

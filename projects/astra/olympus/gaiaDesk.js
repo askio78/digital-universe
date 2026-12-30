@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
-import {make} from '../reviews/crew-048/scenes.js'
+import {make} from './parts/crew/rooms.js'
 import {roster,palette,shifts} from './gaiaSpec.js'
 import {batches,clothes,displayTime} from './gaiaCrew.js'
 import {tasks} from './gaiaAnts.js'

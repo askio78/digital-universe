@@ -1,6 +1,6 @@
 import * as T from 'three'
-import {ink,navy,steel,white,ice,gold,rust,jade,silver,group,part} from '../reviews/hades-043/structure.js'
-import {intake as workshop} from '../reviews/hades-043/workshop.js'
+import {ink,navy,steel,white,ice,gold,rust,jade,silver,group,part} from './parts/model/structure.js'
+import {intake as workshop} from './parts/model/intake.js'
 import {lifts,apron,upper,lockLevels} from './hadesSpec.js'
 import {serial,laneTitle} from './hadesLedger.js'
 

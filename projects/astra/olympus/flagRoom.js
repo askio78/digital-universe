@@ -1,9 +1,9 @@
 import {fit} from './flagWall.js'
-import {T,group,box,tube,line,pack,pane,ball,steel,ink,slate,white,edge,navy,orange,light,clean,mint,alu,paper,gold,violet,dark,coal,pi,both,cyl,ring,texture,face,nameplate,station,staff} from '../reviews/command-207/equipment.js'
+import {T,group,box,tube,pack,steel,ink,slate,edge,navy,orange,light,gold,coal,pi,both,ring,texture,face,nameplate,station} from './parts/bridge/consoles.js'
 // D++ production fork of the approved room. The original comparisons stay reproducible.
 import {width,outer,forward,foreEdge,helm,ramp,cross,aftStair,midStair,table,rim,turn,stations,rails} from './flagFloor.js'
-import {band} from '../reviews/flagship-208/design.js'
-import {ice,amber,fire,cyan,copper,chrome,midnight,iron,galaxy,boards,beam,plank,holoTable} from '../reviews/flagship-208/systems.js'
+import {band} from './parts/bridge/seating.js'
+import {ice,amber,cyan,copper,chrome,midnight,iron,boards,beam,plank,holoTable} from './parts/bridge/instruments.js'
 const strip=ice
 function surface(g,x,z,y,w,d,top=0x394e60){
  box(g,coal,x,y-.105,z,w,.18,d)

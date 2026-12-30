@@ -1,5 +1,5 @@
 import * as T from 'three'
-import {ink,navy,steel,white,ice,gold,rust,jade,silver,group,part,housing,truss} from '../reviews/hades-043/structure.js'
+import {ink,navy,steel,white,ice,gold,rust,jade,silver,group,part,housing,truss} from './parts/model/structure.js'
 import {cleanRoom,personnel,sign,layer,deckLayer,wellLayer,trackLayer,outerLayer} from './hadesInterior.js'
 import {rail,internal,pointFor,lockDoors,legs,serviceOrigin,serviceStroke} from './hadesSpec.js'
 import {releaseAt} from './hadesLedger.js'

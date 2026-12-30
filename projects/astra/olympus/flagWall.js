@@ -10,10 +10,10 @@ function front(g,d){
  box(g,steel,d*4.65,2.833,1.303,.43,.137,.243)
  box(g,ice,d*4.65,2.734,1.324,.355,.055,.177,true)
 }
-import {T,group,box,face,texture} from '../reviews/command-207/equipment.js'
-import {pi,both,steel,edge,slate,navy,ink,coal} from '../reviews/command-207/equipment.js'
-import {ice,amber,chrome,copper,midnight,iron,beam} from '../reviews/flagship-208/systems.js'
-import {faceX,faceY,faceZ,span,rise,frame,cornice} from '../reviews/bulkhead-209/spec.js'
+import {T,group,box,face,texture} from './parts/bridge/consoles.js'
+import {pi,both,steel,edge,slate,navy,ink} from './parts/bridge/consoles.js'
+import {ice,amber,chrome,copper,midnight,iron,beam} from './parts/bridge/instruments.js'
+import {faceX,faceY,faceZ,span,rise,frame,cornice} from './parts/bridge/wall.js'
 
 // A closed faceted armour return on each side of the existing frontal opening.
 // Positive Z faces aft. No extra window, screen or change to the weather skin.

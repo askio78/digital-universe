@@ -1,5 +1,5 @@
 import {bays,pressure as P,compound} from './flagSpec.js'
-import {dtClose} from '../reviews/panorama-210/protection.js'
+import {dtClose} from './parts/bridge/panes.js'
 export const windowStatus={sound:'双层正常',outer:'外片失效',inner:'内片失效',probe:'测压失信',both:'贯穿失压'}
 const move=(a,b,d)=>a+Math.sign(b-a)*Math.min(Math.abs(b-a),d)
 export function flagWindows(dc){

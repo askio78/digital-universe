@@ -1,5 +1,5 @@
-import {C,T,group,box,tube,line,ball,pane,pack,cam,title,volume,mark,disc,hoop} from '../reviews/flow-045/kit.js'
-import {tag,floor,textFloor,pad,ant} from '../reviews/crew-048/equipment.js'
+import {C,T,group,box,tube,line,ball,pane,pack,cam,title,volume} from './parts/model/primitives.js'
+import {tag,floor,textFloor,pad} from './parts/crew/equipment.js'
 import {person} from './gaiaPerson.js'
 import {roster} from './gaiaSpec.js'
 import {worldPoint} from './passagePlot.js'

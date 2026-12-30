@@ -20,30 +20,13 @@ ANCHOR = "v0.44.0"
 BASE = "72ca795f1f998aa924118635bbd133e5eb4d59cd"
 REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "links", "limits")
 GEOMETRY = set("ZEUS FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR".split())
-# Actual build inputs outside olympus/ (including modules imported from reviews).
-EXTERNAL = ("build-olympus.mjs", "package.json", "package-lock.json",
-            "reviews/command-207/design.js","reviews/command-207/equipment.js","reviews/flagship-208/design.js",
-            "reviews/flagship-208/systems.js","reviews/bulkhead-209/spec.js","reviews/safety-211/spec.js","reviews/space-206/survey.mjs","reviews/panorama-210/protection.js",
-            "workbench/ship.js", "workbench/space.js", "reviews/hades-043/plan.js",
-            "reviews/hades-043/structure.js", "reviews/hades-043/workshop.js",
-            "reviews/crew-048/design.js",
-            "reviews/crew-048/equipment.js",
-            "reviews/crew-048/people.js",
-            "reviews/crew-048/scenes.js",
-            "reviews/expansion-046/section.js",
-            "reviews/flow-045/kit.js",
-            "reviews/flow-045/overview.js",
-            "reviews/flow-045/plan.js",
-            "reviews/gaia-048/design.js",
-            "reviews/gaia-048/people.js",
-            "reviews/gaia-048/rescue.js",
-            "reviews/gaia-048/scenes.js",
-            "reviews/hades-043/baseline.js",
-            "reviews/hades-043/illustration.js",
-            "reviews/hades-043/surface.js",
-            "reviews/poseidon-044/plan.js",
-            "reviews/zeus-050/design.js", "reviews/zeus-050/interfaces.js",
-            "reviews/zeus-050/model.js","reviews/rescue-201/design.js")
+# The application has no imports from reviews/. Keep the independent test fixtures pinned.
+BUILD = ("build-olympus.mjs", "package.json", "package-lock.json", "workbench/ship.js", "workbench/space.js",
+         "workbench/program.mjs")
+REFERENCES = ("reviews/space-206/survey.mjs", "reviews/crew-048/design.js", "reviews/gaia-048/design.js",
+              "reviews/panorama-210/protection.js", "reviews/hades-043/baseline.js",
+              "reviews/hades-043/plan.js", "reviews/poseidon-044/plan.js")
+EXTERNAL = BUILD + REFERENCES
 CORE = set("safety shipWatch powerLink pressure stores pilotLedger passages".split())
 RISKS = {"shared": "公共系统", "structure": "重大结构或跨区边界",
          "milestone": "里程碑", "uncertain": "无法界定影响"}
@@ -73,7 +56,8 @@ def read_table(path=DOCS / "modules.md"):
         for field, suffix in (("files", ".js"), ("tests", ".test.js")):
             for stem in row[field]:
                 key = REL + stem + suffix
-                if key in owners or not re.fullmatch(r"[a-zA-Z0-9_-]+", stem):
+                valid = r"[a-zA-Z0-9_-]+" if field == "tests" else r"(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+"
+                if key in owners or not re.fullmatch(valid, stem):
                     raise ValueError(f"归属重复或文件名无效 {key}")
                 owners[key] = code
     if not (GEOMETRY | {"UI", "NAV", "DC"}) <= groups.keys():
@@ -209,7 +193,8 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
         else:
             code = owners[key]
             direct.add(code)
-            if Path(key).stem in groups[code]["full"]:
+            # Moving an adopted part into the application must not loosen its full-test requirement.
+            if key.startswith(REL + "parts/") or key[len(REL):-3] in groups[code]["full"]:
                 reasons.append("共享实现 " + key)
     for code in direct:
         cases.update(groups[code]["cases"])
@@ -259,6 +244,10 @@ def commands(result):
     if result["node"]:
         files = shlex.join(["./" + k + ".test.js" for k in result["node"]])
         lines.append(f'(set -e; cd {REL}; for f in {files}; do node "$f"; done)')
+    if result["scope"] == "full":
+        lines.append(f"node --experimental-vm-modules {REL}acceptance/architecture.mjs")
+        lines.append(f"node {REL}acceptance/topology.mjs")
+        lines.append(f"python3 -B {REL}acceptance/test_workspace.py")
     for name in result["geometry"]:
         if name == "egress.mjs":
             lines.append("node " + REL + "acceptance/" + name)
@@ -326,7 +315,7 @@ def main():
         for k in args.paths:
             if k.endswith(".md") or k.startswith(("docs/", REL + "acceptance/")):
                 continue
-            changed.add(k if "/" in k else REL + k)
+            changed.add(REL + k if "/" not in k or k.startswith("parts/") else k)
     elif args.since:
         changed = stage_diff(args.since, last["commit"])
     else:

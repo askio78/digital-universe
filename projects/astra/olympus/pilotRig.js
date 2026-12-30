@@ -1,7 +1,7 @@
 // Installed hardware from the approved P-01 study. The dry X02 branch,
 // comparison boxes, drawings and projected routes are absent from the rig.
 import * as T from 'three'
-import {group,part,ink,navy,steel,silver,white,rust,ice,jade} from '../reviews/hades-043/structure.js'
+import {group,part,ink,navy,steel,silver,white,rust,ice,jade} from './parts/model/structure.js'
 import {pilot,join,volumes,stroke,routePoint,spoolLength} from './pilotSpec.js'
 import {pilotEnd} from './poseidon.js'
 import {spec} from './pilotLedger.js'

@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.51.5**　正式采用的部件登记在各组的 `parts/` 路径。该目录沿用原外部输入的全检要求。历史评审仍为验收对照和旧版复现依据，禁止运行代码反向导入。目录内路径可传给 `--paths`。
+
 **V0.51.4**　DRIVE 的单机报障和共用点火联锁接入 FLAG。改动任一模块或执行核心安全验收时，计划工具选取[整板与单机联测](../../../projects/astra/olympus/acceptance/moduleRelease.py)。涵盖双机、复测、失电、演练抢占与两板独立清除。
 
 **V0.51.3**　FLAG 接入板面目录、轮廓与测绘。改动该模块或执行核心安全验收时运行 [逐板联测](../../../projects/astra/olympus/acceptance/armourRelease.py)。涉及舰体建模、公共通行或主循环时执行全检。
@@ -27,7 +29,7 @@
 | NAV | 全舰路网、换乘与工作点 | navigation passagePlot routeGeometry passages pathfinder walkGuide jumpPads travelPanel lift rescueLift rescueRail | passages passagePlot navigation jumpPads lift | DC EVA RING | walk pads | routeGeometry passages pathfinder navigation walkGuide |
 | EVA | 气闸、换舷与回舱 | eva | eva safety | GRID DC NAV | pilot | eva |
 | MED | 医疗与轮值 | medicalSpec medicalDeck medicalRoute medicalIsolation medicalLedger medicalWatch medicalPlant medicalScenes medicalDesk | medicalDeck medicalRoute medicalIsolation medicalLedger medicalWatch medicalPlant | GAIA RING HAB HGR M02 NAV DC GRID TIME B1 | walk pads pressure energy | medicalRoute medicalPlant medicalIsolation |
-| GAIA | 盖亚、人员撤离与工蚁 | escape rescueRig gaiaCrew gaiaPerson gaiaPeople gaiaSpec gaiaAnts gaiaLane gaiaHome gaiaDeck gaiaDesk | escape gaiaCrew gaiaAnts gaiaLane gaiaHome | MED M02 G01 HAB RING DC NAV BOT CARGO GRID TIME R02 B1 FORGE | walk pads pressure energy | escape gaiaCrew gaiaHome |
+| GAIA | 盖亚、人员撤离与工蚁 | escape rescueRig gaiaCrew gaiaPerson gaiaPeople gaiaSpec gaiaAnts gaiaLane gaiaHome gaiaDeck gaiaDesk parts/crew/equipment parts/crew/figures parts/crew/habitat parts/crew/habitatView parts/crew/rooms parts/crew/roster parts/crew/transfer parts/crew/workers | escape gaiaCrew gaiaAnts gaiaLane gaiaHome | MED M02 G01 HAB RING DC NAV BOT CARGO GRID TIME R02 B1 FORGE | walk pads pressure energy | escape gaiaCrew gaiaHome |
 | HAB | A01 与 A02 住舱及公共段 | habitat quarters locker interior promenade capacity | locker | NAV RING DC | walk | — |
 | RING | 双环、接驳与转动 | loop rotation radial transfer | loop rotation transfer | NAV R02 HAB W05 | water | rotation |
 | G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk | crewWay lookout fieldDesk | NAV HAD M01 M02 | x02 pilot | — |
@@ -40,9 +42,9 @@
 | STOCK | 公共库存、迁移与持久化 | inventoryJournal stores water | stores water | W05 B1 P-01 HAD | water pilot intake | inventoryJournal stores water |
 | B1 | 密封箱轨与 LC-01 原座 | crossLine crossPanel crossRig | crossLine | P-01 HAD W06 STOCK | water pilot intake | — |
 | ORE | 得墨忒耳单批与下接双腔 | oreLedger oreCycle orePlant oreSpec oreRig oreDesk | oreLedger oreCycle orePlant oreRig | CARGO R02 W05 W06 FLOW FLIGHT HGR B1 GRID DC NAV STOCK | water flight | — |
-| FLOW | 洁污分流与旋转接口 | flowSpec flowJobs flowLedger flowPlant flowKit flowAssembly flowRig flowDesk | flowLedger flowJobs flowPlant flowRig | P-01 W05 W06 R02 RING M01 B1 GRID DC STOCK NAV | pilot water | — |
-| P-01 | 波塞冬试验管与预留接口 | pilotDesk pilotFlow pilotLedger pilotRig pilotSpec pilotView pipePlan poseidon | pilotFlow pilotLedger pilotRig pilotSequence poseidon | B1 HAD W05 STOCK | pilot | — |
-| HAD | 哈迪斯 X02 与侧取 | hades hadesCargo hadesDesk hadesInterior hadesLedger hadesModel hadesPlan hadesRig hadesSpec hadesTransit hadesView | hades hadesLedger hadesRig hadesTransit | B1 P-01 DC | intake x02 | — |
+| FLOW | 洁污分流与旋转接口 | flowSpec flowJobs flowLedger flowPlant flowKit flowAssembly flowRig flowDesk parts/model/flow parts/model/section | flowLedger flowJobs flowPlant flowRig | P-01 W05 W06 R02 RING M01 B1 GRID DC STOCK NAV | pilot water | — |
+| P-01 | 波塞冬试验管与预留接口 | pilotDesk pilotFlow pilotLedger pilotRig pilotSpec pilotView pipePlan poseidon parts/model/pipeLayout | pilotFlow pilotLedger pilotRig pilotSequence poseidon | B1 HAD W05 STOCK | pilot | — |
+| HAD | 哈迪斯 X02 与侧取 | hades hadesCargo hadesDesk hadesInterior hadesLedger hadesModel hadesPlan hadesRig hadesSpec hadesTransit hadesView parts/model/annotations parts/model/cargo parts/model/intake parts/model/intakeLayout parts/model/structure parts/model/surface | hades hadesLedger hadesRig hadesTransit | B1 P-01 DC | intake x02 | — |
 | PORT | 中空母港 C、短颈与三舰 | port portCabins portConsole portStructure portTransit fleet fleetModel fleetPlan harbour harbourModel harbourPlan | portStructure portTransit fleet harbour | B1 BERTH FRAME | berth | portStructure |
 | BERTH | 中央 01 泊位与试载 | berthControl berthDisplay berthEnvelope berthPanel berthRig berthSpec berthStudy | berthControl berthEnvelope berthRig | PORT B1 GRID | berth | — |
 | HGR | 上置双舷机库与机务 | hangarCabin hangarCargo hangarCrew hangarHud hangarModel hangars dock yard | hangarCargo hangarOps hangarWorks hangars | FLIGHT CARGO GRID | flight | hangars |
@@ -50,9 +52,9 @@
 | BOT | 工蚁、工具与检修 | arm ballDrive biped face jetDrive legDrive myrmidon reaction robotView workshop | arm ballDrive biped face jetDrive legDrive myrmidon reaction workshop | CARGO HGR | flight | — |
 | CARGO | 物流、加工、检疫与卸料 | backhaul cargoCell cargoDeck cargoView dispatch feeder freight isolation logisticsHull processWing quarantine receiving refining supply | backhaul cargoCell cargoDeck dispatch freight isolation processWing quarantine receiving refining | R02 STOCK FLIGHT | water | — |
 | DRIVE | 推进、点火与设备间 | engineering service serviceDrive nozzles propulsion p3Panel pulse | engineering propulsion pulse | GRID EVA FLAG | energy | — |
-| FLAG | D++ 全景指挥、双层承压、独立接应、态势台 | flagSpec flagFrame flagGlass flagWindows flagRig flagRescue flagDeck flagFloor flagRoom flagWall flagDesk holoSignals holoControl holoMesh holoRig holoModules armourShape armourPlates armourField armourWatch armourContour armourViewer armourDesk armourPlot armourConsole | flagSpec flagWindows flagRescue flagFloor crewLift holoSignals holoControl armourPlates armourField armourWatch | FRAME GRID DC NAV GAIA ZEUS UI | walk pressure energy pads | flagSpec flagWindows flagRescue flagDeck flagFloor |
-| UI | 界面、三维规划与剖视 | atlas bridge hud shipPlan workHud | hud shipPlan workHud | NAV | — | — |
-| ZEUS | 宙斯调度与雅典娜监督 | zeusPolicy zeusBays zeusRig zeusSignals zeusDispatch athena zeusRelief zeusDesk foreStructure forePressure foreRig forePower shortRescue shipBalance | zeusPolicy zeusBays zeusSignals zeusDispatch foreStructure forePressure forePower shortRescue shipBalance | TIME GRID DC NAV GAIA R02 MED BOT FORGE B1 STOCK | walk pressure energy | zeusPolicy zeusBays zeusDispatch athena zeusRelief foreStructure forePressure foreRig forePower shortRescue shipBalance |
+| FLAG | D++ 全景指挥、双层承压、独立接应、态势台 | flagSpec flagFrame flagGlass flagWindows flagRig flagRescue flagDeck flagFloor flagRoom flagWall flagDesk holoSignals holoControl holoMesh holoRig holoModules armourShape armourPlates armourField armourWatch armourContour armourViewer armourDesk armourPlot armourConsole parts/bridge/consoles parts/bridge/instruments parts/bridge/panes parts/bridge/pressure parts/bridge/seating parts/bridge/stations parts/bridge/wall | flagSpec flagWindows flagRescue flagFloor crewLift holoSignals holoControl armourPlates armourField armourWatch | FRAME GRID DC NAV GAIA ZEUS UI | walk pressure energy pads | flagSpec flagWindows flagRescue flagDeck flagFloor |
+| UI | 界面、三维规划与剖视 | atlas bridge hud shipPlan workHud parts/model/primitives | hud shipPlan workHud | NAV | — | — |
+| ZEUS | 宙斯调度与雅典娜监督 | zeusPolicy zeusBays zeusRig zeusSignals zeusDispatch athena zeusRelief zeusDesk foreStructure forePressure foreRig forePower shortRescue shipBalance parts/fore/airlocks parts/fore/computing parts/fore/fixtures parts/fore/interfaces | zeusPolicy zeusBays zeusSignals zeusDispatch foreStructure forePressure forePower shortRescue shipBalance | TIME GRID DC NAV GAIA R02 MED BOT FORGE B1 STOCK | walk pressure energy | zeusPolicy zeusBays zeusDispatch athena zeusRelief foreStructure forePressure foreRig forePower shortRescue shipBalance |
 | LOOK | 局部照明与材质 | lighting | — | — | — | — |
 
 ## 表外输入与现场检查

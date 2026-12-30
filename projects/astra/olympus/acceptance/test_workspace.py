@@ -18,7 +18,13 @@ class WorktreeTest(TestCase):
         self.repo.mkdir()
         self.dst = self.parent / '日常 开发'
         self.git('init', '-q')
-        for file in ['projects/astra/olympus/view.js', 'assets/olympus/index.html', 'docs/library/LOG.md',
+        for file in ['projects/astra/olympus/view.js','projects/astra/workbench/program.mjs',
+                     'projects/astra/build-olympus.mjs', 'projects/astra/package.json', 'projects/astra/package-lock.json',
+                     'projects/astra/reviews/hades-043/plan.js', 'projects/astra/reviews/poseidon-044/plan.js',
+                     'projects/astra/reviews/transit-219/verify.mjs','projects/astra/reviews/holo-214/extract.mjs',
+                     'projects/astra/reviews/space-206/survey.mjs', 'projects/astra/reviews/crew-048/design.js',
+                     'projects/astra/reviews/gaia-048/design.js', 'projects/astra/reviews/panorama-210/protection.js',
+                     'projects/astra/reviews/example/layout.js', 'assets/olympus/index.html', 'docs/library/LOG.md',
                      'docs/olympus/acceptance/modules.md', 'docs/olympus/plan-218/README.md',
                      'docs/olympus/transit-219/README.md','docs/olympus/transit-219/network.json',
                      'docs/olympus/transit-219/checks.json', 'LICENSE','SHA256SUMS','HANDOFF.md',
@@ -60,6 +66,8 @@ class WorktreeTest(TestCase):
         self.call('--create',self.dst,'--include','docs/olympus/art.pdf','--include','assets/olympus/archive')
         self.assertTrue((self.dst/'docs/olympus/art.pdf').is_file())
         self.assertTrue((self.dst/'assets/olympus/archive/old.jpg').is_file())
+        self.assertFalse((self.dst/'projects/astra/reviews/example/layout.js').exists())
+        self.assertTrue((self.dst/'projects/astra/reviews/hades-043/plan.js').exists())
         self.assertFalse((self.dst/'assets/olympus/model.glb').exists())
         self.assertEqual((self.dst/'HANDOFF.md').read_text(encoding='utf8'),'HANDOFF.md')
         self.assertEqual(self.git('rev-parse','HEAD',cwd=self.dst),self.git('rev-parse','HEAD'))

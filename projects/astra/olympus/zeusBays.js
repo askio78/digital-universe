@@ -1,7 +1,7 @@
 import {forePower,bankRating} from './forePower.js'
 import {shortLock,shortRescue} from './shortRescue.js'
 import {forePressure,cleanAir,matched} from './forePressure.js'
-import {decks,gates,study as S} from '../reviews/zeus-050/design.js'
+import {decks,gates,study as S} from './parts/fore/computing.js'
 export {decks,gates}
 export const stations=['zeusCore','athenaCore']
 export const cuts=d=>gates(decks[d<0?1:0])

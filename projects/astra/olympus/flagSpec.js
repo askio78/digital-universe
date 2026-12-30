@@ -1,6 +1,6 @@
 // Live hull datums. Keep the reviewed drawings immutable. Rated values below
 // are parameters of the simulation, not material certificates.
-import {bays,boxCases,flexure,gate,pressure} from '../reviews/safety-211/spec.js'
+import {bays,boxCases,flexure,gate,pressure} from './parts/bridge/pressure.js'
 export {bays,gate,pressure,flexure}
 export const frame=boxCases[1],rib={x:82.23,upper:32.68,lower:26.01}
 export const world=([x,y,z])=>[79+z,28.30+y,-x]

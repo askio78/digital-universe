@@ -1,6 +1,6 @@
-import {T,C,group,box,line,tube,pack,pane,ball,title,css} from '../reviews/flow-045/kit.js'
-import {tech,pi,stencil,color} from '../reviews/zeus-050/model.js'
-import {airlock,rescue,clamp} from '../reviews/rescue-201/design.js'
+import {T,C,group,box,line,tube,pack,pane,ball,title,css} from './parts/model/primitives.js'
+import {tech,pi,stencil,color} from './parts/fore/fixtures.js'
+import {airlock,rescue,clamp} from './parts/fore/airlocks.js'
 import {fore,partitions} from './foreStructure.js'
 const {mint,clean:blue,lab:gold,drain:red,white:ice,steel,edge,navy,ink}=C
 const floor=-1.7

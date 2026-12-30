@@ -1,6 +1,6 @@
 import {cleanAir,matched} from './forePressure.js'
 import {fore} from './foreStructure.js'
-import {airlock} from '../reviews/rescue-201/design.js'
+import {airlock} from './parts/fore/airlocks.js'
 
 export const shortLock=i=>({...cleanAir(),...fore[i],x:fore[i].xr,short:true,outer:0,inner:0,want:'',
  failed:false,cycles:0,receiver:false,armed:false,spare:3600,external:0,

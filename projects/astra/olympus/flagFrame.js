@@ -1,5 +1,5 @@
-import {T,box,group,ball,tube,pane,pack,nameplate,texture,face,both,pi,ink,slate,steel,edge,navy,alu} from '../reviews/command-207/equipment.js'
-import {bays,boxCases,gasket,layers} from '../reviews/safety-211/spec.js'
+import {T,box,group,ball,tube,pane,pack,nameplate,texture,face,both,pi,ink,slate,steel,edge,navy,alu} from './parts/bridge/consoles.js'
+import {bays,boxCases} from './parts/bridge/pressure.js'
 
 export {T,box,group,ball,tube,pane,pack,nameplate,texture,face,both,pi,ink,slate,steel,edge,navy,alu}
 export const cyan=0x57dffc,orange=0xff9a4c,green=0x56ebbc,red=0xff6350,ice=0xc5e0ee,yellow=0xffcf69,dark=0x0c1723,honey=0xda7330

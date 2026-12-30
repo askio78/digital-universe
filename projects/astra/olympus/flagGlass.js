@@ -1,8 +1,8 @@
 import * as AP from './armourPlates.js'
 // The actuators animate rigid leaves. Changing the viewing camera does not reset their positions.
-import {T,group,box,face,texture,pack,pane,steel,slate,ink,edge,navy,both,pi,coal,nameplate} from '../reviews/command-207/equipment.js'
-import {chrome,amber,ice,iron,midnight,copper,galaxy} from '../reviews/flagship-208/systems.js'
-import {slide,step,sheets} from '../reviews/panorama-210/protection.js'
+import {T,group,box,face,texture,pack,pane,steel,slate,ink,edge,navy,both,pi,nameplate} from './parts/bridge/consoles.js'
+import {chrome,amber,ice,iron,midnight,copper} from './parts/bridge/instruments.js'
+import {slide,step,sheets} from './parts/bridge/panes.js'
 import {layers,bays} from './flagSpec.js'
 const tint=[0x70e2fd,0x5ee2b1,0xffae57]
 function cladding(b,d,n){

@@ -1,6 +1,6 @@
 // Ship coordinates, metres, tonnes and kN. The ratings below are simulator
 // design inputs. Do not copy the HAD cantilever or K1 proof as a hull mass.
-import {decks,study} from '../reviews/zeus-050/design.js'
+import {decks,study} from './parts/fore/computing.js'
 import {cabinKPa as P} from './pressureSpec.js'
 import {footprint} from './medicalRoute.js'
 

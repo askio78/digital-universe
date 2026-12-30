@@ -1,4 +1,4 @@
-import {rows} from '../reviews/zeus-050/interfaces.js'
+import {rows} from './parts/fore/interfaces.js'
 import {manifest} from './crossLine.js'
 import {ledger,at} from './forgeLedger.js'
 import {steps} from './medicalLedger.js'

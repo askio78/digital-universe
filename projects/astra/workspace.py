@@ -7,7 +7,13 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[2]
 # Directory entries include future additions. Historic reviews used by audit.py stay available.
 DAILY = (
-    'projects/astra/', 'assets/olympus/index.html', 'docs/library/',
+    'projects/astra/olympus/', 'projects/astra/workbench/', 'projects/astra/workspace.py',
+    'projects/astra/build-olympus.mjs', 'projects/astra/package.json', 'projects/astra/package-lock.json',
+    'projects/astra/reviews/hades-043/', 'projects/astra/reviews/poseidon-044/',
+    'projects/astra/reviews/transit-219/', 'projects/astra/reviews/holo-214/extract.mjs',
+    'projects/astra/reviews/space-206/survey.mjs', 'projects/astra/reviews/crew-048/design.js',
+    'projects/astra/reviews/gaia-048/design.js', 'projects/astra/reviews/panorama-210/protection.js',
+    'assets/olympus/index.html', 'docs/library/',
     'docs/olympus/acceptance/', 'docs/olympus/plan-218/README.md',
     'docs/olympus/transit-219/README.md', 'docs/olympus/transit-219/network.json',
     'docs/olympus/transit-219/checks.json',

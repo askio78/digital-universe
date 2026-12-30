@@ -1,6 +1,6 @@
 // The approved installation centres are shared with the V0.43 review.
 // Metres in the parent ship, kilograms of M02 concentrate, active ship seconds.
-import {lifts,lockLevels,floor,legs,rail,internal,sites,shell,auxiliary,takeoff} from '../reviews/hades-043/plan.js'
+import {lifts,lockLevels,floor,legs,rail,internal,sites,shell,auxiliary,takeoff} from './parts/model/intakeLayout.js'
 import {slot} from './crossLine.js'
 import {releaseAt,clearAt,completeAt} from './hadesLedger.js'
 export {lifts,lockLevels,floor,legs,rail,internal,sites,shell,auxiliary,takeoff}

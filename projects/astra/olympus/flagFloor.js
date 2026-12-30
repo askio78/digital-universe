@@ -1,6 +1,6 @@
 // Same local datum as D++ geometry. u = -hull Z, v = hull X - 79.
 // One set of dimensions for steelwork, steps, handrails, seats and movement.
-import {seats} from '../reviews/flagship-208/design.js'
+import {seats} from './parts/bridge/seating.js'
 export const width=5.60,outer=7.24,forward=2.20,foreEdge=5.38,helm=12.00
 export const ramp={u:6.42,w:1.64,start:4.30,end:14.50,low:-.85,high:0}
 export const cross={half:3.9,front:.45,back:forward,from:-.85,to:-1.5}

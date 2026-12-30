@@ -1,4 +1,4 @@
-import {T,C,group,box,ball,tube,title,pack} from '../reviews/flow-045/kit.js'
+import {T,C,group,box,ball,tube,title} from './parts/model/primitives.js'
 import {roster,palette,depts} from './gaiaSpec.js'
 const dark=0x142335,joint=0x3e5162,seal=0x273440,trim=0xf67b32
 const rad=Math.PI/180

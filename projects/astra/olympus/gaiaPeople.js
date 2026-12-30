@@ -1,6 +1,6 @@
 import {height} from './flagDeck.js'
 import {person} from './gaiaPerson.js'
-import {group,title} from '../reviews/flow-045/kit.js'
+import {group,title} from './parts/model/primitives.js'
 import {worldPoint} from './passagePlot.js'
 // A camera can select a uniform mesh. It cannot create a second crew record.
 export function watchModels(scene,crew,fit){

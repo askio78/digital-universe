@@ -1,5 +1,5 @@
-import {T,box,group,title,css,pack,line} from '../reviews/flow-045/kit.js'
-import {deck,color,edge,ink,navy,steel,light,pi} from '../reviews/zeus-050/model.js'
+import {T,box,group,title,css,pack,line} from './parts/model/primitives.js'
+import {deck,color,edge,ink,navy,steel,light,pi} from './parts/fore/fixtures.js'
 import {installFore,openEnd} from './foreRig.js'
 import {structuralProof,hardware} from './foreStructure.js'
 import {loadCase} from './zeusBays.js'

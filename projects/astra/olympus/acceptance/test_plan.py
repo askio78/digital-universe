@@ -44,6 +44,17 @@ class Policy(unittest.TestCase):
                     if Path(k).stem in self.groups[group]["full"]:
                         self.assertEqual(result["scope"], "full")
 
+    def test_nested_parts(self):
+        for path, code in (("parts/bridge/panes.js", "FLAG"), ("parts/fore/airlocks.js", "ZEUS"),
+                           ("parts/crew/roster.js", "GAIA"), ("parts/model/intake.js", "HAD")):
+            short = cli("--paths", path, "--json")
+            self.assertEqual(short, cli("--paths", plan.REL + path, "--json"))
+            self.assertEqual(short["direct"], [code])
+            self.assertEqual(short["scope"], "full")
+        for k in self.graph:
+            if k.startswith(plan.REL) and not k.endswith(".test.js"):
+                self.assertFalse([ref for ref in self.graph[k] if "/reviews/" in ref], k)
+
     def test_anchor(self):
         anchor = plan.history()[0]
         self.assertEqual((anchor["commit"], anchor["scope"]), (plan.BASE, "full"))
@@ -89,7 +100,8 @@ class Policy(unittest.TestCase):
             result = self.pick(risks=[risk])
             self.assertEqual(set(result["node"]), self.tests)
             self.assertEqual(tuple(result["browser"]), CASES)
-            self.assertIn("--operations", " ".join(plan.commands(result)))
+            for required in ("--operations", "architecture.mjs", "topology.mjs", "test_workspace.py"):
+                self.assertIn(required, " ".join(plan.commands(result)))
             self.assertFalse(result["review"])
 
     def test_medical_and_crew_release_coverage(self):
