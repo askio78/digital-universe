@@ -4,6 +4,8 @@
 
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 
+运行提交 [7152b65](https://github.com/askio78/digital-universe/commit/7152b650ac7dc40191fa21332c3b0da5f6863674)。全舰程序验收、实页操作及本地和云盘回读复建均通过。[2.20 验收证据](docs/olympus/acceptance/history/v0.51.5.json) · [复验与回退](docs/olympus/maintenance-220.md#回退与复验)
+
 舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与本次整理待舰长复验。复验前不启动第 03 阶段施工。
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [评审说明](docs/olympus/transit-219/README.md)

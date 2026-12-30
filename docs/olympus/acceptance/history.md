@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-30 · 2.20 · 工程瘦身与架构整理
+
+[V0.51.5](https://github.com/askio78/digital-universe/tree/v0.51.5) · [7152b65](https://github.com/askio78/digital-universe/commit/7152b650ac7dc40191fa21332c3b0da5f6863674)　[完整验收证据](history/v0.51.5.json) · [六批记录](../maintenance-220.md)。运行入口与公共路网改动触发全检。135 个源码测试文件、10 组航次、14 项浏览器专项、跨版库存与同舰时导出通过。完整工程及六批源码均经本地和云端回读独立恢复。舰长复验与第 03 阶段施工另行确认。
+
 ## 2026-12-30 · 2.17 · 整板与单机告警
 
 [V0.51.4](https://github.com/askio78/digital-universe/tree/v0.51.4) · [706c01a](https://github.com/askio78/digital-universe/commit/706c01aad2039d159a95362e05663ec863ab5e98)　[完整验收证据](history/v0.51.4.json) · [操作与实拍](../flagship-514.md)。共享显示循环触发全检。134 个源码测试文件、13 项工具测试、10 组航次工况及专项验收通过。三联主推分别报障与复测，装甲按板件标红，原始测量和历史独立保留。实走、离线恢复和重建通过，待舰长复验。
