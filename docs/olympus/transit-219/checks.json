@@ -1,0 +1,564 @@
+{
+  "source": "v0.51.4",
+  "archive": "2.19",
+  "scope": "static review only",
+  "glb": "37aad92d6c8b6d111c0506ec2cffcf081134fd1a9edf091bd4a81ee1934daf53",
+  "triangles": 106359,
+  "planes": [
+    "指挥与主轴",
+    "双舷气闸",
+    "前环居住",
+    "后环生态与总仓",
+    "外廊与观测",
+    "物流与处理",
+    "左舷机库",
+    "右舷机库",
+    "舰腹母港",
+    "动力与挂载",
+    "哈迪斯 X02"
+  ],
+  "defaultHome": "HR-01",
+  "defaultRise": 24,
+  "nodes": 296,
+  "places": 138,
+  "edges": 322,
+  "special": 3,
+  "endpointError": 0,
+  "orderedPairs": 19044,
+  "maxCostDifference": 0.000007716284358139092,
+  "combinations": 48,
+  "roundtrips": 6624,
+  "portTracks": 33,
+  "portEndError": 0,
+  "bridgeSamples": 760,
+  "medicalDirections": 80,
+  "measures": {
+    "throat": 1.36,
+    "required": 1.4,
+    "folded": 0.81,
+    "turn": 2.38,
+    "swept": 2.2629740844813093,
+    "diametralMargin": 0.11703,
+    "bridgeStraightMargin": 0.25,
+    "hangarLifts": [
+      {
+        "end": -0.06000000000000005,
+        "depth": 1.38,
+        "margin": 0.13999999999999968,
+        "can": true
+      },
+      {
+        "end": -0.5910000000000002,
+        "depth": 0.8489999999999998,
+        "margin": 0.13999999999999968,
+        "can": true
+      }
+    ],
+    "cabins": [
+      {
+        "id": "O2",
+        "m": 352.15,
+        "cycles": 3,
+        "dualFailure": "hold"
+      },
+      {
+        "id": "M02",
+        "m": 337.6,
+        "cycles": 3,
+        "dualFailure": "hold"
+      },
+      {
+        "id": "forgeDuty",
+        "m": 349.09,
+        "cycles": 3,
+        "dualFailure": "hold"
+      },
+      {
+        "id": "forgeWatch",
+        "m": 354.15,
+        "cycles": 3,
+        "dualFailure": "hold"
+      },
+      {
+        "id": "forgeMill",
+        "m": 354.41,
+        "cycles": 3,
+        "dualFailure": "hold"
+      },
+      {
+        "id": "shopWater",
+        "m": 342.28,
+        "cycles": 3,
+        "dualFailure": "hold"
+      }
+    ]
+  },
+  "freight": [
+    72.90199999999999,
+    67.19000000000004
+  ],
+  "refuge": 30.520000000000003,
+  "scenarios": [
+    {
+      "task": "住舱去圆台",
+      "from": "room1",
+      "to": "brHolo",
+      "condition": "L01 主梯停用",
+      "normal": 276.6688200000001,
+      "metres": 276.76882000000006,
+      "via": [
+        "room1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax161",
+        "ax158",
+        "ax154",
+        "ax153.5",
+        "ax150",
+        "ax142",
+        "ax122",
+        "ax118",
+        "ax114",
+        "ax110.5",
+        "ax100",
+        "rescueLift",
+        "upperB",
+        "upper",
+        "brRear",
+        "brPaft",
+        "brPlock",
+        "brPin",
+        "emergency",
+        "brPstair",
+        "brPlower",
+        "brPtableBack",
+        "brHolo"
+      ]
+    },
+    {
+      "task": "舰桥两井共断",
+      "from": "bridge",
+      "to": "dc1",
+      "condition": "X100 两井共断",
+      "normal": 280.48204,
+      "metres": null,
+      "via": []
+    },
+    {
+      "task": "左列接应至 X154",
+      "from": "bridge",
+      "to": "ax154",
+      "condition": "X100 两井共断",
+      "normal": 99.95204,
+      "metres": 109.71204,
+      "via": [
+        "bridge",
+        "brPin",
+        "brPlock",
+        "brPhold",
+        "ax154"
+      ]
+    },
+    {
+      "task": "右列接应至 X158",
+      "from": "bridge",
+      "to": "ax158",
+      "condition": "X100 两井共断",
+      "normal": 103.95204,
+      "metres": 114.95204,
+      "via": [
+        "bridge",
+        "brPin",
+        "brFront",
+        "brSin",
+        "brSlock",
+        "brShold",
+        "ax158"
+      ]
+    },
+    {
+      "task": "主轴绕行 G01",
+      "from": "ax316",
+      "to": "engine",
+      "condition": "AX 中段隔离",
+      "normal": 216,
+      "metres": 259,
+      "via": [
+        "ax316",
+        "ax313",
+        "g313",
+        "HX-B",
+        "shopDoor",
+        "g387",
+        "ax387",
+        "ax431",
+        "ax524",
+        "engine"
+      ]
+    },
+    {
+      "task": "O2 护送至医务段",
+      "from": "O2",
+      "to": "asBed",
+      "condition": "M02／O2 原门封闭",
+      "normal": 337.05,
+      "metres": 352.15000000000003,
+      "via": [
+        "O2",
+        "co",
+        "co1",
+        "co2",
+        "co3",
+        "cUp",
+        "cs1",
+        "cs2",
+        "cs3",
+        "cDown",
+        "cb",
+        "cb1",
+        "cb2",
+        "ax321.45",
+        "ax318",
+        "ax316",
+        "ax313",
+        "ax309.5",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "door2",
+        "door3",
+        "washDoor",
+        "foreArc",
+        "asGate",
+        "asTurn",
+        "asRx",
+        "asAir",
+        "asBed"
+      ]
+    },
+    {
+      "task": "两处出口同时失效",
+      "from": "O2",
+      "to": "dc1",
+      "condition": "原门与共桥双断",
+      "normal": 84.72999999999999,
+      "metres": null,
+      "via": []
+    },
+    {
+      "task": "下层双井失去上口",
+      "from": "had1",
+      "to": "dc1",
+      "condition": "G01 全段隔离",
+      "normal": 89.96000000000001,
+      "metres": null,
+      "via": []
+    },
+    {
+      "task": "左舷机务医疗转运",
+      "from": "HL28.5shop",
+      "to": "asBed",
+      "condition": "左舷主梯停用",
+      "normal": 394.05,
+      "metres": 351.85,
+      "via": [
+        "HL28.5shop",
+        "HL28.5exit",
+        "HL28.5car1",
+        "HLlift1",
+        "ax303.4",
+        "ax268",
+        "ax245",
+        "ax201",
+        "R01-base",
+        "R01-car",
+        "R01",
+        "door0",
+        "door1",
+        "door2",
+        "door3",
+        "washDoor",
+        "foreArc",
+        "asGate",
+        "asTurn",
+        "asRx",
+        "asAir",
+        "asBed"
+      ]
+    },
+    {
+      "task": "右舷上层撤离",
+      "from": "HR-08",
+      "to": "dc1",
+      "condition": "右舷主梯停用",
+      "normal": 129.03,
+      "metres": 171.23,
+      "via": [
+        "HR-08",
+        "HR-07",
+        "HR-06",
+        "HR-05",
+        "HR41.5exit",
+        "HR41.5car1",
+        "HRlift1",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax321.45",
+        "ax324.5",
+        "ax334",
+        "dc1"
+      ]
+    },
+    {
+      "task": "A01 至左舷外门",
+      "from": "room1",
+      "to": "P01-out",
+      "condition": "正常通行",
+      "normal": 192.68,
+      "metres": 192.68,
+      "via": [
+        "room1",
+        "door0",
+        "R01",
+        "R01-car",
+        "R01-base",
+        "ax201",
+        "ax161",
+        "P01",
+        "P01-lock",
+        "P01-out"
+      ]
+    },
+    {
+      "task": "舱外换舷",
+      "from": "P01-out",
+      "to": "S01-out",
+      "condition": "正常通行",
+      "normal": 113.34582,
+      "metres": 113.34582,
+      "via": [
+        "P01-out",
+        "S01-out"
+      ]
+    },
+    {
+      "task": "右舷回舰至后环",
+      "from": "S01-out",
+      "to": "rack4",
+      "condition": "正常通行",
+      "normal": 413.955,
+      "metres": 413.955,
+      "via": [
+        "S01-out",
+        "S01-lock",
+        "S01",
+        "ax161",
+        "ax201",
+        "ax245",
+        "ax268",
+        "ax303.4",
+        "ax309.5",
+        "ax313",
+        "ax316",
+        "ax318",
+        "ax321.45",
+        "ax324.5",
+        "ax334",
+        "ax339",
+        "ax350",
+        "ax361",
+        "ax364",
+        "ax372",
+        "ax387",
+        "ax431",
+        "R02-base",
+        "R02-car",
+        "R02",
+        "depot",
+        "rack4"
+      ]
+    },
+    {
+      "task": "工位至密封接收窗",
+      "from": "shopWater",
+      "to": "B1",
+      "condition": "正常通行",
+      "normal": 121.23590999999998,
+      "metres": 121.23590999999998,
+      "via": [
+        "shopWater",
+        "M02",
+        "shopDoor",
+        "HX-B",
+        "g313",
+        "ax313",
+        "ax316",
+        "LC-01",
+        "landing",
+        "turn",
+        "aisle",
+        "Q01",
+        "junction",
+        "ramp",
+        "B1"
+      ]
+    },
+    {
+      "task": "母港至探索舰",
+      "from": "pc-axis",
+      "to": "ship0",
+      "condition": "中央 01 离泊",
+      "normal": 149.17874,
+      "metres": null,
+      "via": []
+    },
+    {
+      "task": "舰桥至 P3 检修",
+      "from": "bridge",
+      "to": "P3",
+      "condition": "P3 热态闭锁",
+      "normal": 565.95204,
+      "metres": null,
+      "via": []
+    },
+    {
+      "task": "前环接驳中断",
+      "from": "HL-01",
+      "to": "asRx",
+      "condition": "R01 同步车停运",
+      "normal": 327.75,
+      "metres": null,
+      "via": []
+    }
+  ],
+  "summary": {
+    "ok": {
+      "blocked": 0,
+      "unreachable": []
+    },
+    "lift": {
+      "blocked": 1,
+      "unreachable": []
+    },
+    "x100": {
+      "blocked": 2,
+      "unreachable": [
+        "brHolo",
+        "brPhold",
+        "brPsystems",
+        "brShold",
+        "brSsystems",
+        "bridge",
+        "emergency",
+        "bow"
+      ]
+    },
+    "ax": {
+      "blocked": 2,
+      "unreachable": [
+        "ax350"
+      ]
+    },
+    "g01": {
+      "blocked": 8,
+      "unreachable": [
+        "HX-A",
+        "HX-B",
+        "had1",
+        "had2",
+        "hadService",
+        "hadShift",
+        "hadGear",
+        "shelter",
+        "g245",
+        "g313",
+        "g387",
+        "M01",
+        "labWater",
+        "forgeDuty",
+        "forgeMill",
+        "forgeWatch",
+        "M02",
+        "shopWater",
+        "O2"
+      ]
+    },
+    "jam": {
+      "blocked": 2,
+      "unreachable": []
+    },
+    "both": {
+      "blocked": 17,
+      "unreachable": [
+        "forgeDuty",
+        "forgeMill",
+        "forgeWatch",
+        "M02",
+        "shopWater",
+        "O2"
+      ]
+    },
+    "hl": {
+      "blocked": 3,
+      "unreachable": []
+    },
+    "hr": {
+      "blocked": 3,
+      "unreachable": []
+    },
+    "r01": {
+      "blocked": 1,
+      "unreachable": [
+        "R01",
+        "room9",
+        "room10",
+        "room11",
+        "room12",
+        "room13",
+        "room14",
+        "room15",
+        "room16",
+        "mess",
+        "bayB",
+        "R01-arc",
+        "asRx",
+        "asBed",
+        "asSupply",
+        "asSafe",
+        "wash",
+        "room1",
+        "room2",
+        "room3",
+        "room4",
+        "room5",
+        "room6",
+        "room7",
+        "room8"
+      ]
+    },
+    "hot": {
+      "blocked": 1,
+      "unreachable": [
+        "P3"
+      ]
+    },
+    "dock": {
+      "blocked": 2,
+      "unreachable": [
+        "ship0"
+      ]
+    }
+  }
+}

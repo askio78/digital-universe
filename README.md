@@ -1,8 +1,8 @@
 # Digital Universe · 三维资产库
 
-**现役 V0.51.4　·　工程档案 2.18　·　母舰升级第 02 阶段待舰长复验**　自动诊断已记入待施工清单。先复验 D++，再由舰长决定是否评审第 03 阶段全舰实体通行。本次仅规划归档。
+**现役 V0.51.4　·　工程档案 2.19　·　第 03 阶段全舰实体通行二级评审**　舰长已确认 2.18 行动方针，批准第 03 阶段二级评审。D++ 仍待舰长复验。第三阶段方案待确认，未施工。
 
-[行动方针](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [工程计划表](docs/olympus/plan-218/Olympus-Plan-2.18.xlsx) · [20 项跟踪](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#audit) · [自动诊断](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)
+[旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [方案与复算](docs/olympus/transit-219/README.md) · [行动方针 2.18](docs/olympus/plan-218/README.md) · [自动诊断待建](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)
 
 **运行基线 V0.51.4　·　施工档案 2.17　·　D++ 整板与单机告警**　待舰长复验。全息台上，故障推进器或受损装甲板整件红色缓闪。保留 0.60 m 横向展示、三台独立定位、676 个现役板面和检修测绘。
 

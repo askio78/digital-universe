@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#091521">
+<title>奥林匹斯号 · 全舰实体通行工程 | 03 方案评审</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 46 46" width="42" aria-hidden="true"><g stroke="currentColor" stroke-width="1.45" fill="none"><circle cx="23" cy="23" r="16"/><ellipse cx="23" cy="23" rx="22" ry="7" transform="rotate(-32 23 23)"/><path d="M11 31 23 9l12 22-12-6z" fill="currentColor" stroke="none"/></g></svg><div>奥林匹斯号<small>OLYMPUS　/　01</small></div></div>
+<div class="title"><b>全舰实体通行</b><span>03　/　二级方案评审</span></div>
+<div class="stamp"><i></i> 2.19　待确认</div>
+<button data-action="about" class="icon" title="评审依据与操作说明" aria-label="评审依据与操作说明">?</button>
+<button data-action="full" class="icon" title="全屏" aria-label="全屏"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg></button>
+</header>
+<main>
+<section id="stage" aria-label="母舰三维路线总览">
+<canvas id="world" tabindex="0" aria-label="拖动旋转，滚轮缩放，右键平移，双击定位，R 看全舰"></canvas>
+<div id="veil">正在展开现役母舰与通行网…</div><div id="pins"></div>
+<div id="pose"><button data-camera="home">全舰</button><button data-camera="top">俯视</button><button data-camera="side">侧视</button><button data-camera="front">轴向</button><button data-action="auto" id="auto">自转</button></div>
+<div id="layers"><button data-action="skin" id="skin" title="切换透视、实体与隐藏">透视舰体</button><button data-action="tags" id="tags">标注</button><button data-action="cargo" id="cargo">箱轨 / 管线</button></div>
+<div id="focus"></div>
+<div id="tool"><button data-action="plus" title="放大">＋</button><button data-action="minus" title="缩小">−</button><button data-action="fit" title="适配本图">◎</button><button data-action="bare" title="隐藏或显示侧栏">◫</button></div>
+<div id="legend"></div>
+<div class="foot"><span id="scale"></span><span class="help">拖动旋转　·　滚轮缩放　·　右键平移　·　双击聚焦</span><span class="touch">单指旋转 · 双指缩放平移</span><b id="orientation">+X 舰尾　+Z 左舷</b></div>
+</section>
+<aside>
+<nav id="tabs"><button data-tab="issues">改造评审</button><button data-tab="trips">路线推演</button><button data-tab="custom">自选起终</button></nav>
+<section id="panel"></section>
+</aside>
+</main>
+<dialog id="info"><button class="icon" data-action="close" aria-label="关闭">×</button><div class="kicker">OLYMPUS　/　评审说明</div><h2>一艘母舰，一套通行规则</h2>
+<p>独立评审稿 2.19，读取 V0.51.4 母舰几何和导航数据。不会进入当前航次、移动角色、修改存档或批准施工。</p>
+<h3>怎么看</h3><p>点数字查现场，选“建议布置”看拟核验区域。以橙色标出建议，圈的大小仅用于辨识。进入路线推演切换工况，沿途光点按路径比例移动。自选起终可按编号、名称搜索，也可点图上站点选路。</p>
+<p>拖动旋转，右键平移，双击聚焦。手机用双指平移或缩放。R 回全舰，F 适配当前路线或现场，空格播放或暂停路线，Esc 退回清单。缩放标尺是正交投影的屏幕尺寸。</p>
+<h3>数据边界</h3><p>136 个常设目的地及 KB1、KB2 两处选装位。三维简化面来自原 GLB，默认 HR-01、母港 C 上抬 24 m、双环零相位。双环按弧长落点，D++ 叠加现役踏面高差。主图只画已登记中心线，B1 箱轨、P-01 管线和接应舱分开显示。</p>
+<p>按现役路网代价选路，环廊取实际弧长，其他段按三维折线求和，忽略门机等待。隔断按保守双向不可穿越处理。舱外换舷按 X161 上半周示意。接应舱仅在专项工况中单向计入，须有供电、气密、接收信号及逐人确认。光点播放不代表实测速度、载具姿态或疏散用时。</p>
+<p>未核准施工、新增开口或扩编。图上连通不能证明担架转弯、人员碰撞、队列、承载、气密或故障撤离已通过。正式施工前仍需舰长确认范围，并单列 D++ 复验。</p>
+<a href="https://github.com/askio78/digital-universe/blob/main/docs/olympus/transit-219/README.md" target="_blank" rel="noopener">方案与复算说明 ↗</a>　<a href="https://askio78.github.io/digital-universe/docs/olympus/plan-218/#walk" target="_blank" rel="noopener">行动方针 ↗</a></dialog>
+<script>window.addEventListener('error',()=>{const el=document.getElementById('veil');if(!el.hidden)el.innerHTML='<div style="padding:28px">三维初始化失败，请用支持 WebGL 2 的浏览器打开并启用硬件加速。<br><a href="https://askio78.github.io/digital-universe/docs/olympus/transit-219/overview.jpg">查看总览图 ↗</a></div>'});const MODEL=/*MODEL*/,NET=/*NET*/</script><script>/*CODE*/</script>
+</body></html>
