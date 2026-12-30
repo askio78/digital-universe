@@ -6,6 +6,8 @@
 
 Shift+B → 全息台 → 装甲测绘，或按 K 实走至圆台后按 E。正式航次手描或导入板内轮廓，离页前导出。冲击试验只在独立演练生效。H 收起，X 透视，Esc 逐层返回。
 
+运行提交 [b52221d](https://github.com/askio78/digital-universe/commit/b52221d1dc8e7f0c2d27337a75d96049cc9cbda4)。全舰程序验收、实页操作和两次独立重建通过。[2.16 验收证据](docs/olympus/acceptance/history/v0.51.3.json) · [验收历史](docs/olympus/acceptance/history.md)
+
 [V0.51.2](https://github.com/askio78/digital-universe/tree/v0.51.2) · [835f4c3](https://github.com/askio78/digital-universe/commit/835f4c3904dcaf0949976431b8719b291c54de01)。全舰程序验收、实页操作和两次独立重建通过。[2.15 验收证据](docs/olympus/acceptance/history/v0.51.2.json) · [验收历史](docs/olympus/acceptance/history.md)
 
 [V0.51.1](https://github.com/askio78/digital-universe/tree/v0.51.1) · [ccac30e](https://github.com/askio78/digital-universe/commit/ccac30ea778f897bcbfa71c71d4c1c044c1b5945) 全检和独立恢复通过。[验收证据](docs/olympus/acceptance/history/v0.51.1.json) · [同机位对照](docs/olympus/flagship-511.md)

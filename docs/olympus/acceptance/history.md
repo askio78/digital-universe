@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-30 · 2.16 · 逐板装甲破损测绘
+
+[V0.51.3](https://github.com/askio78/digital-universe/tree/v0.51.3) · [b52221d](https://github.com/askio78/digital-universe/commit/b52221d1dc8e7f0c2d27337a75d96049cc9cbda4)　[完整验收证据](history/v0.51.3.json) · [操作与实拍](../flagship-513.md)。共享模型和主循环触发全检。134 个源码测试文件、13 项工具测试、10 组航次工况与专项实走通过。三档各 676 个板面，跨缝、量测、随动、复测与历史留存均验证。圆台到各站往返共 6,624 组。完整包与末阶段源码分别重建通过。待舰长复验。
+
 ## 2026-12-29 · 2.15 · 全息态势台
 
 [V0.51.2](https://github.com/askio78/digital-universe/tree/v0.51.2) · [835f4c3](https://github.com/askio78/digital-universe/commit/835f4c3904dcaf0949976431b8719b291c54de01)　[完整验收证据](history/v0.51.2.json) · [操作和实拍](../flagship-512.md)。共享通行、配电和主循环触发完整验收。131 项源码测试、13 项工具测试、10 组浏览器工况，189 组定位和 6,624 组圆台往返。完整包和末阶段源码分别重建通过。待舰长复验高位横向视线与上版自由通行。
