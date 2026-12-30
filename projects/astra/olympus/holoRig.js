@@ -36,7 +36,7 @@ function install({k,spin,geometry,edge}){
  const mesh=new T.Mesh(geometry,material);mesh.renderOrder=2;hull.add(mesh)
  const lines=new T.LineSegments(edge,new T.LineBasicMaterial({color:0x80e6ff,transparent:true,opacity:.48,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}))
  lines.renderOrder=6;hull.add(lines)
- entries.push({k,spin,mesh,lines,uni})
+ entries.push({k,spin,mesh,lines,uni,geometry,edge})
 }
 const palettes={
  ring:[0x2eacfa,0x99eeff],truss:[0x258be2,0x6de4ff],drive:[0x239beb,0x96f3ff],
@@ -156,5 +156,5 @@ function update(enabled,inspect=false){
  for(let i=shown;i<icons.length;i++)for(const obj of Object.values(icons[i]))obj.visible=false
  return data
 }
-return {update,mount,entries}
+return {update,mount,entries,hull}
 }

@@ -1,5 +1,6 @@
 // One-way instruments. Coordinates in hull metres, never transformed by the viewer.
 // A zone highlight marks a reporting region, not a measured hole in a hull plate.
+import {plateAlerts} from './armourWatch.js'
 import {phaseNames} from './pressure.js'
 import {liftNames} from './pressureSpec.js'
 import {windowStatus} from './flagWindows.js'
@@ -32,7 +33,7 @@ export function zonePosition(z,fit){
 const recovery=new Set(['repair','fight','fill','test','ready','opening','purge','hold'])
 export function readHull(d){
  const {pressure:dc,windows,grid,flag,cores,portOps,boat,drive,rings,motor,watch}=d
- const alerts=[],fit=portOps?.s?.fit,w=grid?.s
+ const alerts=plateAlerts(d.armour),fit=portOps?.s?.fit,w=grid?.s
  const add=(id,at,level,title,detail='',size=[16,9,11],ring=null)=>{
   alerts.push({id,at,level,title,detail,size,ring})
  }
