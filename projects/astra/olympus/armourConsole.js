@@ -69,6 +69,7 @@ export function attachArmour(d){
   if(!flagDesk.open())flagDesk.show('holo')
   if(!flagDesk.open())return
   if(!projection.powered()){set(launch,'失电 · 暂停测绘');return}
+  projection.endDrill()
   if(projection.s.folded)projection.action('fold')
   sync()
   view??=viewer(d,state,map,orbit,$('Pointer'))

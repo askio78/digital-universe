@@ -85,7 +85,7 @@ if __name__=='__main__':
         records=result.pop('records')
         print('PASS fitted surface survey',result,flush=True)
         if len(sys.argv)==3 and sys.argv[1]=='--catalog':
-            data=dict(version='0.51.3',units='m',areas='m²',active=result['ids'],distribution=result['catalog'],
+            data=dict(version='0.51.4',units='m',areas='m²',active=result['ids'],distribution=result['catalog'],
                       common=516,rises=[18,24,30],panels=[records[key] for key in sorted(records)])
             with open(sys.argv[2],'w',encoding='utf-8') as out:
                 json.dump(data,out,ensure_ascii=False,separators=(',',':'))

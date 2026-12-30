@@ -1,4 +1,4 @@
-import {centre} from './holoControl.js'
+import {centre,drills} from './holoControl.js'
 import {colours,severity} from './holoSignals.js'
 import * as T from 'three'
 import {windowStatus} from './flagWindows.js'
@@ -12,6 +12,10 @@ const style=`
 #flagUI .holoData b{display:block;color:var(--signal);font-size:16px;letter-spacing:.5px}
 #flagUI .holoData .nums{font:12px/1.8 ui-monospace,monospace;color:#b6cfdf;white-space:pre-line}
 #flagUI .holoData small{font-size:11px;color:#85c5da}
+#flagUI .simBar{display:flex;pointer-events:auto;gap:4px;margin-top:7px}
+#flagUI .simBar[hidden]{display:none}
+#flagUI .simBar button{padding:0 10px;min-width:41px}
+#flagUI .simBar button[aria-pressed=true]{color:#ffbcac;border-color:#ff8069;background:#3e1e22}
 #flagUI .holoControls{margin-bottom:9px;display:flex;gap:6px;overflow:auto;touch-action:pan-x;scrollbar-width:none}
 #flagUI .holoControls button{color:#a5f7ec;border-color:#53d8ce77}
 #flagUI .holoControls [hidden],#flagUI .holoControls[hidden],#flagUI .holoData[hidden]{display:none}
@@ -27,7 +31,7 @@ const style=`
 @media(max-width:530px) and (min-height:660px){
  #flagUI .holoControls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
  #flagUI .holoControls button{padding:0 4px}
- #flagUI .holoControls [data-f=next][hidden]+button{grid-column:span 2}
+ #flagUI .holoControls:has([data-f=next][hidden]) [data-f=walkHolo]{grid-column:span 2}
 }
 @media(max-height:590px){#flagUI .holoData .nums,#flagUI .holoData small,#flagUI .fread{display:none}#flagUI .holoData{top:58px}#flagUI .ftop{top:5px!important}#flagUI .fbase{bottom:6px!important}}
 
@@ -66,7 +70,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  const q=s=>ui.querySelector(s)
  const pairs=Object.entries(views)
  ui.innerHTML='<div class="ftop"><div><small>OLYMPUS–01　/　D++</small><br><strong>全景式旗舰指挥中心</strong></div><div class="fr fb">'+btn('panel','安全台')+btn('return','返回')+'</div></div>'+
- '<div class="holoData" hidden><small>OLYMPUS　/　LIVE</small><b role="status"></b><div class="detail"></div><div class="nums"></div></div>'+
+ '<div class="holoData" hidden><small>OLYMPUS　/　LIVE</small><b role="status"></b><div class="detail"></div><div class="nums"></div><div class="simBar" hidden>'+btn('p3','01')+btn('p3-02','02')+btn('p3-03','03')+btn('plate','装甲板')+'</div></div>'+
  '<div class="fpanel" hidden><small>01　 /　PRESSURE</small><h3>三段双层承压窗</h3>'+row([['w0','左窗 P'],['w1','中窗 C'],['w2','右窗 S']])+
  '<p id="fglass"></p>'+row([['close','合拢'],['open','收起'],['all','全闭'],['none','全开'],['service','封堵检漏']])+
  '<p>装甲只防碎片。故障注入影响当前航次，连续点两次确认。</p>'+row([['outer','外层'],['inner','内层'],['probe','测压'],['both','双层贯穿']])+
@@ -75,28 +79,50 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  row([['cut','切换供电'],['manual','手轮模式'],['block','隔离 X100'],['refill','换装补给']])+
  '<p>失压后先穿压力服，服从现场压差联锁。在待援室到位后发舱。到站核对身份，人工清点。故障修复与复通使用 O 损管台。</p><hr>'+
  '<small>03　 /　LOCAL ACCESS</small>'+row([['pm','步行 PM-E'],['nav','步行航行席'],['watch','步行综合席'],['walkHolo','步行至圆台']])+'</div>'+
- '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="holoControls" hidden>'+btn('spin','自动旋转')+btn('xray','透视 X')+btn('home','横向复位')+btn('fold','收起 H')+btn('next','下一项')+btn('walkHolo','实走至圆台')+'</div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('nav','实走至航行区')+btn('board','实走至舰长席','primary')+'</div></div>'
+ '<div class="fbase"><div class="fmsg" role="status" hidden></div><div class="holoControls" hidden>'+btn('stern','舰尾')+btn('spin','自动旋转')+btn('xray','透视 X')+btn('home','横向复位')+btn('fold','收起 H')+btn('next','下一项')+btn('exercise','故障演练')+btn('walkHolo','实走至圆台')+'</div><div class="fread"></div><div class="fnav">'+pairs.map(([k,v])=>btn(k,v)).join('')+btn('nav','实走至航行区')+btn('board','实走至舰长席','primary')+'</div></div>'
  document.body.appendChild(ui)
  let view='capt',selected=1,d=1,pending='',until=0,drag=null,pan=0,tilt=0,zoom=1,last=0,oldStage
- let lastFrame='',lastRevision=-1
+ let lastFrame='',lastRevision=-1,stern=false,inDrill=false
  const open=()=>!ui.hidden
  function msg(s){q('.fmsg').hidden=false;q('.fmsg').textContent=s;until=performance.now()+4500}
- function look(k){view=k in views?k:'capt';pan=tilt=0;zoom=1;last=0;wake()}
+ function resetCamera(){stern=false;pan=tilt=0;zoom=1;last=0;wake()}
+ function look(k){
+  if(k!=='holo')projection.endDrill()
+  view=Object.hasOwn(views,k)?k:'capt';resetCamera()
+ }
+ function exercise(key){
+  if(!projection.drill(key)){msg('本航次有告警或投影失电，演练暂停');return}
+  resetCamera();inDrill=true;stern=!!drills[key].engine
+  if(!stern){zoom=.615;tilt=-.045}
+ }
  function show(k){
   lastFrame=''
   if(!available())return
   oldStage=command.room.visible
   document.body.classList.add('dpp');ui.hidden=false;command.room.visible=true;release();guide.stop()
-  look(k);q('.fpanel').hidden=!['gate','hold'].includes(k)
+  if(Object.hasOwn(drills,k)){look('holo');exercise(k)}
+  else look(k)
+  q('.fpanel').hidden=!['gate','hold'].includes(k)
  }
  function close(){
+  projection.endDrill();inDrill=false
   ui.hidden=true;document.body.classList.remove('dpp');pending='';drag=null
   command.room.visible=oldStage;wake()
  }
  function action(k){
+  if(Object.hasOwn(drills,k)){exercise(k);return}
+  if(k==='exercise'){
+   if(projection.s.drill){projection.endDrill();resetCamera()}
+   else exercise('p3')
+   return
+  }
+  if(k==='stern'){
+   const next=!stern;resetCamera();stern=next
+   projection.action(stern?'stern':'home');return
+  }
   if(k in views){look(k);if(k==='holo')q('.fpanel').hidden=true;return}
   if(['spin','xray','home','fold','next'].includes(k)){
-   projection.action(k);if(k==='home')look(view)
+   projection.action(k);if(k==='home'||k==='fold')resetCamera()
    wake();return
   }
   if(k==='return'){close();return}
@@ -152,7 +178,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  const keyButton=k=>q('[data-f="'+k+'"]')
  function readout(data){
   const {active:a,alerts,powered,time,bus,draw,temp,bridge,monitored,count,watts,rings}=data
-  const {xray,spinning,folded}=projection.s
+  const {xray,spinning,folded,drill}=projection.s
   const table=view==='holo',card=q('.holoData')
   card.hidden=!table&&(!a||!['capt','hall'].includes(view))
   q('.holoControls').hidden=!table
@@ -162,8 +188,22 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   keyButton('xray').textContent=xray?'实体 X':'透视 X'
   keyButton('fold').textContent=folded?'展开 H':'收起 H'
   keyButton('next').hidden=alerts.length<2
+  keyButton('stern').textContent=stern?'全舰':'舰尾'
+  keyButton('stern').setAttribute('aria-pressed',String(stern))
+  keyButton('exercise').textContent=drill?'结束演练':'故障演练'
+  keyButton('exercise').setAttribute('aria-pressed',String(!!drill))
+  q('.simBar').hidden=!drill
+  q('.nums').hidden=!!drill
+  if(drill){
+   keyButton(drill).setAttribute('aria-pressed','true')
+   card.style.setProperty('--signal','#ff957e')
+   q('.holoData small').textContent='独立演练　/　不写入本航次'
+   q('.holoData b').textContent=data.drill.engine?data.drill.engine+' · 推进器故障':'F04-P · 装甲板受损'
+   q('.holoData .detail').textContent=''
+   return
+  }
   if(card.hidden)return
-  card.style.setProperty('--signal',a?'#'+colours[a.level].toString(16):powered?'#7bf3d2':'#f4ba75')
+  card.style.setProperty('--signal',a?.plate?'#ff957e':a?'#'+colours[a.level].toString(16):powered?'#7bf3d2':'#f4ba75')
   const status=!powered?'投影失电':folded?'已收起':xray?'结构透视':'舰体投影'
   q('.holoData small').textContent='OLYMPUS  /  '+status+'　'+watts+' W'
   const title=a?severity[a.level]+' '+(alerts.indexOf(a)+1)+'/'+alerts.length+'　'+a.title:powered?'监测正常　'+monitored+' / '+count+' 区':'应急卸载 · 等待复电'
@@ -174,6 +214,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  }
  function render(now,data){
   if(!open())return
+  if(inDrill&&!data.drill){inDrill=false;resetCamera()}
   command.update(lift.cabin(),windows,dc,grid,true)
   const l=flag.by(d),c=windows.cells[selected]
   if(now-last>120||!last||lastRevision!==projection.s.rev){
@@ -183,7 +224,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
    if(now>until)q('.fmsg').hidden=true
    q('.fread').innerHTML='<span class="fu">'+views[view]+'　/　实时观察</span>　BR '+dc.state('BR').p.toFixed(1)+' kPa　'+(dc.s.id==='BR'?'隔离中':'')+
     '<span class="wide">　'+windows.cells.map(o=>o.name+' '+(o.kind==='sound'?Math.round(o.travel*100)+'%':windowStatus[o.kind])).join('　')+'　·　拖动环视　R 复位　⇧B 收起</span>'
-   if(view==='holo')q('.fread').textContent=data.active?.id.startsWith('plate-')?'板框标出受损板件　·　进入装甲测绘查看实际轮廓':innerWidth<=530?'拖动旋转与俯仰　·　光圈指示报告区域':'拖动旋转与俯仰　·　滚轮缩放　·　指示范围为报告分区'
+   if(view==='holo')q('.fread').textContent=data.drill?'独立演练　·　可切换 01、02、03 或装甲板':data.active?.plate?'整板标红　·　在装甲测绘中查看破损轮廓':data.active?.engine?'单机故障　·　选「舰尾」查看三联主推':innerWidth<=530?'拖动旋转与俯仰　·　R 复位':'拖动旋转与俯仰　·　滚轮缩放　·　R 复位　·　光圈指示报告分区'
    q('#fglass').textContent=c.name+'　'+windowStatus[c.kind]+'　夹层 '+(c.gap==null?'失信':c.gap.toFixed(1)+' kPa')+'\n装甲 '+Math.round(c.travel*100)+'%　'+(c.test?'保压检漏 '+Math.ceil(c.test)+' s':'双片各 180 mm　净间隙 62 mm')
    q('#flane').textContent=l.name+'　'+(l.feed?'母线':'独立电池')+'　'+(l.manual?'手轮':'电动')+'　'+(flag.isolated()?'X100 隔断':'双井在位')+
     '\n'+l.p.toFixed(1)+' kPa　气 '+l.air.toFixed(1)+' m³　电 '+l.kwh.toFixed(3)+' kWh\n热 '+l.heat.toFixed(2)+' MJ　单人值守估算 '+Math.floor(remaining(l)/60)+' min\n'+
@@ -192,16 +233,18 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   }
   const a=innerWidth/innerHeight
   if(view==='holo'){
-   const r=1.58*zoom*Math.max(1,1.10/a),e=.31+tilt
-   cam.position.set(centre[0]+Math.cos(.33)*r*Math.cos(e),centre[1]-.08+r*Math.sin(e),Math.sin(.33)*r*Math.cos(e))
-   cam.lookAt(centre[0],centre[1]-.08,0);cam.fov=35;cam.aspect=a;cam.updateProjectionMatrix()
+   const r=zoom*(stern?.413*Math.max(1,.68/a):1.58*Math.max(1,1.10/a)),e=(stern?.194:.31)+tilt
+   const offset=stern?(622-340)/800:0
+   const x=centre[0]+Math.cos(projection.s.yaw)*offset,y=centre[1]-(stern?0:.08),z=-Math.sin(projection.s.yaw)*offset
+   cam.position.set(x+Math.cos(.33)*r*Math.cos(e),y+r*Math.sin(e),z+Math.sin(.33)*r*Math.cos(e))
+   cam.lookAt(x,y,z);cam.fov=35;cam.aspect=a;cam.updateProjectionMatrix()
   }else{
   const [x,y,z,rx,ry,f]=presets[view]
   cam.position.set(79+z,28.3+y,-(view==='hold'?x*d:x))
   cam.rotation.set(rx+tilt,Math.PI/2+(view==='hold'?ry*d:ry)+pan,0,'YXZ')
   cam.aspect=a;cam.fov=Math.min(109,Math.max(f,2*Math.atan(1.04/a)*180/Math.PI)*zoom);cam.updateProjectionMatrix()
   }
-  const key=[view,projection.s.rev,!projection.s.folded&&data.powered&&Math.floor(data.time*(projection.s.spinning?30:8)),innerWidth,innerHeight,pan,tilt,zoom,grid.powered('life'),dc.s.id,lift.cabin().open,
+  const key=[view,projection.s.rev,!projection.s.folded&&data.powered&&Math.floor(data.time*(projection.s.spinning?30:data.drill||data.alerts.some(a=>a.plate||a.engine)?24:8)),innerWidth,innerHeight,pan,tilt,zoom,grid.powered('life'),dc.s.id,lift.cabin().open,
    ...flag.lanes.flatMap(x=>[x.side,x.entry,x.exit,x.ticket?.state,x.at[1],x.cut]),
    ...windows.cells.flatMap(c=>[c.travel,c.kind,c.blind])].join('/')
   if(lastFrame===key)return
