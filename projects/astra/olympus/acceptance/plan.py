@@ -315,7 +315,7 @@ def main():
         for k in args.paths:
             if k.endswith(".md") or k.startswith(("docs/", REL + "acceptance/")):
                 continue
-            changed.add(REL + k if "/" not in k or k.startswith("parts/") else k)
+            changed.add(REL + k if "/" not in k or k.startswith(("parts/", "runtime/")) else k)
     elif args.since:
         changed = stage_diff(args.since, last["commit"])
     else:

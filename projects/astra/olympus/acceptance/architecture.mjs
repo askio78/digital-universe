@@ -20,7 +20,7 @@ export function inspect(){
  function scan(id){
   if(graph.has(id))return
   const body=read(id)
-  const specifiers=new vm.SourceTextModule(body,{identifier:id}).dependencySpecifiers
+  const specifiers=id.endsWith('.json')?[]:new vm.SourceTextModule(body,{identifier:id}).dependencySpecifiers
   const children=new Set()
   for(const s of specifiers){
    if(!s.startsWith('.')){

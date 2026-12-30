@@ -1,3 +1,4 @@
+import {version} from './release.js'
 import {remaining} from './forePower.js'
 import {frontNames} from './forePressure.js'
 import * as T from 'three'
@@ -289,7 +290,7 @@ export function zeusDesk({scene,renderer,d,change,chooseRoute,release,guide,wake
  }
  function paint(){
   const b=c.bays[idx],source=idx===1?A.feed:s.feed
-  set('Code',idx===2?'OLYMPUS–01     /     BR':(idx?'ATHENA    /    A':'ZEUS    /    Z')+'     ·     V0.51.4')
+  set('Code',idx===2?'OLYMPUS–01     /     BR':(idx?'ATHENA    /    A':'ZEUS    /    Z')+'     ·     V'+version)
   set('Title',idx===2?'舰桥  ·  指挥席':idx?'雅典娜  ·  独立监督':'宙斯  ·  核心调度')
   set('Sub',b?(b.d>0?'左舷':'右舷')+'  X'+b.x+'　/　'+b.mode+'　/　'+(b.drawer*1.1).toFixed(2)+' m':status())
   if(tab==='trim'){

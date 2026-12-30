@@ -46,6 +46,7 @@ class Policy(unittest.TestCase):
 
     def test_nested_parts(self):
         for path, code in (("parts/bridge/panes.js", "FLAG"), ("parts/fore/airlocks.js", "ZEUS"),
+                           ("runtime/motion.js", "NAV"), ("runtime/loop.js", "TIME"),
                            ("parts/crew/roster.js", "GAIA"), ("parts/model/intake.js", "HAD")):
             short = cli("--paths", path, "--json")
             self.assertEqual(short, cli("--paths", plan.REL + path, "--json"))

@@ -1,13 +1,22 @@
 // Test-only build, streamed to a disposable browser by walk.py. Never deployed.
 // Advance the production controller with deterministic time and omit GPU draws.
 import {build} from 'esbuild'
+import {stamp} from '../release.js'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 
 const dir=fileURLToPath(new URL('../',import.meta.url))
 const source=file=>readFileSync(dir+file,'utf8')
-const contents=source('view.js').replaceAll('requestAnimationFrame(animate)','')+`
+const entry=source('view.js')
+if(entry.split('requestAnimationFrame(animate)').length!==3)throw Error('请同步核对实页帧调度与验收入口')
+const contents=entry.replaceAll('requestAnimationFrame(animate)','')+`
 import {point as platePoint,center as plateCenter} from "./armourPlates.js"
+import {ship} from "./hull.js"
+import {observe,evidence} from "./zeusSignals.js"
+const {renderer,portOps,grid,cores,person,backup,systems,engineState,pressure}=assembly
+const {devices,projector,projection,changeWatch,zeus,antsOnBoard,watch,crew,medical,homeWatch,damage,guide,ore,forge,position}=stations
+const {repair,rail,escape,xport,climb,car,skyLift,lock,air,boat,flight}=transit
+const {mission,monitor,intake,pipe}=freight
 renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
@@ -16,7 +25,7 @@ window.checkShip={
  holo:()=>({...projection.sample(),...projection.s,visible:projector.mount.visible,
   groups:projector.entries.map(({k,spin,mesh})=>[k,spin,mesh.geometry.attributes.position.count/3,mesh.rotation.x]),
   position:projector.mount.position.toArray(),inShip:!!ship.getObjectByName(projector.mount.name)}),
- turn:a=>{yaw=a;pitch=0},eye:()=>deck.cam.position.y,
+ turn:a=>{cameraState.yaw=a;cameraState.pitch=0},eye:()=>travelState.deck.cam.position.y,
  relief:(...a)=>changeWatch.run(...a),
  archive:read=>changeWatch.archive(read),
  dispatch:(kind,...p)=>zeus[kind](...p),
@@ -29,7 +38,7 @@ window.checkShip={
  escape:(...a)=>a.length?escape.configure(...a):escape.state,
  isolate:id=>damage.start(id,'fire',true),evac:()=>damage.retreat(),
  read:()=>({
-  xyz:[person.x+rail.shift,person.y,person.z],ready:inside,
+  xyz:[person.x+rail.shift,person.y,person.z],ready:travelState.inside,
   riding:!!(escape.state.trip||xport.riding()||backup.moving()||rail.moving||portOps.s.trip||climb.motion()||car.moving||skyLift.moving||person.y!==person.target),
   eva:lock.outside(),auto:air.auto,pressure:air.pressure,stop:portOps.s.stop,
   active:guide.walking,selected:guide.target?.id,visited:[...guide.visited],
@@ -59,4 +68,4 @@ window.checkShip={
 window.checkShip.tick()
 `
 const bundle=await build({stdin:{contents,resolveDir:dir,sourcefile:'view.js'},bundle:true,format:'iife',write:false})
-process.stdout.write(source('index.html').replace('/*JS*/',()=>bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')))
+process.stdout.write(stamp(source('index.html')).replace('/*JS*/',()=>bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')))

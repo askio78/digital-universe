@@ -1,6 +1,6 @@
 """Isolated continuous watch, real controls and six non-jump egress routes."""
 from pathlib import Path
-from walk import SHELL, WALK, EVACUATE, sync_playwright
+from walk import VERSION, SHELL, WALK, EVACUATE, sync_playwright
 import os, shutil, sys
 html = Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[4]/'assets/olympus/index.html'
 
@@ -94,7 +94,7 @@ def shifts(browser,errors):
 def product(browser,errors):
     for w in [1440,390]:
         p=page(browser,errors,True,w)
-        assert 'V0.51.4' in p.title()
+        assert 'V'+VERSION in p.title()
         assert p.evaluate('!window.checkShip')
         for code in ['page/work','page/home','trial','admit','page/joint','page/crew']:
             p.locator(('#ggNav ' if code.startswith('page/') else '')+'[data-gg="'+code+'"]').click()

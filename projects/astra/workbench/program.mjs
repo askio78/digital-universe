@@ -30,7 +30,7 @@ export function checkProgram(inputs){
  const graph=new Map()
  for(const [file,{imports}] of Object.entries(inputs)){
   if(file.startsWith('node_modules/'))continue
-  if(!file.startsWith('olympus/')&&!['workbench/ship.js','workbench/space.js'].includes(file))
+  if(!file.startsWith('olympus/')&&!['package.json','workbench/ship.js','workbench/space.js'].includes(file))
    throw Error('未登记的运行依赖 '+file)
   if(file.startsWith('olympus/acceptance/')||file.endsWith('.test.js'))
    throw Error('测试代码进入运行页 '+file)

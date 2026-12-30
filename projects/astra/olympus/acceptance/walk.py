@@ -9,6 +9,7 @@ written, and the browser receives no network responses except this build.
 from pathlib import Path
 from subprocess import check_output
 import os
+import json
 import shutil
 # Resolve options before loading Playwright or building the temporary scene.
 if __name__ == "__main__":
@@ -18,6 +19,7 @@ if __name__ == "__main__":
 from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
+VERSION = json.loads((HERE.parents[1] / "package.json").read_text(encoding="utf8"))["olympus"]["version"]
 SHELL = check_output(["node", "probe.mjs"], cwd=HERE)
 WALK = r"""
 id => {

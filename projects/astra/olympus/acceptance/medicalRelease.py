@@ -1,6 +1,6 @@
 """AS: use the ship controls, then exercise the uninstrumented product."""
 from pathlib import Path
-from walk import SHELL,WALK,sync_playwright
+from walk import VERSION, SHELL,WALK,sync_playwright
 import os,shutil,sys
 page=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parents[4]/'assets/olympus/index.html'
 def start(browser,errors,prod=False,width=1380):
@@ -42,7 +42,7 @@ def physical(b,errors):
 def product(b,errors):
     for width in [1440,390]:
         p=start(b,errors,True,width)
-        assert 'V0.51.4' in p.title() and p.evaluate('!window.checkShip')
+        assert 'V'+VERSION in p.title() and p.evaluate('!window.checkShip')
         def tap(code):p.locator('[data-md="'+code+'"]').click()
         tap('page/ward');tap('source/3');tap('reserve')
         assert p.evaluate('mdPanel.scrollWidth<=mdPanel.clientWidth+1')

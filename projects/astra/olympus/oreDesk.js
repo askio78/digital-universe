@@ -1,3 +1,4 @@
+import {version} from './release.js'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
 import {T,C,V,group,box,pack,title} from './flowKit.js'
 import {buildRack} from './flowRig.js'
@@ -78,7 +79,7 @@ export function oreDesk({plant,renderer,position,inside,guide,wake,release,choos
  const desk=document.createElement('section')
  desk.id='dmDesk';desk.hidden=true;document.body.append(desk)
  desk.innerHTML=`<div id="dmStage"></div>
- <div id="dmHead"><div class="small">OLYMPUS–01　 /　 DEMETER　　 V0.51.4</div>
+ <div id="dmHead"><div class="small">OLYMPUS–01　 /　 DEMETER　　 V${version}</div>
  <h2 id="dmTitle"></h2><div id="dmLead"></div><div id="dmState"></div></div>
  <div id="dmBar">${btn('dmFit','取景复位')}${btn('dmFold','收起控制台')}${btn('dmExit','返回母舰')}</div>
  <aside id="dmPanel">
