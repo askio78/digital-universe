@@ -1,6 +1,10 @@
 # Digital Universe · 三维资产库
 
-**现役 V0.51.4　·　档案 2.17　·　D++ 整板与单机告警**　待舰长复验。全息台上，故障推进器或受损装甲板整件红色缓闪。保留 0.60 m 横向展示、三台独立定位、676 个现役板面和检修测绘。
+**现役 V0.51.4　·　工程档案 2.18　·　母舰升级第 02 阶段待舰长复验**　自动诊断已记入待施工清单。先复验 D++，再由舰长决定是否评审第 03 阶段全舰实体通行。本次仅规划归档。
+
+[行动方针](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [工程计划表](docs/olympus/plan-218/Olympus-Plan-2.18.xlsx) · [20 项跟踪](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#audit) · [自动诊断](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)
+
+**运行基线 V0.51.4　·　施工档案 2.17　·　D++ 整板与单机告警**　待舰长复验。全息台上，故障推进器或受损装甲板整件红色缓闪。保留 0.60 m 横向展示、三台独立定位、676 个现役板面和检修测绘。
 
 [01 号推进器演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/p3) · [整板演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/plate) · [正常全息台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/holo) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#walk/brHolo) · [施工与复验](docs/olympus/flagship-514.md) · [手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0514-Guide.pdf) · [工程计划第 88、89 页](docs/olympus/Olympus-V0514-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.4)
 
