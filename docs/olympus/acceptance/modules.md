@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.51.4**　DRIVE 的单机报障和共用点火联锁接入 FLAG。改动任一模块或执行核心安全验收时，计划工具选取[整板与单机联测](../../../projects/astra/olympus/acceptance/moduleRelease.py)。涵盖双机、复测、失电、演练抢占与两板独立清除。
+
 **V0.51.3**　FLAG 接入板面目录、轮廓与测绘。改动该模块或执行核心安全验收时运行 [逐板联测](../../../projects/astra/olympus/acceptance/armourRelease.py)。涉及舰体建模、公共通行或主循环时执行全检。
 
 **V0.51.2**　FLAG 接入原舰体投影与真实遥测。改动该模块时由计划工具选取 [圆台联动测试](../../../projects/astra/olympus/acceptance/holoRelease.py)。通行、主循环或供电公共代码变更按整舰范围验收。

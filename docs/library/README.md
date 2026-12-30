@@ -1,6 +1,12 @@
 # 数字宇宙 · 资产总目录
 
-**现役 V0.51.3　·　档案 2.16　·　D++ 逐板装甲破损测绘**　待舰长复验。原圆台上方 0.60 m 横向展示母舰。现役 676 个板面可选取、展开、跨缝描边和回看。火警、失压或巡检到访不会生成破口。
+**现役 V0.51.4　·　档案 2.17　·　D++ 整板与单机告警**　待舰长复验。全息台上，故障推进器或受损装甲板整件红色缓闪。保留 0.60 m 横向展示、三台独立定位、676 个现役板面和检修测绘。
+
+[01 号推进器演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/p3) · [整板演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/plate) · [正常全息台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/holo) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#walk/brHolo) · [施工与复验](../olympus/flagship-514.md) · [手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0514-Guide.pdf) · [工程计划第 88、89 页](../olympus/Olympus-V0514-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.4)
+
+Shift+B → 全息台 → 故障演练。点 01、02、03 或装甲板切换。R 回正，X 透视，H 收起，Esc 返回。真实告警会结束演练。本航次在 P3 台双确认报障与复测，在装甲测绘中手描或导入轮廓，离页前导出。 [板号和文件格式](../olympus/armour-513/README.md)。
+
+**历史 V0.51.3　·　档案 2.16　·　D++ 逐板装甲破损测绘**　待舰长复验。原圆台上方 0.60 m 横向展示母舰。现役 676 个板面可选取、展开、跨缝描边和回看。火警、失压或巡检到访不会生成破口。
 
 [逐板测绘](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour) · [跨缝演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour/seam) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#flagship/capt) · [实走到圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#walk/brHolo) · [施工与复验](../olympus/flagship-513.md) · [手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0513-Guide.pdf) · [工程计划第 86、87 页](../olympus/Olympus-V0513-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.3)
 

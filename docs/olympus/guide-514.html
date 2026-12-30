@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥林匹斯号 V0.51.4 · 全息模块告警复验手册</title>
+<style>
+@page{size:1200px 780px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#152c40;color:#102d40;font:18px/1.66 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{margin:20px auto;background:#f5f8f9;width:1200px;height:780px;position:relative;padding:38px 52px 42px;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:1.2px;font-weight:600}
+header{border-top:3px solid #126476;padding-top:12px;color:#125c6b}
+footer{position:absolute;bottom:24px;left:52px;right:52px;border-top:1px solid #b7ccd6;padding-top:12px;color:#516c7a;font-size:13px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:41px;line-height:1.35;margin:22px 0 24px;letter-spacing:1px;font-weight:700}
+h3{font-size:21px;color:#075f6a;line-height:1.46;margin:0 0 7px}
+p{margin:0 0 20px}
+a{color:#006670;text-decoration:none;border-bottom:1px solid #79aab0}
+img{width:100%;display:block}
+.split{display:grid;grid-template-columns:740px 1fr;gap:32px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dual h3{margin:16px 0 7px}
+figcaption{font-size:15px;line-height:1.6;margin-top:12px;color:#476375}
+kbd{display:inline-block;font:600 16px/1.7 monospace;padding:0 7px;background:#deebec;border:1px solid #b8d3d7;border-radius:4px;color:#0c5361}
+.cover{background:#081c2d;color:#effafd}
+.cover header,.cover a,.cover h3{color:#8ee2db}
+.cover header{border-color:#65cec7}
+.cover footer,.cover figcaption{color:#b0c9d8;border-color:#376072}
+.cover h1{font-size:46px;margin-top:18px}
+.cover p{color:#d0e1e9}
+.note{font-size:16px;border-left:3px solid #d28b3e;padding:3px 0 3px 14px}
+.red{color:#9c392d}.amber{color:#8f5013}
+.cols{display:grid;grid-template-columns:240px 1fr;gap:34px}
+.cols img{width:236px}
+.cols h3{margin-top:4px}
+table{width:100%;border-collapse:collapse;text-align:left;margin-bottom:22px;font-size:17px}
+th,td{border-bottom:1px solid #bfd2d8;line-height:1.6;padding:12px 15px}
+th{background:#10394e;color:#fff;font-weight:500}
+td:first-child{color:#065f69;font-weight:600;width:18%}
+td:nth-child(2){width:25%}
+@media print{section{margin:0}}
+@media screen and (max-width:1199px){section{width:100%;height:auto;padding:26px}footer{position:static;margin-top:20px}.split,.dual,.cols{display:block}img{max-width:800px}h1,h2,.cover h1{font-size:30px}figure{margin-bottom:18px}.cols img{margin-bottom:22px}table{font-size:14px}td,th{padding:7px}}
+</style>
+<section class="cover">
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 舰尾近景</span></header>
+<h1>一台推进器故障，只有它变红</h1>
+<div class="split"><figure><img alt="舰尾上方的 01 号机整体呈红色，另外两台保持蓝色" src="../../assets/olympus/versions/v0.51.4/p3-01.jpg"><figcaption>固定版本实页。红色覆盖 01 号机的外壳和喷口。图中使用系统的减少动态效果选项。</figcaption></figure><div><h3>先看 01 号机</h3><p>打开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/p3">舰尾演练</a>。确认左上角显示「独立演练」和 P3 / 01。上方机组呈红色，下方两台保持冰蓝。</p><h3>转到背面看</h3><p>拖动舰模或按方向键旋转。红色跟着同一台推进器转动。点「全舰」看它在整艘母舰上的位置。</p><h3>回到本航次</h3><p>点「结束演练」恢复原显示。正常航次不会预置故障。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 01　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 切换目标</span></header>
+<h2>换一台机，核对位置和编号</h2>
+<div class="dual"><div><img alt="左下方的 02 号机标红" src="../../assets/olympus/versions/v0.51.4/p3-02.jpg"><h3>切换至 02</h3><p>点演练栏里的 02。在这个角度，左下机组标红。原来的 01 号机立即恢复蓝色。</p></div><div><img alt="右下方的 03 号机标红" src="../../assets/olympus/versions/v0.51.4/p3-03.jpg"><h3>切换至 03</h3><p>点 03，右下方机组标红。换个角度后以机号为准。演练每次显示一台，本航次可以同时报告多台。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 02　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 装甲板</span></header>
+<h2>哪块板受损，就标红哪块板</h2>
+<div class="dual"><div><img alt="全息台中 F04-P 呈整块红色" src="../../assets/olympus/versions/v0.51.4/plate.jpg"><h3>圆台上看整板</h3><p>打开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/plate">整板演练</a>。F04-P 整板标红，同一块板上有多处损伤也只显示一次。相邻板有独立记录时才会一同标红。</p></div><div><img alt="装甲检修视图保留实测轮廓和分板结果" src="../../assets/olympus/versions/v0.51.4/measured.jpg"><h3>检修时看破损细节</h3><p>右图为跨缝测量样例。进入<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#armour">装甲测绘</a>可手描或导入轮廓，查看板内形状和面积。复测时核对板号，保留邻板与历史。离页前导出测绘。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 03　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 本航次</span></header>
+<h2>在试车台报障，在指挥室核对</h2>
+<div class="dual"><div><img alt="主推进试车台展开单机报障与复测" src="../../assets/olympus/versions/v0.51.4/report.jpg"><h3>登记本航次故障</h3><p>在<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#aft">P3 试车台</a>展开「单机报障与复测」。点 01 报障，核对机号，5 秒内再点确认。运行中的共用台架会先冷却，点火联锁生效。</p></div><div><img alt="本航次告警在原圆台的舰尾近景中标红" src="../../assets/olympus/versions/v0.51.4/live-p3.jpg"><h3>留在同一页面检查</h3><p>按 Shift+B，选「全息台」和「舰尾」。确认 P3 / 01。检修合格后在原试车台逐台确认复测，须待机、供电正常、动力间安全。解除后仍需人工点火。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 04　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 圆台与舰长席</span></header>
+<h2>抬头核对告警，低头查看细节</h2>
+<div class="dual"><div><img alt="舰长席视野中的本航次告警和圆台" src="../../assets/olympus/versions/v0.51.4/captain-p3.jpg"><h3>从舰长席看</h3><p>在同一页面点「舰长席」，核对告警栏和原圆台。全息船模仍在台面上方 0.60 m。切换观察视角时，人员留在原处。</p></div><div><img alt="同航次两块装甲板受损后的原位视图" src="../../assets/olympus/versions/v0.51.4/table.jpg"><h3>从台边看</h3><p>图中两块板来自同一次跨缝描边。多个告警并存时用「下一项」切换。光圈表示报告区域，整件红光表示识别到的板件或机组。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 05　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 操作与显示</span></header>
+<h2>旋转、透视与一键收起</h2>
+<div class="cols"><img alt="窄屏舰尾演练" src="../../assets/olympus/versions/v0.51.4/mobile-p3.jpg"><div><h3>近看与复位</h3><p>拖动舰模旋转或调整俯仰，滚轮缩放。点「舰尾」近看三联主推，点「全舰」或按 R 回到横向全舰。按 X 切换透视。</p><h3>红光与机号</h3><p>红光每 1.25 秒明暗变化一轮，暗时仍保留红色。系统选择减少动态效果时保持亮红。左上角同时显示机号或板号。</p><h3>收起与复电</h3><p>按 H 收起，投影从 120 W 转入 4 W 待机，再按 H 展开。失电时为 0 W。收起不消除本航次故障。</p><h3>演练退出条件</h3><p>收起、切离全息台、进入装甲测绘或失电都会结束演练。收到实际告警也会立即切回本航次。</p><p class="note">试车故障记录仅在当前运行中有效。刷新或另开页面会启动另一航次。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 06　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 待舰长复验</span></header>
+<h2>六项复验清单</h2>
+<table><thead><tr><th>项目</th><th>入口</th><th>核对要点</th></tr></thead><tbody><tr><td>独立演练</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/p3">舰尾 01</a></td><td>依次点 01、02、03。核对整台、机号与另外两台的颜色。</td></tr><tr><td>装甲告警</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/plate">单板演练</a></td><td>核对整块板面。进入测绘台后，确认演练没有写入本航次。</td></tr><tr><td>跨缝复测</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#armour/seam">装甲演练</a></td><td>复测 F04-P 后，F05-P 仍有记录。回看先前的两块板。</td></tr><tr><td>本航次</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#aft">试车台</a></td><td>双确认报障，在同一页按 Shift+B 查看。复测合格后核对解除。</td></tr><tr><td>实走返回</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#walk/brHolo">从舱内出发</a></td><td>关闭传送。按 K 到圆台，E 开台，H 收起。Esc 后原位返程。</td></tr><tr><td>视野与阶梯</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/capt">舰长席</a></td><td>判断远处亮度与遮挡。实走时离开引导线，检查两侧阶梯。</td></tr></tbody></table><p class="note">共用的功率、温度和舱压无法定位单台推进器。当前使用维修台确认的机号。单机复测不影响舱压、消防或装甲记录。</p><p><a href="https://github.com/askio78/digital-universe/blob/v0.51.4/docs/olympus/flagship-514.md">施工记录</a>　　 <a href="https://askio78.github.io/digital-universe/docs/olympus/armour-513/plates.json">板面目录</a>　　 <a href="https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0514-Plan.xlsx">工程计划第 88、89 页</a></p>
+<footer><span>奥林匹斯号　 ·　 V0.51.4　 /　 工程档案 2.17</span><span>整板与单机告警　　 07　 /　 07</span></footer>
+</section>

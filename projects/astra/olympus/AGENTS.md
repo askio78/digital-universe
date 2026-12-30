@@ -1,5 +1,9 @@
 # 奥林匹斯号长期建造原则
 
+## V0.51.4 整板与单机告警
+
+[工程档案](../../../docs/olympus/flagship-514.md)。holoModules 读取装甲板号与 P3 机号，只用整件几何。新旧版冲突时以整件显示为准。实际轮廓保留在 armourViewer 和外表面。propulsion 管理共用台架，p3Panel 登记逐机报障与合格复测。演练不得写入本航次，失电和实况告警结束演练。改动后联测 acceptance/moduleRelease.py、armourRelease.py 和 holoRelease.py。
+
 ## V0.51.3 装甲破损测绘
 
 [板号、数据与边界](../../../docs/olympus/armour-513/README.md)。在合批前登记实际表面，按机构局部坐标保存轮廓。复用 armourPlates、armourContour、armourField、armourWatch、armourViewer 和原圆台。失压、设备故障、巡检经过不能证明板件破损。演练、历史与本航次分开，不将测绘层写进实体导出或碰撞。验收含 armourRelease.py、holoRelease.py 和实页导入、复测、实走、恢复。

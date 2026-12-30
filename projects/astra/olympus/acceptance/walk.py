@@ -672,7 +672,10 @@ def accept(page, test):
         click("#exit")
         click("#prometheus")
         click('[data-pm-tab="2"]')
-        click("#pmDrive summary")
+        click("#pmDrive > summary")
+        assert page.is_visible("#ignite") and page.is_visible("#pmDrive #p3Service > summary")
+        assert page.locator("#p3Service button").count() == 3
+        assert not page.locator("#p3Service").evaluate("details=>details.open")
         page.locator("#throttle").press("End")
         click("#ignite", 150)
         assert energy()["motor"] == "运行"
