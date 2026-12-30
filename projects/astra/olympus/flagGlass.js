@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 // The actuators animate rigid leaves. Changing the viewing camera does not reset their positions.
 import {T,group,box,face,texture,pack,pane,steel,slate,ink,edge,navy,both,pi,coal,nameplate} from '../reviews/command-207/equipment.js'
 import {chrome,amber,ice,iron,midnight,copper,galaxy} from '../reviews/flagship-208/systems.js'
@@ -111,6 +112,7 @@ function createUnit(g,b,index,exploded){
    box(o,edge,s*(t.w/2-.015),0,0,.028,t.h,.063)
    box(o,steel,s*(t.w/2+.011),0,0,.022,.186,.046)
   }
+  AP.rect(o,"BR","BR-"+b.code+"-"+(d>0?"U":"D")+(n+1),b.name+" · "+(d>0?"上":"下")+"闸片 "+(n+1),"BR-"+b.code,2,-1,0,0,0,t.w,t.h,.048)
   plates.push({d,n,o})
  }
  // Pack only stationary details, never the moving leaves.

@@ -1,3 +1,4 @@
+import * as AP from '../olympus/armourPlates.js'
 import * as T from 'three'
 const P=Math.PI,H=P/2,steel=0x707d89,pale=0xa8b2b9,dark=0x394655,black=0x162333,orange=0xeb6928,bronze=0xb56f42,ice=0xffd597
 let unit
@@ -13,6 +14,7 @@ function hull(c,X,U,h,w,j=h,k=w){
  let pts=[],ids=[]
  for(const [x,b,d] of [[X,h,w],[U,j,k]])for(const [y,z] of [[1,.62],[.57,1],[-.57,1],[-1,.62],[-1,-.62],[-.57,-1],[.57,-1],[1,-.62]])pts.push(x,y*b,z*d)
  for(let i=0;i<8;i++){let n=(i+1)%8;ids.push(i,n,i+8,n,n+8,i+8)}
+ if(unit.name==="动力舱") AP.course(unit,"PM",X,pts,ids)
  for(let i=1;i<7;i++)ids.push(0,i+1,i,8,i+8,i+9)
  let g=new T.BufferGeometry;g.setAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(ids);g=g.toNonIndexed();g.computeVertexNormals();add(g,c,0)
 }
@@ -147,7 +149,7 @@ for(let x of [201,431]){
   const a=i*P/24,shape=new T.Shape(),b=a+P/24-.004
   shape.absarc(0,0,105,a,b,false);shape.absarc(0,0,93,b,a,true)
   const m=add(new T.ExtrudeGeometry(shape,{depth:20,bevelEnabled:false,curveSegments:4}),i%6===0?orange:i%2?steel:pale,x-10)
-  m.rotation.y=H
+  m.rotation.y=H;AP.ring(unit,x,i,m)
   const t=a+P/48
   function tile(c,dx,r,l,h,w){box(c,x+dx,r*Math.cos(t),r*Math.sin(t),l,h,w,t)}
   tile(dark,0,104.6,12,.45,8)

@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 import {powerDeck} from './powerDeck.js'
 import {hoists} from './hangars.js'
 import {buildWay,links} from './crewWay.js'
@@ -81,6 +82,7 @@ function shell(x,end,h,h2,w,w2,c,y=0){
    continue
   }
   idx.push(i,j,i+8,j,j+8,i+8)}
+ if(!y)AP.course(group,"F",x,points,idx)
  // The external armour courses have closed end faces. Retain each end
  // and cut only the two collar apertures traversed by the sealed carriers.
  for(const [offset,t] of [[0,x],[8,end]]){
@@ -360,11 +362,13 @@ for(let s of sides){
  box(steel,554,30,s*35,84,3,13)
  box(graphite,549,-20,s*39,96,12,12)
  for(let i=0;i<4;i++){
+  AP.rect(group,"PM","PM-"+AP.side(s)+"-R"+(i+1),"散热阵列护板","radiator"+s,2,s,515+i*23,-20,s*45,22,11,2)
   box(i===3?rust:steel,515+i*23,-20,s*45,22,11,2)
   for(let j of [-8,8])box(ink,515+i*23+j,-23,46*s,.9,.9,.6)
  }
  for(let i=0;i<3;i++){
   box(graphite,466+i*13,0,32*s,11,18,6)
+  AP.rect(group,"PM","PM-"+AP.side(s)+"-S"+(i+1),"动力舱侧板","motor"+s,2,s,466+i*13,0,35*s,10,16,2)
   box(i===1?rust:steel,466+i*13,0,35*s,10,16,2)
  }
 }

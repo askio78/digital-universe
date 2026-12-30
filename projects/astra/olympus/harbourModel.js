@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 import {berthRig} from './berthRig.js'
 import {seatOffset,travel01} from './berthSpec.js'
 import * as T from 'three'
@@ -92,6 +93,7 @@ function loopFrame(parent,rise){
   for(let i=end;i>=start;i--)shape.lineTo(...ring[i](hi))
   shape.closePath()
   const geo=new T.ExtrudeGeometry(shape,{depth:w,bevelEnabled:false}).rotateY(Math.PI/2)
+  if(builder===p&&end-start===5&&(hi===2.46||lo===-2.1))AP.arc(skin,rise,ring,x,w,start,end,lo,hi)
   builder.put(c,geo,x-w/2,0,0)
  }
  for(const start of [0,100]){

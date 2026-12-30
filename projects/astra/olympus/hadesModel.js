@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {zones,variants,links} from './hades.js'
@@ -12,7 +13,7 @@ export function batch(parent){
   if(q)g.applyQuaternion(q)
   g.translate(x,y,z)
   if(!groups.has(c))groups.set(c,[])
-  groups.get(c).push(g)
+  groups.get(c).push(g);return g
  }
  const box=(c,x,y,z,w,h,d)=>put(c,new T.BoxGeometry(w,h,d),x,y,z)
  // Bevelled plan and shoulders, Y vertical.
@@ -24,7 +25,7 @@ export function batch(parent){
    else shape.moveTo(u-s,v-s)
   }
   shape.closePath()
-  put(c,new T.ExtrudeGeometry(shape,{depth:h-2*s,bevelThickness:s,bevelSize:s,bevelSegments:1}).rotateX(-Math.PI/2),x,y-h/2+s,z)
+  return put(c,new T.ExtrudeGeometry(shape,{depth:h-2*s,bevelThickness:s,bevelSize:s,bevelSegments:1}).rotateX(-Math.PI/2),x,y-h/2+s,z)
  }
  function beam(c,a,b,w,d=w){
   const dir=V(b).sub(V(a)),q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir.clone().normalize())
@@ -36,7 +37,7 @@ export function batch(parent){
    parent.add(new T.Mesh(mergeGeometries(all),paints.get(color)))
   }
  }
- return {slab,box,beam,put,finish}
+ return {slab,box,beam,put,finish,parent}
 }
 function placard(parent){
  const cv=document.createElement('canvas');cv.width=1024;cv.height=192
@@ -89,7 +90,7 @@ export function armour(parent,live=false){
    box(iron,6.5,7.36,17.55,.68,3.58,.33)
    box(iron,6.5,4.03,17.55,.68,1.37,.33)
   }
-  slab(plate,0,s*9.77,0,36,1.5,33,5)
+  AP.cap(parent,"HX",s>0?"HX-T":"HX-B",s>0?"上盖":"下盖","HX"+s,slab(plate,0,s*9.77,0,36,1.5,33,5),s)
   slab(dark,0,s*10.58,0,20,.76,25,2)
   for(const k of [-1,1]){
    slab(iron,k*12.6,s*10.59,0,4.6,.8,23,1.2)
@@ -102,6 +103,7 @@ export function armour(parent,live=false){
    for(let j=-5;j<=5;j++)box(iron,k*19.98,j*1.22,s*6,.09,.5,4.5)
    for(const h of [-1,1]){
     if(live&&s>0&&h>0&&k<0)continue
+    AP.rect(parent,"HX","HX-"+AP.side(s)+(k>0?"A":"F")+(h>0?"U":"D"),"接收舱侧板","HX-side"+s,2,s,11.5*k,h*4.9,s*17.8,3,5,.36)
     box(plate,11.5*k,h*4.9,s*17.8,3,5,.36)
     box(red,11.5*k,h*4.9,s*18,1.2,5,.06)
     box(hot,k*8,h*1.46,s*17.77,2,.19,.18)

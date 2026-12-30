@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 import * as T from 'three'
 export const shaftX=309.5,roof=15
 export const above=p=>p.y>0&&p.y<=roof&&Math.abs(p.x-313)<7
@@ -142,7 +143,9 @@ export function lookout(root,b,sign,glass){
  for(const z of [52.16,57.85])for(const k of [-1,1])b(gold,313+5*k,15,z,.06,3.55,.13)
  const floor=new T.Group(),front=new T.Group();root.add(floor,front)
  for(let i=0;i<12;i++){
+  AP.rect(floor,"O1","O1-B"+(i+1),"观景台底护板","O1B",1,-1,307.5+i,13,55,.995,.15,6)
   block(floor,i%3?steel:dark,307.5+i,13,55,.995,.15,6)
+  AP.rect(front,"O1","O1-F"+(i+1),"观景台前护板","O1F",2,1,307.5+i,15,58.15,.995,3.78,.16)
   block(front,i%3?steel:dark,307.5+i,15,58.15,.995,3.78,.16)
  }
  return s=>{

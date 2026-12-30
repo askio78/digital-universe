@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 import * as T from 'three'
 import {batch} from './hadesModel.js'
 import {commissioned,levels,centres,prefix,label,workPose} from './hangars.js'
@@ -44,6 +45,7 @@ function doors(root,b){
    p.box(ink,0,0,15.5,16.02,5.66,.46)
    for(let j=-2;j<=2;j++){
     const y=j*1.09
+    AP.rect(p.parent,prefix(b.d),b.id+"-"+(k>0?"U":"D")+(j+3),b.id+" · 外闸帘板","gate"+b.id,2,1,0,y,15.79,15.77,1.026,.18)
     p.box(j===-2*k?steel:white,0,y,15.79,15.77,1.026,.18)
     for(const d of [-1,1]){
      p.box(rust,6.22*d,y,15.9,.78,1.02,.08)
@@ -165,6 +167,7 @@ function armour(p,d){
   for(let j=0;j<4;j++){
    const y=24.14+j*7.21
    for(const z of [49,57,66]){
+    {const c=prefix(d);AP.rect(p.parent,c,c+"-"+(k<0?"F":"A")+(j+1)+"-"+z,(k<0?"前壁":"后壁")+" · 第 "+(j+1)+" 排",c+"end"+k,0,k,x+1.59*k,y,z*d,.24,6.86,z===66?10:7.74)}
     p.box(j===1?steel:white,x+1.59*k,y,z*d,.24,6.86,z===66?10:7.74)
     if(j===1||j===2)for(let t=-2;t<=2;t++)
      p.box(ink,x+1.76*k,y+t*.81,z*d,.19,.55,4.6)
@@ -183,7 +186,7 @@ function armour(p,d){
  for(let i=0;i<6;i++){
   const x=273.5+i*17
   p.slab(ink,x,21.33,d*58,16.92,1.58,31.76,.75)
-  p.slab(silver,x,20.83,d*59,16.79,.6,29,.9)
+  AP.cap(p.parent,prefix(d),prefix(d)+"-B"+(i+1),"下护板 "+(i+1),prefix(d)+"floor",p.slab(silver,x,20.83,d*59,16.79,.6,29,.9),-1)
   p.box(rust,x,20.51,d*68,16.6,.15,1.9)
   for(const k of [-1,1])p.box(white,x+k*6,21.79,d*73.67,4.17,2.04,.85)
  }
@@ -194,7 +197,7 @@ function roof(p,d){
   p.slab(ink,x,48.33,d*58,16.96,1.37,31.76,.9)
   for(let j=0;j<3;j++){
    const z=47.36+j*10.51
-   p.slab(j===1?steel:white,x,49.03,d*z,16.76,.86,10.34,.47)
+   AP.cap(p.parent,prefix(d),prefix(d)+"-T"+(i+1)+(j+1),"顶盖 "+(i+1)+" 列 "+(j+1)+" 排",prefix(d)+"roof",p.slab(j===1?steel:white,x,49.03,d*z,16.76,.86,10.34,.47),1)
    if(j===1)for(const k of [-1,1]){
     p.box(black,x+k*4.1,49.47,d*z,6.62,.08,7.8)
     for(let l=-3;l<=3;l++)p.box(slate,x+k*4.1,49.55,d*(z+l),6.38,.13,.67)

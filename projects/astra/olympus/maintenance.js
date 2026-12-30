@@ -1,3 +1,4 @@
+import * as AP from './armourPlates.js'
 import {cell,frame,sideTool,wall} from './forgeSpec.js'
 import * as T from 'three'
 
@@ -193,6 +194,7 @@ export function maintenance(root,b,sign,glass,forge=false){
  const lamps=[]
  for(const x of [345.4,348.6,351.8]){
   b(ink,x,-1.91,-37.78,2.94,.16,2.85)
+  AP.rect(root,"O2","O2-0"+([345.4,348.6,351.8].indexOf(x)+1),"巡检甲板","O2",1,1,x,-1.77,-37.78,2.76,.16,2.64)
   b(steel,x,-1.77,-37.78,2.76,.16,2.64)
   for(const k of [-1,1]){
    b(amber,x+k*1.21,-1.67,-37.8,.07,.05,2.25)
