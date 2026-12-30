@@ -1,6 +1,12 @@
 # 数字宇宙 · 世界观与工程档案
 
-**现役 V0.51.2　·　档案 2.15　·　D++ 全息态势台**　待舰长复验。原圆台上方 0.60 m 横向展示本航次母舰，双环随动，故障和损伤按设备或报告分区定位。保留十六岗、三级甲板、双闸接应和上版通行修复。
+**现役 V0.51.3　·　档案 2.16　·　D++ 逐板装甲破损测绘**　待舰长复验。原圆台上方 0.60 m 横向展示母舰。现役 676 个板面可选取、展开、跨缝描边和回看。火警、失压或巡检到访不会生成破口。
+
+[逐板测绘](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour) · [跨缝演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour/seam) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#flagship/capt) · [实走到圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#walk/brHolo) · [施工与复验](flagship-513.md) · [手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0513-Guide.pdf) · [工程计划第 86、87 页](Olympus-V0513-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.3)
+
+Shift+B → 全息台 → 装甲测绘，或按 K 实走至圆台后按 E。正式航次手描或导入板内轮廓，离页前导出。冲击试验只在独立演练生效。H 收起，X 透视，Esc 逐层返回。 [板号和文件格式](armour-513/README.md)。
+
+**历史 V0.51.2　·　档案 2.15　·　D++ 全息态势台**　待舰长复验。原圆台上方 0.60 m 横向展示本航次母舰，双环随动，故障和损伤按设备或报告分区定位。保留十六岗、三级甲板、双闸接应和上版通行修复。
 
 [全息态势台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/holo) · [舰长席](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/capt) · [实走至圆台，按 K 开始](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#walk/brHolo) · [阶梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.2/#flagship/stairs) · [施工与验收](flagship-512.md) · [验收手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0512-Guide.pdf) · [工程计划第 84、85 页](https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0512-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.2)
 

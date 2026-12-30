@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奥林匹斯号 V0.51.3 · 逐板装甲测绘手册</title>
+<style>
+@page{size:1200px 780px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#152c40;color:#102d40;font:18px/1.66 "Noto Sans CJK SC","Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{margin:20px auto;background:#f5f8f9;width:1200px;height:780px;position:relative;padding:38px 52px 42px;break-after:page}
+section:last-child{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:1.2px;font-weight:600}
+header{border-top:3px solid #126476;padding-top:12px;color:#125c6b}
+footer{position:absolute;bottom:24px;left:52px;right:52px;border-top:1px solid #b7ccd6;padding-top:12px;color:#516c7a;font-size:13px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:41px;line-height:1.35;margin:22px 0 24px;letter-spacing:1px;font-weight:700}
+h3{font-size:21px;color:#075f6a;line-height:1.46;margin:0 0 7px}
+p{margin:0 0 20px}
+a{color:#006670;text-decoration:none;border-bottom:1px solid #79aab0}
+img{width:100%;display:block}
+.split{display:grid;grid-template-columns:740px 1fr;gap:32px}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.dual h3{margin:16px 0 7px}
+figcaption{font-size:15px;line-height:1.6;margin-top:12px;color:#476375}
+kbd{display:inline-block;font:600 16px/1.7 monospace;padding:0 7px;background:#deebec;border:1px solid #b8d3d7;border-radius:4px;color:#0c5361}
+.cover{background:#081c2d;color:#effafd}
+.cover header,.cover a,.cover h3{color:#8ee2db}
+.cover header{border-color:#65cec7}
+.cover footer,.cover figcaption{color:#b0c9d8;border-color:#376072}
+.cover h1{font-size:46px;margin-top:18px}
+.cover p{color:#d0e1e9}
+.note{font-size:16px;border-left:3px solid #d28b3e;padding:3px 0 3px 14px}
+.red{color:#9c392d}.amber{color:#8f5013}
+.cols{display:grid;grid-template-columns:240px 1fr;gap:34px}
+.cols img{width:236px}
+.cols h3{margin-top:4px}
+table{width:100%;border-collapse:collapse;text-align:left;margin-bottom:22px;font-size:17px}
+th,td{border-bottom:1px solid #bfd2d8;line-height:1.6;padding:12px 15px}
+th{background:#10394e;color:#fff;font-weight:500}
+td:first-child{color:#065f69;font-weight:600;width:18%}
+td:nth-child(2){width:25%}
+@media print{section{margin:0}}
+@media screen and (max-width:1199px){section{width:100%;height:auto;padding:26px}footer{position:static;margin-top:20px}.split,.dual,.cols{display:block}img{max-width:800px}h1,h2,.cover h1{font-size:30px}figure{margin-bottom:18px}.cols img{margin-bottom:22px}table{font-size:14px}td,th{padding:7px}}
+</style>
+<section class="cover">
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 总览</span></header>
+<h1>从全舰找到受损的那块装甲</h1>
+<div class="split"><figure><img alt="舰首两块受损板与全舰定位" src="../../assets/olympus/versions/v0.51.3/whole.jpg"><figcaption>运行版跨缝演练。舰首标出 F04-P，板内图展示轮廓，右侧列出本次涉及的两块板。</figcaption></figure><div><h3>先看一次跨缝破损</h3><p>打开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour/seam">舰首演练</a>，确认右上角写着「独立演练」。依次点 F04-P 和 F05-P，比较同一处破损在两块板上的范围。</p><h3>核对本航次</h3><p>点「回本航次」或打开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour">正式测绘台</a>。每种母港配装有 676 个可选板面。没有轮廓读数时，板件显示「未测」。</p><h3>保留现场</h3><p>正式记录取自手描或导入的测量轮廓。离页前请先导出测绘文件，以便复查。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 01　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 取点</span></header>
+<h2>沿破口边缘取点，跨过板缝</h2>
+<div class="split"><figure><img alt="三维近景中船首两块装甲上的七个测点" src="../../assets/olympus/versions/v0.51.3/trace.jpg"><figcaption>验收用七点轮廓，闭合前。F04-P 和 F05-P 之间的 1 m 间隙不会计入受损面积。</figcaption></figure><div><h3>选板并核实来源</h3><p>拖动舰体旋转，滚轮缩放。点选板面或从「板件档案」按编号查找。核实局部损失与损伤类别。</p><h3>从选中板起笔</h3><p>点「手描轮廓」，在上方近景中沿边缘依次点选。可跨同一装甲带的共面板。弧段、活动闸片或折角要分板记录。</p><h3>检查后闭合</h3><p>至少取三点，可「撤回一点」。点「闭合并登记」。图中测试输入分别得到约 17.094 和 11.753 m² 的贯穿面积。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 02　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 量测</span></header>
+<h2>分清受损面积、贯穿面积与包络</h2>
+<div class="dual"><div><img alt="舰首同一次冲击分别在两块装甲上着色" src="../../assets/olympus/versions/v0.51.3/joint.jpg"><h3>近看两块板的交界</h3><p>在舰首演练里点「近看选板」。F04-P 受损约 42.317 m²，F05-P 约 22.066 m²。黄色代表擦蚀，橙色代表凹损，橙红代表裂纹，红色代表贯穿。</p></div><div><img alt="局部贯穿轮廓、格点和板内坐标" src="../../assets/olympus/versions/v0.51.3/magnified.jpg"><h3>在展开图中点选格点</h3><p>点「放大破损」。F04-P 的贯穿部分约 12.844 m²。包络是围住贯穿格的矩形，可能包含空隙。重叠格只算一次。格距决定显示分辨率，窄裂纹可能漏采。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 03　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 跟踪</span></header>
+<h2>机构在转动，破损仍落在原板上</h2>
+<div class="dual"><div><img alt="前重力环两块弧板上的冲击演练" src="../../assets/olympus/versions/v0.51.3/ring.jpg"><h3>看随环转动的 RA-01</h3><p>打开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour/ring">重力环演练</a>。观察舰体坐标随时间变化，再看板内 U、V。切换 RA-02 或按 X 透视。曲板展开沿实际折面的边长计算。</p></div><div><img alt="换板复测后回看原始贯穿轮廓" src="../../assets/olympus/versions/v0.51.3/history.jpg"><h3>对照换板前后的记录</h3><p>在演练中点「换板复测」并核实板号，再次确认。邻板记录保留。点「查看历史」选取旧记录，点「返回当前」退出。回看只回放破损，机构继续运动。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 04　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 实舱</span></header>
+<h2>在圆台与舰长席核对同一条记录</h2>
+<div class="dual"><div><img alt="测试输入在原圆柱平台上的投影与板号" src="../../assets/olympus/versions/v0.51.3/table.jpg"><h3>从圆台查看</h3><p>打开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#walk/brHolo">实走引导</a>，按 K 沿路行走，到达后按 E 观察舰况。选择「装甲测绘」进入，点「返回圆台」查看告警。图中使用第 2 页测试输入。</p></div><div><img alt="舰长座位看向前窗、控制台和舰影" src="../../assets/olympus/versions/v0.51.3/captain.jpg"><h3>回到舰长席</h3><p>在同一航次切到舰长席查看。圆台上方 0.60 m 处为横向投影轴线。按 H 收起或展开，按 R 复位。另开<a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#flagship/capt">舰长席</a>可对照空白航次的前窗和主屏视野。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 05　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 便携操作</span></header>
+<h2>用手机查板，带走本次测绘记录</h2>
+<div class="cols"><img alt="390 像素宽的手机上展示 F04-P 的受损分布" src="../../assets/olympus/versions/v0.51.3/handheld.jpg"><div><h3>单指拖动，点按选板</h3><p>在上方三维图中拖动旋转，点按「＋」「−」调整距离。点「近看选板」核实边界。下方展开图可点选单个格点，「整板」恢复全幅。向下滚动查阅板档和记录。</p><h3>用同一种模式导入</h3><p>「导入测量」接收板内轮廓或测绘档案。带演练标记的文件只能在演练中使用。若板号、配装或板形不符，先核对源文件。相同测量编号不能重复入账。</p><h3>离页前导出，恢复时用空白记录</h3><p>点「导出测绘」保存 JSON。刷新后，在相同配装、相同模式的空白记录中导入，核对板号、面积和历史。若只想收起投影，点顶部「收起」，保留当前航次。</p><p class="note">O2 巡检臂能记录扫过板件的时间。现役探头没有连续测厚输出。舱压、火警和设备故障各自上报，不能由此判定外甲孔洞的位置或面积。</p></div></div>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 06　 /　 07</span></footer>
+</section>
+<section>
+<header><span>OLYMPUS–01　 /　 D++ 全景式旗舰指挥中心</span><span>舰长复验　 ·　 待舰长复验</span></header>
+<h2>按顺序完成六项复验</h2>
+<table><thead><tr><th>项目</th><th>入口或操作</th><th>核对要点</th></tr></thead><tbody><tr><td>识别板件</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour">本航次</a></td><td>核对当前配装的 676 个可选板面。没有读数的板显示「未测」。</td></tr><tr><td>跨缝量测</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour/seam">舰首演练</a></td><td>两板分别着色，板缝空白。重复原位冲击后核对重叠面积。</td></tr><tr><td>运动与透视</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#armour/ring">前重力环</a></td><td>拖动观察两侧，切到透视，再复位。确认轮廓跟随对应板件。</td></tr><tr><td>复测与留档</td><td>同一演练内操作</td><td>只复测一块，回看旧轮廓。导出后在空白演练恢复，核对历史。</td></tr><tr><td>通行和收起</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#walk/brHolo">从舱内出发</a></td><td>禁止传送。K 到圆台，E 开台，H 收起再展开。Esc 返回原位，自由走左右楼梯。</td></tr><tr><td>舰长视野</td><td><a href="https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.3/#flagship/capt">舰长席</a></td><td>检查前窗、全息投影和主屏。关闭投影后确认前方视野。</td></tr></tbody></table><p class="note">演练与本航次隔离。正式测绘记录只描述已测表面。换板复测只关闭该板的登记，实体维修、压力检漏和人员签收仍按原程序执行。</p><p><a href="https://github.com/askio78/digital-universe/tree/v0.51.3/docs/olympus/armour-513">测量格式与七点示例</a>　　 <a href="https://askio78.github.io/digital-universe/docs/olympus/armour-513/plates.json">板面目录</a>　　 <a href="https://askio78.github.io/digital-universe/docs/olympus/Olympus-V0513-Plan.xlsx">工程计划第 86、87 页</a></p>
+<footer><span>奥林匹斯号　 ·　 V0.51.3　 /　 工程档案 2.16</span><span>逐板装甲测绘　　 07　 /　 07</span></footer>
+</section>
