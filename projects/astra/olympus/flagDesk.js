@@ -28,12 +28,15 @@ const style=`
  #flagUI .holoControls{margin-bottom:4px}
  #flagUI:has(.fpanel:not([hidden])) .holoData{display:none}
 }
-@media(max-width:530px) and (min-height:660px){
+@media(min-width:531px) and (max-width:800px) and (min-height:600px){
+ #flagUI .holoControls{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+}
+@media(max-width:530px) and (min-height:600px){
  #flagUI .holoControls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
  #flagUI .holoControls button{padding:0 4px}
  #flagUI .holoControls:has([data-f=next][hidden]) [data-f=walkHolo]{grid-column:span 2}
 }
-@media(max-height:590px){#flagUI .holoData .nums,#flagUI .holoData small,#flagUI .fread{display:none}#flagUI .holoData{top:58px}#flagUI .ftop{top:5px!important}#flagUI .fbase{bottom:6px!important}}
+@media(max-height:590px){#flagUI .holoData:has(.simBar:not([hidden])) b::before{content:"演练 · "}#flagUI .holoData .nums,#flagUI .holoData small,#flagUI .fread{display:none}#flagUI .holoData{top:58px}#flagUI .ftop{top:5px!important}#flagUI .fbase{bottom:6px!important}}
 
 body.dpp> :not(#flagUI):not(#view):not(#sky){display:none!important}
 body.dpp #view{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none}
@@ -198,7 +201,8 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
    keyButton(drill).setAttribute('aria-pressed','true')
    card.style.setProperty('--signal','#ff957e')
    q('.holoData small').textContent='独立演练　/　不写入本航次'
-   q('.holoData b').textContent=data.drill.engine?data.drill.engine+' · 推进器故障':'F04-P · 装甲板受损'
+   const h=q('.holoData b'),title=data.drill.engine?data.drill.engine+' · 推进器故障':'F04-P · 装甲板受损'
+   if(h.textContent!==title)h.textContent=title
    q('.holoData .detail').textContent=''
    return
   }
@@ -233,7 +237,8 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   }
   const a=innerWidth/innerHeight
   if(view==='holo'){
-   const r=zoom*(stern?.413*Math.max(1,.68/a):1.58*Math.max(1,1.10/a)),e=(stern?.194:.31)+tilt
+   const fit=data.drill?.plate?1.5:1.10
+   const r=zoom*(stern?.413*Math.max(1,.7/a):1.58*Math.max(1,fit/a)),e=(stern?.194:.31)+tilt
    const offset=stern?(622-340)/800:0
    const x=centre[0]+Math.cos(projection.s.yaw)*offset,y=centre[1]-(stern?0:.08),z=-Math.sin(projection.s.yaw)*offset
    cam.position.set(x+Math.cos(.33)*r*Math.cos(e),y+r*Math.sin(e),z+Math.sin(.33)*r*Math.cos(e))

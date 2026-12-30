@@ -1988,8 +1988,9 @@ function animate(now){
  const atConsole=inside&&onBridge(person)
  armour.update()
  const telemetry=projector.update(flagDesk.open()||atConsole,flagDesk.open()?flagDesk.inspect():atConsole&&nearTable(position()))
- if(telemetry&&projector.mount.visible&&inside&&!flagDesk.open()&&Math.floor(watch.seconds*8)!==lastHolo){
-  lastHolo=Math.floor(watch.seconds*8);frameDue=true
+ const cadence=atConsole&&telemetry?.alerts.some(a=>a.plate||a.engine)?24:8
+ if(telemetry&&projector.mount.visible&&inside&&!flagDesk.open()&&Math.floor(watch.seconds*cadence)!==lastHolo){
+  lastHolo=Math.floor(watch.seconds*cadence);frameDue=true
  }
  localDesk.refresh()
  if(portDesk.safety.local())portDesk.safety.refresh()
