@@ -6,6 +6,8 @@
 
 Shift+B → 全息台 → 故障演练。点 01、02、03 或装甲板切换。R 回正，X 透视，H 收起，Esc 返回。真实告警会结束演练。本航次在 P3 台双确认报障与复测，在装甲测绘中手描或导入轮廓，离页前导出。
 
+运行提交 [706c01a](https://github.com/askio78/digital-universe/commit/706c01aad2039d159a95362e05663ec863ab5e98)。全舰程序验收、实页操作和两次独立重建通过。[2.17 验收证据](docs/olympus/acceptance/history/v0.51.4.json) · [验收历史](docs/olympus/acceptance/history.md)
+
 [V0.51.3](https://github.com/askio78/digital-universe/tree/v0.51.3) · [b52221d](https://github.com/askio78/digital-universe/commit/b52221d1dc8e7f0c2d27337a75d96049cc9cbda4)。全舰程序验收、实页操作和两次独立重建通过。[2.16 验收证据](docs/olympus/acceptance/history/v0.51.3.json) · [验收历史](docs/olympus/acceptance/history.md)
 
 [V0.51.2](https://github.com/askio78/digital-universe/tree/v0.51.2) · [835f4c3](https://github.com/askio78/digital-universe/commit/835f4c3904dcaf0949976431b8719b291c54de01)。全舰程序验收、实页操作和两次独立重建通过。[2.15 验收证据](docs/olympus/acceptance/history/v0.51.2.json) · [验收历史](docs/olympus/acceptance/history.md)
