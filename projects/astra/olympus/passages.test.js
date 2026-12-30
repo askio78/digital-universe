@@ -63,3 +63,13 @@ for(const {from,to,planes} of g.segments){
  assert.ok(gap(to,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
 }
 console.log(g.places.length+' destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
+
+// Archived surveys import the old entry. Both interfaces must expose the same functions.
+import * as routeGeometry from './routeGeometry.js'
+import * as network from './passages.js'
+for(const key of ['gap','deckId','cabinPlane'])assert.equal(network[key],routeGeometry[key])
+assert.equal(gap({x:-3,z:1},{x:0,z:5}),5)
+assert.equal(routeGeometry.deckId(1,28.5),'HL28.5')
+assert.equal(routeGeometry.deckId(-1,41.5),'HR41.5')
+assert.equal(routeGeometry.cabinPlane('axis'),'axis')
+assert.equal(routeGeometry.cabinPlane('ship0'),'port-ship0')

@@ -79,5 +79,6 @@ export function inspect(){
 }
 if(process.argv[1]&&realpathSync(process.argv[1])===script){
  const data=inspect()
+ if(data.report.cycles.length)process.exitCode=1
  console.log(JSON.stringify(process.argv.includes('--json')?data:data.report,null,2))
 }

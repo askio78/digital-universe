@@ -24,7 +24,7 @@
 | TIME | 全舰舰时与主循环 | shipWatch view | shipWatch watch | GRID DC STOCK NAV ZEUS | energy pilot | shipWatch view |
 | GRID | 普罗米修斯供能与散热 | powerDeck powerLink powerPanel powerScreen powerSpec powerView prometheus | powerBatch powerDeck powerEndurance powerLink prometheus | TIME DC DRIVE | energy | powerSpec powerLink prometheus |
 | DC | 舱压、双闸与损管 | damageKit damageOps damagePanel damageView pressure pressureBoundary pressureRig pressureSpec | damageOps evacuation pressure pressureRig | NAV EVA GRID | pressure | pressure pressureSpec pressureBoundary damageOps |
-| NAV | 全舰路网、换乘与工作点 | navigation passagePlot passages pathfinder walkGuide jumpPads travelPanel lift rescueLift rescueRail | passages passagePlot navigation jumpPads lift | DC EVA RING | walk pads | passages pathfinder navigation walkGuide |
+| NAV | 全舰路网、换乘与工作点 | navigation passagePlot routeGeometry passages pathfinder walkGuide jumpPads travelPanel lift rescueLift rescueRail | passages passagePlot navigation jumpPads lift | DC EVA RING | walk pads | routeGeometry passages pathfinder navigation walkGuide |
 | EVA | 气闸、换舷与回舱 | eva | eva safety | GRID DC NAV | pilot | eva |
 | MED | 医疗与轮值 | medicalSpec medicalDeck medicalRoute medicalIsolation medicalLedger medicalWatch medicalPlant medicalScenes medicalDesk | medicalDeck medicalRoute medicalIsolation medicalLedger medicalWatch medicalPlant | GAIA RING HAB HGR M02 NAV DC GRID TIME B1 | walk pads pressure energy | medicalRoute medicalPlant medicalIsolation |
 | GAIA | 盖亚、人员撤离与工蚁 | escape rescueRig gaiaCrew gaiaPerson gaiaPeople gaiaSpec gaiaAnts gaiaLane gaiaHome gaiaDeck gaiaDesk | escape gaiaCrew gaiaAnts gaiaLane gaiaHome | MED M02 G01 HAB RING DC NAV BOT CARGO GRID TIME R02 B1 FORGE | walk pads pressure energy | escape gaiaCrew gaiaHome |

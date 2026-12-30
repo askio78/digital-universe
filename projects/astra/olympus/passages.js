@@ -1,3 +1,6 @@
+import {gap,deckId,cabinPlane} from './routeGeometry.js'
+import {fore} from './foreStructure.js'
+import {decks,gates,stations} from './zeusBays.js'
 import {joinBridge} from './flagDeck.js'
 import {clinicalWing} from './medicalSpec.js'
 import {connectRescue,N} from './escape.js'
@@ -21,11 +24,8 @@ import {fittings} from './portTransit.js'
 // Metres in each real walking plane. The two rings use their unrolled deck
 // coordinate. Only an explicit transport or stair edge can change planes.
 export const groups=['指挥与主轴','双舷气闸','前环居住','后环生态与总仓','外廊与观测','物流与处理','左舷机库','右舷机库','舰腹母港','动力与挂载','哈迪斯 X02']
-export const gap=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-export const deckId=(d,y)=>prefix(d)+y
-export const cabinPlane=stop=>stop==='axis'?'axis':'port-'+stop
-import {fore} from './foreStructure.js'
-import {decks,gates,stations} from './zeusBays.js'
+// Keep the public surface used by historic surveys and guidance tools.
+export {gap,deckId,cabinPlane}
 export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,command=false){
  const nodes=new Map(),segments=[],places=[]
  function add(id,x,z,plane='axis'){

@@ -68,6 +68,8 @@ if __name__ == '__main__':
         browser=pw.chromium.launch(executable_path=which('chromium'),headless=True,
                                    args=['--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
         page=browser.new_page(viewport={'width':1250,'height':788})
+        # Software WebGL startup may exceed Chromium’s default while other suites run.
+        page.set_default_navigation_timeout(240000)
         errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.route('**/*',lambda r:r.fulfill(body=SHELL,content_type='text/html')

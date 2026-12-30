@@ -1,6 +1,6 @@
 import {clearLane} from './flagDeck.js'
 import {apron} from './hadesSpec.js'
-import {gap,deckId,cabinPlane} from './passages.js'
+import {gap,deckId,cabinPlane} from './routeGeometry.js'
 import {edgeOpen,closedStop} from './pressureBoundary.js'
 import {roof} from './lookout.js'
 import {TOP} from './lift.js'
