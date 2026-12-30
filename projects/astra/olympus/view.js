@@ -64,6 +64,7 @@ import {supply} from './supply.js'
 import {stores} from './stores.js'
 import {drop} from './cargoDeck.js'
 import {sortie,seats,gallery,DOCK} from './sortie.js'
+import {p3Panel} from './p3Panel.js'
 import {propulsion,driveText} from './propulsion.js'
 import {exhaust} from './nozzles.js'
 import {engineering,bays,power,thermal,inTunnel} from './engineering.js'
@@ -511,7 +512,8 @@ const inService=()=>!lock.outside()&&eng.occupied(person)>=0
 const inDriveHall=()=>!lock.outside()&&inTunnel(person)
 const hot=()=>engineState.phase!=='待机'
 const outboundBlock=()=>mission.live.oreCargo?'矿物工单 · 保留艇位':mission.batch()?'请等待物资批次结算':grid.held('cargo')?'起飞供电 · '+grid.held('cargo'):hot()?'主机未冷却':lock.exposed()?'气闸作业中':portOps.sim.queue.length?'母港正在调度':boat.desk.reason(boat.desk.s.home)||boat.desk.reason(boat.desk.s.target)
-const ignitionBlocked=()=>pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
+const serviceP3=p3Panel({motor,ship,ready:()=>grid.powered('drive')&&pressure.s.id!=='PM',wake})
+const ignitionBlocked=()=>motor.held()||pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
 $('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
 $('ignite').onclick=()=>{motor.toggle(ignitionBlocked());if(engineState.phase==='预热')checked=0;wake()}
 $('tunnel').onclick=()=>{
@@ -525,9 +527,10 @@ function enginePanel(){
  const powerRoom=inside&&inService()&&eng.occupied(person)===power
  const show=inside?(onBridge(person)||powerRoom):(mode==='aft'||mode==='prometheus')&&stage>=3
  if(panel.hidden===show)panel.hidden=!show
+ serviceP3(show&&!flagDesk.open())
  if(!show)return
  const blocked=ignitionBlocked()
- const key=[s.phase,s.target,Math.round(s.output),Math.round(s.heat*100),blocked,systems.loop,thermal(systems),grid.held('drive')].join('/')
+ const key=[motor.held(),s.phase,s.target,Math.round(s.output),Math.round(s.heat*100),blocked,systems.loop,thermal(systems),grid.held('drive')].join('/')
  if(key===panelKey)return
  panelKey=key
  $('phase').textContent=s.phase
@@ -535,8 +538,8 @@ function enginePanel(){
  $('actual').textContent=Math.round(s.output)+'%'
  $('warm').value=s.heat
  $('ignite').disabled=s.phase==='冷却'||(!hot()&&blocked)
- $('ignite').textContent=s.phase==='冷却'?'冷却中':hot()?'停机':grid.held('drive')?'供电联锁':blocked?'检修联锁':'预热点火'
- $('heatNote').textContent=grid.held('drive')?grid.held('drive')+' · 查看配电':monitor.duty()?'信使号联运中':portOps.sim.queue.length?'母港作业中':blocked?'人员未撤离':thermal(systems)+' · '+(hot()?'检修门锁定':'检修门开放')
+ $('ignite').textContent=s.phase==='冷却'?'冷却中':hot()?'停机':motor.held()?'故障联锁':grid.held('drive')?'供电联锁':blocked?'检修联锁':'预热点火'
+ $('heatNote').textContent=motor.held()?'主推故障 · 检修复测后解锁':grid.held('drive')?grid.held('drive')+' · 查看配电':monitor.duty()?'信使号联运中':portOps.sim.queue.length?'母港作业中':blocked?'人员未撤离':thermal(systems)+' · '+(hot()?'检修门锁定':'检修门开放')
 }
 $('inspect').onclick=()=>{
  if(inDriveHall()){
@@ -1441,7 +1444,7 @@ function walk(dt){
   $('readout').textContent='P3 检修廊　·　'+(x>611?'抵达三联主机':'距主机 '+Math.ceil(613.08-x)+' 米')
   $('inspect').hidden=x<=611||checked===3
   $('inspect').textContent='核对 0'+(checked+1)+' 号机 E'
-  $('info').textContent=x>611?'主机安装核对 '+checked+'/3 · 点火联锁生效':'点火已锁定 · Shift 加速 · 沿灯带返回动力间'
+  $('info').textContent=x>611?'主机安装核对 '+checked+'/3 · '+(motor.held()?'待检修 '+motor.faults().join('、'):'点火联锁生效'):'点火已锁定 · Shift 加速 · 沿灯带返回动力间'
  }
  if(onFloor){
   const job=rail.receiving

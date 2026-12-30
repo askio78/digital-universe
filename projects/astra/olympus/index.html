@@ -31,6 +31,13 @@ dialog::backdrop{background:#020810bd}dialog form{float:right}dialog h2{margin:8
 #slots select{padding:10px;background:#122c41;color:#edf7ff;border:1px solid #426279;border-radius:6px;font:inherit}
 #blocked{color:#ffa768;min-height:1.6em}
 #propulsion{position:absolute;left:var(--g);top:29%;width:222px;background:#081420ed;border:1px solid #6c8ca65c;border-radius:12px;padding:16px;display:grid;gap:12px;box-shadow:0 12px 32px #01071240}
+body>#propulsion:has(#p3Service[open]){max-height:57vh;overflow-y:auto;z-index:12;touch-action:pan-y}
+#p3Service{border-top:1px solid #80b9cd42;padding-top:7px}
+#propulsion #p3Service summary{cursor:pointer;font-size:12px;line-height:1.6;padding:0;color:#8adbe9}
+#p3Service div{display:flex;gap:3px;margin:7px 0}
+#propulsion #p3Service button{flex:1;min-width:0;height:auto;min-height:33px;padding:3px 0;font-size:12px;white-space:normal;letter-spacing:0}
+#propulsion #p3Service[data-fault=true] summary,#propulsion #p3Service button[data-warn=true]{color:#ff9b86}
+#propulsion #p3Service output{display:block;font:12px/1.5 system-ui,sans-serif;color:#bad6e2}
 #propulsion label{display:flex;justify-content:space-between}
 #propulsion input{width:100%;accent-color:#ff975e;margin:0}
 #propulsion output{color:#92e6f8;letter-spacing:0}
@@ -1676,6 +1683,7 @@ body.inside #plDock{top:calc(var(--g) + 99px);max-height:calc(100dvh - 2 * var(-
 <input id="throttle" type="range" min="10" max="100" step="5" value="45">
 <label>当前输出 <output id="actual"></output></label>
 <button class="on" id="ignite">预热点火</button><small id="heatNote"></small>
+<details id="p3Service"><summary>单机报障与复测</summary><div></div><output aria-live="polite"></output></details>
 </section>
 <div hidden id="cargoView">
 <section id="workReadout"><small id="cargoLabel">机库　 /　信使号　·　船务监视</small><div id="supplyTitle"></div><small id="supplyNote"></small><div id="workProgress" hidden><progress id="workMeter" max="1"></progress><output id="workValue"></output></div></section>
