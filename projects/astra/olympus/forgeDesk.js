@@ -118,7 +118,7 @@ export function forgeDesk({plant,renderer,rig,guide,release,wake,chooseRoute,rep
  desk.id='hfDesk';desk.hidden=true;document.body.append(desk)
  const seats=[['room1','住舱'],['LC-01','领料'],...posts.map(p=>[p[0],p[3].split(' · ').at(-1)])]
  desk.innerHTML=`<div id="hfStage"></div>
- <div id="hfHead"><div class="small">OLYMPUS–01　 /　 WO–047–02　 ·　 V0.51.2</div>
+ <div id="hfHead"><div class="small">OLYMPUS–01　 /　 WO–047–02　 ·　 V0.51.3</div>
  <h2 id="hfTitle"></h2><div id="hfLead"></div><div id="hfState"></div></div>
  <div id="hfBar">${btn('hfFit','视角复位')}${btn('hfFold','收起控制台')}${btn('hfExit','返回母舰')}</div>
  <aside id="hfPanel">

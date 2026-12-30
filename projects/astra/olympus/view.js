@@ -1,3 +1,4 @@
+import {attachArmour} from './armourConsole.js'
 import {hologram,nearTable} from './holoControl.js'
 import {holoRig} from './holoRig.js'
 import {flagshipDesk} from './flagDesk.js'
@@ -1972,6 +1973,7 @@ function simulate(dt){
  plumes(dt,engineState,inside||stage>=3,trimBook.mix(engineState.output))
  enginePanel()
 }
+const armour=attachArmour({ship,command,flagDesk,projection,projector,devices,renderer,scene,wake})
 let lastHolo=-1
 function animate(now){
  requestAnimationFrame(animate)
@@ -1981,6 +1983,7 @@ function animate(now){
  frameDue=false
  simulate(dt)
  const atConsole=inside&&onBridge(person)
+ armour.update()
  const telemetry=projector.update(flagDesk.open()||atConsole,flagDesk.open()?flagDesk.inspect():atConsole&&nearTable(position()))
  if(telemetry&&projector.mount.visible&&inside&&!flagDesk.open()&&Math.floor(watch.seconds*8)!==lastHolo){
   lastHolo=Math.floor(watch.seconds*8);frameDue=true
@@ -1992,7 +1995,7 @@ function animate(now){
  dcPanel.refresh()
  hx.refresh(now);pl.refresh(now)
  $('hfLocal').hidden=!inside||!forge.local
- if(flagDesk.open()){flagDesk.render(now,telemetry);return}
+ if(flagDesk.open()){if(!armour.render(now))flagDesk.render(now,telemetry);return}
  if(zaDesk.open()){if(mission.live.mining)monitor.draw(dt);zaDesk.render(now);return}
  if(asDesk.open()){if(mission.live.mining)monitor.draw(dt);asDesk.draw(now);return}
  if(gaia.open()){if(mission.live.mining)monitor.draw(dt);gaia.draw(now);return}
@@ -2045,6 +2048,7 @@ function animate(now){
  else renderer.render(scene,orbit.enabled?camera:ortho)
 }
 requestAnimationFrame(animate)
+armour.start(location.hash)
 if(location.hash.startsWith('#flagship'))flagDesk.show(location.hash.split('/')[1]||'capt')
 if(location.hash==='#jet'){$('antVisit').click();$('jetBase').click()}
 if(location.hash==='#legs'){$('antVisit').click();$('legBase').click()}

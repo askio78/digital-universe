@@ -138,6 +138,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  ui.onpointercancel=ui.onpointerup=()=>{drag=null}
  ui.onwheel=e=>{if(e.target===ui)zoom=Math.min(1.4,Math.max(.55,zoom+e.deltaY*.0006))}
  window.addEventListener('keydown',e=>{
+  if(ui.dataset.survey==="open")return
   if(!open()&&!(e.shiftKey&&e.code==='KeyB'))return
   e.stopImmediatePropagation();if(!e.repeat&&e.code==='KeyB'&&e.shiftKey){open()?close():show('capt');return}
   if(e.code==='Escape')close()

@@ -55,7 +55,7 @@ const $=id=>document.getElementById('md'+id)
 export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,release,wake,inside}){
  const style=document.createElement('style');style.textContent=css;document.head.append(style)
  const host=document.createElement('div');host.id='medicalDesk';host.hidden=true
- host.innerHTML=`<div id="mdStage"></div><div id="mdTop"><div><div><small>OLYMPUS–01　 /　 ASCLĒPIOS　　 V0.51.2</small><h2 id="mdTitle"></h2></div>
+ host.innerHTML=`<div id="mdStage"></div><div id="mdTop"><div><div><small>OLYMPUS–01　 /　 ASCLĒPIOS　　 V0.51.3</small><h2 id="mdTitle"></h2></div>
  <div class="mdButtons">${btn('reset','复位')}${btn('close','返回母舰 ×')}</div></div><div id="mdNav"></div></div>
  <div id="mdFoot"><div><div id="mdState"></div><p id="mdTip"></p></div><div id="mdModes"></div></div>
  <div id="mdPanel"><div><small id="mdCode"></small><span id="mdClock"></span></div><div id="mdData"></div><div id="mdMsg" aria-live="polite"></div></div>`
