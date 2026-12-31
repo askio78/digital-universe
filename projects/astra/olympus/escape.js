@@ -98,7 +98,7 @@ export function rescueWay(p,dc){
   if(p.y===Y)return inRect(x,z,S-1,X+.88,-24.94,-23)||inRect(x,z,X-.82,X+.82,-24.5,Z+.97)
   if(p.y)return false
   if(inRect(x,z,N-.358,N+.358,Z,-1.14)){
-   return doors07.every((v,i)=>Math.abs(z-v)>.36||state.doors[i]>=.96)
+   return doors07.every((v,i)=>Math.abs(z-v)>.36||state.doors[i]===1)
   }
   return inRect(x,z,S-.98,S+.98,-31.43,-22.99)||inRect(x,z,S,337.68,-24.79,-23.11)||
    inRect(x,z,S,341.77,-31.34,-29.66)||inRect(x,z,N-.96,X+.96,Z-.77,Z+.77)

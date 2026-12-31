@@ -20,6 +20,16 @@ test('07 · actual four palms, handle axes, folding envelope and two moving leav
    }
   }
  }
+ for(let k=0;k<120;k++){
+  m.pose(k*Math.PI/60,1,true)
+  for(const [i,h] of m.team.entries()){
+   assert(endGrip(h,true))
+   for(const joint of h.joints){
+    const p=joint.elbow.children.at(-1).getWorldPosition(new T.Vector3())
+    close(Math.abs(p.x),spec07.span);close(p.y,spec07.height);close(p.z,(i?-1:1)*spec07.sideBar)
+   }
+  }
+ }
  const b=new T.Box3().setFromObject(m.cart,true)
  close(b.max.x-b.min.x,2);close(b.max.z-b.min.z,.65)
  const scene=new T.Group(),state={doors:[0,0]},draw=rescueRig(scene,{local:()=>false,state},{})

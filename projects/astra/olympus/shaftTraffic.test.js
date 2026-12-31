@@ -14,7 +14,11 @@ test('07 · retain the actual crew record and withdraw one identified B01, no st
  assert.equal(q.at(a.yield07).x,N-2.85)
  assert(q.clip({plane:'axis',x:N-4,z:0},8,0).dx<.5)
  q.release()
- for(let j=0;j<36;j++)q.divert(a,.1)
+ assert(q.s.returning&&unit.yield07)
+ q.advance(.5,crew,false);assert.equal(q.s.ant,2.85)
+ for(let j=0;j<36;j++){q.divert(a,.1);q.advance(.1,crew,true)}
+ assert.equal(q.s.ant,1.24);assert(!q.s.returning)
+ assert(Math.abs(100-unit.wh-7*60/3600)<1e-7)
  assert(!a.yield07&&!unit.yield07&&a.leg.t===.4)
 })
 test('07 · door travel cannot cut through an occupant or release a stopped convoy',()=>{

@@ -1,4 +1,6 @@
-import {endGrip,spec07} from './shaftLimits.js'
+import {shaftView} from './shaftView.js'
+import {ant} from './parts/crew/equipment.js'
+import {floor07,endGrip,spec07} from './shaftLimits.js'
 import {C,T,group,box,tube,line,ball,pane,pack,cam,title,volume} from './parts/model/primitives.js'
 import {tag,floor,textFloor,pad} from './parts/crew/equipment.js'
 import {person} from './gaiaPerson.js'
@@ -76,6 +78,14 @@ function trolley(g,other=5){
    tube(base,steel,[x,.786,d*.274],[x,y,d*.274],.014)
   }
  }
+ for(const k of [-1,1]){
+  const z=k*spec07.sideBar,y=spec07.height
+  tube(base,ink,[-.28,y,z],[.28,y,z],.017)
+  for(const d of [-1,1]){
+   tube(base,o,[d*.202,y,z],[d*.278,y,z],.018)
+   tube(base,steel,[d*.274,.786,z],[d*.274,y,z],.014)
+  }
+ }
  box(base,steel,0,.238,0,1.67,.093,.482)
  box(base,ink,0,.688,0,2,.12,.65);box(base,white,0,.778,0,1.96,.092,.558)
  box(base,m,0,.686,.320,1.49,.021,.009,true)
@@ -103,10 +113,10 @@ function party(g){
  function pose(t,side=0,moving=false,away=0){
   for(const [i,h] of team.entries()){
    const k=i?-1:1,u=Math.sin(side*P/2),ax=Math.cos(side*P/2)
-   h.root.position.set(k*(1.42*ax+away),.01,k*(.74*u+.22*Math.sin(P*side)))
+   h.root.position.set(k*(1.42*ax+away),.01,k*(spec07.sideGrip*u+.22*Math.sin(P*side)))
    h.root.rotation.y=k===1?-P/2-side*P/2:P/2-side*P/2
    h.pose(moving?'walk':'stand',t*4*k)
-   if(side===0&&!away)endGrip(h)
+   if((side===0||side===1)&&!away)endGrip(h,side===1)
    else for(const j of h.joints){j.shoulder.rotation.x=-.469;j.elbow.rotation.x=-.63}
   }
  }
@@ -213,30 +223,27 @@ function clinic(g,mode=0,type='intake'){
   doors[0](w.A);doors[1](w.B);rescue(w.outer)
  }}
 }
-function narrow(g){
- const carrier=party(g),guard=group(g)
- floor(g,0,0,10.6,1.37,b)
- const gates=[-1.43,1.43].map((x,i)=>{
-  const fn=door(g,x,i?a:m,i?'02   /   出':'01   /   入')
-  g.children.at(-1).position.z=0
-  return fn
- })
- for(const x of [-4.42,4.42])floor(g,x,0,2.3,3,edge)
- for(const d of [-1,1]){
-  for(const x of [-3.32,0,3.32])rail(g,x,d*.75,x?3.36:2.6,b)
-  line(g,[[-5,.022,d*.41],[5,.022,d*.41]],m,.014,true)
+// Project one live pose to either the cutaway or the ship. The escort groups
+// remain children of the rig, so transform their independent world anchors back.
+export function place07(p,q,t,moving,origin=0,deck=false){
+ const ground=(x,z)=>deck?floor07(x,z)+q.y:0
+ const floorY=ground(q.x,q.z),c=Math.cos(q.angle),s=Math.sin(q.angle)
+ p.root.position.set(q.x-origin,floorY,q.z);p.root.rotation.y=-q.angle
+ p.pose(t,q.side,moving)
+ if(!q.team||q.grip)return
+ for(const [i,h] of p.team.entries()){
+  const [x,z]=q.team[i],dx=x-q.x,dz=z-q.z
+  h.root.position.set(dx*c+dz*s,.01+ground(x,z)-floorY,dz*c-dx*s)
+  const walking=moving&&(q.moving==null?(q.landing||q.approaching):q.moving===2*i)
+  const dir=q.landing?x-q.x:0
+  const heading=walking?(Math.abs(x-321.45)>.1&&dir?(q.reverse?1:-1)*P/2:q.reverse?P:0):Math.atan2(-dx,-dz)
+  h.root.rotation.y=heading+q.angle
+  h.pose(walking?'walk':'stand',t*5.2)
+  for(const j of h.joints){
+   j.shoulder.rotation.z=.075*j.s;j.shoulder.rotation.x*=.45;j.elbow.rotation.x*=.6
+   j.leg.rotation.x*=.62;j.knee.rotation.x*=.62
+  }
  }
- volume(guard,[0,.92,0,2.16,1.84,.81],m,.135,true)
- textFloor(g,'321.45',-4.1,1.09,1.65,.38)
- return {view:cam([0,.76,0],[.29,1.15,1],12,6),frame(state,t,extra){
-  const pose=state.run?.pose(),gate=state.dc.escape.state
-  gates.forEach((fn,i)=>fn(gate.doors[i]))
-  const moving=!!pose?.parts
-  carrier.root.position.set(moving?pose.z+3.75:-3.37,0,0)
-  carrier.pose(t,0,moving&&!state.run.s.stopped)
-  if(moving)carrier.team.forEach((h,i)=>h.root.position.x=pose.parts[i*2]-pose.z)
-  guard.visible=extra
- }}
 }
 function cabin(g,k){
  const {depth:D,w}=liftPlan(k),party1=party(g),extras=group(g)
@@ -295,16 +302,30 @@ function staff(g){
  }}
 }
 export function model(scene,id){
+ if(id==='lock')return shaftView(scene,party,place07)
  const root=group(scene)
- const item=id==='lock'?narrow(root):id==='duty'?staff(root):id.startsWith('lift')?cabin(root,+id.at(-1)):
+ const item=id==='duty'?staff(root):id.startsWith('lift')?cabin(root,+id.at(-1)):
   clinic(root,id==='ward'?1:0,id==='iso'?'iso':'intake')
  return {...item,root}
 }
 // Local deck projection of the same convoy. The regular crew renderer
 // relinquishes these three records while travelling or restrained at bed.
 export function clinicalPeople(scene,state,fit){
- let p,second
+ let p,second,helper
  return (inside,here,t)=>{
+  const queue=state.traffic.s
+  if(helper)helper.root.visible=helper.spot.visible=false
+  if(inside&&here.plane==='axis'&&queue.unit&&Math.abs(here.x-321.45)<22){
+   if(!helper){
+    helper=ant(scene,'B01',0,0,-P/2)
+    helper.root.traverse(o=>o.layers.set(1));helper.spot.layers.set(1)
+   }
+   helper.root.visible=helper.spot.visible=true
+   helper.set(t,!queue.frozen&&(queue.returning||queue.ant<2.85))
+   helper.root.rotation.y=queue.returning?-P/2:P/2
+   helper.root.position.set(321.45+queue.ant,-1.70,.80)
+   helper.spot.position.set(321.45+queue.ant,-1.69,.80)
+  }
   if(p)p.root.visible=false
   if(second)second.root.visible=false
   if(!inside||!state.run&&!state.w.occupied)return
@@ -317,12 +338,18 @@ export function clinicalPeople(scene,state,fit){
   const pos=q||{plane:'R01',x:144.6,z:96.35,y:0,angle:P,side:0}
   if(pos.plane!==here.plane||Math.hypot(pos.x-here.x,pos.z-here.z)>23)return
   if(!p){p=party(scene);p.root.traverse(o=>o.layers.set(1))}
+  if(q&&state.run.folded&&pos.plane==='axis'&&pos.x>=314&&pos.x<=337&&pos.z>=-10.55&&pos.z<=2){
+   p.root.visible=true
+   for(const h of p.team)h.root.visible=true
+   place07(p,q,state.clock(),!(state.run.s.stopped||state.run.s.hold),0,true)
+   return
+  }
   const [x,,z]=pos.plane==='R01'?[pos.x,0,pos.z]:worldPoint(pos,fit())
   p.root.position.set(x,pos.y-1.67,z);p.root.rotation.y=-pos.angle;p.root.visible=true
   p.pose(t,pos.side,!!q&&!state.run.s.stopped)
   p.team.forEach((h,i)=>{
    h.root.visible=!!q||['bed','matched','readback'].includes(state.q.phase)
-   if(pos.parts)h.root.position.x=pos.parts[i*2]-pos.z
+
   })
  }
 }

@@ -1,6 +1,6 @@
 // Both directions use the very same physical centreline, leaves and handoff
 // points. Never reverse a clock to implement a reverse door sequence.
-import {axis07 as X,elbow07 as Z,doors07,clearance07} from './shaftLimits.js'
+import {axis07 as X,elbow07 as Z,doors07,clearance07,spec07} from './shaftLimits.js'
 const near=[-5.70,-7.12,-8.54],far=[1.02,-.4,-1.82],mid=(doors07[0]+doors07[1])/2
 const pi=Math.PI, lerp=(a,b,t)=>a+(b-a)*t
 const keys=['cb','cb1','cb2','ax321.45']
@@ -31,15 +31,27 @@ export function append07(legs,i,add){
 // the turn. Keep both helpers out of the swept disc until the tail clears.
 export function landing07(q,e){
  const rev=e.a.id==='cb',x=q.x-X
+ // At C4 an end-grip helper would stand against the end wall. Stay
+ // alongside until we are clear, round the padded corner, then re-grip.
+ if(x>=10.80){
+  const v=Math.min(1,Math.max(0,(13.90-x-.16)/2.84))
+  const a=Math.min(1,Math.max(0,(v-.5)/.33))*pi/2
+  const dx=Math.min(1,2*v)+.42*Math.sin(a)
+  const dz=(.325+(spec07.sideGrip-.325)*Math.cos(a))*Math.min(1,(1-v)/.17)
+  const k=rev?1:-1
+  q.landing=true;q.reverse=rev;q.side=v===0?1:0;q.grip=!v||v===1
+  q.team=[k,-k].map(s=>[q.x+s*dx,Z+s*dz])
+  return
+ }
  if(x>4.5)return
  const lead=x>2.4?[X+x-1.42,Z]:[X+Math.max(0,.98*(x-1.75)/.65),Z+Math.min(1.69,(2.4-x)*.99)]
  const rear=[X+1.72+x*(1-.30/4.5),Z]
- q.team=rev?[rear,lead]:[lead,rear];q.reverse=rev
+ q.landing=true;q.team=rev?[rear,lead]:[lead,rear];q.reverse=rev
  q.grip=x>3.5&&x<=4.5
 }
 export function pose07(q,e,t,offset=0){
  const {reverse:rev,kind}=e,u=rev?1-t:t
- q.shaft=true;q.reverse=rev;q.x=X;q.z=Z;q.angle=pi/2
+ q.approaching=kind==='approach'||kind==='rejoin';q.shaft=true;q.reverse=rev;q.x=X;q.z=Z;q.angle=pi/2
  let lead,trail
  if(kind==='cycle'){
   q.parts=near.map((z,j)=>j===e.j?lerp(e.z0,e.z1,t):rev?(j<e.j?near[2-j]:far[2-j]):(j<e.j?far[j]:z))

@@ -20,7 +20,7 @@ for(const rev of [false,true])test('07 · continuous route, both helpers, positi
  v.open=n=>doors[n-1]===1&&!doors[2-n];v.sealed=()=>!doors.some(Boolean)
  for(const offset07 of [0,.05,-.05]){
   const r=convoy(plan),crossed=[new Set(),new Set()]
-  let prev,last,peak=0
+  let prev,peak=0
   for(let n=0;!r.s.done&&n<15500;n++){
    const q=r.pose(),e=r.step()
    if(e.shaft||e.shaftEdge){
@@ -28,10 +28,16 @@ for(const rev of [false,true])test('07 · continuous route, both helpers, positi
     const xy=[[q.x,q.z],...all]
     for(let k=0;k<3;k++){
      const [x,z]=xy[k]
+     if(k&&e.landing){
+      assert(x+.38<=335.35+1.44,'C4 wall '+[n,x,z,k])
+      const opening=Math.abs(x-321.45)+.38<=.86&&z>=-9.25
+      const wall=x<323.05?1.44:1.115
+      assert(opening||Math.abs(z+9.25)+.38<=wall,'landing wall '+[n,x,z,k])
+     }
      if(prev){
       const d=Math.hypot(x-prev[k][0],z-prev[k][1])
       assert(d<.018,'jump '+[e.label,k,d,n])
-      if(!k&&e.shaft&&last.shaft)peak=Math.max(peak,d/.01)
+      if(!k)peak=Math.max(peak,d/.01)
      }
      for(const [j,at] of doors07.entries()){
       if(Math.abs(z-at)<(k?.30:1.08)+.07){
@@ -45,7 +51,7 @@ for(const rev of [false,true])test('07 · continuous route, both helpers, positi
       assert(gap>0,'helper gap '+[n,gap,e.kind,k])
      }
     }
-    last=e;prev=xy
+    prev=xy
    }
    v.gate.state.convoy=e.kind==='cycle'?e.door:0
    v.offset07=offset07;r.advance(.01,v);v.gate.advance(.01,way,true)

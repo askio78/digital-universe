@@ -72,7 +72,10 @@ export function corridor(){
   box(orange,312,-1.69,1.17*s,432,.012,.055)
   let last=s<0?96:102
   for(const x of [...ports,529.1]){
-   box(edge,(last+x-1.1)/2,-1.68,1.54*s,x-1.1-last,.09,.5)
+   const end=x-1.1
+   if(s<0&&last<320.59&&end>322.31){
+    for(const [a,b] of [[last,320.59],[322.31,end]])box(edge,(a+b)/2,-1.68,-1.54,b-a,.09,.5)
+   }else box(edge,(last+end)/2,-1.68,1.54*s,end-last,.09,.5)
    last=x+1.1
   }
  }

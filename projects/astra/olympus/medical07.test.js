@@ -36,7 +36,7 @@ for(const rev of [false,true])test('07 · '+(rev?'axis to landing':'landing to a
  assert.deepEqual(s.last07.people,['G04','G06','G07'])
  assert([3,5,6].every(i=>m.crew.list[i].id===s.last07.at))
  assert.equal(JSON.stringify(m.q),old)
- m.tick(5);assert(!traffic.s.active&&!m.crew.list[8].yield07&&!m.hold())
+ m.tick(5);assert(!traffic.s.returning&&traffic.s.ant===1.24&&!traffic.s.active&&!m.crew.list[8].yield07&&!m.hold())
 })
 test('07 · crew reach station from separate posts before the bed can move',()=>{
  const m=exercise(map)

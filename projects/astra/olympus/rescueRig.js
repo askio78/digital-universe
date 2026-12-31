@@ -1,4 +1,5 @@
 import {C,group,box,title,pack} from './parts/model/primitives.js'
+import {doors07,profile} from './shaftLimits.js'
 import {S,X,Y,Z,N} from './escape.js'
 // Open ends join the pre-cut shop, observation bay and spine. Top and
 // bottom landings have no fixed ceiling/floor across the lift aperture.
@@ -9,10 +10,19 @@ export function rescueRig(parent,way,p){
  const wall=(x,z,w,d,y=0,h=3.2)=>b(C.steel,x,y-.1,z,w,h,d)
  function corridor(x,z,y,w,d,vertical=false,open=false){
   for(const s of [-1,1]){
-   b(s>0?C.navy:C.ink,x,y-.1+1.51*s,z,w,.18,d)
+   const path07=!y&&(x===N||z===Z)
+   if(s<0&&path07){
+    if(x!==N){
+     b(C.ink,x-1.50,-1.685,z,w-3,.03,d)
+     b(C.ink,332.25,-1.625,z,Math.hypot(3,.12),.03,d).rotation.z=Math.atan(.04)
+    }else if(vertical){
+     b(C.ink,x,-1.685,z-.5,w,.03,d-1)
+     b(C.ink,x,-1.715,-1.75,w,.03,Math.hypot(1,.03)).rotation.x=Math.atan(.03)
+    }else b(C.ink,x,-1.685,z,w,.03,d)
+   }else b(s>0?C.navy:C.ink,x,y-.1+1.51*s,z,w,.18,d)
    const dx=vertical?s*(w-.16)/2:0,dz=vertical?0:s*(d-.16)/2
    if(!open)wall(x+dx,z+dz,vertical?.16:w,vertical?d:.16,y)
-   b(C.mint,x+dx*.72,y-1.51,z+dz*.72,vertical?.04:w,.02,vertical?d:.04,true)
+   if(!path07)b(C.mint,x+dx*.72,y-1.51,z+dz*.72,vertical?.04:w,.02,vertical?d:.04,true)
    b(C.light,x+dx*.52,y+1.30,z+dz*.52,vertical?.075:w,.05,vertical?d:.075,true)
   }
  }
@@ -44,12 +54,33 @@ export function rescueRig(parent,way,p){
   for(const y of [0,Y])title(root,(i?'C4':'C3')+'  /  E  短井升降',[x,y,z+1.398],2.14,.43,'#103331','#88ffdb',[0,Math.PI,0])
   return car
  })
- const gates=[-5.18,-2.32].map(z=>box(root,C.orange,N,0,z,1.36,3.18,.12))
+ const gates=doors07.map((z,i)=>{
+  for(const sign of [-1,1]){
+   b(C.edge,N+sign*.69,-.10,z,.02,3.20,.14)
+   title(root,'07    /    '+(i?'B    主轴':'A    短井'),[N,1.165,z+sign*.09],1.05,.19,'#09293a','#a7f9ed',[0,sign<0?Math.PI:0,0])
+  }
+  return box(root,C.orange,N,0,z,profile.throat,3.18,.12)
+ })
+ for(let k=0;k<32;k++){
+   const a=k*Math.PI/16
+   b(C.mint,N+1.19*Math.sin(a),-1.666,Z+1.19*Math.cos(a),.168,.006,.026,true).rotation.y=a
+ }
+ for(const sign of [-1,1]){
+  for(let j=0;j<23;j++)b(C.drain,N+sign*.672,-1.663,-7.54+j*.224,.016,.008,.138,true)
+  const x=N+sign*2.85,z=sign<0?1.1:.8
+  for(const side of [-1,1]){
+   b(C.lab,x+side*.56,-1.689,z,.025,.008,.98,true)
+   b(C.lab,x,-1.689,z+side*.49,1.12,.008,.026,true)
+  }
+ }
+ const lamps=doors07.map(z=>box(root,C.pass,N,1.32,z,1.32,.06,.166,true))
+ for(const lamp of lamps)lamp.material=lamp.material.clone()
  title(root,'C   /   救援通道',[N,1.28,-1.73],1.44,.26)
  pack(frame)
  root.traverse(o=>o.layers.enable(1))
  return ()=>{
+  lamps.forEach((o,i)=>o.material.color.set(way.traffic?.s.frozen||!way.state.span?C.warning:way.state.doors[i]===1?C.pass:way.traffic?.s.active?C.lab:C.clean))
   gates.forEach((o,i)=>{o.scale.y=3.18*(1-way.state.doors[i])+.001;o.position.y=1.48-o.scale.y/2})
-  cars.forEach((o,i)=>{if(way.local()&&Math.abs(o.position.x-p.x)<2.1&&Math.abs(o.position.z-p.z)<2.1)o.position.y=p.y})
+  cars.forEach((o,i)=>{if(way.state.bedLift?.i===i)o.position.y=way.state.bedLift.y;else if(way.local()&&Math.abs(o.position.x-p.x)<2.1&&Math.abs(o.position.z-p.z)<2.1)o.position.y=p.y})
  }
 }

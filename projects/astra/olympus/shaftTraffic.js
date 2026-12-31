@@ -2,16 +2,16 @@ import {doors07,axis07 as X,elbow07 as Z} from './shaftLimits.js'
 const axis=p=>p&&(!p.plane||p.plane==='axis')&&!p.y
 const throat=p=>axis(p)&&Math.abs(p.x-X)<1.25&&p.z< -1.25&&p.z>=Z-1.32
 const axisBay=p=>axis(p)&&Math.abs(p.x-X)<3.58&&Math.abs(p.z)<=1.35
-const landing=p=>axis(p)&&p.x>=X&&p.x<=335.88&&Math.abs(p.z-Z)<1.28
+const landing=p=>axis(p)&&p.x>=X&&p.x<=336.95&&Math.abs(p.z-Z)<1.28
 export const conflict07=p=>throat(p)||axisBay(p)||landing(p)
 const lin=(x,y,t)=>x+(y-x)*t
 // One local reservation. The player stays in control. Already present
 // pedestrians may leave the protected area before the bed is admitted.
 export function traffic07(person,gate){
- const s={active:false,admitted:false,seconds:0,frozen:false,hold:'',ant:1.24,unit:'',slots:[],braking:false}
+ const s={active:false,admitted:false,seconds:0,frozen:false,hold:'',ant:1.24,unit:'',slots:[],returning:false}
  let unit=null
  function claim(fleet,crew){
-  if(s.active)return
+  if(s.active||s.returning)return
   unit=fleet.s.units.find(v=>v.active&&v.type==='B01'&&v.j===2)
   if(unit)unit.yield07=true
   Object.assign(s,{active:true,admitted:false,seconds:0,unit:unit?.core||'',hold:'清场 · 两侧退让',slots:[]})
@@ -27,9 +27,8 @@ export function traffic07(person,gate){
   }
  }
  function release(){
-  if(unit)unit.yield07=false
-  unit=null
-  Object.assign(s,{active:false,admitted:false,frozen:false,seconds:0,hold:'',unit:'',braking:false})
+  Object.assign(s,{active:false,admitted:false,frozen:false,seconds:0,hold:'',returning:!!unit})
+  if(!unit)s.unit=''
   gate.convoy=null
  }
  function ready(crew){
@@ -43,15 +42,19 @@ export function traffic07(person,gate){
   return ''
  }
  function advance(dt,crew,powered){
-  if(!s.active)return
-  if(powered&&!s.frozen){
-   if(unit&&!unit.job&&unit.wh>0){
-    const progress=Math.min(1,dt/3.5),delta=Math.min(2.85-s.ant,progress*1.61)
-    unit.wh=Math.max(0,unit.wh-delta/1.61*3.5*60/3600)
-    s.ant=Math.min(2.85,s.ant+delta)
+  if(!s.active&&!s.returning)return
+  if(powered&&!s.frozen&&unit&&!unit.job&&unit.wh>0){
+   const target=s.returning?1.24:2.85,perMetre=3.5*60/3600/1.61
+   const delta=Math.min(Math.abs(target-s.ant),dt/3.5*1.61,unit.wh/perMetre)
+   unit.wh=Math.max(0,unit.wh-delta*perMetre)
+   s.ant+=delta*Math.sign(target-s.ant)
+   if(Math.abs(target-s.ant)<1e-8)s.ant=target
+   if(s.returning&&s.ant===target){
+    unit.yield07=false;unit=null;s.returning=false;s.unit=''
    }
-   s.seconds+=dt
   }
+  if(!s.active)return
+  if(powered&&!s.frozen)s.seconds+=dt
   s.hold=ready(crew)
   if(!s.hold&&!s.frozen&&powered)s.admitted=true
  }

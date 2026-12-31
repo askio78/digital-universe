@@ -109,7 +109,7 @@ class Policy(unittest.TestCase):
         for result in [self.pick("medicalDeck.js"), self.pick("gaiaDesk.js"),
                        self.pick(release="v0.49.0", count=4)]:
             commands = " ".join(plan.commands(result))
-            for name in ["medicalRelease.py", "gaiaRelease.py", "medicalHandover.mjs"]:
+            for name in ["medicalRelease.py", "shaftRelease.py", "gaiaRelease.py", "medicalHandover.mjs"]:
                 self.assertIn(name, commands)
         self.assertIn("egress.mjs", self.pick("medicalSpec.js")["geometry"])
 

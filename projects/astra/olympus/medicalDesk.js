@@ -6,7 +6,7 @@ import {exercise} from './medicalPlant.js'
 import {steps} from './medicalLedger.js'
 import {lessons} from './medicalWatch.js'
 import {displayTime} from './gaiaCrew.js'
-const pages={intake:'接收',ward:'全段',lift0:'主梯',lift1:'备梯',lift2:'短井',lock:'窄闸',iso:'隔离',duty:'轮值'}
+const pages={intake:'接收',ward:'全段',lift0:'主梯',lift1:'备梯',lift2:'短井',lock:'07 窄闸',iso:'隔离',duty:'轮值'}
 const sources=[['左舷 · 主梯','HL28.5shop','main'],['左舷 · 备梯','HL28.5shop','backup'],['右舷 · 备梯','HR41.5shop','backup'],['O2 · 窄闸','O2','main'],['M02 · 窄闸','M02','main']]
 const css=`
 body.clinicOn > :not(#view):not(#medicalDesk){visibility:hidden!important}
@@ -70,7 +70,49 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
  }
  const cache=new Map()
  let id='intake',focus,part,stamp=-1000,extra=false,edit=false,live=false,lab,route=0,rate=1
- let panelText='',modeText=''
+ let panelText='',modeText='',camera07='auto',lastView='',pause07=false
+ const angles={
+  all:[[2.5,.64,-4.6],[-1,1.22,-.38],21,12],
+  turn:[[.38,.74,-8.38],[-1,1.08,-.58],7.9,4.12],
+  gate:[[0,.96,-3.69],[-1,.81,-.23],12.9,5.35],
+  bay:[[0,.58,-.6],[-.27,1.22,1],10.9,5.8],
+  top:[[1,.55,-4.8],[-1,33,0],17,9.7],
+  landing:[[10.75,.75,-9.25],[-.25,1.14,1],12,5.7]
+ }
+ function aim(){
+  if(id!=='lock')return
+  const m=current(),q=m.run?.pose(),traffic=m.traffic.s
+  const key=camera07!=='auto'?camera07:traffic.active&&!traffic.admitted?'bay':m.run?.folded&&q?.plane==='axis'?
+    q.z< -7.6?q.x>326?'landing':'turn':q.z< -1.9?'gate':'bay':'all'
+  if(key===lastView)return
+  lastView=key
+  const [target,eye,width,height]=angles[key]
+  focus={target,eye,width,height};reset()
+ }
+ orbit.addEventListener('start',()=>{if(id==='lock'&&camera07==='auto')camera07=lastView||'all'})
+ function local07(rev=false,mm=0,action=''){
+  route=rev?6:5;rate=1;live=false;pause07=false;extra=true;camera07='auto';lastView=''
+  lab=exercise(guide.current(),rev?'ax316':'cDown')
+  if(action==='dual')lab.dc.escape.configure(true,false)
+  lab.command('offset07',mm/1000);lab.command('dispatch07',rev)
+  if(mm>50)camera07='turn'
+  if(action==='fault'||action==='turn'||action==='gate'){
+   const found=seek07(action==='fault'?'lock':action)
+   if(found&&action==='fault'){lab.s.signal=false;lab.tick(.125)}
+  }
+ }
+ function seek07(where){
+  if(live||!lab.run)return false
+  for(let k=0;k<1300&&lab.run&&!lab.run.s.stopped;k++){
+   const e=lab.run.step(),t=lab.run.s.t
+   if(where==='turn'&&e.kind==='turn'&&t>=2.5||
+    where==='gate'&&e.j===1&&e.z0!==e.z1&&t>=3.6||
+    where==='lock'&&e.j===1&&e.check&&t>=1||
+    where===String(e.j)&&e.kind==='cycle'&&e.z0!==e.z1&&t>=2.5)return true
+   lab.tick(.125)
+  }
+  return false
+ }
  const current=()=>live?medical:lab
  const info=t=>{$('Msg').textContent=t;stamp=-1000}
  const open=()=>!host.hidden
@@ -87,18 +129,24 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   camera.zoom=1;orbit.update();bounds()
  }
  function practice(n=0){
-  route=n;rate=1
+  if(n>=5)return local07(n===6)
+  route=n;rate=1;pause07=false
   lab=exercise(guide.current(),sources[n][1],sources[n][2])
  }
  function show(k=id,ship=live){
+  if(!ship&&k.startsWith('07')){
+   const action=k.slice(2)
+   local07(action==='back',action==='stop'?60:0,action)
+   k='lock'
+  }
   if(!lab)practice()
   if(host.hidden){release();guide.stop();host.hidden=false;document.body.classList.add('clinicOn')}
-  live=ship;id=pages[k]?k:'intake'
+  live=ship;id=pages[k]?k:'intake';lastView=''
   $('Title').textContent='医疗与轮值　/　'+pages[id]
   $('Nav').innerHTML=Object.entries(pages).map(([i,v])=>btn('page/'+i,v,id===i?'pick':'')).join('')
   if(!cache.has(id))cache.set(id,model(scene,id))
   part=cache.get(id);cache.forEach(j=>j.root.visible=j===part);focus=part.view
-  reset();$('Panel').scrollTop=0;info('');paint()
+  reset();aim();$('Panel').scrollTop=0;info('');paint()
  }
  function close(){
   host.hidden=true;host.classList.remove('clean');release();document.body.classList.remove('clinicOn');wake()
@@ -110,12 +158,42 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   $('Clock').textContent=displayTime(m.clock())
   const modes=btn('practice','满编演练',live?'':'pick')+btn('live','现役值守',live?'pick':'')+btn('zone',extra?'隐藏净空':'查看净空')+btn('export','导出记录')
   if(modes!==modeText){modeText=modes;$('Modes').innerHTML=modes}
-  const label=s.waiting?'原位防护 · 呼援':s.alarm?'接收缺岗 · 升级呼援':w.alarm?'隔离闭锁 · 等待复核':r?.hold||e?.label||steps[p]
+  const pass=m.dc.escape.state,tr=m.traffic.s,job=s.order07,local=id==='lock'
+  const state07=local&&(pass.call?'原门与共桥中断 · 六岗待援':r?.hold||tr.hold||
+   (job?.phase==='muster'?'两端复核 · 正在集结':job?e?.label:!m.clearance07().ok?'对中超限 · 禁止放行':s.last07?'三轮完成 · 已点名':''))
+  const label=state07|| (s.waiting?'原位防护 · 呼援':s.alarm?'接收缺岗 · 升级呼援':w.alarm?'隔离闭锁 · 等待复核':r?.hold||e?.label||steps[p])
   $('State').textContent=(q.id||'AS–01')+'　/　'+label
   const hint=id==='lock'?'1.36 m 喉口　·　前员 → 导向车 → 后员　·　双闸相距 2.86 m':id.startsWith('lift')?'端握长 3.60 m　·　制动换侧握 2.16 × 2.20 m　·　先锁车后升降':id==='duty'?'甲班 G04　·　乙班 G08　·　丙班 G11 备岗　·　G10 留舰桥':id==='iso'?'A / B 不同开　·　单床共用　·　专排和压差必须同时有效':'前环 R01 负弧 40–60 m　·　3.60 m 人员旁路　·　独立洁污通道'
   $('Tip').textContent=hint
   let html='<h4 style="margin-top:6px">'+label+'</h4>'
-  if(!q.bed&&!s.waiting){
+  if(local){
+   const l=m.clearance07(),fmt=n=>(n*1000).toFixed(2)+' mm'
+   const leaf=n=>n===1?'已开':n===0?'闭锁':'动作中'
+   const dir=job?.reverse??(s.last07?.reverse||route===6)
+   html+='<p>07　/　X321.45　·　'+(dir?'主轴 → 短井':'短井 → 主轴')+'</p>'
+   html+=group(Object.keys(angles).slice(0,5).map((k,i)=>btn('aim/'+k,['全段','回转','闸心','待位','俯视'][i],camera07===k?'pick':'' )).concat(btn('aim/auto','跟随',camera07==='auto'?'pick':'')))
+   html+=kv('A 短井侧　/　B 主轴侧',pass.doors.map(leaf).join('　'))+kv('三轮复闭',(r?.cycles??s.last07?.cycles??0)+' / 3')
+   if(job?.phase==='muster')html+=kv('护送组集结',s.escort.length+' / 3')+btn('cancel07','撤销未出发的调度')
+   if(tr.returning)html+=kv('球轮归位',tr.unit)
+   if(tr.active)html+=kv('接收区',tr.frozen?'制动 · 占用保留':tr.admitted?'医疗专用':'等待清场')+kv('人员 / 球轮',tr.slots.length+' 人　'+(tr.unit||'现场无车'))
+   if(pass.call)html+='<p style="color:#ffad80">监护、制件、交班、水站、观察与维修岗原位待援。未计到达。</p>'+kv('已呼援',Math.floor(pass.elapsed)+' s')
+   if(live){
+    if(!run&&!q.bed&&!job)html+=group([btn('dispatch07/0','短井 → 主轴'),btn('dispatch07/1','主轴 → 短井')])
+    html+='<p>现役调度需 13 人含舰长。G04、G06、G07 实走集合。局部转运独立点名，不签收入床。</p>'+walk('ax316','到主轴 316 m 实走')
+   }else{
+    html+='<h4>独立演练 · 选方向重新开始</h4>'+group([btn('run07/go','短井 → 主轴'),btn('run07/back','主轴 → 短井'),btn('run07/fault','失联待援','warn'),btn('run07/dual','原门与桥同断','warn')])
+    if(job&&run){
+     html+=group([btn('pause07',pause07?'继续演练':'暂停演练'),btn('speed',rate+'× 演练速度'),btn('switch/signal',s.signal?'中断通信':'恢复通信','warn')])
+     if(!r.stopped)html+=group(['回转','前护送','导向车','后护送'].map((name,i)=>btn('seek07/'+['turn','0','1','2'][i],name)))
+    }
+    if(route>=5)html+='<p>偏心试算会重开独立演练</p>'+group([0,50,60].map(n=>btn('mm07/'+n,n?n+' mm':'归中',Math.round(s.offset07*1000)===n?'pick':'')))
+   }
+   if(run?.s.stopped)html+=go('resume','人工核准 · 复通')
+   html+='<h4>净空与制动　/　实装仿真</h4>'+row('回转单侧余量','<strong style="color:'+(l.ok?'#80ecd2':'#ff7373')+'">'+fmt(l.swing)+'</strong>')+
+    kv('最坏停车距离',fmt(l.stop))+kv('扣除公差后制动余量',fmt(l.reserve))+
+    '<p style="color:#ff9595">并行保护带差 40 mm。红条内收把分三轮通行。偏心放行上限 50 mm。</p>'
+  }
+  if(!q.bed&&!s.waiting&&!job){
    if(live&&m.crew.list.length<12)html+='<p>当前仅能原位保护。可依次通过盖亚试住并从 P01 入舰，或切换满编演练。</p>'+btn('admit','试住并接入下一批')
    if(!live)html+='<p>预演布置 · 选起点后召回两人。可逐段推演，腕带和签名须手动确认。</p>'+group(sources.map(([name],i)=>btn('source/'+i,name,i===route?'pick':'')))
    if(live)html+='<p>G06 左舷机务，G04 与 G07 护送，G08 接收。先暂停非必要工单。</p>'+btn('shaft',s.shaft==='main'?'主梯 · 改走备用梯':'备用梯 · 改走主梯')
@@ -125,7 +203,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(p==='reserved')html+=kv('伤员与两人到场',s.escort.length+' / 3')+kv('接收岗',m.crew.list[7].id)
   if(run){
    html+=kv('护送段',run.plan.src+' → '+run.plan.dest)+kv('剩余气量',Math.ceil(r.air)+' s')+kv('窄闸点名',r.cycles+' / '+(run.plan.legs.some(e=>e.a.id==='cb1')?3:'—'))+'<progress value="'+(r.i+1)+'" max="'+r.steps+'"></progress>'
-   if(r.stopped)html+=group([go('resume','确认复通'),s.spares?btn('refill','核换备用瓶 × 1'):''])
+   if(r.stopped&&!local)html+=group([go('resume','确认复通'),s.spares?btn('refill','核换备用瓶 × 1'):''])
   }
   if(p==='bed')html+=group([go('match/G06','核腕带 G06'),btn('match/G05','试错带 G05','warn')])
   if(p==='matched')html+=go('send','G04 护送组复诵签出')
@@ -139,9 +217,9 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(p==='handed')html+='<p>等待 G04 睡醒、补休完成及两人到台。确认解除隔离、患者适行与护送授权。</p>'+go('release','三项核准 · 随护返舱')
   if(p==='home')html+=go('confirm','G06 确认抵达 A01–07')
   if(p==='clean')html+=go('clean','脱卸 · 封存 · 清洁后释放床位')
-  if(!live){
+  if(!live&&!job){
    const a=[]
-   if(run||p==='reserved')a.push(go('next','推至下一处置点'),btn('speed',rate+'× 演练速度'))
+   if(!job&&(run||p==='reserved'))a.push(go('next','推至下一处置点'),btn('speed',rate+'× 演练速度'))
    if(!run&&['accepted','handed','closed'].includes(p)){
     if(h<14.5)a.push(go('until/14.5','推演至 14:30 跟岗'))
     else if(h<16.1)a.push(btn('until/16.1','推演至 16:06 换班'))
@@ -183,7 +261,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
  }
  function draw(now){
   if(!open())return
-  part.frame(current(),watch.seconds,extra)
+  aim();part.frame(current(),watch.seconds,extra)
   if(now-stamp>210||stamp<0){paint();stamp=now}
   bounds();orbit.update()
   const r=$('Stage').getBoundingClientRect()
@@ -197,6 +275,19 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(!code)return
   const [k,v]=code.split('/'),m=current(),{s,w,q}=m
   info('')
+  if(k==='aim'&&angles[v]||k==='aim'&&v==='auto'){camera07=v;lastView='';aim();paint();return}
+  if(k==='dispatch07'){m.command(k,v==='1');paint();return}
+  if(!live&&['run07','mm07'].includes(k)){
+   local07(k==='mm07'?route===6:v==='back',k==='mm07'?+v:0,k==='run07'?v:'')
+   return show('lock',false)
+  }
+  if(!live&&k==='pause07'){pause07=!pause07;paint();return}
+  if(!live&&k==='seek07'){
+   const reverse=route===6
+   if(!seek07(v)){local07(reverse);seek07(v)}
+   camera07='auto';lastView='';pause07=true;paint();return
+  }
+  if(k==='resume'&&!live)pause07=false
   if(k==='close')return close()
   if(k==='page')return show(v)
   if(k==='practice'||k==='live')return show(id,k==='live')
@@ -213,7 +304,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   else if(k==='switch'){const o=v in w?w:s;o[v]=!o[v]}
   else if(k==='admit')info(home.trial()&&home.admit()?'已从 P01 登舰，等待抵达':home.s.reason)
   else if(k==='export'){
-   const blob=new Blob([JSON.stringify({version:'0.51.1',exercise:!live,clock:m.clock(),episode:q,ward:w,watch:m.board.s,legs:s.totals,journey:m.run?.s},null,2)],{type:'application/json'})
+   const blob=new Blob([JSON.stringify({version,exercise:!live,transfer07:s.last07,doors07:m.dc.escape.state.doors,clock:m.clock(),episode:q,ward:w,watch:m.board.s,legs:s.totals,journey:m.run?.s},null,2)],{type:'application/json'})
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Olympus-AS-049-'+(live?'watch':'practice')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
   }else if(k==='until'&&!live){m.until(+v);return show(+v<18?'duty':'iso')}
   else if(k==='meet'&&!live)m.tick(115)
@@ -247,5 +338,5 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(e.code==='Escape'){if(host.classList.contains('clean'))host.classList.remove('clean');else close()}
   if(e.code==='F2'){e.preventDefault();host.classList.toggle('clean')}
  },true)
- return {open,show,draw,advance(dt){if(lab&&(lab.run||lab.q.bed||lab.s.training||lab.w.alarm||!lab.w.fan||lab.w.trip||!lab.w.proof))lab.tick(dt*rate)}}
+ return {open,show,draw,advance(dt){if(lab&&!pause07&&(lab.dc.escape.state.call||lab.s.order07||lab.traffic.s.slots.length||lab.traffic.s.returning||lab.run||lab.q.bed||lab.s.training||lab.w.alarm||!lab.w.fan||lab.w.trip||!lab.w.proof))lab.tick(dt*rate)}}
 }

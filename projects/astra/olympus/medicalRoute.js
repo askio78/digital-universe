@@ -63,7 +63,8 @@ export function evolve(plan){
    const w=script[i]
    if(!w||w.kind!=='walk')continue
    w.landing=w.a.id==='cb'||w.b.id==='cb'
-   w.time=w.a.id==='cDown'||w.b.id==='cDown'?w.time:w.time*.7/.55
+   // Allow 2.5% extra movement while correcting the 50 mm turn offset.
+   w.time=w.time*.7/(w.landing?.535:.55)
    w.shaftEdge=entry?'entry':'exit';w.reverse=script[start].reverse
   }
  }
@@ -112,6 +113,9 @@ export function convoy(plan,air=900){
   const q={plane:u===1?b.plane:a.plane,x:mix(a.x,b.x,u),y:mix(level(a),level(b),u),z:mix(a.z,b.z,u),
    angle:Math.atan2(b.z-a.z,b.x-a.x),side:e.index==null||e.index===3?0:kind==='side'?t:kind==='exit'?1-t:1}
   if(e.shaft)return pose07(q,e,t,s.offset07)
+  if(e.index===2&&(a.id==='cDown'||b.id==='cDown'||a.id==='cs3'||b.id==='cs3')){
+   q.side=1;q.angle=plan.legs.some(l=>l.a.id==='cDown'&&l.b.id==='cs3')?0:Math.PI
+  }
   if(e.landing){
    landing07(q,e)
    q.x-=(s.offset07||0)*Math.max(0,1-(q.x-321.45)/2)

@@ -5,7 +5,7 @@ export const profile=Object.freeze({end:2*1.42+.60+.16,side:2*.74+.56+.16,fold:2
 export const doors07=Object.freeze([-5.18,-2.32])
 export const axis07=321.45,elbow07=-9.25
 export const spec07=Object.freeze({halfLeaf:.06,leafError:.01,dockingError:.02,
- speed:.55,delay:.125,decel:1.25,handle:.982,height:.965,span:.24,offsetLimit:.05})
+ speed:.55,delay:.125,decel:1.25,handle:.982,height:.965,span:.24,sideBar:.307,sideGrip:.725,offsetLimit:.05})
 export const stopDistance=(v,lag=spec07.delay,a=spec07.decel)=>v*lag+v*v/(2*a)
 export function clearance07(offset=0,gear=profile,limits=spec07){
  const {speed,delay,decel,halfLeaf,leafError,dockingError}=limits
@@ -21,9 +21,9 @@ export function clearance07(offset=0,gear=profile,limits=spec07){
 }
 // Hands are children of the elbow. Solve both segments in the plane through
 // shoulder and end grip, including the palm's +12 mm forward offset.
-export function endGrip(h){
+export function endGrip(h,side=false){
  const scale=h.root.scale.x
- const forward=(1.42-spec07.handle)/scale
+ const forward=(side?spec07.sideGrip-spec07.sideBar:1.42-spec07.handle)/scale
  h.body.rotation.x=0;h.body.parent.position.y=.94
  for(const {s,shoulder,elbow} of h.joints){
   const x=s*spec07.span/scale-shoulder.position.x
@@ -36,4 +36,13 @@ export function endGrip(h){
   elbow.rotation.set(Math.atan2(.012,.302)-bend,0,0)
  }
  return true
+}
+
+// Landing meets the existing lift sill over 3 m. The other 30 mm change
+// is blended through the last metre before the axis.
+export function floor07(x,z){
+ if(z>=-1.25)return -1.70
+ if(z> -2.25)return -1.70+(-1.25-z)*.030
+ if(z< -7.65)return -1.67+.12*Math.min(1,Math.max(0,(x-330.75)/3))
+ return -1.67
 }

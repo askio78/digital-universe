@@ -27,7 +27,7 @@ export function ants(crew,env={}){
  const current=()=>s.units.find(u=>u.core===s.job?.core)
  function reason(kind,drill=false){
   const spec=tasks[kind]
-  if(s.medical)return '医疗转运 · 工蚁已退避锁止'
+  if(s.medical||s.units.some(u=>u.yield07))return '医疗转运 · 工蚁已退避锁止'
   if(s.shutdown)return '消防隔离 · 复查电池与触点'
   if(!spec)return '未登记的任务'
   if(s.job&&!s.job.done)return '先完成当前工单'

@@ -1,3 +1,4 @@
+import {floor07} from './shaftLimits.js'
 import {height} from './flagDeck.js'
 import {person} from './gaiaPerson.js'
 import {group,title} from './parts/model/primitives.js'
@@ -24,9 +25,10 @@ export function watchModels(scene,crew,fit){
    const [x,y,z]=q.plane.startsWith('R0')?[q.x,0,q.z]:worldPoint(q,fit())
    const riding=a.car&&q.to
    const liftY=riding?(worldPoint(q.to,fit())[1]-y)*q.q:0
-   o.visible=true;o.position.set(x,y-1.7+liftY+(q.plane==='bridge'?height(x,z):0),z)
+   o.visible=true;o.position.set(x,y+(q.plane==='axis'&&x>319.85&&x<336.95&&z>=-10.85&&z< -1.25?floor07(x,z):-1.7)+liftY+(q.plane==='bridge'?height(x,z):0),z)
    o.rotation.set(0,a.leg?q.angle:Math.atan2(p.x-x,p.z-z),0)
    f.pose(a.leg&&!a.car?'walk':a.job==='睡眠'?'stand':a.suit!==3?'use':'stand',time*(a.leg?6:1.4))
+   if(a.yield07){o.rotation.y=q.angle;f.pose(a.yield07.t===1?'stand':'walk',time*5);continue}
    if(!a.leg&&a.job==='睡眠'){
     const d=Math.sign(z-100)
     o.position.set(x-.89,-.81,100+4.22*d)

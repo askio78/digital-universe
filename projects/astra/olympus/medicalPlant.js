@@ -19,7 +19,8 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  const well=i=>fitFor(a(i)),on=()=>grid.powered('life')&&grid.powered('crew')
  const tell=t=>{s.note=t;return false}
  const gate=dc.escape.state,traffic=dc.escape.traffic
- const hold=()=>s.order07||traffic.s.active||traffic.s.slots.length?'07 · 等待交接与退让人员归位':q.bed||s.training||s.waiting?'请完成医疗工单或待援交接':!clinic.ready()||!clinic.sealed()?'复核医务段与专排':''
+ const occupied07=()=>traffic.s.active||traffic.s.returning||traffic.s.slots.length
+ const hold=()=>s.order07||occupied07()?'07 · 等待交接与退让人员归位':q.bed||s.training||s.waiting?'请完成医疗工单或待援交接':!clinic.ready()||!clinic.sealed()?'复核医务段与专排':''
  const getPlan=()=>planCarry(chart(),dc,s.source,'asBed',s.shaft)
  const ready=()=>clinic.ready()&&on()&&!dc.s.id&&!fleet.s.shutdown
  const pair=()=>escorts.every(well)
@@ -46,10 +47,11 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  function command(k,arg){
   s.note=''
   if(k==='dispatch07'){
-   if(typeof arg!=='boolean'||q.bed||s.order07||s.training||s.waiting||run||traffic.s.slots.length)return tell('07 · 先完成当前工单及人员归位')
+   if(typeof arg!=='boolean'||q.bed||s.order07||s.training||s.waiting||run||occupied07())return tell('07 · 先完成当前工单及人员归位')
    if(!gate.span||gate.trip||!ready()||!clinic.sealed())return tell('07 · 通路或保障中断，原位待援')
    if(crew.list.length<12||!party.every(i=>board.eligible(i))||!canMove())return tell('07 · 须满编且 G04、G06、G07 均适岗，核查通信与制动')
    if(fleet.s.job&&!fleet.s.job.done||!fleet.s.parked||fleet.s.shutdown)return tell('07 · 等待工蚁安全停靠')
+   if(fleet.s.units.some(u=>u.active&&u.type==='B01'&&u.j===2&&(u.job||!(u.wh>=.12))))return tell('07 · B01 退让与归位电量不足或仍在工作')
    if(!limits07(s))return tell('07 · 折把、限速或回转偏心不合格，禁止发车')
    const [src,dest]=arg?['ax316','cDown']:['cDown','ax316']
    s.order07={src,dest,reverse:arg,phase:'muster'}
@@ -220,6 +222,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  function advance(dt,bus=grid.powered('life')){
   if(!(dt>0&&Number.isFinite(dt)))return
   clinic.advance(dt,bus)
+  if(traffic.s.returning)traffic.advance(dt,crew,bus&&on()&&!fleet.s.shutdown)
   if(s.waiting){s.limit=Math.max(0,s.limit-dt);if(!s.limit)s.alarm=true}
   if(s.training&&[7,10].some(i=>asleep(i,board.h())||!well(i)))s.training=false
   if(!q.bed&&!s.order07&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length)return
@@ -258,6 +261,8 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
    if(local)traffic.s.frozen=true
    else gate.convoy=null
   }
+  const bed=run.folded?run.pose():null
+  gate.bedLift=bed&&!run.s.done&&Math.hypot(bed.x-335.35,bed.z+9.25)<1.62?{i:1,y:bed.y}:bed&&!run.s.done&&Math.hypot(bed.x-332.4,bed.z+23.95)<1.62?{i:0,y:bed.y}:null
   if(run.s.done)finish()
  }
  function checkpoint(){
