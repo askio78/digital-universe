@@ -1,3 +1,4 @@
+import {pathsTo} from './pathfinder.js'
 import {crewWatch} from './gaiaCrew.js'
 import {fitFor} from './medicalWatch.js'
 import {pressure} from './pressure.js'
@@ -18,7 +19,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
  const active=()=>!['idle','done'].includes(s.phase)
  const powered=()=>grid.powered('crew')&&grid.powered('life')&&dc.s.powered
  const actors=()=>partner.map(i=>crew.list[i])
- let truck,trips,pair=[],lastRevision,prior
+ let truck,trips,pair=[],lastRevision
  const who=()=>pair.map(a=>a.route05).filter(Boolean)
  const travellers=()=>[...who(),...(truck?[s.cart]:[])]
  const control=traffic05({dc,crew,way,position,travellers,park:()=>!truck&&s.cart,active,frozen:()=>!!s.stop||!powered()})
@@ -60,20 +61,37 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
   truck=carriage(trips[i],s.cart.angle)
   s.cart={...truck.position(),van:true}
  }
+ function staging(map,team,targets){
+  const zone=dc.zone()
+  for(const [i,a] of team.entries()){
+   const at=map.nodes.get(a.id),next=map.nodes.get(a.leg?.id)
+   if(zone&&(zone.contains(crew.location(a))||zone.contains(at)||next&&zone.contains(next)))
+    return a.r.id+' 在隔离范围内 · 优先撤离清点'
+   const costs=pathsTo(map,targets[i],dc)?.costs
+   if(!costs?.has(at)&&!(next&&costs?.has(next)))return a.r.id+' 无可用集结路径 · 等待接应'
+  }
+  return ''
+ }
  function start(front=false,staged=false){
-  if(ready())return note(ready())
+  const denied=ready()
+  if(denied)return note(denied)
   const map=chart(),path=route05(map,dc,front)
   if(!path)return note('未找到连续的安全路径')
+  const refuge=path.refuge&&!staged
+  const team=refuge?actors().slice(0,1):path.branch?actors().reverse():actors()
+  if(!staged){
+   const reason=staging(map,team,refuge?['dc1']:['ax316',path.rear])
+   if(reason)return note(reason)
+  }
   trips=path.branch&&vanTrips(map,dc)
   if(path.branch&&!trips)return note('回车路线不可用')
-  pair=path.branch?actors().reverse():actors()
+  pair=team
   Object.assign(s,{route:path,clock:0,metres:0,arrived:false,released:false,delivery:false,front,
    log:[],note:'',stop:'',serial:s.serial+1})
   lastRevision=dc.s.revision
   // When the order is issued during a dual outage, do not summon a member
   // stranded on the other side to a fictitious rendezvous.
-  if(path.refuge&&!staged){
-   pair=actors().slice(0,1)
+  if(refuge){
    pair[0].order05={dest:'dc1',job:'05 · 前站待援',suit:0}
    phase('refuge');return true
   }
@@ -107,6 +125,10 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
   const r=s.route
   if(!r)return ''
   if(r.branch&&(control.locked||dc.s.id==='G01'))return 'G01 停用'
+  if(!who().length&&pair.length){
+   const reason=staging(chart(),pair,pair.map(a=>a.order05.dest))
+   if(reason)return reason
+  }
   if(!s.arrived&&!r.refuge&&!r.track.clear(dc,s.metres))return '前路中断'
   return ''
  }
@@ -138,7 +160,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
    if(issue()||!route05(chart(),dc)||route05(chart(),dc).refuge)return note('两路未恢复或接应条件不足')
    if(who().length){
     // Walk back from the actual holding poses to the original launch nodes.
-    prior=s.metres;phase('recall');s.stop='';return true
+    phase('recall');s.stop='';return true
    }
    release();s.stop='';s.phase='idle';log('前站交接 · 未登记抵达');return true
   }
@@ -160,9 +182,14 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
  function move(dt){
   const r=s.route,back=s.phase==='recall'
   const end=r.refuge?r.length:r.lead.length
-  const next=back?Math.max(0,prior-dt*limits.pace):Math.min(end,s.metres+dt*limits.pace)
-  const tail=next<=4?next*(1+(r.tail.length-limits.spacing)/4):
-   Math.min(r.back.length,next+r.tail.length-limits.spacing)
+  // The rear member has the longer approach. Pace that member first,
+  // then derive the lead station. The inverse also bounds the return trip.
+  const excess=r.tail.length-limits.spacing
+  const rearAt=m=>m+Math.min(1,m/4)*excess
+  const leadAt=m=>m<4+excess?m/(1+excess/4):m-excess
+  const advance=dt*limits.pace*(back?-1:1)
+  const next=Math.min(end,Math.max(0,leadAt(rearAt(s.metres)+advance)))
+  const tail=Math.min(r.back.length,rearAt(next))
   const points=[r.lead.at(next),r.back.at(tail)]
   if(pair.some((a,i)=>!control.clear(a.route05,points[i])||control.obstacle(a.route05,points[i],false))){
    for(const a of pair)a.route05.moving=false
@@ -177,7 +204,6 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
   }
   s.metres=Math.min(next,end)
   if(back){
-   prior=next
    if(!next){release();s.phase='idle';log('返回集结点 · 请重新下令')}
    return
   }
@@ -189,7 +215,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
   if(r.refuge){phase('hold');return}
   s.arrived=true;log('损管组抵达动力间')
  }
- function step(dt){
+ function step(dt,assembling){
   if(!active())return
   s.clock+=dt
   if(s.stop)return
@@ -211,14 +237,16 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
    if(!pair[0].leg&&pair[0].id==='dc1')phase('hold')
    return
   }
-  if(!s.arrived)move(dt)
+  // crew.advance() already spent this frame reaching the assembly point.
+  if(!s.arrived&&!assembling)move(dt)
   if(s.arrived&&(!s.route.branch||s.delivery&&!truck)){
    release();phase('done')
   }
  }
  function advance(dt){
   if(!active()||!(dt>0&&Number.isFinite(dt)))return
-  while(dt>1e-9){const d=Math.min(dt,.05);step(d);dt-=d}
+  const assembling=s.phase==='muster'||s.phase==='stage'
+  while(dt>1e-9){const d=Math.min(dt,.05);step(d,assembling);dt-=d}
  }
  const hold=()=>active()?'05 号在途 · 请先完成通行或接应':''
  const watts=()=>active()?(truck&&!s.stop?220:12):0
@@ -245,6 +273,7 @@ export function drill05(map,kind='fault',staged=true){
    const h=Math.min(.1,dt);dt-=h;time+=h
    dc.advance(h,p,grid.on);crew.advance(h,time);plant.advance(h)
    if(grid.on)way.tick(p,h)
+   dc.escape.advance(h,way,grid.on)
   }
  }
  return {...plant,tick,grid}

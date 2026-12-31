@@ -21,12 +21,14 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
   if(value===locked)return true
   if(!value&&(!dc.s.powered||dc.s.id==='G01'))return false
   // A secondary lock never closes against someone already in the passage.
-  if(value&&all().some(p=>inside(p)||links.some(x=>inDoor(p,x,1.5))))return false
+  if(value&&all().some(p=>inside(p)||near(p,...hatches[0],1.1)||links.some(x=>inDoor(p,x,1.6))))return false
   if(value&&(dc.escape?.state.trip||dc.escape?.traffic?.s.active))return false
   locked=value;dc.s.revision++
   return true
  }
  function block(id){
+  if(active()&&crew.list.some(a=>a.order05&&!a.route05&&dc.zone(id).contains(crew.location(a))))
+   return '05 号集结中 · 先清出隔离段'
   if(id==='G01'&&active()&&travellers().some(p=>inside(p)||links.some(x=>inDoor(p,x,1.6))))
    return '05 号在途 · 先清出外廊及门槛'
   if((id==='AX'||id==='PM')&&active()){
@@ -84,7 +86,7 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
  }
  function crewStep(a,p,to,dt){
   if(!axis(p)||!axis(to)||!on())return dt
-  if(frozen()&&a.order05)return 0
+  if(frozen()&&a.order05&&!a.retreat)return 0
   const scale=Math.min(1,dt*1.3/(distance(p,to)||.001))
   const q={...p,x:p.x+(to.x-p.x)*scale,z:p.z+(to.z-p.z)*scale}
   if(!clear(p,q))return 0

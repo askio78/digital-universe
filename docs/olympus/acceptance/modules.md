@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.52.1**　G01 接入 05 号通行。复验 [实舰与演练](../../../projects/astra/olympus/acceptance/bypassRelease.py)及[实际网格](../../../projects/astra/olympus/acceptance/bypassMesh.mjs)。改动共享气密、通行、舰时和供能时执行全检。
+
 **V0.51.5**　正式采用的部件登记在各组的 `parts/` 路径。该目录沿用原外部输入的全检要求。历史评审仍为验收对照和旧版复现依据，禁止运行代码反向导入。目录内路径可传给 `--paths`。
 
 **V0.51.4**　DRIVE 的单机报障和共用点火联锁接入 FLAG。改动任一模块或执行核心安全验收时，计划工具选取[整板与单机联测](../../../projects/astra/olympus/acceptance/moduleRelease.py)。涵盖双机、复测、失电、演练抢占与两板独立清除。
@@ -32,7 +34,7 @@
 | GAIA | 盖亚、人员撤离与工蚁 | escape shaftTraffic rescueRig gaiaCrew gaiaPerson gaiaPeople gaiaSpec gaiaAnts gaiaLane gaiaHome gaiaDeck gaiaDesk parts/crew/equipment parts/crew/figures parts/crew/habitat parts/crew/habitatView parts/crew/rooms parts/crew/roster parts/crew/transfer parts/crew/workers | escape shaftTraffic gaiaCrew gaiaAnts gaiaLane gaiaHome | MED M02 G01 HAB RING DC NAV BOT CARGO GRID TIME R02 B1 FORGE | walk pads pressure energy | escape shaftTraffic gaiaCrew gaiaHome |
 | HAB | A01 与 A02 住舱及公共段 | habitat quarters locker interior promenade capacity | locker | NAV RING DC | walk | — |
 | RING | 双环、接驳与转动 | loop rotation radial transfer | loop rotation transfer | NAV R02 HAB W05 | water | rotation |
-| G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk bypassLimits bypassCart bypassRoute bypassTraffic bypassPlant bypassRig bypassDesk | crewWay lookout fieldDesk bypassLimits bypassRoute bypassTraffic bypassPlant | NAV HAD M01 M02 | x02 pilot | — |
+| G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk bypassLimits bypassCart bypassRoute bypassTraffic bypassPlant bypassRig bypassDesk | crewWay lookout fieldDesk bypassLimits bypassRoute bypassTraffic bypassPlant | NAV HAD M01 M02 DC GRID MED GAIA | x02 pilot pressure energy | — |
 | M01 | 分析室和水务接口 | analysisRoom | analysisRoom | G01 W05 W06 | water | — |
 | FORGE | 雅典娜与赫菲斯托斯首件 | forgeSpec forgeLedger forgeMotion forgeRig forgePlant forgeDesk | forgeSpec forgeLedger forgeRig forgePlant | M02 G01 NAV DC B1 P-01 GRID ORE STOCK BOT TIME | walk pressure pilot | — |
 | M02 | 维修间与工具水站 | maintenance | maintenance | G01 W05 W06 B1 P-01 | pilot water | — |

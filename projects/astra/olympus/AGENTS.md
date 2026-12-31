@@ -1,5 +1,11 @@
 # 奥林匹斯号长期建造原则
 
+## V0.52.1 · 05 号主轴绕行
+
+[05 操作与验收](../../../docs/olympus/bypass-521.md)。沿用母舰的 passages、G01 门位、损管、岗位、供电与舰时。bypassLimits 和 bypassCart 共同决定载具包络，bypassRoute 沿现有边生成轨迹，bypassTraffic 管门与交通停用，bypassPlant 持有工单，bypassDesk 与 bypassRig 显示运行状态。禁止复制现役班组、绕开接应或同时打开放行双门。离开台面后实舰继续运行。独立演练只改演练对象。
+
+联测 bypass*.test.js、crewWay、escape、pressure、gaiaCrew、medical07、jumpPads、powerLink 和 shipWatch。用 acceptance/bypassMesh.mjs 量测原外廊、车体和人员，以 acceptance/bypassRelease.py 核实舰、断联、双断及实页，另跑 acceptance/bypassFailure.mjs 复核门扇运动、零速转角与复核前驻停。共享通路和联锁变更按全检处理。保留 2.23 原稿，运行版不导入评审。
+
 ## V0.52.0 07 号短井出口
 
 [07 施工和复验](../../../docs/olympus/shaft-520.md)已按舰长确认接入。shaftLimits 管门位、握姿与余量，shaftSequence 按原图的连续边生成双向步骤，shaftTraffic 与逃生、人员和工蚁共用待位和门槛保护。shaftView 为读数剖面，实际门扇在 rescueRig。保持 medicalPlant 的实舰调度和演练隔离，不以镜头移动人员。变更后跑 shaft*.test.js、medical*.test.js、gaia*.test.js、acceptance/shaftMesh.mjs、acceptance/shaftFailure.mjs 及 acceptance/shaftRelease.py。共享联锁与实体通路按风险全检。保留 2.21 原评审。

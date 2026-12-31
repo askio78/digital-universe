@@ -1,5 +1,13 @@
 # 版本保留与恢复
 
+## 档案 2.24 · V0.52.1 · 05 号主轴绕行
+
+[操作与复验](../olympus/bypass-521.md) · [上一版固定页](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/) · [施工前 7685e74](https://github.com/askio78/digital-universe/tree/7685e74d70a687086223bd8614978e2d9c07264f)。回退时先保留个人数据，另建副本。历史评审、固定页和私有旧档继续留存。
+
+1. 在 08 选择同一运行提交的完整工程分卷、工程清单、六批源码、分卷校验与报告。在空目录按三位序号拼接 .zip.xz 各卷。先核每卷长度、SHA-256、拼接后摘要和 XZ 完整性。解压出 ZIP，核 SHA-256、提交注释和 CRC。解到空目录逐件核工程清单。仓库根校验还含其他作品，仅在整仓执行。
+2. 用 Node 24 在 projects/astra 执行 `npm ci --ignore-scripts`、`npm run build:olympus` 和 `npm run check:olympus`。主入口与 versions/v0.52.1/index.html 必须逐字节一致。六批源码分别解到空目录，先建 assets/olympus 再按同一流程重建并核 PHASES.md。第六批为交付源码。
+3. 验收登记另有增量，匹配运行提交后再将清单内文件叠至已核验的工程副本，检查增量注释、摘要及各文件。在工程根运行 `python3 -B projects/astra/olympus/acceptance/plan.py --json`，应无运行输入差异。用 `node projects/astra/olympus/acceptance/bypassMesh.mjs` 核净距，再查实走、反放、失联、前站接应和 07 回转。云端状态以回读与空目录复验记录为准。
+
 ## 档案 2.23 · 05 号主轴绕行二级评审
 
 03 保留独立评审 HTML、演示和实景图集。00 为说明、复算、交接、目录和日志，08 为同短号增量、摘要及私有校验报告。独立查看无需导入运行工程。

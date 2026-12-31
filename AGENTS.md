@@ -2,7 +2,7 @@
 
 **仅适用于奥林匹斯号**　新会话先从 `main` 最新的同一提交读取 [HANDOFF.md](HANDOFF.md) 和 [CURRENT.md](CURRENT.md)。日常开发默认优先使用轻量工作区，先核对并复用已有工作树，缺少时用 [workspace.py](projects/astra/workspace.py) 按需创建。按任务读取，避免重复翻查历史。正式验收、发布和备份仍用完整副本，沿用原有验收和备份规则。
 
-[V0.51.5 工程整理](docs/olympus/maintenance-220.md)沿用 2.18 行动方针。2.19 B 方案已获确认，第 03 阶段仅 [07 号出口](docs/olympus/shaft-520.md) 已获准施工并接入 V0.52.0。复验与后续批准单列。保留评审快照。
+[V0.51.5 工程整理](docs/olympus/maintenance-220.md)沿用 2.18 行动方针。2.19 B 方案已获确认，第 03 阶段已接入 [07 号出口](docs/olympus/shaft-520.md)及 [05 号绕行](docs/olympus/bypass-521.md)，现役 V0.52.1。08 等项目仍待确认。复验与后续批准单列。保留评审快照。
 
 [V0.51.4 模块告警](docs/olympus/flagship-514.md)采用 2.17 计划第 88、89 页。优先复用整板告警和 P3 单机编号。按舰长确认，投影上整件红色缓闪，精确轮廓留在检修测绘。保留真实告警优先、独立演练、原位返回及舰长复验。
 

@@ -179,7 +179,7 @@ export function bypassDesk({renderer,guide,watch,bypass:live,damage,release,wake
   set('Mode',drill?'独立演练 · 不写航次':'现役 · 共享舰时')
   set('Clock',drill?'T＋'+s.clock.toFixed(1)+' s':displayTime(watch.seconds))
   set('Phase',s.stop?'原位待援 · '+s.stop:phases05[s.phase])
-  set('Distance',r?Math.min(s.metres,r.length).toFixed(1)+' / '+r.length+' m':'停止派入')
+  set('Distance',r?.refuge&&hold?'前站待援':r?Math.min(s.metres,r.length).toFixed(1)+' / '+r.length+' m':'停止派入')
   $('Progress').firstChild.style.width=(r?Math.min(100,s.metres/r.length*100):0)+'%'
   set('Metric',r&&!r.refuge?r.length+' m':'待援')
   set('Branch',r?.refuge?'禁止派入':r?.branch?'X'+r.branch+' → X387':'主轴直行')

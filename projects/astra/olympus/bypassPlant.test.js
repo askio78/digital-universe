@@ -9,9 +9,14 @@ for(const [kind,len] of Object.entries(modes))for(const staged of [true,false]){
  assert.equal(s.route.length,len)
  assert(!p.command('dispatch'))
  let last,seen=[],min=Infinity,prev=''
+ const posts=()=>[1,3].map(i=>p.crew.location(p.crew.list[i]))
+ let positions=posts()
  for(let n=0;n<10000&&p.active()&&s.phase!=='hold';n++){
   p.tick(.1)
   assert(!s.stop,s.stop)
+  const next=posts()
+  for(const [i,q] of next.entries())assert(distance(q,positions[i])<=.13001,kind+' crew stride')
+  positions=next
   const people=p.actors().map(a=>p.crew.location(a))
   if(last)assert(distance(last,s.cart)<=van.speed*.1+.0001)
   last=s.cart
@@ -62,3 +67,40 @@ for(const fault of ['signal','sight','latch','brake','power','stop']){
  assert(p.s.metres>7.5)
 }
 console.log('05: interlock, no automatic reset, manual recovery passed')
+// A live order must also have a physical approach from each actual post.
+// If the gallery alone is stopped, the 07 bridge is a valid fallback for G02.
+for(const at of [0,9]){
+ const p=drill05(map,'normal',false)
+ if(!at)assert(p.command('cancel'))
+ else p.tick(at)
+ assert(p.command('lock',true))
+ if(!at)assert(p.command('dispatch'))
+ let via=false
+ for(let n=0;n<3300&&p.active();n++){
+  p.tick(.1)
+  const q=p.crew.location(p.crew.list[1])
+  via||=q.plane==='skyway'
+  assert(!p.control.inside(q))
+  assert(!p.dc.escape.state.doors.every(Boolean))
+ }
+ assert(via&&p.s.phase==='done')
+}
+for(const isolated of [true,false]){
+ const p=drill05(map,'normal',false)
+ assert(p.command('cancel'))
+ if(isolated)assert(p.dc.isolate('G01','isolate',{plane:'axis',x:100,z:0}))
+ else{assert(p.dc.escape.configure(true,false));assert(p.command('lock',true))}
+ assert(!p.command('dispatch')&&p.s.note.includes('G02'))
+ assert(!p.active()&&p.crew.list.every(a=>!a.order05))
+}
+const p=drill05(map,'fault',false)
+p.tick(3)
+assert(p.s.cart.v>.44)
+assert(p.command('stop')&&p.s.cart.v===0)
+const pose={...p.s.cart}
+p.tick(5)
+assert.deepEqual(p.s.cart,pose)
+assert(p.command('resume'))
+p.tick(.1)
+assert(p.s.cart.v>0&&p.s.cart.v<=.111)
+console.log('05: 07 detour, departure denial, staging stop and restart passed')
