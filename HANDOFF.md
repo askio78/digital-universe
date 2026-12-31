@@ -1,12 +1,14 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 V0.51.5　·　工程档案 2.20　·　工程瘦身与架构整理**
+**现役 V0.51.5　·　工程档案 2.21　·　07 号短井出口二级评审**
 
 **新会话**　先从 [main](https://github.com/askio78/digital-universe) 最新提交读取本页和同一提交的 [CURRENT.md](CURRENT.md)。只问进度时，读这两份短文即可。
 
 **日常开发默认优先使用轻量工作区。** 用 `git worktree list` 查找已有工作树，核对稀疏检出、提交和本地改动。复用与任务基线一致的轻量工作区。有差异先查相关变更，保留在途工作。缺少时按[说明](docs/olympus/maintenance-220.md)用 [workspace.py](projects/astra/workspace.py) 从已核对的提交另建。仅能访问 GitHub 时，按路径读取同一提交的相关文件。
 
 只读当前任务涉及的模块、接口和测试。已核对且未变更的内容不重复读取，版本变化时先查相关差异。查证、回退或验收需要时再取对应历史资料，避免遍历旧版、评审、模型和云盘备份。正式验收、发布及备份仍用完整副本，三级机制和增量、全检、回读与恢复要求不变。
+
+**07 待舰长确认，未施工。** [三维动态方案](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/) · [反向](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#reverse) · [避让](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#yield) · [失联](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#fault) · [净空与限制](docs/olympus/shaft-221/README.md)
 
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 
@@ -16,7 +18,7 @@
 
 奥林匹斯号是 680 米级深空潜航母舰，星渊号是原型。目标是脱离母星持续补给后，仍能维持生活、维修、生产和跨星系探索。**全舰一体化与无缝通行优先。** 关闭传送，同一名舰员须能经气闸出入并往返全部开放区。镜头不移动人员，离岗、切镜或收面板后，系统仍按舰时和安全联锁运行。
 
-舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与本次整理待舰长复验。复验前不启动第 03 阶段施工。自动诊断另列待施工。保留舰长最高指挥、宙斯按授权执行、雅典娜独立直报。沿用既有设计与实装，暂停子舰全面接通与远航。
+舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与 2.20 整理待舰长复验。复验前不启动第 03 阶段施工。自动诊断另列待施工。保留舰长最高指挥、宙斯按授权执行、雅典娜独立直报。沿用既有设计与实装，暂停子舰全面接通与远航。
 
 大型功能区先评估独立模块，与原区改造、邻接扩建同条件比较。核通行、载荷、电热、隔离、运动和检修余量，随改动更新台账。远期预留须单独评审。
 

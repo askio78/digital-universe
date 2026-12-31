@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091620">
+<title>07 短井出口 · 奥林匹斯号三维通行评审</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="41" height="41" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="20" cy="20" r="17.2" opacity=".4"/><path d="M6 29L20 5l14 24-14-7zM20 6v16M13 32h14"/><path stroke="#ffc770" d="M17 35h6"/></svg>
+ <div><strong>奥林匹斯号</strong><small>OLYMPUS  /  01</small></div></div>
+ <h1><em>07</em> 短井出口 <i>医疗转运</i></h1>
+ <div class="right"><span class="badge">二级评审 · 待确认</span><small>2.21 &nbsp; / &nbsp; V0.51.5</small><button id="help">说明</button></div>
+</header>
+<main>
+ <section id="stage">
+  <canvas id="world" aria-label="三维短井出口，拖动旋转，滚轮或双指缩放"></canvas>
+  <div id="pins" aria-hidden="true"></div>
+  <nav id="views" aria-label="观察视角">
+   <button data-view="home">全段</button><button data-view="turn">回转</button><button data-view="gate">闸内</button><button data-view="top">俯视</button><button data-view="track">跟随</button><button data-view="span">共桥</button><button data-view="ship">全舰</button>
+  </nav>
+  <div class="tools">
+   <button id="plus" title="放大" aria-label="放大">＋</button><button id="minus" title="缩小" aria-label="缩小">−</button>
+   <button id="reset" title="重置视角" aria-label="重置视角"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><circle cx="12" cy="12" r="7.7"/><circle cx="12" cy="12" r="2.2"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg></button>
+   <button id="cut" title="切换闸门透视">透视</button><button id="dims" title="切换净空和标注">标注</button>
+  </div>
+  <div class="legend"><span><b></b>通行界线</span><span><b></b>担架扫掠</span><span><b></b>空间不足</span></div>
+  <div class="hint" id="hint">拖动旋转 · 滚轮缩放 · 右键平移</div>
+  <div id="loading">正在装载母舰与转运组…</div>
+ </section>
+ <aside>
+  <div class="modes">
+   <div class="seg" id="cases"><button data-case="normal">双向过闸</button><button data-case="yield">人机避让</button><button data-case="fault">故障待援</button></div>
+   <div class="seg" id="dirs"><button data-rev="0">短井 → 主轴</button><button data-rev="1">主轴 → 短井</button></div>
+   <div class="seg" id="fails" hidden><button data-case="fault">闸内失联</button><button data-case="dual">原门与共桥同断</button></div>
+  </div>
+  <section class="live">
+   <div class="row"><small id="eyebrow"></small><span id="badge"></span></div>
+   <h2 id="phase"></h2><p id="detail"></p>
+   <div id="doorbox" class="gates"><div><small>A 门 · 短井侧</small><strong id="a"></strong></div><div><small>B 门 · 主轴侧</small><strong id="b"></strong></div><div><small>已复闭</small><strong id="round"></strong></div></div>
+   <div id="occupancy" hidden></div>
+   <button id="recover" hidden>模拟人工复核后续行</button>
+  </section>
+  <section id="roster" hidden></section>
+  <section class="measure" id="stats">
+   <div class="row"><h3>净空复算</h3><small>单位　mm</small></div>
+   <button id="radial" class="line"><span>回转单侧余量</span><strong id="margin"></strong></button>
+   <button id="width" class="line"><span>收把后总余宽</span><strong>+550</strong></button>
+   <button id="conflict" class="line danger"><span>并行保护带缺口</span><strong>−40</strong></button>
+   <div class="offset">
+    <div class="row"><label for="shift">回转偏心试算</label><output id="mm">0 mm</output></div>
+    <input id="shift" type="range" min="0" max="100" value="0" step="1" aria-label="回转偏心毫米数">
+    <div class="seg"><button data-mm="0">归中</button><button data-mm="50">偏 50 mm</button><button data-mm="60">偏 60 mm</button></div>
+   </div>
+   <p class="note" id="note"></p>
+  </section>
+ </aside>
+ <footer>
+  <div class="transport">
+   <button id="play" aria-label="播放"></button><button id="restart" aria-label="重新播放" title="从头播放">↺</button>
+   <span id="clock"></span><input id="time" type="range" min="0" max="80" value="0" step=".05" aria-label="演示时间">
+   <button id="speed" title="切换播放速度">1×</button>
+  </div>
+  <div id="chapters"></div>
+ </footer>
+</main>
+<dialog id="info">
+ <div class="row"><h2>07 号口怎么验</h2><button id="close">关闭</button></div>
+ <p>在全舰定位 X321.45，切至共桥看原门、短井和主轴，再用回转、闸内、跟随看局部。拖动旋转，滚轮或双指缩放，右键或双指平移。空格播放，方向键逐秒，R 复位。切镜只改变观察位置。</p>
+ <h3>先试双向，再看故障</h3>
+ <p>短井 → 主轴沿用医疗脚本。反向是新增评审动作。每轮开门 1 秒、进入 7 秒、闭锁 3 秒、开门 1 秒、出闸 7 秒、复闭 3 秒。只有当轮对象移动，车上患者随车。</p>
+ <p>人机避让先让出接收区，护送组才启程。失联发生在第二轮闸心，保留占用。选择人工复核可继续本段模拟。原门和共桥同断时，六岗原地待援，计时只表示已经等待多久。</p>
+ <h3>红色标在哪里</h3>
+ <p>1.36 m 喉口比 1.40 m 保护带少 40 mm，红条提示禁止并行。收把后按 0.81 m 核算。2.00 × 0.65 m 床架对角线加 0.16 m 安全量，与 2.38 m 回转位比较。偏心朝 −X 侧，超过约 58.51 mm 禁止发车。红弧标出受限的一侧。</p>
+ <p>母舰用原 GLB 定位。甲板、门框透明度、退让标线、偏心及换位动作供评审。尺寸来自现役路网和医疗包络，尚待实测握位、门扇、地板和制动。未修改现役程序、舱体或个人存档。</p>
+ <a href="https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7" target="_blank" rel="noopener">查看原全舰方案 07 号位 ↗</a>
+</dialog>
+<script>const MODEL=/*MODEL*/,POSTS=/*POSTS*/;</script>
+<script>/*CODE*/</script>
+</body></html>

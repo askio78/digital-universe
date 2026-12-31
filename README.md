@@ -1,6 +1,8 @@
 # Digital Universe · 三维资产库
 
-**现役 V0.51.5　·　工程档案 2.20　·　工程瘦身与架构整理**　舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与本次整理待舰长复验。复验前不启动第 03 阶段施工。
+**现役 V0.51.5　·　工程档案 2.21　·　07 号短井出口二级评审**　舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与 2.20 整理待舰长复验。复验前不启动第 03 阶段施工。
+
+**07 待舰长确认，未施工。** [三维动态方案](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/) · [反向](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#reverse) · [避让](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#yield) · [失联](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#fault) · [净空与限制](docs/olympus/shaft-221/README.md)
 
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 

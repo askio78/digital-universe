@@ -1,0 +1,63 @@
+{
+  "archive": "2.21",
+  "baseline": "50699291b1a036820ea7c4199a339c2955a820fe",
+  "runtime": "v0.51.5",
+  "scope": "review only",
+  "htmlSHA256": "d1f9e53b0beeb7568dc6c5f36180e6d1ba47e4b3abee5075fdcc5844e07c97e2",
+  "x": 321.45,
+  "z": -9.25,
+  "doors": [
+    -5.18,
+    -2.32
+  ],
+  "unit": "metres",
+  "footprint": {
+    "end": 3.6,
+    "side": 2.2,
+    "fold": 2.16,
+    "width": 0.81,
+    "swing": 2.2629740844813093,
+    "throat": 1.36,
+    "turn": 2.38,
+    "guard": 1.4
+  },
+  "marginMillimetres": {
+    "radial": 58.512957759345284,
+    "straight": 550,
+    "guard": -39.999999999999815,
+    "depth": 699.9999999999998
+  },
+  "offset60mm": -1.4870422406547164,
+  "regularMetres": 337.05,
+  "bypassMetres": 352.15000000000015,
+  "liveForwardRounds": 3,
+  "liveReverseRounds": 0,
+  "reviewRoundsEachDirection": 3,
+  "secondsEachDirection": 80,
+  "secondsInterlock": 66,
+  "secondsBeforeYieldRelease": 5,
+  "stepSeconds": 0.01,
+  "samples": 65008,
+  "assumedEscortRadius": 0.3,
+  "assumedLeafHalfDepth": 0.078,
+  "minPlanarEscortGap": 0.039999999999999036,
+  "minMovingOrClosedLeafGap": 0.12199999999999979,
+  "checkedOffsetsMillimetres": [
+    0,
+    50,
+    58
+  ],
+  "blockedPosts": [
+    "forgeWatch",
+    "forgeMill",
+    "forgeDuty",
+    "shopWater",
+    "O2",
+    "M02"
+  ],
+  "limitations": [
+    "Planar envelope only",
+    "Reverse, deflection, crew exchange and B01 waiting are proposals",
+    "No certification of hardware, braking, human grip or gas endurance"
+  ]
+}
