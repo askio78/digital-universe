@@ -2,6 +2,8 @@
 
 **现役 V0.51.5　·　工程档案 2.20　·　工程瘦身与架构整理**
 
+**接续开发**　默认优先使用轻量工作区。按[交接规则](HANDOFF.md)核对最新基线，只查本次任务所需内容。历史资料按需取用，正式验收、发布和备份仍用完整副本。
+
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 
 运行提交 [7152b65](https://github.com/askio78/digital-universe/commit/7152b650ac7dc40191fa21332c3b0da5f6863674)。全舰程序验收、实页操作及本地和云盘回读复建均通过。[2.20 验收证据](docs/olympus/acceptance/history/v0.51.5.json) · [复验与回退](docs/olympus/maintenance-220.md#回退与复验)
@@ -10,7 +12,7 @@
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [评审说明](docs/olympus/transit-219/README.md)
 
-本次整理按三级机制完成六批。日常开发可单独展开小工作区，全部历史继续留在仓库。现役不再导入旧评审，运行入口拆为 12 个协作模块，路网与下一跳签名保持一致。J 物资面板已按原存档位显示 V5、V6。正式运行以 [v0.51.5](https://github.com/askio78/digital-universe/tree/v0.51.5) 为准。验收和恢复见[分批记录](docs/olympus/maintenance-220.md)与[验收历史](docs/olympus/acceptance/history.md)。
+本次整理按三级机制完成六批。现役不再导入旧评审，运行入口拆为 12 个协作模块，路网与下一跳签名保持一致。J 物资面板已按原存档位显示 V5、V6。正式运行以 [v0.51.5](https://github.com/askio78/digital-universe/tree/v0.51.5) 为准。验收和恢复见[分批记录](docs/olympus/maintenance-220.md)与[验收历史](docs/olympus/acceptance/history.md)。
 
 [行动方针 2.18](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [整理前固定版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.4/#flagship/capt)
 

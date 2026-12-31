@@ -2,11 +2,17 @@
 
 **现役 V0.51.5　·　工程档案 2.20　·　工程瘦身与架构整理**
 
+**新会话**　先从 [main](https://github.com/askio78/digital-universe) 最新提交读取本页和同一提交的 [CURRENT.md](CURRENT.md)。只问进度时，读这两份短文即可。
+
+**日常开发默认优先使用轻量工作区。** 用 `git worktree list` 查找已有工作树，核对稀疏检出、提交和本地改动。复用与任务基线一致的轻量工作区。有差异先查相关变更，保留在途工作。缺少时按[说明](docs/olympus/maintenance-220.md)用 [workspace.py](projects/astra/workspace.py) 从已核对的提交另建。仅能访问 GitHub 时，按路径读取同一提交的相关文件。
+
+只读当前任务涉及的模块、接口和测试。已核对且未变更的内容不重复读取，版本变化时先查相关差异。查证、回退或验收需要时再取对应历史资料，避免遍历旧版、评审、模型和云盘备份。正式验收、发布及备份仍用完整副本，三级机制和增量、全检、回读与恢复要求不变。
+
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [方案与复算](docs/olympus/transit-219/README.md)
 
-先从 [main](https://github.com/askio78/digital-universe) 的同一提交读取本页和 [CURRENT.md](CURRENT.md)。日常问进度读到这里即可。涉及开发顺序、已有能力和未结项目，查 2.18 的[行动方针](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [2.18 原计划表](docs/olympus/plan-218/Olympus-Plan-2.18.xlsx)。历史评审按原日期留存。
+涉及开发顺序、已有能力和未结项目，查 2.18 的[行动方针](docs/olympus/plan-218/README.md) · [在线总览](https://askio78.github.io/digital-universe/docs/olympus/plan-218/) · [12 页阅读版](docs/olympus/plan-218/Olympus-Plan-2.18.pdf) · [2.18 原计划表](docs/olympus/plan-218/Olympus-Plan-2.18.xlsx)。历史评审按原日期留存。
 
 奥林匹斯号是 680 米级深空潜航母舰，星渊号是原型。目标是脱离母星持续补给后，仍能维持生活、维修、生产和跨星系探索。**全舰一体化与无缝通行优先。** 关闭传送，同一名舰员须能经气闸出入并往返全部开放区。镜头不移动人员，离岗、切镜或收面板后，系统仍按舰时和安全联锁运行。
 
@@ -31,5 +37,5 @@
 ## 按需查阅
 
 - 查设定或接口时，只取 [DECISIONS.md](DECISIONS.md) 对应小节及所引资料。先复用既有模块和测试。
-- 动工前核对 `git status -sb` 和 [建造原则](projects/astra/olympus/AGENTS.md)。开发可用[独立日常工作树](projects/astra/workspace.py)，发布与完整验收使用全量副本。有差异先查相关变更。大型布局先交可旋转三维方案，舰长确认后施工。
+- 动工前核对 `git status -sb` 和 [建造原则](projects/astra/olympus/AGENTS.md)。大型布局先交可旋转三维方案，舰长确认后施工。
 - [工程档案](docs/olympus/README.md) · [八阶段行动方针](docs/olympus/plan-218/README.md) · [历版计划](docs/olympus/roadmap.html) · [资产](docs/library/README.md) · [日志](docs/library/LOG.md) · [备份与交接维护](docs/library/RECOVERY.md#交接维护)

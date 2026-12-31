@@ -4,6 +4,8 @@
 
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](../olympus/maintenance-220.md) · [工程计划表第 96 页](../olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
 
+**2.20 交接补充**　[新会话入口](../../HANDOFF.md) · [当前进度](../../CURRENT.md) · [轻量工作区与完整验收](RECOVERY.md#交接维护)
+
 **2.19 通行评审**　12 处核查点、17 组路线，仅供方案复核。
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [方案与复算](../olympus/transit-219/README.md) · [行动方针 2.18](../olympus/plan-218/README.md) · [自动诊断待建](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)
