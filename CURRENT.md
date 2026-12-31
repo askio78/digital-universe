@@ -1,8 +1,10 @@
 # 奥林匹斯号 · 当前状态
 
-**现役 V0.52.0　·　工程档案 2.22　·　07 号短井出口**
+**现役 V0.52.0　·　施工档案 2.22　·　05 号二级评审 2.23**
 
 **接续开发**　默认优先使用轻量工作区。按[交接规则](HANDOFF.md)核对最新基线，只查本次任务所需内容。历史资料按需取用，正式验收、发布和备份仍用完整副本。
+
+**05 待舰长确认，尚未施工。** [动态评审](https://askio78.github.io/digital-universe/docs/olympus/bypass-223/) · [正常](https://askio78.github.io/digital-universe/docs/olympus/bypass-223/#normal) · [绕行](https://askio78.github.io/digital-universe/docs/olympus/bypass-223/#fault) · [门框](https://askio78.github.io/digital-universe/docs/olympus/bypass-223/#gate) · [双断待援](https://askio78.github.io/digital-universe/docs/olympus/bypass-223/#dual) · [复算与边界](docs/olympus/bypass-223/README.md)
 
 **07 已接入母舰。** [实舰操作与复验](docs/olympus/shaft-520.md) · [回转](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07turn) · [反向](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07back) · [过闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07gate) · [避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07) · [失联](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07fault) · [原门与桥同断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07dual) · [偏心超限](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07stop) · [2.21 原稿](docs/olympus/shaft-221/README.md)
 
@@ -10,7 +12,7 @@
 
 运行代码和固定入口以 [v0.52.0](https://github.com/askio78/digital-universe/tree/v0.52.0) 为准。[分批记录](docs/olympus/shaft-520.md) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)。运行提交 [82d94ab](https://github.com/askio78/digital-universe/commit/82d94abe3c126fb75f5defe6fe6f57ac21a0363d) 的[完整验收与回读](docs/olympus/acceptance/history/v0.52.0.json)已登记。
 
-舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案和 2.21 的 07 号方案。本次仅施工 07。07、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
+舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案和 2.21 的 07 号方案。通行工程目前仅 07 已施工。07、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [评审说明](docs/olympus/transit-219/README.md)
 
@@ -29,6 +31,6 @@
 ## 下一步与暂停位置
 
 1. 舰长在[同一现役版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#flagship/capt)一并复验 [V0.51.1 阶梯](docs/olympus/flagship-511.md)、[.2 全息台](docs/olympus/flagship-512.md)、[.3 逐板测绘](docs/olympus/flagship-513.md)和[.4 整件告警](docs/olympus/flagship-514.md)。[四项复验](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#walk) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#walk/brHolo) · [单机演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#flagship/p3) · [整板演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#flagship/plate) · [沿用 .4 操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0514-Guide.pdf)
-2. 第 03 阶段有 12 处评审点和 17 组路线。先复验 [07 号短井出口](docs/olympus/shaft-520.md)。现役护送组实走集结，舰长可到现场观察。满编演练独立。下一处建议按二级机制核 05 绕行，再核 08 下层避难，分别确认后施工。之后按[八阶段](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#phases)推进室内照明、人机协作、能源、生活保障和综合验收。自检贯穿全程。
+2. 第 03 阶段有 12 处评审点和 17 组路线。先复验 [07 号短井出口](docs/olympus/shaft-520.md)。现役护送组实走集结，舰长可到现场观察。满编演练独立。05 号绕行已交二级评审，待确认门组分时、前支分流及双断待援。再核 08 下层避难，各点分别批准后施工。之后按[八阶段](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#phases)推进室内照明、人机协作、能源、生活保障和综合验收。自检贯穿全程。
 3. [自动诊断](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)已列待施工，建议先做 P3 三机，再做逐板、全舰和维修复测。诊断仍未获准施工，本次通行施工限 07。后续版本号待定，子舰全面接通与远航仍暂停。
 4. 按[原 20 项](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#audit)跟踪。#01–07 已有程序复验，待舰长签收。#08、#10 局部有进展，#09、#14 方案待审。原六批收尾、八阶段升级和 2.20 的六批整理分开记账。[增量验收](docs/olympus/acceptance/README.md)基线 V0.44.0，按发布次数本版触发第五版全检。原定 V0.54.0 全检照常，风险触发提前全检。参见[恢复说明](docs/library/RECOVERY.md)。

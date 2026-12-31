@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071219">
+<title>05 主轴绕行 · 奥林匹斯号三维通行评审</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header>
+ <div class="crest"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke-dasharray="46 4 12 4"/><path d="M7 32 23 9l17 23H28l-5-7-5 7h-5l10-15 9 12M19 37h10"/></svg></div>
+ <div class="name">奥林匹斯号<small>OLYMPUS  /  01</small></div>
+ <div class="divider"></div><h1><span>05</span> 主轴绕行</h1><span class="tag">二级评审</span>
+ <div class="version">V0.52.0　/　2.23 <b>独立预演</b></div>
+ <button id="info">评审说明 <i>?</i></button>
+</header>
+<nav aria-label="工况">
+ <div id="modes">
+  <button data-mode="primary"><i></i>正常通行 <span>216 m</span></button>
+  <button data-mode="alt"><i></i>故障绕行 <span id="altLen">259 m</span></button>
+  <button data-mode="refuge"><i></i>双路中断 <span>待援</span></button>
+ </div>
+ <div class="dispatch" id="dispatch">入廊支路 <button id="branch" title="在中支和前支之间切换"></button></div>
+</nav>
+<main>
+ <canvas id="world" aria-hidden="true"></canvas>
+ <section id="stage">
+  <div id="touch" tabindex="0" aria-label="拖动旋转，滚轮缩放，按住右键平移，双击恢复"></div>
+  <div id="pins"></div>
+  <div id="views" aria-label="镜头">
+   <button data-view="home">绕行段</button><button data-view="route">全程</button><button data-view="ship">母舰</button><button data-view="follow">跟随</button><button data-view="gate">门组</button><button data-view="top">俯视</button>
+  </div>
+  <div id="scale"><button id="in" aria-label="放大">＋</button><button id="out" aria-label="缩小">−</button><button id="reset" aria-label="复位视角" title="复位视角">⟲</button></div>
+  <div id="legend"><span id="crewKey">损管组</span><span id="cargoKey">货车</span><span id="redKey">会车不足</span><span id="stopKey">隔离</span></div>
+  <div class="guide">拖动旋转　滚轮 / 双指缩放　右键平移</div><div id="ruler"></div>
+  <div id="loading">正在装载母舰与门组…</div>
+ </section>
+ <aside>
+  <section class="stats">
+   <div class="eyebrow" id="routeText">X316　→　动力间</div>
+   <div id="metric"><strong id="meters"></strong><span id="change"></span></div>
+   <p id="summary"></p>
+  </section>
+  <div class="panelTitle"><span>近景观察</span><button id="inspect" title="放大到主视窗">放大 ↗</button></div>
+  <div id="feed"><div id="feedTag"></div><span id="live">同步</span></div>
+  <section class="clearance">
+   <div class="panelTitle"><span>支路门框净宽</span><b>2.13 m</b></div>
+   <div class="bar"><div id="teamBar"></div><div id="truckBar"></div><div id="over"></div><div id="limit"></div></div>
+   <div id="need"></div>
+   <label for="width">假设货车宽度 <output id="widthValue" for="width"></output></label>
+   <input id="width" type="range" min="80" max="160" step="1" value="124">
+   <p id="calc"></p>
+   <button id="gauge">查看门框与包络 ↗</button>
+  </section>
+ </aside>
+ <footer>
+  <div id="readout"><span id="stageNo"></span><strong id="action"></strong><span id="traffic"></span></div>
+  <div class="scrub"><button id="play" title="空格键"></button><button id="restart" aria-label="重播">↺</button><input id="time" aria-label="演示进度" type="range" min="0" max="31" value="0" step=".01"><button id="speed">1×</button></div>
+  <div id="marks"></div>
+ </footer>
+</main>
+<dialog id="notes">
+ <button id="close" aria-label="关闭说明">×</button>
+ <h2>05 号 · 评审边界</h2>
+ <p>母舰外形取自项目原 GLB。路线、门位、卷闸与集结站按 V0.52.0 源码提取，G01 使用原门扇，局部剖去顶板及部分侧墙。主轴和动力间以通行剖面表示。预演不接管航次，也不读写存档。</p>
+ <h3>请重点看三件事</h3>
+ <p>① 正常沿主轴走 216 m。隔离 X341–359 后，从 X313 上右舷 G01，过 X342 卷闸，从 X387 回主轴。X245 是可指定的前支，也依赖同一外廊。</p>
+ <p>② 红框是迎面会车不足，红色斜纹是封锁。假设损管员单列宽 0.90 m，车长 1.64 m，车宽可调。两侧及人车之间各留 0.10 m。门框净宽取 2 × (1.40 − 0.67 ÷ 2)。即使宽度够用仍按单向轮放，两扇门不得同开。门组近景中，白尺代表净宽，青条和橙条分别代表单人和货车，红条为短缺量。</p>
+ <p>③ 双断为出发前同时封锁 AX、G01 的图上推演。队伍转往 DC-01，保留 DC-02 和扩建位。没有穿越封锁，也不登记抵达或获救。需独立核实接应与复通。</p>
+ <h3>查看方式</h3>
+ <p>点进度节点跳转，空格暂停，双击画面复位。远景保留定位环，近景显示原比例人物。播放按镜头压缩，不能用作行走、制动、气密循环或待援时限。实测载具、动态扫掠、通信与故障中途清场留给施工前核验。</p>
+ <p class="eyebrow">工程档案 2.23　·　等待舰长确认</p>
+</dialog>
+<script>const MODEL=/*MODEL*/,DATA=/*DATA*/;</script>
+<script>/*CODE*/</script></body></html>

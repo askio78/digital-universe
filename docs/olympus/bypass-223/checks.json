@@ -1,0 +1,73 @@
+{
+  "review": "2.23",
+  "runtime": "v0.52.0",
+  "graphNodes": 296,
+  "combinedClosedEdges": 10,
+  "dualPass": false,
+  "stepInPresentationSeconds": 0.005,
+  "samples": 19004,
+  "dimensions_m": {
+    "nominal": 3.16,
+    "jamb": 2.13,
+    "person": 0.9,
+    "edge": 0.1,
+    "cart": 1.24,
+    "length": 1.64,
+    "pair": 2.44,
+    "pairGap": -0.31,
+    "singleGap": 0.69
+  },
+  "metrics": {
+    "primary": {
+      "m": 216,
+      "arrives": true,
+      "samples": 3001,
+      "doors": [],
+      "tailBeyondBranchAtRelease_m": null,
+      "minCartCrewEnvelopeSeparation_m": null
+    },
+    "alt": {
+      "m": 259,
+      "arrives": true,
+      "samples": 6201,
+      "doors": [
+        "313A",
+        "313B",
+        "387B",
+        "387A",
+        "387A",
+        "387B",
+        "313B",
+        "313A"
+      ],
+      "tailBeyondBranchAtRelease_m": 3.35,
+      "minCartCrewEnvelopeSeparation_m": 2.2944
+    },
+    "front": {
+      "m": 395,
+      "arrives": true,
+      "samples": 7201,
+      "doors": [
+        "245A",
+        "245B",
+        "387B",
+        "387A",
+        "387A",
+        "387B",
+        "313B",
+        "313A"
+      ],
+      "tailBeyondBranchAtRelease_m": 3.35,
+      "minCartCrewEnvelopeSeparation_m": 2.2944
+    },
+    "refuge": {
+      "m": 18.53,
+      "arrives": false,
+      "samples": 2601,
+      "doors": [],
+      "tailBeyondBranchAtRelease_m": null,
+      "minCartCrewEnvelopeSeparation_m": null
+    }
+  },
+  "limits": "Independent diagram. Cart and safety margins assumed. No physical or full interlock certification."
+}
