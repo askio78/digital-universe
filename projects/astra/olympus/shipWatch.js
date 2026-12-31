@@ -76,6 +76,7 @@ export function shipWatch(devices){
   devices.ants?.advance(dt)
   devices.gaia?.advance(dt)
   devices.medical?.advance(dt,has('life'))
+  devices.bypass?.advance(dt)
   devices.zeus?.advance(dt)
   if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)

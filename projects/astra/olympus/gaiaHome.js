@@ -106,6 +106,7 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
  const reclaiming=()=>grid.powered('life')&&grid.powered('water')
  const basis=()=>[s.batch,s.rate,grid.s?.trips,grid.s?.supplyRevision,dc.s?.revision].join('/')
  function check(){
+  if(s.bypass?.())return s.bypass()
   if(dc.busy()||escape.state.jam||!escape.state.span)return '先复通退路'
   if(!grid.main()||!grid.powered('life')||!grid.powered('shop')||ants.s.shutdown)return '检查生命保障和消防状态'
   if(!reclaiming())return '水务停供 · 恢复回水后重新试住'

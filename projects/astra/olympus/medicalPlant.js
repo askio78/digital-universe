@@ -46,6 +46,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  }
  function command(k,arg){
   s.note=''
+  if(dc.bypass?.on()&&crew.list.some(a=>a.order05))return tell('05 号在途 · 暂停重复派工')
   if(k==='dispatch07'){
    if(typeof arg!=='boolean'||q.bed||s.order07||s.training||s.waiting||run||occupied07())return tell('07 · 先完成当前工单及人员归位')
    if(!gate.span||gate.trip||!ready()||!clinic.sealed())return tell('07 · 通路或保障中断，原位待援')
@@ -225,9 +226,13 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   if(traffic.s.returning)traffic.advance(dt,crew,bus&&on()&&!fleet.s.shutdown)
   if(s.waiting){s.limit=Math.max(0,s.limit-dt);if(!s.limit)s.alarm=true}
   if(s.training&&[7,10].some(i=>asleep(i,board.h())||!well(i)))s.training=false
-  if(!q.bed&&!s.order07&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length)return
+  const mobilised=crew.list.filter(a=>a.order05).map(a=>a.i)
+  if(!q.bed&&!s.order07&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length){
+   if(mobilised.length)board.advance(dt,mobilised)
+   return
+  }
   assign()
-  board.advance(dt,s.duty.filter(i=>i!==5))
+  board.advance(dt,[...s.duty.filter(i=>i!==5),...mobilised])
   if(!q.bed&&!s.order07)return
   s.elapsed+=dt
   if(s.order07&&!run){s.alarm=!gate.span||!canMove();begin07()}

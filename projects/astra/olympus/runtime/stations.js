@@ -7,6 +7,7 @@ import {zeusDesk} from '../zeusDesk.js'
 import {supervisor} from '../athena.js'
 import {relief} from '../zeusRelief.js'
 import {commandWatch} from '../zeusDispatch.js'
+import {bypassPlant} from '../bypassPlant.js'
 import {medicalDesk} from '../medicalDesk.js'
 import {clinicalPeople} from '../medicalScenes.js'
 import {gaiaDesk} from '../gaiaDesk.js'
@@ -110,7 +111,9 @@ export function createStations(session,assembly,transit,freight){
   occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
    (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
  homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
- const devices={flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
+ const bypass=bypassPlant({chart:()=>guide.current(),crew,dc:pressure,way,grid,position,medical})
+ homeWatch.s.bypass=bypass.hold
+ const devices={bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
   panel:()=>travelState.inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
  const trimBook=devices.balance=shipBalance(devices,systems,ports,library,jets)
  const watch=shipWatch(devices)
@@ -169,5 +172,5 @@ export function createStations(session,assembly,transit,freight){
 
  return {portEntry,portDesk,portPassenger,flightDesk,position,ore,forge,showCrew,antsOnBoard,devices,trimBook,
   watch,trafficState,localDesk,guide,gaia,asDesk,zaDesk,showCarry,projection,projector,flagDesk,nav,hf,dm,
-  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage}
+  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,bypass}
 }

@@ -12,7 +12,7 @@ const signed=(p,q,z)=>(p.z-z)*(q.z-z)<=0
 export function traffic05({dc,way,crew,position,travellers,active,frozen}){
  let locked=false
  const outer=()=>dc.zone('G01')
- const inside=p=>axis(p)&&outer().contains(p)
+ const inside=p=>axis(p)&&p.z>=-20.5&&outer().contains(p)
  const others=()=>[position?.(),...crew.list.filter(a=>!a.route05).map(a=>crew.location(a))].filter(axis)
  const all=()=>[...travellers(),...others()]
  const on=()=>active()||locked

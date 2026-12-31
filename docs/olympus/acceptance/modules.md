@@ -32,7 +32,7 @@
 | GAIA | 盖亚、人员撤离与工蚁 | escape shaftTraffic rescueRig gaiaCrew gaiaPerson gaiaPeople gaiaSpec gaiaAnts gaiaLane gaiaHome gaiaDeck gaiaDesk parts/crew/equipment parts/crew/figures parts/crew/habitat parts/crew/habitatView parts/crew/rooms parts/crew/roster parts/crew/transfer parts/crew/workers | escape shaftTraffic gaiaCrew gaiaAnts gaiaLane gaiaHome | MED M02 G01 HAB RING DC NAV BOT CARGO GRID TIME R02 B1 FORGE | walk pads pressure energy | escape shaftTraffic gaiaCrew gaiaHome |
 | HAB | A01 与 A02 住舱及公共段 | habitat quarters locker interior promenade capacity | locker | NAV RING DC | walk | — |
 | RING | 双环、接驳与转动 | loop rotation radial transfer | loop rotation transfer | NAV R02 HAB W05 | water | rotation |
-| G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk bypassLimits bypassCart bypassRoute bypassTraffic | crewWay lookout fieldDesk bypassLimits bypassRoute bypassTraffic | NAV HAD M01 M02 | x02 pilot | — |
+| G01 | 共用外廊、观测与操作岗 | crewWay lookout fieldDesk bypassLimits bypassCart bypassRoute bypassTraffic bypassPlant | crewWay lookout fieldDesk bypassLimits bypassRoute bypassTraffic bypassPlant | NAV HAD M01 M02 | x02 pilot | — |
 | M01 | 分析室和水务接口 | analysisRoom | analysisRoom | G01 W05 W06 | water | — |
 | FORGE | 雅典娜与赫菲斯托斯首件 | forgeSpec forgeLedger forgeMotion forgeRig forgePlant forgeDesk | forgeSpec forgeLedger forgeRig forgePlant | M02 G01 NAV DC B1 P-01 GRID ORE STOCK BOT TIME | walk pressure pilot | — |
 | M02 | 维修间与工具水站 | maintenance | maintenance | G01 W05 W06 B1 P-01 | pilot water | — |
