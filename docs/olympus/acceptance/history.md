@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-31 · 2.22 · 07 号短井出口
+
+[V0.52.0](https://github.com/askio78/digital-universe/tree/v0.52.0) · [82d94ab](https://github.com/askio78/digital-universe/commit/82d94abe3c126fb75f5defe6fe6f57ac21a0363d)　[验收证据](history/v0.52.0.json) · [复验入口及实拍](../shaft-520.md)。公共通行和累计第五版触发全检。139 个源码测试文件、10 组实走航次、15 项浏览器专项与六批回退检查通过。双向三轮，6,096 帧实装网格，750 次故障保护。原有 23 个固定入口、19 个 GLB 和历史评审保留。本地与私有备份分别从空目录重建通过。待舰长复验。
+
 ## 2026-12-30 · 2.20 · 工程瘦身与架构整理
 
 [V0.51.5](https://github.com/askio78/digital-universe/tree/v0.51.5) · [7152b65](https://github.com/askio78/digital-universe/commit/7152b650ac7dc40191fa21332c3b0da5f6863674)　[完整验收证据](history/v0.51.5.json) · [六批记录](../maintenance-220.md)。运行入口与公共路网改动触发全检。135 个源码测试文件、10 组航次、14 项浏览器专项、跨版库存与同舰时导出通过。完整工程及六批源码均经本地和云端回读独立恢复。舰长复验与第 03 阶段施工另行确认。
