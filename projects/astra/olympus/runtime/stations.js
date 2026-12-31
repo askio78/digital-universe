@@ -7,6 +7,8 @@ import {zeusDesk} from '../zeusDesk.js'
 import {supervisor} from '../athena.js'
 import {relief} from '../zeusRelief.js'
 import {commandWatch} from '../zeusDispatch.js'
+import {bypassDesk} from '../bypassDesk.js'
+import {mount05} from '../bypassRig.js'
 import {bypassPlant} from '../bypassPlant.js'
 import {medicalDesk} from '../medicalDesk.js'
 import {clinicalPeople} from '../medicalScenes.js'
@@ -111,7 +113,8 @@ export function createStations(session,assembly,transit,freight){
   occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
    (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
  homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
- const bypass=bypassPlant({chart:()=>guide.current(),crew,dc:pressure,way,grid,position,medical})
+ const bypass=bypassPlant({chart:()=>guide.current(),crew,dc:pressure,way,grid,position,medical,hot})
+ const show05=mount05(scene,bypass)
  homeWatch.s.bypass=bypass.hold
  const devices={bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
   panel:()=>travelState.inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
@@ -168,9 +171,12 @@ export function createStations(session,assembly,transit,freight){
   canUse:()=>!boat.pilot()&&!mission.active()&&!landing.alive()&&(!monitor.active()||monitor.walking())&&(travelState.inside||['all','bow','aft','mid','side','drydock','hatch','measure'].includes(screenState.mode))})
  $('dcFeature').onclick=()=>$('pressure').click()
  $('stationEntry').onclick=()=>{if(!travelState.inside)$('enter').click();if($('travel').hidden)$('travelKey').click();$('padsAll').click()}
+ const byDesk=bypassDesk({renderer,guide,watch,bypass,damage,release,wake,position,
+  available:()=>!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()&&!flagDesk.open()&&!hf.open()&&!dm.open()&&!fl.open()&&!document.querySelector('dialog[open]')})
+ $('bpEntry').onclick=$('bpOn').onclick=()=>byDesk.show()
  const updateHud=hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>travelState.inside?4:screenState.stage,release})
 
  return {portEntry,portDesk,portPassenger,flightDesk,position,ore,forge,showCrew,antsOnBoard,devices,trimBook,
   watch,trafficState,localDesk,guide,gaia,asDesk,zaDesk,showCarry,projection,projector,flagDesk,nav,hf,dm,
-  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,bypass}
+  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,bypass,byDesk,show05}
 }

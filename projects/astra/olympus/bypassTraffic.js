@@ -1,4 +1,5 @@
 import {links,gates,seams} from './crewWay.js'
+import {hatches} from './maintenance.js'
 import {van,distance} from './bypassLimits.js'
 
 const axis=p=>p&&p.plane==='axis'
@@ -9,7 +10,7 @@ const signed=(p,q,z)=>(p.z-z)*(q.z-z)<=0
 
 // The traffic stop is independent of the pressure compartment. It can
 // coexist with a real AX isolation without synthesizing a second gas ledger.
-export function traffic05({dc,way,crew,position,travellers,active,frozen}){
+export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
  let locked=false
  const outer=()=>dc.zone('G01')
  const inside=p=>axis(p)&&p.z>=-20.5&&outer().contains(p)
@@ -41,8 +42,11 @@ export function traffic05({dc,way,crew,position,travellers,active,frozen}){
   return !inside(b)||inside(a)
  }
  function clip(p,dx,dz){
-  if(!axis(p)||!on())return {dx,dz}
+  if(!axis(p))return {dx,dz}
   const q={...p,x:p.x+dx,z:p.z+dz}
+  const cart=park?.()
+  if(cart&&distance(q,cart)<1.56&&distance(q,cart)<distance(p,cart))return {dx:0,dz:0}
+  if(!on())return {dx,dz}
   if(locked&&!inside(p)&&(inside(q)||links.some(x=>Math.abs(x-q.x)<1.8&&p.z>gates[0]&&q.z<gates[0]+.56&&dz<0)))return {dx:0,dz:0}
   for(const a of travellers()){
    const clearance=a.van?1.56:1.02
@@ -69,6 +73,9 @@ export function traffic05({dc,way,crew,position,travellers,active,frozen}){
  function clear(p,q,vehicle=false){
   if(locked&&(!allowed(p,q)||inside(p)))return false
   const r=vehicle?van.nose+.56:.94
+  for(const [i,[x,z]] of hatches.entries()){
+   if(near(q,x,z,.97)&&way.doors[i]<.999999)return false
+  }
   for(const [i,x] of links.entries())for(const [j,z] of gates.entries()){
    if((near(q,x,z,r)||Math.abs(p.x-x)<1.56&&signed(p,q,z))&&
       (way.open[i*2+j]<.999999||way.open[i*2+1-j]!==0))return false
@@ -87,7 +94,12 @@ export function traffic05({dc,way,crew,position,travellers,active,frozen}){
  function obstacle(p,q,car){
   return others().some(a=>distance(a,q)<(car?2.1:1.06)&&distance(a,q)<distance(a,p)-1e-9)
  }
- const api={allowed,block,clip,crewStep,doors,change,clear,obstacle,on,
+ function hatch(i,p){
+  const [x,z]=hatches[i]
+  if(frozen())return way.doors[i]
+  return !locked&&[...all(),p].some(a=>a&&Math.abs(a.x-x)<2.5&&Math.abs(a.z-z)<3.3)
+ }
+ const api={hatch,allowed,block,clip,crewStep,doors,change,clear,obstacle,on,
   get locked(){return locked},get people(){return others()},inside}
  dc.bypass=way.bypass=api
  return api

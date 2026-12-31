@@ -41,6 +41,8 @@ export function createFrameLoop(session,assembly,transit,freight,bindings,statio
   watch.advance(dt)
   coreRig.sync()
   rescueView()
+  stations.byDesk.advance(dt)
+  stations.show05(travelState.inside)
   asDesk.advance(dt)
   showCrew(travelState.inside,position(),watch.seconds)
   showCarry(travelState.inside,position(),watch.seconds)
@@ -92,6 +94,7 @@ export function createFrameLoop(session,assembly,transit,freight,bindings,statio
   dcPanel.refresh()
   hx.refresh(now);pl.refresh(now)
   $('hfLocal').hidden=!travelState.inside||!forge.local
+  if(stations.byDesk.open()){if(mission.live.mining)monitor.draw(dt);stations.byDesk.draw(now);return}
   if(flagDesk.open()){if(!armour.render(now))flagDesk.render(now,telemetry);return}
   if(zaDesk.open()){if(mission.live.mining)monitor.draw(dt);zaDesk.render(now);return}
   if(asDesk.open()){if(mission.live.mining)monitor.draw(dt);asDesk.draw(now);return}

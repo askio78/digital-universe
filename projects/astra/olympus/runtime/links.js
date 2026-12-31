@@ -136,6 +136,7 @@ export function loadScene(session,assembly,transit,freight,stations){
   const [name,page]=location.hash.slice(1).split('/')
   zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants','rescue','power','trim'].includes(page)?page:undefined)
  }
+ if(location.hash.startsWith('#bypass05'))stations.byDesk.show(location.hash.slice(9).toLowerCase()||'live')
  if(location.hash.startsWith('#medical'))asDesk.show(location.hash.slice(8).toLowerCase()||'intake',false)
  if(location.hash.startsWith('#gaia'))gaia.show(location.hash.slice(5).toLowerCase()||'crew')
  if(location.hash==='#watch'){$('enter').click();visitStop(false)}

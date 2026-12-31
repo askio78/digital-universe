@@ -30,7 +30,7 @@ export function track05(nodes){
   const l=legs.find(l=>s<l.start+l.d)||legs.at(-1)
   const q=Math.max(0,Math.min(1,(s-l.start)/l.d))
   const p=split(l.a.x+(l.b.x-l.a.x)*q,l.a.z+(l.b.z-l.a.z)*q)
-  return {...p,angle:l.angle,id:q===1?l.b.id:l.a.id,to:l.b,q}
+  return {...p,angle:l.angle,id:q===1?l.b.id:l.a.id,q}
  }
  return {nodes,legs,length,at,clear:(dc,s=0)=>legs.every(l=>l.start+l.d<=s||edgeOpen(dc,l.a,l.b))}
 }
@@ -85,5 +85,5 @@ export function carriage(route,initial=route.legs[0].angle){
   v=m.speed;s+=m.step
   if(s>end-1e-8){i++;s=end;v=0}
  }
- return {position,advance,route}
+ return {position,advance,route,stop(){v=0}}
 }

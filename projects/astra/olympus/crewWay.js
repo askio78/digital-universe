@@ -13,7 +13,7 @@ export function walkway(xport,escape){
  function tick(p,dt){
   const here=inWay(p)
   const slide=(arr,i,on)=>arr[i]+=T.MathUtils.clamp(Number(on)-arr[i],-dt*1.5,dt*1.5)
-  for(const [i,[x,z]] of hatches.entries())slide(doors,i,here&&Math.abs(p.x-x)<2.5&&Math.abs(p.z-z)<3.3)
+  for(const [i,[x,z]] of hatches.entries())slide(doors,i,api.bypass?.on()?api.bypass.hatch(i,here?p:null):here&&Math.abs(p.x-x)<2.5&&Math.abs(p.z-z)<3.3)
   if(api.bypass?.doors(p,dt))return
   for(const [j,x] of links.entries())for(const [i,z] of gates.entries()){
    const n=j*2+i
@@ -46,7 +46,7 @@ export function walkway(xport,escape){
  const api={open,doors,bulk,tick,move}
  return api
 }
-export function buildWay(withX02=false,forge=false){
+export function buildWay(withX02=false,forge=false,section=false){
  const root=new T.Group(),cube=new T.BoxGeometry(),batch=new Map()
  root.name='G01 / 右舷船员外廊'
  const dark=0x122233,steel=0x415569,white=0xb4c4ca,cyan=0x78edff,orange=0xf18138
@@ -153,6 +153,7 @@ export function buildWay(withX02=false,forge=false){
    })
   }))
  }
+ if(section)return finish()
  // Fixed service run above the pressure ceiling. The swivel is on R02.
  b(steel,431,2.24,-13.27,.114,.114,26.54)
  b(steel,359.83,2.24,-26.54,142.34,.114,.114)
@@ -177,14 +178,18 @@ export function buildWay(withX02=false,forge=false){
  const syncRoof=lookout(root,b,sign,glass)
  const syncLab=analysisRoom(root,b,sign)
  const syncShop=maintenance(root,shopPlate,sign,glass,forge)
+ return finish()
+ function finish(){
  for(const [c,ms] of batch){
   const mat=c===glass?c:c===cyan?new T.MeshBasicMaterial({color:c}):new T.MeshStandardMaterial({color:c,metalness:.24,roughness:.55})
   const mesh=new T.InstancedMesh(cube,mat,ms.length)
   ms.forEach((m,i)=>mesh.setMatrixAt(i,m));root.add(mesh)
  }
  root.traverse(o=>o.layers.enable(1))
- return {root,openPilot(){blanks.removeFromParent();return blanks.children.length},water:s=>receivers.forEach(fn=>fn(s)),syncRoof,syncShop,syncLab,sync(open,bulk){
+ const rooms=section?{}:{openPilot(){blanks.removeFromParent();return blanks.children.length},water:s=>receivers.forEach(fn=>fn(s)),syncRoof,syncShop,syncLab}
+ return {root,...rooms,sync(open,bulk){
   shutters.forEach((g,i)=>g.scale.y=Math.max(.01,1-bulk[i]))
   leaves.forEach((pair,i)=>pair.forEach((m,k)=>m.position.x=links[i>>1]+(2*k-1)*(.54+1.09*open[i])))
  }}
+}
 }

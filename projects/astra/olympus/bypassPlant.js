@@ -12,7 +12,7 @@ export const phases05={idle:'待命',muster:'实走集结',stage:'货车退让',
  pass:'反向放车',return:'空车回泊',refuge:'前站集结',hold:'待援 · 未抵达',done:'已交接',recall:'原路撤回'}
 const parked=()=>({...bay(),angle:-Math.PI/2,van:true,v:0})
 const away=()=>({...split(0,0),y:0})
-export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=false}){
+export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()=>false,drill=false}){
  const s={phase:'idle',front:false,signal:true,brake:true,sight:true,latch:true,stop:'',note:'',serial:0,
   route:null,metres:0,cart:parked(),arrived:false,released:false,delivery:false,clock:0,log:[]}
  const active=()=>!['idle','done'].includes(s.phase)
@@ -21,13 +21,14 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=
  let truck,trips,pair=[],lastRevision,prior
  const who=()=>pair.map(a=>a.route05).filter(Boolean)
  const travellers=()=>[...who(),...(truck?[s.cart]:[])]
- const control=traffic05({dc,crew,way,position,travellers,active,frozen:()=>!!s.stop||!powered()})
+ const control=traffic05({dc,crew,way,position,travellers,park:()=>!truck&&s.cart,active,frozen:()=>!!s.stop||!powered()})
  function note(msg){s.note=msg;return false}
  function log(text){
   s.log.unshift({at:s.clock,text});if(s.log.length>16)s.log.pop()
  }
  function phase(name){s.phase=name;log(phases05[name])}
  function issue(){
+  if(hot())return '动力间热态闭锁'
   if(!powered())return '保安或交通失电'
   if(!s.signal)return '通信失联'
   if(!s.sight)return '净空反馈缺失'
@@ -42,7 +43,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=
  function stop(text){
   if(!s.stop){s.stop=text;log('原位保护 · '+text)}
   for(const q of who())q.moving=false
-  if(truck)s.cart.v=0
+  if(truck){truck.stop();s.cart.v=0}
   return false
  }
  function ready(){
@@ -85,7 +86,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=
    cartRun(0)
    if(staged&&drill){truck=null;s.cart={...split(van.stop,0),v:0,angle:Math.PI/2,van:true}}
   }
-  phase('muster');return true
+  phase('muster');if(staged&&drill)occupy();return true
  }
  function occupy(){
   for(const [i,a] of pair.entries()){
@@ -148,8 +149,8 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=
  }
  function cartStep(dt){
   const a=s.cart,b=truck.route.at(a.s+Math.max(.02,dt*van.speed))
-  if(control.obstacle(a,b,true)){s.note='货车礼让 · 等待清空';return}
-  if(!control.clear(a,b,true)){s.note='货车等待门扇全开';return}
+  if(control.obstacle(a,b,true)){truck.stop();a.v=0;s.note='货车礼让 · 等待清空';return}
+  if(!control.clear(a,b,true)){truck.stop();a.v=0;s.note='货车等待门扇全开';return}
   truck.advance(dt);s.cart={...truck.position(),van:true};s.note=''
   if(!s.cart.done)return
   truck=null
@@ -172,7 +173,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=
    const p=points[i]
    if(back)p.angle+=Math.PI
    const d=distance(p,a.route05)
-   a.route05={...p,s:(back?a.route05.s+prior-next:i?tail:next),moving:d>1e-7}
+   a.route05={...p,s:(back?a.route05.s+d:i?tail:next),moving:d>1e-7}
   }
   s.metres=Math.min(next,end)
   if(back){
@@ -220,7 +221,8 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,drill=
   while(dt>1e-9){const d=Math.min(dt,.05);step(d);dt-=d}
  }
  const hold=()=>active()?'05 号在途 · 请先完成通行或接应':''
- return {s,active,control,hold,ready,command,advance,actors:()=>pair,crew,dc,way,drill,
+ const watts=()=>active()?(truck&&!s.stop?220:12):0
+ return {s,active,control,watts,cartTrack:()=>truck?.route,hold,ready,command,advance,actors:()=>pair,crew,dc,way,drill,
   preview:front=>route05(chart(),dc,front),prepare:front=>drill&&start(front,true)}
 }
 

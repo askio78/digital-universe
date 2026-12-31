@@ -1,12 +1,12 @@
 // Integrate real device requests before advancing any actuator. A queued
 // job keeps requesting its feeder during a trip, but consumes no electricity.
-export function samplePlant({projection,flag,windows,rail,drive,lock,lift,boat,climb,portOps,lookout,way,repair,motor,waterRoute,monitor,mission,pressure,backup,intake,xport,pipe,ore,forge,ants,escape,medical,cores}){
+export function samplePlant({projection,flag,windows,rail,drive,lock,lift,boat,climb,portOps,lookout,way,repair,motor,waterRoute,monitor,mission,pressure,backup,intake,xport,pipe,ore,forge,ants,escape,medical,cores,bypass}){
  const p=lift.s,cover=lookout.s,d=boat.desk.s,flight=boat.s
  const water=waterRoute.loads?.()||{},cargo=monitor?.cargoLoad?.()||0
  const isolated=pressure?.zone()
  const active=portOps.sim.queue[0],central=active===0
  return {
-  ...cores?.demand(),flagWatts:(projection?.watts()||0)+(flag?.watts()||0)+(windows?.watts()||0),asWatts:medical?.load()||0,gaia:ants?.demand(),cross:!!escape?.state.trip&&!escape?.state.manual,
+  bypassWatts:bypass?.watts()||0,...cores?.demand(),flagWatts:(projection?.watts()||0)+(flag?.watts()||0)+(windows?.watts()||0),asWatts:medical?.load()||0,gaia:ants?.demand(),cross:!!escape?.state.trip&&!escape?.state.manual,
   pilot:pipe?.load()||0,hades:intake?.load()||0,damage:pressure?.load()||0,phase:motor.s.phase,output:motor.s.output,
   rings:drive.filter(Boolean).length,lock:lock.moving()||lock.exposed(),
   doors:p.open!==p.want||cover.cover!==Number(cover.closed)||rail.open>0||rail.animating||

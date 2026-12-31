@@ -32,6 +32,14 @@ window.checkShip={
  command:()=>({s:zeus.s,bays:cores.bays,report:zeus.audit?.s,job:antsOnBoard.s.job}),
  signals:()=>({all:observe(devices,watch.seconds),live:evidence(devices),power:grid.s.draw,b1:mission.live.state.bLine?.loads||[],crew:crew.list.length,scan:rail.patrols[0].id}),
  med:()=>({s:medical.s,w:medical.w,q:medical.q,d:medical.board.s,run:medical.run?.s}),
+ bypass:(...args)=>{
+  const b=stations.bypass,{s,way}=b
+  if(args.length)return b.command(...args)
+  return {phase:s.phase,stop:s.stop,reason:s.note,metres:s.metres,cart:s.cart,clock:s.clock,
+   team:b.actors().map(a=>{const {x,z}=crew.location(a);return [a.r.id,x,z,a.id,a.status]}),
+   arrived:s.arrived,released:s.released,delivery:s.delivery,locked:b.control.locked,
+   door:way.open,hatch:way.doors,load:b.watts(),length:s.route?.length}
+ },
  medWatch:n=>{while(n-->0)watch.advance(.25)},
  medStep:(...v)=>medical.command(...v),
  gaia:()=>({home:homeWatch.s,units:antsOnBoard.s,crew:crew.list}),
