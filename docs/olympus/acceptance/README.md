@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.52.0 起**　[07 号出口](../shaft-520.md)随医疗及核心验收加入 [shaftMesh.mjs](../../../projects/astra/olympus/acceptance/shaftMesh.mjs) 和 [shaftRelease.py](../../../projects/astra/olympus/acceptance/shaftRelease.py)。以两个独立适岗班次验证双向集结和离岗转运，核原门关闭后实走两井往返、补休、故障复通、超限和窄屏实页。对 shaftLimits、shaftSequence、shaftTraffic、medical07 及既有盖亚和医疗测试做关联复验。0.125 秒网格复算另查手掌、鞋尖、门框与半闭门槛。[五项故障专项](../../../projects/astra/olympus/acceptance/shaftFailure.mjs)在改动 07 联锁时另行复跑。公共通行和累计第五版双重触发全检，V0.54.0 固定节点保留。
+
 **V0.51.5 起**　[工程整理](../maintenance-220.md)增加架构、路网与工作区检查。按[模块表](modules.md)登记 runtime 和 parts 的相对路径。程序检查读实际构建输入，独立检查从 view 解析 ESM，排查循环、运行中误引评审和未接入源码。路网检查比较 48 种配装的路段、代价、下一跳与圆台往返。签名变化须先逐项核对和复验。专项几何及实页验收仍需执行。
 
 **V0.51.4 起**　[整板和单机告警](../flagship-514.md)联测旗舰指挥与推进。确认实况优先、失电、复测、熄灯和独立演练。

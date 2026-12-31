@@ -4,7 +4,7 @@ import {pathsTo,itinerary} from './pathfinder.js'
 import {edgeOpen} from './pressureBoundary.js'
 import {rideTime} from './rotation.js'
 import {Y} from './escape.js'
-import {profile as footprint} from './shaftLimits.js'
+import {profile as footprint,spec07} from './shaftLimits.js'
 export {footprint}
 export function clearance(index,gear=footprint){
  const depth=[3.54,3.54*.85,3.02,3.8][index],width=[2.34,2.34,2.7,3.5][index]
@@ -64,8 +64,14 @@ export function evolve(plan){
    if(!w||w.kind!=='walk')continue
    w.landing=w.a.id==='cb'||w.b.id==='cb'
    // Allow 2.5% extra movement while correcting the 50 mm turn offset.
-   w.time=w.time*.7/(w.landing?.535:.55)
+   w.time=w.time*.7/(w.landing?.535:spec07.speed)
    w.shaftEdge=entry?'entry':'exit';w.reverse=script[start].reverse
+   const tail=script[i+(entry?-1:1)]
+   if(!w.landing&&tail?.kind==='walk'&&[tail.a.id,tail.b.id].sort().join('/')==='ax316/ax318'){
+    // Keep the entire receiving bay reserved through the handoff at X316.
+    tail.time=tail.time*.7/spec07.speed
+    tail.shaftEdge=w.shaftEdge;tail.reverse=w.reverse
+   }
   }
  }
  return {script,folded}

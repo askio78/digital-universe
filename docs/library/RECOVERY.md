@@ -1,5 +1,13 @@
 # 版本保留与恢复
 
+## 档案 2.22 · V0.52.0 · 07 号短井出口
+
+保留航次、个人配置和导出。回退时可使用[上一版固定页](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/)或在独立目录取施工前 86c2567。保留 2.21 评审原样和历版说明。故障待援期间不要回档或用切镜代替复通。
+
+1. 从 08 取同一提交的完整工程分卷、六批源码、全包清单和报告。核每卷长度和 SHA-256，按三位序号拼接，先验证 XZ 再解压 ZIP，核 ZIP 摘要、注释中的运行提交和 CRC。解至空目录，按工程清单逐件核对。整仓校验表还包括其他作品，只能在完整仓库全验。
+2. 使用 Node 24，在 projects/astra 执行 `npm ci --ignore-scripts`、`npm run build:olympus`、`npm run check:olympus`。主入口和 versions/v0.52.0/index.html 应逐字节一致。六批源码各解至独立空目录，先建 assets/olympus 后按各自锁文件构建，核对 PHASES.md。第六批为发布源码，历版资源取完整工程包。
+3. 运行提交后另有验收增量。先查前置提交、增量包清单和 ZIP 注释，再将增量叠至已验证的工程副本，执行 `python3 -B projects/astra/olympus/acceptance/plan.py --json`，应无运行输入差异。按[07 复验说明](../olympus/shaft-520.md)检查双向、故障与无传送往返。未完成回读时以本地经验证的副本为准。
+
 ## 档案 2.21 · 07 号短井出口评审增量
 
 独立查看可直接在 03 取三维 HTML。00 保留交接、目录、日志、评审说明和复算结果。08 保留增量、清单和私有校验报告。按相同档案及提交短号匹配，不覆盖旧件。

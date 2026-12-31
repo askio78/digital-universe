@@ -21,14 +21,23 @@ export function clearance07(offset=0,gear=profile,limits=spec07){
 }
 // Hands are children of the elbow. Solve both segments in the plane through
 // shoulder and end grip, including the palm's +12 mm forward offset.
-export function endGrip(h,side=false){
+export function endGrip(h,side=false,reach=1.42-spec07.handle,height=spec07.height){
  const scale=h.root.scale.x
- const forward=(side?spec07.sideGrip-spec07.sideBar:1.42-spec07.handle)/scale
- h.body.rotation.x=0;h.body.parent.position.y=.94
+ // A grade changes the grip height and reach. Rotate about the hip
+ // before solving the arms in torso coordinates, never stretch the bones.
+ const distanceZ=(side?spec07.sideGrip-spec07.sideBar:reach)/scale
+ h.body.parent.position.y=.94
+ const up=(height-h.root.position.y)/scale-h.body.parent.position.y
  for(const {s,shoulder,elbow} of h.joints){
   const x=s*spec07.span/scale-shoulder.position.x
-  const down=h.body.parent.position.y+shoulder.position.y-(spec07.height-h.root.position.y)/scale
-  const distance=Math.hypot(x,down,forward),a=-elbow.position.y,b=Math.hypot(.302,.012)
+  const a=-elbow.position.y,b=Math.hypot(.302,.012),y=shoulder.position.y
+  const need=(x*x+up*up+distanceZ*distanceZ+y*y-(a+b-.004)**2)/(2*y)
+  const lean=need<=up?0:Math.asin(need/Math.hypot(up,distanceZ))-Math.atan2(up,distanceZ)
+  if(!Number.isFinite(lean)||lean>.20)return false
+  h.body.rotation.x=lean
+  const forward=distanceZ*Math.cos(lean)-up*Math.sin(lean)
+  const down=y-up*Math.cos(lean)-distanceZ*Math.sin(lean)
+  const distance=Math.hypot(x,down,forward)
   if(distance>a+b||distance<Math.abs(a-b)||!Number.isFinite(distance))return false
   const bend=Math.acos((distance*distance-a*a-b*b)/(2*a*b))
   const pitch=Math.atan2(forward,Math.hypot(down,x))-Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend))

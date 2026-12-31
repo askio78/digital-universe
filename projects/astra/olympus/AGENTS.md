@@ -1,8 +1,12 @@
 # 奥林匹斯号长期建造原则
 
+## V0.52.0 07 号短井出口
+
+[07 施工和复验](../../../docs/olympus/shaft-520.md)已按舰长确认接入。shaftLimits 管门位、握姿与余量，shaftSequence 按原图的连续边生成双向步骤，shaftTraffic 与逃生、人员和工蚁共用待位和门槛保护。shaftView 为读数剖面，实际门扇在 rescueRig。保持 medicalPlant 的实舰调度和演练隔离，不以镜头移动人员。变更后跑 shaft*.test.js、medical*.test.js、gaia*.test.js、acceptance/shaftMesh.mjs、acceptance/shaftFailure.mjs 及 acceptance/shaftRelease.py。共享联锁与实体通路按风险全检。保留 2.21 原评审。
+
 ## V0.51.5 维护与通行边界
 
-[六批整理与复验](../../../docs/olympus/maintenance-220.md)。第 03 阶段采用 B，等待舰长复验。现役部件在 parts，保留各自原案。view 组装 runtime 下的设备、输入、行走和主循环。不要让页面依赖历史评审或测试。共用站点、人物、舰时和联锁。路网基础函数在 routeGeometry，passages 兼容原接口。通行实装改动须复查路线签名差异的原因与授权，再更新契约。
+[六批整理与复验](../../../docs/olympus/maintenance-220.md)。第 03 阶段采用 B，2.20 整理待舰长复验。现役部件在 parts，保留各自原案。view 组装 runtime 下的设备、输入、行走和主循环。不要让页面依赖历史评审或测试。共用站点、人物、舰时和联锁。路网基础函数在 routeGeometry，passages 兼容原接口。通行实装改动须复查路线签名差异的原因与授权，再更新契约。
 
 运行版本取自 projects/astra/package.json 的 olympus.version。保留星渊包版本及原存档代际。按模块表登记嵌套源文件。用 Node 24 在 projects/astra 下运行 `npm run build:olympus` 与 `npm run check:olympus`，依赖按锁文件安装。验收探针只供临时页面，实页另查。
 

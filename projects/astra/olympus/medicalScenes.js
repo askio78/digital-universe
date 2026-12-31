@@ -111,6 +111,7 @@ function party(g){
  const root=group(g),{cart,patient}=trolley(root)
  const team=[human(root,3,1.42,0),human(root,6,-1.42,0)]
  function pose(t,side=0,moving=false,away=0){
+  cart.rotation.z=cart.position.y=0
   for(const [i,h] of team.entries()){
    const k=i?-1:1,u=Math.sin(side*P/2),ax=Math.cos(side*P/2)
    h.root.position.set(k*(1.42*ax+away),.01,k*(spec07.sideGrip*u+.22*Math.sin(P*side)))
@@ -230,7 +231,25 @@ export function place07(p,q,t,moving,origin=0,deck=false){
  const floorY=ground(q.x,q.z),c=Math.cos(q.angle),s=Math.sin(q.angle)
  p.root.position.set(q.x-origin,floorY,q.z);p.root.rotation.y=-q.angle
  p.pose(t,q.side,moving)
- if(!q.team||q.grip)return
+ // Pitch the cart at the two wheel contacts. Keep the escorts upright on
+ // their own treads, re-solving the four palm contacts on the landing ramp.
+ const axle=.752
+ const end=k=>ground(q.x+k*axle*c,q.z+k*axle*s)-floorY
+ const a=end(1),b=end(-1),pitch=Math.atan2(a-b,2*axle)
+ p.cart.rotation.z=pitch;p.cart.position.y=(a+b)/2
+ if(!q.team||q.grip){
+  for(const [i,h] of p.team.entries()){
+   // Synchronised short strides keep the shoes in the protected footprint.
+   for(const j of h.joints){j.leg.rotation.x*=.44;j.knee.rotation.x*=.44}
+   if(q.side!==0||!deck)continue
+   const k=i?-1:1
+   h.root.position.y+=ground(q.x+k*1.42*c,q.z+k*1.42*s)-floorY
+   const height=p.cart.position.y+spec07.height*Math.cos(pitch)+k*spec07.handle*Math.sin(pitch)
+   const reach=1.42-spec07.handle*Math.cos(pitch)+k*spec07.height*Math.sin(pitch)
+   endGrip(h,false,reach,height)
+  }
+  return
+ }
  for(const [i,h] of p.team.entries()){
   const [x,z]=q.team[i],dx=x-q.x,dz=z-q.z
   h.root.position.set(dx*c+dz*s,.01+ground(x,z)-floorY,dz*c-dx*s)
@@ -241,7 +260,7 @@ export function place07(p,q,t,moving,origin=0,deck=false){
   h.pose(walking?'walk':'stand',t*5.2)
   for(const j of h.joints){
    j.shoulder.rotation.z=.075*j.s;j.shoulder.rotation.x*=.45;j.elbow.rotation.x*=.6
-   j.leg.rotation.x*=.62;j.knee.rotation.x*=.62
+   j.leg.rotation.x*=.48;j.knee.rotation.x*=.48
   }
  }
 }
@@ -347,9 +366,8 @@ export function clinicalPeople(scene,state,fit){
   const [x,,z]=pos.plane==='R01'?[pos.x,0,pos.z]:worldPoint(pos,fit())
   p.root.position.set(x,pos.y-1.67,z);p.root.rotation.y=-pos.angle;p.root.visible=true
   p.pose(t,pos.side,!!q&&!state.run.s.stopped)
-  p.team.forEach((h,i)=>{
+  p.team.forEach(h=>{
    h.root.visible=!!q||['bed','matched','readback'].includes(state.q.phase)
-
   })
  }
 }

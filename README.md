@@ -1,10 +1,10 @@
 # Digital Universe · 三维资产库
 
-**现役 V0.51.5　·　工程档案 2.21　·　07 号短井出口二级评审**　舰长已确认 2.18 行动方针和 2.19 全舰实体通行 B 方案。D++ 与 2.20 整理待舰长复验。复验前不启动第 03 阶段施工。
+**现役 V0.52.0　·　工程档案 2.22　·　07 号短井出口**　舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案和 2.21 的 07 号方案。本次仅施工 07。07、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
 
-**07 待舰长确认，未施工。** [三维动态方案](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/) · [反向](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#reverse) · [避让](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#yield) · [失联](https://askio78.github.io/digital-universe/docs/olympus/shaft-221/#fault) · [净空与限制](docs/olympus/shaft-221/README.md)
+**07 已接入母舰。** [实舰操作与复验](docs/olympus/shaft-520.md) · [回转](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07turn) · [反向](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07back) · [过闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07gate) · [避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07) · [失联](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07fault) · [偏心超限](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#medical07stop) · [2.21 原稿](docs/olympus/shaft-221/README.md)
 
-[舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.51.5/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 96 页](docs/olympus/Olympus-V0515-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.51.5)
+[舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.0/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 97 页](docs/olympus/Olympus-V0520-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.52.0)
 
 **2.19 通行评审**　12 处核查点、17 组路线，仅供方案复核。
 

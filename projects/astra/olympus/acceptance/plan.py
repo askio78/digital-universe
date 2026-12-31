@@ -266,6 +266,7 @@ def commands(result):
             lines.append(f"python3 -B {REL}acceptance/{script}Release.py")
     if result["core"] or "MED" in impacted:
         lines.append(f"node {REL}acceptance/medicalHandover.mjs")
+        lines.append(f"node {REL}acceptance/shaftMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/shaftRelease.py")
     if result["core"] or "FLAG" in impacted:
         lines.append(f"python3 -B {REL}acceptance/flagshipRelease.py")
