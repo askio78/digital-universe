@@ -101,7 +101,7 @@ export function crewWatch(chart,dc,env={}){
   if(a.yield07)return dc.escape.traffic.at(a.yield07)
   const n=(map??chart()).nodes.get(a.id),e=a.leg
   if(!e)return {...n,angle:0}
-  const b=map.nodes.get(e.id),q=e.t/e.total
+  const b=(map??chart()).nodes.get(e.id),q=e.t/e.total
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
  }
  const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat

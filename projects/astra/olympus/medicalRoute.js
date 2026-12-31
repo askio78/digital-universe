@@ -86,7 +86,7 @@ export function convoy(plan,air=900){
   if(folded&&!limits07(v))return stop('窄段净空、折把或人数不符')
   if(e.index!=null&&!clearance(e.index,g).can)return stop('换位后净空不足')
   if(s.stopped)return
-  if((e.shaft||e.shaftEdge)&&v.permission07&&!v.permission07(e)){s.hold='07 · 等待接收区、人员和工蚁退让';return}
+  if((e.shaft||e.shaftEdge||v.order07)&&v.permission07&&!v.permission07(e)){s.hold='07 · 等待接收区、人员和工蚁退让';return}
   if(v.occupied?.(e.edge)){s.hold='等待人员与梯位清空';return}
   if(e.kind==='walk'&&e.door&&!v.request(e.door)){s.hold='等门锁与专排确认';return}
   if(e.kind==='cycle'){

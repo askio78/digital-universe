@@ -1,3 +1,5 @@
+import {limits07} from './shaftSequence.js'
+import {clearance07} from './shaftLimits.js'
 import {dutyBoard,fitFor,rosterIndex,asleep,key} from './medicalWatch.js'
 import {convoy,planCarry} from './medicalRoute.js'
 import {medicalLedger,validLedger} from './medicalLedger.js'
@@ -12,22 +14,62 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  const board=dutyBoard(crew,clock),d=board.s,ledger=medicalLedger(),q=ledger.s,w=clinic.state
  const s={source:'HL28.5shop',shaft:'main',signal:true,fold:true,brake:true,sight:true,latches:true,
   people:3,note:'',staff:7,waiting:false,alarm:false,clear:true,blocked:false,training:false,elapsed:0,
-  spares:1,duty:[],limit:1800,escort:[],totals:[]}
+  order07:null,last07:null,offset07:0,spares:1,duty:[],limit:1800,escort:[],totals:[]}
  const a=i=>crew.list[i],at=(i,id)=>a(i)?.id===id&&!a(i).leg&&a(i).wait<=0
  const well=i=>fitFor(a(i)),on=()=>grid.powered('life')&&grid.powered('crew')
  const tell=t=>{s.note=t;return false}
- const hold=()=>q.bed||s.training||s.waiting?'请完成医疗工单或待援交接':!clinic.ready()||!clinic.sealed()?'复核医务段与专排':''
+ const gate=dc.escape.state,traffic=dc.escape.traffic
+ const hold=()=>s.order07||traffic.s.active||traffic.s.slots.length?'07 · 等待交接与退让人员归位':q.bed||s.training||s.waiting?'请完成医疗工单或待援交接':!clinic.ready()||!clinic.sealed()?'复核医务段与专排':''
  const getPlan=()=>planCarry(chart(),dc,s.source,'asBed',s.shaft)
  const ready=()=>clinic.ready()&&on()&&!dc.s.id&&!fleet.s.shutdown
  const pair=()=>escorts.every(well)
  const qualified=i=>board.qualified(i)&&well(i)&&at(i,'asRx')
  const canMove=()=>ready()&&s.clear&&s.signal&&s.sight&&s.brake&&s.latches&&pair()
  let run=null,group=[],mode='',proposed=0
+ function path07(){
+  const job=s.order07
+  if(!job||!gate.span||gate.trip)return null
+  const path=planCarry(chart(),dc,job.src,job.dest)
+  return path?.legs.some(e=>e.a.id==='cb1')?path:null
+ }
+ function begin07(){
+  if(!s.order07||run)return
+  const job=s.order07
+  s.escort=party.filter(i=>at(i,job.src))
+  if(s.escort.length!==3||!canMove()||!well(5)||!limits07(s))return
+  const path=path07()
+  if(!path||!fleet.s.parked||fleet.s.shutdown)return
+  if(begin('transfer07',job.src,job.dest,party,path)){
+   job.phase='moving';traffic.claim(fleet,crew)
+  }
+ }
  function command(k,arg){
   s.note=''
+  if(k==='dispatch07'){
+   if(typeof arg!=='boolean'||q.bed||s.order07||s.training||s.waiting||run||traffic.s.slots.length)return tell('07 · 先完成当前工单及人员归位')
+   if(!gate.span||gate.trip||!ready()||!clinic.sealed())return tell('07 · 通路或保障中断，原位待援')
+   if(crew.list.length<12||!party.every(i=>board.eligible(i))||!canMove())return tell('07 · 须满编且 G04、G06、G07 均适岗，核查通信与制动')
+   if(fleet.s.job&&!fleet.s.job.done||!fleet.s.parked||fleet.s.shutdown)return tell('07 · 等待工蚁安全停靠')
+   if(!limits07(s))return tell('07 · 折把、限速或回转偏心不合格，禁止发车')
+   const [src,dest]=arg?['ax316','cDown']:['cDown','ax316']
+   s.order07={src,dest,reverse:arg,phase:'muster'}
+   if(!path07()){s.order07=null;return tell('07 · 无连续路径，原位待援')}
+   fleet.s.medical=true;s.elapsed=0;s.alarm=false;s.note=''
+   assign();begin07();return true
+  }
+  if(k==='cancel07'&&s.order07&&!run){
+   s.order07=null;fleet.s.medical=false;s.alarm=false;assign();return true
+  }
+  if(k==='offset07'){
+   if(!drill||run||!Number.isFinite(arg)||Math.abs(arg)>.1)return false
+   s.offset07=arg;return true
+  }
+  if(s.order07&&['reserve','train','resupply','remove','release','clean'].includes(k))return tell('07 · 同一护送组已占用')
   if(k==='ack')return clinic.ack()||tell('先恢复供电、专排与锁证，等待压差合格')
   if(k==='rescue')return clinic.rescue()||tell('停运并封闭双门后才能启用人工撤出')
   if(k==='resume'){
+   if(run?.folded&&(!limits07(s)||!gate.span||!fleet.s.parked||fleet.s.shutdown||
+    !fleet.s.medical||!well(5)||traffic.s.admitted&&traffic.ready(crew)))return tell('07 · 通路、门位、清场或制动条件未恢复')
    if(!canMove()||!run?.resume())return tell('复核电源、双人和气量后再放行')
    return true
   }
@@ -113,7 +155,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   mode=type;group=ids
   run=convoy(plan,Math.min(...ids.map(i=>a(i).air??900)))
   for(const i of ids)a(i).transport=i===5?'伤员随护':'双人护送'
-  if(ids.includes(5))w.mobile=true
+  if(ids.includes(5)&&type!=='transfer07')w.mobile=true
   return true
  }
  function finish(){
@@ -122,7 +164,12 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   for(const i of group){
    const p=a(i);p.id=place;p.metres+=run.plan.metres;p.rides+=run.s.latches;p.transport=place==='asBed'?(i===5?'隔离监护':'床旁护送'):''
   }
-  run=null;dc.escape.state.convoy=null;clinic.release()
+  if(traffic.s.active)traffic.release()
+  if(mode==='transfer07'){
+   s.last07={...s.totals.at(-1),reverse:s.order07.reverse,at:place,people:group.map(i=>key(i))}
+   s.order07=null;fleet.s.medical=false;s.alarm=false;s.note='07 · 三轮复闭，两端点名完成'
+  }
+  run=null;gate.convoy=null;clinic.release()
   if(mode==='going'){
    w.occupied=true
    ledger.event('arrive',{id:q.id,at:place,lock:true,ok:true})
@@ -145,6 +192,9 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
    if(!a(i))return
    a(i).dutyOverride={dest,job,suit:0}
    if(!work.includes(i))work.push(i)
+  }
+  if(s.order07){
+   for(const i of party)post(i,s.order07.src,i===5?'07 · 医疗转运':'07 · 护送集结')
   }
   if(s.training)for(const i of [7,10])post(i,'asRx',i===7?'接收带教':'医疗跟岗')
   proposed=0
@@ -172,11 +222,12 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   clinic.advance(dt,bus)
   if(s.waiting){s.limit=Math.max(0,s.limit-dt);if(!s.limit)s.alarm=true}
   if(s.training&&[7,10].some(i=>asleep(i,board.h())||!well(i)))s.training=false
-  if(!q.bed&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length)return
+  if(!q.bed&&!s.order07&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length)return
   assign()
   board.advance(dt,s.duty.filter(i=>i!==5))
-  if(!q.bed)return
+  if(!q.bed&&!s.order07)return
   s.elapsed+=dt
+  if(s.order07&&!run){s.alarm=!gate.span||!canMove();begin07()}
   if(q.phase==='reserved'){
    const h=board.h(),bridge=h<8?0:h<16?4:9
    if(escorts.some(i=>asleep(i,h))||asleep(7,h)||!qualified(7)&&s.elapsed>900){s.alarm=true;return}
@@ -188,12 +239,25 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
    }
   }
   if(!run)return
-  const e=run.step(),gate=dc.escape.state
-  if(e.kind==='cycle'&&!run.s.stopped)gate.convoy=e.door
-  else gate.convoy=null
+  const e=run.step(),local=e.shaft||e.shaftEdge||mode==='transfer07'
+  if(local&&!traffic.s.active)traffic.claim(fleet,crew)
+  if(!local&&traffic.s.active)traffic.release()
+  const powered=ready()&&bus
+  if(local){
+   traffic.s.frozen=run.s.stopped||!powered||!s.signal||!s.brake||!s.latches||!gate.span
+   traffic.advance(dt,crew,powered)
+   if(traffic.s.admitted&&traffic.s.hold)run.stop('07 · 接收区被占，制动待援')
+  }
+  if(!traffic.s.frozen)gate.convoy=local&&traffic.s.admitted?e.kind==='cycle'?e.door:0:null
   run.advance(dt,{...s,dc,clear:s.clear&&fleet.s.medical&&fleet.s.parked&&!fleet.s.shutdown,
-   power:ready(),pair:pair(),occupied,request:clinic.request,release:clinic.release,open:j=>gate.doors[j-1]===1&&!gate.doors[2-j]})
-  if(run.s.stopped){clinic.release();gate.convoy=0}
+   power:powered,pair:pair(),occupied,request:clinic.request,release:clinic.release,
+   permission07:()=>traffic.s.admitted&&!traffic.s.hold,
+   sealed:()=>gate.doors.every(v=>v===0),open:j=>gate.doors[j-1]===1&&!gate.doors[2-j]})
+  if(run.s.stopped){
+   clinic.release()
+   if(local)traffic.s.frozen=true
+   else gate.convoy=null
+  }
   if(run.s.done)finish()
  }
  function checkpoint(){
@@ -212,7 +276,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   assign()
  }
  return {s,q,w,board,clinic,crew,dc,clock,command,advance,hold,checkpoint,validate,restore,load:clinic.load,drill,
-  get run(){return run},get mode(){return mode},get proposed(){return proposed},get group(){return group}}
+  traffic,clearance07:()=>clearance07(s.offset07),get run(){return run},get mode(){return mode},get proposed(){return proposed},get group(){return group}}
 }
 
 // A staffed practice watch has a separate roster, clock, supplies, doors
@@ -224,8 +288,19 @@ export function exercise(map,source='HL28.5shop',shaft='main',n=13){
  if(source==='M02'||source==='O2')escape.configure(true)
  const crew=crewWatch(chart,dc),fleet=ants(crew),way={doors:[0,0]}
  crew.add(n,true)
+ if(n>=8)fleet.expand(1)
+ if(n>=13)fleet.expand(2)
  for(const r of crew.list)r.id=assignment(r.i,9).dest
  if(crew.list[5])crew.list[5].id=source
+ if(['cDown','ax316'].includes(source)&&n===13){
+  // Independent exercise initial conditions. The live watch always musters.
+  for(const i of party)crew.list[i].id=source
+  const person=crew.list[8],from=map.nodes.get('ax321.45')
+  const target='ax318'
+  const length=Math.abs(map.nodes.get(target).x-from.x)
+  person.id='ax321.45'
+  person.leg={id:target,kind:'walk',cost:length,total:length/1.3,t:1.24/1.3}
+ }
  const m=medicalPlant({chart,clock:()=>time,dc,grid,crew,fleet,clinic:isolation(),drill:true})
  Object.assign(m.s,{source,shaft})
  function tick(seconds){
