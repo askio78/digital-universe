@@ -1,4 +1,6 @@
-export const S=332.4,X=335.35,N=321.45,Z=-9.25,Y=4.6
+import {traffic07} from './shaftTraffic.js'
+import {axis07,elbow07,doors07} from './shaftLimits.js'
+export const S=332.4,X=335.35,N=axis07,Z=elbow07,Y=4.6
 export const base=[S,0,-23.95]
 export const boxes={
  inletM:[335.5,-.10,-23.95,3,3.20,2.66],
@@ -44,6 +46,7 @@ export const inBypass=p=>p.plane==='skyway'||p.plane==='axis'&&p.z< -1.2&&(
  inRect(p.x,p.z,319.85,336.95,-10.85,-7.65)||Math.abs(p.x-N)<.88&&p.z>=-9.25)
 export function rescueWay(p,dc){
  const state={jam:false,span:true,manual:false,trip:null,elapsed:0,air:1800,call:false,doors:[0,0],passed:0}
+ const traffic=traffic07(p,state)
  const near=(x,z,r=1.05)=>Math.hypot(p.x-x,p.z-z)<r
  const shaft=()=>near(S,-23.95)||near(X,Z)
  const closed=()=>state.jam||dc.s.id==='M02'
@@ -65,7 +68,7 @@ export function rescueWay(p,dc){
   return true
  }
  function ride(){
-  if(state.trip||!shaft()||!state.span||![0,Y].includes(p.y))return false
+  if(traffic.s.active||state.trip||!shaft()||!state.span||![0,Y].includes(p.y))return false
   state.trip={from:p.y,to:p.y?0:Y,t:0,at:p.x}
   return true
  }
@@ -80,8 +83,11 @@ export function rescueWay(p,dc){
   const a=state.doors
   // The receiving lock only changes ends after the opposite leaf has seated.
   for(let i=0;i<2;i++){
-   const v=i?-2.32:-5.18
-   const request=(state.convoy!=null?state.convoy===i+1:near(N,v,1.42)&&!p.y)&&!a[1-i]
+   const v=doors07[i]
+   if(traffic.s.frozen||!powered&&traffic.s.admitted)continue
+   const walk=near(N,v,1.42)&&!p.y||traffic.request(i)
+   const request=(state.convoy!=null?state.convoy===i+1:walk)&&!a[1-i]
+   if(!request&&traffic.onLeaf(i))continue
    a[i]=Math.min(1,Math.max(0,a[i]+(request?1:-1)*dt*2))
   }
   if(sealed())way.doors[0]=0
@@ -92,11 +98,11 @@ export function rescueWay(p,dc){
   if(p.y===Y)return inRect(x,z,S-1,X+.88,-24.94,-23)||inRect(x,z,X-.82,X+.82,-24.5,Z+.97)
   if(p.y)return false
   if(inRect(x,z,N-.358,N+.358,Z,-1.14)){
-   return [-5.18,-2.32].every((v,i)=>Math.abs(z-v)>.36||state.doors[i]>=.96)
+   return doors07.every((v,i)=>Math.abs(z-v)>.36||state.doors[i]>=.96)
   }
   return inRect(x,z,S-.98,S+.98,-31.43,-22.99)||inRect(x,z,S,337.68,-24.79,-23.11)||
    inRect(x,z,S,341.77,-31.34,-29.66)||inRect(x,z,N-.96,X+.96,Z-.77,Z+.77)
  }
  const handles=()=>local()||!p.y&&Math.abs(p.x-N)<.86&&p.z<=0
- return {state,upper:()=>p.y===Y,advance,closed,configure,allowed,local,clear,handles,ride,shaft,sealed}
+ return {state,traffic,upper:()=>p.y===Y,advance,closed,configure,allowed,local,clear,handles,ride,shaft,sealed}
 }

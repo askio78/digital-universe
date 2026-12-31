@@ -58,6 +58,7 @@ export function createMovement(session,assembly,transit,freight,stations){
   if(!flag.riding())flag.request(position(),dx,dz)
   cores.request(position(),dz)
   if(pressure.s.id)({dx,dz}=clipMotion(pressure,position(),dx,dz))
+  if(escape.traffic.s.active)({dx,dz}=escape.traffic.clip(position(),dx,dz))
   if(flag.riding()){dx=dz=0}
   else if(lock.outside()||air.auto){
    const guiding=air.auto,focus=air.tour?Math.min(680,sites[air.site][1]):PORT

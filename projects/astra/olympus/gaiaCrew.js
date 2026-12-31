@@ -35,8 +35,10 @@ export function crewWatch(chart,dc,env={}){
   if(map!==next||revision!==dc.s.revision){
    map=next;revision=dc.s.revision;paths.clear()
   }
-  const zone=dc.zone(),alarm=zone?.id
+  const zone=dc.zone(),alarm=zone?.id,traffic=dc.escape?.traffic
+  traffic?.beginFrame()
   for(const a of list){
+   if(a.yield07&&traffic?.divert(a,dt)){a.status='07 医疗优先 · 退让';continue}
    if(a.transport){a.status=a.job=a.transport;a.suit=0;continue}
    const n=map.nodes.get(a.id),work=a.dutyOverride||assignment(a.i,h)
    let dest=map.nodes.has(work.dest)?work.dest:'R01'
@@ -85,7 +87,7 @@ export function crewWatch(chart,dc,env={}){
    }
    if((cab||e.kind!=='walk')&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
-   const step=cab?cab.passage(a,n,to,e,dt):dc.flag&&n.plane==='bridge'?dc.flag.crewStep(a.r.id,location(a),to,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
+   const step=traffic&&!cab&&Math.min(n.x,to.x)<337&&Math.max(n.x,to.x)>317&&n.plane==='axis'&&e.kind==='walk'?traffic.walk(a,location(a),to,dt):cab?cab.passage(a,n,to,e,dt):dc.flag&&n.plane==='bridge'?dc.flag.crewStep(a.r.id,location(a),to,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
    if(step<dt)a.status='等候互锁闸'
    e.t+=step
    if(e.t>=e.total-1e-9){
@@ -96,11 +98,12 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function location(a){
+  if(a.yield07)return dc.escape.traffic.at(a.yield07)
   const n=(map??chart()).nodes.get(a.id),e=a.leg
   if(!e)return {...n,angle:0}
   const b=map.nodes.get(e.id),q=e.t/e.total
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
  }
- const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
+ const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
  return {add,advance,location,list,onPost,cars}
 }
