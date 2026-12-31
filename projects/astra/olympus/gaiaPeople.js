@@ -12,7 +12,7 @@ export function watchModels(scene,crew,fit){
   if(!inside)return
   for(const f of cache.values())f.root.visible=false
   for(const a of crew.list){
-   if(a.transport)continue
+   if(a.transport&&!a.route05)continue
    const q=crew.location(a)
    if(q.plane!==p.plane||Math.hypot(p.x-q.x,p.z-q.z)>23)continue
    const key=a.i*4+a.suit
@@ -28,6 +28,11 @@ export function watchModels(scene,crew,fit){
    o.visible=true;o.position.set(x,y+(q.plane==='axis'&&x>319.85&&x<336.95&&z>=-10.85&&z< -1.25?floor07(x,z):-1.7)+liftY+(q.plane==='bridge'?height(x,z):0),z)
    o.rotation.set(0,a.leg?q.angle:Math.atan2(p.x-x,p.z-z),0)
    f.pose(a.leg&&!a.car?'walk':a.job==='睡眠'?'stand':a.suit!==3?'use':'stand',time*(a.leg?6:1.4))
+   if(a.route05){
+    o.rotation.y=q.angle
+    f.pose(q.moving?'walk':'stand',q.s*4.7)
+    continue
+   }
    if(a.yield07){o.rotation.y=q.angle;f.pose(a.yield07.t===1?'stand':'walk',time*5);continue}
    if(!a.leg&&a.job==='睡眠'){
     const d=Math.sign(z-100)

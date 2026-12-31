@@ -27,7 +27,7 @@ export function pressure(fit,gaia=false){
  let sample=0
  const zone=id=>zones.find(q=>q.id===(id??s.id))
  const state=id=>zonesById.get(id??s.id)
- const busy=()=>!!s.id||!!s.lifts.size||!!s.bridgeBusy?.()
+ const busy=()=>!!api.bypass?.locked||!!s.id||!!s.lifts.size||!!s.bridgeBusy?.()
  const failed=id=>s.lifts.has(id)
  const inside=p=>!!p&&refuge(zone(),p)
  function note(message){
@@ -46,6 +46,8 @@ export function pressure(fit,gaia=false){
  function blocked(id,p){
   const z=zone(id)
   if(!z)return '未知气密区'
+  const busy05=api.bypass?.block(id)
+  if(busy05)return busy05
   if(s.foreActive)return '请先完成前轴隔离与复通'
   if(s.id)return '请先完成 '+s.id+' 的隔离与复通'
   if(!s.powered)return '须先恢复保安电源'
@@ -305,6 +307,7 @@ export function pressure(fit,gaia=false){
    externalM3:s.external,balanceM3:balance(),front:s.foreStatus?.(),flagship:s.lockSnapshot?.(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
     oxygenKPa:state(z.id).frac*state(z.id).p}))}
  }
- return {s,get zones(){return zones},zone,state,inside,busy,refit,blocked,isolate,fail,failed,fixLift,repair,
+ const api={s,get zones(){return zones},zone,state,inside,busy,refit,blocked,isolate,fail,failed,fixLift,repair,
   repairBlock,unseal,refill,advance,load,balance,snapshot,exit:p=>exitFor(zone(),p)}
+ return api
 }

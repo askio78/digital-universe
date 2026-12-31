@@ -50,7 +50,7 @@ export function rescueWay(p,dc){
  const near=(x,z,r=1.05)=>Math.hypot(p.x-x,p.z-z)<r
  const shaft=()=>near(S,-23.95)||near(X,Z)
  const closed=()=>state.jam||dc.s.id==='M02'
- const sealed=()=>closed()||dc.s.id==='G01'
+ const sealed=()=>closed()||!!dc.bypass?.locked||dc.s.id==='G01'
  const local=()=>!!state.trip||p.y===Y||!p.y&&inBypass({...p,plane:'axis'})
  function configure(jam,span=true,manual=false){
   if(state.trip||local()&&!span||!p.y&&(

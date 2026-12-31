@@ -55,6 +55,7 @@ export function chamberHint(dc,p){
 }
 
 export function edgeOpen(dc,from,to,kind='walk'){
+ if(dc?.bypass?.locked&&!dc.bypass.allowed(from,to))return false
  if(dc?.flag&&!dc.flag.allowed(from,to))return false
  if(dc?.cores&&!dc.cores.allowed(from,to))return false
  if(dc?.escape&&!dc.escape.allowed(from,to))return false
@@ -72,6 +73,7 @@ export function edgeOpen(dc,from,to,kind='walk'){
  return !z.contains(to)||z.contains(from)
 }
 export function closedStop(dc,node){
+ if(dc?.bypass?.locked&&dc.bypass.inside(node))return '05 · 外廊已停派'
  if(dc?.cores?.front?.unsafe(node))return '前轴损管隔离 · 禁止穿越'
  if(!dc?.busy()||!node)return ''
  if(dc.s.id==='G01'&&node.plane==='hades'&&node.id!=='shelter')return 'G01 共用井口隔离 · 请到避难位'

@@ -34,8 +34,8 @@ export function hadesTransit(p,dc){
  const current=()=>cars[carAt(p.x,1.17)]
  const nearCar=()=>near(p.z,upper,3.12)&&current()
  const aboard=()=>near(p.z,upper,.94)&&near(p.x,current()?.x,1.01)&&current()?.y===p.y&&!current().trip
- const reason=c=>dc?.s.id==='G01'?'G01 整段隔离':!c?.i&&dc?.failed('HAD')?'HX-A 停用 · 改乘 HX-B':''
- const available=i=>cars[i].y===p.y&&cars[i].gate>.995&&!cars[i].trip&&dc?.s.id!=='G01'
+ const reason=c=>dc?.bypass?.locked?'05 · 外廊交通停用':dc?.s.id==='G01'?'G01 整段隔离':!c?.i&&dc?.failed('HAD')?'HX-A 停用 · 改乘 HX-B':''
+ const available=i=>cars[i].y===p.y&&cars[i].gate>.995&&!cars[i].trip&&!dc?.bypass?.locked&&dc?.s.id!=='G01'
  function start(c,y,ride){
   if(!c||c.trip||c.y===y||reason(c))return false
   c.trip={from:c.y,to:y,t:0,ride}

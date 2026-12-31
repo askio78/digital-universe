@@ -14,6 +14,7 @@ export function walkway(xport,escape){
   const here=inWay(p)
   const slide=(arr,i,on)=>arr[i]+=T.MathUtils.clamp(Number(on)-arr[i],-dt*1.5,dt*1.5)
   for(const [i,[x,z]] of hatches.entries())slide(doors,i,here&&Math.abs(p.x-x)<2.5&&Math.abs(p.z-z)<3.3)
+  if(api.bypass?.doors(p,dt))return
   for(const [j,x] of links.entries())for(const [i,z] of gates.entries()){
    const n=j*2+i
    slide(open,n,here&&Math.abs(p.x-x)<1.8&&Math.abs(p.z-z)<3&&open[j*2+1-i]===0)
@@ -42,7 +43,8 @@ export function walkway(xport,escape){
   }
   xport?.call()
  }
- return {open,doors,bulk,tick,move}
+ const api={open,doors,bulk,tick,move}
+ return api
 }
 export function buildWay(withX02=false,forge=false){
  const root=new T.Group(),cube=new T.BoxGeometry(),batch=new Map()
