@@ -1,5 +1,7 @@
 # 数字宇宙 · 世界观与工程档案
 
+**2.24 验收流程补充**　[施工验收默认步骤](acceptance/execution.md) · [验收范围](acceptance/README.md) · [恢复说明](../library/RECOVERY.md#验收流程补充)。保留 V0.52.1 及原计划表。
+
 **现役 V0.52.1　·　施工档案 2.24　·　05 号主轴绕行**　舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07 和 2.23 的 05 方案。已施工 07、05。两处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
 
 **05 已接入母舰。** [看绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05fault) · [正常](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05normal) · [前支](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05front) · [双断待援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05dual) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05) · [操作与量测](bypass-521.md) · [2.23 原评审](bypass-223/README.md)

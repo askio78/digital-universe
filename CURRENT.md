@@ -4,6 +4,8 @@
 
 **接续开发**　默认优先使用轻量工作区。按[交接规则](HANDOFF.md)核对最新基线，只查本次任务所需内容。历史资料按需取用，正式验收、发布和备份仍用完整副本。
 
+**2.24 验收流程补充**　施工默认[先跑专项，通过后并行回归，分段计时](docs/olympus/acceptance/execution.md)。原选测范围、全检触发条件和备份要求保持不变。此次仅更新工程工具和交接，不计一次运行版发布。
+
 **05 已接入母舰。** [看绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05fault) · [正常](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05normal) · [前支](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05front) · [双断待援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05dual) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05) · [操作与量测](docs/olympus/bypass-521.md) · [2.23 原评审](docs/olympus/bypass-223/README.md)
 
 **07 已接入母舰。** [实舰操作与复验](docs/olympus/shaft-520.md) · [回转](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07turn) · [反向](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07back) · [过闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07gate) · [避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07) · [失联](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07fault) · [原门与桥同断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07dual) · [偏心超限](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07stop) · [2.21 原稿](docs/olympus/shaft-221/README.md)

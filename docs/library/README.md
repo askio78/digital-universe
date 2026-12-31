@@ -1,5 +1,7 @@
 # 数字宇宙 · 资产总目录
 
+**奥林匹斯号 2.24 验收流程补充**　[新会话入口](../../HANDOFF.md) · [施工验收执行说明](../olympus/acceptance/execution.md) · [增量恢复](RECOVERY.md#验收流程补充)。现役版本和运行版计数不变。
+
 **现役 V0.52.1　·　施工档案 2.24　·　05 号主轴绕行**　舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07 和 2.23 的 05 方案。已施工 07、05。两处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
 
 **05 已接入母舰。** [看绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05fault) · [正常](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05normal) · [前支](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05front) · [双断待援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05dual) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05) · [操作与量测](../olympus/bypass-521.md) · [2.23 原评审](../olympus/bypass-223/README.md)
