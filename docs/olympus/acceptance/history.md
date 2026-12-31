@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2026-12-31 · 2.24 · 05 号主轴绕行
+
+[V0.52.1](https://github.com/askio78/digital-universe/tree/v0.52.1) · [84cb64e](https://github.com/askio78/digital-universe/commit/84cb64ec5b95013e5e9c7be30a7cc679835dfef2)　[验收证据](history/v0.52.1.json) · [复验入口及实拍](../bypass-521.md)。共享通行、损管与供电触发全检。143 个源码测试文件、10 组航次、16 项浏览器专项通过。主轴隔离后经 X313 或 X245 绕行，人车分时，双断待援。59,475 帧车体量测、570 次停控复验。全舰通行签名及同舰时模型导出与 V0.52.0 一致。完整工程和六批源码均已在本地与云盘回读目录重建。待舰长复验。
+
 ## 2026-12-31 · 2.22 · 07 号短井出口
 
 [V0.52.0](https://github.com/askio78/digital-universe/tree/v0.52.0) · [82d94ab](https://github.com/askio78/digital-universe/commit/82d94abe3c126fb75f5defe6fe6f57ac21a0363d)　[验收证据](history/v0.52.0.json) · [复验入口及实拍](../shaft-520.md)。公共通行和累计第五版触发全检。139 个源码测试文件、10 组实走航次、15 项浏览器专项与六批回退检查通过。双向三轮，6,096 帧实装网格，750 次故障保护。原有 23 个固定入口、19 个 GLB 和历史评审保留。本地与私有备份分别从空目录重建通过。待舰长复验。
