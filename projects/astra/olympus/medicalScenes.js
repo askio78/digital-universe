@@ -1,3 +1,4 @@
+import {endGrip,spec07} from './shaftLimits.js'
 import {C,T,group,box,tube,line,ball,pane,pack,cam,title,volume} from './parts/model/primitives.js'
 import {tag,floor,textFloor,pad} from './parts/crew/equipment.js'
 import {person} from './gaiaPerson.js'
@@ -67,9 +68,17 @@ function trolley(g,other=5){
   box(base,o,0,.917,.306*d,1.54,.028,.021)
   for(const k of [-1,1])box(base,ink,k*.955,.748,.28*d,.09,.16,.085)
  }
+ for(const k of [-1,1]){
+  const x=k*spec07.handle,y=spec07.height
+  tube(base,ink,[x,y,-.28],[x,y,.28],.017)
+  for(const d of [-1,1]){
+   tube(base,o,[x,y,d*.202],[x,y,d*.278],.018)
+   tube(base,steel,[x,.786,d*.274],[x,y,d*.274],.014)
+  }
+ }
  box(base,steel,0,.238,0,1.67,.093,.482)
  box(base,ink,0,.688,0,2,.12,.65);box(base,white,0,.778,0,1.96,.092,.558)
- box(base,m,0,.686,.326,1.49,.021,.009,true)
+ box(base,m,0,.686,.320,1.49,.021,.009,true)
  box(base,white,.696,.87,0,.39,.102,.391)
  const patient=group(cart),h=person(patient,other,0,false)
 
@@ -87,6 +96,7 @@ function trolley(g,other=5){
  pack(base)
  return {cart,patient}
 }
+export {party as medicalParty}
 function party(g){
  const root=group(g),{cart,patient}=trolley(root)
  const team=[human(root,3,1.42,0),human(root,6,-1.42,0)]
@@ -96,7 +106,8 @@ function party(g){
    h.root.position.set(k*(1.42*ax+away),.01,k*(.74*u+.22*Math.sin(P*side)))
    h.root.rotation.y=k===1?-P/2-side*P/2:P/2-side*P/2
    h.pose(moving?'walk':'stand',t*4*k)
-   for(const j of h.joints){j.shoulder.rotation.x=-.469;j.elbow.rotation.x=-.63}
+   if(side===0&&!away)endGrip(h)
+   else for(const j of h.joints){j.shoulder.rotation.x=-.469;j.elbow.rotation.x=-.63}
   }
  }
  return {root,cart,patient,team,pose}

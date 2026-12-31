@@ -1,0 +1,39 @@
+// Installed 07 throat. Metres, seconds. The tolerances are simulator limits,
+// not measurements of manufactured doors or a certified braking system.
+export const profile=Object.freeze({end:2*1.42+.60+.16,side:2*.74+.56+.16,fold:2+.16,width:.65+.16,
+ swing:Math.hypot(2,.65)+.16,throat:1.36,turn:2.38,guard:1.4})
+export const doors07=Object.freeze([-5.18,-2.32])
+export const axis07=321.45,elbow07=-9.25
+export const spec07=Object.freeze({halfLeaf:.06,leafError:.01,dockingError:.02,
+ speed:.55,delay:.125,decel:1.25,handle:.982,height:.965,span:.24,offsetLimit:.05})
+export const stopDistance=(v,lag=spec07.delay,a=spec07.decel)=>v*lag+v*v/(2*a)
+export function clearance07(offset=0,gear=profile,limits=spec07){
+ const {speed,delay,decel,halfLeaf,leafError,dockingError}=limits
+ const depth=doors07[1]-doors07[0],swing=(gear.turn-gear.swing)/2-Math.abs(offset)
+ const width=(gear.throat-gear.width)/2-leafError-dockingError
+ const stop=stopDistance(speed,delay,decel)
+ const reserve=(depth-gear.fold)/2-halfLeaf-leafError-dockingError-stop
+ const ok=[swing,width,reserve,stop,speed,decel,halfLeaf].every(v=>Number.isFinite(v)&&v>0)
+  &&[delay,leafError,dockingError].every(v=>Number.isFinite(v)&&v>=0)
+  &&Math.abs(offset)<=spec07.offsetLimit&&gear.width>=profile.width&&gear.fold>=profile.fold
+  &&gear.swing>=profile.swing&&gear.turn<=profile.turn&&gear.throat<=profile.throat
+ return {swing,width,stop,reserve,ok}
+}
+// Hands are children of the elbow. Solve both segments in the plane through
+// shoulder and end grip, including the palm's +12 mm forward offset.
+export function endGrip(h){
+ const scale=h.root.scale.x
+ const forward=(1.42-spec07.handle)/scale
+ h.body.rotation.x=0;h.body.parent.position.y=.94
+ for(const {s,shoulder,elbow} of h.joints){
+  const x=s*spec07.span/scale-shoulder.position.x
+  const down=h.body.parent.position.y+shoulder.position.y-(spec07.height-h.root.position.y)/scale
+  const distance=Math.hypot(x,down,forward),a=-elbow.position.y,b=Math.hypot(.302,.012)
+  if(distance>a+b||distance<Math.abs(a-b)||!Number.isFinite(distance))return false
+  const bend=Math.acos((distance*distance-a*a-b*b)/(2*a*b))
+  const pitch=Math.atan2(forward,Math.hypot(down,x))-Math.atan2(b*Math.sin(bend),a+b*Math.cos(bend))
+  shoulder.rotation.set(-pitch,0,Math.atan2(x,down),'ZXY')
+  elbow.rotation.set(Math.atan2(.012,.302)-bend,0,0)
+ }
+ return true
+}

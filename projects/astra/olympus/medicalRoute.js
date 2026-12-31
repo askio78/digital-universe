@@ -3,8 +3,8 @@ import {pathsTo,itinerary} from './pathfinder.js'
 import {edgeOpen} from './pressureBoundary.js'
 import {rideTime} from './rotation.js'
 import {Y} from './escape.js'
-export const footprint=Object.freeze({end:2*1.42+.60+.16,side:2*.74+.56+.16,fold:2+.16,width:.65+.16,
- swing:Math.hypot(2,.65)+.16,throat:1.36,turn:2.38,guard:1.4})
+import {profile as footprint} from './shaftLimits.js'
+export {footprint}
 export function clearance(index,gear=footprint){
  const depth=[3.54,3.54*.85,3.02,3.8][index],width=[2.34,2.34,2.7,3.5][index]
  return {end:depth-gear.end,depth:depth-gear.fold,margin:width-gear.side,can:depth>=gear.fold&&width>=gear.side}
