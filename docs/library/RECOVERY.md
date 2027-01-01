@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 2.25 · 08 号下层避难二级评审
+
+03 保留独立三维页、演示和图集。00 追加[评审说明](../olympus/refuge-225/README.md)、复算、交接、目录及日志。08 追加同短号可恢复增量、摘要和私有回读报告。独立查看只需 HTML。
+
+完整恢复先在空目录按下节还原 2.24 及验收流程补充至 [2fe2eac](https://github.com/askio78/digital-universe/commit/2fe2eac865f6abe5472a8994f6b6fffe47bc6db1)。核对 2.25 增量 ZIP 摘要、提交注释和 CRC，向另一副本按原路径叠加。核对增量清单与仓库 SHA256SUMS，按[专项步骤](../../projects/astra/reviews/refuge-225/README.md)重建复算。回退用未叠加副本。保留现役 v0.52.1、旧件和个人航次。
+
 ## 验收流程补充
 
 2.24 的[验收工具与规则](../olympus/acceptance/execution.md)接续 [f19b61b](https://github.com/askio78/digital-universe/commit/f19b61b778d6007bf23a5c016b1b86535b0d7e26)。现役标签仍为 v0.52.1。00 追加交接、规则、目录和日志，08 追加可恢复增量、清单与私有校验报告。03 展示资源无变更。正式施工的完整工程包、六阶段源码包、00／03／08 归档与双端独立恢复照旧。

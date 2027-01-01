@@ -1,0 +1,123 @@
+{
+  "version": "2.25",
+  "baseline": "2fe2eac865f6abe5472a8994f6b6fffe47bc6db1",
+  "runtime": "v0.52.1",
+  "stepSeconds": 0.025,
+  "distances": [
+    41.43,
+    66.67,
+    9.31,
+    17.9,
+    23.49,
+    30.52
+  ],
+  "measure": {
+    "bench": 1.94,
+    "centreSpan": 1.18,
+    "guard": 1.84,
+    "cabins": [
+      2.218,
+      2.218
+    ],
+    "entries": [
+      2.56,
+      2.56
+    ]
+  },
+  "gaps": [
+    [
+      "避难位入口",
+      1.84,
+      2.1,
+      -0.26,
+      0.74
+    ],
+    [
+      "清洁主廊",
+      2.4,
+      2.44,
+      -0.04,
+      1.3
+    ],
+    [
+      "共用支闸",
+      2.13,
+      2.44,
+      -0.31,
+      1.03
+    ]
+  ],
+  "tests": {
+    "normal": {
+      "duration": 38.2,
+      "personSamples": 1529,
+      "minSpacing": null,
+      "maxStep": 0.07499,
+      "arrival": "查箱岗接收，登记下层在岗"
+    },
+    "single": {
+      "duration": 60.14783,
+      "personSamples": 2407,
+      "minSpacing": null,
+      "maxStep": 0.07499,
+      "arrival": "查箱岗接收，登记下层在岗"
+    },
+    "dual": {
+      "duration": 34.8087,
+      "personSamples": 5576,
+      "minSpacing": 1.22,
+      "maxStep": 0.02875,
+      "arrival": "四人到位，就地待援，尚未撤回主轴"
+    },
+    "full": {
+      "duration": 12,
+      "personSamples": 2405,
+      "minSpacing": 1.22,
+      "maxStep": 0.02875,
+      "arrival": "第五人止于井外，不启动轿厢"
+    },
+    "rescue": {
+      "duration": 140.37391,
+      "personSamples": 22464,
+      "minSpacing": 1.22,
+      "maxStep": 0.07499,
+      "arrival": "四人均已到达 G01 接收线"
+    },
+    "link": {
+      "duration": 19,
+      "personSamples": 960,
+      "minSpacing": 1.6105,
+      "maxStep": 0.03402,
+      "arrival": "恢复供电并人工解锁，两井允许派入"
+    }
+  },
+  "interlocks": {
+    "routeNormal": 216,
+    "routeFault": 259,
+    "refuge": 18.53,
+    "occupiedRefused": true,
+    "pressureRefused": true,
+    "thresholdRefused": true,
+    "closed": [
+      false,
+      false
+    ],
+    "axDualHold": true,
+    "powerReleaseRefused": true,
+    "isolatedReleaseRefused": true,
+    "manualClear": true
+  },
+  "phases": [
+    "repair",
+    "fill",
+    "test",
+    "ready",
+    "opening"
+  ],
+  "ready": 17.1,
+  "opened": 21.8,
+  "limitSeconds": 1800,
+  "batteryMJ": 3.6,
+  "expiryVerified": true,
+  "appliedToShip": false
+}

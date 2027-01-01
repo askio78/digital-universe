@@ -4,6 +4,8 @@
 
 **现役 V0.52.1　·　施工档案 2.24　·　05 号主轴绕行**　舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07 和 2.23 的 05 方案。已施工 07、05。两处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
 
+**08 下层避难 · 2.25 二级评审待确认。** [旋转查看](https://askio78.github.io/digital-universe/docs/olympus/refuge-225/) · [05 联锁](https://askio78.github.io/digital-universe/docs/olympus/refuge-225/#link) · [净空](https://askio78.github.io/digital-universe/docs/olympus/refuge-225/#clearance) · [方案与复算](../olympus/refuge-225/README.md)。四席预留、单列撤离与分批接回待舰长确认，尚未施工。
+
 **05 已接入母舰。** [看绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05fault) · [正常](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05normal) · [前支](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05front) · [双断待援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05dual) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05) · [操作与量测](../olympus/bypass-521.md) · [2.23 原评审](../olympus/bypass-223/README.md)
 
 **07 已接入母舰。** [实舰操作与复验](../olympus/shaft-520.md) · [回转](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07turn) · [反向](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07back) · [过闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07gate) · [避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07) · [失联](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07fault) · [偏心超限](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07stop) · [2.21 原稿](../olympus/shaft-221/README.md)
