@@ -9,6 +9,7 @@ import {relief} from '../zeusRelief.js'
 import {commandWatch} from '../zeusDispatch.js'
 import {bypassDesk} from '../bypassDesk.js'
 import {mount05} from '../bypassRig.js'
+import {refugeDesk} from '../refugeDesk.js'
 import {drill08} from '../refugeDrill.js'
 import {refugePlant} from '../refugePlant.js'
 import {bypassPlant} from '../bypassPlant.js'
@@ -175,12 +176,14 @@ export function createStations(session,assembly,transit,freight){
   canUse:()=>!boat.pilot()&&!mission.active()&&!landing.alive()&&(!monitor.active()||monitor.walking())&&(travelState.inside||['all','bow','aft','mid','side','drydock','hatch','measure'].includes(screenState.mode))})
  $('dcFeature').onclick=()=>$('pressure').click()
  $('stationEntry').onclick=()=>{if(!travelState.inside)$('enter').click();if($('travel').hidden)$('travelKey').click();$('padsAll').click()}
- const byDesk=bypassDesk({renderer,guide,watch,bypass,damage,release,wake,position,
-  available:()=>!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()&&!flagDesk.open()&&!hf.open()&&!dm.open()&&!fl.open()&&!document.querySelector('dialog[open]')})
+ const deskAvailable=()=>!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()&&!flagDesk.open()&&!hf.open()&&!dm.open()&&!fl.open()&&!document.querySelector('dialog[open]')
+ const rfDesk=refugeDesk({renderer,guide,watch,live:refuge,damage,release,wake,position,available:()=>deskAvailable()&&!byDesk.open()})
+ const byDesk=bypassDesk({renderer,guide,watch,bypass,damage,release,wake,position,available:()=>deskAvailable()&&!rfDesk.open()})
+ $('rfEntry').onclick=$('rfOn').onclick=()=>rfDesk.show()
  $('bpEntry').onclick=$('bpOn').onclick=()=>byDesk.show()
  const updateHud=hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>travelState.inside?4:screenState.stage,release})
 
  return {portEntry,portDesk,portPassenger,flightDesk,position,ore,forge,showCrew,antsOnBoard,devices,trimBook,
   watch,trafficState,localDesk,guide,gaia,asDesk,zaDesk,showCarry,projection,projector,flagDesk,nav,hf,dm,
-  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,refuge,bypass,byDesk,show05}
+  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,refuge,rfDesk,bypass,byDesk,show05}
 }

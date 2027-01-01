@@ -26,7 +26,7 @@ export function refugePlant({chart,dc,crew,xport,grid,bypass,position,medical,ho
   active()&&!['watch','hold','evac'].includes(s.phase)
  const block=id=>{
   if(id==='G01'&&closure())return '08 · 井梯或门槛尚未清空'
-  if(active()&&id!=='G01'&&(id==='HAD'||id==='AX'||members().some(r=>dc.zone(id)?.contains(place(r)))))return '08 · 请先完成人员接回'
+  if(active()&&id!=='G01'&&(id==='HAD'||id==='AX'&&s.phase!=='watch'||members().some(r=>dc.zone(id)?.contains(place(r)))))return '08 · 请先完成人员接回'
   if(active()&&id==='G01'&&s.phase!=='watch')return '08 · 等待本轮复通'
   return ''
  }

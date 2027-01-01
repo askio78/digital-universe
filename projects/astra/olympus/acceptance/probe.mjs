@@ -32,6 +32,7 @@ window.checkShip={
  command:()=>({s:zeus.s,bays:cores.bays,report:zeus.audit?.s,job:antsOnBoard.s.job}),
  signals:()=>({all:observe(devices,watch.seconds),live:evidence(devices),power:grid.s.draw,b1:mission.live.state.bLine?.loads||[],crew:crew.list.length,scan:rail.patrols[0].id}),
  med:()=>({s:medical.s,w:medical.w,q:medical.q,d:medical.board.s,run:medical.run?.s}),
+ refuge:()=>stations.refuge,
  bypass:(...args)=>{
   const b=stations.bypass,{s,way}=b
   if(args.length)return b.command(...args)
