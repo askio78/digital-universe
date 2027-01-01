@@ -39,7 +39,7 @@ export function hadesTransit(p,dc){
  const jam=()=>cars.find(c=>c.trip?.held&&!c.trip.manual)
  const driveDemand=()=>powered()&&cars.some(c=>c.trip&&!c.trip.held&&!c.trip.manual)
  const reason=c=>c?.trip?.manual?'手动盘车 · 等候平层':c?.trip?.held?'失电制动 · 打开 08 复核':!powered()?'人员井断电':c?.owner?'08 · 接应占用':dc?.refuge?.denied(c,p)|| (dc?.bypass?.locked?'05 · 外廊交通停用':dc?.s.id==='G01'?'G01 整段隔离':!c?.i&&dc?.failed('HAD')?'HX-A 停用 · 改乘 HX-B':'')
- const available=i=>!cars[i].owner&&cars[i].y===p.y&&cars[i].gate>.995&&!cars[i].trip&&!dc?.bypass?.locked&&dc?.s.id!=='G01'
+ const available=i=>!dc?.refuge?.active()&&!cars[i].owner&&cars[i].y===p.y&&cars[i].gate>.995&&!cars[i].trip&&!dc?.bypass?.locked&&dc?.s.id!=='G01'
  function start(c,y,ride){
   if(!c||c.trip||c.y===y||reason(c))return false
   if(ride&&dc?.refuge&&!dc.refuge.admit(p,y,c))return false

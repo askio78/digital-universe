@@ -46,6 +46,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  }
  function command(k,arg){
   s.note=''
+  if(dc.refuge?.active())return tell('08 · 请先完成人员接回')
   if(dc.bypass?.on()&&crew.list.some(a=>a.order05))return tell('05 号在途 · 暂停重复派工')
   if(k==='dispatch07'){
    if(typeof arg!=='boolean'||q.bed||s.order07||s.training||s.waiting||run||occupied07())return tell('07 · 先完成当前工单及人员归位')

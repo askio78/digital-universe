@@ -154,7 +154,7 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  place(10,'hadService','X02 · 侧轨检修位','E 检查密封、输出盒抽换、停机保护与偏载')
  place(10,'hadShift','X02 · 交班区','保留两班交接空间，向舰尾是避难位')
  place(10,'hadGear','X02 · 工具与换装','清洁侧工具柜，穿过横廊可到交班区')
- place(10,'shelter','X02 · 四人避难位','G01 全段受损时留在这里，按 O 处置隔离')
+ place(10,'shelter','X02 · 四人避难位','G01 失压留在这里 · O 损管，Shift+H 查看 08 接应')
  for(const [i,x] of [245,313,387].entries())place(4,'g'+x,'G01 · '+['前','中','后'][i]+'段 '+x+' m','双门自动互锁，可从三条支路返回')
  line('labDoor',add('M01',285,-24.12),add('labWater',288.66,-24.12))
  place(4,'M01','M01 · 样本分析','E 查看数据，可派出信使号')

@@ -74,7 +74,7 @@ export function pressure(fit,gaia=false){
   return true
  }
  function fail(id){
-  if(!Object.hasOwn(liftNames,id)||failed(id))return false
+  if(!Object.hasOwn(liftNames,id)||failed(id)||id==='HAD'&&api.refuge?.boarding())return false
   s.lifts.set(id,{timer:0,testing:false});s.revision++
   note(liftNames[id]+'故障 · 改走备用通道')
   return true

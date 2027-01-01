@@ -16,9 +16,10 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
  const inside=p=>axis(p)&&p.z>=-20.5&&outer().contains(p)
  const others=()=>[position?.(),...crew.list.filter(a=>!a.route05).map(a=>crew.location(a))].filter(axis)
  const all=()=>[...travellers(),...others()]
- const on=()=>active()||locked
+ const on=()=>active()||locked||!!dc.refuge?.active()
  function change(value){
   if(value===locked)return true
+  if(value&&dc.refuge?.closure())return false
   if(!value&&(!dc.s.powered||dc.s.id==='G01'))return false
   // A secondary lock never closes against someone already in the passage.
   if(value&&all().some(p=>inside(p)||near(p,...hatches[0],1.1)||links.some(x=>inDoor(p,x,1.6))))return false
@@ -50,7 +51,7 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
   if(cart&&distance(q,cart)<1.56&&distance(q,cart)<distance(p,cart))return {dx:0,dz:0}
   if(!on())return {dx,dz}
   if(locked&&!inside(p)&&(inside(q)||links.some(x=>Math.abs(x-q.x)<1.8&&p.z>gates[0]&&q.z<gates[0]+.56&&dz<0)))return {dx:0,dz:0}
-  for(const a of travellers()){
+  for(const a of [...travellers(),...crew.list.filter(a=>a.route08).map(a=>a.route08).filter(axis)]){
    const clearance=a.van?1.56:1.02
    if(distance(q,a)<clearance&&distance(q,a)<distance(p,a))return {dx:0,dz:0}
   }
@@ -90,6 +91,7 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
   const scale=Math.min(1,dt*1.3/(distance(p,to)||.001))
   const q={...p,x:p.x+(to.x-p.x)*scale,z:p.z+(to.z-p.z)*scale}
   if(!clear(p,q))return 0
+  if(!a.order08&&crew.list.some(b=>b.route08&&axis(b.route08)&&distance(b.route08,q)<1.1&&distance(b.route08,q)<distance(b.route08,p)))return 0
   if(!a.order05&&travellers().some(t=>distance(t,q)<(t.van?2.12:1.18)&&distance(t,q)<distance(t,p)))return 0
   return dt
  }

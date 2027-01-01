@@ -80,6 +80,7 @@ export function shipWatch(devices){
   devices.zeus?.advance(dt)
   xport?.feed?.(transit)
   if(xport?.moving()&&(transit||xport.feed))xport.tick(dt)
+  devices.refuge?.advance(dt)
   if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
   if(backup?.moving())backup.tick(dt)

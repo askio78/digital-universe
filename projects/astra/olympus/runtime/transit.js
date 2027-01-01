@@ -138,7 +138,7 @@ export function createTransit(session,assembly,late){
  const hot=()=>engineState.phase!=='待机'
  const outboundBlock=()=>late.freight.mission.live.oreCargo?'矿物工单 · 保留艇位':late.freight.mission.batch()?'请等待物资批次结算':grid.held('cargo')?'起飞供电 · '+grid.held('cargo'):hot()?'主机未冷却':lock.exposed()?'气闸作业中':portOps.sim.queue.length?'母港正在调度':boat.desk.reason(boat.desk.s.home)||boat.desk.reason(boat.desk.s.target)
  const serviceP3=p3Panel({motor,ship,ready:()=>grid.powered('drive')&&pressure.s.id!=='PM',wake})
- const ignitionBlocked=()=>late.stations?.bypass?.active()||motor.held()||pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!late.freight.monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
+ const ignitionBlocked=()=>late.stations?.refuge?.active()||late.stations?.bypass?.active()||motor.held()||pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!late.freight.monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
  $('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
  $('ignite').onclick=()=>{motor.toggle(ignitionBlocked());if(engineState.phase==='预热')screenState.checked=0;wake()}
  $('tunnel').onclick=()=>{
