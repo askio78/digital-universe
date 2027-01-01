@@ -1,3 +1,4 @@
+import {kit08,reserve08,sustain08} from './refugeSupply.js'
 import {inShelter} from './hadesTransit.js'
 import {cabinKPa as P,oxygen as O,compartments,qAt,crossAt,refuge,inThroat,inBuffer,
  activeGate,exitFor,gateTolerance as R,liftNames,capacity} from './pressureSpec.js'
@@ -22,7 +23,7 @@ export function pressure(fit,gaia=false){
  let zones=compartments(fit,gaia)
  const zonesById=new Map(zones.map(z=>[z.id,fresh(z)]))
  const s={time:0,revision:0,id:'',lifts:new Map(),events:[],history:[],rescued:0,overdue:0,cycles:0,
-  shelter:{active:false,inside:false,beacon:false,air:1800,battery:3.6,expired:false},
+  shelter:kit08(),
   masked:false,mask:900,gas:capacity,exhaust:0,external:0,powered:true}
  let sample=0
  const zone=id=>zones.find(q=>q.id===(id??s.id))
@@ -46,22 +47,22 @@ export function pressure(fit,gaia=false){
  function blocked(id,p){
   const z=zone(id)
   if(!z)return '未知气密区'
-  const busy05=api.bypass?.block(id)
+  const busy05=api.refuge?.block(id)||api.bypass?.block(id)
   if(busy05)return busy05
   if(s.foreActive)return '请先完成前轴隔离与复通'
   if(s.id)return '请先完成 '+s.id+' 的隔离与复通'
   if(!s.powered)return '须先恢复保安电源'
   if(s.mask<600)return '个人氧不足 10 分钟 · 请先换瓶'
   if(s.gas<z.volume+2*z.gates.reduce((n,g)=>n+lockVolume(g),0)+60)return '储气不足 · 请先更换气瓶组'
-  if(id==='G01'&&p?.plane==='hades'&&(s.shelter.air<600||s.shelter.battery<1.2))return '避难保障不足 10 分钟 · 请先换装'
+  if(id==='G01'&&(p?.plane==='hades'||api.refuge?.below())&&reserve08(s.shelter).low)return '避难保障不足 10 分钟 · 请先换装'
   if(p&&(inBuffer(z,p,R+.13)||z.primary&&inThroat(z.primary,p,.84)))return '门槛有人 · 请离开双门缓冲区'
   return ''
  }
  function isolate(id,kind,p){
   if(!Object.hasOwn(kindName,kind)||blocked(id,p))return false
   s.id=id;s.revision++;s.masked=inside(p)
-  if(id==='G01'&&p?.plane==='hades'){
-   Object.assign(s.shelter,{active:true,beacon:true,inside:inShelter(p),expired:false})
+  if(id==='G01'&&(p?.plane==='hades'||api.refuge?.below())){
+   Object.assign(s.shelter,{active:true,beacon:true,inside:inShelter(p),expired:false,people:api.refuge?.count()||1})
    note('G01 两井上口已锁闭 · 下层独立救援信标发出')
   }
   s.history=[];sample=s.time
@@ -90,7 +91,7 @@ export function pressure(fit,gaia=false){
   if(s.id==='BR'&&s.windowBlock?.())return s.windowBlock()
   if(!s.powered)return '等待保安电源'
   if(inside(p)||s.masked)return '人员未撤出 · 请先通过缓冲舱'
-  if(s.shelter.active&&!inShelter(p))return '请先沿清洁廊进入四人避难位'
+  if(s.shelter.active&&!(api.refuge?.safe(p)??inShelter(p)))return '请先沿清洁廊进入四人避难位'
   const t=state()
   if(!['leak','isolate','fire'].includes(t.phase))return '等待隔离完成'
   if(t.gates.some(g=>g.a||g.b||g.mode!=='shut'))return '等待双闸封闭'
@@ -104,16 +105,16 @@ export function pressure(fit,gaia=false){
  }
  function unseal(p){
   const t=state()
-  if(!t||!s.powered||s.shelter.active&&!inShelter(p)||inside(p)||s.masked||t.phase!=='ready'||!cleanAir(t.p,t.frac,t.smoke)
+  if(!t||!s.powered||s.shelter.active&&!(api.refuge?.safe(p)??inShelter(p))||inside(p)||s.masked||t.phase!=='ready'||!cleanAir(t.p,t.frac,t.smoke)
    ||t.gates.some(g=>g.a||g.b||!cleanAir(g.pressure,g.oxygen,g.smoke)))return false
   t.phase='opening';note(s.id+' · 人工确认开闸')
   return true
  }
  function refill(){
-  if(s.id||!s.powered||s.gas>=capacity&&s.mask===900&&s.shelter.air===1800&&s.shelter.battery===3.6)return false
+  if(s.id||api.refuge?.active()||!s.powered||s.gas>=capacity&&s.mask===900&&s.shelter.air===1800&&s.shelter.battery===3.6)return false
   const add=capacity-s.gas
   s.external+=add;s.gas=capacity;s.mask=900
-  Object.assign(s.shelter,{air:1800,battery:3.6,expired:false})
+  Object.assign(s.shelter,kit08())
   note('外部换装 · 标准气 '+add.toFixed(1)+' m³，个人应急瓶更换')
   return true
  }
@@ -211,15 +212,15 @@ export function pressure(fit,gaia=false){
   if(s.shelter.active){
    // Independent 2 kW ventilation and distress beacon, rated with all
    // four seats occupied. No credit from the failed common gallery.
-   const a=s.shelter,occupied=inShelter(p)
+   const a=s.shelter,occupied=api.refuge?.safe(p)??inShelter(p)
    if(occupied&&!a.inside)note('四人避难位 · 到位并确认接警')
    a.inside=occupied
-   a.battery=Math.max(0,snap(a.battery-dt*.002))
-   a.air=Math.max(0,snap(a.air-dt))
-   if(!a.air||!a.battery){
-    if(!a.expired){s.overdue++;note('避难保障超时 · 救援演练未通过，继续抢修')}
-    a.expired=true;a.beacon=!!a.battery
-   }
+   const expired=a.expired,before=reserve08(a)
+   sustain08(a,dt,api.refuge?.count()||a.people)
+   const remaining=reserve08(a)
+   if(!before.low&&remaining.low)note('HX-S · 保障不足 10 分钟')
+   if(!before.urgent&&remaining.urgent)note('HX-S · 保障仅余 5 分钟')
+   if(!expired&&a.expired){s.overdue++;note('避难保障超时 · 救援演练未通过，继续抢修')}
   }
   if(s.masked){
    if(p&&!inside(p)&&!(t.id==='BR'&&s.carried&&(s.carried()||p.plane!=='axis'||Math.abs(p.z)>1.2))){
@@ -247,7 +248,7 @@ export function pressure(fit,gaia=false){
    if(v===Number(opening)){
     if(opening){
      if(s.shelter.active){
-      if(!s.shelter.expired){s.rescued++;note('G01 保障恢复 · 可由两井返回')}
+      if(!s.shelter.expired){if(!api.refuge?.active())s.rescued++;note('G01 保障恢复 · 待上层接收')}
       Object.assign(s.shelter,{active:false,inside:false,beacon:false})
      }
      note(t.id+' · 气密复通');s.id='';s.cycles++;s.revision++
