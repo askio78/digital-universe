@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 2.27 · 06 号双舷机库评审
+
+00 保存[评审说明](../olympus/lift-227/README.md)、专项数据、交接、目录及日志，03 保存离线三维页、短片和图集，08 保存同短号的增量、校验清单和私有报告。单独查看只需 HTML。
+
+按下节恢复到 [3ba1886](https://github.com/askio78/digital-universe/commit/3ba188609fb0b9e50835c6a74170fbb41432957b)。另留未叠加副本供回退。核对增量 ZIP 摘要、提交注释、路径和 CRC 后，在空目录还原的上述基线叠加，核增量清单、SHA256SUMS 及[复算重建](../../projects/astra/reviews/lift-227/README.md)。原 v0.52.2 和个人航次保持不变。
+
 ## 第二轮验收流程补充
 
 档案 2.26 的[工具和交接](../olympus/acceptance/execution.md)接续 [70c76b6](https://github.com/askio78/digital-universe/commit/70c76b6dc79def48422585c6f2f5b9096b5a19d2)。00 追加本轮交接、规则、目录和日志，08 追加增量包、增量清单、全库校验表、前后实测证据和校验报告。03 展示资源无变动。v0.52.2、原工程包及六阶段源码全部保留。正式运行版继续执行原 00／03／08 和双端独立恢复要求。

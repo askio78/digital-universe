@@ -1,0 +1,147 @@
+{
+  "baseline": "V0.52.2",
+  "review": "2.27 / 06",
+  "routePass": 80,
+  "doubleLossDenied": 40,
+  "starts": [
+    "HL-01",
+    "HL-02",
+    "HL-03",
+    "HL-04",
+    "HL-05",
+    "HL-06",
+    "HL-07",
+    "HL-08",
+    "HR-01",
+    "HR-02",
+    "HR-03",
+    "HR-04",
+    "HR-05",
+    "HR-06",
+    "HR-07",
+    "HR-08",
+    "HL28.5shop",
+    "HL41.5shop",
+    "HR28.5shop",
+    "HR41.5shop"
+  ],
+  "profiles": 16,
+  "stepSeconds": 0.025,
+  "nominalFrames": 39232,
+  "powerFrames": 41792,
+  "manualStops": 32,
+  "refused": 128,
+  "measures": [
+    {
+      "d": 1,
+      "i": 0,
+      "x": 324.5,
+      "center": 4.4,
+      "jump": 0,
+      "width": 2.34,
+      "depth": 3.54,
+      "throat": 1.98,
+      "outer": [
+        2.37,
+        2.37
+      ],
+      "inside": 2.43,
+      "outside": 6.37,
+      "edge": 2.05,
+      "gapEnd": -0.06,
+      "free": 0.14,
+      "sideGap": -0.22
+    },
+    {
+      "d": 1,
+      "i": 1,
+      "x": 303.4,
+      "center": 4.08,
+      "jump": 0.32,
+      "width": 2.34,
+      "depth": 3.009,
+      "throat": 1.98,
+      "outer": [
+        2.37,
+        2.37
+      ],
+      "inside": 2.4055,
+      "outside": 5.7545,
+      "edge": 2.0825,
+      "gapEnd": -0.591,
+      "free": 0.14,
+      "sideGap": -0.22
+    },
+    {
+      "d": -1,
+      "i": 0,
+      "x": 324.5,
+      "center": 4.4,
+      "jump": 0,
+      "width": 2.34,
+      "depth": 3.54,
+      "throat": 1.98,
+      "outer": [
+        2.37,
+        2.37
+      ],
+      "inside": 2.43,
+      "outside": 6.37,
+      "edge": 2.05,
+      "gapEnd": -0.06,
+      "free": 0.14,
+      "sideGap": -0.22
+    },
+    {
+      "d": -1,
+      "i": 1,
+      "x": 303.4,
+      "center": 4.08,
+      "jump": 0.32,
+      "width": 2.34,
+      "depth": 3.009,
+      "throat": 1.98,
+      "outer": [
+        2.37,
+        2.37
+      ],
+      "inside": 2.4055,
+      "outside": 5.7545,
+      "edge": 2.0825,
+      "gapEnd": -0.591,
+      "free": 0.14,
+      "sideGap": -0.22
+    }
+  ],
+  "gear": {
+    "end": 3.6,
+    "side": 2.2,
+    "fold": 2.16,
+    "width": 0.81,
+    "swing": 2.2629740844813093,
+    "throat": 1.36,
+    "turn": 2.38,
+    "guard": 1.4
+  },
+  "links": {
+    "g04": "05 号在途 · 暂停重复派工",
+    "counter": "医疗或交班占用",
+    "lock": true,
+    "exhaust": "无安全通路、医材或隔离保障 · 就地待援",
+    "bed": "单床或带教席在用",
+    "isolated": "无安全通路、医材或隔离保障 · 就地待援",
+    "dispatchWithOpenDoor": true,
+    "trafficLockAloneAllowed": true,
+    "stopped": true
+  },
+  "sampleMinimumMM": {
+    "retreatToEscort": 234.09,
+    "retreatToRib": 182.47,
+    "shoulderToBody": 92.99,
+    "parkedToEscort": 105,
+    "parkedToSideEnvelope": 10,
+    "parkedToRail": 10,
+    "shoulderToPost": 208.36
+  },
+  "boundary": "路网与控制器使用现役隔离实例。肩部按半径 280 mm 圆盘，担架按 2.00 × 0.65 m 矩形。待避点按 300 mm 半径估算。未做全身网格、负载与实际救援供电认证。"
+}
