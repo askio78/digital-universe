@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 V0.52.1　·　施工档案 2.24　·　05 号主轴绕行**
+**现役 V0.52.2　·　施工档案 2.26　·　08 号下层避难**
 
 **新会话**　先从 [main](https://github.com/askio78/digital-universe) 最新提交读取本页和同一提交的 [CURRENT.md](CURRENT.md)。只问进度时，读这两份短文即可。
 
@@ -8,13 +8,13 @@
 
 只读当前任务涉及的模块、接口和测试。已核对且未变更的内容不重复读取，版本变化时先查相关差异。查证、回退或验收需要时再取对应历史资料，避免遍历旧版、评审、模型和云盘备份。正式验收、发布及备份仍用完整副本，三级机制和增量、全检、回读与恢复要求不变。
 
-**08 下层避难 · 2.25 二级评审待确认。** [旋转查看](https://askio78.github.io/digital-universe/docs/olympus/refuge-225/) · [05 联锁](https://askio78.github.io/digital-universe/docs/olympus/refuge-225/#link) · [净空](https://askio78.github.io/digital-universe/docs/olympus/refuge-225/#clearance) · [方案与复算](docs/olympus/refuge-225/README.md)。四席预留、单列撤离与分批接回待舰长确认，尚未施工。
+**08 已接入母舰。** [双井中断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08dual) · [满员](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08full) · [井中断电](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08blackout) · [逐人接回](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08rescue) · [05 联锁](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08link) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08) · [操作与复验](docs/olympus/refuge-522.md) · [2.25 原评审](docs/olympus/refuge-225/README.md)
 
-**05 已接入母舰。** [看绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05fault) · [正常](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05normal) · [前支](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05front) · [双断待援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05dual) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#bypass05) · [操作与量测](docs/olympus/bypass-521.md) · [2.23 原评审](docs/olympus/bypass-223/README.md)
+**05 已接入母舰。** [看绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#bypass05fault) · [正常](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#bypass05normal) · [前支](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#bypass05front) · [双断待援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#bypass05dual) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#bypass05) · [操作与量测](docs/olympus/bypass-521.md) · [2.23 原评审](docs/olympus/bypass-223/README.md)
 
-**07 已接入母舰。** [实舰操作与复验](docs/olympus/shaft-520.md) · [回转](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07turn) · [反向](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07back) · [过闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07gate) · [避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07) · [失联](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07fault) · [原门与桥同断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07dual) · [偏心超限](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#medical07stop) · [2.21 原稿](docs/olympus/shaft-221/README.md)
+**07 已接入母舰。** [实舰操作与复验](docs/olympus/shaft-520.md) · [回转](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07turn) · [反向](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07back) · [过闸](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07gate) · [避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07) · [失联](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07fault) · [原门与桥同断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07dual) · [偏心超限](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#medical07stop) · [2.21 原稿](docs/olympus/shaft-221/README.md)
 
-[舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 98 页](docs/olympus/Olympus-V0521-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.52.1)
+[舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 99 页](docs/olympus/Olympus-V0522-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.52.2)
 
 [旋转全舰](https://askio78.github.io/digital-universe/docs/olympus/transit-219/) · [X321.45 窄闸](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#site/7) · [故障绕行](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#route/5) · [自选起终](https://askio78.github.io/digital-universe/docs/olympus/transit-219/#custom) · [方案与复算](docs/olympus/transit-219/README.md)
 
@@ -22,7 +22,7 @@
 
 奥林匹斯号是 680 米级深空潜航母舰，星渊号是原型。目标是脱离母星持续补给后，仍能维持生活、维修、生产和跨星系探索。**全舰一体化与无缝通行优先。** 关闭传送，同一名舰员须能经气闸出入并往返全部开放区。镜头不移动人员，离岗、切镜或收面板后，系统仍按舰时和安全联锁运行。
 
-舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07 和 2.23 的 05 方案。已施工 07、05。两处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。自动诊断另列待施工。保留舰长最高指挥、宙斯按授权执行、雅典娜独立直报。沿用既有设计与实装，暂停子舰全面接通与远航。
+舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07、2.23 的 05 和 2.25 的 08 方案。已施工 07、05、08。三处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。自动诊断另列待施工。保留舰长最高指挥、宙斯按授权执行、雅典娜独立直报。沿用既有设计与实装，暂停子舰全面接通与远航。
 
 大型功能区先评估独立模块，与原区改造、邻接扩建同条件比较。核通行、载荷、电热、隔离、运动和检修余量，随改动更新台账。远期预留须单独评审。
 
@@ -40,7 +40,7 @@
 
 **新会话默认执行，无需舰长重复提醒。** 获准施工后按[执行说明](docs/olympus/acceptance/execution.md)用 [run.py](projects/astra/olympus/acceptance/run.py) 调用原选测器。先预览，确认新功能、变更点和接口已排在前面，必要时用 `--focus` 补充优先项。用 `--out` 实跑，失败即停，通过后按资源并行跑独立项。核验后复用工具和依赖，分记施工、验收与备份用时。正式版在完整副本加 `--release`，逐项核对现场、核心安全、备份回读与恢复。只问进度时不启动测试。
 
-**V0.44.0 完整基线，V0.45.0 起执行。** 施工查[变更与关联](docs/olympus/acceptance/modules.md)，正式版合并各阶段并查核心安全、真实页面和恢复。每五个正式版全检。V0.52.0 已按发布次数全检，V0.52.1 受共享通行与供电改动触发全检。V0.54.0 固定节点仍保留。公共系统、重大结构、里程碑或影响不明立即全检。按[规则](docs/olympus/acceptance/README.md)选测，复用须能追到[历史证据](docs/olympus/acceptance/history.md)。
+**V0.44.0 完整基线，V0.45.0 起执行。** 施工查[变更与关联](docs/olympus/acceptance/modules.md)，正式版合并各阶段并查核心安全、真实页面和恢复。每五个正式版全检。V0.52.0 已按发布次数全检，V0.52.1 和 V0.52.2 均受共享通行与供电改动触发全检。V0.54.0 固定节点仍保留。公共系统、重大结构、里程碑或影响不明立即全检。按[规则](docs/olympus/acceptance/README.md)选测，复用须能追到[历史证据](docs/olympus/acceptance/history.md)。
 
 ## 按需查阅
 

@@ -1,5 +1,13 @@
 # 版本保留与恢复
 
+## 档案 2.26 · V0.52.2 · 08 号下层避难
+
+[操作与复验](../olympus/refuge-522.md) · [回退至 v0.52.1](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.1/) · [施工前 220949e](https://github.com/askio78/digital-universe/tree/220949e1a73fc7def3e221785fd3cb97ad18a901)。先另存航次和配置，所有恢复均使用独立空目录。保留 2.25、历版固定页、原档与待援现场。
+
+1. 从 08 取同一运行提交的完整工程分卷、分卷校验、工程清单、六批源码及报告。逐卷验证大小与 SHA-256，依三位序号拼接。核拼接摘要、XZ 完整性、解压后 ZIP 摘要、提交注释和 CRC。解至空目录，按工程清单逐件核对。根 SHA256SUMS 还包含其他作品，整仓副本才能全验。
+2. 在 projects/astra 用 Node 24 执行 `npm ci --ignore-scripts`、`npm run build:olympus` 和 `npm run check:olympus`。主入口和 versions/v0.52.2/index.html 须逐字节相同。核六批源码包的 CHECKPOINTS.sha256 和提交注释。每批单独解压，建立 assets/olympus 再按锁文件重建，核 PHASES.md。第六批为交付源码，运行提交随后补齐网页和档案。
+3. 核验收增量的前置提交、摘要、注释和清单，叠至已验证副本。根目录执行 `python3 -B projects/astra/olympus/acceptance/plan.py --json` 确认运行输入无差异。按 [08 说明](../olympus/refuge-522.md)复验四席、井中失电、实走与 05 互锁。最终回读情况以同版验收登记和私有报告为准。
+
 ## 档案 2.25 · 08 号下层避难二级评审
 
 03 保留独立三维页、演示和图集。00 追加[评审说明](../olympus/refuge-225/README.md)、复算、交接、目录及日志。08 追加同短号可恢复增量、摘要和私有回读报告。独立查看只需 HTML。

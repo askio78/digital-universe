@@ -1,5 +1,11 @@
 # 奥林匹斯号长期建造原则
 
+## V0.52.2 · 08 号下层避难
+
+[08 操作与验收](../../../docs/olympus/refuge-522.md)。查 refugeSupply、hadesTransit、refugeRoute、refugePlant 和 pressure。复用原井梯、实际舰员、05 外廊和舰时。四席含在途，满载隔离从第一刻计时，超时保留失败记录。井中断电时抑制自动续行。上层逐人接收，绝不把复压或入座算作交接。refugeDesk 和 refugeRig 展示现役或独立演练。演练不可写航次。
+
+复验 refuge*.test.js、hadesTransit、pressure、bypassTraffic、gaiaCrew、powerLink、shipWatch 和 jumpPads。用 acceptance/refugeMesh.mjs 核两井与四席，用 acceptance/refugeRelease.py 核实舰、井中断电、05 互锁、离岗与交接。共享改动须全检。保留 2.25 独立评审。
+
 ## V0.52.1 · 05 号主轴绕行
 
 [05 操作与验收](../../../docs/olympus/bypass-521.md)。沿用母舰的 passages、G01 门位、损管、岗位、供电与舰时。bypassLimits 和 bypassCart 共同决定载具包络，bypassRoute 沿现有边生成轨迹，bypassTraffic 管门与交通停用，bypassPlant 持有工单，bypassDesk 与 bypassRig 显示运行状态。禁止复制现役班组、绕开接应或同时打开放行双门。离开台面后实舰继续运行。独立演练只改演练对象。

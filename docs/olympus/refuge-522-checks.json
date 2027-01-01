@@ -1,0 +1,603 @@
+{
+  "version": "V0.52.2",
+  "archive": "2.26",
+  "date": "2027-01-01",
+  "buildSHA256": "388f6bf550a5b4a2bac1ac11558784bb45151ecc89d6bc288db503a9e680e08a",
+  "stageCommits": [
+    "e3e9a73910849144b112bdf5ffc3faf64bd22928",
+    "2c89c4d7104d44a74b5eb5204a5aa7cfb9a85dca",
+    "5e16412ab3657bfbc0acf3d9d9544adac482380b",
+    "01c6b8f4cfc0d14c20ef57dc685854c1145b2804",
+    "30aa88d50e430d5412a158dd2d1f38baffd42c53",
+    "e4a7b6f88fff756e59e97e1beb5ad7d2ac11d105"
+  ],
+  "scope": "软件仿真。气源单位为人秒，时间为舰秒，位置为米，电量为 MJ。负载组合只用于试算。",
+  "watch": {
+    "arrival": 699.1,
+    "seat": 727.1,
+    "hand": -2.333333333,
+    "end": 918.85,
+    "received": 4,
+    "departures": [
+      800.9,
+      820.9,
+      843.7,
+      863.7
+    ],
+    "air": 406.8,
+    "mj": 0.2034
+  },
+  "charge": {
+    "ratedOccupancy": 4,
+    "ratedPersonSeconds": 7200,
+    "energyMJ": 3.6,
+    "continuousKW": 2,
+    "lowUnderSeconds": 600,
+    "urgentAtOrBelowSeconds": 300
+  },
+  "electricalStress": {
+    "req": {
+      "rings": 2,
+      "damage": 0.36,
+      "flagWatts": 30000,
+      "asWatts": 900,
+      "bypassWatts": 220,
+      "lift": true,
+      "cross": true,
+      "lock": true,
+      "recovery": true,
+      "doors": true
+    },
+    "nominal": 4.38112,
+    "criticalPeak": 3.66112,
+    "upsMin": 38.365473684,
+    "spareOnUPS": 1.33888,
+    "spareOnAux": 0.13888,
+    "spareSteady": 1.13888,
+    "handoff": 2.5,
+    "maxTemp": 408.166132546,
+    "balance": -3e-09,
+    "samples": [
+      {
+        "t": 0.1,
+        "ups": 47.614618947,
+        "aux": 0,
+        "air": 7199.6,
+        "mj": 3.5998,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 2.5,
+        "ups": 38.365473684,
+        "aux": 0,
+        "air": 7190.0,
+        "mj": 3.595,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 2.6,
+        "ups": 38.460473684,
+        "aux": 4.66112,
+        "air": 7189.6,
+        "mj": 3.5948,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 13,
+        "ups": 48,
+        "aux": 3.66112,
+        "air": 7148.0,
+        "mj": 3.574,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 600,
+        "ups": 48,
+        "aux": 3.66112,
+        "air": 4800.000000002,
+        "mj": 2.4,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 1200,
+        "ups": 48,
+        "aux": 3.66112,
+        "air": 2400.000000002,
+        "mj": 1.2,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 1500,
+        "ups": 48,
+        "aux": 3.66112,
+        "air": 1200.000000002,
+        "mj": 0.6,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 1799.9,
+        "ups": 48,
+        "aux": 3.66112,
+        "air": 0.400000002,
+        "mj": 0.0002,
+        "criticalMW": 3.66112
+      },
+      {
+        "t": 1800,
+        "ups": 48,
+        "aux": 3.66112,
+        "air": 0,
+        "mj": 0,
+        "criticalMW": 3.66112
+      }
+    ]
+  },
+  "leakRecovery": [
+    {
+      "start": 1200,
+      "before": {
+        "energy": 1.2,
+        "gas": 2400.000000004,
+        "beacon": true,
+        "reserve": {
+          "seconds": 599.999999998,
+          "low": false,
+          "urgent": false,
+          "personSeconds": 2400.000000004
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 4870.999999996,
+      "energy": 2.4355,
+      "rescued": 4,
+      "failed": false
+    },
+    {
+      "start": 1500,
+      "before": {
+        "energy": 0.6,
+        "gas": 1200.000000004,
+        "beacon": true,
+        "reserve": {
+          "seconds": 299.999999998,
+          "low": true,
+          "urgent": true,
+          "personSeconds": 1200.000000004
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 6070.999999994,
+      "energy": 3.0355,
+      "rescued": 4,
+      "failed": false
+    },
+    {
+      "start": 1780,
+      "before": {
+        "energy": 0.04,
+        "gas": 80.000000004,
+        "beacon": true,
+        "reserve": {
+          "seconds": 19.999999998,
+          "low": true,
+          "urgent": true,
+          "personSeconds": 80.000000004
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 7190.999999993,
+      "energy": 3.5955,
+      "rescued": 4,
+      "failed": false
+    },
+    {
+      "start": 1781,
+      "before": {
+        "energy": 0.038,
+        "gas": 76.000000004,
+        "beacon": true,
+        "reserve": {
+          "seconds": 18.999999998,
+          "low": true,
+          "urgent": true,
+          "personSeconds": 76.000000004
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 7194.999999993,
+      "energy": 3.5975,
+      "rescued": 4,
+      "failed": false
+    },
+    {
+      "start": 1782,
+      "before": {
+        "energy": 0.036,
+        "gas": 72.000000004,
+        "beacon": true,
+        "reserve": {
+          "seconds": 17.999999998,
+          "low": true,
+          "urgent": true,
+          "personSeconds": 72.000000004
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 7198.999999993,
+      "energy": 3.5995,
+      "rescued": 4,
+      "failed": false
+    },
+    {
+      "start": 1783,
+      "before": {
+        "energy": 0.034,
+        "gas": 68.000000004,
+        "beacon": true,
+        "reserve": {
+          "seconds": 16.999999998,
+          "low": true,
+          "urgent": true,
+          "personSeconds": 68.000000004
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 7199.999999998,
+      "energy": 3.6,
+      "rescued": 0,
+      "failed": true
+    },
+    {
+      "start": 1800,
+      "before": {
+        "energy": 0,
+        "gas": 0,
+        "beacon": false,
+        "reserve": {
+          "seconds": 0,
+          "low": true,
+          "urgent": true,
+          "personSeconds": 0
+        }
+      },
+      "repair": 17.099999999,
+      "release": 17.749999999,
+      "returnTotal": 136.049999999,
+      "air": 7199.999999998,
+      "energy": 3.6,
+      "rescued": 0,
+      "failed": true
+    }
+  ],
+  "blackout": {
+    "cars": 2,
+    "directions": 2,
+    "timesPerDirection": 60,
+    "policies": [
+      "hand",
+      "restore+confirm"
+    ],
+    "trials": 480,
+    "handPeakMetresPerSecond": 0.15,
+    "secondaryInterruptions": {
+      "leg": "HX-B up",
+      "timesSeconds": [
+        1.2,
+        2.5,
+        4.8
+      ],
+      "cases": 6,
+      "receivedPerCase": 4
+    }
+  },
+  "interlock05": [
+    "X313 在途拒绝抢占",
+    "X245 在途拒绝抢占",
+    "双断 DC-01 待援禁止下行",
+    "05 停派不发气密信标",
+    "锁止和失电时拒绝接回",
+    "复压后单独放行"
+  ],
+  "envelope": {
+    "samples": 10116,
+    "bodyPairs": 42115,
+    "minBoundingBoxGapM": 0.391174926,
+    "measurements": [
+      {
+        "cfg": [
+          6,
+          7,
+          2,
+          5
+        ],
+        "frames": 3276,
+        "seen": 5353,
+        "pairs": 13645,
+        "trips": 480,
+        "gap": 0.44253369,
+        "axes": 1.22,
+        "minDoor": 0.74933871,
+        "at": 27.95,
+        "end": 163.75,
+        "seq": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "cfg": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "frames": 5366,
+        "seen": 8786,
+        "pairs": 22383,
+        "trips": 782,
+        "gap": 0.391174926,
+        "axes": 1.22,
+        "minDoor": 0.734869577,
+        "at": 27.929014619,
+        "end": 163.765218279,
+        "seq": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "cfg": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "frames": 1474,
+        "seen": 2450,
+        "pairs": 6087,
+        "trips": 220,
+        "gap": 0.395288327,
+        "axes": 1.22,
+        "minDoor": 0.732802559,
+        "at": 28.01152538,
+        "end": 163.979550118,
+        "seq": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    ],
+    "units": "m",
+    "carWidths": [
+      2.218,
+      2.218
+    ],
+    "lowerAccessWidth": 2.56,
+    "benchGap": 1.94,
+    "entryWidth": 1.84,
+    "minKnee": 1.505742,
+    "minSide": 0.524477,
+    "parallelGapsMM": {
+      "shelter": -260,
+      "clean": -40,
+      "shared": -310
+    }
+  },
+  "navigation": {
+    "profiles": 48,
+    "roundTrips": 6624,
+    "pairs": 914112,
+    "digest": "adb215ba1b662e750963bd2585badece34c80382737ed32310f7e456e4caacc9"
+  },
+  "inventory": {
+    "original": 7709,
+    "current": 7709,
+    "seen": 7709,
+    "valid": 7670,
+    "generations": [
+      56,
+      114,
+      5966,
+      22,
+      1155,
+      357
+    ],
+    "invalid": [
+      33,
+      0,
+      0,
+      6,
+      0,
+      0
+    ],
+    "digest": "c09bc1cf2b8d2a7ad7b5847be900d5555afe68af1cfe038dcf1ae46b9260653a",
+    "priority": "6>5>4>3>2>1",
+    "damaged": 6
+  },
+  "model": {
+    "reference": "V0.52.1",
+    "export": {
+      "sha": "4f13028f873933e313e8cfc83fa77e0501030e5706f25cfd96669631e0872bb0",
+      "verticesDigest": "dff801e86ba653ebf92300fccaaeeee11def90c8f1295084fc7b17836f0e25b4",
+      "channelsDigest": "8a25848e8e5fb434f99672d68fba6d3fe04fbd3879e35f4e83a89cdd1f91e3c2",
+      "nodes": 7701,
+      "meshes": 3399,
+      "materials": 1614,
+      "triangles": 618384
+    },
+    "sameVertexAttributes": true,
+    "sameMeshIndices": true,
+    "sameNames": true,
+    "sameStationManifest": true,
+    "rootDifferences": [
+      "damageControl"
+    ],
+    "bridgeProbes": 33
+  },
+  "sameWatch": [
+    {
+      "kind": "low",
+      "serial": 1,
+      "clock": 1346.099999999,
+      "received": 4,
+      "confirmed": 4,
+      "air": 2289.000000004,
+      "energy": 1.1445,
+      "eligible": false
+    },
+    {
+      "kind": "single",
+      "serial": 2,
+      "clock": 1791.899999999,
+      "received": 4,
+      "confirmed": 4,
+      "air": 7200,
+      "energy": 3.6,
+      "eligible": true
+    },
+    {
+      "kind": "fire",
+      "serial": 3,
+      "clock": 2315.8,
+      "received": 4,
+      "confirmed": 8,
+      "air": 6969.8,
+      "energy": 3.4849,
+      "eligible": true
+    }
+  ],
+  "overlap05": [
+    {
+      "kind": "gas",
+      "final05": "done",
+      "final08": "done",
+      "received": 4,
+      "confirmed": 4,
+      "airUsed": 182.6,
+      "energyUsed": 0.0913,
+      "clock": 449.7
+    },
+    {
+      "kind": "busy",
+      "final05": "done",
+      "final08": "done",
+      "received": 4,
+      "confirmed": 4,
+      "airUsed": 182.6,
+      "energyUsed": 0.0913,
+      "clock": 365.0
+    },
+    {
+      "kind": "front",
+      "final05": "done",
+      "final08": "done",
+      "received": 4,
+      "confirmed": 0,
+      "airUsed": 0,
+      "energyUsed": 0,
+      "clock": 944.25
+    },
+    {
+      "kind": "fault",
+      "final05": "done",
+      "final08": "done",
+      "received": 4,
+      "confirmed": 0,
+      "airUsed": 0,
+      "energyUsed": 0,
+      "clock": 826.0
+    },
+    {
+      "kind": "dual",
+      "final05": "idle",
+      "final08": "done",
+      "received": 4,
+      "confirmed": 0,
+      "airUsed": 0,
+      "energyUsed": 0,
+      "clock": 127.0
+    },
+    {
+      "kind": "normal",
+      "final05": "done",
+      "final08": "done",
+      "received": 4,
+      "confirmed": 0,
+      "airUsed": 0,
+      "energyUsed": 0,
+      "clock": 356.25
+    }
+  ],
+  "sequenceKey": {
+    "low": "低余量待援",
+    "single": "换装后同航次仅经 HX-B 正常返岗",
+    "fire": "火警与停电",
+    "gas": "先撤离 G02，解除隔离、人员适岗后派出 05",
+    "busy": "05 已在途，G01 随后隔离",
+    "front": "前支绕行",
+    "fault": "后支绕行",
+    "dual": "双断待援后接应",
+    "normal": "原路"
+  },
+  "stopTrials": {
+    "05": {
+      "stops": 570,
+      "refused": 475,
+      "resumed": 564,
+      "doorStops": 312,
+      "turnStops": 132,
+      "byMode": {
+        "normal": {
+          "count": 36,
+          "phase": "done"
+        },
+        "fault": {
+          "count": 258,
+          "phase": "done"
+        },
+        "front": {
+          "count": 270,
+          "phase": "done"
+        },
+        "dual": {
+          "count": 6,
+          "phase": "idle"
+        }
+      }
+    },
+    "07": {
+      "journeys": 6,
+      "stops": 750,
+      "denied": 750,
+      "doorMotion": 360,
+      "closed": 210,
+      "rounds": 18,
+      "oxygenDrained": 2,
+      "fields": [
+        "signal",
+        "brake",
+        "sight",
+        "latches",
+        "clear"
+      ]
+    }
+  }
+}

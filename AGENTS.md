@@ -4,7 +4,7 @@
 
 **奥林匹斯号验收默认流程**　获准施工后自动按[执行说明](docs/olympus/acceptance/execution.md)使用 `projects/astra/olympus/acceptance/run.py`。保留原选测范围，先验证本次改动，再并行回归。只复用已核对的工具和依赖，分段计时。失败、漏项或候选变化时停止。预览、前置专项和命令通过均不代表发布获准。
 
-[V0.51.5 工程整理](docs/olympus/maintenance-220.md)沿用 2.18 行动方针。2.19 B 方案已获确认，第 03 阶段已接入 [07 号出口](docs/olympus/shaft-520.md)及 [05 号绕行](docs/olympus/bypass-521.md)，现役 V0.52.1。08 等项目仍待确认。复验与后续批准单列。保留评审快照。
+[V0.51.5 工程整理](docs/olympus/maintenance-220.md)沿用 2.18 行动方针。2.19 B 方案已获确认，第 03 阶段已接入 [07 号出口](docs/olympus/shaft-520.md)、[05 号绕行](docs/olympus/bypass-521.md)及 [08 号避难](docs/olympus/refuge-522.md)，现役 V0.52.2。其余通行点逐项确认。复验与后续批准单列。保留评审快照。
 
 [V0.51.4 模块告警](docs/olympus/flagship-514.md)采用 2.17 计划第 88、89 页。优先复用整板告警和 P3 单机编号。按舰长确认，投影上整件红色缓闪，精确轮廓留在检修测绘。保留真实告警优先、独立演练、原位返回及舰长复验。
 
