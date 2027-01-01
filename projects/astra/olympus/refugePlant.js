@@ -64,7 +64,7 @@ export function refugePlant({chart,dc,crew,xport,grid,bypass,position,medical,ho
   if(!Number.isInteger(n)||n<1||n>seats08-count())return say('名额不足')
   const actors=[6,7,2,5,8,10,11,1,3,4,9,0].map(i=>crew.list[i]).filter(ready).slice(0,n)
   if(actors.length!==n)return say('适岗人数不足 · 请核轮值或减少派入人数')
-  team=actors.map((actor,slot)=>({actor,slot,post:posts08[slot],state:'pending'}))
+  team=actors.map((actor,slot)=>({actor,slot,post:n===1?'had1':posts08[slot],state:'pending'}))
   for(const {actor:a}of team)a.order08={job:'08 · 待命',dest:a.leg?.id||a.id,suit:1}
   s.returned=0;s.serial++;s.events=[];s.failed=false;s.note='';s.last=''
   phase('gather');log(n+' 席已预留');dc.s.revision++

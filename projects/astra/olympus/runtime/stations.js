@@ -9,6 +9,7 @@ import {relief} from '../zeusRelief.js'
 import {commandWatch} from '../zeusDispatch.js'
 import {bypassDesk} from '../bypassDesk.js'
 import {mount05} from '../bypassRig.js'
+import {drill08} from '../refugeDrill.js'
 import {refugePlant} from '../refugePlant.js'
 import {bypassPlant} from '../bypassPlant.js'
 import {medicalDesk} from '../medicalDesk.js'
@@ -117,6 +118,7 @@ export function createStations(session,assembly,transit,freight){
  const bypass=bypassPlant({chart:()=>guide.current(),crew,dc:pressure,way,grid,position,medical,hot})
  const show05=mount05(scene,bypass)
  const refuge=refugePlant({chart:()=>guide.current(),crew,dc:pressure,bypass,xport,grid,position,medical,hot})
+ refuge.training=kind=>drill08(guide.current(),kind)
  homeWatch.s.bypass=()=>refuge.hold()||bypass.hold()
  const devices={refuge,bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
   panel:()=>travelState.inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}

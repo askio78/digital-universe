@@ -4,6 +4,16 @@ import {person} from './gaiaPerson.js'
 import {group,title} from './parts/model/primitives.js'
 import {worldPoint} from './passagePlot.js'
 // A camera can select a uniform mesh. It cannot create a second crew record.
+export function pose08(f,q){
+ const o=f.root,k=q.sit||0
+ o.position.set(q.x,q.y-1.595+(q.z< -42.6?.014:0)+k*(.105+.526*(1-o.scale.y)),q.z)
+ o.rotation.set(0,q.angle,0)
+ f.pose(q.moving?'walk':'stand',q.s*4.9)
+ if(!k)return
+ f.body.parent.position.y=.94-.414*k
+ for(const j of f.joints)for(const [i,m] of [j.leg,j.knee,j.shoulder,j.elbow].entries())
+  m.rotation.x+=([-1.568,1.568,-.51,-.86][i]-m.rotation.x)*k
+}
 export function watchModels(scene,crew,fit){
  const parent=group(scene),cache=new Map()
  parent.name='盖亚 / 舰员'
@@ -12,7 +22,7 @@ export function watchModels(scene,crew,fit){
   if(!inside)return
   for(const f of cache.values())f.root.visible=false
   for(const a of crew.list){
-   if(a.transport&&!a.route05)continue
+   if(a.transport&&!a.route05&&!a.route08)continue
    const q=crew.location(a)
    if(q.plane!==p.plane||Math.hypot(p.x-q.x,p.z-q.z)>23)continue
    const key=a.i*4+a.suit
@@ -22,6 +32,7 @@ export function watchModels(scene,crew,fit){
     f.root.traverse(o=>o.layers.set(1));cache.set(key,f)
    }
    const f=cache.get(key),o=f.root
+   if(a.route08){o.visible=true;pose08(f,q);continue}
    const [x,y,z]=q.plane.startsWith('R0')?[q.x,0,q.z]:worldPoint(q,fit())
    const riding=a.car&&q.to
    const liftY=riding?(worldPoint(q.to,fit())[1]-y)*q.q:0

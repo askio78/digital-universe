@@ -194,7 +194,7 @@ export function cleanRoom(parent){
   service('LC-01   /   侧取检修',t?(t.hold?'制动保位':info.tool.phase)+'    '+info.tool.dy.toFixed(2)+' m':
    j?'箱轨占用    /    检修锁定':info.alarm?'报警    /    检修锁定':'回座    /    E 检查双闸',info.tool?.fraction||0)
   const a=air.s.shelter
-  beacon(a.beacon?'信标已发   ·   04':'HX-S   /   避难通信',Math.floor(a.air)+' s    '+a.battery.toFixed(2)+' MJ',a.air/1800,a.expired?'#ff7155':'#7beed5')
+  beacon(a.beacon?'信标已发   ·   '+a.people+' 人':'HX-S   /   避难通信',Math.floor(a.air)+' s    '+a.battery.toFixed(2)+' MJ',a.air/1800,a.expired?'#ff7155':'#7beed5')
  }
  return {room,roof,sync}
 }
