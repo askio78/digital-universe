@@ -78,9 +78,10 @@ export function shipWatch(devices){
   devices.medical?.advance(dt,has('life'))
   devices.bypass?.advance(dt)
   devices.zeus?.advance(dt)
+  xport?.feed?.(transit)
+  if(xport?.moving()&&(transit||xport.feed))xport.tick(dt)
   if(!transit){devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
-  if(xport?.moving())xport.tick(dt)
   if(backup?.moving())backup.tick(dt)
   if(climb.motion())climb.tick(dt)
   if(boat.car.moving)boat.car.step(dt)

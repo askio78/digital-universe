@@ -28,26 +28,57 @@ export function deckClear(x,z,arrived){
 }
 export function hadesTransit(p,dc){
  const cars=lifts.map((x,i)=>({x,i,id:i?'HX-B':'HX-A',y:0,trip:null,gate:1}))
+ let bus=true,cut=false
+ const powered=()=>bus&&!cut
  const riding=()=>cars.find(c=>c.trip?.ride)
  const here=()=>p.y===apron||!!riding()
  const moving=()=>cars.some(c=>c.trip)
  const current=()=>cars[carAt(p.x,1.17)]
  const nearCar=()=>near(p.z,upper,3.12)&&current()
  const aboard=()=>near(p.z,upper,.94)&&near(p.x,current()?.x,1.01)&&current()?.y===p.y&&!current().trip
- const reason=c=>dc?.bypass?.locked?'05 · 外廊交通停用':dc?.s.id==='G01'?'G01 整段隔离':!c?.i&&dc?.failed('HAD')?'HX-A 停用 · 改乘 HX-B':''
- const available=i=>cars[i].y===p.y&&cars[i].gate>.995&&!cars[i].trip&&!dc?.bypass?.locked&&dc?.s.id!=='G01'
+ const jam=()=>cars.find(c=>c.trip?.held&&!c.trip.manual)
+ const driveDemand=()=>powered()&&cars.some(c=>c.trip&&!c.trip.held&&!c.trip.manual)
+ const reason=c=>c?.trip?.manual?'手动盘车 · 等候平层':c?.trip?.held?'失电制动 · 打开 08 复核':!powered()?'人员井断电':c?.owner?'08 · 接应占用':dc?.refuge?.denied(c,p)|| (dc?.bypass?.locked?'05 · 外廊交通停用':dc?.s.id==='G01'?'G01 整段隔离':!c?.i&&dc?.failed('HAD')?'HX-A 停用 · 改乘 HX-B':'')
+ const available=i=>!cars[i].owner&&cars[i].y===p.y&&cars[i].gate>.995&&!cars[i].trip&&!dc?.bypass?.locked&&dc?.s.id!=='G01'
  function start(c,y,ride){
   if(!c||c.trip||c.y===y||reason(c))return false
+  if(ride&&dc?.refuge&&!dc.refuge.admit(p,y,c))return false
   c.trip={from:c.y,to:y,t:0,ride}
   if(ride)p.target=y
   return true
  }
  const ride=()=>aboard()&&start(current(),p.y===apron?0:apron,true)
+ // The team and the captain use these same two cars, including empty returns.
+ function request(i,y,owner){
+  const c=cars[i]
+  if(!c||!owner||![0,apron].includes(y)||c.trip||c.owner&&c.owner!==owner||
+   !powered()||dc?.bypass?.locked||dc?.s.id==='G01'||!i&&dc?.failed('HAD')||
+   current()===c&&near(p.z,upper,2.3)&&(p.y===c.y||p.y===y))return false
+  c.owner=owner
+  if(c.y!==y)c.trip={from:c.y,to:y,t:0,ride:false}
+  return true
+ }
+ function feed(on){
+  bus=!!on
+  if(!powered())for(const c of cars)if(c.trip)c.trip.held=true
+ }
+ function isolate(value){cut=!!value;feed(bus)}
+ function recover(hand=false){
+  const c=jam()
+  if(!c||dc?.bypass?.locked||dc?.s.id==='G01'||!hand&&!powered())return false
+  if(hand)c.trip.manual=true
+  else c.trip.held=false
+  return true
+ }
  function tick(dt){
+  if(!(dt>0&&Number.isFinite(dt)))return
   for(const c of cars){
    const a=c.trip
-   if(!a)continue
-   a.t=Math.min(6,a.t+dt)
+   if(!a||!a.manual&&(a.held||!powered()))continue
+   // Counterbalanced emergency hand gear. Continue the committed stroke at
+   // 1/20 speed (peak 0.15 m/s), never spring to a landing on restoration.
+   a.t=Math.min(6,a.t+dt/(a.manual?20:1))
+   if(a.t>6-1e-8)a.t=6
    c.gate=Math.max(0,1-Math.min(a.t,6-a.t)/.65)
    const t=Math.min(1,Math.max(0,(a.t-.75)/4.5))
    c.y=a.from+(a.to-a.from)*t*t*(3-2*t)
@@ -69,7 +100,7 @@ export function hadesTransit(p,dc){
   }
   call()
  }
- return {cars,here,aboard,current,nearCar,moving,riding,reason,available,ride,tick,call,step,upperClear}
+ return {feed,isolate,request,jam,recover,driveDemand,powered,get cut(){return cut},cars,here,aboard,current,nearCar,moving,riding,reason,available,ride,tick,call,step,upperClear}
 }
 
 export function transitHints(p,xport,pressure,intake,scene){

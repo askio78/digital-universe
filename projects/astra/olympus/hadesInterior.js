@@ -323,7 +323,7 @@ export function personnel(parent,xport,dc){
   for(const {cab,leaves,car} of units){
    cab.position.y=car.y
    for(const {o,y} of leaves){
-    const open=dc.s.id!=='G01'&&Math.abs(y-car.y)<.001?car.gate:0
+    const open=!dc.bypass?.locked&&dc.s.id!=='G01'&&Math.abs(y-car.y)<.001?car.gate:0
     o.visible=open<1
     o.scale.x=Math.max(.001,1-open)
    }

@@ -11,7 +11,7 @@ export function samplePlant({projection,flag,windows,rail,drive,lock,lift,boat,c
   rings:drive.filter(Boolean).length,lock:lock.moving()||lock.exposed(),
   doors:p.open!==p.want||cover.cover!==Number(cover.closed)||rail.open>0||rail.animating||
    way.doors.some(v=>v>0&&v<1)||way.bulk.some(v=>v>0&&v<1)||way.open.some(v=>v>0&&v<1),
-  lift:!!xport?.moving()||!!lift.calling?.()||!!backup?.moving()||p.y!==p.target||cover.moving||boat.car.moving||climb.motion()||rail.moving||!!portOps.s.trip,
+  lift:!!(xport?.driveDemand?.()??xport?.moving())||!!lift.calling?.()||!!backup?.moving()||p.y!==p.target&&!xport?.riding?.()||cover.moving||boat.car.moving||climb.motion()||rail.moving||!!portOps.s.trip,
   recovery:!d.parked||flight.power!=='断电'||monitor?.inFlight()||mission?.active(),
   port:active!=null&&(!central||!portOps.central.s.held),central,
   cargo:cargo+(ore?.load()||0)/1.55,flow:water.flow||0,line:water.line||0,delivery:water.delivery||0,
