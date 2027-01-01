@@ -113,6 +113,12 @@ class Policy(unittest.TestCase):
                 self.assertIn(name, commands)
         self.assertIn("egress.mjs", self.pick("medicalSpec.js")["geometry"])
 
+    def test_refuge_coverage(self):
+        for name in ("refugePlant.js", "refugeSupply.js"):
+            commands = " ".join(plan.commands(self.pick(name)))
+            self.assertIn("refugeMesh.mjs", commands)
+            self.assertIn("refugeRelease.py", commands)
+
     def test_every_fifth_release(self):
         for n in range(1, 12):
             result = self.pick("pilotDesk.js", release=f"v0.{44+n}.0", count=n-1)
