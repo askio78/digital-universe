@@ -3,6 +3,7 @@ import argparse
 import collections
 from datetime import datetime, timezone
 import json
+import math
 from pathlib import Path
 import shlex
 import signal
@@ -12,7 +13,9 @@ import tempfile
 import time
 
 import candidate
+import dispatch
 import plan
+import probe_build
 import workload
 
 MARKS = ('start', 'candidate', 'backup-start', 'backup-end', 'finish')
@@ -79,6 +82,50 @@ def verify(results, jobs, folder):
             raise ValueError('未完成或日志不一致 ' + r['case'])
 
 
+def verify_scenes(folder, selection):
+    times = json.loads((folder / 'walk-times.json').read_text())
+    if [r['case'] for r in times] != selection['browser'] or not all(
+            r.get('webgl2') is True and r.get('compositor') in ('cpu', 'default') and
+            0 <= r['loadSeconds'] <= r['wallSeconds'] and math.isfinite(r['wallSeconds']) for r in times):
+        raise ValueError('实走场景、顺序或计时不一致')
+    return times
+
+
+def check_plan(folder, selection, draft):
+    if (selection != json.loads((folder / 'plan.json').read_text()) or
+            (draft is not None and draft != json.loads((folder / 'pending.json').read_text()))):
+        raise ValueError('选测计划或正式验收草案已改变')
+
+
+def inspect_run(args):
+    """Recheck evidence in place. No scheduling, state change or new result."""
+    folder = candidate.outside(args.check_run)
+    selection, draft = select(args)
+    candidate.check_copy(selection, False)
+    check_plan(folder, selection, draft)
+    report = json.loads((folder / 'report.json').read_text())
+    schedule = workload.schedule(selection, args)
+    batches = schedule['batches']
+    jobs = [job for group in batches.values() for job in group]
+    status = 'tools-only' if selection['scope'] == 'no-runtime-change' else 'commands-complete'
+    if (report['status'] != status or report['earlyOnly'] or report['notRun'] or
+            report['review'] or report['releaseApproved'] or 'error' in report or
+            any(report[k] != selection[k] for k in ('reference', 'release', 'scope', 'review')) or
+            report['inputs'] != candidate.signature(candidate.snapshot()) or
+            report['companions'] != schedule['companions'] or
+            report['groups'] != {k: [j.name for j in v] for k, v in batches.items()}):
+        raise ValueError('记录未完成、待判定或输入已变化')
+    if any(j.web or j.argv[0] == 'node' for j in jobs):
+        if (report['tools']['tree'] != candidate.tree(candidate.MODULES) or
+                report['tools']['key'] != candidate.tool_key() or
+                (any(j.web for j in jobs) and report['tools']['page'] != candidate.sha(candidate.PAGE))):
+            raise ValueError('工具或依赖与记录不一致')
+    verify(report['results'], jobs, folder)
+    if selection['browser'] and report['scenes'] != verify_scenes(folder, selection):
+        raise ValueError('实走计时记录不一致')
+    print('本轮证据一致', len(jobs), '项。未执行测试，不代替新一轮验收或签发。')
+
+
 def run(args, out):
     if (out / 'finish').exists():
         raise ValueError('计时目录已结束，另建目录')
@@ -89,18 +136,23 @@ def run(args, out):
     started = time.monotonic()
     results = []
     tasks = []
-    report = dict(status='incomplete', started=stamp(), results=results, seconds={},
+    browser_env = {}
+    browser_temp = None
+    web_root = folder
+    report = dict(status='incomplete', started=stamp(), results=results, seconds={}, counters={},
                   releaseApproved=False, earlyOnly=args.early_only)
     try:
         baseline = candidate.snapshot()
         selection, draft = select(args)
-        batches = workload.stages(selection, args.focus)
+        schedule = workload.schedule(selection, args)
+        batches = schedule['batches']
         write(folder / 'plan.json', selection)
         if draft:
             write(folder / 'pending.json', draft)
         report.update(reference=selection['reference'], scope=selection['scope'],
                       release=selection['release'], review=selection['review'],
-                      inputs=candidate.signature(baseline), limits=workload.quota(args.jobs),
+                      inputs=candidate.signature(baseline), limits=schedule['limits'], forecast=schedule['forecast'],
+                      companions=schedule['companions'],
                       groups={k: [j.name for j in group] for k, group in batches.items()})
         tasks = [j for group in batches.values() for j in group]
         candidate.check_copy(selection, args.early_only)
@@ -108,7 +160,13 @@ def run(args, out):
                   if k != 'regression' or not args.early_only]
         if len(chosen) != len(set(j.name for j in chosen)) or not chosen:
             raise ValueError('任务重复或未选中，请核对优先专项')
-        weights = {c['case']: c['s'] for c in plan.history()[-1]['evidence'].get('checks', [])}
+        share_probe = sum(j.web and not j.name.startswith('extra-') and j.name != 'pilotRelease'
+                          for j in chosen) >= 3
+        if any(j.web for j in chosen):
+            browser_temp = probe_build.browser_temp(folder)
+            if browser_temp is not None:
+                web_root = Path(browser_temp.name)
+            report['shortBrowserTemp'] = browser_temp is not None
         if any(j.web or j.argv[0] == 'node' for j in chosen):
             with (folder / 'prepare.log').open('xb') as log:
                 report['tools'] = candidate.prepare(args.cache, args.offline, any(j.web for j in chosen), log)
@@ -116,6 +174,9 @@ def run(args, out):
         print('范围', selection['scope'], '并发上限 / 浏览器上限', report['limits'], flush=True)
 
         def unchanged():
+            for name, entry in report['companions'].items():
+                if candidate.sha(Path(entry['script'])) != entry['sha256']:
+                    raise ValueError('附加脚本已改变 ' + name)
             diff = plan.changes(baseline, candidate.snapshot())
             if diff:
                 raise ValueError('候选已改变，重新选测 ' + str(sorted(diff)[:5]))
@@ -125,19 +186,30 @@ def run(args, out):
             if not group or stage == 'regression' and args.early_only:
                 continue
             unchanged()
+            if share_probe and not browser_env and any(j.web for j in group):
+                browser_env = probe_build.prepare(web_root, report)
             print(stage, len(group), stamp(), flush=True)
+            before = dispatch.counters()
             t = time.monotonic()
             try:
-                workload.execute(group, report['limits'], weights, folder, results)
+                workload.execute(group, report['limits'], browser_env, folder, results, web_root=web_root)
             finally:
                 report['seconds'][stage] = round(time.monotonic() - t, 3)
+                report['counters'][stage] = {k: v - before[k] for k, v in dispatch.counters().items() if k in before}
+        if any(j.name == 'walk' for j in chosen):
+            report['scenes'] = verify_scenes(folder, selection)
+        if browser_env:
+            shell = Path(browser_env['OLYMPUS_PROBE'])
+            if candidate.sha(shell) != report['probe']['sha256'] or shell.read_bytes() != probe_build.build():
+                raise ValueError('验收临时页面与当前重建不一致')
         unchanged()
         if 'tools' in report:
             if (candidate.tree(candidate.MODULES) != report['tools']['tree'] or
                     candidate.tool_key() != report['tools']['key']):
                 raise ValueError('依赖或工具已变化，重新选测')
-        if selection != select(args)[0]:
+        if (selection, draft) != select(args):
             raise ValueError('实际选测范围已改变')
+        check_plan(folder, selection, draft)
         verify(results, chosen, folder)
         report['status'] = ('early-only' if args.early_only else 'tools-only'
                             if selection['scope'] == 'no-runtime-change' else 'commands-complete')
@@ -151,6 +223,10 @@ def run(args, out):
         report['error'] = str(exc) or type(exc).__name__
         raise
     finally:
+        if browser_env:
+            Path(browser_env['OLYMPUS_PROBE']).unlink(missing_ok=True)
+        if browser_temp is not None:
+            browser_temp.cleanup()
         done = {r['case'] for r in results}
         report.update(notRun=[j.name for j in tasks if j.name not in done], ended=stamp(),
                       wallSeconds=round(time.monotonic() - started, 3))
@@ -166,6 +242,10 @@ def main(argv=None):
     parser.add_argument('--offline', action='store_true', help='禁止 npm 联网')
     parser.add_argument('--jobs', type=int, choices=range(1, 5), help='进一步限制并发')
     parser.add_argument('--focus', action='append', default=[], help='把已选任务前置，可重复。无权删减')
+    parser.add_argument('--also-web', action='append', default=[], help='附加浏览器任务「短名 脚本路径 参数」，与回归共用额度')
+    parser.add_argument('--also-cpu', action='append', default=[], help='附加非浏览器任务「短名 脚本路径 参数」，与回归共用额度')
+    parser.add_argument('--check-run', type=Path, help='核对指定 run-* 目录的已验日志。原参数重放选测，无新验收')
+    parser.add_argument('--prior-timing', type=Path, help='同类工程的一轮完整 timing.json，仅用于估算工期')
     parser.add_argument('--early-only', action='store_true', help='施工期只验前置组，不得用于签发')
     parser.add_argument('--include', action='append', default=[], help='原选测器追加模块')
     parser.add_argument('--risk', action='append', choices=plan.RISKS, default=[])
@@ -179,19 +259,28 @@ def main(argv=None):
         parser.error('正式版不得截断验收')
     if args.mark and (not args.out or any(v for k, v in vars(args).items() if k not in ('mark', 'out'))):
         parser.error('--mark 仅搭配 --out')
+    if args.check_run:
+        if args.out or args.early_only:
+            parser.error('--check-run 仅核对记录，不能指定 --out 或 --early-only')
+        return inspect_run(args)
     if not args.out:
         selection, _ = select(args)
-        groups = workload.stages(selection, args.focus)
+        schedule = workload.schedule(selection, args)
+        groups = schedule['batches']
         print(json.dumps(dict(plan=selection, groups={k: [j.name for j in v] for k, v in groups.items()},
-                              preview=True, earlyOnly=args.early_only, limits=workload.quota(args.jobs)),
+                              forecast=schedule['forecast'], companions=schedule['companions'], preview=True,
+                              earlyOnly=args.early_only, limits=schedule['limits']),
                          ensure_ascii=False, indent=2))
         return
     out = candidate.outside(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    if args.mark:
+    if args.mark in ('backup-start', 'backup-end'):
         return mark(out, args.mark)
-    args.cache = args.cache or candidate.default_cache()
-    run(args, out)
+    with dispatch.exclusive(out):
+        if args.mark:
+            return mark(out, args.mark)
+        args.cache = args.cache or candidate.default_cache()
+        run(args, out)
 
 
 if __name__ == '__main__':

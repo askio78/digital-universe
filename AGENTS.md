@@ -2,7 +2,7 @@
 
 **仅适用于奥林匹斯号**　新会话先从 `main` 最新的同一提交读取 [HANDOFF.md](HANDOFF.md) 和 [CURRENT.md](CURRENT.md)。日常开发默认优先使用轻量工作区，先核对并复用已有工作树，缺少时用 [workspace.py](projects/astra/workspace.py) 按需创建。按任务读取，避免重复翻查历史。正式验收、发布和备份仍用完整副本，沿用原有验收和备份规则。
 
-**奥林匹斯号验收默认流程**　获准施工后自动按[执行说明](docs/olympus/acceptance/execution.md)使用 `projects/astra/olympus/acceptance/run.py`。保留原选测范围，先验证本次改动，再并行回归。只复用已核对的工具和依赖，分段计时。失败、漏项或候选变化时停止。预览、前置专项和命令通过均不代表发布获准。
+**奥林匹斯号验收默认流程**　获准施工后自动按[第二轮执行说明](docs/olympus/acceptance/execution.md)使用 [run.py](projects/astra/olympus/acceptance/run.py)。预览原计划与工期估算，首个 `--focus` 指向本次最关键的已选专项。先核直接改动，再做实舰专项，全部通过后并行回归。全轮共用一个仓库外 `--out`，附加检查一起限流。按场景留时，失败、漏项、待判定或输入变化即停。复核日志不代替实测。选测、安全、全检与备份规则不变。
 
 [V0.51.5 工程整理](docs/olympus/maintenance-220.md)沿用 2.18 行动方针。2.19 B 方案已获确认，第 03 阶段已接入 [07 号出口](docs/olympus/shaft-520.md)、[05 号绕行](docs/olympus/bypass-521.md)及 [08 号避难](docs/olympus/refuge-522.md)，现役 V0.52.2。其余通行点逐项确认。复验与后续批准单列。保留评审快照。
 

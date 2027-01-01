@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 import os
 from pathlib import Path
+import re
 import shlex
 import signal
 import subprocess as sp
@@ -9,6 +10,7 @@ import tempfile
 import time
 
 import candidate
+import dispatch
 import plan
 
 
@@ -92,6 +94,44 @@ def stages(selection, focus):
     return batches
 
 
+def schedule(selection, args):
+    batches = stages(selection, args.focus)
+    records = plan.history()
+    costs = dispatch.weights(records)
+    jobs = [j for group in batches.values() for j in group]
+    names = {j.name for j in jobs}
+    scripts = {(plan.ROOT / arg).resolve() for j in jobs for arg in j.argv
+               if arg.endswith(('.py', '.mjs', '.js'))}
+    companions = {}
+    for web, items in ((True, args.also_web), (False, args.also_cpu)):
+        for spec in items:
+            # Supplied explicitly on the command line, never read commands from a plan.
+            fields = shlex.split(spec)
+            if len(fields) < 2 or not re.fullmatch('[a-zA-Z0-9_-]{1,48}', fields[0]):
+                raise ValueError('附加任务须给唯一短名和脚本路径')
+            name = 'extra-' + fields[0]
+            script = (plan.ROOT / fields[1]).resolve(strict=True)
+            if name in names or script in scripts or args.early_only:
+                raise ValueError('附加任务重复或指定了仅前置模式 ' + name)
+            if not script.is_file() or script.suffix not in ('.py', '.js', '.mjs'):
+                raise ValueError('附加任务须为 Python 或 Node 脚本')
+            prefix = ('python3', '-B') if script.suffix == '.py' else ('node',)
+            argv = (*prefix, str(script), *fields[2:])
+            names.add(name)
+            scripts.add(script)
+            companions[name] = dict(script=str(script), sha256=candidate.sha(script), web=web)
+            batches['regression'].append(Job(name, argv, web))
+    ordered = {k: dispatch.order(group, k, args.focus, costs) for k, group in batches.items()}
+    limits = quota(args.jobs)
+    forecast = dispatch.forecast(ordered, limits, costs, args.early_only, args.prior_timing)
+    prep = records[-1]['evidence'].get('execution', {}).get('seconds', {}).get('prepare')
+    forecast['previousPrepareSeconds'] = prep
+    if 'reference' in forecast and prep is not None and forecast['commandSeconds'] is not None:
+        forecast['ifSimilarTotalSeconds'] = round(
+            forecast['reference']['otherSeconds'] + prep + forecast['commandSeconds'], 2)
+    return dict(batches=ordered, limits=limits, companions=companions, forecast=forecast)
+
+
 def quota(requested=None):
     """Allow less concurrency on a small machine. Do not split walk --operations."""
     cpus = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
@@ -134,20 +174,36 @@ def cancel(process):
         process.wait()
 
 
-def execute(jobs, limits, weights, folder, results):
-    """Bound memory-heavy browsers, start long jobs first and stop on the first failure."""
-    pending = sorted(jobs, key=lambda j: weights.get(j.name, 0), reverse=True)
-    running = {}
+def background(pid):
+    # Software WebGL and its compositor also need CPU. Never raise priority.
+    try:
+        current = os.getpriority(os.PRIO_PROCESS, pid)
+        if current < 5:
+            os.setpriority(os.PRIO_PROCESS, pid, 5)
+        return os.getpriority(os.PRIO_PROCESS, pid)
+    except (AttributeError, OSError):
+        return None
+
+
+def execute(jobs, limits, browser_env, folder, results, *, web_root=None):
+    """Use the previewed queue, enforce both caps and stop on the first failure."""
+    pending = list(jobs)
+    running, priorities = {}, {}
     workers, web_limit = limits
+    stage_start = time.monotonic()
 
     def finish(job, cancelled=False):
         proc, tmp, start = running[job]
         if cancelled:
             cancel(proc)
         log = folder / (job.name + '.log')
+        finished = time.monotonic()
         result = dict(case=job.name, command=shlex.join(job.argv), rc=proc.returncode,
-                      cancelled=cancelled, sha256=candidate.sha(log), s=round(time.monotonic() - start, 3))
+                      startOffset=round(start - stage_start, 3), web=job.web,
+                      cancelled=cancelled, sha256=candidate.sha(log), s=round(finished - start, 3))
         results.append(result)
+        if job in priorities:
+            result['nice'] = priorities[job]
         running.pop(job)
         tmp.cleanup()
         if not job.name.startswith('test-') or result['rc']:
@@ -161,15 +217,20 @@ def execute(jobs, limits, weights, folder, results):
                     if proc.returncode:
                         raise RuntimeError(f'{job.name} 失败，已停止，查看 {job.name}.log')
             while len(running) < workers and pending:
-                web_busy = sum(job.web for job in running) >= web_limit
-                job = next((j for j in pending if not j.web or not web_busy), None)
+                job = dispatch.available(pending, running, web_limit)
                 if job is None:
                     break
                 pending.remove(job)
-                tmp = tempfile.TemporaryDirectory(dir=folder)
+                tmp = tempfile.TemporaryDirectory(dir=web_root if job.web and web_root else folder)
                 env = dict(os.environ, TMPDIR=tmp.name, TEMP=tmp.name, TMP=tmp.name,
                            PYTHONUNBUFFERED='1', PYTHONDONTWRITEBYTECODE='1')
                 env.pop('PYTHONOPTIMIZE', None)
+                for key in ('OLYMPUS_PROBE', 'OLYMPUS_PROBE_SHA', 'OLYMPUS_SCENES'):
+                    env.pop(key, None)
+                if job.web and not job.name.startswith('extra-'):
+                    env.update(browser_env)
+                if job.name == 'walk':
+                    env['OLYMPUS_SCENES'] = str(folder / 'walk-times.json')
                 start = time.monotonic()
                 try:
                     with (folder / (job.name + '.log')).open('xb') as log:
@@ -179,6 +240,8 @@ def execute(jobs, limits, weights, folder, results):
                     tmp.cleanup()
                     raise
                 running[job] = process, tmp, start
+                if workers >= 3 and not job.web and any(j.web for j in running):
+                    priorities[job] = background(process.pid)
             if running:
                 time.sleep(0.04)
     finally:

@@ -38,7 +38,7 @@
 
 ## 增量验收
 
-**新会话默认执行，无需舰长重复提醒。** 获准施工后按[执行说明](docs/olympus/acceptance/execution.md)用 [run.py](projects/astra/olympus/acceptance/run.py) 调用原选测器。先预览，确认新功能、变更点和接口已排在前面，必要时用 `--focus` 补充优先项。用 `--out` 实跑，失败即停，通过后按资源并行跑独立项。核验后复用工具和依赖，分记施工、验收与备份用时。正式版在完整副本加 `--release`，逐项核对现场、核心安全、备份回读与恢复。只问进度时不启动测试。
+**新会话默认执行第二轮规则，无需舰长重复提醒。** 获准施工后按[执行说明](docs/olympus/acceptance/execution.md)用 [run.py](projects/astra/olympus/acceptance/run.py) 预览原选测、顺序和估时。首个 `--focus` 指定本次最关键的已选专项。先测直接改动，再测实舰专项，通过后并行回归。全轮共用同一 `--out` 和并发上限，记录施工、验收、实走各场景及备份用时。失败或缺项即停。`--check-run` 仅核同一轮证据。正式版在完整副本用 `--release`，逐项核现场、核心安全、回读和双端恢复。只问进度时不启动测试。
 
 **V0.44.0 完整基线，V0.45.0 起执行。** 施工查[变更与关联](docs/olympus/acceptance/modules.md)，正式版合并各阶段并查核心安全、真实页面和恢复。每五个正式版全检。V0.52.0 已按发布次数全检，V0.52.1 和 V0.52.2 均受共享通行与供电改动触发全检。V0.54.0 固定节点仍保留。公共系统、重大结构、里程碑或影响不明立即全检。按[规则](docs/olympus/acceptance/README.md)选测，复用须能追到[历史证据](docs/olympus/acceptance/history.md)。
 

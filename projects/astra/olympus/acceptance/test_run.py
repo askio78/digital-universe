@@ -1,18 +1,25 @@
 """Scheduler contracts. All subprocess fixtures are isolated and do not start the ship."""
 import contextlib
+import hashlib
 import io
 import json
+import lzma
 import os
 from pathlib import Path
 import shlex
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import candidate
+import dispatch
 import plan
+import probe_build
 import run
+import volumes
 import workload as queue
 
 
@@ -82,6 +89,172 @@ class Execution(unittest.TestCase):
 
     def job(self, name, code, web=False):
         return queue.Job(name, (sys.executable, '-B', '-c', code), web)
+
+    def test_new_first_preserves_evidence_and_limits(self):
+        group = [self.job(k, 'pass', True) for k in ('old', 'link', 'new')]
+        costs = dispatch.weights([dict(evidence=dict(checks=[
+            dict(case='old', s=12), dict(case='link', s=6)])),
+            dict(evidence=dict(checks=[dict(case='old', s=10)]))])
+        self.assertEqual(costs, {'old': 10, 'link': 6})
+        ordered = dispatch.order(group, 'feature', ['test-local', 'new', 'link'], costs)
+        self.assertEqual([j.name for j in ordered], ['new', 'old', 'link'])
+        self.assertEqual(ordered, dispatch.order(group, 'feature', [], costs))
+        self.assertEqual(dispatch.order(group, 'feature', ['link'], costs)[0], group[1])
+        self.assertCountEqual(ordered, group)
+        batches = dict(feature=ordered, regression=[self.job('extra-web', 'pass', True)])
+        prediction = dispatch.forecast(batches, (4, 2), costs, True)
+        self.assertEqual(prediction['commandSeconds'], 14)
+        self.assertEqual(prediction['unmeasured'], ['new'])
+        self.assertIsNone(dispatch.forecast(batches, (4, 2), costs, False)['commandSeconds'])
+        self.assertEqual(dispatch.forecast(batches, (1, 1), costs, True)['commandSeconds'], 24)
+
+    def test_companions_are_additive_and_last(self):
+        script = self.root / 'audit page.py'
+        script.write_text('print(1)')
+        task = queue.Job('original', ('node', 'example.mjs'), True)
+        def jobs(*_):
+            return dict(local=[], feature=[], regression=[task])
+        spec = 'page ' + shlex.quote(str(script))
+        args = SimpleNamespace(also_web=[spec], also_cpu=[], jobs=2, focus=[], early_only=False, prior_timing=None)
+        with patch('workload.stages', side_effect=jobs), patch('plan.history', return_value=[dict(evidence={})]):
+            setup = queue.schedule({}, args)
+            group = setup['batches']['regression']
+            self.assertEqual(group[0], task)
+            self.assertEqual(group[1].name, 'extra-page')
+            self.assertTrue(group[1].web)
+            self.assertEqual(setup['companions']['extra-page']['sha256'], candidate.sha(script))
+            self.assertIsNone(dispatch.available(group[1:], [task], 1))
+            args.also_cpu = [spec.replace('page ', 'another ', 1)]
+            with self.assertRaises(ValueError):
+                queue.schedule({}, args)
+            args.also_cpu = []
+            args.early_only = True
+            with self.assertRaises(ValueError):
+                queue.schedule({}, args)
+            args.early_only = False
+            args.also_web = ['../path x']
+            with self.assertRaises(ValueError):
+                queue.schedule({}, args)
+
+    def test_one_runner_and_nonoverlapping_reference(self):
+        with dispatch.exclusive(self.root):
+            with self.assertRaises(ValueError), dispatch.exclusive(self.root):
+                self.fail('concurrent foreground run')
+        with dispatch.exclusive(self.root):
+            prior = self.root/'timing.json'
+            runs = [dict(status='commands-complete', wallSeconds=100)]
+            prior.write_text(json.dumps(dict(total=180, construction=60, backupAndRecovery=50, runs=runs)))
+            report = dispatch.forecast({}, (4, 2), {}, False, prior)
+            self.assertEqual(report['reference']['otherSeconds'], 80)
+            runs[0]['status'] = 'incomplete'
+            prior.write_text(json.dumps(dict(total=180, runs=runs)))
+            with self.assertRaises(ValueError):
+                dispatch.forecast({}, (4, 2), {}, False, prior)
+
+    def test_ephemeral_probe_checks_parent_and_bytes(self):
+        meta = {}
+        with patch('probe_build.build', return_value=b'shell'):
+            env = probe_build.prepare(self.root, meta)
+        with patch.dict(os.environ, dict(env, TMPDIR=str(self.root/'child'))), \
+                patch('os.getppid', return_value=os.getpid()):
+            self.assertEqual(probe_build.read(), b'shell')
+            Path(env['OLYMPUS_PROBE']).write_bytes(b'other')
+            os.environ.update(env)
+            with self.assertRaises(ValueError):
+                probe_build.read()
+            os.environ.update(env, OLYMPUS_PROBE='elsewhere')
+            with self.assertRaises(ValueError):
+                probe_build.read()
+
+    @unittest.skipUnless(os.name == 'posix', 'POSIX socket length')
+    def test_long_log_path_keeps_browser_sockets_short(self):
+        self.assertIsNone(probe_build.browser_temp(Path('/tmp/short')))
+        folder = self.root / ('验收' * 24)
+        folder.mkdir()
+        job = self.job('web', 'import os; print(os.environ["TMPDIR"])', True)
+        with probe_build.browser_temp(folder) as temp:
+            root = Path(temp)
+            self.assertEqual(root.stat().st_mode & 0o077, 0)
+            queue.execute([job], (1, 1), {}, folder, self.results, web_root=root)
+            path = (folder / 'web.log').read_text().strip()
+            self.assertEqual(Path(path).parent, root)
+            self.assertLess(len(os.fsencode(path + '/org.chromium.Chromium.abcdef/SingletonSocket')), 104)
+            self.assertFalse(Path(path).exists())
+        self.assertFalse(root.exists())
+        run.verify(self.results, [job], folder)
+
+    def test_only_headless_cpu_walk_uses_software_composition(self):
+        with patch.dict(os.environ, {}, clear=True), patch.object(sys, 'platform', 'linux'), \
+                patch.object(Path, 'exists', return_value=False) as device:
+            flag = '--disable-gpu-compositing'
+            self.assertIn(flag, probe_build.walk_flags())
+            for variable in ('DISPLAY', 'WAYLAND_DISPLAY', 'OLYMPUS_KEEP_COMPOSITOR'):
+                with patch.dict(os.environ, {variable: '1'}):
+                    self.assertNotIn(flag, probe_build.walk_flags())
+            device.return_value = True
+            self.assertNotIn(flag, probe_build.walk_flags())
+
+    def test_scene_accounting(self):
+        row = dict(case='water', loadSeconds=.2, wallSeconds=4, webgl2=True, compositor='cpu')
+        expected = dict(browser=['water'])
+        file = self.root/'walk-times.json'
+        file.write_text(json.dumps([row]))
+        self.assertEqual(run.verify_scenes(self.root, expected), [row])
+        for rows in ([], [row, row], [dict(row, case='pilot')], [dict(row, loadSeconds=12)],
+                     [dict(row, webgl2=False)], [dict(row, wallSeconds=float('inf'))]):
+            file.write_text(json.dumps(rows))
+            with self.assertRaises(ValueError):
+                run.verify_scenes(self.root, expected)
+
+    def test_reject_draft_or_plan_drift(self):
+        planfile, draftfile = self.root/'plan.json', self.root/'pending.json'
+        selection = {'scope': 'full'}
+        draft = {'plan': selection, 'status': 'pending'}
+        planfile.write_text(json.dumps(selection))
+        draftfile.write_text(json.dumps(draft))
+        run.check_plan(self.root, selection, draft)
+        draftfile.write_text(json.dumps(dict(draft, status='passed')))
+        with self.assertRaises(ValueError):
+            run.check_plan(self.root, selection, draft)
+        planfile.write_text('{}')
+        with self.assertRaises(ValueError):
+            run.check_plan(self.root, selection, None)
+
+    def test_readback_pipeline(self):
+        def sha(buf):
+            return hashlib.sha256(buf).hexdigest()
+        root = self.root / 'parts'
+        root.mkdir()
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('archive/file', b'unit')
+            z.comment = b'commit'
+        raw = lzma.compress(buf.getvalue())
+        rows = []
+        for i, data in enumerate((raw[:13], raw[13:55], raw[55:]), 1):
+            file = root / f'archive.xz.{i:03d}'
+            file.write_bytes(data)
+            rows.append(dict(name=file.name, size=len(data), sha=sha(data)))
+        pack = self.root / 'pack.json'
+        info = dict(release='commit', parts=rows, files=1, xz=sha(raw), zip=sha(buf.getvalue()))
+        pack.write_text(json.dumps(info))
+        names = [r['name'] for r in rows]
+        dest = io.BytesIO()
+        volumes.assemble(pack, candidate.sha(pack), dest, reversed(names))
+        self.assertEqual(dest.read(), buf.getvalue())
+        for bad in (names[:-1], names + names[:1], ['unknown']):
+            with self.assertRaises(ValueError):
+                volumes.assemble(pack, candidate.sha(pack), io.BytesIO(), bad)
+        with self.assertRaises(ValueError):
+            volumes.assemble(pack, 'stale', io.BytesIO())
+        for key in ('release', 'xz', 'zip'):
+            pack.write_text(json.dumps({**info, key: 'wrong'}))
+            with self.assertRaises(ValueError):
+                volumes.assemble(pack, candidate.sha(pack), io.BytesIO())
+        pack.write_text(json.dumps(info))
+        (root/names[0]).write_bytes(b'x' * 13)
+        with self.assertRaises(ValueError):
+            volumes.assemble(pack, candidate.sha(pack), io.BytesIO())
 
     def test_lanes_and_evidence(self):
         # The two lanes rendezvous by file. A second browser cannot start until the first finishes.

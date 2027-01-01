@@ -1,6 +1,6 @@
 # 奥林匹斯号 · 增量验收
 
-**施工默认入口**　[执行顺序、依赖缓存与计时](execution.md) · [执行器](../../../projects/astra/olympus/acceptance/run.py)。先由原 `plan.py` 选测，专项通过才启动后续并行任务。下列选测、风险升级、正式版核心和恢复要求全部保留。
+**施工默认入口**　[第二轮执行说明](execution.md) · [执行器](../../../projects/astra/olympus/acceptance/run.py)。原 `plan.py` 选测，`--focus` 指定各前置阶段首项。专项通过才并行回归，附加任务共用额度。预览、估时和旧日志复核均不算新实测。下列选测、风险升级、正式版核心和恢复要求全部保留。
 
 **V0.52.2 起**　[08 号下层避难](../refuge-522.md)接入原两部人员井。以 [refugeMesh.mjs](../../../projects/astra/olympus/acceptance/refugeMesh.mjs)校核轿厢、入口、四席及人体包络，以 [refugeRelease.py](../../../projects/astra/olympus/acceptance/refugeRelease.py)复验实舰派遣、断电制动、人工盘车、供气供电、05 互锁、离岗与逐人接收。另核 1 至 4 人、拒绝第五席、超时记录及双井双向失电。与 05、07 共用的时段须检验交接前拒绝抢占。共享通行、损管或供电变更触发全检。保留 V0.54.0 固定节点。
 

@@ -4,7 +4,7 @@
 
 **接续开发**　默认优先使用轻量工作区。按[交接规则](HANDOFF.md)核对最新基线，只查本次任务所需内容。历史资料按需取用，正式验收、发布和备份仍用完整副本。
 
-**2.24 验收流程补充**　施工默认[先跑专项，通过后并行回归，分段计时](docs/olympus/acceptance/execution.md)。原选测范围、全检触发条件和备份要求保持不变。此次仅更新工程工具和交接，不计一次运行版发布。
+**2.26 验收流程补充**　获准施工即按[第二轮规则](docs/olympus/acceptance/execution.md)预览选测与估时，用 `--focus` 把新专项排第一，共用限额并行回归，逐场景计时。本次只改工具和交接。保留全部安全、全检和备份要求，运行版与发布计数不变。
 
 **08 已接入母舰。** [双井中断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08dual) · [满员](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08full) · [井中断电](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08blackout) · [逐人接回](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08rescue) · [05 联锁](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08link) · [现役值守](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/#refuge08) · [操作与复验](docs/olympus/refuge-522.md) · [2.25 原评审](docs/olympus/refuge-225/README.md)
 

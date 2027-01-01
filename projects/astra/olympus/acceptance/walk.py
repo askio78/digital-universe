@@ -7,7 +7,8 @@ service, berth interlocks, power plant, damage control, jump pads, HAD-01, P-01 
 written, and the browser receives no network responses except this build.
 """
 from pathlib import Path
-from subprocess import check_output
+import time
+import probe_build
 import os
 import json
 import shutil
@@ -20,7 +21,7 @@ from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 VERSION = json.loads((HERE.parents[1] / "package.json").read_text(encoding="utf8"))["olympus"]["version"]
-SHELL = check_output(["node", "probe.mjs"], cwd=HERE)
+SHELL = probe_build.read()
 WALK = r"""
 id => {
  const q=window.checkShip, $=n=>document.getElementById(n)
@@ -130,7 +131,7 @@ STOPS += "gangway equipment EX-01 KA2 E02 R02-arc R02 depot".split()
 STOPS += [f"rack{i}" for i in range(1, 9)] + ["cool", "engine", "grid", "P3", "ax100"]
 
 
-def accept(page, test):
+def accept(page, test, timing=None):
     def read():
         return page.evaluate("checkShip.read()")
 
@@ -150,7 +151,10 @@ def accept(page, test):
         print(place, round(result["seconds"], 1), "s", flush=True)
         return result
 
+    before = time.monotonic()
     page.goto("https://olympus.invalid/" + {"pads": "#stations", "intake": "#hades"}.get(test, "#aboard"))
+    if timing is not None:
+        timing['loadSeconds'] = round(time.monotonic() - before, 3)
     advance(4)
     places = set(page.evaluate("checkShip.targets()"))
     assert len(places) == 138 and places == set(STOPS) | {"KB1", "KB2"}
@@ -1189,19 +1193,33 @@ def accept(page, test):
 
 if __name__ == "__main__":
     with sync_playwright() as pw:
+        flags = probe_build.walk_flags()
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM") or shutil.which("chromium"), headless=True,
-            args=["--enable-unsafe-swiftshader", "--disable-dev-shm-usage"])
-        errors = []
+            args=flags)
+        errors, measurements = [], []
         try:
             for test in tests:
+                start = time.monotonic()
+                timing = dict(case=test, compositor='cpu' if '--disable-gpu-compositing' in flags else 'default')
                 page = browser.new_page(viewport={"width": 1152, "height": 736})
                 page.set_default_navigation_timeout(130000)
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.route("**/*", lambda r: r.fulfill(body=SHELL, content_type="text/html")
                            if r.request.resource_type == "document" else r.abort())
-                accept(page, test)
+                accept(page, test, timing)
+                timing['webgl2'] = page.evaluate("""() => {
+                    const gl = document.getElementById('view').getContext('webgl2')
+                    return !!gl && !gl.isContextLost()
+                }""")
+                if not timing['webgl2']:
+                    raise RuntimeError('实走结束时 WebGL 2 上下文不可用 ' + test)
                 page.context.close()
+                timing['wallSeconds'] = round(time.monotonic() - start, 3)
+                measurements.append(timing)
             if errors:
                 raise RuntimeError(errors[:3])
+            if os.environ.get('OLYMPUS_SCENES'):
+                with open(os.environ['OLYMPUS_SCENES'], 'x') as out:
+                    json.dump(measurements, out)
         finally:
             browser.close()
