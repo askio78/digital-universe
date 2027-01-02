@@ -2,6 +2,8 @@
 
 **施工默认入口**　[第二轮执行说明](execution.md) · [执行器](../../../projects/astra/olympus/acceptance/run.py)。原 `plan.py` 选测，`--focus` 指定各前置阶段首项。专项通过才并行回归，附加任务共用额度。预览、估时和旧日志复核均不算新实测。下列选测、风险升级、正式版核心和恢复要求全部保留。
 
+**V0.52.3 起**　[06 双舷机库医疗转运](../lift-523.md)按 HGR、MED 与核心安全加测 [liftMesh.mjs](../../../projects/astra/olympus/acceptance/liftMesh.mjs) 和 [liftRelease.py](../../../projects/astra/olympus/acceptance/liftRelease.py)。核四梯实体截面、过桥、握持、过门、损管面板、离岗制停、两次人工确认和交接。另核 05 冲突、R01 与接诊。第五版周期和风险触发保持不变。
+
 **V0.52.2 起**　[08 号下层避难](../refuge-522.md)接入原两部人员井。以 [refugeMesh.mjs](../../../projects/astra/olympus/acceptance/refugeMesh.mjs)校核轿厢、入口、四席及人体包络，以 [refugeRelease.py](../../../projects/astra/olympus/acceptance/refugeRelease.py)复验实舰派遣、断电制动、人工盘车、供气供电、05 互锁、离岗与逐人接收。另核 1 至 4 人、拒绝第五席、超时记录及双井双向失电。与 05、07 共用的时段须检验交接前拒绝抢占。共享通行、损管或供电变更触发全检。保留 V0.54.0 固定节点。
 
 **V0.52.1 起**　[05 号主轴绕行](../bypass-521.md)随 G01 及核心验收加入 [bypassMesh.mjs](../../../projects/astra/olympus/acceptance/bypassMesh.mjs) 与 [bypassRelease.py](../../../projects/astra/olympus/acceptance/bypassRelease.py)。复查六个固定框净宽、门扇、人员与含灯车体包络、零速转角、制动、短井借道、双断待援、离岗、手动复核及实页。改动 05 位置保护与手动恢复时，另行运行 [bypassFailure.mjs](../../../projects/astra/olympus/acceptance/bypassFailure.mjs)，在集结、门扇运动、车体回转与回泊过程中切断反馈。共享通行和供电触发本版全检，保留 V0.54.0 固定节点。

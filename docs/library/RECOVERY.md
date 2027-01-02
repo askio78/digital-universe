@@ -1,5 +1,13 @@
 # 版本保留与恢复
 
+## 档案 2.28 · V0.52.3 · 06 号双舷机库医疗转运
+
+[复验步骤](../olympus/lift-523.md) · [上版固定页](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/) · [开工前 2809229](https://github.com/askio78/digital-universe/tree/28092291de6f16ab84049d8ada78afc7639e6d8f)。先另存个人航次和配置。所有解包都用新空目录，保留原件与待援现场。
+
+1. 取 08 同短号的包信息、全套分卷、工程清单、分卷校验、源码包与报告。按[第二轮规则](../olympus/acceptance/execution.md)先核包信息摘要。用 volumes.py 合卷，逐件核大小及 SHA-256、XZ 完整性、ZIP 提交号与 CRC，按工程清单比对解出文件。根 SHA256SUMS 需整仓核验。
+2. 在 projects/astra 用 Node 24 执行 `npm ci --ignore-scripts`、`npm run build:olympus` 和 `npm run check:olympus`。核主入口与 versions/v0.52.3/index.html 逐字节相同。源码包另核 CHECKPOINTS.sha256 和提交注释，六批分别独立安装并重建。第 01 与 03 批各有一个待接入模块，仅用于追溯。第 06 批以复验修正提交为准。运行提交补齐网页及档案。
+3. 先验登记增量的前置号、原摘要、ZIP 注释及逐件清单，再在独立副本内叠加。核选测器显示 v0.52.3 且零差异，复验 05、07、08、06 与实舰页面。回退使用 v0.52.2 及下两节补充。个人航次和历史原档均不得覆盖。
+
 ## 档案 2.27 · 06 号双舷机库评审
 
 00 保存[评审说明](../olympus/lift-227/README.md)、专项数据、交接、目录及日志，03 保存离线三维页、短片和图集，08 保存同短号的增量、校验清单和私有报告。单独查看只需 HTML。

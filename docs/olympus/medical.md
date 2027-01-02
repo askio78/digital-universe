@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 阿斯克勒庇俄斯医疗与轮值
 
+## V0.52.3 · 双舷机库医疗转运
+
+Shift + M 选「06 转运」，满编且适岗时可从四个机务岗与 X316 双向派遣。局部交接不消耗床位。左下层接诊从原接收页预约，发车前复查 G08、双门、专排和 R01。医疗与 05、08 不抢用同一班组。[06 操作与复验](lift-523.md)。
+
 **V0.49.0　/　工程档案 1.95　/　2026-12-27　/　B 方案 · 单床运行仿真**
 
 [独立满编演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#medical) · [从 L01 步行到接收台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.49.0/#walk/asRx) · [六页手册](../../assets/olympus/Olympus-V049-Guide.pdf) · [计划表](Olympus-V049-Plan.xlsx) · [原始评审](med-049.md) · [盖亚](gaia.md)
