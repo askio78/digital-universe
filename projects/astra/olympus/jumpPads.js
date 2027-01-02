@@ -100,5 +100,7 @@ export function jumpTo(s,id,enabled){
  if(id==='P01'||id==='S01')lock.s.side=lock.s.target=Math.sign(z)
  Object.assign(person,{x:x-shift,y,z,target:y,want:0})
  s.face(site.look)
- return {site,at:floorPosition(s)}
+ const at=floorPosition(s)
+ s.pressure.fold09?.landing(at)
+ return {site,at}
 }

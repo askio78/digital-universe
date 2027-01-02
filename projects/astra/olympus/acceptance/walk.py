@@ -88,6 +88,7 @@ id=>{
 """
 PADS = r"""
 ()=>{
+ const retreat=("""+WALK+r""")
  const q=checkShip,$=id=>document.getElementById(id),points=q.points()
  const ok=[],off=[]
  for(const n of points){
@@ -99,9 +100,21 @@ PADS = r"""
   b.click();q.tick();q.tick()
   const p=q.transit().at
   const dz=/lift|rescue|pc-axis/.test(n.id)?Math.sign(n.z)*.91:dest.z
-  if(p.plane!==dest.plane||Math.hypot(p.x-dest.x,p.z-dz)>.001||q.read().visited.length)
+  const dx=n.id==='B1'?305.30:dest.x
+  if(n.id==='B1'&&dest.x!==304.5)throw Error('B1 address changed')
+  if(p.plane!==dest.plane||Math.hypot(p.x-dx,p.z-dz)>.001||q.read().visited.length)
    throw Error(n.id+' '+JSON.stringify(p))
   ok.push(n.id)
+  if(p.plane==='process'){
+   if($('travel').hidden)$('travelKey').click()
+   q.tick();q.tick()
+   if(!document.querySelector('[data-pad="LC-01"]').disabled)throw Error('jump from occupied stairs '+n.id)
+   $('allowJump').click()
+   retreat('LC-01')
+   const f=q.stock().fold
+   if(f.occupied()||f.s.count.at(-1).last!=='快捷落点原路退出')throw Error('false physical inspection')
+   $('allowJump').click()
+  }
  }
  return {ok,off}
 }
@@ -591,7 +604,7 @@ def accept(page, test, timing=None):
         assert page.is_visible("#travel") and not page.is_checked("#allowJump")
         click("#allowJump")
         actual = page.evaluate(PADS)
-        assert set(actual["off"]) == {"KB1", "KB2", "P01-out", "S01-out", "asBed", "zeusCore", "athenaCore", "brPhold", "brShold", "brHolo"}
+        assert set(actual["off"]) == {"KB1", "KB2", "P01-out", "S01-out", "asBed", "zeusCore", "athenaCore", "brPhold", "brShold", "brHolo"},actual["off"]
         assert len(actual["ok"]) == 128
         for ident in "HR-08 bridge ship1 R02-arc O1 B1 freight EX-01 P01 rescueLift room8 P3 had1 shelter".split():
             page.evaluate(JUMP, ident)

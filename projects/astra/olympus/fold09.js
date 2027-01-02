@@ -75,7 +75,8 @@ export function fold09({position,crew,dc,grid,boat,fleet,medical}){
   if(s.visited.includes('B1')||s.visited.includes('C01')||x>311&&s.visited.length)s.direction='返程'
   if(p.plane==='axis'&&x>=314.22){
    const done=s.visited.includes('Q01')&&s.visited.includes('B1')
-   s.last=done?'到窗后返回':'提前撤回'
+   s.last=s.jump?'快捷落点原路退出':done?'到窗后返回':'提前撤回'
+   s.jump=false
    s.count.push({serial:s.serial,who:id,at:s.at,end:s.t,last:s.last,visited:s.visited.slice()})
    if(s.count.length>64)s.count.shift()
    s.who=s.direction=s.wait=''
@@ -136,7 +137,11 @@ export function fold09({position,crew,dc,grid,boat,fleet,medical}){
    if(owner)move(s.who,crew.location(owner))
   }
  }
- const api={s,action,advance,captain,step,occupied,safe}
+ const api={s,action,advance,captain,step,occupied,safe,landing(p){
+  if(!inside09(p))return
+  move(me,p)
+  s.jump=true
+ }}
  if(boat)boat.wing.traffic=api
  dc.fold09=api
  return api

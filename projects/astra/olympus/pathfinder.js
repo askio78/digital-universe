@@ -62,6 +62,9 @@ export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
 }
 const EPS=.035
 export function nextLeg(graph,path,p){
+ // A surveyed node has a separate standing point at the LC-01 beam.
+ // Unlabelled live positions are already on the walking surface.
+ p=anchor09(p)
  const inHall=p.plane==='bridge'&&p.x<=94.24&&graph.nodes.has('brFront')
  let near=Infinity,left=Infinity,anchor,turn
  for(const {from:a,to:b,planes} of graph.segments){

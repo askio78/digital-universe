@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import {anchor09} from './fold09.js'
 import {servicePoints,powerStation} from './powerSpec.js'
 import {passages,gap} from './passages.js'
 import {pathsTo,itinerary,nextLeg,changeName,restriction} from './pathfinder.js'
@@ -58,9 +59,20 @@ assert.equal(restriction('KB2',{systems:{slots:[]}}).includes('空置'),true)
 assert.ok(restriction('P3',{hot:()=>true}))
 assert.ok(restriction('ship1',{portOps:{berthed:()=>false}}))
 for(const {from,to,planes} of g.segments){
- const mid={x:(from.x+to.x)/2,z:(from.z+to.z)/2,plane:planes[0]}
+ const a=anchor09(from),b=anchor09(to)
+ const mid={x:(a.x+b.x)/2,z:(a.z+b.z)/2,plane:planes[0]}
+ if(from.walkX09||to.walkX09){
+  for(const n of [from,to].filter(n=>n.walkX09)){
+   assert.equal(n.x,304.5)
+   assert.equal(anchor09(n).x,305.30)
+   assert.ok(!nextLeg(g,pathsTo(g,n.id),anchor09(n)).leg)
+  }
+  const raw={x:(from.x+to.x)/2,z:mid.z,plane:mid.plane}
+  const correction=nextLeg(g,pathsTo(g,to.id),raw)
+  assert(correction.leg&&correction.leg.to.x>=305.30-1e-9)
+ }
  const instr=nextLeg(g,pathsTo(g,to.id),mid)
- assert.ok(gap(to,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
+ assert.ok(gap(b,instr.leg.to)<.01,from.id+' → '+to.id+' chose '+instr.leg.to.id)
 }
 console.log(g.places.length+' destinations · all pairs, three arch profiles, 16 EX-01 positions, reversible paths OK')
 
