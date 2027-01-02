@@ -16,7 +16,7 @@
 
 [舰长席复验](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#flagship/capt) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#walk/brHolo) · [六批与回退](docs/olympus/maintenance-220.md) · [工程计划表第 100 页](docs/olympus/Olympus-V0523-Plan.xlsx) · [固定版本](https://github.com/askio78/digital-universe/tree/v0.52.3)
 
-正式运行版为 [v0.52.3](https://github.com/askio78/digital-universe/tree/v0.52.3)。[分批记录](docs/olympus/lift-523.md) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)。[上一版 v0.52.2](https://github.com/askio78/digital-universe/tree/v0.52.2) 保留作回退。
+正式运行版为 [v0.52.3](https://github.com/askio78/digital-universe/tree/v0.52.3)。[运行提交 749219e](https://github.com/askio78/digital-universe/commit/749219e2b94dd4db2e27dde56a62a0d976e4769d) · [全检和恢复记录](docs/olympus/acceptance/history/v0.52.3.json) · [分批记录](docs/olympus/lift-523.md) · [验收历史](docs/olympus/acceptance/history.md) · [恢复说明](docs/library/RECOVERY.md)。[上一版 v0.52.2](https://github.com/askio78/digital-universe/tree/v0.52.2) 保留作回退。
 
 舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07、2.23 的 05、2.25 的 08 和 2.27 的 06 方案。已施工 07、05、08、06。四处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
 

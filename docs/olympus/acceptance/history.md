@@ -1,5 +1,11 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2027-01-02 · 2.28 · 06 号双舷机库医疗转运
+
+[V0.52.3](https://github.com/askio78/digital-universe/tree/v0.52.3) · [749219e](https://github.com/askio78/digital-universe/commit/749219e2b94dd4db2e27dde56a62a0d976e4769d) · [全检登记](history/v0.52.3.json) · [实舰操作](../lift-523.md) · [量测](../lift-523-checks.json)
+
+从 V0.52.2 核对 474 项输入，变化 33 项。共享风险触发全检。修正损管副梯映射和末帧耗电后，194 项全部复跑通过。独立复算 976 次失电，安全边界见量测。两个来源的完整工程与六批均已空目录重建，页面逐字节相同。个人复验待舰长进行。
+
 ## 2027-01-01 · 2.26 · 08 号下层避难
 
 [V0.52.2](https://github.com/askio78/digital-universe/tree/v0.52.2) · [866bc2b](https://github.com/askio78/digital-universe/commit/866bc2bb83adbd19ab642039160ccdf5304316f8)　[验收证据](history/v0.52.2.json) · [复验入口及实拍](../refuge-522.md)。共享通行、损管与供电触发全检。183 项通过。关闭传送实走 X02，四人从隔离至全员入座 28.00 舰秒，断电后原位制动。核 480 次失电、6 次返程再失电及 05 交叉放行。6,624 次往返路网签名与 V0.52.1 一致。两端均已空目录还原和重建完整工程与六批源码。待舰长复验。
