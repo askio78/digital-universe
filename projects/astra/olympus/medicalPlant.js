@@ -414,6 +414,7 @@ export function exercise(map,source='HL28.5shop',shaft='main',n=13){
    const e=m.run?.step()
    const dt=Math.min(seconds,e?.kind==='cycle'||e?.door?.length ? .125 : e ? .5 : 2)
    seconds-=dt;time+=dt
+   if(dc.s.lifts.size)dc.advance(dt,null,true)
    crew.advance(dt,time);m.advance(dt);escape.advance(dt,way,true)
   }
  }

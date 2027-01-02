@@ -138,6 +138,10 @@ export function loadScene(session,assembly,transit,freight,stations){
  }
  if(location.hash.startsWith('#refuge08'))stations.rfDesk.show(location.hash.slice(9).toLowerCase()||'live')
  if(location.hash.startsWith('#bypass05'))stations.byDesk.show(location.hash.slice(9).toLowerCase()||'live')
+ if(location.hash.startsWith('#lift06')){
+  const page=location.hash.slice(7).toLowerCase()
+  asDesk.show('06'+page,page==='live'||!page)
+ }
  if(location.hash.startsWith('#medical'))asDesk.show(location.hash.slice(8).toLowerCase()||'intake',false)
  if(location.hash.startsWith('#gaia'))gaia.show(location.hash.slice(5).toLowerCase()||'crew')
  if(location.hash==='#watch'){$('enter').click();visitStop(false)}

@@ -1,3 +1,4 @@
+import {trial06,seek06,controls06} from './liftDesk.js'
 import {version} from './release.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -6,7 +7,7 @@ import {exercise} from './medicalPlant.js'
 import {steps} from './medicalLedger.js'
 import {lessons} from './medicalWatch.js'
 import {displayTime} from './gaiaCrew.js'
-const pages={intake:'接收',ward:'全段',lift0:'主梯',lift1:'备梯',lift2:'短井',lock:'07 窄闸',iso:'隔离',duty:'轮值'}
+const pages={intake:'接收',transfer:'06 转运',ward:'全段',lift0:'主梯',lift1:'备梯',lift2:'短井',lock:'07 窄闸',iso:'隔离',duty:'轮值'}
 const sources=[['左舷 · 主梯','HL28.5shop','main'],['左舷 · 备梯','HL28.5shop','backup'],['右舷 · 备梯','HR41.5shop','backup'],['O2 · 窄闸','O2','main'],['M02 · 窄闸','M02','main']]
 const css=`
 body.clinicOn > :not(#view):not(#medicalDesk){visibility:hidden!important}
@@ -70,6 +71,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
  }
  const cache=new Map()
  let id='intake',focus,part,stamp=-1000,extra=false,edit=false,live=false,lab,route=0,rate=1
+ let site06='HL28.5shop',car06='main'
  let panelText='',modeText='',camera07='auto',lastView='',pause07=false
  const angles={
   all:[[2.5,.64,-4.6],[-1,1.22,-.38],21,12],
@@ -133,7 +135,16 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   route=n;rate=1;pause07=false
   lab=exercise(guide.current(),sources[n][1],sources[n][2])
  }
+ function demo06(key){
+  route=0;rate=key==='power'?8:1;live=false;extra=true
+  lab=trial06(guide.current(),key,site06,car06)
+  pause07=['fit','door','link'].includes(lab.s.demo06)
+ }
  function show(k=id,ship=live){
+  if(k.startsWith('06')){
+   if(!ship)demo06(k.slice(2)||'normal')
+   k='transfer'
+  }
   if(!ship&&k.startsWith('07')){
    const action=k.slice(2)
    local07(action==='back',action==='stop'?60:0,action)
@@ -161,11 +172,12 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   const pass=m.dc.escape.state,tr=m.traffic.s,job=s.order07,local=id==='lock'
   const state07=local&&(pass.call?'原门与共桥中断 · 六岗待援':r?.hold||tr.hold||
    (job?.phase==='muster'?'两端复核 · 正在集结':job?e?.label:!m.clearance07().ok?'对中超限 · 禁止放行':s.last07?'三轮完成 · 已点名':''))
-  const label=state07|| (s.waiting?'原位防护 · 呼援':s.alarm?'接收缺岗 · 升级呼援':w.alarm?'隔离闭锁 · 等待复核':r?.hold||e?.label||steps[p])
+  const tab=id==='transfer'?controls06(m,{btn,kv,group,go,live,paused:pause07,site:site06,shaft:car06,rate}):null
+  const label=tab?.label||state07|| (s.waiting?'原位防护 · 呼援':s.alarm?'接收缺岗 · 升级呼援':w.alarm?'隔离闭锁 · 等待复核':r?.hold||e?.label||steps[p])
   $('State').textContent=(q.id||'AS–01')+'　/　'+label
   const hint=id==='lock'?'1.36 m 喉口　·　前员 → 导向车 → 后员　·　双闸相距 2.86 m':id.startsWith('lift')?'端握长 3.60 m　·　制动换侧握 2.16 × 2.20 m　·　先锁车后升降':id==='duty'?'甲班 G04　·　乙班 G08　·　丙班 G11 备岗　·　G10 留舰桥':id==='iso'?'A / B 不同开　·　单床共用　·　专排和压差必须同时有效':'前环 R01 负弧 40–60 m　·　3.60 m 人员旁路　·　独立洁污通道'
-  $('Tip').textContent=hint
-  let html='<h4 style="margin-top:6px">'+label+'</h4>'
+  $('Tip').textContent=tab?'06　/　独占桥面　·　停车换握　·　分人过门　·　独立供电':hint
+  let html=tab?.html||'<h4 style="margin-top:6px">'+label+'</h4>'
   if(local){
    const l=m.clearance07(),fmt=n=>(n*1000).toFixed(2)+' mm'
    const leaf=n=>n===1?'已开':n===0?'闭锁':'动作中'
@@ -193,17 +205,19 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
     kv('最坏停车距离',fmt(l.stop))+kv('扣除公差后制动余量',fmt(l.reserve))+
     '<p style="color:#ff9595">并行保护带差 40 mm。红条内收把分三轮通行。偏心放行上限 50 mm。</p>'
   }
-  if(!q.bed&&!s.waiting&&!job){
+  if(!q.bed&&!s.waiting&&!job&&!s.order06&&!tab){
    if(live&&m.crew.list.length<12)html+='<p>当前仅能原位保护。可依次通过盖亚试住并从 P01 入舰，或切换满编演练。</p>'+btn('admit','试住并接入下一批')
    if(!live)html+='<p>预演布置 · 选起点后召回两人。可逐段推演，腕带和签名须手动确认。</p>'+group(sources.map(([name],i)=>btn('source/'+i,name,i===route?'pick':'')))
    if(live)html+='<p>G06 左舷机务，G04 与 G07 护送，G08 接收。先暂停非必要工单。</p>'+btn('shaft',s.shaft==='main'?'主梯 · 改走备用梯':'备用梯 · 改走主梯')
    html+='<p>'+go('reserve','确认召回 · 预约单床')+'</p>'
   }
+  if(tab&&live&&m.crew.list.length<12)html+=btn('admit','试住并接入下一批')
+  if(tab&&s.order06&&s.note)info(s.note)
   if(s.waiting)html+=kv('待援供氧',Math.ceil(s.limit)+' s')+btn('cancelWait','安全后解除呼援')
   if(p==='reserved')html+=kv('伤员与两人到场',s.escort.length+' / 3')+kv('接收岗',m.crew.list[7].id)
   if(run){
    html+=kv('护送段',run.plan.src+' → '+run.plan.dest)+kv('剩余气量',Math.ceil(r.air)+' s')+kv('窄闸点名',r.cycles+' / '+(run.plan.legs.some(e=>e.a.id==='cb1')?3:'—'))+'<progress value="'+(r.i+1)+'" max="'+r.steps+'"></progress>'
-   if(r.stopped&&!local)html+=group([go('resume','确认复通'),s.spares?btn('refill','核换备用瓶 × 1'):''])
+   if(r.stopped&&!local&&!m.lift06.s.phase)html+=group([go('resume','确认复通'),s.spares?btn('refill','核换备用瓶 × 1'):''])
   }
   if(p==='bed')html+=group([go('match/G06','核腕带 G06'),btn('match/G05','试错带 G05','warn')])
   if(p==='matched')html+=go('send','G04 护送组复诵签出')
@@ -275,6 +289,38 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(!code)return
   const [k,v]=code.split('/'),m=current(),{s,w,q}=m
   info('')
+  if(k==='view06'){
+   focus={target:[0,.78,0],eye:v==='top'?[0,1,.0005]:v==='door'?[.61,.8,-1.21]:[1.21,.95,-.87],width:v==='door'?6:8.7,height:v==='top'?10:v==='door'?4.3:5.7};reset();return
+  }
+  if(k==='site06'||k==='car06'){
+   if(k==='site06')site06=v+'shop';else car06=v
+   if(!live)demo06(['reverse','normal'].includes(s.demo06)?s.demo06:'normal')
+   return show('transfer',live)
+  }
+  if(!live&&k==='demo06'){demo06(v);return show('transfer',false)}
+  if(!live&&k==='step06'){
+   if(!seek06(m,v,.5)){
+    demo06(s.demo06==='reverse'?'reverse':s.demo06==='backup'?'backup':'normal')
+    seek06(lab,v,.5)
+   }
+   lab.s.fit06=false;pause07=true;paint();return
+  }
+  if(!live&&k==='pause06'){pause07=!pause07;if(!pause07)s.fit06=false;paint();return}
+  if(!live&&k==='fix06'){
+   const tag=site06.slice(0,2)
+   if(m.dc.fixLift(tag+'B')){
+    m.tick(5);m.command('cancelWait')
+    m.command('dispatch06',{site:s.source,shaft:'backup',reverse:false});pause07=false;rate=8
+   }
+   paint();return
+  }
+  if(!live&&k==='release06'){m.tick(2);s.note='';pause07=false;rate=8;paint();return}
+  if(k==='order06'&&live){m.command('dispatch06',{site:site06,shaft:car06,reverse:v==='in'});paint();return}
+  if(k==='rescue06'||k==='level06'){
+   if(!live&&k==='level06')m.lift06.s.blackout=false
+   if(m.command(k)&&!live){pause07=false;rate=k==='rescue06'?8:1}
+   paint();return
+  }
   if(k==='aim'&&angles[v]||k==='aim'&&v==='auto'){camera07=v;lastView='';aim();paint();return}
   if(k==='dispatch07'){m.command(k,v==='1');paint();return}
   if(!live&&['run07','mm07'].includes(k)){
@@ -290,6 +336,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(k==='resume'&&!live)pause07=false
   if(k==='close')return close()
   if(k==='page')return show(v)
+  if(k==='practice'&&id==='transfer'&&!lab?.s.demo06)demo06('normal')
   if(k==='practice'||k==='live')return show(id,k==='live')
   if(k==='source'||k==='restart'){practice(k==='source'?+v:route);return show(route>2?'lock':'intake',false)}
   if(k==='walk'){
@@ -304,7 +351,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   else if(k==='switch'){const o=v in w?w:s;o[v]=!o[v]}
   else if(k==='admit')info(home.trial()&&home.admit()?'已从 P01 登舰，等待抵达':home.s.reason)
   else if(k==='export'){
-   const blob=new Blob([JSON.stringify({version,exercise:!live,transfer07:s.last07,doors07:m.dc.escape.state.doors,clock:m.clock(),episode:q,ward:w,watch:m.board.s,legs:s.totals,journey:m.run?.s},null,2)],{type:'application/json'})
+   const blob=new Blob([JSON.stringify({version,exercise:!live,transfer06:s.last06,lift06:m.lift06.s,transfer07:s.last07,doors07:m.dc.escape.state.doors,clock:m.clock(),episode:q,ward:w,watch:m.board.s,legs:s.totals,journey:m.run?.s},null,2)],{type:'application/json'})
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Olympus-AS-049-'+(live?'watch':'practice')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
   }else if(k==='until'&&!live){m.until(+v);return show(+v<18?'duty':'iso')}
   else if(k==='meet'&&!live)m.tick(115)
@@ -314,6 +361,7 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
     m.tick(.5)
     const step=m.run?.step()
     if(m.run?.s.stopped||m.q.phase!=='reserved'&&!step)break
+    if(step?.action==='swap'&&m.run.s.i!==origin)return show('transfer')
     if(step?.kind==='side'&&m.run.s.i!==origin)return show('lift'+step.index)
     if(step?.kind==='cycle'&&step.j===0&&step.label.endsWith('开入闸')&&m.run.s.i!==origin)return show('lock')
     if(step?.door==='A'&&m.run.s.i!==origin)return show('iso')
@@ -338,5 +386,5 @@ export function medicalDesk({renderer,watch,home,medical,guide,chooseRoute,relea
   if(e.code==='Escape'){if(host.classList.contains('clean'))host.classList.remove('clean');else close()}
   if(e.code==='F2'){e.preventDefault();host.classList.toggle('clean')}
  },true)
- return {open,show,draw,advance(dt){if(lab&&!pause07&&(lab.dc.escape.state.call||lab.s.order07||lab.traffic.s.slots.length||lab.traffic.s.returning||lab.run||lab.q.bed||lab.s.training||lab.w.alarm||!lab.w.fan||lab.w.trip||!lab.w.proof))lab.tick(dt*rate)}}
+ return {open,show,draw,advance(dt){if(lab&&!pause07&&(lab.dc.escape.state.call||lab.s.order06||lab.s.waiting||lab.s.order07||lab.traffic.s.slots.length||lab.traffic.s.returning||lab.run||lab.q.bed||lab.s.training||lab.w.alarm||!lab.w.fan||lab.w.trip||!lab.w.proof))lab.tick(dt*rate)}}
 }

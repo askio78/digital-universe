@@ -1,3 +1,4 @@
+import {place06,liftView} from './liftView.js'
 import {shaftView} from './shaftView.js'
 import {ant} from './parts/crew/equipment.js'
 import {floor07,endGrip,spec07} from './shaftLimits.js'
@@ -321,6 +322,7 @@ function staff(g){
  }}
 }
 export function model(scene,id){
+ if(id==='transfer')return liftView(scene,party)
  if(id==='lock')return shaftView(scene,party,place07)
  const root=group(scene)
  const item=id==='duty'?staff(root):id.startsWith('lift')?cabin(root,+id.at(-1)):
@@ -357,6 +359,11 @@ export function clinicalPeople(scene,state,fit){
   const pos=q||{plane:'R01',x:144.6,z:96.35,y:0,angle:P,side:0}
   if(pos.plane!==here.plane||Math.hypot(pos.x-here.x,pos.z-here.z)>23)return
   if(!p){p=party(scene);p.root.traverse(o=>o.layers.set(1))}
+  if(q?.spec06){
+   p.root.visible=true
+   place06(p,q,state.clock(),!(state.run.s.stopped||state.run.s.hold),0,-1.7)
+   return
+  }
   if(q&&state.run.folded&&pos.plane==='axis'&&pos.x>=314&&pos.x<=337&&pos.z>=-10.55&&pos.z<=2){
    p.root.visible=true
    for(const h of p.team)h.root.visible=true
