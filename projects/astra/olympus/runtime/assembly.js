@@ -91,7 +91,7 @@ export function createAssembly(session,late){
  const sections=atlas(camera,orbit,wake,hub=>{
   if(!travelState.deck){travelState.deck=corridor();scene.add(travelState.deck.scene);late.transit.spawn()}
   syncCabins()
-  if(!late.transit.xport.here()&&!above(person)&&!portOps.inside()&&!late.transit.climb.inside())travelState.deck.sync(lift.cabin());travelState.deck.syncEngineering(systems,catalog,late.transit.hot(),grid)
+  if(!late.transit.xport.here()&&!above(person)&&!portOps.inside()&&!late.transit.climb.inside())travelState.deck.sync(lift.cabin());travelState.deck.syncEngineering(systems,catalog,late.transit.hot(),grid,pressure.service12)
   travelState.deck.syncRadial({...late.transit.rail,hub:hub||201,offset:hub?90:0,inDepot:hub===431,refreshStock:true,liveStock:late.freight.mission.live,receiving:null},0)
  },frame,portOps,()=>late.transit.boat.desk.s.home)
  $('areaRoute').onclick=()=>{

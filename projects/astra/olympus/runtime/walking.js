@@ -36,7 +36,7 @@ export function createWalk(session,assembly,transit,freight,bindings,portView,st
  function placeCamera(dt,cam){
   rail.inDepot=aft()&&rail.offset===90&&person.z>=97.15&&Math.abs(localX())<18
   travelState.deck.syncRadial(rail,dt)
-  travelState.deck.syncEngineering(systems,catalog,hot(),grid)
+  travelState.deck.syncEngineering(systems,catalog,hot(),grid,pressure.service12)
   passage.update(lock.chambers[1])
   starboard.update(lock.chambers[-1])
   cam.layers.set(1)
@@ -192,12 +192,15 @@ export function createWalk(session,assembly,transit,freight,bindings,portView,st
     $('inspect').textContent=$('inspect').disabled?'前往 PM-01 排查':engine?'切换至 '+(systems.loop?'A':'B')+' 路 E':'锁座自检 E'
    }
   }
-  const tunnel=inDriveHall()
+  const tunnel=inDriveHall(),m=pressure.service12
+  $('permit12').hidden=bay!==power||!m||!m.operator()&&!tunnel
+  $('permit12').textContent=m?.active()?'12 检修复点':'登记巡检'
+  if(m?.active())screenState.checked=m.s.order.checks.length
   $('tunnel').hidden=bay!==power||!tunnel&&(hot()||z<6.9||z>9.1)
   $('tunnel').textContent=tunnel?'面向动力间':'面向检修廊'
-  if(bay===power&&!tunnel&&z<10)$('info').textContent=hot()?'主机运转或冷却 · 检修廊已封闭':'8 米处左转进 P3、右转到配电台，直行至冷却台'
+  if(bay===power&&!tunnel&&z<10)$('info').textContent=hot()?'主机运转或冷却 · 检修廊已封闭':m?.active()?m.s.alarm||'12 号已锁定点火 · 点「检修复点」查看工单':stations.bypass.active()?'05 接应中 · Shift + Y 选 12 · 配电台旁让行':'在入口登记巡检 · 携工具请按 Shift + Y 选 12 号'
   if(tunnel){
-   $('readout').textContent='P3 检修廊　·　'+(x>611?'抵达三联主机':'距主机 '+Math.ceil(613.08-x)+' 米')
+   $('readout').textContent='P3 检修廊　·　'+(x>611?'抵达三联主机':'距主机 '+Math.ceil(612.8-x)+' 米')
    $('inspect').hidden=x<=611||screenState.checked===3
    $('inspect').textContent='核对 0'+(screenState.checked+1)+' 号机 E'
    $('info').textContent=x>611?'主机安装核对 '+screenState.checked+'/3 · '+(motor.held()?'待检修 '+motor.faults().join('、'):'点火联锁生效'):'点火已锁定 · Shift 加速 · 沿灯带返回动力间'

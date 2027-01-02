@@ -49,6 +49,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
  }
  function ready(){
   if(active())return '05 号工单进行中'
+  if(dc.service12?.busy())return '12 · 动力间检修未清场'
   if(dc.refuge?.active()&&dc.refuge.closure())return '08 · 等候井口交接'
   if(medical?.hold()||medical?.s.training)return '医疗或交班占用'
   if(partner.some(i=>{

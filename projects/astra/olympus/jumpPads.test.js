@@ -38,6 +38,12 @@ for(const rise of [18,24,30])for(const home of commissioned){
   assert.ok(!jump.block,id+' '+jump.block)
   assert.deepEqual(at,{plane:site.plane,x:site.x,z:site.z},id)
   if(id==='EX-01')assert.ok(boat.present()&&Math.abs(person.z)<50&&!boat.passage())
+  if(id==='P3'){
+   assert(site.id==='engine'&&at.x===524&&at.z===8)
+   s.pressure.service12={busy:()=>true,hold:()=>'12 · 检修'}
+   assert.match(padBlock(s,'bridge'),/12/)
+   delete s.pressure.service12
+  }
   if(id==='B1')assert.ok(boat.wing.down&&boat.wing.depth>8)
   if(id==='O1')assert.equal(s.skyLift.height,15)
   if(id.startsWith('ship'))assert.equal(portOps.s.stop,id)

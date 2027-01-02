@@ -4,6 +4,10 @@ export function propulsion(){
  // The three fitted units share one bench. Its aggregate output, power and
  // temperature cannot tell us which assembly failed. Only accept a named report.
  const failed=new Set()
+ // All ignition paths use the original bench and the same occupancy latch.
+ // A new consumer cannot replace a previously wired safety contact.
+ const contacts=new Set()
+ function interlock(blocked){contacts.add(blocked)}
  function report(id){
   if(!p3Names.includes(id)||failed.has(id))return false
   failed.add(id)
@@ -17,7 +21,7 @@ export function propulsion(){
  function phase(name){s.phase=name;s.time=0}
  function toggle(blocked){
   if(s.phase==='待机'){
-   if(!blocked&&!failed.size)phase('预热')
+   if(!blocked&&!failed.size&&![...contacts].some(held=>held()))phase('预热')
   }else if(s.phase!=='冷却')phase('冷却')
  }
  function tick(dt){
@@ -39,6 +43,6 @@ export function propulsion(){
     if(!s.output&&!s.heat)phase('待机')
   }
  }
- return {s,tick,toggle,report,retest,faults:()=>p3Names.filter(id=>failed.has(id)),held:()=>failed.size>0}
+ return {s,tick,toggle,interlock,report,retest,faults:()=>p3Names.filter(id=>failed.has(id)),held:()=>failed.size>0}
 }
 export const driveText=s=>'主推 '+s.phase+' '+Math.round(s.output)+'%'

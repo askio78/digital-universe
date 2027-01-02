@@ -40,6 +40,7 @@ import {damagePanel} from '../damagePanel.js'
 import {damageOps} from '../damageOps.js'
 import {floorPosition} from '../pathfinder.js'
 import {medicalPlant} from '../medicalPlant.js'
+import {service12} from '../service12.js'
 import {passageDesk} from '../passageDesk.js'
 import {ship,stages,rings,ports,library,jets,berth} from '../hull.js'
 import {$} from './session.js'
@@ -133,7 +134,7 @@ export function createStations(session,assembly,transit,freight){
  const show05=mount05(scene,bypass)
  const refuge=refugePlant({chart:()=>guide.current(),crew,dc:pressure,bypass,xport,grid,position,medical,hot})
  refuge.training=kind=>drill08(guide.current(),kind)
- homeWatch.s.bypass=()=>refuge.hold()||bypass.hold()
+ homeWatch.s.bypass=()=>pressure.service12?.hold()||refuge.hold()||bypass.hold()
  const fold=fold09({position,crew,dc:pressure,grid,boat,fleet:antsOnBoard,medical})
  const devices={fold,refuge,bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
   panel:()=>travelState.inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
@@ -151,6 +152,7 @@ export function createStations(session,assembly,transit,freight){
  const guide=walkGuide(trafficState)
  devices.watch=watch;devices.chart=()=>guide.current()
  devices.stock=stock11(devices)
+ devices.service=service12(devices)
  devices.inside=()=>travelState.inside
  const athena=supervisor(devices)
  const zeus=devices.zeus=commandWatch(devices,athena)
@@ -177,7 +179,7 @@ export function createStations(session,assembly,transit,freight){
   ;[cameraState.yaw,cameraState.pitch]=site.look
   travelState.arrivalLook=null
   if(site.plane==='R02')rail.liveStock=rail.delivery.demo?waterRoute.training:mission.live
-  say('已传送 · '+(site.id===dest.id?dest.name:'EX-01 登艇廊')+(site.label==='传送'?'':' · '+site.label))
+  say('已传送 · '+(site.id===dest.id?dest.name:dest.id==='P3'?'动力间 · 需入口登记':'EX-01 登艇廊')+(site.label==='传送'?'':' · '+site.label))
  })
  const hf=forgeDesk({plant:forge,renderer,rig:forgeRig,guide,release,wake,chooseRoute,repair})
  const dm=oreDesk({plant:ore,renderer,position,inside:()=>travelState.inside,guide,wake,release,chooseRoute})
@@ -197,11 +199,12 @@ export function createStations(session,assembly,transit,freight){
  const psDesk=passageDesk({renderer,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
   available:()=>deskAvailable()&&!rfDesk.open()&&!byDesk.open(),
   link(k){
+   if(k==='pmwait'){chooseRoute('grid');guide.post12();if(!guide.walking)guide.toggle();return}
    if(k==='r02post'){chooseRoute('R02');guide.post11();if(!guide.walking)guide.toggle();return}
-   if(['P01','S01','LC-01','B1','Q01','C01','R02','depot','rack4','E02'].includes(k)){chooseRoute(k);if(!guide.walking)guide.toggle();return}
+   if(['engine','P3','grid','P01','S01','LC-01','B1','Q01','C01','R02','depot','rack4','E02'].includes(k)){chooseRoute(k);if(!guide.walking)guide.toggle();return}
    if(k==='flag')return flagDesk.show('gate')
    if(k==='za')return zaDesk.show()
-   if(['01','02','03','04','09','11'].includes(k))return psDesk.show(k,'live')
+   if(['01','02','03','04','09','11','12'].includes(k))return psDesk.show(k,'live')
    if(k==='08')return rfDesk.show('live')
    if(k==='05')return byDesk.show('live')
    asDesk.show(k==='06'?'transfer':k==='07'?'lock':'intake',true)

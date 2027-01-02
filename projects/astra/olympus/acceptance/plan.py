@@ -19,7 +19,7 @@ REL = "projects/astra/olympus/"
 ANCHOR = "v0.44.0"
 BASE = "72ca795f1f998aa924118635bbd133e5eb4d59cd"
 REQUIRED = ("tested", "reused", "safety", "environment", "restore", "backup", "links", "limits")
-GEOMETRY = set("ZEUS FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR".split())
+GEOMETRY = set("ZEUS FRAME G01 M01 M02 R02 RING W05 W06 B1 P-01 FLOW ORE FORGE GAIA MED HAD PORT BERTH HGR DRIVE".split())
 # The application has no imports from reviews/. Keep the independent test fixtures pinned.
 BUILD = ("build-olympus.mjs", "package.json", "package-lock.json", "workbench/ship.js", "workbench/space.js",
          "workbench/program.mjs")
@@ -287,6 +287,9 @@ def commands(result):
     if result["core"] or {"CARGO", "B1", "STOCK", "R02"} & impacted:
         lines.append(f"node {REL}acceptance/stockMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/stockRelease.py")
+    if result["core"] or "DRIVE" in impacted:
+        lines.append(f"node {REL}acceptance/serviceMesh.mjs")
+        lines.append(f"python3 -B {REL}acceptance/serviceRelease.py")
     if result["core"] or "FLAG" in impacted:
         lines.append(f"node {REL}acceptance/bridgeMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/bridgeRelease.py")

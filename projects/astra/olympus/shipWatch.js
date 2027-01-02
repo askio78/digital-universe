@@ -77,6 +77,7 @@ export function shipWatch(devices){
   devices.gaia?.advance(dt)
   devices.fold?.advance(dt)
   devices.stock?.advance(dt)
+  devices.service?.advance(dt)
   devices.medical?.advance(dt,has('life'))
   devices.bypass?.advance(dt)
   devices.zeus?.advance(dt)

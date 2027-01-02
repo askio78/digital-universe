@@ -5,6 +5,7 @@ import {van,distance} from './bypassLimits.js'
 const axis=p=>p&&p.plane==='axis'
 const near=(p,x,z,r)=>axis(p)&&Math.abs(p.x-x)<1.56&&Math.abs(p.z-z)<r
 const inDoor=(p,x,r)=>gates.some(z=>near(p,x,z,r))
+const footClear=(p,base)=>p.x>521&&p.z>=5.8?Math.max(base,1.25):base
 const gallery=p=>axis(p)&&p.x>=238&&p.x<=394&&p.z<=-16.5&&p.z>=-20.5
 const signed=(p,q,z)=>(p.z-z)*(q.z-z)<=0
 
@@ -52,7 +53,7 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
   if(!on())return {dx,dz}
   if(locked&&!inside(p)&&(inside(q)||links.some(x=>Math.abs(x-q.x)<1.8&&p.z>gates[0]&&q.z<gates[0]+.56&&dz<0)))return {dx:0,dz:0}
   for(const a of [...travellers(),...crew.list.filter(a=>a.route08).map(a=>a.route08).filter(axis)]){
-   const clearance=a.van?1.56:1.02
+   const clearance=a.van?1.56:footClear(a,1.02)
    if(distance(q,a)<clearance&&distance(q,a)<distance(p,a))return {dx:0,dz:0}
   }
   return {dx,dz}
@@ -92,11 +93,11 @@ export function traffic05({dc,way,crew,position,travellers,park,active,frozen}){
   const q={...p,x:p.x+(to.x-p.x)*scale,z:p.z+(to.z-p.z)*scale}
   if(!clear(p,q))return 0
   if(!a.order08&&crew.list.some(b=>b.route08&&axis(b.route08)&&distance(b.route08,q)<1.1&&distance(b.route08,q)<distance(b.route08,p)))return 0
-  if(!a.order05&&travellers().some(t=>distance(t,q)<(t.van?2.12:1.18)&&distance(t,q)<distance(t,p)))return 0
+  if(!a.order05&&travellers().some(t=>distance(t,q)<(t.van?2.12:footClear(t,1.18))&&distance(t,q)<distance(t,p)))return 0
   return dt
  }
  function obstacle(p,q,car){
-  return others().some(a=>distance(a,q)<(car?2.1:1.06)&&distance(a,q)<distance(a,p)-1e-9)
+  return others().some(a=>distance(a,q)<(car?2.1:footClear(q,1.06))&&distance(a,q)<distance(a,p)-1e-9)
  }
  function hatch(i,p){
   const [x,z]=hatches[i]

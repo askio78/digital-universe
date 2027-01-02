@@ -4,6 +4,11 @@ export const bays=[
  {x:268,d:-1,name:'B1'},{x:364,d:-1,name:'B2'},
  {x:524,d:1,name:'动力间'}
 ]
+// Two standing positions beside the existing PM-01 console. Keep the
+// centre line free all the way to the cooler (the 05 team walks past it).
+export const turnout12=Object.freeze({x:522.68,z:8.47})
+export const duty12=Object.freeze({x:522.72,z:6.68})
+export const crew12=(a,node)=>a.i===8&&node?.id==='grid'?{...node,...duty12}:node
 export const power=4
 export const inTunnel=p=>p.y===0&&p.x>526.14&&p.z>=6.65&&p.z<=9.35
 export function engineering(grid){
@@ -20,9 +25,10 @@ export function engineering(grid){
   s.slots=next.slice()
   return true
  }
- function step(p,dx,dz,locked=false){
+ function step(p,dx,dz,locked=false,entry){
   function valid(x,z){
-   if(!locked&&x>=526&&x<=613.08&&z>=6.79&&z<=9.21)return true
+   if(entry&&!entry.allow(p,x,z))return false
+   if((!locked||entry&&inTunnel(p)&&x<=p.x)&&x>=526&&x<=613.08&&z>=6.79&&z<=9.21)return true
    if(Math.abs(z)<=1.2)return x<=527.4
    return bays.some(({x:a,d},i)=>{
     const r=z*d

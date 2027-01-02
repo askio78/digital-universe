@@ -1,4 +1,4 @@
-import * as T from 'three'
+import {hardware12} from './serviceHardware.js'
 export function serviceDrive(scene,box,label){
  const dark=0x111d2c,metal=0x465b6b,white=0xe4fbff,amber=0xf87a36
  for(let i=0;i<22;i++){
@@ -24,8 +24,7 @@ export function serviceDrive(scene,box,label){
   label('0'+(i+1),613.53,.17,z,.66,.21,-Math.PI/2)
   for(let j=0;j<6;j++)box(j<4?0x6dd8ff:amber,613.52,-.23-j*.09,z,.04,.042,.55)
  }
- const gate=new T.Mesh(new T.BoxGeometry(.12,3.2,3.4),new T.MeshBasicMaterial({color:0x354759}))
- gate.position.set(526.66,-.1,8);scene.add(gate)
+ const gate=hardware12(scene)
  label('P3  /  检修通道',526.46,1.21,8,2.5,.42,-Math.PI/2)
- return locked=>gate.visible=locked
+ return (locked,entry)=>gate.sync(entry,locked)
 }

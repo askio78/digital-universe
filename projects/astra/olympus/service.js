@@ -97,8 +97,8 @@ export function service(scene,box,label){
    map.needsUpdate=true
   }
  })
- return (s,catalog,locked,grid)=>{
-  gate(locked)
+ return (s,catalog,locked,grid,entry)=>{
+  gate(locked,entry)
   live.forEach((m,i)=>m.color.setHex(grid?loopLamp(grid,i):s.loop===i?0x56e8f3:0x344858))
   stations.forEach(update=>update(s,catalog,grid))
  }

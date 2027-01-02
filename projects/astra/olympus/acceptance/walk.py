@@ -45,6 +45,11 @@ id => {
    check(before.visited.includes(id),'arrival missing')
    return {id,seconds:before.clock-start.clock,maxWalk,minZ}
   }
+  if(id==='P3'&&$('courseNote').textContent.includes('登记巡检')){
+   check(!$('permit12').hidden,'PM-01 control not in reach')
+   $('permit12').click()
+   check(q.stock().service.active(),'operator not registered')
+  }
   if($('courseNote').textContent.startsWith('请按 E'))$('cycle').click()
   q.tick()
   const after=q.read()
@@ -96,7 +101,7 @@ PADS = r"""
   q.tick();q.tick()
   const b=document.querySelector('[data-pad="'+n.id+'"]')
   if(b.disabled){off.push(n.id);continue}
-  const dest=['EX-01','equipment'].includes(n.id)?points.find(k=>k.id==='gangway'):n
+  const dest=n.id==='P3'?points.find(k=>k.id==='engine'):['EX-01','equipment'].includes(n.id)?points.find(k=>k.id==='gangway'):n
   b.click();q.tick();q.tick()
   const p=q.transit().at
   const dz=/lift|rescue|pc-axis/.test(n.id)?Math.sign(n.z)*.91:dest.z

@@ -86,7 +86,7 @@ export function createMovement(session,assembly,transit,freight,stations){
    else boat.walk(dx,boat.inWing()?pace09(person,dz,dt):dz,monitor.inFlight())
   }
   else if(atRing())tram.step(0,dx,dz,true,ringAngle())
-  else if(eng.near(person)>=0)eng.step(person,dx,dz,hot())
+  else if(eng.near(person)>=0)eng.step(person,dx,dz,hot(),pressure.service12)
   else if(backup.handles(dz))backup.step(dx,dz)
   else lift.step(0,dx,dz)
   return {cam,dx,dz}

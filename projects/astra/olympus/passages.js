@@ -277,8 +277,8 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  link('engine',add('grid',servicePoints.grid.x,servicePoints.grid.z))
  place(9,'grid','PM-01 · 普罗米修斯配电台','E 操作电源、支路与热控')
  link('engine',add('P3',612,8))
- place(9,'engine','动力间 · 主机控制','热态时检修廊自动锁定')
+ place(9,'engine','动力间 · 主机控制','登记单人巡检，或在通行台领取工具车')
  place(9,'cool','动力间 · 冷却总管','E 切换冷却回路')
- place(9,'P3','P3 · 三联主机检修','E 逐台检查，人员在廊内时锁定点火')
+ place(9,'P3','P3 · 三联主机检修','E 逐台检查，返程后在 PM-01 复点解锁')
  return {nodes,segments,places,fit,home}
 }

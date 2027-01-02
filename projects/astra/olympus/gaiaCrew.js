@@ -1,3 +1,4 @@
+import {crew12} from './engineering.js'
 import {escape11} from './stockCrew.js'
 import {anchor09,stair09} from './fold09.js'
 import {liftState} from './lift.js'
@@ -100,6 +101,10 @@ export function crewWatch(chart,dc,env={}){
     }
     const chamber=alarm==='M02'&&['cm2','co2'].includes(e.to.id)
     let cost=e.cost
+    if(a.i===8&&(n.id==='grid'||e.to.id==='grid')){
+     const u=crew12(a,n),v=crew12(a,e.to)
+     cost=Math.hypot(u.x-v.x,u.z-v.z)
+    }
     if(n.walkX09||e.to.walkX09){
      const u=anchor09(n),v=anchor09(e.to)
      cost=stair09(u,v)?.cost??Math.hypot(u.x-v.x,u.z-v.z)
@@ -122,7 +127,7 @@ export function crewWatch(chart,dc,env={}){
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
    const step=traffic&&!cab&&Math.min(n.x,to.x)<337&&Math.max(n.x,to.x)>317&&n.plane==='axis'&&e.kind==='walk'?traffic.walk(a,location(a),to,dt):cab?cab.passage(a,n,to,e,dt):dc.flag&&n.plane==='bridge'?dc.flag.crewStep(a.r.id,location(a),to,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
    const room=dc.lift06?.s.site&&e.kind==='walk'?dc.lift06.walk(location(a),to,step,e):step
-   const safe=dc.bypass?.on()&&e.kind==='walk'?dc.bypass.crewStep(a,location(a),to,room):room
+   const safe=dc.bypass?.on()&&e.kind==='walk'?dc.bypass.crewStep(a,location(a),crew12(a,to),room):room
    const allow=dc.fold09&&e.kind==='walk'?dc.fold09.step(a,location(a),to,safe):safe
    if(allow<dt)a.status='等候互锁闸'
    e.t+=allow
@@ -150,6 +155,7 @@ export function crewWatch(chart,dc,env={}){
   if(a.yield07)return dc.escape.traffic.at(a.yield07)
   const at=id=>{
    const node=anchor09((map??chart()).nodes.get(id))
+   if(id==='grid')return crew12(a,node)
    if(id==='R02'&&a.exit11)return {...node,z:escape11}
    if(id==='E02')return {...node,x:node.x+(a.i===2?-.62:.62)}
    if(!dc.front04)return node

@@ -4,12 +4,13 @@ import {trafficStyle} from './trafficStyle.js'
 import {displayTime} from './gaiaCrew.js'
 import {station01,station02} from './bridgeStation.js'
 import {station03} from './evaStation.js'
+import {station12} from './serviceStation.js'
 import {station11} from './stockStation.js'
 import {station09} from './inspectionStation.js'
 import {station04} from './frontStation.js'
 // A single shared instrument for the passage stations. It never drives the
 // ship clock; a scenario's private clock runs only while the desk is visible.
-const stations={'01':station01,'02':station02,'03':station03,'04':station04,'09':station09,'11':station11}
+const stations={'01':station01,'02':station02,'03':station03,'04':station04,'09':station09,'11':station11,'12':station12}
 const v=(...p)=>new T.Vector3(...p)
 const mark=(node,x)=>{if(node.textContent!==String(x))node.textContent=x}
 const html=(node,s)=>{if(node._last!==s){node.innerHTML=s;node._last=s}}

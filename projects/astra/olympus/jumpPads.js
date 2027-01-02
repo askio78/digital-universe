@@ -16,7 +16,7 @@ import {faceStop} from './walkGuide.js'
 export function jumpSite(map,id){
  const node=map.nodes.get(id)
  if(stations.includes(id)||id==='asBed'||!node?.name||id.endsWith('-out'))return
- const n=['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
+ const n=id==='P3'?map.nodes.get('engine'):['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
  const {plane,x}=anchor09(n)
  let z=n.z,y=0,label='传送'
  if(plane==='hades')y=apron
@@ -28,12 +28,13 @@ export function jumpSite(map,id){
   z=.91*Math.sign(z)
   label='梯前'
  }
+ if(id==='P3')label='检修门外'
  if(n.id==='gangway')label='门前'
  const look=id==='rescueLift'?[-Math.PI/2,0]:faceStop(n)||(
   id==='pc-axis'||id==='S01'?[-Math.PI/2,0]:
   id==='P01'||id==='LC-01'||id==='depot'?[Math.PI/2,0]:
   id==='starboard'?[-Math.PI/2,0]:id==='port'?[Math.PI/2,0]:
-  id==='g387'||id==='P3'?[Math.PI,0]:
+  id==='P3'?[0,0]:id==='g387'?[Math.PI,0]:
   /^K|^H[LR]lift/.test(id)?[Math.sign(z)*Math.PI/2,-.05]:
   id.startsWith('room')?[Math.sign(z-100)*Math.PI/2,-.12]:[0,-.06])
  return {x,y,z,plane,look,label,id:n.id}
@@ -43,6 +44,7 @@ export function jumpHold(s){
  if(s.rail?.clinic?.state?.mobile||s.rail?.clinic?.state?.occupied)return '医疗转运在途 · 保持救援通道畅通'
  if(s.mission?.live?.forgeCargo)return '封匣随身 · 请沿主轴步行送至 M02，禁止传送'
  if(pressure.cores&&(pressure.cores.abnormal()||pressure.cores.unsafe()||pressure.cores.locate(floorPosition(s)).b))return '计算舱与前室须步行通过'
+ if(pressure.service12?.busy())return pressure.service12.hold()
  if(pressure.stock11?.booked())return '11 · 等待后环交接与复闭'
  if(pressure.fold09?.occupied())return '09 · 请沿折返梯实走至清洁侧'
  if(pressure.refuge?.hold())return '08 · 人员名额保证中，请步行完成交接'

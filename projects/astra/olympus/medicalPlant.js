@@ -94,6 +94,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  }
  function command(k,arg){
   s.note=''
+  if(['dispatch06','dispatch07'].includes(k)&&dc.service12?.unit())return tell('12 · 工具车未回，MYR-13 尚在检修')
   if(['dispatch06','dispatch07'].includes(k)&&dc.stock11?.active())return tell('11 · MYR-13 正在交接，等待归位')
   if(['reserve','dispatch06','dispatch07','train','release'].includes(k)&&crew.list.some(a=>a.order09))return tell('09 · 等待巡检员原路撤回')
   if(['reserve','dispatch06','dispatch07','train','release'].includes(k)&&crew.list.some(a=>[3,5,6,7,10].includes(a.i)&&(a.order02||a.leave02||a.route02)))return tell('02 · 接收员尚未交回')

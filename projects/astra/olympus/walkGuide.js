@@ -1,3 +1,4 @@
+import {turnout12} from './engineering.js'
 import {checkpoint11,escape11} from './stockCrew.js'
 import {passages,gap} from './passages.js'
 import {floorPosition,pathsTo,itinerary,nextLeg,changeName,direction,restriction,movement} from './pathfinder.js'
@@ -30,7 +31,7 @@ export function faceStop(target){
 }
 export function walkGuide(s){
  const {person,portOps,boat,lock,lift,lookout,tram,climb,pressure,backup}=s
- let revision=-1,post11=false
+ let revision=-1,post11=false,post12=false
  let assisted=false,map,path,walking=false,last,stall=0,note='',previous='ax100',lastVisit='ax100'
  const visited=new Set()
  function current(){
@@ -49,7 +50,7 @@ export function walkGuide(s){
   assisted=false;walking=false;last=null;stall=0;note=reason
  }
  function select(id){
-  post11=false
+  post11=post12=false
   stop()
   if(!id){path=null;return}
   const graph=current()
@@ -84,6 +85,12 @@ export function walkGuide(s){
   const waiting=movement(s)
   if(waiting)return {hint:waiting,wait:true}
   const p=floorPosition(s)
+  if(post12&&id==='grid'&&p.plane==='axis'&&p.x>=522.49&&p.x<=524.14&&p.z>=7.5&&p.z<=11.45){
+   const hint='12 · 配电台旁让行线'
+   if(gap(p,turnout12)<=.015){stop(hint);return {block:true,hint:hint+'已到位 · 等候双人交接'}}
+   const to=Math.abs(p.x-turnout12.x)>.01?{x:turnout12.x,z:p.z}:turnout12
+   return {leg:{kind:'walk',to},p,left:gap(to,p),hint,angle:Math.atan2(to.z-p.z,to.x-p.x)}
+  }
   if(p.plane==='R02'&&p.z>=97.65&&p.z<=101.4&&p.x>=423.5&&p.x<432){
    const side=(to,hint)=>({leg:{kind:'walk',to},p,left:gap(to,p),hint,angle:Math.atan2(to.z-p.z,to.x-p.x)})
    if(pressure?.s.id==='R02'&&pressure.stock11?.booked()&&p.x<430.97){
@@ -116,6 +123,12 @@ export function walkGuide(s){
   const {to}=leg
   const req={leg,p,left,anchor,angle:Math.atan2(to.z-p.z,to.x-p.x),
    hint:direction(p,to)+' · '+Math.ceil(gap(p,to))+' m'}
+  if(id==='P3'&&p.plane==='axis'&&pressure?.service12&&p.x>522.85&&Math.abs(p.z-8)<.55){
+   const m=pressure.service12,j=m.s.order
+   if(!j)return {...req,confirm:true,hint:m.problem(false)||'请在 PM-01 登记巡检'}
+   if(m.s.alarm||j.withdraw||j.recover)return {...req,confirm:true,hint:'请回 PM-01 复点，禁止继续入廊'}
+   if(m.s.gate!==1)return {...req,wait:true,hint:'等待检修门全开'}
+  }
   const u=Math.abs(p.z)
   if(Math.abs(p.x-PORT)<1.2&&u>22.9){
    const outward=to.z*Math.sign(p.z)>u,mode=lock.s.mode
@@ -187,6 +200,6 @@ export function walkGuide(s){
   const legs=itinerary(path,step.anchor)
   return legs.filter(e=>e.kind!=='walk').map(changeName)
  }
- return {current,select,post11(){post11=true},toggle,stop,drive,view,outline,visited,
+ return {current,select,post11(){post11=true},post12(){post12=true},toggle,stop,drive,view,outline,visited,
   get previous(){return previous},get target(){return path?.end},get walking(){return walking}}
 }

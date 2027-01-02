@@ -9,7 +9,7 @@ export const ratings=Object.freeze({
  inletK:405,floorK:345,sinkK:3,heatCapacity:5.8,engineLag:9,
  warnK:466,tripK:493,resetK:443,emissivity:.88,bankArea:4000,
  emergencyArea:4900,emergencyLimit:11,
- testMW:6,spareMW:3
+ testMW:6,spareMW:3,toolW:75
 })
 // Loads are picked up in priority order. Below the emergency tie no circuit
 // can consume the UPS or the independent auxiliary generator.
@@ -53,7 +53,7 @@ export function demands(v={}){
   line:.03+.48*rate('line'),
   cargo:.12+1.55*rate('cargo'),
   water:.08+Math.min(.145,n('flow'))+.36*rate('delivery')+.38*Math.min(13,n('water')),
-  shop:.09+((v.gaia?.charge||0)+(v.gaia?.work||0))/1e6+.88*Math.min(2,n('shops'))+(v.repair ? .38:0)+Math.max(0,Math.min(.88,n('forge'))),
+  shop:.09+Math.max(0,Math.min(ratings.toolW,n('toolWatts')))/1e6+((v.gaia?.charge||0)+(v.gaia?.work||0))/1e6+.88*Math.min(2,n('shops'))+(v.repair ? .38:0)+Math.max(0,Math.min(.88,n('forge'))),
   pilot:Math.min(.060,Math.max(0,n('pilot'))),
   hades:Math.min(.54,Math.max(0,n('hades'))),
   scan:.16,
