@@ -45,8 +45,11 @@ function departure(g,pos,angle,title,stop){
  const end=group(g,'舱门框',...pos,angle)
  build(end,b=>{
   for(const s of both){
-   b(steel,1.47*s,-.04,0,.91,3.58,.5)
-   b(orange,1.06*s,-.52,0,.137,2.36,.54)
+   // Split the jamb around the two real sliding pockets.
+   for(const d of both){
+    b(steel,1.47*s,-.04,.202*d,.91,3.58,.096)
+    b(orange,1.06*s,-.52,.211*d,.137,2.36,.118)
+   }
    for(const d of both){
     b(ice,1.04*s,-.52,d*.279,.042,2.24,.028)
     b(ink,1.44*s,-.16,d*.26,.37,.85,.085)
@@ -58,15 +61,15 @@ function departure(g,pos,angle,title,stop){
  })
  // A second pair of leaves seals the station when its car is away.
  end.userData.platform=stop
- for(const side of both){
-  const gate=group(end,'站台联锁门')
-  gate.userData.side=side
+ for(const side of both)for(let i=0;i<2;i++){
+  const gate=group(end,'站台联锁门',0,0,i?.068:-.068)
+  gate.userData.side=side;gate.userData.panel=i
   build(gate,b=>{
-   b(blue,0,-.5,0,.994,2.43,.13)
-   b(steel,0,-.42,0,.81,1.97,.16)
-   b(orange,-side*.46,-.52,0,.064,2.34,.2)
-   b(ink,0,.02,0,.68,.59,.184)
-   b(amber,0,.02,0,.42,.057,.205)
+   b(blue,0,-.477,0,.494,2.262,.062)
+   b(steel,0,-.42,0,.43,1.97,.076)
+   b(orange,-side*.211,-.486,0,.064,2.241,.088)
+   b(ink,0,.02,0,.35,.59,.096)
+   b(amber,0,.02,0,.25,.057,.106)
   })
  }
  label(end,0,1.18,.269,3.19,title,0)
@@ -90,34 +93,34 @@ function car(parent,i){
   build(frame,b=>{
    b(blue,0,1.08,1.646,3.3,.78,.16)
    for(const d of both){
-    b(light,d*1.26,-1.04,1.646,.61,1.46,.16)
-    b(orange,d*1.5,-.42,1.53,.12,2.53,.15)
-    b(steel,d*1.004,-.48,1.633,.088,2.49,.12)
-    b(ice,d*1.004,.12,1.56,.038,.81,.018)
-    b(steel,d*1.251,-.29,1.59,.51,.056,.18)
+    b(light,d*1.26,-1.04,1.49,.61,1.46,.082)
+    b(orange,d*1.475,-.42,1.409,.12,2.53,.074)
+    b(steel,d*1.004,-.48,1.485,.088,2.49,.106)
+    b(ice,d*1.004,.12,1.423,.038,.81,.018)
+    b(steel,d*1.251,-.29,1.467,.51,.056,.134)
    }
    b(white,0,.7,1.526,1.92,.033,.041)
   })
   label(frame,0,1.04,1.54,2.72,i?'0'+(i+1)+'   /   '+berthNames[i]+'接驳':'L03   /   舰腹母港')
-  for(const d of both){
-   const door=group(frame,'联锁移门')
+  for(const d of both)for(let k=0;k<2;k++){
+   const door=group(frame,'联锁移门',0,0,k?1.702:1.596)
    build(door,b=>{
-    b(blue,0,-1.04,1.69,.983,1.34,.085)
-    b(steel,0,-.84,1.64,.77,.65,.04)
-    b(ink,0,-.82,1.61,.67,.51,.03)
-    b(steel,0,.62,1.68,.984,.11,.11)
-    for(const h of both)b(light,h*.438,.15,1.68,.065,.95,.086)
-    b(orange,-.461*d,-.53,1.62,.056,2.29,.043)
-    for(let k=0;k<4;k++)b(steel,0,-.7-.084*k,1.586,.51,.02,.019)
-    b(amber,0,-.408,1.6,.755,.027,.06)
+    b(blue,0,-.992,0,.476,1.346,.056)
+    b(steel,0,-.84,0,.353,.65,.064)
+    b(ink,0,-.82,0,.287,.51,.074)
+    b(steel,0,.61,0,.477,.105,.074)
+    for(const h of both)b(light,h*.194,.15,0,.061,.949,.059)
+    b(orange,-.202*d,-.53,0,.056,2.27,.063)
+    for(let n=0;n<4;n++)b(steel,0,-.7-.084*n,-.038,.184,.02,.012)
+    b(amber,0,-.408,-.036,.319,.027,.017)
    })
-   controls.push({door,d,j})
+   controls.push({door,d,j,k})
   }
  }
  return {g,update({at,stop,open}){
   g.position.set(...at)
   const face=exits[stop]===0?1:exits[stop]<0?2:0
-  for(const {door,d,j} of controls)door.position.x=d*(.493+(face===j?open:0))
+  for(const {door,d,j,k} of controls)door.position.x=d*(.24+.48*k+(face===j?open:0)*(.951-.48*k))
  }}
 }
 function floor(b,halfW,start,end,count,accent){
@@ -149,12 +152,12 @@ function rack(b,d,w,z,color){
 }
 function service(parent){
  const g=group(parent,'短颈检修层',316,neck.shopY,0)
- departure(g,[2,0,-2.27],0,'L03   /   主轴与弧顶','service')
+ departure(g,[2,0,-2.21],0,'L03   /   主轴与弧顶','service')
  const deck=group(g,'检修走道',0,0,0,half)
  build(deck,b=>{
-  floor(b,2.63,-12.82,12.82,12,ice)
+  floor(b,2.47,-12.82,12.82,12,ice)
   for(const d of both){
-   for(const [l,r] of d>0?[[-13,.22],[3.78,13]]:[[-13,13]]){
+   for(const [l,r] of d>0?[[-13,.10],[3.90,13]]:[[-13,13]]){
     const n=r-l,m=(r+l)/2
     b(ink,d*2.61,0,m,.165,3.47,n)
     for(let u=l+.41;u<r-.26;u+=1.32){
@@ -185,24 +188,24 @@ function gallery(parent,i){
  const side=i===1?1:-1
  const g=group(parent,berthNames[i]+'密封登舰廊',316,-47,side*37,side===1?0:Math.PI)
  const accent=i===1?ice:green
- departure(g,[0,0,2.156],0,'L03   /   环轨接驳舱',i===1?'port':'starboard')
- departure(g,[0,0,22.844],Math.PI,'0'+(i+1)+'   /   '+(i===1?'行星登陆舰':'工程资源舰'),'dock'+i)
+ departure(g,[0,0,2.25],0,'L03   /   环轨接驳舱',i===1?'port':'starboard')
+ departure(g,[0,0,22.75],Math.PI,'0'+(i+1)+'   /   '+(i===1?'行星登陆舰':'工程资源舰'),'dock'+i)
  build(g,b=>{
-  floor(b,2.53,1.742,23.258,8,accent)
+  floor(b,2.53,1.93,23.07,8,accent)
   for(const d of both){
    b(steel,d*2.54,-1.21,12.5,.17,1.05,21.27)
    b(light,d*2.54,1.27,12.5,.17,.76,21.27)
    b(ink,d*2.26,-.59,12.5,.12,.088,21.23)
    b(accent,d*2.165,-.57,12.5,.055,.046,21.23)
    for(let j=0;j<=8;j++){
-    const z=1.88+j*2.655
+    const z=2.10+j*2.60
     b(steel,2.46*d,0,z,.36,3.24,.202)
     b(ivory,2.24*d,0,z,.11,3.25,.29)
     b(orange,2.158*d,.45,z,.095,.93,.21)
     b(white,2.1*d,.715,z,.044,.15,.148)
     b(steel,0,1.38,z,4.51,.17,.27)
    }
-   for(const z of [1.975,23.025])b(steel,d*2.18,0,z,.65,3.35,.32)
+   for(const z of [2.14,22.86])b(steel,d*2.18,0,z,.65,3.35,.32)
   }
  })
  return g
@@ -237,19 +240,29 @@ function salon(parent,code,title,accent,stop){
  const cabin=stop.startsWith('ship')
  const g=group(parent,title,0,0,0,half)
  const l=cabin?14.57:18.9,w=cabin?3.64:4.57
- departure(g,[0,0,2.145],0,cabin?'返回母港  /  登舰梯':'L03   /   环轨接驳舱',stop)
+ const frame=departure(g,[0,0,cabin?2.25:1.988],0,cabin?'返回母港  /  登舰梯':'L03   /   环轨接驳舱',stop)
+ if(!cabin)frame.scale.z=.375
  build(g,b=>{
-  floor(b,w,1.73,l,cabin?6:8,accent)
+  floor(b,w,1.93,l,cabin?6:8,accent)
   b(blue,0,0,l,w*2,3.56,.25)
   b(ink,0,-.02,l-.16,5.86,3.35,.21)
   b(steel,0,.085,l-.32,5.54,2.39,.27)
   b(black,0,.085,l-.53,5.32,2.29,.19)
   for(const d of both){
-   b(blue,d*w,0,l/2, .24,3.52,l)
-   b(blue,d*(w+1.76)/2,0,2.08,w-1.69,3.46,.54)
-   b(orange,d*(w-.37),-1.23,l/2,.31,.64,l)
-   b(white,d*(w-.45),1.29,l*.53,.18,.115,l-.98)
+   b(blue,d*w,0,(l+1.93)/2,.24,3.52,l-1.93)
+   b(blue,d*(w+1.8)/2,0,cabin?2.22:2.015,w-1.74,3.46,cabin?.54:.16)
+   b(orange,d*(w-.37),-1.23,(l+1.93)/2,.31,.64,l-1.93)
+   b(white,d*(w-.45),1.29,(l+2.06)/2,.18,.115,l-2.06)
    b(accent,d*2.77,-.03,l-.4,.08,2.34,.22)
+   if(!cabin){
+    // Keep the rear load braces and both keel ribs behind the handrail.
+    const upper=stop==='hall',left=upper?9.98:7.02,right=l-1.06
+    const rail=(upper?2.45:3.04)*d
+    for(let j=0;j<5;j++)b(steel,rail,-1.19,left+j*(right-left)/4,.095,.99,.093)
+    b(ink,rail,-.73,(right+left)/2,.108,.147,right-left+.1)
+    b(amber,rail,-.642,(right+left)/2,.104,.03,right-left+.11)
+    b(orange,rail*.88,-1.669,(right+left)/2,.06,.017,right-left+.14)
+   }
    for(let k=0;k<(cabin?6:8);k++){
     const a=3+k*2
     b(steel,d*(w-.23),0,a,.28,3.37,.277)
@@ -307,8 +320,8 @@ export function portCabins(scene,ops){
  const track=group(root,'竖井导轨')
  build(track,b=>{
   for(const d of both){
-   b(steel,318+2.09*d,-8.65,-4.4,.2,17.5,.19)
-   for(let j=1;j<16;j++)b(j%4?ice:amber,318+1.98*d,-j,-4.4,.09,.068,.5)
+   b(steel,318+1.90*d,-9.19,-4.4,.079,18.48,.19)
+   for(let j=1;j<16;j++)b(j%4?ice:amber,318+1.86*d,-j,-4.4,.09,.068,.5)
   }
  })
  const gates=[]
@@ -323,7 +336,7 @@ export function portCabins(scene,ops){
   const {fit}=ops.s
   if(fit!==old){
    if(!guides.has(fit.rise)){
-    const guideway=guide(root,fit.rail);layer(guideway)
+    const guideway=guide(root,fit.rail);guideway.userData.rise=fit.rise;layer(guideway)
     guides.set(fit.rise,guideway)
    }
    for(const [n,r] of guides)r.visible=n===fit.rise
@@ -335,7 +348,8 @@ export function portCabins(scene,ops){
   })
   for(const {leaf,stop,side} of gates){
    const opening=at.find(s=>s.stop===stop)?.open||0
-   leaf.position.x=side*(.497+opening*1.016)
+   const k=leaf.userData.panel
+   leaf.position.x=side*(.249+.501*k+opening*(1.01-.501*k))
    leaf.visible=opening<1
   }
   rooms.forEach((room,i)=>{

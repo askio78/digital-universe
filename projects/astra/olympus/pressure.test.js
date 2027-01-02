@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import {pressure,cleanAir} from './pressure.js'
-import {gatePoint,qAt,gateTolerance as R,reserve} from './pressureSpec.js'
+import {gatePoint,qAt,gateTolerance,reserve} from './pressureSpec.js'
 import {clipMotion,edgeOpen,chamberHint,closedStop} from './pressureBoundary.js'
 import {passages} from './passages.js'
 import {demands,ratings} from './powerSpec.js'
@@ -21,9 +21,11 @@ for(const rise of [18,24,30])for(const kind of ['leak','fire','isolate']){
  const map=passages(fittings(rise)),dc=pressure(map.fit)
  assert.equal(dc.zones.length,21)
  for(const z of dc.zones)for(const [i,g] of z.gates.entries()){
+  const R=g.tolerance??gateTolerance
+  assert.equal(R,/^C[0-3]$/.test(z.id)?.76:.56)
   const at=q=>place(g,q),p=at(g.length+1)
   assert.ok(z.contains(p),z.id)
-  for(const q of [-R,0,.5,g.length,g.length+R/2])assert.ok(!dc.isolate(z.id,kind,at(q)))
+  for(const q of [-R+1e-7,-gateTolerance,0,.5,g.length,g.length+R/2,g.length+R-1e-7])assert.ok(!dc.isolate(z.id,kind,at(q)))
   assert.ok(dc.isolate(z.id,kind,p))
   assert.ok(dc.s.masked&&!dc.isolate(z.id,kind,p))
   const t=dc.state(),c=t.gates[i]

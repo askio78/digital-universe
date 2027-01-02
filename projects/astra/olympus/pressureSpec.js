@@ -43,6 +43,10 @@ const near=(x,y,w=2)=>Math.abs(x-y)<w
 export const qAt=(g,p)=>g.d*(p[g.axis]-g[g.axis])
 export const crossAt=(g,p)=>g.axis==='x'?p.z-g.z:p.x-g.x
 export const gatePoint=(g,q=0)=>[g.x+(g.axis==='x'?g.d*q:0),g.y,g.z+(g.axis==='z'?g.d*q:0)]
+// Allow 610 mm for the turning crew member and 120 mm for a DC leaf.
+// Keep the old buffer volume and align the safe end outside the car.
+export const portFace=2.415
+const harbourGate=(...args)=>({...gate(...args),tolerance:.76})
 export const gateBox=g=>[...gatePoint(g,g.length/2),...(g.axis==='x'?[g.length+.32,3.4,g.width]:[g.width,3.4,g.length+.32])]
 export const hangarZone=(d,y)=>prefix(d)+(levels.indexOf(y)+1)
 export const sealZ=7.25
@@ -86,11 +90,11 @@ export function compartments(fit,gaia=false){
  add('PM','PM-01 · 动力检修',749,'grid','dc2',gate('axis',524,0,2.56,'z',1,3.05,3.03),p=>p.plane==='axis'&&p.x>518&&p.z>=2.56)
  for(const [stop,id,name,target] of [['hall','C0','弧顶厅','hall'],['lower','C1','01 安全厅','safety01']]){
   const [x,y,z]=fit.sites[stop],plane='port-'+stop
-  add(id,'母港 · '+name,349,target,'dc1',gate(plane,x+1.67,y,z,'x',1,2.76,6.91),p=>p.plane===plane&&p.x>=x+1.67,{stop})
+  add(id,'母港 · '+name,349,target,'dc1',harbourGate(plane,x+portFace,y,z,'x',1,2.76,6.91),p=>p.plane===plane&&p.x>=x+portFace,{stop})
  }
  for(const [i,stop,d] of [[1,'port',1],[2,'starboard',-1]]){
   const [x,y,z]=fit.sites[stop],plane='port-'+stop
-  add('C'+(i+1),'母港 · 0'+(i+1)+' 登舰廊',298,stop,'dc1',gate(plane,x,y,z+3.6*d,'z',d,3.88,4.14),
+  add('C'+(i+1),'母港 · 0'+(i+1)+' 登舰廊',298,stop,'dc1',harbourGate(plane,x,y,z+3.6*d,'z',d,3.88,4.14),
    p=>p.plane===plane&&(p.z-z)*d>=3.6||p.plane==='port-dock'+i||p.plane==='port-ship'+i,{stop})
  }
  add('HAD','HAD-01 · 清洁廊',1510,'had1','dc1',
@@ -120,7 +124,7 @@ export function inThroat(g,p,margin=0){
  return p.plane===g.plane&&Math.abs(crossAt(g,p))<=g.width/2+.18&&qAt(g,p)>=-margin&&qAt(g,p)<=g.length+margin
 }
 export function inBuffer(zone,p,margin=0){
- return !!zone&&zone.gates.some(g=>inThroat(g,p,margin))
+ return !!zone&&zone.gates.some(g=>inThroat(g,p,margin?Math.max(margin,g.tolerance||0):0))
 }
 export function refuge(zone,p){
  if(!zone)return false

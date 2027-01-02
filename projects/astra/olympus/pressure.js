@@ -1,7 +1,7 @@
 import {kit08,reserve08,sustain08} from './refugeSupply.js'
 import {inShelter} from './hadesTransit.js'
 import {cabinKPa as P,oxygen as O,compartments,qAt,crossAt,refuge,inThroat,inBuffer,
- activeGate,exitFor,gateTolerance as R,liftNames,liftAdvice,capacity} from './pressureSpec.js'
+ activeGate,exitFor,gateTolerance,liftNames,liftAdvice,capacity} from './pressureSpec.js'
 
 // Local isothermal gas model. Volumes are measured at 101 kPa, with an
 // explicit feed bottles, exhaust meter and independent lock volumes.
@@ -56,7 +56,7 @@ export function pressure(fit,gaia=false){
   if(s.mask<600)return '个人氧不足 10 分钟 · 请先换瓶'
   if(s.gas<z.volume+2*z.gates.reduce((n,g)=>n+lockVolume(g),0)+60)return '储气不足 · 请先更换气瓶组'
   if(id==='G01'&&(p?.plane==='hades'||api.refuge?.below())&&reserve08(s.shelter).low)return '避难保障不足 10 分钟 · 请先换装'
-  if(p&&(inBuffer(z,p,R+.13)||z.primary&&inThroat(z.primary,p,.84)))return '门槛有人 · 请离开双门缓冲区'
+  if(p&&(inBuffer(z,p,gateTolerance+.13)||z.primary&&inThroat(z.primary,p,.84)))return '门槛有人 · 请离开双门缓冲区'
   return ''
  }
  function isolate(id,kind,p){
@@ -135,6 +135,7 @@ export function pressure(fit,gaia=false){
   return value+delta
  }
  function cycle(g,geom,t,p,dt,active){
+  const R=geom.tolerance??gateTolerance
   const q=p?qAt(geom,p):Infinity
   const aligned=active&&Math.abs(crossAt(geom,p))<=geom.width/2+.15
   const occupied=active&&inThroat(geom,p,R)

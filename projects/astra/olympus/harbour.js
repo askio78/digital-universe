@@ -10,6 +10,9 @@ export const shoulder=7
 // Interface datums for the installed C port, measured from the ship's main axis.
 export const neck=Object.freeze({top:-13.35,legs:[303.75,328],shaft:[318,0,-4.4],shopY:-16.65})
 export const shaftPath=()=>[neck.shaft.slice(),[neck.shaft[0],neck.shopY,neck.shaft[2]]]
+// L03 levels off inside each landing. Stop the level cabin clear of the
+// service sill and the hall roof before changing the guide direction.
+export const shaftBends=()=>[[neck.shaft[0],-20.64,neck.shaft[2]],[316,-24.17,0]]
 export function arcProfile(rise=defaultRise){
  const drop=railDepth(rise)-47
  return [

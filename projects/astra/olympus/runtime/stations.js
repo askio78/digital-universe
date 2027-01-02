@@ -42,7 +42,7 @@ import {floorPosition} from '../pathfinder.js'
 import {medicalPlant} from '../medicalPlant.js'
 import {service12} from '../service12.js'
 import {passageDesk} from '../passageDesk.js'
-import {ship,stages,rings,ports,library,jets,berth} from '../hull.js'
+import {ship,stages,rings,ports,library,jets,berth,homePort} from '../hull.js'
 import {$} from './session.js'
 
 export function createStations(session,assembly,transit,freight){
@@ -76,6 +76,8 @@ export function createStations(session,assembly,transit,freight){
  portStop.textContent='L03 母港';portStop.onclick=portEntry;$('stations').append(portStop)
  const harbourHold=()=>grid.held('port')?'母港断电 · '+grid.held('port'):hot()?'请先停机并等待主机冷却':boat.pilot()||monitor.duty()?'信使号作业中':lock.exposed()?'气闸作业中':''
  portOps.setGuard(harbourHold)
+ portOps.gate.connect({crew:()=>grid.powered('crew'),life:()=>grid.powered('life'),
+  stop:why=>guide.stop(why)})
  const portDesk=portConsole({
   ops:portOps,scene,camera,orbit,frame,wake,say,enter:portEntry,delivery:rail.delivery,
   paused:()=>(rail.delivery.demo?waterRoute.training:mission.live).state.bLine?.trip?.paused,
@@ -134,7 +136,7 @@ export function createStations(session,assembly,transit,freight){
  const show05=mount05(scene,bypass)
  const refuge=refugePlant({chart:()=>guide.current(),crew,dc:pressure,bypass,xport,grid,position,medical,hot})
  refuge.training=kind=>drill08(guide.current(),kind)
- homeWatch.s.bypass=()=>pressure.service12?.hold()||refuge.hold()||bypass.hold()
+ homeWatch.s.bypass=()=>portOps.gate.reserved()?'10 · 登舰接回未清场':pressure.service12?.hold()||refuge.hold()||bypass.hold()
  const fold=fold09({position,crew,dc:pressure,grid,boat,fleet:antsOnBoard,medical})
  const devices={fold,refuge,bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
   panel:()=>travelState.inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
@@ -196,17 +198,18 @@ export function createStations(session,assembly,transit,freight){
  const deskAvailable=()=>!document.body.classList.contains('passageOn')&&!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()&&!flagDesk.open()&&!hf.open()&&!dm.open()&&!fl.open()&&!document.querySelector('dialog[open]')
  const rfDesk=refugeDesk({renderer,guide,watch,live:refuge,damage,release,wake,position,available:()=>deskAvailable()&&!byDesk.open()})
  const byDesk=bypassDesk({renderer,guide,watch,bypass,damage,release,wake,position,available:()=>deskAvailable()&&!rfDesk.open()})
- const psDesk=passageDesk({renderer,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
+ const psDesk=passageDesk({renderer,harbour:homePort.world,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
   available:()=>deskAvailable()&&!rfDesk.open()&&!byDesk.open(),
-  link(k){
+  link(k,mode='live'){
    if(k==='pmwait'){chooseRoute('grid');guide.post12();if(!guide.walking)guide.toggle();return}
    if(k==='r02post'){chooseRoute('R02');guide.post11();if(!guide.walking)guide.toggle();return}
-   if(['engine','P3','grid','P01','S01','LC-01','B1','Q01','C01','R02','depot','rack4','E02'].includes(k)){chooseRoute(k);if(!guide.walking)guide.toggle();return}
+   if(['pc-axis','ship0','ship1','ship2','check0','check1','safety01','engine','P3','grid','P01','S01','LC-01','B1','Q01','C01','R02','depot','rack4','E02'].includes(k)){chooseRoute(k);if(!guide.walking)guide.toggle();return}
    if(k==='flag')return flagDesk.show('gate')
    if(k==='za')return zaDesk.show()
-   if(['01','02','03','04','09','11','12'].includes(k))return psDesk.show(k,'live')
-   if(k==='08')return rfDesk.show('live')
-   if(k==='05')return byDesk.show('live')
+   if(['01','02','03','04','09','10','11','12'].includes(k))return psDesk.show(k,'live')
+   if(k==='08')return rfDesk.show(mode)
+   if(k==='05')return byDesk.show(mode)
+   if((k==='06'||k==='07')&&mode!=='live')return asDesk.show(k+mode,false)
    asDesk.show(k==='06'?'transfer':k==='07'?'lock':'intake',true)
   }})
  $('psEntry').onclick=$('psOn').onclick=()=>psDesk.show()

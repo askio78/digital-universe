@@ -101,7 +101,8 @@ PADS = r"""
   q.tick();q.tick()
   const b=document.querySelector('[data-pad="'+n.id+'"]')
   if(b.disabled){off.push(n.id);continue}
-  const dest=n.id==='P3'?points.find(k=>k.id==='engine'):['EX-01','equipment'].includes(n.id)?points.find(k=>k.id==='gangway'):n
+  const apron={ship0:'lower',ship1:'port',ship2:'starboard'}[n.id]
+  const dest=apron?points.find(k=>k.id===apron):n.id==='P3'?points.find(k=>k.id==='engine'):['EX-01','equipment'].includes(n.id)?points.find(k=>k.id==='gangway'):n
   b.click();q.tick();q.tick()
   const p=q.transit().at
   const dz=/lift|rescue|pc-axis/.test(n.id)?Math.sign(n.z)*.91:dest.z
@@ -109,6 +110,7 @@ PADS = r"""
   if(n.id==='B1'&&dest.x!==304.5)throw Error('B1 address changed')
   if(p.plane!==dest.plane||Math.hypot(p.x-dx,p.z-dz)>.001||q.read().visited.length)
    throw Error(n.id+' '+JSON.stringify(p))
+  if(apron&&(p.plane!=='port-'+apron||q.stock().portOps.gate.records.length))throw Error('jump crossed berth '+n.id)
   ok.push(n.id)
   if(p.plane==='process'){
    if($('travel').hidden)$('travelKey').click()

@@ -1,6 +1,7 @@
 // Load paths flanking the commissioned B1 lane. All coordinates are in hull metres.
 // Keep the service deck, lift enclosure, load frames and adapters independently removable.
 import * as T from 'three'
+import {housing10} from './shaftHousing.js'
 import {batch} from './hadesModel.js'
 import {neck} from './harbour.js'
 const steel=0x697f8c,blue=0x314963,ink=0x152a3a,white=0xcfd6d5,silver=0x9bafbd,ice=0x7ee5ff,hot=0xff9c38,rust=0xcd4e19
@@ -18,7 +19,7 @@ function bolt(b,x,y,z,d,r=.43){
 export function buildNeck(parent){
  const body=new T.Group()
  body.name='母港短颈';parent.add(body)
- const {top,legs,shaft,shopY}=neck
+ const {top,legs,shopY}=neck
  // Shouldered saddle plates divide the load fore/aft of the transverse line.
  // Positive Z is the D01 end: the shoulder stops short of the receiving cell.
  for(const [i,x] of legs.entries()){
@@ -49,23 +50,29 @@ export function buildNeck(parent){
  part(body,'短颈承力肋与快拆座',b=>{
   // Headers sit outboard of the sealed walkable volume, including both end stations.
   for(const d of [-1,1]){
-   const z=6.1*d
+   // Bolt-on outboard saddle around the shaft. Main supports and the
+   // B1 load path stay in place. No transverse post crosses the car.
+   const spans=d>0?[[300.3,331.7,6.1]]:[[300.3,314,-6.1],[314,322,-7.64],[322,331.7,-6.1]]
    for(const y of [top-.46,-19.47]){
-    b.slab(blue,316,y,z,31.4,.92,1.58,.59)
-    b.box(silver,316,y,z+d*.81,29,.26,.11)
+    for(const [l,r,z]of spans){
+     b.slab(blue,(l+r)/2,y,z,r-l,.92,1.58,.59)
+     b.box(silver,(l+r)/2,y,z+d*.81,r-l-.25,.26,.11)
+    }
+    if(d<0)for(const x of [314,322])b.box(blue,x,y,-6.88,.91,.92,2.48)
    }
    for(let i=0;i<8;i++){
-    const x=302+4*i
+    const x=302+4*i,z=d<0&&x===318?-7.64:d*6.1
     b.box(steel,x,-16.42,z,1,5.9,1.34)
     for(const y of [top-.55,-19.4]){
      b.box(ink,x,y,z,.98,1.17,1.99)
      bolt(b,x,y,z+d,d,.37)
     }
     if(i===7)continue
-    b.beam(steel,[x,-18.94,z],[x+4,-13.96,z],.64,1.04)
-    b.beam(blue,[x,-13.96,z],[x+4,-18.94,z],.64,1.04)
-    b.box(rust,x+2,-16.45,z,1.09,1.12,1.48)
-    bolt(b,x+2,-16.45,z+d*.74,d)
+    const rib=d<0&&(x===314||x===318)?-7.64:z
+    b.beam(steel,[x,-18.94,rib],[x+4,-13.96,rib],.64,1.04)
+    b.beam(blue,[x,-13.96,rib],[x+4,-18.94,rib],.64,1.04)
+    b.box(rust,x+2,-16.45,rib,1.09,1.12,1.48)
+    bolt(b,x+2,-16.45,rib+d*.74,d)
    }
   }
   for(const x of [302,306,310,314,322,326,330]){
@@ -81,7 +88,10 @@ export function buildNeck(parent){
     for(let a=l+.5;a<=r-1;a+=1.98)b.box(ice,a+.44,shopY+.14,z*1.046,1.26,.56,.14)
    }
   }
-  for(const y of [shopY-1.93,shopY+1.97])b.slab(blue,316,y,0,29,.32,5.96,.56)
+  for(const y of [shopY-1.93,shopY+1.97]){
+   b.box(blue,316,y,.36,29,.32,5.24)
+   for(const [l,r]of [[301.5,315.65],[320.35,330.5]])b.box(blue,(l+r)/2,y,-2.62,r-l,.32,.72)
+  }
   for(const d of [-1,1]){
    b.slab(blue,316+14.5*d,shopY,0,2.26,4.28,6.55,.41)
    b.box(white,316+15.66*d,shopY,0,.28,3.66,5.7)
@@ -89,23 +99,7 @@ export function buildNeck(parent){
    for(const z of [-2.13,2.13])b.box(ice,316+15.83*d,shopY+.3,z,.14,1.08,.24)
   }
  })
- part(body,'L03 斜行升降井',b=>{
-  const [x,,z]=shaft
-  b.slab(blue,x,(shopY-1.8)/2,z,4.25,-shopY+1.8,4.16,.63)
-  for(const y of [-4.4,-7.9,-11.4,-14.9,-18.36])
-   b.slab(y===-11.4?rust:steel,x,y,z,4.63,.42,4.61,.56)
-  for(const s of [-1,1])b.box(ice,x+1.34*s,-10.7,z-2.1,.19,11,.09)
-  const a=new T.Vector3(x,shopY,z),to=new T.Vector3(316,-28,0)
-  b.beam(blue,a.toArray(),to.toArray(),5.1,5.36)
-  const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),to.clone().sub(a).normalize())
-  for(let k=0;k<6;k++){
-   const at=a.clone().lerp(to,.22+.12*k)
-   b.put(k===2?rust:silver,new T.BoxGeometry(5.42,.35,5.72),...at.toArray(),q)
-  }
-  b.slab(steel,316,-24.22,0,8.5,1.16,8.3,1.14)
-  b.slab(ink,316,-23.62,0,7.9,.48,7.7,1.28)
-  for(let k=-2;k<=2;k++)b.box(ice,316+k,-24.15,4.18,.52,.22,.16)
- })
+ part(body,'L03 斜行升降井',housing10)
  return body
 }
 

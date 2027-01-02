@@ -1,5 +1,7 @@
 import * as T from 'three'
-import {arcProfile,defaults,drill,ease,layoutOf,neck,riseOptions,shaftPath,shoulder} from './harbour.js'
+import {boarding10} from './boarding10.js'
+import {shuttle10,advance10} from './shuttle10.js'
+import {arcProfile,defaults,drill,layoutOf,neck,riseOptions,shaftBends,shaftPath,shoulder} from './harbour.js'
 import {loopAxis} from './harbourModel.js'
 import {sequence} from './fleet.js'
 import {centralBerth,phases} from './berthControl.js'
@@ -13,7 +15,7 @@ export const titles={axis:'主轴入口',service:'短颈检修层',hall:'弧顶�
  dock1:'左舷登舰梯',dock2:'右舷登舰梯',ship0:'探索舰接收舱',ship1:'登陆舰接收舱',ship2:'资源舰接收舱'}
 export const short={axis:'返回主轴',service:'检修层',hall:'接驳厅',lower:'中央泊位',port:'左舷站',starboard:'右舷站',
  dock1:'返回左舷廊',dock2:'返回右舷廊',ship0:'登探索舰',ship1:'登登陆舰',ship2:'登资源舰'}
-const half=Math.PI/2,carSize=1.19
+const half=Math.PI/2,carSize=.74
 export const exits={axis:half,service:half,hall:0,lower:0,port:half,starboard:-half,dock1:-half,dock2:half,ship0:0,ship1:0,ship2:0}
 const next={
  axis:['hall','service'],service:['hall','axis'],hall:['lower','port','starboard','service','axis'],
@@ -50,7 +52,11 @@ export function fittings(rise=defaults().rise){
   }else{
    curve=new T.CurvePath()
    const route=[sites[start]]
-   if([start,end].includes('axis')&&[start,end].includes('hall'))route.push(sites.service)
+   if([start,end].includes('hall')&&[start,end].some(id=>['axis','service'].includes(id))){
+    const path=[...shaftBends()]
+    if([start,end].includes('axis'))path.unshift(sites.service)
+    route.push(...(start==='hall'?path.reverse():path))
+   }
    route.push(sites[end])
    for(let i=1;i<route.length;i++)curve.add(new T.LineCurve3(new T.Vector3(...route[i-1]),new T.Vector3(...route[i])))
   }
@@ -58,7 +64,6 @@ export function fittings(rise=defaults().rise){
  }
  return {fleet,sites,rise,rail,track}
 }
-const shutter=.68
 export function portTransit(person,rise,changed=()=>{}){
  const s={fit:fittings(rise),stop:'axis',trip:null,checks:[false,false],heading:null}
  const side=drill(),central=centralBerth(s.fit),unit=central.s
@@ -67,7 +72,7 @@ export function portTransit(person,rise,changed=()=>{}){
  const sync=()=>changed(s.fit,sim.pos,unit)
  const setGuard=check=>{guard=check}
  function modules(list){
-  if(sim.queue.length)return false
+  if(sim.queue.length||s.trip||gate.reserved())return false
   central.setup(s.fit,list)
   return true
  }
@@ -76,7 +81,8 @@ export function portTransit(person,rise,changed=()=>{}){
  const active=()=>!!s.trip||sim.queue.length>0
  const visiting=()=>s.stop.startsWith('ship')?+s.stop.at(-1):-1
  const berthed=i=>!sim.queue.includes(i)&&(i===0?central.docked():sim.pos[i]===0)
- const available=()=>!active()&&!inside()&&sim.pos.every(v=>!v)&&central.docked()&&!guard()&&!s.pressureBlock?.()
+ const gate=boarding10(s,unit,stroke,berthed,()=>sim.queue.length?'母港正在调度':guard())
+ const available=()=>!gate.service()&&!active()&&!inside()&&sim.pos.every(v=>!v)&&central.docked()&&!guard()&&!s.pressureBlock?.()
  function refit(value){
   if(!riseOptions.includes(value)||!available())return false
   if(value===s.fit.rise)return true
@@ -85,27 +91,29 @@ export function portTransit(person,rise,changed=()=>{}){
   return true
  }
  function occupied(i){
-  if(visiting()===i||s.trip?.end==='ship'+i||s.trip?.start==='ship'+i)return '登舰梯或接收舱有人'
-  if(i&&s.stop===transfers[i]&&Math.abs(person.z)>59.45)return '请退出登舰梯，回到通廊'
+  if(gate.committed(i))return '登舰梯或接收舱有人'
+  if(i&&s.stop===transfers[i]&&Math.abs(person.z)>58.68)return '请退出登舰梯，回到通廊'
   return ''
  }
  function blocking(i){
   if(sim.queue.length)return '正在执行泊位操作'
+  if(gate.reserved())return '登舰接驳或接回未清场'
   if(i===0&&aboard()==='lower')return '请先走出接驳舱，到 01 安全台'
-  return guard()||s.pressureBlock?.(i)||occupied(i)||(i===0?central.reason():'')
+  return guard()||s.pressureBlock?.(i)||occupied(i)||gate.crew()||(berthed(i)?gate.read(i).hard:'')||(i===0?central.reason():'')
  }
  function startHead(){
   if(sim.queue[0]!==0)return
   if(!central.start())sim.queue.length=0
  }
  function dispatch(indices){
-  if(!indices.length||indices.some(i=>!Number.isInteger(i)||i<0||i>2||blocking(i)))return false
+  if(!Array.isArray(indices)||!indices.length||indices.some(i=>!Number.isInteger(i)||i<0||i>2))return false
+  if(gate.launch(indices)||indices.some(i=>blocking(i)))return false
   side.start([...new Set(indices)])
   startHead();sync()
   return sim.queue.length>0
  }
  function configure(force,trim,fault){
-  return !sim.queue.length&&central.configure(force,trim,fault)
+  return !sim.queue.length&&!s.trip&&!gate.reserved()&&central.configure(force,trim,fault)
  }
  function command(id){
   if(sim.queue[0]!==0)return false
@@ -134,7 +142,7 @@ export function portTransit(person,rise,changed=()=>{}){
   if(i&&visiting()===i)stop=s.stop
   const t=s.trip
   if(t&&t.car===i){
-   stop=t.elapsed<t.duration/2?t.start:t.end
+   stop=t.open?t.door:t.distance<t.length/2?t.start:t.end
    return {at:t.at,stop,open:t.open}
   }
   return {at:s.fit.sites[stop],stop,open:i&&!berthed(i)?0:1}
@@ -150,15 +158,19 @@ export function portTransit(person,rise,changed=()=>{}){
  function choices(){
   const stop=aboard()
   if(!stop)return []
-  return next[stop].map(dest=>({dest,label:short[dest],blocked:dest.startsWith('ship')&&(!berthed(+dest.at(-1))||!!s.pressureBlock?.(+dest.at(-1)))}))
+  return next[stop].map(dest=>{
+   const reason=dest.startsWith('ship')?gate.reason(+dest.at(-1)):stop.startsWith('ship')?gate.leave(+stop.at(-1)):gate.crew()
+   return {dest,label:short[dest],blocked:!!reason,reason}
+  })
  }
- function ride(end){
+ function ride(end,destination){
   const start=aboard()
   if(!start||!choices().some(o=>o.dest===end&&!o.blocked))return false
   const dock=[start,end].find(x=>x.startsWith('dock'))
   const path=s.fit.track(start,end),at=s.fit.sites[start].slice()
-  const duration=2*shutter+Math.max(2.4,path.getLength()/9)
-  s.trip={start,end,car:dock?+dock.at(-1):0,path,duration,elapsed:0,open:1,at,offset:[person.x-at[0],person.z-at[2]]}
+  const aim=/^ship[012]$/.test(destination)?Number(destination.at(-1)):null
+  if(aim!=null&&!start.startsWith('ship')&&gate.reason(aim))return false
+  s.trip=shuttle10(start,end,dock?+dock.at(-1):0,path,at,person,aim)
   return true
  }
  function advance(dt,passenger=true,feed=''){
@@ -179,43 +191,42 @@ export function portTransit(person,rise,changed=()=>{}){
    sync()
   }
   const t=s.trip
-  if(!t||!passenger)return
-  t.elapsed=Math.min(t.duration,t.elapsed+dt)
-  const travel=(t.elapsed-shutter)/(t.duration-2*shutter)
-  t.open=1-ease(Math.min(t.elapsed,t.duration-t.elapsed)/shutter)
-  t.at=t.path.getPointAt(ease(travel)).toArray()
-  if(t.elapsed>=t.duration){
-   s.stop=t.end.startsWith('dock')?transfers[t.car]:t.end
-   t.at=s.fit.sites[t.end].slice();s.trip=null
-   s.heading=exits[t.end]
+  if(!t)return
+  gate.watch(t,passenger,feed)
+  advance10(t,person,dt)
+  if(t.done){
+   const stop=t.home||t.end
+   s.stop=stop.startsWith('dock')?transfers[t.car]:stop
+   s.heading=exits[stop]
+   gate.arrived(t);s.trip=null
   }
-  // Bring the passenger gently to the central handhold while the doors are shut.
-  const grip=1-ease(travel)
-  person.x=t.at[0]+t.offset[0]*grip;person.y=person.target=t.at[1];person.z=t.at[2]+t.offset[1]*grip
  }
  function walkable(x,z){
   const name=s.stop,[u,,v]=s.fit.sites[name],a=x-u,b=z-v
-  const narrow=Math.abs(a)<=.77
+  const narrow=Math.abs(a)<=.284
   if(name==='axis'&&z>=-1.2)return z<=1.2
   if(Math.abs(a)<=carSize&&Math.abs(b)<=carSize)return true
   if(name==='axis')return narrow&&b>0&&z<=-1.2
   if(name==='service'){
    if(b<0)return false
-   if(z< -1.94)return narrow
-   return x>=304&&x<=328&&z<=1.9
+   if(z< -1.21)return narrow
+   return x>=304.40&&x<=327.60&&z<=1.55
   }
   if(name==='port'||name==='starboard'){
    const out=b*(name==='port'?1:-1)
    if(out<0||out>25+carSize)return false
-   if(out<2.5)return narrow
-   if(out<=22.45)return Math.abs(a)<=1.9
+   if(out<3.32)return narrow
+   if(out<=21.68)return Math.abs(a)<=1.21
    if(!berthed(name==='port'?1:2))return false
    return out<25-carSize?narrow:Math.abs(a)<=carSize
   }
   if(a<0)return false
-  if(a<2.65)return Math.abs(b)<=.77
-  if(name==='hall'||name==='lower')return a<=17.86&&Math.abs(b)<=3.29
-  return a<=13.42&&Math.abs(b)<=2.42
+  if(a<3.30)return Math.abs(b)<=.284
+  if(name==='hall'||name==='lower'){
+   const width=name==='hall'&&a>9.15?1.72:name==='lower'&&a>=6.16?2.30:2.60
+   return a<=17.49&&Math.abs(b)<=width
+  }
+  return a<=13.18&&Math.abs(b)<=2.085
  }
  function walk(dx,dz){
   if(s.trip)return
@@ -251,5 +262,5 @@ export function portTransit(person,rise,changed=()=>{}){
   return Math.ceil(r+3)
  }
  sync()
- return {s,sim,central,configure,command,setGuard,modules,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,atSafety,servicePoint,status,stroke,safeRadius}
+ return {s,sim,central,gate,configure,command,setGuard,modules,blocking,dispatch,berthed,refit,available,inside,near,active,aboard,carAt,choices,ride,walk,advance,inspect,atSafety,servicePoint,status,stroke,safeRadius}
 }

@@ -1,4 +1,4 @@
-import {hangarZone,stationAt} from './pressureSpec.js'
+import {cabinKPa,hangarZone,stationAt} from './pressureSpec.js'
 import {hangarBlock} from './pressureBoundary.js'
 import {movement} from './pathfinder.js'
 
@@ -6,6 +6,13 @@ import {movement} from './pathfinder.js'
 // opened a console. The centre and each of the side ships have separate holds.
 export function connectSafety(dc,boat,portOps){
  boat.desk.s.pressureBlock=b=>hangarBlock(dc,b)
+ // C1 covers the safety lounge beyond the two gates, not the shaft.
+ // Each side receiver, its lift and the outer gallery share one C zone.
+ portOps.gate?.connect({
+  pressure:i=>i?dc.state('C'+(i+1)).p:cabinKPa,
+  evac:i=>dc.s.id==='C'+(i+1)&&(i?dc.s.masked&&dc.s.mask>0:
+   dc.state('C1').gates.every(g=>g.a===0&&g.b===0))
+ })
  portOps.s.pressureBlock=i=>/^C/.test(dc.s.id)&&(i==null||dc.s.id==='C'+(i+1))?'母港分区隔离':''
 }
 

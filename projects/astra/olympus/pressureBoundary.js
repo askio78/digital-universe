@@ -1,4 +1,4 @@
-import {qAt,crossAt,gateTolerance as R,sealZ,activeGate,hangarZone} from './pressureSpec.js'
+import {qAt,crossAt,gateTolerance,sealZ,activeGate,hangarZone} from './pressureSpec.js'
 import {hoists,prefix} from './hangars.js'
 import {lockNames} from './pressure.js'
 
@@ -12,6 +12,7 @@ export function clipMotion(dc,p,dx,dz){
  const t=dc.state()
  function barrier(g,c){
   if(p.plane!==g.plane)return
+  const R=g.tolerance??gateTolerance
   const along=g.axis==='x',w=g.width/2+.18
   const v=crossAt(g,p),lateral=along?dz:dx
   const q=qAt(g,p),step=(along?dx:dz)*g.d,L=g.length
@@ -48,7 +49,7 @@ export function chamberHint(dc,p){
  const z=dc.zone(),g=activeGate(z,p)
  if(p.plane!==g.plane||Math.abs(crossAt(g,p))>g.width/2+.18)return ''
  const q=qAt(g,p)
- if(q< -R||q>g.length+2.54)return ''
+ if(q< -(g.tolerance??gateTolerance)||q>g.length+2.54)return ''
  const c=dc.state().gates[z.gates.indexOf(g)]
  const open=c.mode==='enter'&&c.b===1||c.mode==='exit'&&c.a===1
  return (open?'沿标线前进':'等待')+' · '+(dc.s.powered?lockNames[c.mode]:'保安电源')+' · '+c.pressure.toFixed(1)+' kPa'

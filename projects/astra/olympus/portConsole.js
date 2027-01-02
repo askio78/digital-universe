@@ -33,7 +33,7 @@ function pathways(scene,ops){
    for(const m of g.children){m.geometry.dispose();m.material.dispose()}
    g.clear()
    const r=fit.sites
-   draw([[318,0,0],r.axis,r.service,r.hall].map(V),0xffcf77)
+   draw([V([318,0,0]),...fit.track('axis','hall').getPoints(1)],0xffcf77)
    for(const branch of ['port','starboard']){
     for(const [a,b] of [['hall',branch],[branch,'lower']])draw(fit.track(a,b).getSpacedPoints(44),0xffae4b)
    }
@@ -346,15 +346,19 @@ export function passengerPanel({ops,person,release,wake,look,safety}){
   $('deckName').textContent='舰腹母港 C　/　L03 人员接驳'
   $('guide').textContent='WASD 行走　Shift 加速　R 乘车　M 地图　Esc 总装视图'
   if(trip){
-   read='前往'+titles[trip.end]+'　·　'+(-person.y).toFixed(1)+' m'
-   help=trip.open>0?(trip.elapsed<1?'关门联锁':'到站开门'):'接驳舱运行中　·　可拖动环视'
+   const locked=trip.alarm,wait=locked&&ops.gate.review()
+   read=(locked?'接驳中止':(trip.retreat?'救援 · ':'前往')+titles[trip.home||trip.end])+'　·　'+(-person.y).toFixed(1)+' m'
+   help=locked?locked+'　/　'+(wait||'核实退路后按 R 原车撤回'):trip.align<trip.grip?'移至中央扶手':
+    trip.open>0?(trip.elapsed<1?'关门联锁':'到站开门'):'接驳舱运行中　·　可拖动环视'
+   if(locked)actions.push(['复核接回 R',!!wait,()=>{ops.gate.rescue();wake()}])
+   else if(!trip.retreat)actions.push(['中止接驳 E',false,()=>{ops.gate.interrupt();wake()}])
   }else if(aboard){
    const list=ops.choices()
    read=titles[aboard]+'　/　已到站'
    help=aboard==='axis'?'选择目的层，出舱可返回主轴':aboard==='service'?'出舱后左右两端为检修点':
     aboard==='hall'?'出舱进入接驳厅，留在舱内选择泊位':aboard==='port'||aboard==='starboard'?'向前穿过登舰廊，或沿弧轨继续乘车':
     aboard==='lower'?'向前 14 米到安全台，或选登舰、返回弧顶':aboard.startsWith('dock')?'向前走回环轨站，或乘梯登舰':'向前进入接收舱，乘梯返回母港'
-   actions=list.map(({dest,label,blocked},j)=>[blocked?'泊位未锁':label+(j===0?' R':''),blocked,()=>ride(dest)])
+   actions=list.map(({dest,label,blocked,reason},j)=>[blocked?reason:label+(j===0?' R':''),blocked,()=>ride(dest)])
   }else if(where==='axis'){
    help='沿橙线走进 L03，按 R 下行或选择检修层'
    actions=[['朝向入口 E',false,face]]

@@ -7,7 +7,7 @@ import {muster,reserve,banks,gateBox,compartments} from './pressureSpec.js'
 import {equipment} from './powerDeck.js'
 import {passagePlot} from './passagePlot.js'
 import {cells,hoists,levels,prefix,positionOf,serviceBox} from './hangars.js'
-import {neck,arcProfile} from './harbour.js'
+import {neck,arcProfile,shaftBends} from './harbour.js'
 import {fittings} from './portTransit.js'
 import {harbourPlan} from './harbourPlan.js'
 import {fleetPlan} from './fleetPlan.js'
@@ -49,9 +49,11 @@ export function portBlocks(fit=fittings()){
  const blocks=[]
  const put=(id,box,angle=0,vessel=-1)=>blocks.push({id,k:7,box,hub:0,angle,planned:false,vessel})
  for(const [i,x] of neck.legs.entries())put(i?'后承力架':'前承力架',[x,-16.4,0,5,22,8.4])
- put('L03',[318,neck.shopY/2,-4.4,4.8,-neck.shopY,4.8])
+ const [[x,a,z],[u,b]]=shaftBends()
+ put('L03',[x,a/2,z,4.8,-a,4.8])
  put('短颈检修层',[316,neck.shopY,0,28,4.4,5.8])
- put('弧顶升降段',[317,(neck.shopY-28)/2,-2.2,5,5,12.4],Math.atan2(28+neck.shopY,4.4))
+ put('弧顶升降段',[(x+u)/2,(a+b)/2,z/2,6,5,Math.hypot(a-b,z)],Math.atan2(a-b,-z))
+ put('L03 弧顶对位',[u,(b-28)/2,0,4.8,b+28,4.8])
  put('01 泊位安全台',[334.28,fit.sites.lower[1],0,.36,2.4,5.32])
  for(const z of compartments(fit))if(z.stop)put(z.id+' 双闸',gateBox(z.gates[0]))
  const arc=arcProfile(fit.rise)

@@ -16,7 +16,8 @@ import {faceStop} from './walkGuide.js'
 export function jumpSite(map,id){
  const node=map.nodes.get(id)
  if(stations.includes(id)||id==='asBed'||!node?.name||id.endsWith('-out'))return
- const n=id==='P3'?map.nodes.get('engine'):['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
+ const transfer={ship0:'lower',ship1:'port',ship2:'starboard'}[id]
+ const n=transfer?map.nodes.get(transfer):id==='P3'?map.nodes.get('engine'):['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
  const {plane,x}=anchor09(n)
  let z=n.z,y=0,label='传送'
  if(plane==='hades')y=apron
@@ -28,6 +29,7 @@ export function jumpSite(map,id){
   z=.91*Math.sign(z)
   label='梯前'
  }
+ if(transfer)label='登舰前'
  if(id==='P3')label='检修门外'
  if(n.id==='gangway')label='门前'
  const look=id==='rescueLift'?[-Math.PI/2,0]:faceStop(n)||(
@@ -44,6 +46,7 @@ export function jumpHold(s){
  if(s.rail?.clinic?.state?.mobile||s.rail?.clinic?.state?.occupied)return '医疗转运在途 · 保持救援通道畅通'
  if(s.mission?.live?.forgeCargo)return '封匣随身 · 请沿主轴步行送至 M02，禁止传送'
  if(pressure.cores&&(pressure.cores.abnormal()||pressure.cores.unsafe()||pressure.cores.locate(floorPosition(s)).b))return '计算舱与前室须步行通过'
+ if(s.portOps?.gate?.reserved())return '10 · 请沿原车接回，禁止越过接收舱'
  if(pressure.service12?.busy())return pressure.service12.hold()
  if(pressure.stock11?.booked())return '11 · 等待后环交接与复闭'
  if(pressure.fold09?.occupied())return '09 · 请沿折返梯实走至清洁侧'

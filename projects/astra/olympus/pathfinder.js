@@ -102,6 +102,10 @@ export function restriction(id,{systems,boat,portOps,hot,monitor,grid,lock,graph
  if(id==='ship0'&&pressure?.s.id==='C1')return '01 安全厅隔离 · 暂停登舰'
  if(id==='ship0'&&portOps.central&&!portOps.berthed(0))return '01 '+portOps.status(0)+' · 请等待双锁和气密复检'
  if(/^ship[012]$/.test(id)&&!portOps.berthed(Number(id.at(-1))))return '离泊或调度中 · 请等待回接'
+ if(/^ship[012]$/.test(id)&&portOps.gate&&portOps.s.stop!==id){
+  const reason=portOps.gate.reason(+id.at(-1))
+  if(reason)return reason
+ }
  if(['EX-01','gangway','equipment'].includes(id)&&(!boat.desk.s.parked||!boat.s.locked||monitor.inFlight()))return '信使号作业中 · 请等待停稳复压'
  if(id.endsWith('-out')&&grid&&!grid.main()&&!lock.exposed())return '应急供电 · 暂停新出舱，返舱可用'
  if(id.endsWith('-out')&&portOps?.sim?.queue.length)return '母港调度中 · 暂停出舱'

@@ -290,6 +290,13 @@ def commands(result):
     if result["core"] or "DRIVE" in impacted:
         lines.append(f"node {REL}acceptance/serviceMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/serviceRelease.py")
+    if result["core"] or {"PORT", "BERTH"} & impacted:
+        lines.append(f"node {REL}acceptance/harbourMesh.mjs")
+        lines.append(f"python3 -B {REL}acceptance/harbourRelease.py")
+    passage = {"PORT", "BERTH", "B1", "FLAG", "DC", "NAV", "GRID", "MED", "HGR",
+               "G01", "GAIA", "HAD", "EVA", "DRIVE", "RING", "R02", "STOCK", "P-01"}
+    if result["core"] or passage & impacted:
+        lines.append(f"node {REL}acceptance/fleetPassage.mjs")
     if result["core"] or "FLAG" in impacted:
         lines.append(f"node {REL}acceptance/bridgeMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/bridgeRelease.py")

@@ -82,6 +82,7 @@ export function walkGuide(s){
   if(block)return {block,hint:block}
   if(s.seated())return {block:true,hint:'按 F 离开舰长席后继续'}
   if(boat.pilot())return {block:true,hint:'停泊并断电后按 F 离席'}
+  if(portOps.s.trip?.alarm||portOps.s.trip?.retreat)return {block:true,hint:'10 · 接驳中止，请按 R 核实原车退路'}
   const waiting=movement(s)
   if(waiting)return {hint:waiting,wait:true}
   const p=floorPosition(s)
@@ -159,7 +160,7 @@ export function walkGuide(s){
   if(kind==='hades')s.xport?.ride()
   if(kind==='rescue')backup.ride()
   if(kind==='lift')lift.ride()
-  if(kind==='port')portOps.ride(to.id.slice(3))
+  if(kind==='port')portOps.ride(to.id.slice(3),path.end.id)
   if(kind==='hangar')climb.ride(to.plane==='axis'?0:levels.find(y=>to.plane.endsWith(String(y))))
   if(kind==='ring')tram.ride()
   if(kind==='car')boat.car.start(person.x-316,person.z)

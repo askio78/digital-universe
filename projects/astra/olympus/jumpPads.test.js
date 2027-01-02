@@ -46,7 +46,12 @@ for(const rise of [18,24,30])for(const home of commissioned){
   }
   if(id==='B1')assert.ok(boat.wing.down&&boat.wing.depth>8)
   if(id==='O1')assert.equal(s.skyLift.height,15)
-  if(id.startsWith('ship'))assert.equal(portOps.s.stop,id)
+  if(id.startsWith('ship')){
+   const expected=['lower','port','starboard'][+id.at(-1)]
+   assert.equal(portOps.s.stop,expected);assert.equal(site.id,expected)
+   assert.equal(portOps.gate.records.length,0)
+   assert.equal(site.label,'登舰前')
+  }
   assert.equal(slots,boat.desk.s.home);assert.ok(!portOps.active())
   count++
  }

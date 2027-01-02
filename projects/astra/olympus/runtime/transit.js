@@ -101,6 +101,7 @@ export function createTransit(session,assembly,late){
  }
  function applySlots(slots){
   if(late.freight.mission.live.oreCargo||late.freight.mission.batch()){say('物资处理期间请保持当前配装');return false}
+  if(portOps.inside()){say('10 · 请先乘 L03 回到主轴再配装');return false}
   if(portOps.sim.queue.length){say('母港调度中 · 请待泊位停稳后配装');return false}
   if(!eng.install(slots,lock.outside()?{x:0,y:0,z:0}:person))return false
   load(systems.slots);build(4);frame('mid')
@@ -136,9 +137,9 @@ export function createTransit(session,assembly,late){
  const inService=()=>!lock.outside()&&eng.occupied(person)>=0
  const inDriveHall=()=>!lock.outside()&&inTunnel(person)
  const hot=()=>engineState.phase!=='待机'
- const outboundBlock=()=>late.freight.mission.live.oreCargo?'矿物工单 · 保留艇位':late.freight.mission.batch()?'请等待物资批次结算':grid.held('cargo')?'起飞供电 · '+grid.held('cargo'):hot()?'主机未冷却':lock.exposed()?'气闸作业中':portOps.sim.queue.length?'母港正在调度':boat.desk.reason(boat.desk.s.home)||boat.desk.reason(boat.desk.s.target)
+ const outboundBlock=()=>portOps.gate.reserved()?'10 · 请先接回登舰人员':late.freight.mission.live.oreCargo?'矿物工单 · 保留艇位':late.freight.mission.batch()?'请等待物资批次结算':grid.held('cargo')?'起飞供电 · '+grid.held('cargo'):hot()?'主机未冷却':lock.exposed()?'气闸作业中':portOps.sim.queue.length?'母港正在调度':boat.desk.reason(boat.desk.s.home)||boat.desk.reason(boat.desk.s.target)
  const serviceP3=p3Panel({motor,ship,ready:()=>grid.powered('drive')&&pressure.s.id!=='PM',wake})
- const ignitionBlocked=()=>pressure.service12?.inhibit()||late.stations?.refuge?.active()||late.stations?.bypass?.active()||motor.held()||pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!late.freight.monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
+ const ignitionBlocked=()=>portOps.gate.reserved()||pressure.service12?.inhibit()||late.stations?.refuge?.active()||late.stations?.bypass?.active()||motor.held()||pressure.s.id==='PM'||!grid.powered('drive')||!!portOps.sim.queue.length||!!late.freight.monitor.duty()||inDriveHall()||lock.exposed()||(boat.pilot()&&(flight.phase!=='就座'||flight.power!=='断电'))
  $('throttle').oninput=e=>{engineState.target=Number(e.target.value);wake()}
  $('ignite').onclick=()=>{motor.toggle(ignitionBlocked());if(engineState.phase==='预热')screenState.checked=0;wake()}
  $('tunnel').onclick=()=>{
@@ -164,7 +165,7 @@ export function createTransit(session,assembly,late){
   $('warm').value=s.heat
   $('ignite').disabled=s.phase==='冷却'||(!hot()&&blocked)
   $('ignite').textContent=s.phase==='冷却'?'冷却中':hot()?'停机':motor.held()?'故障联锁':grid.held('drive')?'供电联锁':blocked?'检修联锁':'预热点火'
-  $('heatNote').textContent=motor.held()?'主推故障 · 检修复测后解锁':grid.held('drive')?grid.held('drive')+' · 查看配电':late.freight.monitor.duty()?'信使号联运中':portOps.sim.queue.length?'母港作业中':pressure.service12?.busy()?'12 · 检修工单未复点':blocked?'人员未撤离':thermal(systems)+' · '+(hot()?'检修门锁定':pressure.service12?.problem(false)||'检修须登记')
+  $('heatNote').textContent=motor.held()?'主推故障 · 检修复测后解锁':grid.held('drive')?grid.held('drive')+' · 查看配电':late.freight.monitor.duty()?'信使号联运中':portOps.sim.queue.length?'母港作业中':portOps.gate.reserved()?'10 · 登舰接回中':pressure.service12?.busy()?'12 · 检修工单未复点':blocked?'人员未撤离':thermal(systems)+' · '+(hot()?'检修门锁定':pressure.service12?.problem(false)||'检修须登记')
  }
  $('permit12').onclick=()=>{
   const m=pressure.service12

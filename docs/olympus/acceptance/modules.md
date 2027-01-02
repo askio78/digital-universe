@@ -1,5 +1,7 @@
 # 奥林匹斯号 · 模块依赖表
 
+**V0.53.0**　第三阶段实体通行涉及 01 至 12 号的通路及作业边界。PORT 接入 L03 车位、三泊位接收、紧急制动和原车接回。实装变化核对[车厢、门袋、人员和短颈](../../../projects/astra/olympus/acceptance/harbourMesh.mjs)、[母港联测](../../../projects/astra/olympus/acceptance/harbourRelease.py)及[跨区任务](../../../projects/astra/olympus/acceptance/fleetPassage.mjs)。保留原全检触发项。L03 上下对位改变两段里程，新路网与仅撤回这两段长度的历史签名双验。
+
 **V0.52.1**　G01 接入 05 号通行。复验 [实舰与演练](../../../projects/astra/olympus/acceptance/bypassRelease.py)及[实际网格](../../../projects/astra/olympus/acceptance/bypassMesh.mjs)。改动共享气密、通行、舰时和供能时执行全检。
 
 **V0.51.5**　正式采用的部件登记在各组的 `parts/` 路径。该目录沿用原外部输入的全检要求。历史评审仍为验收对照和旧版复现依据，禁止运行代码反向导入。目录内路径可传给 `--paths`。
@@ -47,7 +49,7 @@
 | FLOW | 洁污分流与旋转接口 | flowSpec flowJobs flowLedger flowPlant flowKit flowAssembly flowRig flowDesk parts/model/flow parts/model/section | flowLedger flowJobs flowPlant flowRig | P-01 W05 W06 R02 RING M01 B1 GRID DC STOCK NAV | pilot water | — |
 | P-01 | 波塞冬试验管与预留接口 | pilotDesk pilotFlow pilotLedger pilotRig pilotSpec pilotView pipePlan poseidon parts/model/pipeLayout | pilotFlow pilotLedger pilotRig pilotSequence poseidon | B1 HAD W05 STOCK | pilot | — |
 | HAD | 哈迪斯 X02 与侧取 | hades hadesCargo hadesDesk hadesInterior hadesLedger hadesModel hadesPlan hadesRig hadesSpec hadesTransit hadesView refugeSupply refugeRoute refugePlant refugeDrill refugeRig refugeDesk trafficStyle parts/model/annotations parts/model/cargo parts/model/intake parts/model/intakeLayout parts/model/structure parts/model/surface | hades hadesLedger hadesRig hadesTransit refugeSupply refugeLift refugePlant refugeDrill | B1 P-01 DC G01 GAIA MED GRID | intake x02 | — |
-| PORT | 中空母港 C、短颈与三舰 | port portCabins portConsole portStructure portTransit fleet fleetModel fleetPlan harbour harbourModel harbourPlan runtime/portView | portStructure portTransit fleet harbour | B1 BERTH FRAME | berth | portStructure runtime/portView |
+| PORT | 中空母港 C、短颈、三舰与 10 号接驳 | port portCabins portConsole portStructure portTransit fleet fleetModel fleetPlan harbour harbourModel harbourPlan runtime/portView boarding10 shuttle10 shaftHousing harbourPractice harbourRig harbourStation | portStructure portTransit fleet harbour boarding10 | B1 BERTH FRAME NAV DC GRID TIME GAIA DRIVE | berth pressure pads walk | portStructure runtime/portView portTransit portCabins boarding10 shuttle10 shaftHousing |
 | BERTH | 中央 01 泊位与试载 | berthControl berthDisplay berthEnvelope berthPanel berthRig berthSpec berthStudy | berthControl berthEnvelope berthRig | PORT B1 GRID | berth | — |
 | HGR | 上置双舷机库与机务 | hangarCabin hangarCargo hangarCrew hangarHud hangarModel hangars dock yard | hangarCargo hangarOps hangarWorks hangars | FLIGHT CARGO GRID | flight | hangars |
 | FLIGHT | EX-01、采集与返舰 | airframe attitude belly cabin equipment jets sortie surface terrain thrust voyage transferBay ice manipulator | attitude sortie terrain voyage transferBay | HGR CARGO BOT | flight water | — |
