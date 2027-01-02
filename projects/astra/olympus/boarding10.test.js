@@ -135,6 +135,8 @@ for(const rise of riseOptions)for(const i of [0,1,2]){
   assert.ok(separation(p,point)<1.2)
  }
  ride(room)
+ assert.equal(m.blocking(i),'登舰梯或接收舱有人')
+ assert.equal(m.blocking((i+1)%3),'登舰接驳或接回未清场')
  assert.ok(!m.dispatch([0,1,2])&&g.reserved())
  m.walk(30,0);assert.ok(p.x>=329&&p.x<329.21)
  m.walk(-26,0)

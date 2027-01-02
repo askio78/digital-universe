@@ -97,9 +97,11 @@ export function portTransit(person,rise,changed=()=>{}){
  }
  function blocking(i){
   if(sim.queue.length)return '正在执行泊位操作'
+  const personBlock=occupied(i)
+  if(personBlock)return personBlock
   if(gate.reserved())return '登舰接驳或接回未清场'
   if(i===0&&aboard()==='lower')return '请先走出接驳舱，到 01 安全台'
-  return guard()||s.pressureBlock?.(i)||occupied(i)||gate.crew()||(berthed(i)?gate.read(i).hard:'')||(i===0?central.reason():'')
+  return guard()||s.pressureBlock?.(i)||gate.crew()||(berthed(i)?gate.read(i).hard:'')||(i===0?central.reason():'')
  }
  function startHead(){
   if(sim.queue[0]!==0)return
