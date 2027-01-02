@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09121f">
+<title>奥林匹斯号 · 全舰实体通行工程 | 综合评审 2.29</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="17" stroke="#77ffe2" fill="none" stroke-width="1.6"/><path d="M4 28L20 7 37 28 27 23 20 15 13 24Z" fill="#7affdf"/><path d="M13 30L20 20 28 30 20 27Z" fill="white"/></svg><div><b>奥林匹斯号</b><small>OLYMPUS　/　03</small></div></div>
+<nav><button data-go="map">全舰总览</button><button data-go="site">现场推演</button><button data-go="route">17 组路线</button><button data-go="joint">跨区联锁</button><button data-go="plan">六批计划</button></nav>
+<span class="review">二级评审　2.29</span>
+</header>
+<main id="app">
+<section id="work">
+<div class="viewport" id="viewport">
+<canvas id="ship" aria-label="三维推演，可旋转、平移和缩放"></canvas>
+<svg id="wires"></svg><div id="pins"></div>
+<div class="location"><i></i> <b id="scene"></b></div>
+<div class="tools">
+<button data-v="fit" title="恢复初始角度">归位</button><button data-v="top">俯视</button><button data-v="side">侧视</button><button data-v="shell" id="skin">透视</button><button id="tags">标注</button><button data-v="-" aria-label="缩小">−</button><button data-v="+" aria-label="放大">＋</button><button id="expand" title="展开画面" aria-label="展开画面">⛶</button>
+</div>
+<div class="axis"><span id="scale"></span> <span id="tip">拖动旋转 · 滚轮缩放 · 右键平移</span></div>
+<div class="legend"><span class="green">通行</span><span class="yellow">临界</span><span class="red">干涉 / 禁行</span></div>
+<div id="loading">正在装载现役母舰与局部模型…</div>
+</div>
+<footer>
+<div class="headline"><div id="phase"></div><b id="gauge"></b></div>
+<p id="explain" aria-live="off"></p>
+<div class="track"><button id="play">播放</button><button id="rewind" title="重新开始" aria-label="重新开始">↺</button><div class="bar"><input type="range" min="0" max="40" step=".01" value="0" id="time" aria-label="推演进度"><div id="ticks"></div></div><output id="clock"></output><button id="speed">1×</button></div>
+<div id="chapters"></div>
+</footer>
+</section>
+<aside id="side"></aside>
+</main>
+<article id="plan" hidden></article>
+<script type="application/json" id="source">/*NET*/</script>
+<script>/*CODE*/</script>
+</body></html>

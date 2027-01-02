@@ -1,12 +1,14 @@
 # 奥林匹斯号 · 新会话入口
 
-**现役 V0.52.3　·　施工档案 2.28　·　06 号双舷机库医疗转运**
+**现役 V0.52.3　·　施工档案 2.28　·　综合评审 2.29 待确认**
 
 **新会话**　先从 [main](https://github.com/askio78/digital-universe) 最新提交读取本页和同一提交的 [CURRENT.md](CURRENT.md)。只问进度时，读这两份短文即可。
 
 **日常开发默认优先使用轻量工作区。** 用 `git worktree list` 查找已有工作树，核对稀疏检出、提交和本地改动。复用与任务基线一致的轻量工作区。有差异先查相关变更，保留在途工作。缺少时按[说明](docs/olympus/maintenance-220.md)用 [workspace.py](projects/astra/workspace.py) 从已核对的提交另建。仅能访问 GitHub 时，按路径读取同一提交的相关文件。
 
 只读当前任务涉及的模块、接口和测试。已核对且未变更的内容不重复读取，版本变化时先查相关差异。查证、回退或验收需要时再取对应历史资料，避免遍历旧版、评审、模型和云盘备份。正式验收、发布及备份仍用完整副本，三级机制和增量、全检、回读与恢复要求不变。
+
+**第 03 阶段 · 2.29 二级综合评审，待舰长确认。** [全舰三维](https://askio78.github.io/digital-universe/docs/olympus/passage-229/) · [04 锁床](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#site/04/bed) · [返舱停位](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#site/04/room) · [跨区联锁](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#joint/1/conflict) · [六批实施、验收与回退](docs/olympus/passage-229/README.md)。八处拟按 04、01＋02、03、09＋11、12、10 分批，统一交付。保留 05–08。先处理锁床侧余量 10 mm 与住舱原线干涉。逐批增量、备份和试恢复，触发即全检，收口仍做完整验收。确认前不施工，不改现役和计次。
 
 **06 已接入母舰。** [换握进梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06normal) · [反向接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06reverse) · [门框干涉](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06fit) · [人机避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06yield) · [主梯绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06backup) · [双梯中断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06dual) · [失电救援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06power) · [05 联锁](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06link) · [前环接诊](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06bed) · [现役调度](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06live) · [操作与复验](docs/olympus/lift-523.md) · [2.27 原评审](docs/olympus/lift-227/README.md)
 

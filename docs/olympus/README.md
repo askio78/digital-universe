@@ -2,7 +2,9 @@
 
 **2.26 验收流程补充**　[第二轮默认步骤](acceptance/execution.md) · [验收范围](acceptance/README.md) · [恢复说明](../library/RECOVERY.md#第二轮验收流程补充) · [第一轮恢复](../library/RECOVERY.md#验收流程补充)。该次工具优化沿用 V0.52.2 基线。
 
-**现役 V0.52.3　·　施工档案 2.28　·　06 号双舷机库医疗转运**　舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07、2.23 的 05、2.25 的 08 和 2.27 的 06 方案。已施工 07、05、08、06。四处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
+**现役 V0.52.3　·　施工档案 2.28　·　综合评审 2.29 待确认**　舰长已确认 2.18 行动方针、2.19 全舰实体通行 B 方案、2.21 的 07、2.23 的 05、2.25 的 08 和 2.27 的 06 方案。已施工 07、05、08、06。四处通行、D++ 与 2.20 整理待舰长复验。其余通行点未开工。
+
+**第 03 阶段 · 2.29 二级综合评审，待舰长确认。** [全舰三维](https://askio78.github.io/digital-universe/docs/olympus/passage-229/) · [04 锁床](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#site/04/bed) · [返舱停位](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#site/04/room) · [跨区联锁](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#joint/1/conflict) · [六批实施、验收与回退](passage-229/README.md)。八处拟按 04、01＋02、03、09＋11、12、10 分批，统一交付。保留 05–08。先处理锁床侧余量 10 mm 与住舱原线干涉。逐批增量、备份和试恢复，触发即全检，收口仍做完整验收。确认前不施工，不改现役和计次。
 
 **06 已接入母舰。** [换握进梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06normal) · [反向接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06reverse) · [门框干涉](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06fit) · [人机避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06yield) · [主梯绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06backup) · [双梯中断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06dual) · [失电救援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06power) · [05 联锁](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06link) · [前环接诊](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06bed) · [现役调度](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06live) · [操作与复验](lift-523.md) · [2.27 原评审](lift-227/README.md)
 

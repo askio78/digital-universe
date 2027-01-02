@@ -1,5 +1,11 @@
 # 版本保留与恢复
 
+## 档案 2.29 · 第三阶段全舰实体通行综合评审
+
+00 保留[评审说明](../olympus/passage-229/README.md)、专项数据、交接、目录及日志，03 保存独立三维页、短片和图集，08 保存同短号的增量、摘要、全库清单与私有回读报告。单独查看只需 HTML。现役 2.28 和个人航次不变。
+
+按下节先在空目录恢复至 [7ad60ca](https://github.com/askio78/digital-universe/commit/7ad60caab488999aaf82b364d17a9d82a741146e)。保留原副本。核增量 ZIP 摘要、提交注释、路径、CRC 和逐件校验后再叠加。核 SHA256SUMS，取 03 中 2.28 的 749219e 现役整舰模型，按[重建说明](../../projects/astra/reviews/passage-229/README.md)复算并逐字节比对。失败回到未叠加副本。此处不批准三级施工。
+
 ## 档案 2.28 · V0.52.3 · 06 号双舷机库医疗转运
 
 [复验步骤](../olympus/lift-523.md) · [上版固定页](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.2/) · [开工前 2809229](https://github.com/askio78/digital-universe/tree/28092291de6f16ab84049d8ada78afc7639e6d8f)。先另存个人航次和配置。所有解包都用新空目录，保留原件与待援现场。

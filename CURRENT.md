@@ -1,10 +1,12 @@
 # 奥林匹斯号 · 当前状态
 
-**现役 V0.52.3　·　施工档案 2.28　·　06 号双舷机库医疗转运**
+**现役 V0.52.3　·　施工档案 2.28　·　综合评审 2.29 待确认**
 
 **接续开发**　默认优先使用轻量工作区。按[交接规则](HANDOFF.md)核对最新基线，只查本次任务所需内容。历史资料按需取用，正式验收、发布和备份仍用完整副本。
 
 **2.26 验收流程补充**　获准施工即按[第二轮规则](docs/olympus/acceptance/execution.md)预览选测与估时，用 `--focus` 把新专项排第一，共用限额并行回归，逐场景计时。安全、全检和备份要求不变。
+
+**第 03 阶段 · 2.29 二级综合评审，待舰长确认。** [全舰三维](https://askio78.github.io/digital-universe/docs/olympus/passage-229/) · [04 锁床](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#site/04/bed) · [返舱停位](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#site/04/room) · [跨区联锁](https://askio78.github.io/digital-universe/docs/olympus/passage-229/#joint/1/conflict) · [六批实施、验收与回退](docs/olympus/passage-229/README.md)。八处拟按 04、01＋02、03、09＋11、12、10 分批，统一交付。保留 05–08。先处理锁床侧余量 10 mm 与住舱原线干涉。逐批增量、备份和试恢复，触发即全检，收口仍做完整验收。确认前不施工，不改现役和计次。
 
 **06 已接入母舰。** [换握进梯](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06normal) · [反向接应](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06reverse) · [门框干涉](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06fit) · [人机避让](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06yield) · [主梯绕行](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06backup) · [双梯中断](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06dual) · [失电救援](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06power) · [05 联锁](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06link) · [前环接诊](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06bed) · [现役调度](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#lift06live) · [操作与复验](docs/olympus/lift-523.md) · [2.27 原评审](docs/olympus/lift-227/README.md)
 
@@ -40,6 +42,6 @@
 ## 下一步与暂停位置
 
 1. 舰长在[同一现役版](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#flagship/capt)一并复验 [V0.51.1 阶梯](docs/olympus/flagship-511.md)、[.2 全息台](docs/olympus/flagship-512.md)、[.3 逐板测绘](docs/olympus/flagship-513.md)和[.4 整件告警](docs/olympus/flagship-514.md)。[四项复验](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#walk) · [实走至圆台](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#walk/brHolo) · [单机演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#flagship/p3) · [整板演练](https://askio78.github.io/digital-universe/assets/olympus/versions/v0.52.3/#flagship/plate) · [沿用 .4 操作手册](https://askio78.github.io/digital-universe/assets/olympus/Olympus-V0514-Guide.pdf)
-2. 第 03 阶段有 12 处评审点和 17 组路线。复验 [05 主轴绕行](docs/olympus/bypass-521.md)与[07 短井出口](docs/olympus/shaft-520.md)。先看独立演练，再查原班组实走、分时过门、载具避让与失联。复验 [08 下层避难](docs/olympus/refuge-522.md)的四席、失电困人及 05 联锁。复验 [06 双舷机库](docs/olympus/lift-523.md)的双向换位、主备梯切换、失电和前环签收。其余各点分别批准后施工。之后按[八阶段](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#phases)推进室内照明、人机协作、能源、生活保障和综合验收。自检贯穿全程。
+2. 第 03 阶段有 12 处评审点和 17 组路线。复验 [05 主轴绕行](docs/olympus/bypass-521.md)与[07 短井出口](docs/olympus/shaft-520.md)。先看独立演练，再查原班组实走、分时过门、载具避让与失联。复验 [08 下层避难](docs/olympus/refuge-522.md)的四席、失电困人及 05 联锁。复验 [06 双舷机库](docs/olympus/lift-523.md)的双向换位、主备梯切换、失电和前环签收。其余八处见 [2.29 综合评审](docs/olympus/passage-229/README.md)，按舰长明确确认的范围进入三级。之后按[八阶段](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#phases)推进室内照明、人机协作、能源、生活保障和综合验收。自检贯穿全程。
 3. [自动诊断](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#diagnosis)已列待施工，建议先做 P3 三机，再做逐板、全舰和维修复测。诊断仍未获准施工，本轮通行施工限 06。后续版本号待定，子舰全面接通与远航仍暂停。
 4. 按[原 20 项](https://askio78.github.io/digital-universe/docs/olympus/plan-218/#audit)跟踪。#01–07 已有程序复验，待舰长签收。#08、#10 局部有进展，#09、#14 方案待审。原六批收尾、八阶段升级和 2.20 的六批整理分开记账。[增量验收](docs/olympus/acceptance/README.md)基线 V0.44.0，V0.52.0 为第五版全检，本版因共享改动全检。原定 V0.54.0 全检照常，风险触发提前全检。参见[恢复说明](docs/library/RECOVERY.md)。
