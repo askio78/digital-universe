@@ -48,8 +48,19 @@ export function medicalDeck(shell,box,sign){
  tag('保安供电    /    监护  ·  轮值',53.5,5.23,4)
  for(const s of [41,43,45,47,49,51,53,55,57,59]){
   for(const z of [5.06,-5.06]){
-   b(blue,s,-1.16,z,1.86,.99,.48);b(ice,s,-.635,z,1.92,.08,.57)
-   for(const y of [-1.36,-.95]){b(sea,s,y,z*.95,1.72,.33,.05);b(mint,s,y,z*.94,.32,.04,.03)}
+   // Recess only the three drawer fronts along the existing bed.
+   const inset=z<0&&s>=55,edge=w.cabinetEdge
+   if(inset){
+    b(blue,s,-1.16,-(edge+.18),1.86,.99,.25)
+    b(ice,s,-.635,-(edge+.155),1.92,.08,.31)
+    for(const y of [-1.36,-.95]){
+     b(sea,s,y,-(edge+.048),1.72,.33,.042)
+     b(mint,s,y,-(edge+.017),.32,.04,.026)
+    }
+   }else{
+    b(blue,s,-1.16,z,1.86,.99,.48);b(ice,s,-.635,z,1.92,.08,.57)
+    for(const y of [-1.36,-.95]){b(sea,s,y,z*.95,1.72,.33,.05);b(mint,s,y,z*.94,.32,.04,.03)}
+   }
   }
  }
  for(const s of [45.6,55.7,52])for(const z of [-5.1,5.1]){
@@ -64,7 +75,12 @@ export function medicalDeck(shell,box,sign){
   box(cot,ice,0,-.88,k*.36,1.9,.08,.05)
  }
  box(cot,sea,0,-1.02,0,2,.22,.65);box(cot,ice,.76,-.86,0,.41,.14,.55)
- cot.position.set(-w.bed,-.02,-4.36)
+ cot.position.set(-w.bed,-.02,-w.dock)
+ for(const s of [w.bed-.74,w.bed+.74]){
+  b(ink,s,-1.684,-(w.dock+w.z)/2,.112,.026,w.dock-w.z+.19)
+  b(amber,s,-1.666,-w.dock,.105,.021,.17)
+ }
+ for(let i=0;i<8;i++)b(mint,42.6,-1.673,-.24-i*.43,.046,.017,.23)
  const leaves=[]
  function seal(id,s,z,axis){
   for(const k of [-1,1]){

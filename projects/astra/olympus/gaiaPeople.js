@@ -44,6 +44,7 @@ export function watchModels(scene,crew,fit){
     f.pose(q.moving?'walk':'stand',q.s*4.7)
     continue
    }
+   if(a.yield04){o.rotation.y=q.angle;f.pose(q.t===1?'stand':'walk',time*5);continue}
    if(a.yield07){o.rotation.y=q.angle;f.pose(a.yield07.t===1?'stand':'walk',time*5);continue}
    if(!a.leg&&a.job==='睡眠'){
     const d=Math.sign(z-100)

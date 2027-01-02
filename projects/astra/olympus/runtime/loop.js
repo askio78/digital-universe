@@ -41,6 +41,7 @@ export function createFrameLoop(session,assembly,transit,freight,bindings,statio
   watch.advance(dt)
   coreRig.sync()
   rescueView()
+  stations.psDesk.advance(dt)
   stations.rfDesk.advance(dt)
   stations.byDesk.advance(dt)
   stations.show05(travelState.inside)
@@ -95,6 +96,7 @@ export function createFrameLoop(session,assembly,transit,freight,bindings,statio
   dcPanel.refresh()
   hx.refresh(now);pl.refresh(now)
   $('hfLocal').hidden=!travelState.inside||!forge.local
+  if(stations.psDesk.open()){if(mission.live.mining)monitor.draw(dt);stations.psDesk.draw(now);return}
   if(stations.rfDesk.open()){if(mission.live.mining)monitor.draw(dt);stations.rfDesk.draw(now);return}
   if(stations.byDesk.open()){if(mission.live.mining)monitor.draw(dt);stations.byDesk.draw(now);return}
   if(flagDesk.open()){if(!armour.render(now))flagDesk.render(now,telemetry);return}

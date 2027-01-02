@@ -38,6 +38,7 @@ import {damagePanel} from '../damagePanel.js'
 import {damageOps} from '../damageOps.js'
 import {floorPosition} from '../pathfinder.js'
 import {medicalPlant} from '../medicalPlant.js'
+import {passageDesk} from '../passageDesk.js'
 import {ship,stages,rings,ports,library,jets,berth} from '../hull.js'
 import {$} from './session.js'
 
@@ -104,7 +105,7 @@ export function createStations(session,assembly,transit,freight){
   })||''
  }})
  const crew=crewWatch(()=>guide.current(),pressure,{lift,backup,
-  power:()=>grid.powered('crew'),occupied:k=>medical.run?.step()?.edge===k||
+  power:()=>grid.powered('crew'),occupied:k=>medical.run?.step()?.edge===k||k==='ring'&&(medical.front04.s.car||medical.front04.cabin.s.busy)||
    (k==='ring'?rail.moving:k==='lift'?person.y!==person.target:k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip)})
  crew.add(5,true)
  const showCrew=watchModels(scene,crew,()=>portOps.s.fit)
@@ -112,7 +113,7 @@ export function createStations(session,assembly,transit,freight){
   request:()=>travelState.inside&&rail.offset===90&&rail.hub===201&&Math.abs(localX()-31.5)<3.6,
   busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
  const homeWatch=gaiaHome({crew,ants:antsOnBoard,grid,dc:pressure,chart:()=>guide.current(),escape})
- const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:antsOnBoard,clinic,climb,clock:()=>homeWatch.s.seconds,grid,position,
+ const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:antsOnBoard,clinic,climb,rail,phase:()=>drive[0]?rings[0].rotation.x:NaN,clock:()=>homeWatch.s.seconds,grid,position,
   occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
    (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
  homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
@@ -176,14 +177,22 @@ export function createStations(session,assembly,transit,freight){
   canUse:()=>!boat.pilot()&&!mission.active()&&!landing.alive()&&(!monitor.active()||monitor.walking())&&(travelState.inside||['all','bow','aft','mid','side','drydock','hatch','measure'].includes(screenState.mode))})
  $('dcFeature').onclick=()=>$('pressure').click()
  $('stationEntry').onclick=()=>{if(!travelState.inside)$('enter').click();if($('travel').hidden)$('travelKey').click();$('padsAll').click()}
- const deskAvailable=()=>!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()&&!flagDesk.open()&&!hf.open()&&!dm.open()&&!fl.open()&&!document.querySelector('dialog[open]')
+ const deskAvailable=()=>!document.body.classList.contains('passageOn')&&!boat.pilot()&&!mission.active()&&!monitor.active()&&!gaia.open()&&!asDesk.open()&&!zaDesk.open()&&!flagDesk.open()&&!hf.open()&&!dm.open()&&!fl.open()&&!document.querySelector('dialog[open]')
  const rfDesk=refugeDesk({renderer,guide,watch,live:refuge,damage,release,wake,position,available:()=>deskAvailable()&&!byDesk.open()})
  const byDesk=bypassDesk({renderer,guide,watch,bypass,damage,release,wake,position,available:()=>deskAvailable()&&!rfDesk.open()})
+ const psDesk=passageDesk({renderer,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
+  available:()=>deskAvailable()&&!rfDesk.open()&&!byDesk.open(),
+  link(k){
+   if(k==='08')return rfDesk.show('live')
+   if(k==='05')return byDesk.show('live')
+   asDesk.show(k==='06'?'transfer':k==='07'?'lock':'intake',true)
+  }})
+ $('psEntry').onclick=$('psOn').onclick=()=>psDesk.show()
  $('rfEntry').onclick=$('rfOn').onclick=()=>rfDesk.show()
  $('bpEntry').onclick=$('bpOn').onclick=()=>byDesk.show()
  const updateHud=hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRoute,repair,engine:engineState,drive,rings,mission,flight,assembled:()=>travelState.inside?4:screenState.stage,release})
 
  return {portEntry,portDesk,portPassenger,flightDesk,position,ore,forge,showCrew,antsOnBoard,devices,trimBook,
   watch,trafficState,localDesk,guide,gaia,asDesk,zaDesk,showCarry,projection,projector,flagDesk,nav,hf,dm,
-  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,refuge,rfDesk,bypass,byDesk,show05}
+  fl,pl,hx,dcPanel,updateHud,changeWatch,zeus,crew,medical,homeWatch,damage,refuge,rfDesk,bypass,byDesk,show05,psDesk}
 }

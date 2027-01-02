@@ -2,7 +2,7 @@ import {gap,deckId,cabinPlane} from './routeGeometry.js'
 import {fore} from './foreStructure.js'
 import {decks,gates,stations} from './zeusBays.js'
 import {joinBridge} from './flagDeck.js'
-import {clinicalWing} from './medicalSpec.js'
+import {clinicalWing,ward} from './medicalSpec.js'
 import {connectRescue,N} from './escape.js'
 import {lifts as hx,apron,upper as landing,floor} from './hadesSpec.js'
 import {servicePoints} from './powerSpec.js'
@@ -120,6 +120,12 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
    for(const r of rooms){
     const room=add('room'+r.id,x+r.x,100+r.side*3.1,id)
     link(doors[(r.id-1)%4],room)
+    // Walking destinations stay fixed. A carrier must complete the docking
+    // stroke before the crew can acknowledge either of the two destinations.
+    if(medical&&r.id===7){
+     byId(room).berth04={x:x+r.x+ward.roomShift,z:100+r.side*3.1}
+     byId('asBed').berth04={x:x-ward.bed,z:100-ward.dock}
+    }
     place(2,room,'A01 · 0'+r.id+' 号住舱','E 开关个人柜，L 切换照明')
    }
   }else{

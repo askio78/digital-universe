@@ -27,7 +27,7 @@ export function ants(crew,env={}){
  const current=()=>s.units.find(u=>u.core===s.job?.core)
  function reason(kind,drill=false){
   const spec=tasks[kind]
-  if(s.medical||s.units.some(u=>u.yield07||u.yield06))return '医疗转运 · 工蚁已退避锁止'
+  if(s.medical||s.units.some(u=>u.yield04||u.yield07||u.yield06))return '医疗转运 · 工蚁已退避锁止'
   if(s.shutdown)return '消防隔离 · 复查电池与触点'
   if(!spec)return '未登记的任务'
   if(s.job&&!s.job.done)return '先完成当前工单'
@@ -47,6 +47,7 @@ export function ants(crew,env={}){
  }
  function assign(kind,mode=0,drill=false){
   if(![0,1,2].includes(mode))return false
+  if(s.medical||s.units.some(u=>u.yield04))return false
   if(kind==='alert'&&s.job?.kind==='life'&&!s.job.done&&!s.job.stop){
    if(!drill&&!crew.list[7]){s.hold='等待两名合格护送员';return false}
    const a=s.job
@@ -94,7 +95,7 @@ export function ants(crew,env={}){
   if(s.shutdown||env.alarm?.())return []
   // One housing berth for the responding ball drive. Other mobile units
   // share a separate maintenance port. Fixed installations keep their feeds.
-  const mobile=s.units.filter(u=>u.i&&!u.job&&!u.yield07&&!u.yield06)
+  const mobile=s.units.filter(u=>u.i&&!u.job&&!u.yield04&&!u.yield07&&!u.yield06)
   const eligible=u=>u.wh<u.max*(u.charge?.97:.83)
   const home=mobile.find(u=>u.i===1&&!u.j&&eligible(u))
   const q=mobile.filter(u=>(u.i!==1||u.j)&&eligible(u)).sort((a,b)=>a.wh-b.wh||a.core.localeCompare(b.core))

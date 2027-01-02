@@ -1,3 +1,4 @@
+import {ward} from './medicalSpec.js'
 import {locker,shutter} from './locker.js'
 import * as T from 'three'
 import {rooms,annex} from './habitat.js'
@@ -75,6 +76,10 @@ export function quarters(shell,box,sign,second=false){
    b(accent,cx,y+.14,d*(f+.53),.68,.28,.53)
    b(navy,cx,y+.17,d*(f+.26),.26,.065,.022)
    b(pearl,cx,y+.14,d*(f+.243),.15,.02,.018)
+  }
+  if(!second&&number===7)for(const a of [-1,1]){
+   b(brass,x+ward.roomShift+.405*a,-1.678,d*3.1,.025,.012,2.16)
+   b(teal,x+ward.roomShift,-1.677,d*(3.10+1.08*a),.81,.012,.035)
   }
   doors.push(shutter(deck,cx,d))
   sign(deck,code+'   /   0'+id,x-.51,.68,6.71*d,1.56,d>0?Math.PI:0)

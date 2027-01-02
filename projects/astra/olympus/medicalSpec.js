@@ -1,10 +1,11 @@
 // AS • R01 unrolled metres. +s follows the negative arc, z is axial offset.
-export const ward=Object.freeze({a:40,b:60,gate:42.6,triage:45.6,A:48,buffer:50.2,B:52.4,bed:56.4,exit:58.5,z:3.65,clear:1.6})
+export const ward=Object.freeze({a:40,b:60,gate:42.6,triage:45.6,A:48,buffer:50.2,B:52.4,bed:56.4,exit:58.5,z:3.65,dock:4.36,clear:1.6,cabinetEdge:5.005,roomShift:.16})
 export const stations=['asRx','asBed','asSupply','asSafe']
 export function clinicalWing(x,id,add,line,place){
  const w=ward,put=(k,s,z=0)=>add(k,x-s,100+z,id)
  const gate=put('asGate',w.gate),safe=put('asSafe',w.exit)
  line(gate,put('asTurn',w.gate,-w.z),put('asRx',w.triage,-w.z),put('asAir',w.buffer,-w.z),put('asBed',w.bed,-w.z))
+ // asBed is the approach on foot. The cart has a separate lateral stroke.
  line(gate,put('asSupply',w.gate,w.z))
  place(2,'asRx','AS-R · 医疗接收','Shift+M 核对腕带和责任人')
  place(2,'asBed','AS-I · 隔离监护','沿双门分次通过，故障时从末端救援口撤出')

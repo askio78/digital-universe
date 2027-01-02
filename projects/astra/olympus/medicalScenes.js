@@ -1,3 +1,4 @@
+import {place04,occupants04} from './frontPose.js'
 import {place06,liftView} from './liftView.js'
 import {shaftView} from './shaftView.js'
 import {ant} from './parts/crew/equipment.js'
@@ -195,7 +196,7 @@ function clinic(g,mode=0,type='intake'){
  for(const x of [3,10.23,17])volume(extras,[x,1.67,-3.65,4.08,3.08,3.259],x<5?m:x<12?a:v,.115,true)
  for(const k of [0,1])line(extras,[[.47,3.24+k*.22,-4.9],[19.6,3.24+k*.22,-4.9],[19.6,1.92,-4.9]],k?red:b,.064,true)
  const med=human(g,7,4.74,-2.482,-2.62,0)
- const party1=party(g),q=party1.root
+ const party1=party(g),extra04=party(g),q=party1.root
  const fault=group(g)
  for(const k of [-1,1])box(fault,red,10.22,1.46,-3.61,3.69,.069,.082,true).rotation.z=k*.452
  lamp.material=lamp.material.clone()
@@ -216,6 +217,17 @@ function clinic(g,mode=0,type='intake'){
   party1.pose(t,0,!!run)
   party1.patient.visible=demo||ticket.bed
   party1.team.forEach(k=>k.root.visible=demo||['going','bed','matched','readback','ready','returning'].includes(ticket.phase))
+  extra04.root.visible=false
+  q.rotation.y=0;party1.cart.visible=true
+  if(!demo){
+   q.visible=false
+   occupants04(state).forEach((a,i)=>{
+    if(a.plane!=='R01'||a.x>159)return
+    const p=i?extra04:party1
+    p.root.visible=true
+    place04(p,a,t,!i&&state.run&&!state.run.s.hold,true)
+   })
+  }
   med.root.visible=demo||s.staff===7&&state.crew.list[7]?.id==='asRx'
   med.pose('use',t);med.head.rotation.y=.29*Math.sin(t)
   other.root.visible=state.crew.list[10]?.id==='asRx';other.pose('use',t)
@@ -332,9 +344,18 @@ export function model(scene,id){
 // Local deck projection of the same convoy. The regular crew renderer
 // relinquishes these three records while travelling or restrained at bed.
 export function clinicalPeople(scene,state,fit){
- let p,second,helper
+ let p,second,helper,clean04
  return (inside,here,t)=>{
-  const queue=state.traffic.s
+  const queue=state.traffic.s,fs=state.front04.s
+  if(clean04)clean04.root.visible=clean04.spot.visible=false
+  if(inside&&here.plane==='R01'&&Math.abs(here.x-158.4)<21&&state.front04.helper()&&!state.front04.helper().job){
+   if(!clean04){
+    clean04=ant(scene,'B01',158.4,101.27,0,-1.70)
+    clean04.root.traverse(o=>o.layers.set(1));clean04.spot.layers.set(1)
+   }
+   clean04.root.visible=clean04.spot.visible=true
+   clean04.set(t,fs.move);clean04.retreat(101.27+(fs.offset||0));clean04.spot.position.y=-1.68
+  }
   if(helper)helper.root.visible=helper.spot.visible=false
   if(inside&&here.plane==='axis'&&queue.unit&&Math.abs(here.x-321.45)<22){
    if(!helper){
@@ -350,15 +371,26 @@ export function clinicalPeople(scene,state,fit){
   if(p)p.root.visible=false
   if(second)second.root.visible=false
   if(!inside||!state.run&&!state.w.occupied)return
-  const patient=state.w.occupied&&!state.group.includes(5)
-  const q=patient?null:state.run?.pose()
-  if(patient&&state.run&&here.plane==='R01'){
-   if(!second){second=party(scene);second.root.traverse(o=>o.layers.set(1));second.cart.visible=false}
-   const a=state.run.pose();second.root.visible=true;second.root.position.set(a.x,-1.67,a.z);second.root.rotation.y=-a.angle;second.pose(t,0,true)
+  const front=occupants04(state)
+  if(front.length){
+   front.forEach((pos,i)=>{
+    if(pos.plane!==here.plane||Math.hypot(pos.x-here.x,pos.z-here.z)>23)return
+    let a=i?second:p
+    if(!a){
+     a=party(scene);a.root.traverse(o=>o.layers.set(1))
+     if(i)second=a
+     else p=a
+    }
+    a.root.visible=true
+    place04(a,pos,t,!i&&state.run&&!state.run.s.hold)
+   })
+   return
   }
-  const pos=q||{plane:'R01',x:144.6,z:96.35,y:0,angle:P,side:0}
+  const q=state.run?.pose(),pos=q
+  if(!pos)return
   if(pos.plane!==here.plane||Math.hypot(pos.x-here.x,pos.z-here.z)>23)return
   if(!p){p=party(scene);p.root.traverse(o=>o.layers.set(1))}
+  p.cart.visible=true
   if(q?.spec06){
    p.root.visible=true
    place06(p,q,state.clock(),!(state.run.s.stopped||state.run.s.hold),0,-1.7)

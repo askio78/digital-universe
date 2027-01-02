@@ -18,7 +18,7 @@ export function transfer(p){
  const active=()=>near()&&p.z>1.2
  const entry=()=>s.offset?96.5:2.5
  function ride(){
-  if(!aboard()||s.moving)return
+  if(!aboard()||s.moving||s.medical04&&s.hub===HUB)return
   s.moving=true;s.elapsed=0
  }
  function step(dt,dx,dz,aligned=true,angle=0){
@@ -43,6 +43,14 @@ export function transfer(p){
   if(!near())return
   const valid=(x,z)=>{
    const local=wrap(x-s.hub+s.shift),a=Math.abs(local)
+   if(s.hub===HUB&&s.offset===TRAVEL&&s.front04?.blocks(s.hub+local,z)){
+    const at=s.front04.s.point
+    if(Math.hypot(s.hub+local-at.x,z-at.z)<=Math.hypot(p.x+s.shift-at.x,p.z-at.z))return false
+   }
+   if(s.hub===HUB&&s.medical04){
+    if(!s.offset&&z>1.2&&z>p.z)return false
+    if(s.offset&&z<97.15&&z<p.z)return false
+   }
    if(z<=1.2)return z>=-1.2
    if(s.offset&&s.hub===HUB&&local<=-40&&local>=-60)return clearWard(-local,z-100,s.clinic?.state)
    if(s.offset&&(z>=97.15||Math.abs(local)>8&&z>91))return clearLoop(local,z-100,s.hub===431,s.gate)??clearDeck(local,z-100)

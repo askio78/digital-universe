@@ -120,7 +120,9 @@ export function radial(scene,label,aft=false){
   syncRooms(s,dt)
   if(syncMedical)syncMedical(s)
   if(syncAnnex)syncAnnex(s)
-  car.position.z=here?s.offset:0
-  for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?s.offset===TRAVEL:!s.offset)?here?s.open*.9:0:0))
+  const ride=!aft&&s.car04,offset=ride?ride.offset:here?s.offset:0
+  const open=ride?ride.leaf:here?s.open:0
+  car.position.z=offset
+  for(const {leaf,d,k} of leaves)leaf.position.x=k*(.45+((d>0?offset===TRAVEL:!offset)?open*.9:0))
  }
 }

@@ -1,3 +1,5 @@
+import {append04,pose04,radial04} from './frontSequence.js'
+import {fit04} from './frontLimits.js'
 import {append06,pose06} from './liftSequence.js'
 import {clearance06} from './liftLimits.js'
 import {is07,append07,pose07,landing07,limits07} from './shaftSequence.js'
@@ -43,6 +45,7 @@ export function evolve(plan){
  for(let i=0;i<plan.legs.length;i++){
   const e=plan.legs[i],{a,b,kind,time}=e
   const next=plan.legs[i+1]
+  if(append04(plan,e,add))continue
   if(next?.kind==='hangar'&&(next.a.plane==='axis'||next.b.plane==='axis')){
    append06(plan.legs,i,add);i+=2;continue
   }
@@ -101,7 +104,23 @@ export function convoy(plan,air=900){
    return stop('通道失效 · 就地保护呼援')
   if(folded&&!limits07(v))return stop('窄段净空、折把或人数不符')
   if(e.index!=null&&!clearance(e.index,g).can)return stop('换位后净空不足')
+  if((e.front||e.index===3)&&!fit04(v))return stop('04 · 核对握把、门位与制动余量')
   if(s.stopped)return
+  if((e.front||e.index===3)&&v.permission04&&!v.permission04(e,pose())){
+   if(e.index===3&&e.kind==='ride'&&s.t>0)return stop('04 · 同步受阻，原车制动等待接应')
+   s.hold='04 · 等待 R01、人员与工蚁清场';return
+  }
+  if(e.index===3&&e.kind==='ride'){
+   s.phase04=v.phase04??s.seconds*.16
+   if(s.spoke04==null)s.spoke04=Math.round(s.phase04/(Math.PI/4))
+  }
+  if(e.front&&e.door){
+   if(!v.request(e.door)){
+    if(s.t>0)return stop('04 · 门位丢失 · 门槛保护')
+    s.hold='04 · 等待另一闸闭锁与压差';return
+   }
+  }
+  if(e.front&&!e.door&&v.sealed04&&!v.sealed04()){s.hold='04 · 复闭与锁证';return}
   if((e.shaft||e.shaftEdge||v.order07)&&v.permission07&&!v.permission07(e)){s.hold='07 · 等待接收区、人员和工蚁退让';return}
   if(v.occupied?.(e.edge)){s.hold='等待人员与梯位清空';return}
   if(e.kind==='walk'&&e.door&&!v.request(e.door)){s.hold='等门锁与专排确认';return}
@@ -118,12 +137,19 @@ export function convoy(plan,air=900){
   if(s.t+1e-7<e.time)return
   if(e.kind==='cycle'&&e.label.endsWith('复闭'))s.cycles++
   if(e.kind==='lock')s.latches++
-  if(e.kind==='walk'&&e.door)v.release?.()
+  if((e.kind==='walk'||e.front)&&e.door)v.release?.()
+  if(e.front&&e.door)s.pass04=(s.pass04||'')+e.door
   s.t=0;s.i++;s.checks++
   s.done=s.i===script.length
  }
  function pose(){
   const e=step()||script.at(-1),{a,b,kind}=e,t=s.done?1:Math.min(1,s.t/e.time)
+  if(e.front)return pose04(e,t)
+  if(e.index===3){
+   if(kind==='ride')return radial04(e,t,s)
+   const z=a.z
+   return {x:a.x,y:0,z,plane:a.plane,angle:Math.PI/2,side:0,ring04:true,grip:true,team:[[201,z+1.42],[201,z-1.42]]}
+  }
   if(e.spec06)return pose06(e,t,s.emergency06)
   const u=kind==='ride'||kind==='walk'?t:kind==='exit'?1:0
   const q={plane:u===1?b.plane:a.plane,x:mix(a.x,b.x,u),y:mix(level(a),level(b),u),z:mix(a.z,b.z,u),

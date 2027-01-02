@@ -136,6 +136,8 @@ export function loadScene(session,assembly,transit,freight,stations){
   const [name,page]=location.hash.slice(1).split('/')
   zaDesk.show(name==='athena'?1:page==='bridge'?2:0,['safety','signals','log','plants','rescue','power','trim'].includes(page)?page:undefined)
  }
+ const physical=/^#passage(\d\d)([a-z0-9]*)$/i.exec(location.hash)
+ if(physical)stations.psDesk.show(physical[1],physical[2].toLowerCase()||'live')
  if(location.hash.startsWith('#refuge08'))stations.rfDesk.show(location.hash.slice(9).toLowerCase()||'live')
  if(location.hash.startsWith('#bypass05'))stations.byDesk.show(location.hash.slice(9).toLowerCase()||'live')
  if(location.hash.startsWith('#lift06')){

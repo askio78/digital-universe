@@ -38,6 +38,7 @@ export function crewWatch(chart,dc,env={}){
   const zone=dc.zone(),alarm=zone?.id,traffic=dc.escape?.traffic
   traffic?.beginFrame()
   for(const a of list){
+   if(dc.front04?.divert(a,dt)){a.status='04 · 医疗通道让行';continue}
    if(a.yield07&&traffic?.divert(a,dt)){a.status='07 医疗优先 · 退让';continue}
    if(a.transport){a.status=a.job=a.transport;a.suit=0;continue}
    const n=map.nodes.get(a.id),work=a.order08||a.order05||a.dutyOverride||assignment(a.i,h)
@@ -101,15 +102,27 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function location(a){
+  if(a.yield04)return a.yield04
+  if(a.route04)return a.route04
   if(a.route06)return a.route06
   if(a.route08)return a.route08
   if(a.route05)return a.route05
   if(a.yield07)return dc.escape.traffic.at(a.yield07)
-  const n=(map??chart()).nodes.get(a.id),e=a.leg
+  const at=id=>{
+   const node=(map??chart()).nodes.get(id)
+   if(!dc.front04)return node
+   if(id==='room7'&&a.i===5&&node?.berth04)return {...node,...node.berth04}
+   if(id!=='asRx')return node
+   // Fixed receiving staff stand behind the cart lane. Escort positions
+   // coincide with the ends of the foot return stroke, not the bed node.
+   if(a.i===3||a.i===6)return {...node,x:node.x+(a.i===3?-.94:.94)}
+   return {...node,x:node.x+(a.i===10?-.95:0),z:97.50}
+  }
+  const n=at(a.id),e=a.leg
   if(!e)return {...n,angle:0}
-  const b=(map??chart()).nodes.get(e.id),q=e.t/e.total
+  const b=at(e.id),q=e.t/e.total
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
  }
- const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].order08&&!list[i].order05&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
+ const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].order08&&!list[i].order05&&!list[i].yield04&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
  return {add,advance,location,list,onPost,cars}
 }
