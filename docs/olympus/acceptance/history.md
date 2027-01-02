@@ -1,5 +1,11 @@
 # 奥林匹斯号 · 历史验收记录
 
+## 2027-01-02 · 2.30 · 第三阶段全舰实体通行
+
+[V0.53.0](https://github.com/askio78/digital-universe/tree/v0.53.0) · [715af23](https://github.com/askio78/digital-universe/commit/715af231202c423e3257070d4b2068dcad813f3a) · [全检登记](history/v0.53.0.json) · [实舰复验](../passage-530.md) · [量测](../passage-530-checks.json)
+
+第三阶段全舰实体通行工程，按 2.29 确认顺序完成六批八处。直接改动、专项、回归与空目录恢复逐批通过。各批均触发全检。正式版从 v0.52.3 汇总 126 个变化输入，完整副本核对 210 项，含 159 个源码测试文件、25 个浏览器任务，另记 10 个实走场景。 原包及回读包分别在空目录完整重建和复验。舰长复验单列，V0.54.0 的周期全检维持原计划。
+
 ## 2027-01-02 · 2.28 · 06 号双舷机库医疗转运
 
 [V0.52.3](https://github.com/askio78/digital-universe/tree/v0.52.3) · [749219e](https://github.com/askio78/digital-universe/commit/749219e2b94dd4db2e27dde56a62a0d976e4769d) · [全检登记](history/v0.52.3.json) · [实舰操作](../lift-523.md) · [量测](../lift-523-checks.json)
