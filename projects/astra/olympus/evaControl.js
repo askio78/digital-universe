@@ -1,10 +1,10 @@
-import {limits03 as G,reserve03} from './evaSeal.js'
+import {aligned03,limits03 as G,reserve03} from './evaSeal.js'
 const sides=[1,-1]
 export function evaControl(p,s,cells,geom,blocked,isolated,env){
  const {PORT,INNER,OUTER}=geom
  const bank=reserve03(env,cells,s)
  const at=d=>!s.flight&&!p.y&&!p.target&&Math.abs(p.x-PORT)<=1.16&&d*p.z>INNER-4
- const centered=()=>Math.abs(p.x-PORT)<=G.guide
+ const centered=()=>aligned03(p.x-PORT)
  const inside=d=>at(d)&&centered()&&p.z*d>INNER+G.threshold&&p.z*d<OUTER-G.threshold
  const pressureOK=c=>Number.isFinite(c.pressure)&&c.pressure>=0&&c.pressure<=101
  const valid=(c,d)=>!isolated(d)&&c.proof&&c.seal&&pressureOK(c)&&!(c.inner&&c.outer)

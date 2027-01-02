@@ -1,6 +1,6 @@
 // Hull coordinates in metres. Positive Z is port. Each vestibule has independent doors.
 import {evaControl} from './evaControl.js'
-import {cell03,limits03 as G} from './evaSeal.js'
+import {cell03,aligned03,limits03 as G} from './evaSeal.js'
 export const PORT=161,INNER=26,OUTER=34.6
 export const sites=[['龙骨',316,85],['动力舱',584,147],['舰尾',756,130],['舰首',52,136]]
 export const nameOf=d=>d===1?'左舷 P01':'右舷 S01'
@@ -50,12 +50,12 @@ export function airlock(p,portRadius=()=>0,blocked=()=>false,isolated=()=>false,
    // An occupied threshold can retreat even after a proof is lost.
    for(const [z0,k] of [[INNER,'inner'],[OUTER,'outer']]){
     const gap=Math.abs(a-z0),prior=Math.abs(Math.abs(p.z)-z0)
-    if(gap<G.threshold)return offset<=G.guide&&(ctrl.open(Math.sign(z),k)||
+    if(gap<G.threshold)return aligned03(offset)&&(ctrl.open(Math.sign(z),k)||
       c[k]===1&&prior<G.threshold&&gap>prior&&(a-z0)*(Math.abs(p.z)-z0)>=0||
       c[k]===1&&c.mode==='hold'&&a<Math.abs(p.z)&&Math.abs(p.z)>z0-G.threshold&&
        (k==='outer'?!c.inner&&c.pressure===0:!c.outer&&c.pressure===101))
    }
-   if(a>OUTER&&(offset>G.guide||a>Math.abs(p.z)&&!ctrl.open(Math.sign(z),'outer')))return false
+   if(a>OUTER&&(!aligned03(offset)||a>Math.abs(p.z)&&!ctrl.open(Math.sign(z),'outer')))return false
    return a<=36.1
   }
   for(let i=0;i<n;i++){
@@ -142,11 +142,11 @@ export function airlock(p,portRadius=()=>0,blocked=()=>false,isolated=()=>false,
    const h=clamp(s.height+v[1]*dt/n,-520,520),z=clamp(p.z+v[2]*dt/n,-520,520)
    const r=Math.hypot(z,h),limit=distance(p.x)
    if(r<limit){
-    const aligned=Math.abs(p.x-PORT)<=G.guide&&Math.sign(z)===s.target&&ctrl.open(s.target,'outer')
+    const aligned=aligned03(p.x-PORT)&&Math.sign(z)===s.target&&ctrl.open(s.target,'outer')
     if(aligned&&Math.abs(h)<.09&&r<36){
      p.z=z;enter();return
     }
-    if(Math.abs(p.x-PORT)<=G.guide&&Math.abs(s.height)<.09&&Math.abs(p.z)<limit+.001){
+    if(aligned03(p.x-PORT)&&Math.abs(s.height)<.09&&Math.abs(p.z)<limit+.001){
      s.blocked=!!(v[0]||v[1]);v[0]=v[1]=0;s.height=approach(s.height,0,dt/n)
      p.z=Math.sign(p.z)*Math.max(36,Math.abs(z))
      continue

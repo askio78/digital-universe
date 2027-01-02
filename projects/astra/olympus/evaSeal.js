@@ -3,6 +3,9 @@
 export const limits03=Object.freeze({pressure:101,volume:3.57*3.36*8.60,suit:900,minimum:180,
  halfWidth:.46,reach:.59,overhead:.20,boot:1.70,tracking:.06,guide:.23,
  lane:1.04,threshold:.94,clear:2.05,turn:39,rate:38,hold:.4,handle:1.20})
+// Repeated 50 mm substeps near hull X161 accumulate fractions of a
+// nanometre. The guide width remains the physical 230 mm limit.
+export const aligned03=offset=>Math.abs(offset)<=limits03.guide+1e-12
 export function cell03(){
  return {inner:0,outer:0,pressure:101,mode:'ready',proof:true,pump:true,seal:true,
    request:'',fault:'',steady:0,ack:false,verified:false,priority:false}

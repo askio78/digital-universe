@@ -2,6 +2,7 @@
 import {here as onHangar,label as hangarLabel} from '../hangars.js'
 import {waterFull} from '../warehouse.js'
 import {seats} from '../sortie.js'
+import {aligned03} from '../evaSeal.js'
 import {sites,nameOf,PORT,INNER,OUTER} from '../eva.js'
 import * as T from 'three'
 import {berth} from '../hull.js'
@@ -45,7 +46,7 @@ export function createPortView(session,assembly,transit,freight){
   if(holding)hint=z>OUTER-.94?'门槛占用 · 向内退回双门之间':z<INNER+.94?'请退回内廊，等待复闭':current.fault+' · 保持原位，条件恢复后按 E'
   if(air.auto)hint='正在通过外门'
   if(air.armed&&air.mode==='entry')hint='沿内门步行回舰 · 复闭后自动清点'
-  if(inLock&&Math.abs(person.x-PORT)>.23)hint='先对准中央标线再操作，横偏须在 230 mm 内'
+  if(inLock&&!aligned03(person.x-PORT))hint='先对准中央标线再操作，横偏须在 230 mm 内'
   if(inLock&&air.mode==='entry'&&air.note.includes('不足'))hint=air.note
   $('info').textContent=modes[air.mode]||hint
   if(air.armed)$('readout').textContent+=' · 个人氧 '+Math.floor(lock.bank.report().suit)+' s'
