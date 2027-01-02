@@ -1,0 +1,1935 @@
+{
+  "ship": "奥林匹斯号",
+  "edition": "2.30",
+  "runtime": "v0.53.0",
+  "approved": "2.29",
+  "before": "v0.52.3",
+  "fromCommit": "749219e2b94dd4db2e27dde56a62a0d976e4769d",
+  "planCommit": "61ddd8eb7a490e7d7cb9ba2852fb7455aa376514",
+  "status": "全舰程序验收已完成。交付、恢复及归档见主分支的正式验收记录。舰长复验另列。",
+  "boundaries": [
+    "仅为现役仿真。参数不构成制造、载人或实际航天认证。",
+    "实走、图上路径、独立演练和历史对照各自计数。时间和资源只在对应工况有效。",
+    "EVA 03 双舷气闸和波塞冬 P-01 固定管分开验证。10 号只到三处接收舱。",
+    "保留自动诊断及后续阶段待审。云端软件 WebGL 不替代目标机帧时、显存与视频复验。"
+  ],
+  "units": {
+    "length": "m",
+    "time": "s",
+    "simulationFrame": "sample",
+    "measurement": "几何近似与模型工况。以对应脚本、说明为准。"
+  },
+  "page": "3308fb924d863d076c704cb338fca65072aa27ad0eb1f958f5038c2079cba6a0",
+  "bytes": 2802526,
+  "batches": [
+    {
+      "batch": "01",
+      "name": "04 前环接收与返舱",
+      "commit": "9504069b183cf1b708091cd2e34ae4b5fa968312",
+      "before": "61ddd8eb7a490e7d7cb9ba2852fb7455aa376514",
+      "utc": "2027-01-02T07:17:46.652+00:00",
+      "commands": 193,
+      "seconds": 569.678,
+      "scenes": 10,
+      "page": "7e7d94a1e12c85553e3afedeb3bdf7c52c882b18d834f0ffdc233e01c0a616eb",
+      "source": "0a07b2be263e06374d59726d57335ae03aa073f78a4f3387eef9ff2d879bb453",
+      "localProof": [
+        "projects/astra/olympus/acceptance/frontMesh.mjs",
+        "projects/astra/olympus/frontTraffic.test.js"
+      ],
+      "browserTasks": 20,
+      "webglFrames": 5,
+      "first": [
+        "GAIA",
+        "GRID",
+        "HAB",
+        "MED",
+        "NAV",
+        "RING",
+        "TIME",
+        "UI"
+      ],
+      "inputsChanged": 31,
+      "review": [],
+      "scope": "full",
+      "inputs": 37,
+      "focus": [
+        "frontMesh",
+        "frontRelease"
+      ],
+      "recovery": {
+        "archive": "49bbf143e36036312acf4d245fe2d51d259441e9070184eaa665ae6db12f754d",
+        "files": 866,
+        "undo": true,
+        "redo": true,
+        "local": "2027-01-02T07:18:30+00:00",
+        "readback": "2027-01-02T07:19:23+00:00"
+      }
+    },
+    {
+      "batch": "02",
+      "name": "01 舰桥与 02 双井接应",
+      "commit": "47ff6b3be0dec22b39df04d59904f1e932b4fec7",
+      "before": "9504069b183cf1b708091cd2e34ae4b5fa968312",
+      "utc": "2027-01-02T07:49:15.474+00:00",
+      "commands": 196,
+      "seconds": 633.182,
+      "scenes": 10,
+      "page": "1108352aa1b09f805bf2fa85f6c33ef86dc8cdc91a94a7fdc87a05a952d51bfb",
+      "source": "a5c8e60ffe9de4d9400d24e891ec81cea145af0622d5f93c35d7d7ef24d8e426",
+      "localProof": [
+        "projects/astra/olympus/acceptance/bridgeMesh.mjs",
+        "projects/astra/olympus/foreCustody.test.js"
+      ],
+      "browserTasks": 21,
+      "webglFrames": 7,
+      "first": [
+        "DC",
+        "FLAG",
+        "G01",
+        "GAIA",
+        "HAD",
+        "MED",
+        "NAV",
+        "UI"
+      ],
+      "inputsChanged": 23,
+      "review": [],
+      "scope": "full",
+      "inputs": 29,
+      "focus": [
+        "bridgeMesh",
+        "bridgeRelease",
+        "flagshipRelease"
+      ],
+      "recovery": {
+        "archive": "b0f3df31ee7b70f9a10f664f291d7a36c7ddbb784f3d4673005f1fc131aaa959",
+        "files": 873,
+        "undo": true,
+        "redo": true,
+        "local": "2027-01-02T07:49:55+00:00",
+        "readback": "2027-01-02T07:50:40+00:00"
+      }
+    },
+    {
+      "batch": "03",
+      "name": "03 双舷气闸与复压",
+      "commit": "b91f84130587de8bfe0ab930581b75fa4a1eebf5",
+      "before": "47ff6b3be0dec22b39df04d59904f1e932b4fec7",
+      "utc": "2027-01-02T08:23:57.329+00:00",
+      "commands": 199,
+      "seconds": 825.013,
+      "scenes": 10,
+      "page": "e16fd9bef9d720efbf0797a951fd88dbc08ab7a24191de2c02fed07a0c7bd1b1",
+      "source": "5e74de00171360823f803c4cb996f389cef6423aba7ce6cdc01bde2104e0dd5b",
+      "localProof": [
+        "projects/astra/olympus/acceptance/evaMesh.mjs",
+        "projects/astra/olympus/evaSeal.test.js"
+      ],
+      "browserTasks": 22,
+      "webglFrames": 7,
+      "first": [
+        "DC",
+        "EVA",
+        "GAIA",
+        "MED",
+        "NAV",
+        "PORT",
+        "TIME",
+        "UI"
+      ],
+      "inputsChanged": 19,
+      "review": [],
+      "scope": "full",
+      "inputs": 25,
+      "focus": [
+        "evaMesh",
+        "evaRelease"
+      ],
+      "recovery": {
+        "archive": "495f8eaf0328ab74826b28076f0cbdd972e2cf8c3015124e9de98c337bade1c8",
+        "files": 881,
+        "undo": true,
+        "redo": true,
+        "local": "2027-01-02T08:24:55+00:00",
+        "readback": "2027-01-02T08:25:50+00:00"
+      }
+    },
+    {
+      "batch": "04",
+      "name": "09 观察及 11 后环交接",
+      "commit": "b104feae3887e6161d91b1f7457f6e7a4f29d027",
+      "before": "b91f84130587de8bfe0ab930581b75fa4a1eebf5",
+      "utc": "2027-01-02T09:27:15.268+00:00",
+      "commands": 203,
+      "seconds": 746.669,
+      "scenes": 10,
+      "page": "d767eb87061030609a1e57a99c797d5a6c123dfc4dae3d5a2e9cb846943c9183",
+      "source": "f3707ca9c5d36b2955fc79bc699ac953e2d3ef34d67ea5cc87b30ce07a094b1e",
+      "localProof": [
+        "projects/astra/olympus/acceptance/stockMesh.mjs",
+        "projects/astra/olympus/stock11.test.js",
+        "projects/astra/olympus/fold09.test.js"
+      ],
+      "browserTasks": 23,
+      "webglFrames": 11,
+      "first": [
+        "B1",
+        "CARGO",
+        "FLAG",
+        "FLIGHT",
+        "FLOW",
+        "G01",
+        "GAIA",
+        "GRID",
+        "HAD",
+        "MED",
+        "NAV",
+        "P-01",
+        "R02",
+        "RING",
+        "STOCK",
+        "TIME",
+        "UI",
+        "W05"
+      ],
+      "inputsChanged": 49,
+      "review": [],
+      "scope": "full",
+      "inputs": 56,
+      "focus": [
+        "stockMesh",
+        "stockRelease"
+      ],
+      "recovery": {
+        "archive": "b1a318ba73745d2df579984a195df1ec37886893987700d945c5a43ccc74e9a9",
+        "files": 897,
+        "undo": true,
+        "redo": true,
+        "local": "2027-01-02T09:29:07+00:00",
+        "readback": "2027-01-02T09:31:25+00:00"
+      }
+    },
+    {
+      "batch": "05",
+      "name": "12 热端检修与点火联锁",
+      "commit": "e2dd3757cafc546cc0b582a0610efb8b268f8cee",
+      "before": "b104feae3887e6161d91b1f7457f6e7a4f29d027",
+      "utc": "2027-01-02T10:07:04.754+00:00",
+      "commands": 206,
+      "seconds": 783.292,
+      "scenes": 10,
+      "page": "52405f421ad7bc5a20cdfc065e0320541f84a90e8af1d60c46b8f97395a4a648",
+      "source": "b03567b94408e72a739dffcbba7f21799884d28d45d9eacbf68c475c6576fd41",
+      "localProof": [
+        "projects/astra/olympus/acceptance/serviceMesh.mjs",
+        "projects/astra/olympus/service12.test.js"
+      ],
+      "browserTasks": 24,
+      "webglFrames": 9,
+      "first": [
+        "DRIVE",
+        "G01",
+        "GAIA",
+        "GRID",
+        "MED",
+        "NAV",
+        "TIME",
+        "UI"
+      ],
+      "inputsChanged": 29,
+      "review": [],
+      "scope": "full",
+      "inputs": 35,
+      "focus": [
+        "serviceMesh",
+        "serviceRelease"
+      ],
+      "recovery": {
+        "archive": "135d50ae12b7dca22fdf915e55b60190ad0cc3bd38e35c4b557510ed3eda93f0",
+        "files": 905,
+        "undo": true,
+        "redo": true,
+        "local": "2027-01-02T10:07:57+00:00",
+        "readback": "2027-01-02T10:08:58+00:00"
+      }
+    },
+    {
+      "batch": "06",
+      "name": "10 母港短颈与接收",
+      "commit": "39c321ba1c808962287c2f3e58e5d3e049bd3845",
+      "before": "e2dd3757cafc546cc0b582a0610efb8b268f8cee",
+      "utc": "2027-01-02T11:38:25.553+00:00",
+      "commands": 210,
+      "seconds": 782.325,
+      "scenes": 10,
+      "page": "3308fb924d863d076c704cb338fca65072aa27ad0eb1f958f5038c2079cba6a0",
+      "source": "ce27436db48dd01bb64422a49d4ea2ce2606623e65809c6bce7c239362caafa5",
+      "localProof": [
+        "projects/astra/olympus/acceptance/harbourMesh.mjs",
+        "projects/astra/olympus/boarding10.test.js",
+        "projects/astra/olympus/acceptance/fleetPassage.mjs"
+      ],
+      "browserTasks": 25,
+      "webglFrames": 11,
+      "first": [
+        "DC",
+        "GRID",
+        "HAD",
+        "MED",
+        "NAV",
+        "PORT",
+        "UI"
+      ],
+      "inputsChanged": 27,
+      "review": [],
+      "scope": "full",
+      "inputs": 41,
+      "focus": [
+        "harbourRelease",
+        "harbourMesh",
+        "fleetPassage",
+        "test-boarding10",
+        "test-portTransit",
+        "test-portStructure",
+        "hades-043",
+        "hades-043-live",
+        "poseidon-044",
+        "pilotClearance"
+      ],
+      "recovery": {
+        "archive": "cbb4fecbc9a5db2a3d1411f049f7da1c078a23adb35bd81c8f91f0b0cb904e62",
+        "files": 916,
+        "undo": true,
+        "redo": true,
+        "local": "2027-01-02T11:39:26+00:00",
+        "readback": "2027-01-02T11:40:17+00:00"
+      }
+    }
+  ],
+  "architecture": {
+    "modules": 353,
+    "imports": 1317,
+    "entryImports": 13,
+    "entryLines": 69,
+    "tests": 159,
+    "cycles": [],
+    "reviews": [],
+    "reviewFolders": 0,
+    "large": [
+      [
+        "olympus/cargoView.js",
+        593
+      ],
+      [
+        "olympus/navigation.js",
+        570
+      ]
+    ],
+    "unreached": [],
+    "packages": [
+      "three",
+      "three/addons/controls/OrbitControls.js",
+      "three/addons/exporters/GLTFExporter.js",
+      "three/addons/geometries/RoundedBoxGeometry.js",
+      "three/addons/lines/Line2.js",
+      "three/addons/lines/LineGeometry.js",
+      "three/addons/lines/LineMaterial.js",
+      "three/addons/utils/BufferGeometryUtils.js"
+    ],
+    "bundleInputBytes": 2310211
+  },
+  "topology": {
+    "profiles": 48,
+    "roundTrips": 6624,
+    "pairs": 914112,
+    "digest": "e636201f92af49bc5aca59344781a32ae446c02d9121ba1c803b36b6c206471d",
+    "prior": "adb215ba1b662e750963bd2585badece34c80382737ed32310f7e456e4caacc9"
+  },
+  "evacuation": {
+    "incident": 1008,
+    "refuge": 288,
+    "trials": 410400,
+    "clean": 392688,
+    "inside": 17712,
+    "longestWalkingMetres": 557
+  },
+  "fleet": {
+    "missions": 17,
+    "pairs": 816,
+    "controllers": "01-12",
+    "arrivals": [
+      {
+        "serial": 2,
+        "id": "舰长",
+        "x": 154,
+        "time": 82.64999999999745,
+        "arrived": 78.54999999999768,
+        "received": 80.59999999999756,
+        "by": "G04",
+        "depart": 12.800000000000047
+      },
+      {
+        "serial": 1,
+        "id": "G05",
+        "x": 158,
+        "time": 84.59999999999734,
+        "arrived": 80.49999999999757,
+        "received": 82.54999999999745,
+        "by": "G08",
+        "depart": 12.050000000000036
+      }
+    ],
+    "rescue": 4,
+    "care": [
+      {
+        "mode": "going",
+        "metres": 351.84999999999997,
+        "seconds": 611.625,
+        "cycles": 0,
+        "latches": 2
+      },
+      {
+        "mode": "going",
+        "metres": 352.15000000000015,
+        "seconds": 689.125,
+        "cycles": 3,
+        "latches": 3
+      }
+    ],
+    "signed": 1,
+    "heights": [
+      18,
+      24,
+      30
+    ]
+  },
+  "dimensions": {
+    "frontMesh": {
+      "palm": 6.732420250078758e-14,
+      "speed": 0.49000000000138205,
+      "brake": 0.06878286265052887,
+      "frames": 25235,
+      "fixtures": 1109,
+      "minima": {
+        "cart": 0.08499938726425177,
+        "crew": 0.12999999925493172,
+        "pair": 0.9500014957365318,
+        "chassis": 0.11999999999998395,
+        "latched": 0.10499984752386804
+      },
+      "asBuilt": 0.23999984622001602,
+      "room": 0.08499938726425177,
+      "legacy": -0.07500061273574837,
+      "maxStep": 0.017830397805212783,
+      "maxGrip": 1.5987211554602254e-14,
+      "budget": {
+        "cabinet": 0.17975999999999953,
+        "bunk": 0.0549999999999983,
+        "jamb": 0.14999999999999997,
+        "leaf": 0.365,
+        "entrance": 0.13999999999999993,
+        "buffer": 0.13270999999999927,
+        "pivot": 0.28351295775934515,
+        "car": 0.039759999999999865
+      }
+    },
+    "shaftMesh": {
+      "poses": 6096,
+      "mm": {
+        "leaf": 63.949,
+        "frame": 325,
+        "c4": 440,
+        "landing": 78.445,
+        "mouth": 570.25,
+        "reference": 240.25
+      },
+      "triggers": {
+        "c4": [
+          false,
+          0,
+          0,
+          "walk",
+          "",
+          0
+        ],
+        "leaf": [
+          true,
+          0,
+          199,
+          "rejoin",
+          "",
+          1
+        ],
+        "landing": [
+          false,
+          0,
+          53,
+          "walk",
+          "",
+          1
+        ],
+        "frame": [
+          false,
+          0,
+          526,
+          "cycle",
+          1,
+          0
+        ]
+      },
+      "max": {
+        "palm": 1.4146005903109153e-13,
+        "error": 2.7755575615628914e-14,
+        "throat": 0.5500000000001819,
+        "axis": 0.5500000000001819,
+        "axisExtent": 1.7236257897106384
+      }
+    },
+    "liftMesh": {
+      "dimensions": [
+        {
+          "d": 1,
+          "i": 0,
+          "x": 324.5,
+          "center": 4.4,
+          "jump": 0,
+          "width": 2.34,
+          "depth": 3.54,
+          "throat": 1.98,
+          "outer": [
+            2.37,
+            2.37
+          ],
+          "inside": 2.43,
+          "outside": 6.37,
+          "edge": 2.05,
+          "gapEnd": -0.06,
+          "free": 0.14,
+          "sideGap": -0.22
+        },
+        {
+          "d": 1,
+          "i": 1,
+          "x": 303.4,
+          "center": 4.08,
+          "jump": 0.32,
+          "width": 2.34,
+          "depth": 3.009,
+          "throat": 1.98,
+          "outer": [
+            2.37,
+            2.37
+          ],
+          "inside": 2.4055,
+          "outside": 5.7545,
+          "edge": 2.0825,
+          "gapEnd": -0.591,
+          "free": 0.14,
+          "sideGap": -0.22
+        },
+        {
+          "d": -1,
+          "i": 0,
+          "x": 324.5,
+          "center": 4.4,
+          "jump": 0,
+          "width": 2.34,
+          "depth": 3.54,
+          "throat": 1.98,
+          "outer": [
+            2.37,
+            2.37
+          ],
+          "inside": 2.43,
+          "outside": 6.37,
+          "edge": 2.05,
+          "gapEnd": -0.06,
+          "free": 0.14,
+          "sideGap": -0.22
+        },
+        {
+          "d": -1,
+          "i": 1,
+          "x": 303.4,
+          "center": 4.08,
+          "jump": 0.32,
+          "width": 2.34,
+          "depth": 3.009,
+          "throat": 1.98,
+          "outer": [
+            2.37,
+            2.37
+          ],
+          "inside": 2.4055,
+          "outside": 5.7545,
+          "edge": 2.0825,
+          "gapEnd": -0.591,
+          "free": 0.14,
+          "sideGap": -0.22
+        }
+      ],
+      "runs": 16,
+      "poses": 17208,
+      "samples": 85296,
+      "hands": 48224,
+      "min": {
+        "inside": 0.10581736326183999,
+        "outside": 0.19050852605556434,
+        "wall": 0.11356583445238577,
+        "brake": 0.14724999999999985
+      },
+      "max": {
+        "palm": 4.806547715881462e-14,
+        "creep": 0.4444444444444784,
+        "travel": 1.999998709698231
+      }
+    },
+    "bypassMesh": {
+      "frames": 59475,
+      "turns": 1690,
+      "clearance": 0.4449938881397202,
+      "apertures": [
+        2.1299877762794495,
+        2.1299877762794495,
+        2.1299877762794495,
+        2.1299877762794495,
+        2.1299877762794495,
+        2.1299877762794495
+      ],
+      "crew": [
+        {
+          "id": "G02",
+          "width": 0.7256552618800587,
+          "height": 1.8335882661544531,
+          "reach": 0.5806102759718816
+        },
+        {
+          "id": "G04",
+          "width": 0.7056095364137588,
+          "height": 1.7829366565921756,
+          "reach": 0.5645713180721059
+        }
+      ],
+      "margin": {
+        "brake": 0.24204545454545456,
+        "residual": 0.10345454545455224,
+        "sweep": 1.0396106242242815,
+        "corner": 0.15038937577571848,
+        "door": 0.38499999999999995,
+        "pair": -0.31000000000000016,
+        "ok": true
+      }
+    },
+    "harbourMesh": {
+      "paths": 33,
+      "intervals": 16464,
+      "walking": 90,
+      "doorways": 33,
+      "min": {
+        "car": 0.02498533977433226,
+        "person": 0.05000000596044174,
+        "stationPanel": 0.004000012159347532,
+        "carPanel": 0.003000001907348171
+      },
+      "where": {
+        "car": [
+          "18 axis service 0",
+          "舰腹母港 / 接驳内舱 / 竖井导轨"
+        ],
+        "person": [
+          "axis",
+          "L03 环轨接驳舱 / 接驳舱窗"
+        ],
+        "stationPanel": [
+          "hall 0",
+          "舱门框 / 站台联锁门"
+        ],
+        "carPanel": [
+          "axis 8",
+          "接驳舱窗 / 联锁移门"
+        ]
+      },
+      "shaft": 10152
+    },
+    "test-boarding10": {
+      "checks": 54,
+      "frames": 101658,
+      "faults": 225,
+      "braked": 72,
+      "longest": 1.1226054306963587
+    }
+  },
+  "profiles": {
+    "bridgeMesh": [
+      "X 154 rails + posts 168 swept pairs, minimum 0.0295469518664504 { j: 1, min: '96.715/16.820/4.154', max: '96.785/27.870/4.226' }",
+      "X 154 chamber + seats + retracted cover 1770 swept pairs, minimum 0.10499992728233298 { j: 1, min: '96.460/28.355/4.935', max: '97.020/28.885/5.725' }",
+      "X 158 rails + posts 168 swept pairs, minimum 0.0295469518664504 { j: 1, min: '96.715/16.820/-4.226', max: '96.785/27.870/-4.154' }",
+      "X 158 chamber + seats + retracted cover 1764 swept pairs, minimum 0.10499992728233298 { j: 1, min: '96.460/28.355/-5.725', max: '97.020/28.885/-4.935' }",
+      "1 entry 214 full shoulder gap 0.19999999999999651",
+      "1 exit 214 full shoulder gap 0.19999999999999593",
+      "1 side 214 full shoulder gap 0.09849975943565425",
+      "-1 entry 214 full shoulder gap 0.1999999999999964",
+      "-1 exit 214 full shoulder gap 0.19999999999999596",
+      "-1 side 214 full shoulder gap 0.09849975943565425"
+    ],
+    "evaMesh": [
+      "03 suits 972 [ -0.45404774135846493, -0.011857932416428657, -0.570826356385361 ] [ 0.45404774135846493, 1.8646217009268404, 0.5838180675518369 ]",
+      "03 doors 808 sampled leaf positions. Side, approach, radial free (m) 0.04999999999998295 0.014999999999999958 0.9500000000000002"
+    ],
+    "stockMesh": [
+      "09 crew [ -0.3619583937654904, -0.011842425395827888, -0.570642812253214 ] [ 0.3619583937654904, 1.843718588066909, 0.5838180675518369 ] 0.6091179699280078",
+      "LC 36643",
+      "B1 860",
+      "P-01 0",
+      "09 walking 4080 conflicting fragments 0",
+      "B1 box [ 0.41600000000000004, 0.3425, 0.3365 ] stroke 72.89201586290423",
+      "LC 646",
+      "B1 5942",
+      "P-01 40684",
+      "09 load · 4 berths 4.856664668034227 160 168 conflicts 0",
+      "R02 1 105780",
+      "R02 -1 105780",
+      "R02 deployed doorway · walking 302",
+      "11 loaded · 48 berths 77848 peak 0.9615372958749369 conflicts 0"
+    ],
+    "serviceMesh": [
+      "12 · terminal (m) 0.25499999999988177 0.28500000000008185 0.10000000000002274 0.11661903789687762 0.09999999999999964",
+      "12 · in situ solids, crew radius / height (m), sweep (m) 283 0.6091179699280078 1.843718588066909 {",
+      "  turnout: 0.25499999999988177,",
+      "  watch: 0.28500000000008185,",
+      "  side: 0.10000000000002274,",
+      "  seated: 0.11661903789687762,",
+      "  parallel: 0.09999999999999964,",
+      "  walls: 0.09001953169706667,",
+      "  panel: 0.6102663352996148,",
+      "  deckSide: 0.14049999998690055,",
+      "  person: 0.042032149973985966,",
+      "  case: 0.16100000000000314,",
+      "  foot: 0.06650000000000134,",
+      "  carrier: 0.014999956980347617,",
+      "  atSeat: 0.06200000000001182,",
+      "  toClamp: 0.0015000000000000568,",
+      "  guide: 0.010000000000000231,",
+      "  wallsGate: 0.014999768137931468,",
+      "  parked: 0.0004999999999999449",
+      "}",
+      "12 · 1601 shutter positions (m) {",
+      "  min: 0.005231060968221221,",
+      "  head: 0.034821134562986814,",
+      "  blade: 0.16699999999991633,",
+      "  lowest: -1.6265,",
+      "  highest: 0.9816788654370131",
+      "}",
+      "PASS 12 · 88 m / 3D · shutter stowage + seated tool + 12 full body sweeps + native layers"
+    ],
+    "refugeMesh": [
+      "{",
+      "  cabins: [ 2.218, 2.218 ],",
+      "  edges: [ 2.56, 2.56 ],",
+      "  bench: 1.94,",
+      "  guard: 1.84,",
+      "  knee: 1.5057420194925157,",
+      "  side: 0.5244766887357812",
+      "}"
+    ]
+  },
+  "physical": {
+    "evacuations": {
+      "HR2": {
+        "arrival": "dc1",
+        "seconds": 54.4,
+        "cars": [
+          "HR 备用梯"
+        ],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "HR1": {
+        "arrival": "dc1",
+        "seconds": 49.4,
+        "cars": [
+          "HR 备用梯"
+        ],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "HL2": {
+        "arrival": "dc1",
+        "seconds": 51.4,
+        "cars": [
+          "HL 备用梯"
+        ],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "HL1": {
+        "arrival": "dc1",
+        "seconds": 49.4,
+        "cars": [
+          "HL 备用梯"
+        ],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "BR": {
+        "arrival": "ax100",
+        "seconds": 97.1,
+        "cars": [],
+        "backup": true,
+        "maxStep": 0.45000000000001705
+      },
+      "P01": {
+        "arrival": "ax100",
+        "seconds": 23.8,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.4500000000001023
+      },
+      "S01": {
+        "arrival": "ax100",
+        "seconds": 22.4,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.4500000000001023
+      },
+      "R01": {
+        "arrival": "dc1",
+        "seconds": 57.2,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "R02": {
+        "arrival": "dc2",
+        "seconds": 37.2,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "M01": {
+        "arrival": "dc1",
+        "seconds": 21.7,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "M02": {
+        "arrival": "dc1",
+        "seconds": 36.2,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "O1": {
+        "arrival": "dc1",
+        "seconds": 31.2,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "LC": {
+        "arrival": "dc1",
+        "seconds": 37.3,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "C0": {
+        "arrival": "dc1",
+        "seconds": 18.9,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "C1": {
+        "arrival": "dc1",
+        "seconds": 45.2,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "C2": {
+        "arrival": "dc1",
+        "seconds": 51.7,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "C3": {
+        "arrival": "dc1",
+        "seconds": 51.7,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "PM": {
+        "arrival": "dc2",
+        "seconds": 39.4,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "HAD": {
+        "arrival": "dc1",
+        "seconds": 38.5,
+        "cars": [
+          "HX-B"
+        ],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "G01": {
+        "arrival": "dc1",
+        "seconds": 11.8,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000027285
+      },
+      "AX": {
+        "arrival": "dc1",
+        "seconds": 7.9,
+        "cars": [],
+        "backup": false,
+        "maxStep": 0.45000000000015916
+      }
+    },
+    "passes": [
+      "PASS P-01 · A01, P01 EVA, S01 return, M02 ↔ LC-01, dual paths, cutoff, recheck, tank swap, crew away, 2 receipts, no jumps or stock writes",
+      "PASS dry pull through B1 seal, branch hold, recovery, HAD pressure interlock",
+      "PASS HAD-01 lockout, blackout, seal, 03→Q01, new 05→I01, concurrent B1, 20 kg, off duty, V2 untouched",
+      "PASS X02 two 9 m shafts, clean stations, G01 lower refuge, recovery and walk back",
+      "PASS 21 crew zones, two-way AX, physical alternate paths, F2, HR2 on E, smoke, manual isolation and reset",
+      "PASS 128 inspection destinations, disabled locks and EVA, 14 physical returns, no incident bypass or session carry-over",
+      "PASS PM-E → PM-01 → PM-E, dual pump trip, protected L01, both EVA returns and 3 black starts",
+      "PASS P3 at 100%, 6+3 MW load, both loops, thermal trip, passive cooldown and no auto ignition",
+      "PASS 01 power loss, manual reset, interlocks, occupancy, clearance, leaks, offset, jam, abort, unattended return, crew back at L01",
+      "PASS live 2 kg B1-001 in HAD-01, V1 retained, V4 rail brake, manual restart, off duty, reload once",
+      "PASS 20 kg, transfer and B1 power holds, no receipt jump, 3 x 5 kg, W05/06, one B1 receipt during 01 return after reload",
+      "PASS EX-01 → W05 / M02 → W06 → 4 kg live pipe + 2 kg B1 in parallel, V1 retained, V4 mid-run and signed reloads",
+      "PASS 136 default destinations, S04, M02, EVA and return to L01",
+      "PASS two optional K1 service interfaces",
+      "PASS three arch heights with boarding and return",
+      "PASS EX-01 moved HR-01 to HL-08, crew returned to original locker",
+      "PASS H03 power, rescue, cleaning interlock and duty after departure"
+    ]
+  },
+  "candidate": {
+    "count": 210,
+    "limits": [
+      4,
+      2
+    ],
+    "risks": [
+      "shared",
+      "structure",
+      "milestone"
+    ],
+    "scope": "full",
+    "web": 25,
+    "scenes": 10,
+    "tests": 159,
+    "sceneNames": [
+      "pilot",
+      "intake",
+      "x02",
+      "pressure",
+      "pads",
+      "energy",
+      "berth",
+      "water",
+      "walk",
+      "flight"
+    ],
+    "groups": {
+      "local": 136,
+      "feature": 16,
+      "regression": 58
+    },
+    "started": "2027-01-02T11:49:18.123+00:00",
+    "ended": "2027-01-02T12:03:47.582+00:00",
+    "seconds": 869.459,
+    "unknown": [],
+    "changed": 126,
+    "inputCount": 523,
+    "evidence": "2e75824cd157ed2923342ee52a5e4d8a13a50c9def54f30fd91a70f431c57585"
+  },
+  "model": {
+    "base": {
+      "sha": "f7e367fb5fee2341dae00874ee2dff614f4914ff31f3235783d1da8075477eec",
+      "verticesDigest": "35ad1b7fa0df1d3e78ba70316710da4f9983ed92226153d8a876f9f46c2550c9",
+      "channelsDigest": "ec3e0f8fd32b0ff05925d08aac78ed244cf765f1a5499a1b05726e6253076720",
+      "nodes": 7703,
+      "meshes": 3401,
+      "materials": 1614,
+      "triangles": 618928,
+      "lines": 120
+    },
+    "current": {
+      "sha": "d13c9385682148ba7d11aa99d87bb6c4ededddb3cc3528ff9b70abca2b64c71b",
+      "verticesDigest": "4157520093b9133caf211d49e8cafb3dfaf2dff3de8e836ba6a240edc9b62886",
+      "channelsDigest": "0e4314da256e880771c581ebaa21432922fe2f78517d397c742170adfac2fd73",
+      "nodes": 7707,
+      "meshes": 3401,
+      "materials": 1614,
+      "triangles": 619876,
+      "lines": 120
+    },
+    "unchanged": 7616,
+    "reusedBase": {
+      "meshNodes": 6325,
+      "placements": 20882,
+      "triangles": 1080410,
+      "lines": 120,
+      "images": 571
+    },
+    "reusedCurrent": {
+      "meshNodes": 6329,
+      "placements": 20890,
+      "triangles": 1081454,
+      "lines": 120,
+      "images": 571
+    },
+    "groups": [
+      {
+        "label": "OLYMPUS-01 > DC / BR / 右列 S",
+        "old": 318,
+        "new": 322,
+        "trianglesBefore": 12158,
+        "trianglesAfter": 12206,
+        "added": 1922,
+        "removed": 1874
+      },
+      {
+        "label": "OLYMPUS-01 > DC / BR / 左列 P",
+        "old": 319,
+        "new": 323,
+        "trianglesBefore": 12170,
+        "trianglesAfter": 12218,
+        "added": 1922,
+        "removed": 1874
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C0 / 双闸 1",
+        "old": 0,
+        "new": 0,
+        "trianglesBefore": 0,
+        "trianglesAfter": 0,
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C0 / 双闸 1 > 气密框架",
+        "old": 102,
+        "new": 102,
+        "trianglesBefore": 1224,
+        "trianglesAfter": 1224,
+        "added": 1224,
+        "removed": 1224
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C0 / 双闸 1 > 闸 A",
+        "old": 8,
+        "new": 8,
+        "trianglesBefore": 76,
+        "trianglesAfter": 76,
+        "added": 76,
+        "removed": 76
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C0 / 双闸 1 > 闸 B",
+        "old": 8,
+        "new": 8,
+        "trianglesBefore": 76,
+        "trianglesAfter": 76,
+        "added": 76,
+        "removed": 76
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C1 / 双闸 1",
+        "old": 0,
+        "new": 0,
+        "trianglesBefore": 0,
+        "trianglesAfter": 0,
+        "added": 0,
+        "removed": 0
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C1 / 双闸 1 > 气密框架",
+        "old": 102,
+        "new": 102,
+        "trianglesBefore": 1224,
+        "trianglesAfter": 1224,
+        "added": 1224,
+        "removed": 1224
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C1 / 双闸 1 > 闸 A",
+        "old": 8,
+        "new": 8,
+        "trianglesBefore": 76,
+        "trianglesAfter": 76,
+        "added": 76,
+        "removed": 76
+      },
+      {
+        "label": "OLYMPUS-01 > DC · 分区损管与双向集结 > DC / C1 / 双闸 1 > 闸 B",
+        "old": 8,
+        "new": 8,
+        "trianglesBefore": 76,
+        "trianglesAfter": 76,
+        "added": 76,
+        "removed": 76
+      },
+      {
+        "label": "OLYMPUS-01 > LC-01 / 舰内物流与检疫 > LC-01 / 低温接收、加工与回箱",
+        "old": 42,
+        "new": 42,
+        "trianglesBefore": 10958,
+        "trianglesAfter": 11558,
+        "added": 612,
+        "removed": 12
+      },
+      {
+        "label": "OLYMPUS-01 > 舰腹母港 C > 母港 C24 > 母港短颈 > L03 斜行升降井",
+        "old": 6,
+        "new": 6,
+        "trianglesBefore": 648,
+        "trianglesAfter": 708,
+        "added": 708,
+        "removed": 648
+      },
+      {
+        "label": "OLYMPUS-01 > 舰腹母港 C > 母港 C24 > 母港短颈 > 检修层外壳",
+        "old": 6,
+        "new": 6,
+        "trianglesBefore": 756,
+        "trianglesAfter": 708,
+        "added": 72,
+        "removed": 120
+      },
+      {
+        "label": "OLYMPUS-01 > 舰腹母港 C > 母港 C24 > 母港短颈 > 短颈承力肋与快拆座",
+        "old": 6,
+        "new": 6,
+        "trianglesBefore": 5952,
+        "trianglesAfter": 6288,
+        "added": 916,
+        "removed": 580
+      }
+    ],
+    "texturesChanged": [],
+    "lightsIdentical": true,
+    "materialsIdentical": true,
+    "rootFieldsChanged": [
+      "balance",
+      "damageControl",
+      "flagship",
+      "prometheus"
+    ],
+    "preservedPlaces": 138,
+    "balance": {
+      "totalTonnes": 41711.07175213874,
+      "shiftMetres": 1.2634514857252812e-06,
+      "cgError": 4.440892098500626e-16,
+      "member": "G03",
+      "arcDelta": -0.6199999999999761,
+      "certified": false,
+      "materialChange": false,
+      "reason": "E02 原 0.62 米错位由绘制偏移改为实况站位。配平使用同一物理位置。质量、角动量和原认证状态不变。"
+    },
+    "repeatExports": [
+      {
+        "byteEqual": false,
+        "sha1st": "f7e367fb5fee2341dae00874ee2dff614f4914ff31f3235783d1da8075477eec",
+        "sha2nd": "b4dc6967219fb4aae7c964c3571a5f163e089d774c9082e0904a0845e89b6aa4",
+        "allReferencedBytesEqual": true,
+        "allOtherMetadataEqual": true,
+        "images": 571,
+        "nonImageBuffers": 11180
+      },
+      {
+        "byteEqual": false,
+        "sha1st": "d13c9385682148ba7d11aa99d87bb6c4ededddb3cc3528ff9b70abca2b64c71b",
+        "sha2nd": "9eecb2e2577df4a004b2c2d7f8d1ac74b280671b5122364669d7c27b20cb173a",
+        "allReferencedBytesEqual": true,
+        "allOtherMetadataEqual": true,
+        "images": 571,
+        "nonImageBuffers": 11192
+      }
+    ],
+    "counts": "按图元类型分开计算。base 与 current 为去重前逐网格，加上实例和节点复用的场景为 reusedBase 与 reusedCurrent。",
+    "repeatNote": "每版导出两次。PNG 异步写入顺序会改变 GLB 文件摘要。分别检验每个引用位置的完整 PNG、图元、实例缓冲和元数据。",
+    "separatePort": {
+      "base": {
+        "sha": "665765a468123549c9340cd2319358a4ed7191042a2755d8cf92f870d9adea03",
+        "verticesDigest": "14aef2b4387d004f260bcd3ddf31fcf7b7b2f70a003393dc58cf460a106183c4",
+        "channelsDigest": "14412bf490b0052c8a0d29e0cc55f2a06e79153f568488c99aef411e34a65e53",
+        "nodes": 351,
+        "meshes": 225,
+        "materials": 59,
+        "triangles": 85820,
+        "lines": 0
+      },
+      "current": {
+        "sha": "ee7352639682b4ef51b1ca6430dd21e2c24b6cac0b045ffbf9226b7feb5ff4e2",
+        "verticesDigest": "ec75d72df6ede3e708e6f423ab69ede8f8acb4953608dc9523f8e5538b94518f",
+        "channelsDigest": "ef98025645999561502f68652e2daded39dc14a4df182d555ea6ec31ee7ee10c",
+        "nodes": 351,
+        "meshes": 225,
+        "materials": 59,
+        "triangles": 86168,
+        "lines": 0
+      },
+      "unchanged": 282,
+      "reusedBase": {
+        "meshNodes": 289,
+        "placements": 665,
+        "triangles": 91100,
+        "lines": 0,
+        "images": 16
+      },
+      "reusedCurrent": {
+        "meshNodes": 289,
+        "placements": 665,
+        "triangles": 91448,
+        "lines": 0,
+        "images": 16
+      },
+      "groups": [
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C0 / 双闸 1",
+          "old": 0,
+          "new": 0,
+          "trianglesBefore": 0,
+          "trianglesAfter": 0,
+          "added": 0,
+          "removed": 0
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C0 / 双闸 1 > 气密框架",
+          "old": 102,
+          "new": 102,
+          "trianglesBefore": 1224,
+          "trianglesAfter": 1224,
+          "added": 1224,
+          "removed": 1224
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C0 / 双闸 1 > 闸 A",
+          "old": 8,
+          "new": 8,
+          "trianglesBefore": 76,
+          "trianglesAfter": 76,
+          "added": 76,
+          "removed": 76
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C0 / 双闸 1 > 闸 B",
+          "old": 8,
+          "new": 8,
+          "trianglesBefore": 76,
+          "trianglesAfter": 76,
+          "added": 76,
+          "removed": 76
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C1 / 双闸 1",
+          "old": 0,
+          "new": 0,
+          "trianglesBefore": 0,
+          "trianglesAfter": 0,
+          "added": 0,
+          "removed": 0
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C1 / 双闸 1 > 气密框架",
+          "old": 102,
+          "new": 102,
+          "trianglesBefore": 1224,
+          "trianglesAfter": 1224,
+          "added": 1224,
+          "removed": 1224
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C1 / 双闸 1 > 闸 A",
+          "old": 8,
+          "new": 8,
+          "trianglesBefore": 76,
+          "trianglesAfter": 76,
+          "added": 76,
+          "removed": 76
+        },
+        {
+          "label": "OLYMPUS-01 / C > DC · 分区损管与双向集结 > DC / C1 / 双闸 1 > 闸 B",
+          "old": 8,
+          "new": 8,
+          "trianglesBefore": 76,
+          "trianglesAfter": 76,
+          "added": 76,
+          "removed": 76
+        },
+        {
+          "label": "OLYMPUS-01 / C > 母港 C24 > 母港短颈 > L03 斜行升降井",
+          "old": 6,
+          "new": 6,
+          "trianglesBefore": 648,
+          "trianglesAfter": 708,
+          "added": 708,
+          "removed": 648
+        },
+        {
+          "label": "OLYMPUS-01 / C > 母港 C24 > 母港短颈 > 检修层外壳",
+          "old": 6,
+          "new": 6,
+          "trianglesBefore": 756,
+          "trianglesAfter": 708,
+          "added": 72,
+          "removed": 120
+        },
+        {
+          "label": "OLYMPUS-01 / C > 母港 C24 > 母港短颈 > 短颈承力肋与快拆座",
+          "old": 6,
+          "new": 6,
+          "trianglesBefore": 5952,
+          "trianglesAfter": 6288,
+          "added": 916,
+          "removed": 580
+        }
+      ],
+      "texturesChanged": [],
+      "lightsIdentical": true,
+      "materialsIdentical": true,
+      "rootFieldsChanged": [
+        "damageControl"
+      ],
+      "compressedSHA256": "fc87d69202b09a7c934b060d3730d5e56bc29a4ff82cc1b6ab8299c69618cde3",
+      "compressedBytes": 413036
+    },
+    "stamp": "总装单页原生导出。固定启动时间和纹理随机序列。对比上一正式版相同条件下的三角面、材质和节点变换。",
+    "compressedBytes": 9888248,
+    "compressedSHA256": "2cdf716afbbaa61b810f304af721098a0c9f9aabd53d7a122e6a3018aa37e8a0",
+    "preservedPersonnel": true
+  },
+  "performance": {
+    "page": "3308fb924d863d076c704cb338fca65072aa27ad0eb1f958f5038c2079cba6a0",
+    "engine": "ANGLE (Mesa, llvmpipe (LLVM 19.1.7 256 bits), OpenGL ES 3.2)",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "firstReadyMs": 20408,
+    "firstDrawMs": 30687,
+    "report": "33ce4efdda23b6269a18a33bb663ae9f0e69bf6ae2d6e92ee40bf8917ff3e661",
+    "script": "da7074db17925c80b214aeae927d4950bce53eb35447ccde9cac50a393bca780",
+    "fromUTC": "2027-01-02T12:04:43Z",
+    "toUTC": "2027-01-02T14:53:50Z",
+    "passes": [
+      {
+        "lap": 1,
+        "arrivals": 21,
+        "walkingSamples": 2360,
+        "frames": 5701,
+        "walkingHz": 1.72,
+        "p95ms": 1416.5,
+        "longestMs": 5416.4,
+        "segments": [
+          {
+            "key": "all",
+            "fps": 1.09,
+            "p95ms": 1549.9,
+            "maxMs": 1916.6,
+            "elapsed": 33042,
+            "frames": 32,
+            "over100ms": 31,
+            "heap": [
+              123690875,
+              123690875,
+              101968987
+            ]
+          },
+          {
+            "key": "720p",
+            "fps": 1.08,
+            "p95ms": 1666.7,
+            "maxMs": 1666.7,
+            "elapsed": 14862,
+            "frames": 14,
+            "over100ms": 13,
+            "heap": [
+              102459163,
+              104048305,
+              104048305
+            ]
+          },
+          {
+            "key": "1080p",
+            "fps": 0.87,
+            "p95ms": 2499.9,
+            "maxMs": 2499.9,
+            "elapsed": 19760,
+            "frames": 14,
+            "over100ms": 13,
+            "heap": [
+              103780757,
+              106523649,
+              106432466
+            ]
+          },
+          {
+            "key": "entry",
+            "fps": 2.54,
+            "p95ms": 3149.8,
+            "maxMs": 3149.8,
+            "elapsed": 7872,
+            "frames": 18,
+            "over100ms": 11,
+            "heap": [
+              133346309,
+              138258142,
+              135624484
+            ]
+          },
+          {
+            "key": "airlocks",
+            "fps": 1.35,
+            "p95ms": 1533.3,
+            "maxMs": 4149.9,
+            "elapsed": 405436,
+            "frames": 548,
+            "over100ms": 543,
+            "heap": [
+              137291203,
+              158931598,
+              131875049
+            ]
+          },
+          {
+            "key": "front",
+            "fps": 3.76,
+            "p95ms": 533.3,
+            "maxMs": 700.1,
+            "elapsed": 159455,
+            "frames": 597,
+            "over100ms": 589,
+            "heap": [
+              133558634,
+              146808291,
+              146808291
+            ]
+          },
+          {
+            "key": "hangars",
+            "fps": 1.08,
+            "p95ms": 1716.6,
+            "maxMs": 5416.4,
+            "elapsed": 1338404,
+            "frames": 1449,
+            "over100ms": 1434,
+            "heap": [
+              139351753,
+              153656872,
+              137422823
+            ]
+          },
+          {
+            "key": "harbour",
+            "fps": 2.05,
+            "p95ms": 1399.9,
+            "maxMs": 2833.2,
+            "elapsed": 577806,
+            "frames": 1179,
+            "over100ms": 1160,
+            "heap": [
+              137132388,
+              151361294,
+              149753661
+            ]
+          },
+          {
+            "key": "stores",
+            "fps": 3.14,
+            "p95ms": 666.6,
+            "maxMs": 1300,
+            "elapsed": 197393,
+            "frames": 617,
+            "over100ms": 612,
+            "heap": [
+              150377685,
+              174863416,
+              174863416
+            ]
+          },
+          {
+            "key": "return",
+            "fps": 2.06,
+            "p95ms": 999.9,
+            "maxMs": 2033.3,
+            "elapsed": 637603,
+            "frames": 1311,
+            "over100ms": 1302,
+            "heap": [
+              176068891,
+              216348535,
+              152586019
+            ]
+          },
+          {
+            "key": "outside",
+            "fps": 1.83,
+            "p95ms": 800,
+            "maxMs": 1016.5,
+            "elapsed": 13964,
+            "frames": 23,
+            "over100ms": 22,
+            "heap": [
+              165250638,
+              183290838,
+              162246098
+            ]
+          }
+        ]
+      },
+      {
+        "lap": 2,
+        "arrivals": 21,
+        "walkingSamples": 2381,
+        "frames": 5667,
+        "walkingHz": 1.72,
+        "p95ms": 1366.7,
+        "longestMs": 3699.7,
+        "segments": [
+          {
+            "key": "all",
+            "fps": 1.37,
+            "p95ms": 1016.6,
+            "maxMs": 1083.2,
+            "elapsed": 25416,
+            "frames": 32,
+            "over100ms": 31,
+            "heap": [
+              176924765,
+              183871582,
+              183705765
+            ]
+          },
+          {
+            "key": "720p",
+            "fps": 1.99,
+            "p95ms": 733.3,
+            "maxMs": 733.3,
+            "elapsed": 7982,
+            "frames": 14,
+            "over100ms": 14,
+            "heap": [
+              168898209,
+              184327983,
+              177139062
+            ]
+          },
+          {
+            "key": "1080p",
+            "fps": 1.85,
+            "p95ms": 1233.3,
+            "maxMs": 1233.3,
+            "elapsed": 9444,
+            "frames": 14,
+            "over100ms": 12,
+            "heap": [
+              184271442,
+              184271442,
+              165334526
+            ]
+          },
+          {
+            "key": "entry",
+            "fps": 3.44,
+            "p95ms": 633.3,
+            "maxMs": 633.3,
+            "elapsed": 6002,
+            "frames": 18,
+            "over100ms": 15,
+            "heap": [
+              176160353,
+              183285203,
+              183285203
+            ]
+          },
+          {
+            "key": "airlocks",
+            "fps": 1.78,
+            "p95ms": 1083.2,
+            "maxMs": 1949.9,
+            "elapsed": 305066,
+            "frames": 543,
+            "over100ms": 539,
+            "heap": [
+              157107833,
+              195252735,
+              171213908
+            ]
+          },
+          {
+            "key": "front",
+            "fps": 3.46,
+            "p95ms": 600,
+            "maxMs": 1283.3,
+            "elapsed": 173345,
+            "frames": 597,
+            "over100ms": 589,
+            "heap": [
+              178209991,
+              195607377,
+              195607377
+            ]
+          },
+          {
+            "key": "hangars",
+            "fps": 1.1,
+            "p95ms": 1616.5,
+            "maxMs": 3699.7,
+            "elapsed": 1308621,
+            "frames": 1433,
+            "over100ms": 1425,
+            "heap": [
+              197405102,
+              197784410,
+              163366681
+            ]
+          },
+          {
+            "key": "harbour",
+            "fps": 1.83,
+            "p95ms": 1433.2,
+            "maxMs": 2349.9,
+            "elapsed": 646027,
+            "frames": 1177,
+            "over100ms": 1166,
+            "heap": [
+              162363030,
+              168304955,
+              163687688
+            ]
+          },
+          {
+            "key": "stores",
+            "fps": 3.15,
+            "p95ms": 583.2,
+            "maxMs": 1166.5,
+            "elapsed": 196060,
+            "frames": 616,
+            "over100ms": 613,
+            "heap": [
+              163904179,
+              182434665,
+              181376411
+            ]
+          },
+          {
+            "key": "return",
+            "fps": 1.94,
+            "p95ms": 1066.7,
+            "maxMs": 2166.5,
+            "elapsed": 672865,
+            "frames": 1301,
+            "over100ms": 1294,
+            "heap": [
+              182699643,
+              188851730,
+              161785179
+            ]
+          },
+          {
+            "key": "outside",
+            "fps": 1.72,
+            "p95ms": 966.6,
+            "maxMs": 1016.7,
+            "elapsed": 15033,
+            "frames": 23,
+            "over100ms": 23,
+            "heap": [
+              163338288,
+              165965069,
+              165965069
+            ]
+          }
+        ]
+      },
+      {
+        "lap": 3,
+        "arrivals": 21,
+        "walkingSamples": 2341,
+        "frames": 5666,
+        "walkingHz": 1.75,
+        "p95ms": 1349.9,
+        "longestMs": 3533.2,
+        "segments": [
+          {
+            "key": "all",
+            "fps": 1.4,
+            "p95ms": 1083.3,
+            "maxMs": 1116.6,
+            "elapsed": 24526,
+            "frames": 32,
+            "over100ms": 32,
+            "heap": [
+              166884145,
+              168399987,
+              167615413
+            ]
+          },
+          {
+            "key": "720p",
+            "fps": 2.18,
+            "p95ms": 1033.3,
+            "maxMs": 1033.3,
+            "elapsed": 7053,
+            "frames": 14,
+            "over100ms": 13,
+            "heap": [
+              166892734,
+              169821975,
+              168432959
+            ]
+          },
+          {
+            "key": "1080p",
+            "fps": 1.67,
+            "p95ms": 1533.3,
+            "maxMs": 1533.3,
+            "elapsed": 9175,
+            "frames": 14,
+            "over100ms": 13,
+            "heap": [
+              167347087,
+              169746580,
+              169605198
+            ]
+          },
+          {
+            "key": "entry",
+            "fps": 3.54,
+            "p95ms": 649.9,
+            "maxMs": 649.9,
+            "elapsed": 5890,
+            "frames": 18,
+            "over100ms": 15,
+            "heap": [
+              167120131,
+              170623091,
+              170360751
+            ]
+          },
+          {
+            "key": "airlocks",
+            "fps": 1.82,
+            "p95ms": 1016.7,
+            "maxMs": 1716.7,
+            "elapsed": 298551,
+            "frames": 543,
+            "over100ms": 539,
+            "heap": [
+              167515736,
+              186524836,
+              185500759
+            ]
+          },
+          {
+            "key": "front",
+            "fps": 3.57,
+            "p95ms": 583.3,
+            "maxMs": 933.3,
+            "elapsed": 167608,
+            "frames": 597,
+            "over100ms": 591,
+            "heap": [
+              184981511,
+              186914408,
+              160825999
+            ]
+          },
+          {
+            "key": "hangars",
+            "fps": 1.05,
+            "p95ms": 1650,
+            "maxMs": 3533.2,
+            "elapsed": 1370236,
+            "frames": 1433,
+            "over100ms": 1425,
+            "heap": [
+              162729800,
+              170691546,
+              161823388
+            ]
+          },
+          {
+            "key": "harbour",
+            "fps": 2.11,
+            "p95ms": 1216.5,
+            "maxMs": 1749.9,
+            "elapsed": 559301,
+            "frames": 1176,
+            "over100ms": 1158,
+            "heap": [
+              162550751,
+              181567141,
+              181567141
+            ]
+          },
+          {
+            "key": "stores",
+            "fps": 3.15,
+            "p95ms": 599.9,
+            "maxMs": 1199.9,
+            "elapsed": 196837,
+            "frames": 617,
+            "over100ms": 615,
+            "heap": [
+              180916156,
+              184936068,
+              162568475
+            ]
+          },
+          {
+            "key": "return",
+            "fps": 2.01,
+            "p95ms": 1000,
+            "maxMs": 2066.5,
+            "elapsed": 648726,
+            "frames": 1300,
+            "over100ms": 1293,
+            "heap": [
+              163572874,
+              177968776,
+              165912570
+            ]
+          },
+          {
+            "key": "outside",
+            "fps": 1.76,
+            "p95ms": 783.3,
+            "maxMs": 800,
+            "elapsed": 14484,
+            "frames": 23,
+            "over100ms": 22,
+            "heap": [
+              177246873,
+              179316090,
+              176690831
+            ]
+          }
+        ]
+      }
+    ],
+    "trace": [
+      "P01",
+      "P01-out",
+      "S01",
+      "R01",
+      "room1",
+      "R01",
+      "room7",
+      "R01",
+      "HL-01",
+      "EX-01",
+      "HR-08",
+      "hall",
+      "ship0",
+      "hall",
+      "R02",
+      "depot",
+      "rack4",
+      "R02",
+      "ax100",
+      "bridge",
+      "ax100"
+    ],
+    "vramMiB": null,
+    "rendererNote": "Linux CPU · Chromium ANGLE + Mesa llvmpipe · LP_NUM_THREADS=3 · 单浏览器原生计时，图形缓冲录制至 VP8。",
+    "targetCertified": false,
+    "offline": true,
+    "video": true,
+    "views": 30,
+    "clock": "requestAnimationFrame",
+    "quality": "1920×1080，轮次之间 1280×720 再回 1920×1080。分辨率切换，未更改模型或材质。",
+    "movie": {
+      "codec_name": "vp8",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 129844177,
+      "sha256": "ebd86cb2b4b1feee42984f074b1c7b3e3d326e8a152f2b6ab62fa09866e37ce0",
+      "fpsLimit": 15
+    },
+    "note": "无独立显卡的云端 Chromium 在同一页关闭传送，用原生时间走三轮。每轮 21 次到站，覆盖总装、双环、气闸外返、机库、母港和舰桥。三轮移动任务的动画回调频率分别约为 1.72、1.72、1.75 Hz，包含等候。这些是软件渲染下的页面调度数据，不能代表目标显卡实际出帧。"
+  },
+  "workbook": {
+    "sheets": 101,
+    "previousCells": 15916,
+    "previousLinks": 1466,
+    "changedOriginalValues": 0
+  },
+  "board": "46c9ce42ba7bd795b620b3d285543cb7b7a8ab0eb5448c64d9e1c1b7d46410d1",
+  "frames": {
+    "01": {
+      "mode": "in",
+      "view": "gate",
+      "step": 5,
+      "Phase": "左列 P · 单人过闸",
+      "sha256": "bbfdae155ef6eb71cf4d53535fc865e65f4513f7e2fbd3bbd695a73852bacb55",
+      "desktop": "93f6817c86a8d43ddc59e24ab03d1576c2404a3c292d4e2a8b65d24e016ae42e"
+    },
+    "02": {
+      "mode": "in",
+      "view": "follow",
+      "step": 8,
+      "Phase": "左列 P · 有载接应",
+      "sha256": "a1bf1c44eb5e2f4b08a73a49b66c1f5e0e833f772bbc2148a4e3f83d20e8bd05",
+      "desktop": "d0209e781bc482b2946b648671cbb96617b54a2d1dd2a08d12433f1cbee8ade9"
+    },
+    "03": {
+      "mode": "in",
+      "view": "port",
+      "step": 7,
+      "Phase": "左舷 P01 · 密闭抽气",
+      "sha256": "ce2f8fe9d64ce722970e1f1a7d1be3100eda7e89e436281f6776352cfa1e6086",
+      "desktop": "735029dca2d8c4302e6c040368797d8b51eac0326b7ff18ff966fab296d29e67"
+    },
+    "04": {
+      "mode": "bed",
+      "view": "bed",
+      "step": 8,
+      "Phase": "到床待核",
+      "sha256": "6cec711bdd03dca587971e4cf6a3850cba6e10188ae0a7fcb764eda567e1aeb8",
+      "desktop": "1343f35d0c0028fcbe1eb888240ca44dd92f21a3f0ae913b4e2a7c9db5a022fa"
+    },
+    "09": {
+      "mode": "in",
+      "view": "follow",
+      "step": 10,
+      "Phase": "G07 · 下行",
+      "sha256": "dabf98cbcd63c9c23a9417bccffe9f371681440e153954db2dfd76f1fe4b7501",
+      "desktop": "6d8acbf5614402b15b4099e98148678b136fb158f58dfae4dedcad0060f20439"
+    },
+    "10": {
+      "mode": "in",
+      "view": "all",
+      "step": 7,
+      "Phase": "运行中 · 中央泊位",
+      "sha256": "2c45bc1977c166e3781455c3db91640193826300b4f8761cd6c045e8847a387d",
+      "desktop": "ba0513a4977c9b33e8a0ddf48d8096ae39df2d06f2912d60e7d2f5a7b58bbc09"
+    },
+    "11": {
+      "mode": "back",
+      "view": "follow",
+      "step": 2,
+      "Phase": "满载回库",
+      "sha256": "25d7904539cbaea92801c156dfdcb2360b53634680d30e528aadbc4191ec356f",
+      "desktop": "1bb1edafe2df54649f9ac1391a324f1d45b1191fabcef9e8003ecadff58bdcfa"
+    },
+    "12": {
+      "mode": "in",
+      "view": "follow",
+      "step": 33,
+      "Phase": "沿 88 m 检修廊前进",
+      "sha256": "818ff549e27e7d7b580234726e0d458f964beb756e483c0d3f7b7fdd5776857e",
+      "desktop": "156ed0a312a8ad1ffb92d04baaa415239afa3910d3250ff1bf21ffe76c69cddd"
+    }
+  }
+}

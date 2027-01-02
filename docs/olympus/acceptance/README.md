@@ -1,5 +1,9 @@
 # 奥林匹斯号 · 增量验收
 
+**V0.53.0 起**　[全舰通行](../passage-530.md)按原依赖与触发规则，新增前环、舰桥与接应、双舷气闸、货线与库存、检修廊和母港的实体专项，保留 05 至 08。见 [plan.py](../../../projects/astra/olympus/acceptance/plan.py) 与[模块表](modules.md)。跨区使用 [fleetPassage.mjs](../../../projects/astra/olympus/acceptance/fleetPassage.mjs) 复核 17 组任务及控制器。图上路径、实走、实页、空目录恢复分开留证。L03 用新旧两次全量拓扑检查。原 043 和 044 测量入口由 [portSurvey.py](../../../projects/astra/olympus/acceptance/portSurvey.py) 调用，原限值、整表、历史摘要及新旧距离逐项核准。
+
+2.30 六批各自从上一合格点选测，均有共享风险。正式交付按 V0.52.3 至 V0.53.0 的合并变化再全检。六批计一次正式版，原 V0.54.0 固定全检节点照常。重要结构、公共系统、里程碑、影响不明仍提前全检。执行步骤见[第二轮验收流程](execution.md)。
+
 **施工默认入口**　[第二轮执行说明](execution.md) · [执行器](../../../projects/astra/olympus/acceptance/run.py)。原 `plan.py` 选测，`--focus` 指定各前置阶段首项。专项通过才并行回归，附加任务共用额度。预览、估时和旧日志复核均不算新实测。下列选测、风险升级、正式版核心和恢复要求全部保留。
 
 **V0.52.3 起**　[06 双舷机库医疗转运](../lift-523.md)按 HGR、MED 与核心安全加测 [liftMesh.mjs](../../../projects/astra/olympus/acceptance/liftMesh.mjs) 和 [liftRelease.py](../../../projects/astra/olympus/acceptance/liftRelease.py)。核四梯实体截面、过桥、握持、过门、损管面板、离岗制停、两次人工确认和交接。另核 05 冲突、R01 与接诊。第五版周期和风险触发保持不变。
