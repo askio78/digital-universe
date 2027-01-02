@@ -100,6 +100,8 @@ export function walkGuide(s){
   if(Math.abs(p.x-PORT)<1.2&&u>22.9){
    const outward=to.z*Math.sign(p.z)>u,mode=lock.s.mode
    if(outward&&Math.abs(to.z)>26&&u>=23&&u<25.5&&mode==='ready')return {...req,action:'admit',hint:'E 开启内门'}
+   if(mode==='verify')return {...req,confirm:true,hint:'请按 E 复核 101 kPa 后开内门'}
+   if(mode==='hold')return {...req,confirm:true,hint:'请按 E 复核供电、门锁和复压条件'}
    if(u>27.1&&u<33.8&&(outward&&mode==='entry'||!outward&&mode==='vacuum')){
     return {...req,confirm:true,hint:outward?'请按 E 确认泄压出舱':'请按 E 关闭外门并复压'}
    }

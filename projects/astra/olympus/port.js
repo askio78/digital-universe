@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {PORT,INNER,OUTER} from './eva.js'
-export function port(scene,side=1){
+export function port(scene,side=1,cut=false){
  const group=new T.Group()
  group.rotation.y=side<0?Math.PI:0;group.position.x=PORT;scene.add(group)
  const grey=0x607580,dark=0x192839,ink=0x0a1621,orange=side>0?0xff802a:0x38ccb9,ice=0x9ddfff
@@ -18,18 +18,18 @@ export function port(scene,side=1){
   m.position.set(0,y,z);m.rotation.y=front?0:Math.PI;group.add(m)
  }
  box(dark,0,-1.79,18.35,4,.18,32.7)
- box(ink,0,1.76,18.35,4,.2,32.7)
+ if(!cut)box(ink,0,1.76,18.35,4,.2,32.7)
  box(dark,0,1.36,1.96,4,.74,.56)
  sign(side>0?'P01   左舷气闸':'S01   右舷气闸',1.26,1.65,2.42)
  sign('轴向通道',1.31,2.26,2.6,true)
  for(const d of [-1,1]){
-  box(grey,d*1.9,0,18.35,.23,3.68,32.5)
+  if(!cut||side*d<0)box(grey,d*1.9,0,18.35,.23,3.68,32.5)
   box(orange,d*1.14,-1.68,18.6,.08,.018,32.8)
   box(orange,d*1.62,-.6,18.35,.045,.045,32)
   box(ice,d*.88,1.64,18.6,.12,.045,32.4)
   for(let z=3;z<35;z+=3){
    box(dark,d*1.78,0,z,.16,3.5,.26)
-   box(ink,d*1.78,.15,z+1.35,.06,1.08,2.25)
+   if(!cut||side*d<0)box(ink,d*1.78,.15,z+1.35,.06,1.08,2.25)
    box(z>25?orange:ice,d*1.71,.38,z+1.35,.03,.07,1.71)
    box(grey,d*.79,-1.695,z,.3,.02,.09)
   }
@@ -49,7 +49,7 @@ export function port(scene,side=1){
  })
  const lamps=Array.from({length:10},(_,i)=>box(ice,0,1.56,26.9+i*.73,1.25,.08,.17))
  group.traverse(o=>o.layers.enable(1))
- return {group,update(s){
+ return {group,gates,update(s){
   gates.forEach((pair,i)=>pair.forEach((m,k)=>{
    m.position.x=(k?1:-1)*(.4+(i?s.outer:s.inner)*.81)
    m.visible=Math.abs(m.position.x)<1.2

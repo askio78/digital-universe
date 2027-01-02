@@ -89,8 +89,8 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  for(const d of [1,-1]){
   const id=d===1?'P01':'S01'
   line(axis(PORT),add(id,PORT,24.4*d),add(id+'-lock',PORT,30.2*d),add(id+'-out',PORT,36.08*d))
-  place(1,id,id+' · '+label(d)+'气闸','E 开内门，进入气闸后再次按 E 抽气')
-  place(1,id+'-out',label(d)+'出舰','抽气须本人确认。舱外按 T 换舷，R 返航','出舱')
+  place(1,id,id+' · '+label(d)+'气闸','对正标线按 E，进闸确认泄压。返舱复压后再按 E 验压')
+  place(1,id+'-out',label(d)+'出舰','本人在场确认，沿径向退出。T 选舷，R 返航','出舱')
  }
  for(const [i,x] of [HUB,431].entries()){
   const id=i?'R02':'R01',cab=id+'-car'

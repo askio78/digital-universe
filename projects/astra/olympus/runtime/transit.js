@@ -60,7 +60,7 @@ export function createTransit(session,assembly,late){
  const onDeck=()=>atRing()&&rail.offset===90&&!rail.moving&&person.z>=97.15
  const atRing=()=>!lock.outside()&&!inPassage()&&tram.near()
  const evaHold=()=>pressure.zone()?.air===air.side||!grid.main()||!grid.powered('crew')||hot()||!!late.freight.monitor.duty()||boat.pilot()||!!portOps.sim.queue.length
- const lock=airlock(person,portOps.safeRadius,evaHold,d=>pressure.zone()?.air===d),air=lock.s
+ const lock=airlock(person,portOps.safeRadius,evaHold,d=>pressure.zone()?.air===d,{dc:pressure,grid}),air=lock.s
  const inPassage=()=>lock.outside()||(lock.near()&&Math.abs(person.z)>1.2)
  for(const m of scene.children.filter(m=>m.isLight))for(const layer of [1,15,16,17,18,19,20,21,27,plantLayer,inspectionLayer,deckLayer,wellLayer,trackLayer,outerLayer,31])m.layers.enable(layer)
  // Legacy deep links can select a starting scene while the page is loading.

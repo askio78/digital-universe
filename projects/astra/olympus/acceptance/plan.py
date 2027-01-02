@@ -280,6 +280,9 @@ def commands(result):
     if result["core"] or "HAD" in impacted:
         lines.append(f"node {REL}acceptance/refugeMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/refugeRelease.py")
+    if result["core"] or "EVA" in impacted:
+        lines.append(f"node {REL}acceptance/evaMesh.mjs")
+        lines.append(f"python3 -B {REL}acceptance/evaRelease.py")
     if result["core"] or "FLAG" in impacted:
         lines.append(f"node {REL}acceptance/bridgeMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/bridgeRelease.py")

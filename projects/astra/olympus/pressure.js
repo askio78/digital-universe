@@ -24,7 +24,7 @@ export function pressure(fit,gaia=false){
  const zonesById=new Map(zones.map(z=>[z.id,fresh(z)]))
  const s={time:0,revision:0,id:'',lifts:new Map(),events:[],history:[],rescued:0,overdue:0,cycles:0,
   shelter:kit08(),
-  masked:false,mask:900,gas:capacity,exhaust:0,external:0,powered:true}
+  masked:false,mask:900,evaOxygen:900,evaReserve:0,evaVoid:0,gas:capacity,exhaust:0,external:0,powered:true}
  let sample=0
  const zone=id=>zones.find(q=>q.id===(id??s.id))
  const state=id=>zonesById.get(id??s.id)
@@ -42,11 +42,12 @@ export function pressure(fit,gaia=false){
  function balance(){
   const t=state()
   const empty=t?(P-t.p)/P*zone().volume+(t.id==='BR'&&s.carried?0:t.gates.reduce((n,g)=>n+(P-g.pressure)/P*g.volume,0)):0
-  return capacity+s.external-s.gas-(s.bridgeGas||0)+empty+(s.foreVoid||0)-s.exhaust
+  return capacity+s.external-s.gas-(s.bridgeGas||0)-s.evaReserve+s.evaVoid+empty+(s.foreVoid||0)-s.exhaust
  }
  function blocked(id,p){
   const z=zone(id)
   if(!z)return '未知气密区'
+  if(z.air&&api.air03?.busy(z.air))return '03 · 外返优先，等待人员和气闸回到安全侧'
   const busy05=api.refuge?.block(id)||api.bypass?.block(id)
   if(busy05)return busy05
   if(s.foreActive)return '请先完成前轴隔离与复通'
@@ -113,9 +114,9 @@ export function pressure(fit,gaia=false){
   return true
  }
  function refill(){
-  if(s.id||api.refuge?.active()||!s.powered||s.gas>=capacity&&s.mask===900&&s.shelter.air===1800&&s.shelter.battery===3.6)return false
+  if(s.id||s.evaReserve>0||s.evaVoid>0||api.air03?.busy()||api.refuge?.active()||!s.powered||s.gas>=capacity&&s.mask===900&&s.evaOxygen===900&&s.shelter.air===1800&&s.shelter.battery===3.6)return false
   const add=capacity-s.gas
-  s.external+=add;s.gas=capacity;s.mask=900
+  s.external+=add;s.gas=capacity;s.mask=s.evaOxygen=900
   Object.assign(s.shelter,kit08())
   note('外部换装 · 标准气 '+add.toFixed(1)+' m³，个人应急瓶更换')
   return true
@@ -306,7 +307,7 @@ export function pressure(fit,gaia=false){
  }
  function snapshot(){
   return {mode:'simulation',shipSeconds:s.time,active:s.id,events:s.events.slice(),lifts:[...s.lifts.keys()],
-   shelter:{...s.shelter},masked:s.masked,oxygenSeconds:s.mask,rescued:s.rescued,overdue:s.overdue,cycles:s.cycles,gasM3:s.gas,gasUsedM3:s.exhaust,
+   shelter:{...s.shelter},masked:s.masked,oxygenSeconds:s.mask,rescued:s.rescued,overdue:s.overdue,cycles:s.cycles,gasM3:s.gas,gasUsedM3:s.exhaust,eva03:api.air03?.status(),
    externalM3:s.external,balanceM3:balance(),front:s.foreStatus?.(),flagship:s.lockSnapshot?.(),zones:zones.map(z=>({...state(z.id),name:z.name,volume:z.volume,
     oxygenKPa:state(z.id).frac*state(z.id).p}))}
  }

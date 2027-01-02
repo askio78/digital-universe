@@ -19,10 +19,11 @@ export function createPortView(session,assembly,transit,freight){
   const outbound=d*Math.sin(cameraState.yaw)>0
   const vacuumHint=outbound?'外门已开 · 向前出舱，按 E 复压回舰':'按 E 关闭外门并复压，或继续舱外活动'
   const entryHint=!grid.main()?'应急供电 · 仅返舱，沿内门返回':portOps.sim.queue.length?'母港调度中 · 等待泊位停稳':hot()?'主机热态 · 禁止泄压，请沿内门返回':monitor.duty()||boat.pilot()?'信使号作业中 · 暂停出舱':outbound?'按 E 关闭内门并泄压，或转身返回':'内门已开 · 向前走回轴向通道'
-  const canCycle=!out&&!air.auto&&inLock&&['entry','vacuum'].includes(air.mode)
+  const canCycle=!out&&!air.auto&&inLock&&['entry','vacuum','hold','verify'].includes(air.mode)
+  const current=lock.chambers[d],check=air.mode==='verify',holding=air.mode==='hold'
   $('cycle').hidden=!near||out||!(admit||canCycle)
-  $('cycle').disabled=canCycle&&air.mode==='entry'&&evaHold()
-  $('cycle').textContent=admit?'开启内门 E':air.mode==='entry'?'泄压出舱 E':'复压回舰 E'
+  $('cycle').disabled=canCycle&&air.mode==='entry'&&(evaHold()||air.armed)
+  $('cycle').textContent=holding?'复核保障 E':check?'验压放行 E':admit?'开启内门 E':air.mode==='entry'?'泄压出舱 E':'复压回舰 E'
   for(const id of ['look','home','up','down'])$(id).hidden=!out
   $('tour').hidden=!out||(air.auto&&!air.tour)
   $('tour').textContent=air.tour?'取消巡航':'巡航至'+sites[air.site][0]
@@ -40,8 +41,14 @@ export function createPortView(session,assembly,transit,freight){
   if(z>=INNER-.5)hint=air.mode==='vacuum'?'外门已开，向外移动至失重区':'请走离门槛再操作'
   if(admit)hint='按 E 开启内门，走入气闸'
   if(canCycle)hint=air.mode==='entry'?entryHint:vacuumHint
+  if(check)hint='外门已锁 · 101 kPa 稳压后，按 E 核验开门'
+  if(holding)hint=z>OUTER-.94?'门槛占用 · 向内退回双门之间':z<INNER+.94?'请退回内廊，等待复闭':current.fault+' · 保持原位，条件恢复后按 E'
   if(air.auto)hint='正在通过外门'
+  if(air.armed&&air.mode==='entry')hint='沿内门步行回舰 · 复闭后自动清点'
+  if(inLock&&Math.abs(person.x-PORT)>.23)hint='先对准中央标线再操作，横偏须在 230 mm 内'
+  if(inLock&&air.mode==='entry'&&air.note.includes('不足'))hint=air.note
   $('info').textContent=modes[air.mode]||hint
+  if(air.armed)$('readout').textContent+=' · 个人氧 '+Math.floor(lock.bank.report().suit)+' s'
   $('guide').textContent='WASD 移动　Shift 加速　E 操作气闸　·　通行时两道门互锁'
   if(out){
    const target=nameOf(air.target)
@@ -49,7 +56,8 @@ export function createPortView(session,assembly,transit,freight){
    $('readout').textContent='距'+target+'　'+Math.hypot(person.x-PORT,person.z-air.target*OUTER,air.height).toFixed(1)+' 米'
    $('home').textContent=air.auto?'取消返舱 R':'辅助返舱 R'
    $('home').disabled=air.auto&&air.leg==='对准入口'&&Math.hypot(person.z,air.height)<36
-   $('info').textContent=air.tour?'检修巡航 · '+air.leg:air.auto?'辅助返舱 · '+air.leg:air.blocked?'接近舰体 · 请向外移动后再绕行':'按 T 切换返舱目标 · 按 R 自动绕行至入口'
+   $('info').textContent=air.tour?'检修巡航 · '+air.leg:air.auto?'辅助返舱 · '+air.leg:air.blocked?'接近舰体 · 请向外移动后再绕行':air.note.includes('保留原')?air.note:'按 T 切换返舱目标 · 按 R 自动绕行至入口'
+   $('readout').textContent+=' · 个人氧 '+Math.floor(lock.bank.report().suit)+' s'
    $('guide').textContent='WASD 平移　空格上升　Q 下降　Shift 加速　M 地图'
   }
  }

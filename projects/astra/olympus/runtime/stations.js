@@ -193,9 +193,10 @@ export function createStations(session,assembly,transit,freight){
  const psDesk=passageDesk({renderer,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
   available:()=>deskAvailable()&&!rfDesk.open()&&!byDesk.open(),
   link(k){
+   if(k==='P01'||k==='S01'){chooseRoute(k);if(!guide.walking)guide.toggle();return}
    if(k==='flag')return flagDesk.show('gate')
    if(k==='za')return zaDesk.show()
-   if(k==='01'||k==='02'||k==='04')return psDesk.show(k,'live')
+   if(k==='01'||k==='02'||k==='03'||k==='04')return psDesk.show(k,'live')
    if(k==='08')return rfDesk.show('live')
    if(k==='05')return byDesk.show('live')
    asDesk.show(k==='06'?'transfer':k==='07'?'lock':'intake',true)

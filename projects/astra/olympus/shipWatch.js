@@ -81,7 +81,7 @@ export function shipWatch(devices){
   xport?.feed?.(transit)
   if(xport?.moving()&&(transit||xport.feed))xport.tick(dt)
   devices.refuge?.advance(dt)
-  if(!transit){devices.escape?.advance(dt,way,false);return}
+  if(!transit){lock.dark?.(dt);devices.escape?.advance(dt,way,false);return}
   lock.cycle(dt)
   if(backup?.moving())backup.tick(dt)
   if(climb.motion())climb.tick(dt)
