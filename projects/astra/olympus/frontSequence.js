@@ -28,7 +28,7 @@ const stages={
   ['后员退至握持线',2.4,as(42.6,3.65,0,[44.02,3.65,41.18,2.58])],
   ['两人复握',1.8,turn]],
  'asTurn/asRx':[['接收台 · 复核腕带与床位',9.4,rx,'',true]],
- 'asRx/asAir':[['A 门前 · 密闭复核',1.5,rx,'',true],['端握通过 A 门',14.2,air,'A',true],['缓冲段 · A 复闭',2.3,air,'',true]],
+ 'asRx/asAir':[['A 门前 · 密闭复核',1.5,rx,'',true],['端握通过 A 门',14.2,air,'A',true],['缓冲段 · A 复闭验锁',2.3,air,'',true]],
  'asAir/asBed':[
   ['端握通过 B 门',15.1,lay,'B',true],['B 门复闭 · 核位',2.3,lay,'',true],
   ['前员退位',1.2,as(r.pivot,w.z,0,[56.94,3.65,53.68,3.65])],
@@ -41,7 +41,7 @@ const stages={
 }
 const entries={'asGate/asTurn':gate,'asTurn/asRx':turn,'asRx/asAir':rx,'asAir/asBed':air}
 const attendants={
- 'asRx/asAir':[['护送组过 A 门',10,two,'A'],['A 复闭',2.3,two]],
+ 'asRx/asAir':[['护送组过 A 门',10,two,'A'],['A 复闭验锁',2.3,two]],
  'asAir/asBed':[['护送组过 B 门',9,as(54.12,w.z,0,[54.87,w.z,53.32,3.36]),'B'],
   ['撤离床侧',2.3,as(54.12,3,0,[54.87,2.47,53.32,3.36])],
   ['护送组床旁点名',3.7,dock]]}
