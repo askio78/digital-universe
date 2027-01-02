@@ -2,19 +2,13 @@
 from pathlib import Path
 from functools import lru_cache
 import ctypes as ct
-import importlib.util as util
+import portSurvey
 import numpy as np
 import json, sys, subprocess as sp, tempfile, itertools
 
 here = Path(__file__).resolve().parent
-path = here.parents[1]/'reviews'/'poseidon-044'
-module = util.spec_from_file_location('approved', path/'audit.py')
-approved = util.module_from_spec(module)
-module.loader.exec_module(approved)
-
 def measure(root):
-    review = approved.survey(root)
-    assert review == json.loads((path/'clearances.json').read_text())
+    portSurvey.survey(root, portSurvey.POS)
     sp.run(['node', str(here/'pilotSurvey.mjs'), str(root)], check=True)
     gap=ct.CDLL(str(root/'measure.so')).gap
     vec=np.ctypeslib.ndpointer(dtype='float64',flags=['C_CONTIGUOUS'])

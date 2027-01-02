@@ -55,6 +55,30 @@ class Selection(unittest.TestCase):
                 self.assertTrue({'shaftFailure', 'bypassFailure', 'test_plan', 'test_run'} <= set(ids))
                 self.assertTrue(all('test-' + name in ids for name in self.tests))
 
+    def test_both_archived_surveys_and_live_fits(self):
+        import portSurvey as port
+        jobs = queue.expand(self.pick(risks=['structure']))
+        self.assertTrue({'hades-043', 'hades-043-live', 'poseidon-044', 'pilotClearance'} <= jobs.keys())
+        self.assertEqual(jobs['hades-043-live'].argv[-1], '--live')
+        data = port.reference(port.POS)
+        with self.assertRaises(AssertionError):
+            port.check(data, port.POS)
+        data['rows']['branchRoot']['port24'] = 15.4441
+        port.check(data, port.POS)
+        data['rows']['branchRoot']['B1'] += 0.0001
+        with self.assertRaises(AssertionError):
+            port.check(data, port.POS)
+        for live in (True, False):
+            data = port.reference(port.HAD, live)
+            if not live:
+                data['routes']['hull']['L03'] = 35.28
+            for row in data['arch'].values():
+                row['people'] = 11.9245
+            port.check(data, port.HAD, live)
+            data['arch']['30']['people'] = 11.9244
+            with self.assertRaises(AssertionError):
+                port.check(data, port.HAD, live)
+
     def test_priority_is_additive_and_unknowns_stop(self):
         choice = self.pick(['bypassPlant.js'])
         a = queue.stages(choice, [])

@@ -229,11 +229,11 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
     if reasons or layout:
         geometry.add("pilotClearance.py")
     if reasons or layout & {"ORE", "HAD", "B1", "G01", "PORT", "BERTH", "FRAME", "HGR"}:
-        geometry.add("hades-043/audit.py --live")
+        geometry.add("portSurvey.py hades-043 --live")
     if reasons or (direct & {"DC", "NAV"}) or layout & {"G01", "HAD", "HGR", "PORT", "RING", "MED"}:
         geometry.add("egress.mjs")
     if reasons:
-        geometry.update(["hades-043/audit.py", "poseidon-044/audit.py"])
+        geometry.update(["portSurvey.py hades-043", "portSurvey.py poseidon-044"])
     scope = "full" if reasons else "incremental" if changed or release or include else "no-runtime-change"
     return dict(scope=scope, reasons=reasons, changed=sorted(changed), direct=sorted(direct),
                 related=sorted(related), review=sorted(review), node=sorted(tests), browser=list(select_cases(cases)),

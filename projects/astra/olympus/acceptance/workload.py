@@ -49,8 +49,10 @@ def expand(selection):
         if path.is_absolute() or '..' in path.parts or not path.is_relative_to('projects/astra'):
             raise ValueError('验收命令越界')
         key = path.stem
-        if key == 'audit':
-            key = path.parent.name + ('-live' if '--live' in argv else '')
+        if key == 'portSurvey':
+            if argv[3:] not in (('hades-043',), ('hades-043', '--live'), ('poseidon-044',)):
+                raise ValueError('未知母港比对项')
+            key = argv[3] + ('-live' if '--live' in argv else '')
         if key in jobs:
             raise ValueError('重复任务 ' + key)
         web = key in ('flagWalk', 'walk') or key.endswith('Release')
