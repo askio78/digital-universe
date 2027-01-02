@@ -101,6 +101,7 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function location(a){
+  if(a.route06)return a.route06
   if(a.route08)return a.route08
   if(a.route05)return a.route05
   if(a.yield07)return dc.escape.traffic.at(a.yield07)

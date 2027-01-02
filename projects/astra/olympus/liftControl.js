@@ -116,7 +116,7 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
  function protect(run,dt,safe){
   const e=run?.step()
   if(!car||!s.armed||e?.action!=='drive')return false
-  if(!s.phase&&(canPower()&&safe()&&!dc.failed(s.site.key)))return false
+  if(!s.phase&&canPower()&&safe()&&clear()&&clearance06(s.site,s.alignment).ok&&!dc.failed(s.site.key))return false
   if(!s.phase){
    const {y,speed}=run.pose()
    run.s.emergency06={y,speed,from:y,initial:speed,target:e.spec06.rev?s.site.y:0,t:0}
@@ -137,7 +137,7 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
   }
   if(!run.s.air){s.phase='external';s.hold='06 · 应急供氧已尽，需外援接管'}
   if(s.phase==='rescuing'){
-   if(!safe()||!clear()){
+   if(!safe()||!clear()||!clearance06(s.site,s.alignment).ok){
     q.speed=0;s.phase='stopped';s.hold='06 · 续行联锁丢失，再次制停'
    }else if(spend(energy06(s.site.y).watts,dt)){
     q.t+=dt

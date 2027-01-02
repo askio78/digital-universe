@@ -59,6 +59,10 @@ export function createMovement(session,assembly,transit,freight,stations){
   cores.request(position(),dz)
   if(pressure.s.id)({dx,dz}=clipMotion(pressure,position(),dx,dz))
   if(pressure.bypass&&(pressure.bypass.on()||person.z< -16&&person.x>389))({dx,dz}=pressure.bypass.clip(position(),dx,dz))
+  if(pressure.lift06?.s.site){
+   const p=position()
+   if(!pressure.lift06.authorized(p,{...p,x:p.x+dx,z:p.z+dz}))dx=dz=0
+  }
   if(escape.traffic.s.active)({dx,dz}=escape.traffic.clip(position(),dx,dz))
   if(flag.riding()){dx=dz=0}
   else if(lock.outside()||air.auto){

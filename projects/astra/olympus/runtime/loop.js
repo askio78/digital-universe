@@ -34,7 +34,7 @@ export function createFrameLoop(session,assembly,transit,freight,bindings,statio
   berth.update(flight,boat.desk)
  }
  function simulate(dt){
-  const liftMoving=climb.motion(),portMoving=portOps.active(),survey=repair.active
+  const liftMoving=climb.motion()||!!devices.medical.lift06.car,portMoving=portOps.active(),survey=repair.active
   const servicing=boat.desk.s.workshops.some(w=>w.task>=0&&w.power&&!w.paused&&!w.feed)
   rail.atRack=travelState.inside&&inWarehouse()
   if(!travelState.inside&&screenState.mode!=='pilotRun'&&screenState.mode!=='x02'&&rail.delivery.demo&&!waterRoute.active&&!waterRoute.training.state.bLine?.had&&!waterRoute.training.state.pilot&&!waterRoute.training.state.flow)waterRoute.use(false)
@@ -54,7 +54,7 @@ export function createFrameLoop(session,assembly,transit,freight,bindings,statio
   if(travelState.inside||screenState.mode==='insidePlan')pmWall.sync(grid)
   advanceCraft(dt)
   if(servicing&&!monitor.inFlight())berth.hangars.update(flight,boat.desk)
-  if(liftMoving)berth.access.move(climb.cars)
+  if(liftMoving||devices.medical.lift06.car)berth.access.move(climb.cars)
   if(portMoving)assembly.portRooms?.sync()
   if(liftMoving||portMoving||servicing||survey&&!repair.active)wake()
   if(survey||repair.claimed||travelState.inside&&aboardWay()||way.doors.some(v=>v>0))crewHall.syncShop(way.doors,repair.pose)

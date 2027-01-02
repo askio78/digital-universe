@@ -112,7 +112,7 @@ export function createStations(session,assembly,transit,freight){
   request:()=>travelState.inside&&rail.offset===90&&rail.hub===201&&Math.abs(localX()-31.5)<3.6,
   busy:()=>!!monitor.duty()||!!mission.batch()||!!waterRoute.active})
  const homeWatch=gaiaHome({crew,ants:antsOnBoard,grid,dc:pressure,chart:()=>guide.current(),escape})
- const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:antsOnBoard,clinic,clock:()=>homeWatch.s.seconds,grid,position,
+ const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:antsOnBoard,clinic,climb,clock:()=>homeWatch.s.seconds,grid,position,
   occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
    (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
  homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}

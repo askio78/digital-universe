@@ -94,7 +94,7 @@ export function ants(crew,env={}){
   if(s.shutdown||env.alarm?.())return []
   // One housing berth for the responding ball drive. Other mobile units
   // share a separate maintenance port. Fixed installations keep their feeds.
-  const mobile=s.units.filter(u=>u.i&&!u.job&&!u.yield07)
+  const mobile=s.units.filter(u=>u.i&&!u.job&&!u.yield07&&!u.yield06)
   const eligible=u=>u.wh<u.max*(u.charge?.97:.83)
   const home=mobile.find(u=>u.i===1&&!u.j&&eligible(u))
   const q=mobile.filter(u=>(u.i!==1||u.j)&&eligible(u)).sort((a,b)=>a.wh-b.wh||a.core.localeCompare(b.core))
