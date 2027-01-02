@@ -58,8 +58,8 @@ export function damagePanel(opts){
    set(title,name+' · '+(q?q.testing?'自检 '+q.timer.toFixed(1)+' s':'故障':'正常'))
    title.classList.toggle('dcBad',!!q)
    const mate=hangar?liftNames[peer]+'　'+(dc.failed(peer)?'停运':other.medical06?'医疗占用':other.y.toFixed(1)+' m'):''
-   set(note,id==='HAD'?'HX-B 备用井　'+crew.xport.cars[1].y.toFixed(1)+' m':id==='L01'?'L01-B　'+crew.backup.s.y.toFixed(1)+' m':mate)
-   const busy=id==='HAD'?!!crew.xport.cars[0].trip||s.id==='HAD'&&position().plane==='hades'&&position().z> -34&&crew.xport.current()?.i===0:id==='L01'?crew.person.target!==crew.person.y&&crew.lift.near()||crew.lift.calling():!!car.trip||!!(car.medical06&&dc.lift06?.s.armed&&dc.lift06.s.phase!=='level')
+   set(note,id==='HAD'?'HX-B 备用井　'+crew.xport.cars[1].y.toFixed(1)+' m':id==='L01'?'L01-B　'+crew.backup.s.y.toFixed(1)+' m':id==='L01B'?'L01 主井 · '+(dc.failed('L01')?'停用':'在位'):mate)
+   const busy=id==='L01B'?crew.backup.moving()||crew.backup.aboard()||crew.backup.reserved():id==='HAD'?!!crew.xport.cars[0].trip||s.id==='HAD'&&position().plane==='hades'&&position().z> -34&&crew.xport.current()?.i===0:id==='L01'?crew.person.target!==crew.person.y&&crew.lift.near()||crew.lift.calling():!!car.trip||!!(car.medical06&&dc.lift06?.s.armed&&dc.lift06.s.phase!=='level')
    btn.disabled=q?!!q.testing||busy||!s.powered:id==='HAD'&&busy
    set(btn,q?q.testing?'检修中':busy?'等候停层':'检修复位':confirm?'确认停梯':'模拟故障')
    btn.classList.toggle('dcArmed',confirm)

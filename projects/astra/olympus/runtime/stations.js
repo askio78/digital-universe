@@ -43,6 +43,13 @@ import {ship,stages,rings,ports,library,jets,berth} from '../hull.js'
 import {$} from './session.js'
 
 export function createStations(session,assembly,transit,freight){
+ // A modal work station owns keyboard input until released. Keep
+ // native select, wheel and accessibility keys on the target element.
+ window.addEventListener('keydown',e=>{
+  if(document.body.classList.contains('passageOn')&&e.shiftKey&&/^Key/.test(e.code)){
+   e.preventDefault();e.stopImmediatePropagation()
+  }
+ },true)
  const {screenState,travelState,cameraState,release}=session
  const {scene,motor,engineState,command,say,renderer,camera,orbit,wake,lift,person,backup,portOps,pressure,flag,
   windows,rig,syncCabins,sections,frame,size,grid,systems,cores,build,drive}=assembly
@@ -116,6 +123,9 @@ export function createStations(session,assembly,transit,freight){
  const medical=medicalPlant({chart:()=>guide.current(),crew,dc:pressure,fleet:antsOnBoard,clinic,climb,rail,phase:()=>drive[0]?rings[0].rotation.x:NaN,clock:()=>homeWatch.s.seconds,grid,position,
   occupied:k=>k!=='walk'&&([...crew.cars.values()].some(a=>a.leg?.kind===k)||
    (k==='ring'?rail.moving||tram.aboard():k==='hangar'?climb.motion():k==='cross'&&!!escape.state.trip))})
+ flag.custody.setDuty(a=>!medical.q.bed&&!medical.s.waiting&&!medical.s.training&&
+  !medical.s.order06&&!medical.s.order07&&(a.order02||medical.board.eligible(a.i))&&!(antsOnBoard.s.job&&!antsOnBoard.s.job.done&&!antsOnBoard.s.job.drill&&
+   (antsOnBoard.s.job.operator===a.i||antsOnBoard.s.job.kind==='alert'&&a.i===7)))
  homeWatch.s.medical={hold:medical.hold,checkpoint:medical.checkpoint,validate:medical.validate,restore:medical.restore}
  const bypass=bypassPlant({chart:()=>guide.current(),crew,dc:pressure,way,grid,position,medical,hot})
  const show05=mount05(scene,bypass)
@@ -183,6 +193,9 @@ export function createStations(session,assembly,transit,freight){
  const psDesk=passageDesk({renderer,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
   available:()=>deskAvailable()&&!rfDesk.open()&&!byDesk.open(),
   link(k){
+   if(k==='flag')return flagDesk.show('gate')
+   if(k==='za')return zaDesk.show()
+   if(k==='01'||k==='02'||k==='04')return psDesk.show(k,'live')
    if(k==='08')return rfDesk.show('live')
    if(k==='05')return byDesk.show('live')
    asDesk.show(k==='06'?'transfer':k==='07'?'lock':'intake',true)

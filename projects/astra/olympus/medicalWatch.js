@@ -17,7 +17,7 @@ export function fitFor(a){
 }
 export function dutyBoard(crew,clock){
  const s=initDuty(),h=()=>hour(clock())
- const eligible=i=>fitFor(crew.list[i])&&!asleep(i,h())&&s.debt[i]<.001
+ const eligible=i=>!crew.list[i]?.order02&&!crew.list[i]?.leave02&&fitFor(crew.list[i])&&!asleep(i,h())&&s.debt[i]<.001
  const qualified=i=>[3,7].includes(i)||i===10&&s.cert
  const instructor=()=>crew.list.length===12&&fitFor(crew.list[7])&&fitFor(crew.list[10])&&
   ![7,10].some(i=>asleep(i,h()))

@@ -19,7 +19,7 @@ export function assignment(i,h){
 // P01. The first watch is already on duty when the simulation opens.
 export function crewWatch(chart,dc,env={}){
  const list=[],paths=new Map(),cars=new Map()
- const lift=env.lift??liftState(()=>dc.failed('L01')),backup=env.backup??rescueLift(lift.s)
+ const lift=env.lift??liftState(()=>dc.failed('L01')),backup=env.backup??rescueLift(lift.s,()=>dc.failed('L01B'))
  const service=id=>id==='l01'||id==='bridgeCar'?lift:id==='rescueLift'||id==='upperB'?backup:null
  let map,revision
  function add(n,initial=false){
@@ -38,10 +38,20 @@ export function crewWatch(chart,dc,env={}){
   const zone=dc.zone(),alarm=zone?.id,traffic=dc.escape?.traffic
   traffic?.beginFrame()
   for(const a of list){
+   const post=a.leave02||a.order02
+   if(post&&!a.leg&&a.id===post.dest){
+    const v=post.progress
+    post.progress=Math.max(0,Math.min(1,v+dt*(a.leave02?-1:1)/1.8))
+    a.metres+=Math.abs(post.progress-v)*Math.hypot(1.23,.58)
+    a.status=a.job=a.leave02?'02 · 交接后离位':'02 · 独立接收'
+    a.suit=0
+    if(a.leave02&&!post.progress)delete a.leave02
+    continue
+   }
    if(dc.front04?.divert(a,dt)){a.status='04 · 医疗通道让行';continue}
    if(a.yield07&&traffic?.divert(a,dt)){a.status='07 医疗优先 · 退让';continue}
    if(a.transport){a.status=a.job=a.transport;a.suit=0;continue}
-   const n=map.nodes.get(a.id),work=a.order08||a.order05||a.dutyOverride||assignment(a.i,h)
+   const n=map.nodes.get(a.id),work=a.order02||a.order08||a.order05||a.dutyOverride||assignment(a.i,h)
    let dest=map.nodes.has(work.dest)?work.dest:'R01'
    const hurt=zone?.contains(n),evac=hurt||zone?.contains(map.nodes.get(dest))||a.retreat===alarm&&!!alarm
    if(evac){dest=a.safe=hurt?dc.exit(n):a.safe||'dc1';a.retreat=alarm}
@@ -53,10 +63,22 @@ export function crewWatch(chart,dc,env={}){
    a.suit=evac?2:work.suit
    a.dest=dest
    if(a.wait>0){a.wait-=dt;continue}
+   // A fault before traction must permit egress at the same landing.
+   // Leave any active ride on the real encoder until it reaches a floor.
+   if(a.leg&&!a.leg.t&&(a.leg.kind==='rescue'&&backup.owns(a)&&dc.failed('L01B')&&!backup.moving()||
+        a.leg.kind==='lift'&&lift.owns(a)&&dc.failed('L01')&&!lift.calling())){
+    if(a.car)cars.delete(a.car)
+    a.car=a.leg=null
+   }
    // Finish leaving a reserved car even during a route or shift change.
    if(!a.leg&&lift.owns(a)&&dc.failed('L01')&&(n.id==='l01'||n.id==='bridgeCar')){
     const exit=n.id==='l01'?'ax100':'upper'
     a.leg={id:exit,t:0,total:4.5/1.3,cost:4.5,kind:'walk'}
+   }
+   if(!a.leg&&backup.owns(a)&&dc.failed('L01B')&&(n.id==='rescueLift'||n.id==='upperB')){
+    const exit=n.id==='rescueLift'?'ax100':'upper'
+    const next=map.nodes.get(exit),cost=Math.hypot(next.x-n.x,next.z-n.z)
+    a.leg={id:exit,t:0,total:cost/1.3,cost,kind:'walk'}
    }
    if(!a.leg&&n.id===dest){a.status=evac?'已到集合站':blocked||a.job;continue}
    if(!a.leg){
@@ -102,6 +124,12 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function location(a){
+  if(a.route02)return a.route02
+  const post=a.leave02||a.order02
+  if(post&&post.progress>0&&a.id===post.dest&&!a.leg){
+   const n=(map??chart()).nodes.get(post.dest)
+   return {...n,x:n.x+1.23*post.progress,z:-.58*post.lane*post.progress,angle:-Math.PI/2}
+  }
   if(a.yield04)return a.yield04
   if(a.route04)return a.route04
   if(a.route06)return a.route06
@@ -123,6 +151,6 @@ export function crewWatch(chart,dc,env={}){
   const b=at(e.id),q=e.t/e.total
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
  }
- const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].order08&&!list[i].order05&&!list[i].yield04&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
+ const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].order02&&!list[i].leave02&&!list[i].order08&&!list[i].order05&&!list[i].yield04&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
  return {add,advance,location,list,onPost,cars}
 }

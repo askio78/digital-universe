@@ -2,7 +2,7 @@
 // A zone highlight marks a reporting region, not a measured hole in a hull plate.
 import {plateAlerts} from './armourWatch.js'
 import {phaseNames} from './pressure.js'
-import {liftNames,liftAdvice} from './pressureSpec.js'
+import {liftNames,liftAdvice,backupZ} from './pressureSpec.js'
 import {windowStatus} from './flagWindows.js'
 import {bays,world} from './flagSpec.js'
 import {frontNames} from './forePressure.js'
@@ -15,7 +15,7 @@ export const colours={critical:0xff472f,warning:0xffae4e,isolated:0xc192ff,unkno
 export const severity={critical:'危险',warning:'注意',isolated:'隔离',unknown:'失信'}
 const priority=['critical','warning','unknown','isolated']
 const mid=(centres[0]+centres.at(-1))/2
-const liftAt={HLB:[hoists[1],levels[0],4.08],HRB:[hoists[1],levels[0],-4.08],L01:[X,TOP/2,Z],HL:[hoists[0],levels[0],6],HR:[hoists[0],levels[0],-6],HAD:[lifts[0],apron,-22]}
+const liftAt={HLB:[hoists[1],levels[0],4.08],HRB:[hoists[1],levels[0],-4.08],L01:[X,TOP/2,Z],L01B:[X,TOP/2,backupZ],HL:[hoists[0],levels[0],6],HR:[hoists[0],levels[0],-6],HAD:[lifts[0],apron,-22]}
 const fixed={
  BR:[89,29,0],AX:[350,0,0],G01:[316,0,-17],LC:[316,0,34],HAD:[316,apron,-34],
  M01:[285,0,-29],M02:[339.5,0,-29],PM:[524,0,8]
@@ -74,7 +74,7 @@ export function readHull(d){
  for(const l of flag?.lanes||[]){
   const at=[96.03,29.45,4.19*l.d]
   if(l.expired||l.locked||!l.valid||l.cut||l.ticket){
-   const state=l.expired?'保障耗尽':!l.valid?'测压失信':l.locked?'闭锁':l.ticket?({out:'接应途中',arrived:'到达待清点',return:'空舱返回'})[l.ticket.state]:'独立供电'
+   const state=l.expired?'保障耗尽':!l.valid?'测压失信':l.locked?'闭锁':l.ticket?({out:l.ticket?.reason||'接应途中',arrived:'到达待接收',received:'已接收待清点',return:'空舱返回'})[l.ticket.state]:'独立供电'
    add('BR-L'+l.d,l.ticket?[...l.at]:at,l.expired?'critical':!l.valid?'unknown':'warning',l.name+' · '+state,
     'X'+l.stop+' · '+fmt(l.kwh,3)+' kWh · '+(l.valid?fmt(l.p)+' kPa':'无读数'))
   }

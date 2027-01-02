@@ -78,7 +78,8 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
  '<p id="fglass"></p>'+row([['close','合拢'],['open','收起'],['all','全闭'],['none','全开'],['service','封堵检漏']])+
  '<p>装甲只防碎片。故障注入影响当前航次，连续点两次确认。</p>'+row([['outer','外层'],['inner','内层'],['probe','测压'],['both','双层贯穿']])+
  '<hr><small>02　 /　RESCUE</small><h3>气密短闸与独立接应</h3>'+row([['left','左列 → X154'],['right','右列 → X158']])+
- '<p id="flane"></p>'+row([['walk','步行待援'],['send','发出接应舱'],['ack','现场清点']])+
+ '<p id="flane"></p>'+row([['walk','步行待援'],['call','派接收员'],['permit','核准本侧'],['send','发出接应舱']])+
+ row([['resume','复核续行'],['ack','到站接收'],['count','现场清点'],['dismiss','召回接收员']])+
  row([['cut','切换供电'],['manual','手轮模式'],['block','隔离 X100'],['refill','换装补给']])+
  '<p>失压后先穿压力服，服从现场压差联锁。在待援室到位后发舱。到站核对身份，人工清点。故障修复与复通使用 O 损管台。</p><hr>'+
  '<small>03　 /　LOCAL ACCESS</small>'+row([['pm','步行 PM-E'],['nav','步行航行席'],['watch','步行综合席'],['walkHolo','步行至圆台']])+'</div>'+
@@ -137,6 +138,7 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   if(stop){
    if(seated()||flag.riding()){msg('先离席，或等候接应交接');return}
    if(dc.s.id==='BR'&&k!=='walk'){msg('舰桥隔离中 · 请从短闸撤离或前往待援室');return}
+   if(k==='walk')flag.lineUp(d)
    close();route(stop);if(!guide.walking)guide.toggle();return
   }
   if(['outer','inner','probe','both','cut','block','refill'].includes(k)){
@@ -148,6 +150,11 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
   if(k==='service')done=windows.service(selected)
   if(['open','close','all','none'].includes(k))done=windows.shield(k==='all'||k==='none'?-1:selected,k==='all'||k==='close')
   if(k in windowStatus)done=windows.fault(selected,k,position())
+  if(k==='call')done=flag.custody.reserve(d)
+  if(k==='dismiss')done=flag.custody.dismiss(d)
+  if(k==='permit')done=flag.custody.grant(d,l.ticket?.id||flag.occupants(d)[0])
+  if(k==='resume')done=flag.custody.resume(d)
+  if(k==='count')done=flag.count(d)
   if(k==='send')done=flag.dispatch(d,flag.occupants(d)[0])
   if(k==='ack')done=flag.receive(d)
   if(k==='refill')done=flag.replenish(d)
@@ -230,9 +237,10 @@ export function flagshipDesk({projection,command,flag,windows,scene,renderer,dc,
     '<span class="wide">　'+windows.cells.map(o=>o.name+' '+(o.kind==='sound'?Math.round(o.travel*100)+'%':windowStatus[o.kind])).join('　')+'　·　拖动环视　R 复位　⇧B 收起</span>'
    if(view==='holo')q('.fread').textContent=data.drill?'独立演练　·　可切换 01、02、03 或装甲板':data.active?.plate?'整板标红　·　在装甲测绘中查看破损轮廓':data.active?.engine?'单机故障　·　选「舰尾」查看三联主推':innerWidth<=530?'拖动旋转与俯仰　·　R 复位':'拖动旋转与俯仰　·　滚轮缩放　·　R 复位　·　光圈指示报告分区'
    q('#fglass').textContent=c.name+'　'+windowStatus[c.kind]+'　夹层 '+(c.gap==null?'失信':c.gap.toFixed(1)+' kPa')+'\n装甲 '+Math.round(c.travel*100)+'%　'+(c.test?'保压检漏 '+Math.ceil(c.test)+' s':'双片各 180 mm　净间隙 62 mm')
-   q('#flane').textContent=l.name+'　'+(l.feed?'母线':'独立电池')+'　'+(l.manual?'手轮':'电动')+'　'+(flag.isolated()?'X100 隔断':'双井在位')+
+   q('#flane').textContent=l.name+'　'+(l.feed?'母线':'独立电池')+'　'+(l.manual?'手轮':'电动')+'　'+(flag.isolated()?'X100 隔断':dc.failed('L01B')?'只用主井':dc.failed('L01')?'只用备用井':'双井在位')+
     '\n'+l.p.toFixed(1)+' kPa　气 '+l.air.toFixed(1)+' m³　电 '+l.kwh.toFixed(3)+' kWh\n热 '+l.heat.toFixed(2)+' MJ　单人值守估算 '+Math.floor(remaining(l)/60)+' min\n'+
-    (l.ticket?l.ticket.id+' · '+({out:'接应途中',arrived:'已到达，待人工清点',return:'已清点 · 空舱返回'})[l.ticket.state]+'　X'+l.at[0].toFixed(1):'室内 '+(flag.occupants(d).join('、')||'无人'))+'　已交接 '+l.receipts.length
+    '接收岗 '+(l.post?(l.post+(flag.custody.ready(l)?' 到位':' 途中')):'未派员')+(l.permit?' · 已核准':'')+'\\n'+
+    (l.ticket?l.ticket.id+' · '+(l.ticket.reason||({out:'接应途中',arrived:'已到站，待接收',received:'已接收，待清点',return:'已清点 · 空舱返回'})[l.ticket.state])+'　X'+l.at[0].toFixed(1):'室内 '+(flag.occupants(d).join('、')||'无人'))+'　已交接 '+l.receipts.length
    last=now
   }
   const a=innerWidth/innerHeight

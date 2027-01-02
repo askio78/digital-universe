@@ -25,6 +25,26 @@ def verify(browser,side):
       if(!left)hit('manual')
       ticks(2)
       ck(lane().cut,'independent bus')
+      const f=q.medLift().m.dc.flag,live=()=>f.by(side)
+      const wait=(ok,why,max=4500)=>{for(let i=0;i<max&&!ok();i++)q.tick();ck(ok(),why)}
+      const before=Number(left)
+      if(left){
+        // G01 at the bridge has already joined the port FIFO. Dispatch
+        // that real person, with the captain waiting outside the lock.
+        hit('call')
+        wait(()=>!live().owner&&!live().side&&f.occupants(side)[0]==='G01','first passenger')
+        hit('walk');ticks(40)
+        ck(q.read().xyz[0]<94.30&&f.occupants(side).length===1,'single slot')
+        show()
+        wait(()=>f.custody.ready(live()),'first receiver')
+        hit('permit');hit('send')
+        ck(live().ticket?.id==='G01','assigned seat')
+        hit('count');ck(!live().receipts.length,'early count')
+        wait(()=>live().ticket?.state==='arrived','first arrival')
+        hit('ack');hit('count')
+        ck(lane().receipts.length===1&&lane().receipts[0].id==='G01','crew receipt')
+        wait(()=>!live().ticket,'empty return')
+      }
       hit('walk')
       for(let i=0;i<1400&&q.read().active;i++)q.tick()
       for(let i=0;i<90&&(lane().owner||lane().side);i++)q.tick()
@@ -32,8 +52,16 @@ def verify(browser,side):
       const key=left?'brPhold':'brShold'
       ck(!allowJump.checked&&q.read().visited.includes(key),'physical hold')
       show();hit('send');ticks(3)
+      ck(!lane().ticket,'launch without receiving officer')
+      hit('call')
+      ck(lane().post,'no receiving officer')
+      for(let n=0;n<4500&&!lane().ready;n++)q.tick()
+      ck(lane().ready,'receiver walk '+lane().post)
+      hit('permit')
+      ck(lane().permit==='舰长','missing authorization')
+      hit('send');ticks(3)
       ck(lane().ticket?.state==='out','carrier launch')
-      hit('ack');ck(!lane().receipts.length,'early acknowledgment')
+      hit('ack');ck(lane().receipts.length===before,'early acknowledgment')
       hit('return')
       let span=0
       for(let i=0;i<1200;i++){
@@ -42,9 +70,11 @@ def verify(browser,side):
         span=Math.max(span,Math.hypot(...to.map((v,k)=>v-from[k])))
         if(to[0]===lane().stop&&to[1]===0&&to[2]===0)break
       }
-      ck(lane().stop===(left?154:158)&&span<.181&&lane().ticket.state==='arrived'&&!lane().receipts.length,'discontinuous transfer')
+      ck(lane().stop===(left?154:158)&&span<.181&&lane().ticket.state==='arrived'&&lane().receipts.length===before,'discontinuous transfer')
       show();hit('ack');hit('ack');ticks(2)
-      ck(lane().receipts.length===1&&lane().receipts[0].id==='舰长','single captain receipt')
+      ck(lane().receipts.length===before&&lane().ticket.state==='received','early count')
+      hit('count');hit('count');ticks(2)
+      ck(lane().receipts.length===before+1&&lane().receipts[before].id==='舰长','single captain receipt')
       return {max:span,stop:lane().stop,spent:lane().spent,receipt:lane().receipts}
     }"""
     print('PASS X100 isolated',p.evaluate(run,side),flush=True)

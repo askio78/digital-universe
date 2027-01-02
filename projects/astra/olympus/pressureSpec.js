@@ -12,12 +12,13 @@ import {X,TOP} from './lift.js'
 export const cabinKPa=101, oxygen=.2095, gateTolerance=.56 // clears the 0.54 m swept volume of the existing G01 jambs
 export const backupX=X, backupZ=-4.55
 export function liftAdvice(lifts,id){
+ if(id==='L01'||id==='L01B')return lifts.has('L01')&&lifts.has('L01B')?'X100 双井停运 · 原侧室接应':id==='L01'?'请核 L01-B 备用井':'请核 L01 主井'
  if(!/^H[LR]B?$/.test(id))return '请走备用通路'
  const main=id.slice(0,2)
  if(lifts.has(main)&&lifts.has(main+'B'))return '双梯中断 · 就地监护呼援'
  return id===main?'请核对同舷备用梯':'请核对同舷主梯'
 }
-export const liftNames={HL:'左舷主梯',HR:'右舷主梯',HLB:'左舷备用梯',HRB:'右舷备用梯',L01:'舰桥主梯',HAD:'HX-A 接收主井'}
+export const liftNames={HL:'左舷主梯',HR:'右舷主梯',HLB:'左舷备用梯',HRB:'右舷备用梯',L01:'舰桥主梯',L01B:'舰桥备用梯',HAD:'HX-A 接收主井'}
 export const muster=[
  {id:'dc1',x:334,z:.53,postZ:-1.69,face:-Math.PI/2,name:'DC-01 · 前集结站'},
  {id:'dc2',x:372,z:-.53,postZ:1.69,face:Math.PI/2,name:'DC-02 · 后集结站'}

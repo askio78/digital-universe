@@ -1,4 +1,5 @@
 import {T,box,group,tube,ball,pane,pack,nameplate,both,pi,ink,slate,steel,edge,navy,alu,cyan,orange,green,red,ice,yellow,dark,honey,beam,pipe,luminous} from './flagFrame.js'
+import {grade02 as G} from './foreCustody.js'
 import {gate} from './flagSpec.js'
 const {mid,near,far,axis}=gate
 function wheel(g,x,y,z,c){
@@ -62,14 +63,14 @@ function cassettes(f,d){
  }
  const lamp=0x91ffcf
  for(let j=0;j<2;j++){
-  const x=X(3.18+j*1.99)
+  const x=X(3.05+j*2.28)
   box(f,ink,x,.32,mid+.71,.79,.53,.56)
   box(f,0x477a78,x,.61,mid+.71,.78,.077,.563)
   box(f,0x427371,x,.98,mid+.976,.78,.67,.107)
   for(const s of both)box(f,alu,x+s*.226,.986,mid+.909,.043,.692,.039)
  }
  nameplate(f,d<0?'P    /    REFUGE':'S    /    REFUGE',X(4.35),1.51,mid+.989,2.40,.341,lamp,0,pi)
- nameplate(f,'HOLD',X(4.4),.035,mid-.471,1.537,.289,lamp,-pi/2)
+ nameplate(f,'HOLD',X(4.19),.035,mid-1.006,1.54,.234,lamp,-pi/2)
  nameplate(f,'RESERVE',X(7.99),.052,mid,.98,.217,yellow,-pi/2)
  for(const s of both){
   box(f,yellow,X(7.99),.035,mid+s*.891,1.18,.018,.062,true)
@@ -109,19 +110,19 @@ function lane(g,d){
  }
 }
 
-export function liveLock(parent,l,index){
+export function liveLock(parent,l,index,section=false){
  // A positive hull Z is a negative local X after the quarter turn.
  const d=-l.d
  parent.position.set(79,28.3,0);parent.rotation.y=pi/2
  const fixed=group(parent),drive=lane(parent,d)
  if(!index)box(fixed,navy,0,1.62,mid,.16,3.24,2.89)
- box(fixed,slate,4.46*d,2.82,mid,8.76,1.02,2.90)
- for(const z of [16.06,18.02])for(const x of [1.2,4.3]){
+ if(!section)box(fixed,slate,4.46*d,2.82,mid,8.76,1.02,2.90)
+ if(!section)for(const z of [16.06,18.02])for(const x of [1.2,4.3]){
   box(fixed,ink,x*d,2.288,z,1.48,.056,.19)
   box(fixed,ice,x*d,2.252,z,1.36,.031,.105,true)
  }
  for(const x of [.62,4.19]){
-  for(const s of both)box(fixed,green,x*d+s*.39,.031,mid,.025,.012,1.8,true)
+  for(const s of both)box(fixed,green,x*d+s*(x>1?.88:.39),.031,mid,.025,.012,1.8,true)
  }
  for(const z of [15.02,15.29,16.03,16.36,17.76,18.05,18.77]){
   const x=d*.62
@@ -135,30 +136,41 @@ export function liveLock(parent,l,index){
  for(let j=1;j<l.path.length;j++){
   const a=l.path[j-1],b=l.path[j]
   for(const s of both){
-   const off=a[0]===b[0]?[s*.72,0,0]:[0,0,s*.72]
-   const ends=[a,b].map(p=>p.map((v,k)=>v+off[k]))
-   tube(tracks,slate,...ends,.072)
+   const off=a[0]===b[0]?[s*G.rail,0,0]:[0,0,s*G.rail]
+   // Stop short of the perpendicular bogie sweep at each transfer.
+   const ends=[a,b].map((p,i)=>p.map((v,k)=>v+off[k]+Math.sign((i?a:b)[k]-v)*(k===1&&v===a[k]?2.13:G.trim)))
+   tube(tracks,slate,...ends,G.railRadius)
    tube(tracks,cyan,...ends.map(p=>p.map((v,k)=>v+off[k]*.095)),.017,true)
   }
  }
+ const panes=[]
  for(const s of both){
+  const x=l.stop+1.23
+  box(tracks,green,x,-1.675,-l.d*.58+s*.41,.81,.016,.025,true)
+  box(tracks,orange,x+s*.396,-1.675,-l.d*.58,.025,.016,.80,true)
   box(pod,slate,0,s*1.09-.52,0,1.28,.14,1.28)
   box(pod,steel,-.604,-.51,s*.565,.102,2.12,.12)
   box(pod,steel,.604,-.51,s*.565,.102,2.12,.12)
   box(pod,cyan,s*.632,-.51,.566,.028,1.89,.045,true)
-  box(pod,pane(0x99e4ff,.15),0,-.52,s*.59,1.18,2,.04)
+  panes.push(box(pod,pane(0x99e4ff,.15),0,-.52,s*.59,1.18,2,.04))
   box(pod,pane(0x99e4ff,.15),s*.59,-.52,0,.04,2,1.18)
  }
  pack(tracks);pack(fixed);pack(pod)
  const covers=both.map(s=>box(parent,slate,d*4.19+s*.425,-.119,mid,.85,.19,1.70))
  const status=box(parent,green,d*4.19,1.98,mid+.86,1.91,.041,.054,true)
  status.material=status.material.clone()
- return ()=>{
+ const update=(sample=l)=>{
+  const l=sample
   drive(l)
   const hatch=l.ticket&&l.at[1]>27.1
   covers.forEach((v,j)=>{v.position.x=d*4.19+both[j]*(hatch?1.29:.425);v.position.y=hatch?-.32:-.119})
   pod.visible=!!l.ticket
-  pod.position.set(-l.at[2],l.at[1]-28.3+.07,l.at[0]-79)
-  status.material.color.setHex(!l.valid||l.expired?red:l.cut||l.locked?orange:green)
+  // The two sliding panes pocket into the headrail at the flush end
+  // station. The cleared through-opening remains while retracting.
+  const leaving=l.ticket?.state==='return'&&Math.abs(l.at[2])<1.21
+  for(const m of panes)m.visible=!leaving
+  pod.position.set(-l.at[2],l.at[1]-28.3+G.eye,l.at[0]-79)
+  status.material.color.setHex(!l.valid||l.expired||l.ticket?.reason||!l.receiver.signal?red:l.cut||l.locked||l.ticket?.state==='arrived'?orange:green)
  }
+ return Object.assign(update,{pod,tracks,covers})
 }

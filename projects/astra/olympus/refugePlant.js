@@ -57,7 +57,7 @@ export function refugePlant({chart,dc,crew,xport,grid,bypass,position,medical,ho
   return ''
  }
  const route=(a,b,r)=>path08(chart(),dc,a,b,r.slot)
- const ready=a=>fitFor(a)&&!a.transport&&!a.order05&&!a.dutyOverride&&!a.yield07&&!a.car&&(!medical||medical.board.eligible(a.i))
+ const ready=a=>fitFor(a)&&!a.order02&&!a.leave02&&!a.transport&&!a.order05&&!a.dutyOverride&&!a.yield07&&!a.car&&(!medical||medical.board.eligible(a.i))
  function dispatch(n=4){
   const why=check()
   if(why)return say(why)

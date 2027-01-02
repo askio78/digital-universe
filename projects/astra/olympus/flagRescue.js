@@ -1,5 +1,6 @@
 // Two self-contained locks, breathing packs and sealed rescue carriers.
 // Coordinates for *every* occupant use hull metres. No timers credit arrival.
+import {foreCustody,grade02} from './foreCustody.js'
 import {clearFloor} from './flagFloor.js'
 import {design as D,gate,pressure as P} from './flagSpec.js'
 import {breathable,cleanAir} from './forePressure.js'
@@ -19,7 +20,7 @@ function lane(d){
  const path=carrierPath(d)
  return {d,name:d>0?'左列 P':'右列 S',path,at:path[0].slice(),stop:path.at(-1)[0],
   entry:0,exit:0,side:0,p:P,smoke:0,valid:true,locked:false,cut:false,manual:false,
-  owner:'',want:'',mode:'shut',delay:0,feed:true,receiver:cleanAir(),ticket:null,receipts:[],
+  post:'',permit:'',verified:0,queue:[],crossings:0,overload:false,owner:'',want:'',mode:'shut',delay:0,feed:true,receiver:cleanAir(),ticket:null,receipts:[],
   ...supply()}
 }
 export const remaining=l=>Math.floor(Math.max(0,Math.min(
@@ -30,8 +31,10 @@ export function flagRescue(dc,person){
  const by=d=>lanes[d===1?0:1]
  let points=[],crewList=[],blocked=false,fed=true
  const get=(id)=>points.find(t=>t.id===id)?.p
+ const custody=foreCustody(dc,lanes,()=>crewList,get)
  const alarm=()=>dc.s.id==='BR'
- const isolated=()=>blocked||!!dc.cores?.front?.busy()
+ const sealed=()=>blocked
+ const isolated=()=>blocked||!!dc.cores?.front?.busy()||dc.failed('L01')&&dc.failed('L01B')
  const riding=()=>lanes.some(l=>l.ticket?.id==='舰长'&&l.ticket.state!=='return')
  const safe=l=>breathable(l.receiver)&&!dc.cores?.front?.obstruct(l.stop,0)
  const eligible=l=>l.valid&&!l.locked&&!l.expired&&Number.isFinite(l.p)&&l.air>=D.volume*1.25
@@ -43,12 +46,30 @@ export function flagRescue(dc,person){
    Math.abs(Math.abs(p.z)-gate.side)<.38&&Math.abs(p.x-mid)<.94:
    Math.abs(p.x-(k==='entry'?entry:exit))<.39&&Math.abs(p.z)<1.5))
  }
+ // A walk request gets a short-lived place in the same FIFO as crew.
+ function lineUp(d,id='舰长'){
+  const l=by(d),p=get(id)
+  if(!p||!Number.isFinite(p.z)||p.plane!=='bridge'||p.x>=entry-.39||p.x<entry-3.5||
+    d!==l.d||l.owner===id||lanes.some(u=>u.queue.some(q=>q.id===id)))return false
+  l.queue.push({id,time:6,door:'entry'})
+  return true
+ }
  function ask(l,id,k){
-  if(l.ticket&&k==='side')return false
-  if(!reserve(l,id)||l.locked||!l.valid||l.expired)return false
+  const other=points.some(t=>t.id!==id&&at(t.p,mid,l.d*4.19,1.3))
+  if(k==='side'&&(l.ticket||other))return false
+  if(k==='entry'&&isolated()&&!l.owner&&(l.ticket||other))return false
+  if(l.locked||!l.valid||l.expired||lanes.some(q=>q!==l&&q.owner===id))return false
+  if(l.owner!==id){
+   let q=l.queue.find(v=>v.id===id)
+   if(!q){q={id};l.queue.push(q)}
+   q.time=.6;q.door=k
+   if(!reserve(l,id)||l.queue[0]!==q)return false
+   if(points.some(t=>t.id!==id&&inRoom(t.p)&&sideOf(t.p)===l.d&&Math.abs(t.p.z)<gate.side+.35))return false
+  }
   if(!l.owner&&!eligible(l))return false
   if(k==='exit'&&isolated())return false
   if(k==='entry'&&alarm()&&dc.state().phase==='seal')return false
+  if(!l.owner){l.first=k;l.queue=l.queue.filter(q=>q.id!==id)}
   l.owner=id;l.want=k;l.delay=.55
   return true
  }
@@ -75,7 +96,7 @@ export function flagRescue(dc,person){
   }
   if(u<.35||u>5.32)return false
   if(Math.abs(u-gate.side)<.415)return live(l,'side')&&Math.abs(x-mid)<=.27
-  if(u>gate.side)return x>mid-.94&&x<mid+.15
+  if(u>gate.side)return !l.ticket&&!points.some(t=>t.id!==id&&at(t.p,mid,l.d*4.19,1.4))&&x>mid-.94&&x<mid+.15
   return u<=1.44||Math.abs(x-mid)<=.28
  }
  function crewStep(id,p,to,t){
@@ -106,6 +127,8 @@ export function flagRescue(dc,person){
   else l.exhaust-=gas
  }
  function tick(l,h){
+  for(const q of l.queue)q.time-=h
+  if(l.queue.some(q=>q.time<=0))l.queue=l.queue.filter(q=>q.time>0)
   const t=dc.state('BR'),front=alarm()?t.p:P
   l.feed=fed&&!l.cut
   const inside=points.filter(({p})=>inRoom(p)&&sideOf(p)===l.d).length+Number(!!l.ticket&&l.ticket.state!=='return')
@@ -139,7 +162,10 @@ export function flagRescue(dc,person){
   if(keys.some(a=>a!==k&&l[a]))return
   if(!k&&closed(l)){
    const p=get(l.owner)
-   if(!p||!inRoom(p)||Math.abs(p.z)>gate.side+.4)l.owner=''
+   if(!p||!inRoom(p)||Math.abs(p.z)>gate.side+.4){
+    if(p&&p.plane==='bridge'&&(l.first==='entry'&&p.x>=exit+.4||l.first==='exit'&&p.x<=entry-.4))l.crossings++
+    l.owner=''
+   }
    l.mode='shut'
    if(l.owner||Math.abs(l.p-P)<1e-6&&!l.smoke||!l.valid||l.expired)return
   }
@@ -162,44 +188,72 @@ export function flagRescue(dc,person){
  }
  function dispatch(d,id='舰长'){
   const l=by(d),p=get(id)
+  if(d!==l.d||l.overload||!custody.can(l,id)||occupants(d).length!==1||l.owner)return false
+  if(points.some(t=>t.id!==id&&at(t.p,mid,d*4.19,1.4)))return false
   if(l.ticket||(!isolated()&&!alarm())||!at(p,mid,d*4.19,.24)||!closed(l)||!safe(l)||l.expired||!l.valid||
     l.smoke||Math.abs(l.p-P)>D.limit||remaining(l)<180||l.kwh<.20)return false
   const actor=crewList.find(a=>a.r.id===id)
   if(id!=='舰长'&&(!actor||actor.transport))return false
   if(actor)actor.transport='D++ 独立接应'
-  l.ticket={id,index:1,state:'out',actor}
+  l.ticket=custody.launch(l,id,actor)
   // Store no rider position until the first physical step. The short
   // alignment from the marked spot is included in the measured path.
-  if(id==='舰长')l.at=[person.x,30,person.z]
+  l.at=l.path[0].slice()
+  l.ticket.align=[p.x,30,p.z]
   return true
  }
  function shuttle(l,h){
   const t=l.ticket
-  if(!t||l.expired||!l.valid)return
+  custody.check(l)
+  if(!t||l.expired||!l.valid||t.reason||t.state==='received'){
+   if(t)t.speed=0
+   return
+  }
   const back=t.state==='return'
   if(!back&&(!safe(l)||t.state==='arrived'))return
-  if(!closed(l)||!pay(l,4,h))return
-  const goal=l.path[t.index]
-  const step=Math.min(1,h*1.8/(Math.hypot(...goal.map((x,i)=>x-l.at[i]))||1e-9))
+  if(!closed(l)||!pay(l,grade02.kW,h)){
+   if(!back){t.reason='闭锁或牵引供电不足';l.permit=''}
+   return
+  }
+  if(!back&&!t.index){
+   const v=t.align,len=Math.hypot(v[0]-mid,v[2]-l.d*4.19),f=Math.min(1,h*.42/(len||1e-9))
+   for(const j of [0,2])v[j]+=f*(l.at[j]-v[j])
+   if(t.actor)t.actor.route02={x:v[0],y:30,z:v[2],plane:'receiver',angle:0}
+   else Object.assign(person,{x:v[0],z:v[2]})
+   if(f===1)t.index=1
+   return
+  }
+  const goal=l.path[t.index],distance=Math.hypot(...goal.map((x,i)=>x-l.at[i]))
+  const accel=grade02.brake
+  t.speed=Math.min(grade02.rated,t.speed+accel*h,Math.sqrt(2*accel*distance))
+  const step=Math.min(1,h*t.speed/(distance||1e-9))
   for(const j of [0,1,2])l.at[j]=step===1?goal[j]:l.at[j]+(goal[j]-l.at[j])*step
   if(!back&&t.id==='舰长')Object.assign(person,{x:l.at[0],y:l.at[1],target:l.at[1],z:l.at[2]})
+  if(!back&&t.actor)t.actor.route02={x:l.at[0],y:l.at[1],z:l.at[2],plane:'receiver',angle:0}
   if(l.at.every((v,i)=>v===goal[i])){
+   t.speed=0
    if(back&&!t.index){l.ticket=null;return}
-   if(t.index===l.path.length-1){t.state='arrived';return}
+   if(t.index===l.path.length-1){t.state='arrived';t.arrived=dc.s.time;return}
    t.index+=back?-1:1
   }
  }
  function receive(d){
   const l=by(d),t=l.ticket
   if(!t||t.state!=='arrived'||l.expired||!safe(l)||!l.valid||!closed(l)||l.at[0]!==l.stop||l.at[1]||l.at[2])return false
+  if(d!==l.d||t.id==='舰长'&&(person.x!==l.stop||person.y||person.z))return false
+  return custody.accept(l)
+ }
+ function count(d){
+  const l=by(d),t=l.ticket
+  if(d!==l.d||!t||!closed(l)||!safe(l)||!l.valid||l.at[0]!==l.stop||l.at[1]||l.at[2]||
+    t.id==='舰长'&&(person.x!==l.stop||person.y||person.z)||t.actor&&!t.actor.transport||!custody.count(l))return false
   if(t.id==='舰长'){
-   if(person.x!==l.stop||person.y||person.z)return false
    if(dc.s.masked){dc.s.masked=false;if(dc.s.mask)dc.s.rescued++;else dc.s.overdue++}
   }else{
    if(!t.actor?.transport)return false
+   delete t.actor.route02
    Object.assign(t.actor,{id:'ax'+l.stop,leg:null,transport:null,safe:'ax'+l.stop})
   }
-  l.receipts.push({id:t.id,x:l.stop,time:dc.s.time})
   Object.assign(t,{index:l.path.length-2,state:'return'})
   return true
  }
@@ -243,9 +297,9 @@ export function flagRescue(dc,person){
   if(isolated()&&Math.max(a.x,b.x)>97.45&&Math.min(a.x,b.x)<97.45)return false
   return !l.locked&&l.valid&&!l.expired
  }
- const snapshot=()=>lanes.map(({ticket:t,...l})=>({...l,ticket:t&&{id:t.id,state:t.state},left:remaining(l)}))
+ const snapshot=()=>lanes.map(({ticket:t,...l})=>({...l,ready:custody.ready(l),ticket:t&&{id:t.id,state:t.state,reason:t.reason,serial:t.serial},left:remaining(l)}))
  const watts=()=>lanes.reduce((s,l)=>s+(l.cut?0:1000*((l.owner||l.ticket?D.holdKW:D.standbyKW)+
-  (l.ticket&&l.ticket.state!=='arrived'?4:0)+(l.manual?0:l.want||!closed(l)?D.motorKW:0))),0)
+  (l.ticket&&!l.ticket.reason&&['out','return'].includes(l.ticket.state)?grade02.kW:0)+(l.manual?0:l.want||!closed(l)?D.motorKW:0))),0)
  const pending=()=>lanes.some(l=>l.ticket&&l.ticket.state!=='return')||points.some(({p})=>p.plane==='bridge'&&p.x<exit+.34)
  function shelter(a,n){
   if(!isolated()||n?.plane!=='bridge'||n.x>97.45)return ''
@@ -255,14 +309,14 @@ export function flagRescue(dc,person){
   return l.d===1?'brPhold':'brShold'
  }
  const occupants=d=>points.filter(({p})=>at(p,mid,d*4.19,.25)).map(t=>t.id)
- const api={lanes,by,shelter,occupants,allowed,valid,request,crewStep,advance,dispatch,receive,riding,replenish,isolated,hint,snapshot,watts,
-  block(value){if(lanes.some(l=>l.exit))return false;blocked=value;dc.s.revision++;return true}}
+ const api={lanes,sealed,lineUp,custody,count,by,shelter,occupants,allowed,valid,request,crewStep,advance,dispatch,receive,riding,replenish,isolated,hint,snapshot,watts,
+  block(value){if(lanes.some(l=>l.exit)||value&&api.inShaft?.())return false;blocked=value;dc.s.revision++;return true}}
  dc.s.rezone=()=>{
   const z=dc.zone('BR'),origin=z.gates[0]
   z.gates=lanes.map(l=>({...origin,z:l.d*.62,width:1.06}))
  }
  dc.s.rezone()
- dc.s.bridgeBusy=()=>isolated()||lanes.some(l=>!!l.ticket||l.locked||!l.valid||l.expired)
+ dc.s.bridgeBusy=()=>isolated()||crewList.some(a=>a.leave02)||lanes.some(l=>!!l.post||!!l.ticket||l.locked||!l.valid||l.expired)
  dc.flag=api;dc.s.lockSnapshot=snapshot
  dc.s.bridgeOccupied=pending
  dc.s.carried=riding

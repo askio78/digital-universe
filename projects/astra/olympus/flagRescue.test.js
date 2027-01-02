@@ -6,12 +6,21 @@ import {pressure} from './pressure.js'
 import {design as D} from './flagSpec.js'
 import {pathsTo,nextLeg} from './pathfinder.js'
 const graph=passages(undefined,undefined,true,true,true)
+function staff(extra=[]){
+ // Fixtures place both trained reception officers at their actual posts.
+ // The stock-page case walks the original roster up from their duty posts.
+ const list=[{r:{id:'G04'},id:'ax154'},{r:{id:'G08'},id:'ax158'},...extra]
+ return {list,location(a){
+  const p=graph.nodes.get(a.id)
+  return a.id==='ax154'||a.id==='ax158'?{...p,x:p.x+1.23,z:a.id==='ax154'?-.58:.58}:p
+ }}
+}
 function setup(){
  const dc=pressure(graph.fit,true),p={plane:'bridge',x:93.86,y:30,z:1.01}
- const f=flagRescue(dc,p)
+ const f=flagRescue(dc,p),crew=staff()
  function run(t,grid=false){
   for(let j=0;j<Math.round(t*20);j++){
-   dc.advance(.05,p,grid);f.advance(.05,p,null,grid)
+   dc.advance(.05,p,grid);f.advance(.05,p,crew,grid)
    for(const l of f.lanes){
     assert.ok([l.entry,l.exit,l.side].filter(Boolean).length<=1)
     if(l.exit||l.side)assert.ok(l.p>=100.70&&!l.smoke)
@@ -54,15 +63,19 @@ for(const d of [1,-1]){
  assert(!dc.s.rescued&&dc.s.masked&&!dc.repair(p))
  assert.ok(remaining(l)>1800)
  assert(!f.receive(d))
- assert(f.dispatch(d))
+ assert(!f.dispatch(d))
+ assert(f.custody.reserve(d)&&f.custody.grant(d,'舰长')&&f.dispatch(d))
  run(5)
  l.receiver.signal=false
  const at=[...l.at];run(2);assert.deepEqual(at,l.at)
  assert(!f.receive(d));l.receiver.signal=true
+ run(3);assert.deepEqual(l.at,at);assert(!f.custody.resume(d))
+ assert(f.custody.grant(d,'舰长')&&f.custody.resume(d))
  run(95)
  assert.equal(l.ticket.state,'arrived')
  assert.equal(dc.s.rescued,0)
- assert(f.receive(d));assert(!f.receive(d));assert.equal(dc.s.rescued,1)
+ assert(f.receive(d));assert(!f.receive(d));assert.equal(dc.s.rescued,0)
+ assert(f.count(d)&&!f.count(d));assert.equal(dc.s.rescued,1)
  run(100)
  assert(!l.ticket&&Math.abs(dc.balance())<1e-6)
  console.log(l.name,'received',l.receipts,'reserve',remaining(l))
@@ -90,7 +103,7 @@ for(const d of [1,-1]){
  const {f,p,dc}=setup()
  Object.assign(p,{x:96.03,z:4.19})
  const actor={r:{id:'G05'},id:'brShold'}
- const crew={list:[actor],location:a=>graph.nodes.get(a.id)}
+ const crew=staff([actor])
  const left=f.by(1),right=f.by(-1)
  assert(f.block(true))
  const step=n=>{for(let i=0;i<10*n;i++){dc.advance(.1,p,false);f.advance(.1,p,crew,false)}}
@@ -100,15 +113,20 @@ for(const d of [1,-1]){
   assert.ok(Math.abs(l.kwh-.31)<1e-6&&Math.abs(l.heat-.756)<1e-6)
   assert.ok(Math.abs(l.oxygen-218.4)<1e-6&&Math.abs(l.scrub-192)<1e-6)
  }
+ assert(f.custody.reserve(1)&&f.custody.reserve(-1))
+ assert(f.custody.grant(1,'舰长')&&f.custody.grant(-1,actor.r.id))
  assert(f.dispatch(1)&&f.dispatch(-1,actor.r.id))
  step(3);right.receiver.signal=false
  step(65)
  assert(f.receive(1)&&!f.receive(-1))
+ assert(!left.receipts.length&&f.count(1)&&!f.count(1))
  assert.equal(left.receipts[0].x,154)
  assert(actor.transport&&right.ticket.state==='out')
  right.receiver.signal=true
+ assert(f.custody.grant(-1,actor.r.id)&&f.custody.resume(-1))
  step(70)
- assert(f.receive(-1)&&!f.receive(-1)&&!actor.transport)
+ assert(f.receive(-1)&&!f.receive(-1)&&actor.transport)
+ assert(f.count(-1)&&!f.count(-1)&&!actor.transport)
  assert.equal(actor.id,'ax158')
  step(80)
  for(const l of f.lanes)assert(!l.ticket&&l.kwh>0&&l.receipts.length===1)

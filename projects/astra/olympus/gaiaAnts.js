@@ -40,7 +40,7 @@ export function ants(crew,env={}){
    if(kind==='life'){
     if(a.id!=='mess'||a.leg)return '等待美咲到达餐厅'
    }else if(kind==='alert'){
-    if(!crew.list[7])return '等待两名合格护送员'
+    if(!crew.list[7]||[a,crew.list[7]].some(u=>u.order02||u.leave02))return '等待两名合格护送员'
    }else if(!crew.onPost(i))return a.r.name+' 不在岗'
   }
   return ''
@@ -49,7 +49,7 @@ export function ants(crew,env={}){
   if(![0,1,2].includes(mode))return false
   if(s.medical||s.units.some(u=>u.yield04))return false
   if(kind==='alert'&&s.job?.kind==='life'&&!s.job.done&&!s.job.stop){
-   if(!drill&&!crew.list[7]){s.hold='等待两名合格护送员';return false}
+   if(!drill&&(!crew.list[7]||[crew.list[3],crew.list[7]].some(u=>u?.order02||u?.leave02))){s.hold='等待两名合格护送员';return false}
    const a=s.job
    s.recalls++
    Object.assign(a,{kind:'alert',operator:3,drill,mode,t:0,duration:14,interrupted:true,from:meal(a.t).z})

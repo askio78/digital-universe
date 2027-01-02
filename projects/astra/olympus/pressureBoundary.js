@@ -57,10 +57,12 @@ export function chamberHint(dc,p){
 export function edgeOpen(dc,from,to,kind='walk'){
  if(dc?.bypass?.locked&&!dc.bypass.allowed(from,to))return false
  if(dc?.flag&&!dc.flag.allowed(from,to))return false
+ if((kind==='rescue'||kind==='lift')&&dc?.flag?.sealed?.())return false
  if(dc?.cores&&!dc.cores.allowed(from,to))return false
  if(dc?.escape&&!dc.escape.allowed(from,to))return false
  if(!dc?.busy())return true
  if(kind==='hades'&&(dc.s.id==='G01'||from.id?.startsWith('HX-A')&&dc.failed('HAD')))return false
+ if(kind==='rescue'&&dc.failed('L01B'))return false
  if(kind==='lift'&&dc.failed('L01'))return false
  if(kind==='hangar'&&from.x===hoists[1]&&dc.failed(prefix(Math.sign(from.z))+'B'))return false
  if(kind==='hangar'&&from.x===hoists[0]&&dc.failed(prefix(Math.sign(from.z))))
