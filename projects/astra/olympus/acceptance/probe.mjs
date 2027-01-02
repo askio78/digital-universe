@@ -21,6 +21,7 @@ renderer.render=()=>{}
 let now=performance.now()
 performance.now=()=>now
 window.checkShip={
+ stock:()=>devices,
  armour:()=>({plates:devices.armour,point:platePoint,center:plateCenter,refit:portOps.refit,repair,grid,ship,projector,projection}),
  holo:()=>({...projection.sample(),...projection.s,visible:projector.mount.visible,
   groups:projector.entries.map(({k,spin,mesh})=>[k,spin,mesh.geometry.attributes.position.count/3,mesh.rotation.x]),

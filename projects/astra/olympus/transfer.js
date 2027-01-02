@@ -24,8 +24,9 @@ export function transfer(p){
  function step(dt,dx,dz,aligned=true,angle=0){
   s.clinic?.person(s.offset===TRAVEL&&s.hub===HUB?HUB-p.x-s.shift:0,p.z-100,dt)
   if(s.offset===TRAVEL&&s.returning)carrier(s,angle)
-  const access=s.hub===431&&s.offset===TRAVEL&&Math.abs(p.x-s.hub+s.shift)<2.65&&Math.abs(p.z-103)<2.5
-  s.gate+=Math.sign(Number(access)-s.gate)*Math.min(Math.abs(Number(access)-s.gate),dt*1.85)
+  const access=s.stock11?.through()||s.hub===431&&s.offset===TRAVEL&&Math.abs(p.x-s.hub+s.shift)<2.65&&Math.abs(p.z-103)<2.5
+  if(s.stock11?.active())s.gate=s.stock11.gate()
+  else s.gate+=Math.sign(Number(access)-s.gate)*Math.min(Math.abs(Number(access)-s.gate),dt*1.85)
   const want=aligned&&!s.syncing&&(s.offset===TRAVEL||s.angle===0)&&!s.moving&&near()?1:0
   s.open+=Math.sign(want-s.open)*Math.min(Math.abs(want-s.open),dt*1.6)
   if(s.moving){
@@ -43,6 +44,11 @@ export function transfer(p){
   if(!near())return
   const valid=(x,z)=>{
    const local=wrap(x-s.hub+s.shift),a=Math.abs(local)
+   if(s.hub===431&&s.offset===TRAVEL&&s.stock11){
+    // Fixed pressure jamb is present even when the emergency plates are folded.
+    if(z>97.1&&z<99.44&&local> -2.36&&local<-.91)return false
+    if(s.stock11.block(431+local,z))return false
+   }
    if(s.hub===HUB&&s.offset===TRAVEL&&s.front04?.blocks(s.hub+local,z)){
     const at=s.front04.s.point
     if(Math.hypot(s.hub+local-at.x,z-at.z)<=Math.hypot(p.x+s.shift-at.x,p.z-at.z))return false

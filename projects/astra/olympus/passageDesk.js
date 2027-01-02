@@ -4,10 +4,12 @@ import {trafficStyle} from './trafficStyle.js'
 import {displayTime} from './gaiaCrew.js'
 import {station01,station02} from './bridgeStation.js'
 import {station03} from './evaStation.js'
+import {station11} from './stockStation.js'
+import {station09} from './inspectionStation.js'
 import {station04} from './frontStation.js'
 // A single shared instrument for the passage stations. It never drives the
 // ship clock; a scenario's private clock runs only while the desk is visible.
-const stations={'01':station01,'02':station02,'03':station03,'04':station04}
+const stations={'01':station01,'02':station02,'03':station03,'04':station04,'09':station09,'11':station11}
 const v=(...p)=>new T.Vector3(...p)
 const mark=(node,x)=>{if(node.textContent!==String(x))node.textContent=x}
 const html=(node,s)=>{if(node._last!==s){node.innerHTML=s;node._last=s}}
@@ -74,7 +76,7 @@ export function passageDesk(env){
  function choose(id){
   view=id;fresh=true;pick('pv',view)
  }
- function show(key='04',m='live'){
+ function show(key=site,m='live'){
   if(!Object.hasOwn(stations,key))key='04'
   if(!open()){release();guide.stop();host.hidden=false;document.body.classList.add('passageOn');orbit.enabled=true}
   for(const item of cache.values())item.root.visible=false

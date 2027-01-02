@@ -25,7 +25,8 @@ export function restoreLine(s,line){
   const {t,kg,paused}=line.trip
   if(s.order||!Number.isFinite(t)||t<0||t>=end||!valid(kg)||typeof paused!=='boolean'||
    (t<seal?next.loads.length===limit:next.loads.at(-1)!==kg))throw Error('跨舱任务无效')
-  next.trip={t,kg,paused}
+  if(line.trip.inspection!==undefined&&(!paused||line.trip.inspection!==true))throw Error('联检记录无效')
+  next.trip={t,kg,paused,...(line.trip.inspection?{inspection:true}:{})}
  }
  if(line.had!==undefined)next.had=restoreIntake(next,line.had)
  if(manifest({...s,bLine:next}).free<0)throw Error('跨舱签收超出 M02 入柜量')
@@ -39,9 +40,18 @@ export function launch(s){
 }
 // One atomic inventory snapshot at the handoff. Signed loads include
 // the last parcel during the empty trip, so reload cannot post it twice.
+export function inspect09(line,t,hold){
+ const trip=line?.trip
+ if(!trip||!Number.isFinite(t)||t<trip.t||t>=end||!!trip.inspection===hold||
+   t>=seal&&trip.t<seal)return null
+ const next={...trip,t,paused:hold}
+ if(hold)next.inspection=true
+ else delete next.inspection
+ return {...line,trip:next}
+}
 export function advance(line,t){
  const {trip,loads}=line
- if(!trip||trip.paused||t<=trip.t)return line
+ if(!trip||trip.paused||trip.inspection||!Number.isFinite(t)||t<=trip.t)return line
  const next={loads:trip.t<seal&&t>=seal?[...loads,trip.kg]:loads}
  if(line.had)next.had=next.loads!==loads?receipt(line):line.had
  if(t<end)next.trip={...trip,t}

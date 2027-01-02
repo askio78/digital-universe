@@ -58,16 +58,16 @@ export function orders(live,rail,monitor,wake){
  }
  function show(){
   const pose=state.pose,i=selected()
-  const changed=[pose?.phase,Math.ceil((job?.end-t)/speed),Math.floor(100*pose?.progress),speed,state.follow,rail.atRack,rail.liveStock===source,!!source.state.pilot?.job,monitor.active(),live.processing,live.returning,state.demo,select.value,i,amount.value,notice,error].join('|')
+  const changed=[pose?.phase,Math.ceil((job?.end-t)/speed),!!live.state.stock11?.trip,Math.floor(100*pose?.progress),speed,state.follow,rail.atRack,rail.liveStock===source,!!source.state.pilot?.job,monitor.active(),live.processing,live.returning,state.demo,select.value,i,amount.value,notice,error].join('|')
   if(changed===display)return
   display=changed
   const limit=Math.min(sources(all()).find(a=>a.id===select.value)?.kg||0,state.books[i].free)
   amount.max=job?15:limit||15
   $('kg').textContent=amount.value+' kg'
-  $('orderNow').disabled=live.oreCargo||live.flowCargo||live.returning||!!job||!limit||!!monitor.active()
-  $('orderNow').textContent=live.returning?'工蚁回运中':job?'配送中':monitor.active()?'入库作业中':!limit?state.books[i].free===0?(state.books[i].grey?'已预留回注空间':'接收罐已满'):'请先采集入库':state.demo?'开始演练':'确认申领'
+  $('orderNow').disabled=!!live.state.stock11?.trip||live.oreCargo||live.flowCargo||live.returning||!!job||!limit||!!monitor.active()
+  $('orderNow').textContent=live.state.stock11?.trip?'11 · 原罐占用':live.returning?'工蚁回运中':job?'配送中':monitor.active()?'入库作业中':!limit?state.books[i].free===0?(state.books[i].grey?'已预留回注空间':'接收罐已满'):'请先采集入库':state.demo?'开始演练':'确认申领'
   for(const el of [select,amount,dest,$('waterPractice')])el.disabled=!!job||!!monitor.active()
-  if(live.returning||live.processing||source.state.pilot?.job||source.state.bLine?.had?.job)$('waterPractice').disabled=true
+  if(live.state.stock11?.trip||live.returning||live.processing||source.state.pilot?.job||source.state.bLine?.had?.job)$('waterPractice').disabled=true
   $('tracePicker').disabled=live.returning||!rail.atRack||rail.liveStock!==source
   $('tracePicker').textContent=state.follow?'返回人物':'跟随 W05'
   $('orderSpeed').disabled=!job
@@ -79,7 +79,7 @@ export function orders(live,rail,monitor,wake){
   $('ordersKey').textContent=live.lineBusy?'跨舱回运':live.returning?'工蚁回运中':job?'配送 '+Math.floor(100*pose.progress)+'%':live.processing?'水站运行中':'用水与配送'
  }
  function use(demo,seed=false){
-  if(live.oreCargo||flow?.busy||demo&&live.state.order||job||live.returning||live.processing||monitor.active()||source.state.pilot?.job||source.state.bLine?.had?.job)return false
+  if(live.state.stock11?.trip||live.oreCargo||flow?.busy||demo&&live.state.order||job||live.returning||live.processing||monitor.active()||source.state.pilot?.job||source.state.bLine?.had?.job)return false
   if(seed&&(!demo||training.state.bLine?.had?.job||training.state.pilot?.job))return false
   if(seed){
    if(training.state.flow?.job)return false
@@ -133,7 +133,7 @@ export function orders(live,rail,monitor,wake){
   use(!state.demo,!state.demo&&!$('crossControls').hidden&&!demoRows.some(r=>r.sent)?'cross':preset?'returns':false)
  }
  $('orderNow').onclick=()=>{
-  if(job||live.oreCargo||live.flowCargo||live.returning||monitor.active())return
+  if(live.state.stock11?.trip||job||live.oreCargo||live.flowCargo||live.returning||monitor.active())return
   try{
    const order={id:select.value,to:selected(),kg:Number(amount.value)}
    if(order.to&&flow?.checkClean())throw Error('旋转接口已隔离 · 在分流台复验')
@@ -153,16 +153,20 @@ export function orders(live,rail,monitor,wake){
  function loads(){
   return {flow:flow?.load()||0,processing:loop.draw(),delivery:job?speed:returns.draw(),line:cross.draw()}
  }
- function tick(seconds,grid){
+ function tick(seconds,grid,fault){
   flow?.advance(seconds)
   const waterHold=grid?.held('water')||''
   const dt=waterHold?0:seconds
   state.lineHold=grid?.held('line')||''
+  // A line breaker alone is a controlled stop. A ship blackout or an
+  // affected compartment latches this consignment for a physical check.
+  if(source.state.bLine?.trip&&!state.demo&&(grid?.main&& !grid.main()||['M02','G01','LC'].includes(fault)))cross.inspect(true)
   const locked=$('crossControls').hidden?waterHold:state.lineHold
   const warning=$('waterPower')
   if(warning){
    warning.hidden=!locked
-   const msg=locked?locked+' · 工单保留，供电恢复后按原进度继续。':''
+   const msg=locked?locked+(source.state.bLine?.trip?.inspection&&!state.demo?
+    ' · 封箱原位锁定，复电后须在 B1 复点。':' · 工单保留，供电恢复后按原进度继续。'):''
    if(warning.textContent!==msg)warning.textContent=msg
   }
   if(!rail.atRack&&!live.returning)state.follow=false
@@ -203,7 +207,7 @@ export function orders(live,rail,monitor,wake){
  }
  stock();show()
  function bridge(to=1,kg=1){
-  if(job||live.oreCargo||live.flowCargo||live.returning||monitor.active()||flow?.checkClean())return false
+  if(live.state.stock11?.trip||job||live.oreCargo||live.flowCargo||live.returning||monitor.active()||flow?.checkClean())return false
   const source=sources(all()).find(r=>r.kg>=kg)
   if(!source)return false
   const req={id:source.id,to,kg}
@@ -215,5 +219,5 @@ export function orders(live,rail,monitor,wake){
   }catch(e){error=e.message;return false}
  }
  return {state,use,tick,loads,bridge,connectFlow(f){flow=f},crossing:()=>job?.to>0,
-  refreshFlow(){stock();rail.refreshStock=true;display=''},sendCross:cross.send,syncIntake(){cross.load();display='';show()},openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return flow?.busy||!!job||live.processing||live.returning||!!source.state.pilot?.job||!!source.state.bLine?.had?.job},training}
+  refreshFlow(){stock();rail.refreshStock=true;display=''},inspect09:cross.inspect,sendCross:cross.send,syncIntake(){cross.load();display='';show()},openCross,openReturns,openStation:i=>loop.tab(true,i),get active(){return flow?.busy||!!job||live.processing||live.returning||!!source.state.pilot?.job||!!source.state.bLine?.had?.job},training}
 }

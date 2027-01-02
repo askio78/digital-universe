@@ -24,7 +24,8 @@ export function watchModels(scene,crew,fit){
   for(const a of crew.list){
    if(a.transport&&!a.route05&&!a.route08)continue
    const q=crew.location(a)
-   if(q.plane!==p.plane||Math.hypot(p.x-q.x,p.z-q.z)>23)continue
+   const wing=o=>o.plane==='process'||o.plane==='stairs'||o.plane==='axis'&&o.x>302&&o.x<320&&o.z>14&&o.z<28
+   if(q.plane!==p.plane&&!(wing(p)&&wing(q))||Math.hypot(p.x-q.x,p.z-q.z)>23)continue
    const key=a.i*4+a.suit
    if(!cache.has(key)){
     const f=person(parent,a.i,a.suit,false)
@@ -44,6 +45,7 @@ export function watchModels(scene,crew,fit){
     f.pose(q.moving?'walk':'stand',q.s*4.7)
     continue
    }
+   if(a.yield11){o.rotation.y=q.angle;f.pose(q.moving?'walk':'stand',time*5);continue}
    if(a.yield04){o.rotation.y=q.angle;f.pose(q.t===1?'stand':'walk',time*5);continue}
    if(a.yield07){o.rotation.y=q.angle;f.pose(a.yield07.t===1?'stand':'walk',time*5);continue}
    if(!a.leg&&a.job==='睡眠'){
@@ -54,7 +56,6 @@ export function watchModels(scene,crew,fit){
     if(a.id==='mess'||a.id==='wash')o.position.x+=((a.i%4)-1.5)*1.04
     else if(a.id==='asRx'){o.position.x+=(a.i===10?-1:a.i===7?.2:.92);o.position.z+=.91}
     else if(a.id==='bridge')o.position.z+=(a.r.shift-1)*.72
-    else if(a.id==='E02')o.position.x+=a.i===2?-.62:.62
     if(Math.hypot(p.x-o.position.x,p.z-o.position.z)<2.4)f.greet(time%11)
    }
    if(Math.hypot(p.x-o.position.x,p.z-o.position.z)<.62)o.visible=false

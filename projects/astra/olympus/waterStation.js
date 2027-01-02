@@ -290,8 +290,8 @@ export function picker(hall,b,sign){
   part(tank,orange,s*.171,0,0,.024,.155,.152)
  }
  const gauge=part(tank,ice,0,.1,0,.315,.021,.315,drum)
- return p=>{
-  const x=p?.x??0,y=(p?.y??.27)-.57
+ return (p,park=0)=>{
+  const x=p?.x??park,y=(p?.y??.27)-.57
   g.position.x=x
   bot.root.position.set(0,y,108.71)
   bot.pose({reach:p?.reach||0,grip:p?.grip||0,lift:p?.lift||0,inset:p?.inset||0,scan:0,travel:0,carrying:p?.grip===1,z:parkedZ})

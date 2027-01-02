@@ -19,8 +19,8 @@ export function foreCustody(dc,lanes,list,at){
  const clock=()=>dc.s.time
  let qualify=()=>true,serial=0
  function eligible(a){
-  return !!a&&receiverPool.includes(a.r.id)&&!a.retreat&&!a.transport&&!a.order05&&!a.order08&&
-   !a.dutyOverride&&!a.yield04&&!a.yield07&&(a.health??100)>=80&&(a.stamina??100)>=25&&(a.air??900)>=600&&qualify(a)
+  return !!a&&receiverPool.includes(a.r.id)&&!a.retreat&&!a.transport&&!a.order09&&!a.order05&&!a.order08&&
+   !a.dutyOverride&&!a.yield04&&!a.yield07&&!a.yield11&&(a.health??100)>=80&&(a.stamina??100)>=25&&(a.air??900)>=600&&qualify(a)
  }
  function ready(l){
   const a=officer(l),q=a&&at(a.r.id)

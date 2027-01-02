@@ -216,6 +216,7 @@ def choose(changed, groups, owners, graph, available, release=None, count=0, ris
     # Static clearances depend on a changed layout or envelope, not on desk labels.
     stems = {Path(k).stem for k in changed}
     layout = (set(include) & GEOMETRY) | {owners[k] for k in changed if k in owners and Path(k).stem in {
+        "fold09", "processWing", "stock11", "stockRig", "depotHall",
         "frontLimits", "frontSequence", "frontCarrier", "frontTraffic", "frontPose", "frontRig",
         "medicalSpec", "medicalDeck", "oreRig", "oreSpec", "flowRig", "flowSpec", "crewWay", "crossRig", "crossLine", "returnRoutes", "waterStation", "poseidon",
         "pilotRig", "pilotSpec", "hades", "hadesSpec", "hadesRig", "hadesTransit",
@@ -283,6 +284,9 @@ def commands(result):
     if result["core"] or "EVA" in impacted:
         lines.append(f"node {REL}acceptance/evaMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/evaRelease.py")
+    if result["core"] or {"CARGO", "B1", "STOCK", "R02"} & impacted:
+        lines.append(f"node {REL}acceptance/stockMesh.mjs")
+        lines.append(f"python3 -B {REL}acceptance/stockRelease.py")
     if result["core"] or "FLAG" in impacted:
         lines.append(f"node {REL}acceptance/bridgeMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/bridgeRelease.py")

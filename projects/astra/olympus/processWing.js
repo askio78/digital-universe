@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {drop} from './cargoDeck.js'
+import {depth09,lane09} from './fold09.js'
 
 // Positions relative to the LC-01 centre. The observation floor doubles back
 // below the lounge passage. Only the stair landing changes walkable levels.
@@ -7,21 +8,22 @@ export function inspection(){
  const w={down:false,depth:0}
  w.inside=(x,z)=>w.down||x< -3.35&&x>=-12.65&&z>=16.76&&z<=26.94
  w.walkable=(x,z)=>{
-  if(x>=-12.55&&x<=-10.45&&z>=19.1&&z<=26.85)return true
+  // Guard the projecting longitudinal rib on the inboard side. Both
+  // landings stay open laterally after clearing the last tread.
+  const a=x+316
+  if(a<lane09-.026)return false
+  if(a<=305.55&&z>=19.1&&z<25.99)return a<=lane09+.063
+  if(a<=305.55&&z>=25.99&&z<=26.67)return true
   if(!w.down)return x>=-12.55&&x<=-3.3&&z>=16.85&&z<=19.16
-  if(x>=-12.55&&x<=-10.45&&z>=8.52&&z<=18.4)return true
-  if(x>=-10.5&&x<=-9.5&&z>=16.65&&z<=18.38)return true
-  return x>=-12.55&&x<=-3.06&&z>=25.86&&z<=26.85||
-    x>=-9.55&&x<=-3.69&&z>=14.6&&z<=26.85||
-    x>=-9.25&&x<=-7.51&&z>=8.78&&z<=15
+  if(x<=-10.45&&z>=8.86&&z<=18.20)return z>=16.86||a<=lane09+.063
+  if(x>=-10.5&&x<=-9.30&&z>=16.86&&z<=18.12)return true
+  return x>=-12.55&&x<=-3.06&&z>=25.99&&z<=26.67||
+    x>=-9.40&&x<=-4.03&&z>=14.85&&z<=26.67||
+    x>=-9.13&&x<=-7.75&&z>=8.89&&z<=15
  }
  w.sync=(x,z)=>{
-  if(w.down&&x<=-10.45&&z<16.25){
-   w.depth=drop+4.69*T.MathUtils.clamp((16.25-z)/5.65,0,1)
-  }else if(x<=-10.45&&z>=19.1){
-   w.depth=drop*T.MathUtils.clamp((z-19.6)/5.8,0,1)
-   w.down=z>22.5
-  }else w.depth=w.down?drop:0
+  if(x<=-10.45&&z>=19.1)w.down=z>22.5
+  w.depth=depth09(x+316,z,w.down)
  }
  return w
 }
@@ -52,6 +54,7 @@ export function processWing(base,box,sign){
  for(let i=0;i<22;i++){
   const z=19.6+(i+.5)*5.8/22,y=-1.7-drop*(i+1)/22
   b(steel,-11.5,y-.118,z,3,.236,.266)
+  b(ice,lane09-316,y+.005,z,.087,.007,.16)
   b(i%4?grey:orange,-11.5,y+.004,z+.108,2.94,.011,.04)
   for(const x of [-12.86,-10.14])b(ice,x,y+.36,z,.11,.045,.237)
  }
@@ -78,6 +81,7 @@ export function processWing(base,box,sign){
  for(let j=0;j<28;j++){
   const z=16.25-(j+.5)*5.65/28,y=-5.61-4.69*(j+1)/28
   b(steel,-11.5,y-.115,z,3,.23,.203)
+  b(orange,lane09-316,y+.006,z,.087,.006,.126)
   b(j%4?grey:orange,-11.5,y+.003,z-.074,2.97,.009,.032)
   for(const k of [-1,1])b(ice,-11.5+k*1.37,y+.36,z,.09,.037,.19)
  }
@@ -85,7 +89,7 @@ export function processWing(base,box,sign){
  b(ink,-10.49,-7.62,9.29,5,.12,2.65)
  for(const z of [7.99,10.61])b(steel,-9,-9,z,2,2.7,.12)
  b(ice,-10.45,-7.73,9.43,.11,.05,2.35)
- b(orange,-10.03,-10.27,9.36,.12,.04,2.37)
+ b(orange,-10.03,-10.294,9.36,.12,.009,2.37)
  b(steel,-8.4,-5.735,11.15,2.7,.25,6.04)
  b(ink,-8.4,-2.04,11.15,2.7,.2,6.04)
  b(steel,-9.77,-3.82,11.15,.18,3.66,6.1)

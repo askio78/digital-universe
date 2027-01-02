@@ -46,6 +46,7 @@ export function hadesCargo(live,orders,grid,air,wake=()=>{}){
   known=job()
  }
  function block(seat,lane){
+  if(data().stock11?.trip||live.pending11)return '11 · 等待原罐回座'
   if(inspection)return '输出盒正在检修'
   if(!accept)return '已拒收 · 原座保留'
   const invalid=startBlock(line(),seat,lane)

@@ -1,4 +1,5 @@
 // Apply steering through the actual doors, lift cars, transports and pressure boundaries.
+import {pace09} from '../fold09.js'
 import {above} from '../lookout.js'
 import {nearest} from '../crewWay.js'
 import {length as circumference} from '../loop.js'
@@ -82,7 +83,7 @@ export function createMovement(session,assembly,transit,freight,stations){
   else if(aboardWay()||!person.y&&Math.abs(person.x-nearest(person.x))<2&&person.z<=0&&dz<0)way.move(person,dx,dz)
   else if(dockNear()||climb.handles(dz)){
    if(climb.handles(dz))climb.step(dx,dz,monitor.inFlight())
-   else boat.walk(dx,dz,monitor.inFlight())
+   else boat.walk(dx,boat.inWing()?pace09(person,dz,dt):dz,monitor.inFlight())
   }
   else if(atRing())tram.step(0,dx,dz,true,ringAngle())
   else if(eng.near(person)>=0)eng.step(person,dx,dz,hot())

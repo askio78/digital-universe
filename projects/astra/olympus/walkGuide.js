@@ -1,3 +1,4 @@
+import {checkpoint11,escape11} from './stockCrew.js'
 import {passages,gap} from './passages.js'
 import {floorPosition,pathsTo,itinerary,nextLeg,changeName,direction,restriction,movement} from './pathfinder.js'
 import {PORT} from './eva.js'
@@ -29,7 +30,7 @@ export function faceStop(target){
 }
 export function walkGuide(s){
  const {person,portOps,boat,lock,lift,lookout,tram,climb,pressure,backup}=s
- let revision=-1
+ let revision=-1,post11=false
  let assisted=false,map,path,walking=false,last,stall=0,note='',previous='ax100',lastVisit='ax100'
  const visited=new Set()
  function current(){
@@ -48,6 +49,7 @@ export function walkGuide(s){
   assisted=false;walking=false;last=null;stall=0;note=reason
  }
  function select(id){
+  post11=false
   stop()
   if(!id){path=null;return}
   const graph=current()
@@ -82,6 +84,24 @@ export function walkGuide(s){
   const waiting=movement(s)
   if(waiting)return {hint:waiting,wait:true}
   const p=floorPosition(s)
+  if(p.plane==='R02'&&p.z>=97.65&&p.z<=101.4&&p.x>=423.5&&p.x<432){
+   const side=(to,hint)=>({leg:{kind:'walk',to},p,left:gap(to,p),hint,angle:Math.atan2(to.z-p.z,to.x-p.x)})
+   if(pressure?.s.id==='R02'&&pressure.stock11?.booked()&&p.x<430.97){
+    // Clear the deployed jamb on its outer side before approaching the
+    // cycling chamber. Keep the sealed load and the original leaves still.
+    const to={x:Math.abs(p.z-escape11)>.015?p.x:431,z:escape11}
+    return side(to,'11 · 先绕过损管门框')
+   }
+   if(id==='R02'&&post11){
+    const hint='11 · 黄色复点线'
+    if(gap(p,checkpoint11)<=.025){stop(hint);return {block:true,hint:hint+'已到位 · Shift + Y 开台'}}
+    if(p.x<428.6)return side(checkpoint11,hint)
+    if(Math.abs(p.z-escape11)>.012)return side({x:p.x,z:escape11},hint)
+    return side({x:checkpoint11.x,z:escape11},hint)
+   }
+   if(p.x<428.67&&p.z<99.45)return side({x:p.x,z:escape11},'11 · 绕过损管闸侧')
+   if(p.x<430.97&&Math.abs(p.z-escape11)<.015)return side({x:431,z:escape11},'11 · 对正通道')
+  }
   if(p.plane==='eva'){
    if(id.endsWith('-out')&&lock.s.side===(id==='P01-out'?1:-1))return arrive()
    return {eva:true,hint:lock.s.auto?lock.s.leg||'正在返航':'按 T 选择气闸，R 沿安全航线返舱'}
@@ -167,6 +187,6 @@ export function walkGuide(s){
   const legs=itinerary(path,step.anchor)
   return legs.filter(e=>e.kind!=='walk').map(changeName)
  }
- return {current,select,toggle,stop,drive,view,outline,visited,
+ return {current,select,post11(){post11=true},toggle,stop,drive,view,outline,visited,
   get previous(){return previous},get target(){return path?.end},get walking(){return walking}}
 }

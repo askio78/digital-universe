@@ -53,6 +53,7 @@ export function flowPlant(live,orders,grid,pressure,drive,rings,monitor,wake){
   const f=current()
   try{
    guard()
+   check(!live.state?.stock11?.trip&&!live.pending11,'11 · 等总仓原罐和门区释放')
    check(test===null,'请等待复验完成')
    const why=cause(kind)
    check(!why,holdNames[why])

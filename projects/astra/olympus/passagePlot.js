@@ -1,5 +1,6 @@
 import * as T from 'three'
 import {ringPoint} from './returnRoutes.js'
+import {y09,stair09,anchor09} from './fold09.js'
 import {drop} from './cargoDeck.js'
 import {levels} from './hangars.js'
 import {edgeOpen} from './pressureBoundary.js'
@@ -25,7 +26,7 @@ export const sectionStops={
 }
 export const hubOf=p=>p.plane==='R01'?201:p.plane==='R02'?431:0
 export function worldPoint(p,fit){
- const {plane,x,z}=p,hub=hubOf(p)
+ const {plane,x,z}=anchor09(p),hub=hubOf(p)
  if(hub)return z<97&&x===hub?[hub,0,z]:ringPoint(hub,x-hub,z-100)
  let y=0
  if(plane==='skyway')y=4.6
@@ -33,7 +34,7 @@ export function worldPoint(p,fit){
  else if(plane==='bridge')y=TOP
  else if(plane==='roof')y=roof
  else if(plane==='freight')y=-drop
- else if(plane==='process')y=-drop-(p.id==='B1'?4.69:0)
+ else if(plane==='process'||plane==='stairs')y=y09(p)
  else if(plane.startsWith('port-'))y=fit.sites[plane.slice(5)][1]
  else if(/^H[LR]/.test(plane))y=levels.find(y=>plane.endsWith(String(y)))
  return [x,y,z]
@@ -44,7 +45,11 @@ export function passageLines(map){
   if(a.id>=b.id)continue
   const hub=hubOf(a)||hubOf(b)
   let points=[worldPoint(a,map.fit),worldPoint(b,map.fit)]
-  if(kind==='port'){
+  const ramp=stair09(a,b)
+  if(ramp){
+   const x=a.walkX09,plane=a.z>18||b.z>18?'stairs':'process'
+   points.splice(1,0,...[ramp.begin,ramp.finish].map(z=>worldPoint({x,z,plane},map.fit)))
+  }else if(kind==='port'){
    const curve=map.fit.track(a.id.slice(3),b.id.slice(3))
    points=curve.getPoints(60).map(p=>p.toArray())
   }else if(hub&&kind==='walk'&&a.x!==b.x){

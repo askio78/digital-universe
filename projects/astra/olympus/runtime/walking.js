@@ -282,7 +282,7 @@ export function createWalk(session,assembly,transit,freight,bindings,portView,st
     $('info').textContent='隔窗观察 LC-01 · 用水与配送 → 跨舱回运'
    }
   }else if(inDock()&&!car.lower&&person.z>14&&person.z<22){
-   $('info').textContent='面向货运廊，向右转入处理翼 · J 物资'
+   $('info').textContent=boat.wing.traffic?.s.wait||'面向货运廊，向右转入处理翼 · J 物资'
   }else if(windowBay){
    scene.fog.density=.006
    $('readout').textContent='LC-01　·　转接井观察窗'

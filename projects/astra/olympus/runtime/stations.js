@@ -18,6 +18,8 @@ import {clinicalPeople} from '../medicalScenes.js'
 import {gaiaDesk} from '../gaiaDesk.js'
 import {gaiaHome} from '../gaiaHome.js'
 import {ants} from '../gaiaAnts.js'
+import {stock11} from '../stock11.js'
+import {fold09} from '../fold09.js'
 import {crewWatch} from '../gaiaCrew.js'
 import {watchModels} from '../gaiaPeople.js'
 import {fieldDesk} from '../fieldDesk.js'
@@ -132,7 +134,8 @@ export function createStations(session,assembly,transit,freight){
  const refuge=refugePlant({chart:()=>guide.current(),crew,dc:pressure,bypass,xport,grid,position,medical,hot})
  refuge.training=kind=>drill08(guide.current(),kind)
  homeWatch.s.bypass=()=>refuge.hold()||bypass.hold()
- const devices={refuge,bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
+ const fold=fold09({position,crew,dc:pressure,grid,boat,fleet:antsOnBoard,medical})
+ const devices={fold,refuge,bypass,flag,windows,cores,medical,gaia:homeWatch,ants:antsOnBoard,crew,escape,forge,ore,pipe,intake,xport,pressure,backup,position,grid,monitor,mission,rail,rings,drive,lock,lift,tram,boat,climb,portOps,lookout,way,repair,motor,waterRoute,
   panel:()=>travelState.inside?'舰内':'总装与工作台',lighting:()=>scene.children.filter(o=>o.isLight&&o.visible&&o.intensity>0).length+' 组场景灯'}
  const trimBook=devices.balance=shipBalance(devices,systems,ports,library,jets)
  const watch=shipWatch(devices)
@@ -147,6 +150,7 @@ export function createStations(session,assembly,transit,freight){
  const localDesk=fieldDesk({person,boat,lock,monitor,mission,waterRoute,inside:()=>travelState.inside,wake})
  const guide=walkGuide(trafficState)
  devices.watch=watch;devices.chart=()=>guide.current()
+ devices.stock=stock11(devices)
  devices.inside=()=>travelState.inside
  const athena=supervisor(devices)
  const zeus=devices.zeus=commandWatch(devices,athena)
@@ -193,10 +197,11 @@ export function createStations(session,assembly,transit,freight){
  const psDesk=passageDesk({renderer,guide,watch,homeWatch,devices,medical,crew,grid,position,release,wake,
   available:()=>deskAvailable()&&!rfDesk.open()&&!byDesk.open(),
   link(k){
-   if(k==='P01'||k==='S01'){chooseRoute(k);if(!guide.walking)guide.toggle();return}
+   if(k==='r02post'){chooseRoute('R02');guide.post11();if(!guide.walking)guide.toggle();return}
+   if(['P01','S01','LC-01','B1','Q01','C01','R02','depot','rack4','E02'].includes(k)){chooseRoute(k);if(!guide.walking)guide.toggle();return}
    if(k==='flag')return flagDesk.show('gate')
    if(k==='za')return zaDesk.show()
-   if(k==='01'||k==='02'||k==='03'||k==='04')return psDesk.show(k,'live')
+   if(['01','02','03','04','09','11'].includes(k))return psDesk.show(k,'live')
    if(k==='08')return rfDesk.show('live')
    if(k==='05')return byDesk.show('live')
    asDesk.show(k==='06'?'transfer':k==='07'?'lock':'intake',true)

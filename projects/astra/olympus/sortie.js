@@ -70,10 +70,16 @@ export function sortie(p,portRadius=()=>0,desk=traffic()){
    if(z>=33&&z<=49.48&&x>=DOCK+7.78&&x<=DOCK+9.55)return true
    return z<=35.55&&a<=1.42
   }
+  const allow=(x,z)=>{
+   if(!valid(x,z))return false
+   if(!wing.traffic||here(p)||car.lower)return true
+   const plane=wing.down?'process':'axis'
+   return wing.traffic.captain({...p,plane},{x,z,plane})
+  }
   const n=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.05))
   for(let i=0;i<n;i++){
-   if(valid(p.x+dx/n,p.z))p.x+=dx/n
-   if(valid(p.x,p.z+dz/n))p.z+=dz/n
+   if(allow(p.x+dx/n,p.z))p.x+=dx/n
+   if(allow(p.x,p.z+dz/n))p.z+=dz/n
    if(!here(p))wing.sync(p.x-DOCK,p.z)
   }
  }

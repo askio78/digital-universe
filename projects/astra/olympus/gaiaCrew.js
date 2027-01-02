@@ -1,3 +1,5 @@
+import {escape11} from './stockCrew.js'
+import {anchor09,stair09} from './fold09.js'
 import {liftState} from './lift.js'
 import {rescueLift} from './rescueLift.js'
 import {roster,duty} from './gaiaSpec.js'
@@ -48,10 +50,11 @@ export function crewWatch(chart,dc,env={}){
     if(a.leave02&&!post.progress)delete a.leave02
     continue
    }
+   if(a.yield11){a.status='11 · 总仓让行';continue}
    if(dc.front04?.divert(a,dt)){a.status='04 · 医疗通道让行';continue}
    if(a.yield07&&traffic?.divert(a,dt)){a.status='07 医疗优先 · 退让';continue}
    if(a.transport){a.status=a.job=a.transport;a.suit=0;continue}
-   const n=map.nodes.get(a.id),work=a.order02||a.order08||a.order05||a.dutyOverride||assignment(a.i,h)
+   const n=map.nodes.get(a.id),work=a.order09||a.order02||a.order08||a.order05||a.dutyOverride||assignment(a.i,h)
    let dest=map.nodes.has(work.dest)?work.dest:'R01'
    const hurt=zone?.contains(n),evac=hurt||zone?.contains(map.nodes.get(dest))||a.retreat===alarm&&!!alarm
    if(evac){dest=a.safe=hurt?dc.exit(n):a.safe||'dc1';a.retreat=alarm}
@@ -86,6 +89,7 @@ export function crewWatch(chart,dc,env={}){
     const e=paths.get(dest).via.get(n)
     if(!e){a.status='待援 · 保持供氧';continue}
     if(blocked&&!evac){a.status=blocked;continue}
+    if(dc.stock11?.approaching(a,e.to.id)){a.status='11 · 等后环门区释放';continue}
     const cab=service(n.id)||service(e.to.id)
     if(cab&&!cab.owns(a)&&[...list].some(b=>cab.owns(b))){a.status='候梯';continue}
     if(e.kind!=='walk'){
@@ -95,7 +99,12 @@ export function crewWatch(chart,dc,env={}){
      cars.set(key,a);a.car=key
     }
     const chamber=alarm==='M02'&&['cm2','co2'].includes(e.to.id)
-    a.leg={id:e.to.id,t:0,total:e.kind==='walk'?e.cost/1.3+(chamber?22:0):e.kind==='ring'?24:e.kind==='cross'?16:12,kind:e.kind,cost:e.cost}
+    let cost=e.cost
+    if(n.walkX09||e.to.walkX09){
+     const u=anchor09(n),v=anchor09(e.to)
+     cost=stair09(u,v)?.cost??Math.hypot(u.x-v.x,u.z-v.z)
+    }
+    a.leg={id:e.to.id,t:0,total:e.kind==='walk'?cost/1.3+(chamber?22:0):e.kind==='ring'?24:e.kind==='cross'?16:12,kind:e.kind,cost}
    }
    const e=a.leg,to=map.nodes.get(e.id)
    const cab=service(n.id)||service(to.id)
@@ -113,10 +122,12 @@ export function crewWatch(chart,dc,env={}){
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
    const step=traffic&&!cab&&Math.min(n.x,to.x)<337&&Math.max(n.x,to.x)>317&&n.plane==='axis'&&e.kind==='walk'?traffic.walk(a,location(a),to,dt):cab?cab.passage(a,n,to,e,dt):dc.flag&&n.plane==='bridge'?dc.flag.crewStep(a.r.id,location(a),to,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
    const room=dc.lift06?.s.site&&e.kind==='walk'?dc.lift06.walk(location(a),to,step,e):step
-   const allow=dc.bypass?.on()&&e.kind==='walk'?dc.bypass.crewStep(a,location(a),to,room):room
+   const safe=dc.bypass?.on()&&e.kind==='walk'?dc.bypass.crewStep(a,location(a),to,room):room
+   const allow=dc.fold09&&e.kind==='walk'?dc.fold09.step(a,location(a),to,safe):safe
    if(allow<dt)a.status='等候互锁闸'
    e.t+=allow
    if(e.t>=e.total-1e-9){
+    if(a.id==='R02')delete a.exit11
     if(a.car){cars.delete(a.car);a.rides++;a.car=null}
     else a.metres+=e.cost
     a.id=e.id;a.leg=null
@@ -124,6 +135,7 @@ export function crewWatch(chart,dc,env={}){
   }
  }
  function location(a){
+  if(a.yield11)return a.yield11
   if(a.route02)return a.route02
   const post=a.leave02||a.order02
   if(post&&post.progress>0&&a.id===post.dest&&!a.leg){
@@ -137,7 +149,9 @@ export function crewWatch(chart,dc,env={}){
   if(a.route05)return a.route05
   if(a.yield07)return dc.escape.traffic.at(a.yield07)
   const at=id=>{
-   const node=(map??chart()).nodes.get(id)
+   const node=anchor09((map??chart()).nodes.get(id))
+   if(id==='R02'&&a.exit11)return {...node,z:escape11}
+   if(id==='E02')return {...node,x:node.x+(a.i===2?-.62:.62)}
    if(!dc.front04)return node
    if(id==='room7'&&a.i===5&&node?.berth04)return {...node,...node.berth04}
    if(id!=='asRx')return node
@@ -149,8 +163,10 @@ export function crewWatch(chart,dc,env={}){
   const n=at(a.id),e=a.leg
   if(!e)return {...n,angle:0}
   const b=at(e.id),q=e.t/e.total
+  const ramp=stair09(n,b)
+  if(ramp)return {...ramp.location(q),angle:Math.atan2(0,b.z-n.z),to:b,q}
   return {plane:n.plane,x:n.x+(b.x-n.x)*q,z:n.z+(b.z-n.z)*q,angle:Math.atan2(b.x-n.x,b.z-n.z),to:b,q}
  }
- const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].order02&&!list[i].leave02&&!list[i].order08&&!list[i].order05&&!list[i].yield04&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
+ const onPost=i=>!!list[i]&&!list[i].transport&&!list[i].order09&&!list[i].order02&&!list[i].leave02&&!list[i].order08&&!list[i].order05&&!list[i].yield11&&!list[i].yield04&&!list[i].yield07&&!list[i].dutyOverride&&!list[i].leg&&list[i].id===list[i].r.post&&list[i].dest===list[i].id&&!list[i].retreat
  return {add,advance,location,list,onPost,cars}
 }

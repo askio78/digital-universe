@@ -85,6 +85,7 @@ export function pilotFlow(live,orders,grid,air,wake=()=>{}){
  }
  function block(kind,options){
   attach()
+  if(data().stock11?.trip)return '11 · 原罐复点，先等接收区释放'
   if(cause())return error||reasons[cause()]
   if(kind==='send'&&!certified)return '先完成双端试压检漏'
   try{startPilot(data(),kind,options)}catch(e){return e.message}

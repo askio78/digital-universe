@@ -1,3 +1,4 @@
+import {stockTools} from './stockTools.js'
 import {buildOreTray} from './oreRig.js'
 import {buildRack} from './flowRig.js'
 import {station,picker} from './waterStation.js'
@@ -83,8 +84,8 @@ export function depotHall(shell,sign){
    b(0xc6f3ff,x,1.516,z,2.52,.033,.155,true)
   }
  }
- for(const x of [-.94,.94])b(cyan,x,-1.691,104.68,.04,.01,3.28,true)
- for(const z of [106.24,107.94])b(orange,0,-1.691,z,31,.01,.041,true)
+ for(const x of [-.94,.94])b(cyan,x,-1.699,104.68,.04,.004,3.28,true)
+ for(const z of [106.24,107.94])b(orange,0,-1.699,z,31,.004,.041,true)
  for(const z of [108.95,109.19])b(steel,0,-1.697,z,31.1,.042,.112)
  b(navy,0,-1.58,108.24,31.2,.23,.157)
  b(orange,0,-1.45,108.24,31.2,.032,.115,true)
@@ -155,7 +156,7 @@ export function depotHall(shell,sign){
  // the instanced representation, so draw calls do not grow per delivery.
  const landed=new T.Group();hall.add(landed)
  function update(rows,job,delivery){
-  const water=sources(rows),moving=delivery?.pose?.source
+  const water=sources(rows),moving=delivery?.pose?.source||delivery?.stock11?.row
   if(job?.receipt&&job.receipt.id!==landed.name){
    landed.clear();landed.name=job.receipt.id
    hall.updateWorldMatrix(true,false)
@@ -188,11 +189,11 @@ export function depotHall(shell,sign){
     if(landed.visible)continue
    }
    if(!kind){
-    if(moving?.sector===id&&moving.i===index)continue
+    if(moving?.sector===id&&(moving.i??moving.bin)===index)continue
     const kg=water.find(w=>w.sector===id&&w.i===index)?.kg||0
-    put(kg?0x368ab5:dark,x,y-.01,109.98,.309,.35,.309,tanks)
-    for(const side of [-1,1])put(white,x,y-.01+side*.164,109.98,.34,.047,.34,tanks)
-    put(kg?cyan:orange,x,y-.12+.214*kg/15,109.98,.316,.026,.316,tanks)
+    put(kg?0x368ab5:dark,x,y+.001,109.98,.309,.35,.309,tanks)
+    for(const side of [-1,1])put(white,x,y+.001+side*.164,109.98,.34,.047,.34,tanks)
+    put(kg?cyan:orange,x,y-.119+.214*kg/15,109.98,.316,.026,.316,tanks)
    }else{
     put(kind===1?0xb6a184:orange,x,y-.01,109.98,.41,.345,.405)
     for(const side of [-1,1])put(dark,x+side*.147,y-.01,109.976,.041,.374,.433)
@@ -223,7 +224,7 @@ export function depotHall(shell,sign){
   }
  })
  let loaded=false
- let oreTray
+ let handling11,oreTray
  let rack
  return (s,dt)=>{
   if(s.delivery?.split&&!rack){rack=buildRack(hall);rack.g.traverse(o=>o.layers.set(1))}
@@ -238,7 +239,13 @@ export function depotHall(shell,sign){
   if(!hall.visible){loaded=false;return}
   for(const {door,s:k} of doors)door.position.x=k*(.66+s.gate*1.30)
   if(!present){loaded=false;return}
-  eco(s.delivery);collect(s.delivery?.pose)
+  const carriage=s.delivery?.stock11
+  if(carriage&&!handling11){
+   handling11=stockTools(hall)
+   handling11.root.traverse(o=>o.layers.set(1))
+  }
+  handling11?.sync(carriage,s.delivery?.locked11)
+  eco(s.delivery);collect(s.delivery?.pose,carriage?.park)
   if(!loaded||s.refreshStock){
    s.goods=s.liveStock?s.liveStock.rows():readDepot();update(s.goods,job,s.delivery);loaded=true;s.refreshStock=false
   }

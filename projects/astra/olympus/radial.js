@@ -83,7 +83,7 @@ export function radial(scene,label,aft=false){
   box(shell,ink,i,1.77,100,2,.14,6)
   for(const z of [98,102]){
    box(shell,ice,i,1.64,z,1.85,.05,.15)
-   box(shell,amber,i,-1.69,z,2,.01,.06)
+   box(shell,amber,i,aft?-1.699:-1.69,z,2,aft?.004:.01,.06)
   }
   if(!aft&&Math.abs(i)>=3)box(shell,steel,i,0,102.78,.11,3.4,.23)
  }

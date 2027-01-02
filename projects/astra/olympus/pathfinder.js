@@ -1,3 +1,4 @@
+import {anchor09,lane09} from './fold09.js'
 import {clearLane} from './flagDeck.js'
 import {apron} from './hadesSpec.js'
 import {gap,deckId,cabinPlane} from './routeGeometry.js'
@@ -54,7 +55,7 @@ export function floorPosition({person:p,rail,boat,portOps,lock,skyLift}){
  else if(levels.includes(p.y))plane=deckId(Math.sign(p.z),p.y)
  else if(boat.car.lower)plane='freight'
  else if(boat.inWing()){
-  if(x<=305.55&&(p.z>=19.1||!boat.wing.down&&p.z>18.035)&&(x<304.535||p.z<26.315))plane='stairs'
+  if(x<=305.55&&(p.z>=19.1||!boat.wing.down&&p.z>18.035)&&(x<lane09+.035||p.z<26.315))plane='stairs'
   else if(boat.wing.down)plane='process'
  }
  return {plane,x,z:p.z}
@@ -65,14 +66,15 @@ export function nextLeg(graph,path,p){
  let near=Infinity,left=Infinity,anchor,turn
  for(const {from:a,to:b,planes} of graph.segments){
   if(!planes.includes(p.plane))continue
-  const dx=b.x-a.x,dz=b.z-a.z
-  const t=Math.min(1,Math.max(0,((p.x-a.x)*dx+(p.z-a.z)*dz)/(dx*dx+dz*dz)))
-  const foot={x:a.x+dx*t,z:a.z+dz*t}
+  const start=anchor09(a),end=anchor09(b)
+  const dx=end.x-start.x,dz=end.z-start.z
+  const t=Math.min(1,Math.max(0,((p.x-start.x)*dx+(p.z-start.z)*dz)/(dx*dx+dz*dz)))
+  const foot={x:start.x+dx*t,z:start.z+dz*t}
   const d=gap(foot,p)
   if(d>near+.001||inHall&&d>.015&&!clearLane(p,foot))continue
   for(const node of [a,b]){
    if(!path.costs.has(node)||!edgeOpen(path.pressure,p,node))continue
-   const cost=d+gap(node,foot)+path.costs.get(node)
+   const cost=d+gap(anchor09(node),foot)+path.costs.get(node)
    if(d<near-.001||cost<left){
     near=d;left=cost;anchor=node;turn=foot
    }
@@ -80,7 +82,9 @@ export function nextLeg(graph,path,p){
  }
  if(!anchor)return null
  const follow=path.via.get(anchor)
- const leg=near>EPS?{kind:'walk',to:turn}:gap(anchor,p)>EPS?{kind:'walk',to:anchor}:follow
+ const end=anchor09(anchor)
+ const leg=near>EPS?{kind:'walk',to:turn}:gap(end,p)>EPS?{kind:'walk',to:end}:
+   follow?.to.walkX09?{...follow,to:anchor09(follow.to)}:follow
  return {anchor,leg,left,near}
 }
 

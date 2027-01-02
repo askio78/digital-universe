@@ -1,3 +1,4 @@
+import {anchor09} from './fold09.js'
 import {stations} from './zeusBays.js'
 import {apron} from './hadesSpec.js'
 import {TOP} from './lift.js'
@@ -16,7 +17,7 @@ export function jumpSite(map,id){
  const node=map.nodes.get(id)
  if(stations.includes(id)||id==='asBed'||!node?.name||id.endsWith('-out'))return
  const n=['equipment','EX-01'].includes(id)?map.nodes.get('gangway'):node
- const {plane,x}=n
+ const {plane,x}=anchor09(n)
  let z=n.z,y=0,label='传送'
  if(plane==='hades')y=apron
  else if(plane==='bridge')y=TOP
@@ -42,6 +43,8 @@ export function jumpHold(s){
  if(s.rail?.clinic?.state?.mobile||s.rail?.clinic?.state?.occupied)return '医疗转运在途 · 保持救援通道畅通'
  if(s.mission?.live?.forgeCargo)return '封匣随身 · 请沿主轴步行送至 M02，禁止传送'
  if(pressure.cores&&(pressure.cores.abnormal()||pressure.cores.unsafe()||pressure.cores.locate(floorPosition(s)).b))return '计算舱与前室须步行通过'
+ if(pressure.stock11?.booked())return '11 · 等待后环交接与复闭'
+ if(pressure.fold09?.occupied())return '09 · 请沿折返梯实走至清洁侧'
  if(pressure.refuge?.hold())return '08 · 人员名额保证中，请步行完成交接'
  if(pressure.bypass?.on())return '05 号通行保护 · 请沿现场路线步行'
  if(pressure.busy())return '隔离或主梯故障中 · 传送锁定，请按现场路线通行'

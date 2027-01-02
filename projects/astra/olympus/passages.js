@@ -17,6 +17,7 @@ import {bayX} from './stockWalk.js'
 import {bays} from './engineering.js'
 import {links} from './crewWay.js'
 import {shaftX,roof} from './lookout.js'
+import {lane09} from './fold09.js'
 import {drop} from './cargoDeck.js'
 import {site06} from './liftLimits.js'
 import {hoists,levels,lounge,commissioned,mainBay,prefix,label} from './hangars.js'
@@ -186,13 +187,14 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
  // is reachable only via the far end of the stair and a second descent.
  line(axis(316),add('LC-01',316,18),add('lounge',316,32.5),add('galleryDoor',324.65,32.5),add('freightCar',327.45,32.5))
  link('galleryDoor',add('window',324.65,39))
- place(5,'LC-01','LC-01 · 调度厅','沿青色灯带走向观察窗和货运梯')
+ place(5,'LC-01','LC-01 · 调度厅','清洁侧等候，折返梯分向。青色灯带通往观察窗和货运梯')
  place(5,'window','LC-01 · 转接井观察','从人员侧查看货箱与接收井','观察')
  line('LC-01',add('landing',304.5,18))
  link('landing',add('turn',304.5,26.35,'process'),'walk',undefined,['stairs'])
  line('turn',add('aisle',307.6,26.35,'process'),add('Q01',307.6,21,'process'),add('junction',307.6,17.55,'process'),add('C01',307.6,10.3,'process'))
  line('junction',add('ramp',304.5,17.55,'process'),add('B1',304.5,9.42,'process'))
- place(5,'Q01','Q01 · 检疫加工窗','隔窗观察 A、B 加工及 C 隔离','观察')
+ for(const k of ['landing','turn','ramp','B1'])byId(k).walkX09=lane09
+ place(5,'Q01','Q01 · 检疫加工窗','先到检疫窗，沿原折返梯返回，禁止横穿轨道','观察')
  place(5,'C01','C01 · 来料交接窗','隔窗观察来料与分流','观察')
  place(5,'B1','B1 · 密封接收窗','U 分流，V 核验 P-01 管输，隔窗查看 B1 签收箱','观察')
  link('freightCar',add('cargoCar',327.45,32.5,'freight'),'car',drop)

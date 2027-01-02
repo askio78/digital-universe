@@ -102,10 +102,10 @@ export function ants(crew,env={}){
   s.queue=q.slice(1).map(u=>u.core)
   return [home,q[0]].filter(Boolean)
  }
- function demand(){
+ function demand(auxiliary=0){
   const a=s.job
   const running=a&&!a.done&&!a.stop&&!(a.kind==='work'&&a.t===gate&&!a.approved)&&!(a.kind==='alert'&&a.t>=5.3)
-  return {charge:dock().length*180,work:running?watts[current().i]:0}
+  return {charge:dock().length*180,work:(running?watts[current().i]:0)+auxiliary}
  }
  function lane(){
   const a=s.job

@@ -94,6 +94,8 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
  }
  function command(k,arg){
   s.note=''
+  if(['dispatch06','dispatch07'].includes(k)&&dc.stock11?.active())return tell('11 · MYR-13 正在交接，等待归位')
+  if(['reserve','dispatch06','dispatch07','train','release'].includes(k)&&crew.list.some(a=>a.order09))return tell('09 · 等待巡检员原路撤回')
   if(['reserve','dispatch06','dispatch07','train','release'].includes(k)&&crew.list.some(a=>[3,5,6,7,10].includes(a.i)&&(a.order02||a.leave02||a.route02)))return tell('02 · 接收员尚未交回')
   if(dc.refuge?.active())return tell('08 · 请先完成人员接回')
   if(dc.bypass?.on()&&crew.list.some(a=>a.order05))return tell('05 号在途 · 暂停重复派工')
@@ -282,7 +284,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   const h=board.h(),work=[]
   for(const r of crew.list){
    r.dutyOverride=null
-   if(r.order02||r.leave02)continue
+   if(r.yield11||r.order09||r.order02||r.leave02)continue
    if(d.debt[r.i]>0||r.i===3&&d.extra[3]>0&&h>=10&&h<22)
     r.dutyOverride={dest:'room'+(r.i+2),job:asleep(r.i,h)?'睡眠':d.debt[r.i]>0?'疲劳补休':'清醒待命',suit:3}
   }
@@ -323,7 +325,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   if(traffic.s.returning)traffic.advance(dt,crew,bus&&on()&&!fleet.s.shutdown)
   if(s.waiting){s.limit=Math.max(0,s.limit-dt);if(!s.limit)s.alarm=true}
   if(s.training&&[7,10].some(i=>asleep(i,board.h())||!well(i)))s.training=false
-  const mobilised=crew.list.filter(a=>a.order05||a.order02||a.leave02).map(a=>a.i)
+  const mobilised=crew.list.filter(a=>a.yield11||a.order09||a.order05||a.order02||a.leave02).map(a=>a.i)
   if(!q.bed&&!s.order06&&!s.order07&&!s.training&&!d.extra.some(Boolean)&&!s.duty.length){
    if(mobilised.length)board.advance(dt,mobilised)
    return

@@ -53,7 +53,7 @@ export function bypassPlant({chart,crew,dc,way,grid,position=away,medical,hot=()
   if(medical?.hold()||medical?.s.training)return '医疗或交班占用'
   if(partner.some(i=>{
    const a=crew.list[i]
-   return !fitFor(a)||a.transport||a.order02||a.leave02||a.dutyOverride||a.yield07||a.car||
+   return !fitFor(a)||a.transport||a.yield11||a.order09||a.order02||a.leave02||a.dutyOverride||a.yield07||a.car||
     (medical&&!medical.board.eligible(i))
   }))return 'G04 或 G02 未适岗'
   return issue()

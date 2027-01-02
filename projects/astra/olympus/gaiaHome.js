@@ -165,7 +165,7 @@ export function gaiaHome({crew,ants,grid,dc,chart,escape}){
  // No cargo, mission, pressure, power or vessel-state fields are imported.
  const key='olympus.gaia.048'
  function handover(read=false,storage){
-  const issue=dc.air03?.busy()?'03 · 请先完成外返清点':s.medical?.hold()||check()
+  const issue=dc.stock11?.booked()?'11 · 等待总仓交接与归岗':dc.fold09?.occupied()?'09 · 等待巡检折返清点':dc.air03?.busy()?'03 · 请先完成外返清点':s.medical?.hold()||check()
   if(issue)return issue
   try{
    storage??=globalThis.localStorage
