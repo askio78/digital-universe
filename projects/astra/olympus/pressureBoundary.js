@@ -62,6 +62,7 @@ export function edgeOpen(dc,from,to,kind='walk'){
  if(!dc?.busy())return true
  if(kind==='hades'&&(dc.s.id==='G01'||from.id?.startsWith('HX-A')&&dc.failed('HAD')))return false
  if(kind==='lift'&&dc.failed('L01'))return false
+ if(kind==='hangar'&&from.x===hoists[1]&&dc.failed(prefix(Math.sign(from.z))+'B'))return false
  if(kind==='hangar'&&from.x===hoists[0]&&dc.failed(prefix(Math.sign(from.z))))
   return to.plane==='axis'&&from.plane===dc.zone()?.primary?.plane
  const z=dc.zone()
@@ -79,6 +80,7 @@ export function closedStop(dc,node){
  if(dc.s.id==='G01'&&node.plane==='hades'&&node.id!=='shelter')return 'G01 共用井口隔离 · 请到避难位'
  if(dc.s.id==='BR'&&dc.flag&&/^br[PS]hold$/.test(node.id))return ''
  if(dc.zone()?.contains(node))return dc.s.id+' 隔离 · 只可撤出'
+ if(/^H[LR]lift1$/.test(node.id)&&dc.failed(node.id.slice(0,2)+'B'))return '备用梯停运 · 等待复测'
  if(/^H[LR]lift0$/.test(node.id)&&dc.failed(node.id.slice(0,2)))return '主梯停运 · 请乘同舷备用梯'
  return ''
 }

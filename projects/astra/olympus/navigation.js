@@ -88,8 +88,8 @@ export function chart(p,yaw,air,seated,rail,station,systems,catalog,boat,collect
   for(const [i,u] of hoists.entries()){
    line(px(u)-6,58,12,104,'#3b637f')
    line(px(u)-5,60,10,11,i?cyan:orange)
-   const failed=!i&&pressure?.failed(prefix(d))
-   text(i?'备用梯':failed?'停运':'主梯',px(u),43,failed?orange:white)
+   const failed=pressure?.failed(prefix(d)+(i?'B':''))
+   text(failed?'停运':i?'备用梯':'主梯',px(u),43,failed?orange:white)
    if(failed)line(px(u)-7,64,14,5,'#fd6555')
    if(pressure?.zone()?.primary?.plane===prefix(d)+y){
     for(const a of i?[12,16.2]:[7.25])line(px(u)-9,py(d*a),18,3,i?orange:'#fd6555')

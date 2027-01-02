@@ -66,6 +66,7 @@ export function crewWatch(chart,dc,env={}){
     const cab=service(n.id)||service(e.to.id)
     if(cab&&!cab.owns(a)&&[...list].some(b=>cab.owns(b))){a.status='候梯';continue}
     if(e.kind!=='walk'){
+     if(e.kind==='hangar'&&dc.lift06?.s.site&&dc.lift06.s.site.x===n.x&&dc.lift06.s.site.d===Math.sign(n.z)){a.status='06 医疗占用';continue}
      const key=e.kind+':'+Math.min(e.to.x,n.x)
      if(cars.has(key)||env.occupied?.(e.kind)){a.status='排队候车';continue}
      cars.set(key,a);a.car=key
@@ -88,7 +89,8 @@ export function crewWatch(chart,dc,env={}){
    if((cab||e.kind!=='walk')&&env.power&&!env.power(e.kind)){a.status='停梯待电';continue}
    a.status=e.kind==='walk'?'步行':'乘梯接驳'
    const step=traffic&&!cab&&Math.min(n.x,to.x)<337&&Math.max(n.x,to.x)>317&&n.plane==='axis'&&e.kind==='walk'?traffic.walk(a,location(a),to,dt):cab?cab.passage(a,n,to,e,dt):dc.flag&&n.plane==='bridge'?dc.flag.crewStep(a.r.id,location(a),to,dt):dc.cores?.crewStep?.(a.r.id,location(a),to,dt)??dt
-   const allow=dc.bypass?.on()&&e.kind==='walk'?dc.bypass.crewStep(a,location(a),to,step):step
+   const room=dc.lift06?.s.site&&e.kind==='walk'?dc.lift06.walk(location(a),to,step,e):step
+   const allow=dc.bypass?.on()&&e.kind==='walk'?dc.bypass.crewStep(a,location(a),to,room):room
    if(allow<dt)a.status='等候互锁闸'
    e.t+=allow
    if(e.t>=e.total-1e-9){

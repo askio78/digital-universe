@@ -11,7 +11,7 @@ import {X,TOP} from './lift.js'
 // Volumes describe independently valved *crew* spaces, not the entire hull.
 export const cabinKPa=101, oxygen=.2095, gateTolerance=.56 // clears the 0.54 m swept volume of the existing G01 jambs
 export const backupX=X, backupZ=-4.55
-export const liftNames={HL:'左舷主梯',HR:'右舷主梯',L01:'舰桥主梯',HAD:'HX-A 接收主井'}
+export const liftNames={HL:'左舷主梯',HR:'右舷主梯',HLB:'左舷备用梯',HRB:'右舷备用梯',L01:'舰桥主梯',HAD:'HX-A 接收主井'}
 export const muster=[
  {id:'dc1',x:334,z:.53,postZ:-1.69,face:-Math.PI/2,name:'DC-01 · 前集结站'},
  {id:'dc2',x:372,z:-.53,postZ:1.69,face:Math.PI/2,name:'DC-02 · 后集结站'}

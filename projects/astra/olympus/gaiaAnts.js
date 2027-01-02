@@ -27,7 +27,7 @@ export function ants(crew,env={}){
  const current=()=>s.units.find(u=>u.core===s.job?.core)
  function reason(kind,drill=false){
   const spec=tasks[kind]
-  if(s.medical||s.units.some(u=>u.yield07))return '医疗转运 · 工蚁已退避锁止'
+  if(s.medical||s.units.some(u=>u.yield07||u.yield06))return '医疗转运 · 工蚁已退避锁止'
   if(s.shutdown)return '消防隔离 · 复查电池与触点'
   if(!spec)return '未登记的任务'
   if(s.job&&!s.job.done)return '先完成当前工单'
@@ -129,7 +129,7 @@ export function ants(crew,env={}){
   const supply=!s.shutdown&&!env.alarm?.()&&(!env.power||env.power())
   const charging=supply?dock():[]
   for(const u of s.units){
-   u.charge=charging.includes(u)
+   u.charge=!u.yield06&&charging.includes(u)
    if(u.charge)u.wh=Math.min(u.max,u.wh+153*dt/3600)
   }
   s.power=s.charging=charging.length*180;s.loss=charging.length*27

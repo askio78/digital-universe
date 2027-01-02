@@ -6,7 +6,7 @@ export function samplePlant({projection,flag,windows,rail,drive,lock,lift,boat,c
  const isolated=pressure?.zone()
  const active=portOps.sim.queue[0],central=active===0
  return {
-  bypassWatts:bypass?.watts()||0,...cores?.demand(),flagWatts:(projection?.watts()||0)+(flag?.watts()||0)+(windows?.watts()||0),asWatts:medical?.load()||0,gaia:ants?.demand(),cross:!!escape?.state.trip&&!escape?.state.manual,
+  lift06Watts:medical?.lift06?.watts()||0,bypassWatts:bypass?.watts()||0,...cores?.demand(),flagWatts:(projection?.watts()||0)+(flag?.watts()||0)+(windows?.watts()||0),asWatts:medical?.load()||0,gaia:ants?.demand(),cross:!!escape?.state.trip&&!escape?.state.manual,
   pilot:pipe?.load()||0,hades:intake?.load()||0,damage:pressure?.load()||0,phase:motor.s.phase,output:motor.s.output,
   rings:drive.filter(Boolean).length,lock:lock.moving()||lock.exposed(),
   doors:p.open!==p.want||cover.cover!==Number(cover.closed)||rail.open>0||rail.animating||

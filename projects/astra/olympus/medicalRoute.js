@@ -16,7 +16,7 @@ export function clearance(index,gear=footprint){
 export function planCarry(map,dc,src,dest='asBed',shaft='either'){
  const end=map.nodes.get(dest),start=map.nodes.get(src)
  if(!start||!end)return null
- const alt={busy:()=>dc?.busy()||false,get s(){return dc.s},zone:()=>dc.zone(),failed:k=>dc.failed(k),
+ const alt={bypass:dc?.bypass,flag:dc?.flag,cores:dc?.cores,busy:()=>dc?.busy()||false,get s(){return dc.s},zone:()=>dc.zone(),failed:k=>dc.failed(k),
   escape:{allowed:(a,b)=>{
    if(dc?.escape&&!dc.escape.allowed(a,b))return false
    if((a.plane===b.plane)||a.x!==b.x||!hoists.includes(a.x)||!/^H[LR]/.test(a.plane)&&!/^H[LR]/.test(b.plane))return true
