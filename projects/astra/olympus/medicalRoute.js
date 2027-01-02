@@ -1,3 +1,5 @@
+import {append06,pose06} from './liftSequence.js'
+import {clearance06} from './liftLimits.js'
 import {is07,append07,pose07,landing07,limits07} from './shaftSequence.js'
 import {hoists} from './hangars.js'
 import {pathsTo,itinerary} from './pathfinder.js'
@@ -40,6 +42,10 @@ export function evolve(plan){
  let folded=false
  for(let i=0;i<plan.legs.length;i++){
   const e=plan.legs[i],{a,b,kind,time}=e
+  const next=plan.legs[i+1]
+  if(next?.kind==='hangar'&&(next.a.plane==='axis'||next.b.plane==='axis')){
+   append06(plan.legs,i,add);i+=2;continue
+  }
   if(is07(e)){
    append07(plan.legs,i,add)
    i+=2;folded=true;continue
@@ -78,6 +84,7 @@ export function evolve(plan){
 }
 export function convoy(plan,air=900){
  const {script,folded}=evolve(plan)
+ const transfer=script.find(e=>e.spec06)?.spec06
  const s={steps:script.length,i:0,t:0,air,hold:'',stopped:false,done:false,checks:0,cycles:0,latches:0,seconds:0}
  const step=()=>script[s.i]
  const stop=why=>{s.stopped=true;s.hold=why}
@@ -88,6 +95,8 @@ export function convoy(plan,air=900){
   if(!s.air)return stop('个人氧量到限 · 等待外援')
   if(!v.pair||!v.clear||!v.signal||!v.sight||!v.brake||!v.power||!v.latches)
    return stop('失电制动 · 核两人、双锁、视线、通信和清场')
+  if(e.spec06&&(!clearance06(e.spec06.m,v.align06,g).ok||v.people!==3||!v.fold))return stop('06 · 停车复核净空、三人及制动')
+  if(e.spec06&&v.permission06&&!v.permission06(e)){s.hold='06 · 等待独占人员桥与呼梯';return}
   if(!edgeOpen(v.dc,e.a,e.b,e.edge)||v.dc?.s.id==='R01'||v.dc?.s.id==='M02'||folded&&!v.dc?.escape?.state.span)
    return stop('通道失效 · 就地保护呼援')
   if(folded&&!limits07(v))return stop('窄段净空、折把或人数不符')
@@ -115,6 +124,7 @@ export function convoy(plan,air=900){
  }
  function pose(){
   const e=step()||script.at(-1),{a,b,kind}=e,t=s.done?1:Math.min(1,s.t/e.time)
+  if(e.spec06)return pose06(e,t,s.emergency06)
   const u=kind==='ride'||kind==='walk'?t:kind==='exit'?1:0
   const q={plane:u===1?b.plane:a.plane,x:mix(a.x,b.x,u),y:mix(level(a),level(b),u),z:mix(a.z,b.z,u),
    angle:Math.atan2(b.z-a.z,b.x-a.x),side:e.index==null||e.index===3?0:kind==='side'?t:kind==='exit'?1-t:1}
@@ -128,5 +138,5 @@ export function convoy(plan,air=900){
   }
   return q
  }
- return {s,plan,step,advance,pose,stop,folded,resume(){if(!s.air||!s.stopped)return false;s.hold='';s.stopped=false;return true}}
+ return {s,plan,step,advance,pose,stop,folded,transfer,resume(){if(!s.air||!s.stopped)return false;s.hold='';s.stopped=false;return true}}
 }

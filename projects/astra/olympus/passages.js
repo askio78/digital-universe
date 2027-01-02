@@ -18,6 +18,7 @@ import {bays} from './engineering.js'
 import {links} from './crewWay.js'
 import {shaftX,roof} from './lookout.js'
 import {drop} from './cargoDeck.js'
+import {site06} from './liftLimits.js'
 import {hoists,levels,lounge,commissioned,mainBay,prefix,label} from './hangars.js'
 import {fittings} from './portTransit.js'
 
@@ -203,6 +204,7 @@ export function passages(fit=fittings(),home=mainBay,gaia=false,medical=false,co
    place(group,base,tag+(j?' · 备用梯':' · 主梯'),'可在主轴、下层和上层之间换乘')
    const cars=levels.map(y=>{
     const level=deckId(d,y),lift=add(level+'car'+j,x,4.4*d,level)
+    byId(lift).dock06=site06(d,j,y)
     link(base,lift,'hangar',y)
     return lift
    })
