@@ -128,6 +128,8 @@ export function convoy(plan,air=900){
   const u=kind==='ride'||kind==='walk'?t:kind==='exit'?1:0
   const q={plane:u===1?b.plane:a.plane,x:mix(a.x,b.x,u),y:mix(level(a),level(b),u),z:mix(a.z,b.z,u),
    angle:Math.atan2(b.z-a.z,b.x-a.x),side:e.index==null||e.index===3?0:kind==='side'?t:kind==='exit'?1-t:1}
+  // On the reverse run the escorts back out with the same handles.
+  if(transfer?.rev&&kind==='walk')q.angle+=Math.PI
   if(e.shaft)return pose07(q,e,t,s.offset07)
   if(e.index===2&&(a.id==='cDown'||b.id==='cDown'||a.id==='cs3'||b.id==='cs3')){
    q.side=1;q.angle=plan.legs.some(l=>l.a.id==='cDown'&&l.b.id==='cs3')?0:Math.PI

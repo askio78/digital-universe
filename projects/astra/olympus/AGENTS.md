@@ -1,5 +1,11 @@
 # 奥林匹斯号长期建造原则
 
+## V0.52.3 · 06 号机库医疗转运
+
+[06 操作与验收](../../../docs/olympus/lift-523.md)。沿用双舷四梯、原班 G04／G06／G07 和 B01、主轴与前环单床。liftLimits、liftSequence、liftControl 分管净空、动作和真实梯控，medicalPlant 接管调度与交接，liftDesk 与 liftView 读同一组姿态。机库端换侧握，主轴端分步过门。禁止困人自动开门、越级复位、并排穿门和双重派工。局部交接不计入接诊。保留 2.27 独立评审。
+
+复验 lift*.test.js、medical*、hangar*、gaiaCrew、pressure*、bypass*、refuge*、供电和舰时。以 acceptance/liftMesh.mjs 量测实体净空、手位与门槛，以 acceptance/liftRelease.py 核实舰同梯与独立页。变更共享系统须全检。
+
 ## V0.52.2 · 08 号下层避难
 
 [08 操作与验收](../../../docs/olympus/refuge-522.md)。查 refugeSupply、hadesTransit、refugeRoute、refugePlant 和 pressure。复用原井梯、实际舰员、05 外廊和舰时。四席含在途，满载隔离从第一刻计时，超时保留失败记录。井中断电时抑制自动续行。上层逐人接收，绝不把复压或入座算作交接。refugeDesk 和 refugeRig 展示现役或独立演练。演练不可写航次。

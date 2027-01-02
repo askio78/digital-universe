@@ -268,6 +268,9 @@ def commands(result):
         lines.append(f"node {REL}acceptance/medicalHandover.mjs")
         lines.append(f"node {REL}acceptance/shaftMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/shaftRelease.py")
+    if result["core"] or {"HGR", "MED"} & impacted:
+        lines.append(f"node {REL}acceptance/liftMesh.mjs")
+        lines.append(f"python3 -B {REL}acceptance/liftRelease.py")
     if result["core"] or "G01" in impacted:
         lines.append(f"node {REL}acceptance/bypassMesh.mjs")
         lines.append(f"python3 -B {REL}acceptance/bypassRelease.py")

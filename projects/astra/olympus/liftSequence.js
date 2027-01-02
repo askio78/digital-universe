@@ -70,7 +70,7 @@ export function pose06(e,f,emergency){
    ;[X,Z]=follow(path,lerpStep(b<0?'lead':'rear'))
    X-=.27*away
   }
-  return [x+b*X,d*Z]
+  return [x-dir*b*X,d*Z]
  })
  const side=a==='turn'?0:u
  return {x,y,z:z*d,team,angle,side,plane:y===m.y?m.plane:'axis',gate,spec06:e.spec06,action:a,

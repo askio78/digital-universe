@@ -318,7 +318,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   }
   if(!run)return
   // Re-plan at the next stationary node only, before the personnel bridge is claimed.
-  if(run.transfer&&!lift06.s.site&&!run.s.t&&!run.s.stopped&&dc.failed(run.transfer.m.key)&&!run.transfer.m.i){
+  if(run.transfer&&!run.s.crossed06&&!lift06.s.site&&!run.s.t&&!run.s.stopped&&dc.failed(run.transfer.m.key)&&!run.transfer.m.i){
    const here=run.step().a.id,route=route06(here,run.plan.dest,'backup')
    if(route?.legs.some(a=>a.kind==='hangar')){
     route.metres+=run.plan.metres-run.plan.legs.slice(run.plan.legs.findIndex(a=>a.a.id===here)).reduce((n,l)=>n+l.cost,0)
@@ -330,7 +330,7 @@ export function medicalPlant({chart,crew,dc,fleet,clinic,clock,grid,occupied,pos
   if(local&&!traffic.s.active)traffic.claim(fleet,crew)
   if(!local&&traffic.s.active)traffic.release()
   const powered=ready()&&bus
-  if(e.spec06&&lift06.protect(run,dt,safe06)){
+  if(e.spec06&&lift06.protect(run,dt,safe06,powered)){
    syncTeam06();return
   }
   const clear06=!e.spec06||safe06()&&powered&&lift06.canPower()

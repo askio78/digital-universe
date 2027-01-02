@@ -113,6 +113,12 @@ class Policy(unittest.TestCase):
                 self.assertIn(name, commands)
         self.assertIn("egress.mjs", self.pick("medicalSpec.js")["geometry"])
 
+    def test_transfer_coverage(self):
+        for name in ("hangarCabin.js", "liftControl.js", "medicalPlant.js"):
+            commands = " ".join(plan.commands(self.pick(name)))
+            self.assertIn("liftMesh.mjs", commands)
+            self.assertIn("liftRelease.py", commands)
+
     def test_refuge_coverage(self):
         for name in ("refugePlant.js", "refugeSupply.js"):
             commands = " ".join(plan.commands(self.pick(name)))

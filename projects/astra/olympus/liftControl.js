@@ -105,7 +105,7 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
  function sync(run){
   if(!car||!s.ready)return
   if(run.s.done||!run.step().spec06){
-   car.y=run.transfer.rev?s.site.y:0;car.gate=1;release();return
+   run.s.crossed06=true;car.y=run.transfer.rev?s.site.y:0;car.gate=1;release();return
   }
   const p=run.pose()
   car.y=p.y;car.gate=p.gate
@@ -113,10 +113,10 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
  }
  // The spring brake is independent of either electrical feed. The outage is
  // integrated from the last measured velocity, never snapped to a landing.
- function protect(run,dt,safe){
+ function protect(run,dt,safe,powered=true){
   const e=run?.step()
   if(!car||!s.armed||e?.action!=='drive')return false
-  if(!s.phase&&canPower()&&safe()&&clear()&&clearance06(s.site,s.alignment).ok&&!dc.failed(s.site.key))return false
+  if(!s.phase&&powered&&canPower()&&safe()&&clear()&&clearance06(s.site,s.alignment).ok&&!dc.failed(s.site.key))return false
   if(!s.phase){
    const {y,speed}=run.pose()
    run.s.emergency06={y,speed,from:y,initial:speed,target:e.spec06.rev?s.site.y:0,t:0}
@@ -135,7 +135,7 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
     q.speed=0;s.phase='stopped';s.hold='06 · 困人制停，核制动、通信与独立电源'
    }
   }
-  if(!run.s.air){s.phase='external';s.hold='06 · 应急供氧已尽，需外援接管'}
+  if(!run.s.air&&s.phase!=='braking'){q.speed=0;s.phase='external';s.hold='06 · 应急供氧已尽，需外援接管'}
   if(s.phase==='rescuing'){
    if(!safe()||!clear()||!clearance06(s.site,s.alignment).ok){
     q.speed=0;s.phase='stopped';s.hold='06 · 续行联锁丢失，再次制停'
@@ -144,7 +144,11 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
     Object.assign(q,motion06(q.start,q.target,q.t,q.duration))
     if(q.t>=q.duration){s.phase='level';s.hold='06 · 已平层，待人工复核开门'}
    }
-  }else if(s.phase!=='external')spend(c.aux,dt)
+  }else if(s.phase!=='external'){
+   // Auxiliary reserve loss cannot prevent the passive brake from applying.
+   const applying=s.phase==='braking'
+   if(!spend(c.aux,dt)&&applying)s.phase='braking'
+  }
   run.s.hold=s.hold;sync(run)
   return true
  }
@@ -154,7 +158,7 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
      !clearance06(s.site,s.alignment).ok||!unit06?.yield06||!fleet.s.parked||fleet.s.shutdown)return false
   if(step==='rescue06'&&s.phase==='stopped'){
    const need=energy06(q.target-q.y)
-   if(!need.ok||s.wh<need.watts*need.time/3600+c.protected||run.s.air<=need.time+5)return false
+   if(!need.ok||!Number.isFinite(s.wh)||s.wh>c.capacity||s.wh<need.watts*need.time/3600+c.protected||run.s.air<=need.time+5)return false
    q.start=q.y;q.t=0;q.duration=need.time;s.phase='rescuing'
    s.manual++;run.s.hold=s.hold='06 · 救援供电，双锁低速续行';return true
   }

@@ -84,8 +84,9 @@ function gateUnit(p,m,inside){
 }
 function chamber(root,m,y){
  const g=group(root),floor=group(g),upper=group(g,0,y),car=group(g,0,0,m.center)
- deck(floor,11,2.52,0,0,true);deck(floor,2.5,1.26,0,1.875)
- deck(upper,3.68,44.9-m.outside,0,(44.9+m.outside)/2)
+ const near=m.center-m.depth/2,far=m.center+m.depth/2
+ deck(floor,11,2.52,0,0,true);deck(floor,2.5,near-1.26,0,(near+1.26)/2)
+ deck(upper,3.68,44.9-far,0,(44.9+far)/2)
  deck(upper,21,2.8,-12.34,43.5);deck(upper,21,2.8,12.34,43.5)
  for(const k of [-1,1]){
   tile(upper,metal,1.78*k,.83,28,.12,.12,28)

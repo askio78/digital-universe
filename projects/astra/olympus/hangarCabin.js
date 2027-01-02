@@ -25,6 +25,15 @@ function car(root,x,d,i){
    for(const sign of [-1,1])p.box(blue,x+sign*1.53,21.01,(4.4+k*1.99)*d,.69,45.6,.18)
   }
   p.box(navy,x,1.43,2.14*d,3.32,.64,.24)
+  // 06 · stationary flush sill plates. Work in the actual shaft frame, so
+  // both edges meet the moving floor without extending into the lift well.
+  const local=z=>i?(z-.34)/.85:z
+  for(const h of [0,...levels]){
+   const a=h?6.17:local(1.2),b=h?local(i?5.74:6.36):2.63
+   const mid=d*(a+b)/2
+   p.box(steel,x,h-1.736,mid,h?2.37:1.98,.072,b-a)
+   for(const k of [-1,1])p.box(ice,x+.225*k,h-1.698,mid,.026,.004,b-a)
+  }
  })
  // The shaft is enclosed between landings, with a clear threshold on the
  // inboard side at the keel and on the outboard side at each hangar floor.
@@ -46,6 +55,8 @@ function car(root,x,d,i){
  const cabin=part(shaft,'轿厢',p=>{
   for(const k of [-1,1]){
    p.box(steel,x,1.736*k,z,3.24,.072,3.54)
+   p.box(ice,x+.225*k,-1.698,z,.026,.004,3.54)
+   p.box(ochre,x,-1.698,z+.75*k,1.15,.004,.023)
    p.box(navy,x+1.54*k,0,z,.16,3.42,3.6)
    p.box(white,x+1.42*k,.11,z,.14,2.73,3.54)
    p.box(ice,x+k,1.66,z,.21,.06,3.48)
