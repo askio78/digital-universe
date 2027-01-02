@@ -37,7 +37,7 @@ body.detourOn #view{visibility:visible!important;opacity:1!important;display:blo
 #bpBar strong{font-size:16px}
 #bpProgress{height:4px;border-radius:3px;background:#203a48;overflow:hidden;margin:9px 0}
 #bpProgress i{display:block;height:100%;background:#54ebca}
-#bpShow{position:absolute;top:12px;right:14px}
+#bpDesk #bpShow{position:absolute;top:12px;right:14px;z-index:1}
 #bpDesk.clean #bpHead,#bpDesk.clean #bpPanel,#bpDesk.clean #bpBar,#bpDesk.clean #bpPins{display:none}
 #bpDesk.clean #bpStage{right:0;bottom:0}
 @media(max-width:910px){

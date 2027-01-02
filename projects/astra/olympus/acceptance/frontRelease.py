@@ -1,5 +1,5 @@
 """04 · native joint chain, outside the clinical panel, and stock page controls."""
-from passageChecks import admit, start, fit, verify, btn
+from passageChecks import admit, start, fit, verify, btn, fold
 
 def physical(b,errors):
     p=start(b,errors)
@@ -46,6 +46,7 @@ def physical(b,errors):
 
 def product(b,errors):
     p=start(b,errors,'04pin')
+    fold(p)
     assert p.inner_text('#psBadge').startswith('独立')
     assert '保护' in p.inner_text('#psPhase')
     btn(p,'resume','pa')
@@ -66,6 +67,7 @@ def product(b,errors):
         if k=='bed':
             assert '240 mm' in p.inner_text('#psMetric')
             btn(p,'top','pv')
+    fold(p)
     p.keyboard.press('F2')
     assert p.is_hidden('#psPanel')
     p.keyboard.press('Escape')

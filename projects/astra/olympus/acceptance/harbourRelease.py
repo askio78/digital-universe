@@ -1,5 +1,5 @@
 """L03 on the installed 24 m arch. The existing berth trial also refits both other heights."""
-from passageChecks import start, btn, fit, verify
+from passageChecks import start, btn, fit, verify, fold
 from walk import WALK
 
 
@@ -86,6 +86,7 @@ def central(b, errors):
 def native(b,errors):
     p=start(b,errors,'10loss')
     fit(p)
+    fold(p)
     press=lambda k:btn(p,k,'pa')
     def step(n):
         p.evaluate("n=>{for(let k=0;k<n;k++)psNext.click()}",n)
@@ -116,6 +117,8 @@ def native(b,errors):
         p.locator('#psSite').select_option(k)
         p.wait_for_selector('#'+target,state='visible')
         assert p.is_hidden('#psDesk')
+        if k in ('05','08'):
+            fold(p,target[:2])
         p.keyboard.press('Escape')
         p.wait_for_selector('#'+target,state='hidden')
         p.keyboard.press('Shift+y');p.wait_for_selector('#psDesk',state='visible')
@@ -129,5 +132,22 @@ def native(b,errors):
     print('PASS installed 10 native, desktop, 390 px, 05–08 desk links, separate exercise and no writes')
 
 
+def touchscreen(b,errors):
+    p=start(b,errors,'04live',390,touch=True)
+    assert p.evaluate('navigator.maxTouchPoints>0')
+    for key,prefix in [('04','ps'),('05','bp'),('08','rf')]:
+        if prefix!='ps':
+            p.locator('#psSite').select_option(key)
+            p.wait_for_selector('#'+prefix+'Desk',state='visible')
+        fold(p,prefix,touch=True)
+        p.locator('#'+prefix+'Close').tap()
+        assert p.is_hidden('#'+prefix+'Desk')
+        p.keyboard.press('Shift+y')
+        p.wait_for_selector('#psDesk',state='visible')
+    assert p.evaluate('localStorage.length===0')
+    p.close()
+    print('PASS 390 px touch, real fold, show and exit on common 04, 05 and 08 consoles')
+
+
 if __name__=='__main__':
-    verify(ship,central,native)
+    verify(ship,central,native,touchscreen)
