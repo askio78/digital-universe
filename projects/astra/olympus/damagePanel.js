@@ -35,7 +35,10 @@ export function damagePanel(opts){
  const cars=Object.entries(liftNames).map(([id,name])=>{
   const row=document.createElement('div')
   row.className='dcLine'
-  const target=id==='L01'?'rescueLift':id+'lift1'
+  const hangar=/^H[LR]B?$/.test(id),side=id.slice(0,2),index=Number(id.endsWith('B'))
+  const car=hangar&&climb.cars.find(c=>c.i===index&&c.name.startsWith(side))
+  const other=hangar&&climb.cars.find(c=>c.i!==index&&c.name.startsWith(side))
+  const peer=index?side:side+'B'
   const left=document.createElement('div'),title=document.createElement('strong'),note=document.createElement('span')
   left.append(title,note)
   const btn=document.createElement('button')
@@ -54,9 +57,9 @@ export function damagePanel(opts){
    const q=s.lifts.get(id),confirm=armed===id&&!q
    set(title,name+' · '+(q?q.testing?'自检 '+q.timer.toFixed(1)+' s':'故障':'正常'))
    title.classList.toggle('dcBad',!!q)
-   const b=climb.cars.find(c=>c.i&&c.name.startsWith(id))
-   set(note,id==='HAD'?'HX-B 备用井　'+crew.xport.cars[1].y.toFixed(1)+' m':target==='rescueLift'?'L01-B　'+crew.backup.s.y.toFixed(1)+' m':id+' 备用梯　'+b.y.toFixed(1)+' m')
-   const busy=id==='HAD'?!!crew.xport.cars[0].trip||s.id==='HAD'&&position().plane==='hades'&&position().z> -34&&crew.xport.current()?.i===0:id==='L01'?crew.person.target!==crew.person.y&&crew.lift.near()||crew.lift.calling():climb.cars.some(c=>!c.i&&c.name.startsWith(id)&&c.trip)
+   const mate=hangar?liftNames[peer]+'　'+(dc.failed(peer)?'停运':other.medical06?'医疗占用':other.y.toFixed(1)+' m'):''
+   set(note,id==='HAD'?'HX-B 备用井　'+crew.xport.cars[1].y.toFixed(1)+' m':id==='L01'?'L01-B　'+crew.backup.s.y.toFixed(1)+' m':mate)
+   const busy=id==='HAD'?!!crew.xport.cars[0].trip||s.id==='HAD'&&position().plane==='hades'&&position().z> -34&&crew.xport.current()?.i===0:id==='L01'?crew.person.target!==crew.person.y&&crew.lift.near()||crew.lift.calling():!!car.trip||!!(car.medical06&&dc.lift06?.s.armed&&dc.lift06.s.phase!=='level')
    btn.disabled=q?!!q.testing||busy||!s.powered:id==='HAD'&&busy
    set(btn,q?q.testing?'检修中':busy?'等候停层':'检修复位':confirm?'确认停梯':'模拟故障')
    btn.classList.toggle('dcArmed',confirm)
@@ -205,13 +208,13 @@ export function damagePanel(opts){
   if(alarm){
    const zone=incident?s.id+' · '+phaseNames[incident.phase]+' '+incident.p.toFixed(1)+' kPa':''
    const hint=chamberHint(dc,p)
-   text('dcWarn',[zone,...[...s.lifts.keys()].map(k=>k+' 主梯停用'),s.masked?'氧 '+Math.ceil(s.mask)+' s':'',hint].filter(Boolean).join(' / ')+'　损管 O')
+   text('dcWarn',[zone,...[...s.lifts.keys()].map(k=>liftNames[k]+'停用'),s.masked?'氧 '+Math.ceil(s.mask)+' s':'',hint].filter(Boolean).join(' / ')+'　损管 O')
    $('dcEvacKey').hidden=!!post||!(s.masked||s.lifts.size||s.shelter.active)||guide.walking
   }
   if(!open())return
   const z=current(),t=dc.state(z.id),local=here()
   text('dcWhere',view.active()?'DC　/　工程检视':post?.name||'DC　/　舰上远控')
-  text('dcEvent',incident?s.id+' · '+phaseNames[incident.phase]:s.lifts.size?'主梯故障 · 进入检修':'全部 '+dc.zones.length+' 区气密正常')
+  text('dcEvent',incident?s.id+' · '+phaseNames[incident.phase]:s.lifts.size?'升降机故障 · 进入检修':'全部 '+dc.zones.length+' 区气密正常')
   warning('dcEvent',busy)
   text('dcPhase',s.id?dc.zones.length-1+' 区正常':grid.bus())
   text('dcKpa',t.p.toFixed(1));text('dcOxy',(t.p*t.frac).toFixed(1));text('dcSmoke',(t.smoke*100).toFixed(0)+'%')

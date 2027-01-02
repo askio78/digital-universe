@@ -138,8 +138,8 @@ export function liftControl({dc,crew,grid,fleet,position,climb,drill=false}){
   if(!run.s.air&&s.phase!=='braking'){q.speed=0;s.phase='external';s.hold='06 · 应急供氧已尽，需外援接管'}
   if(s.phase==='rescuing'){
    if(!safe()||!clear()||!clearance06(s.site,s.alignment).ok){
-    q.speed=0;s.phase='stopped';s.hold='06 · 续行联锁丢失，再次制停'
-   }else if(spend(energy06(s.site.y).watts,dt)){
+    q.speed=0;s.manual=0;s.phase='stopped';s.hold='06 · 续行联锁丢失，再次制停'
+   }else if(spend(energy06(s.site.y).watts,Math.min(dt,q.duration-q.t))){
     q.t+=dt
     Object.assign(q,motion06(q.start,q.target,q.t,q.duration))
     if(q.t>=q.duration){s.phase='level';s.hold='06 · 已平层，待人工复核开门'}

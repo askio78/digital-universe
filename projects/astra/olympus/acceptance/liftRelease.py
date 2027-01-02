@@ -16,7 +16,22 @@ def start(b,errors,width,live):
 def physical(b,errors):
     p=start(b,errors,1360,True)
     ev=p.evaluate
-    ev('checkShip.tick(); document.getElementById("medOn").click()')
+    ev('checkShip.tick()')
+    p.keyboard.press('o');ev('checkShip.tick()')
+    ev("""document.querySelector('[data-dc-tab="1"]').click();checkShip.tick()""")
+    assert p.is_visible('#dcCars')
+    for side in ['HL','HR']:
+        for key in [side+'B',side]:
+            ev("""k=>{const b=document.querySelector('[data-dc-lift="'+k+'"]');b.click();b.click();checkShip.tick()}""",key)
+        assert sorted(ev('checkShip.damage().lifts'))==[side,side+'B']
+        assert '停运' in p.inner_text('#dcCars')
+        for key in [side,side+'B']:
+            ev("""k=>document.querySelector('[data-dc-lift="'+k+'"]').click()""",key)
+        ev('checkShip.medWatch(24);checkShip.tick()')
+        assert not ev('checkShip.damage().lifts')
+    p.keyboard.press('Escape');ev('checkShip.tick()')
+    print('PASS port and starboard, individual car identifiers, dual interruption, panel and interlock reset',flush=True)
+    ev('document.getElementById("medOn").click()')
     for _ in range(2):
         ev('document.querySelector(\'[data-md="admit"]\').click()')
     ev('checkShip.medWatch(6200)')

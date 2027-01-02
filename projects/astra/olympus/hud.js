@@ -66,7 +66,7 @@ export function hud({pipe,intake,watch,pressure,rail,lock,boat,portOps,waterRout
   $('powerBar').value=parts<3?0:engine.output
   rings.forEach((r,i)=>text(i?'rearNow':'frontNow',parts<2?'未装配':(drive[i]?(i?'反转':'正转'):'暂停')+' · '+angle(r.rotation.x)))
   text('shipTime',shipTime(watch.seconds))
-  text('dcLive',pressure.s.id?pressure.s.id+' 隔离 · '+pressure.state().p.toFixed(1)+' kPa':pressure.s.lifts.size?'主梯停运 · 备用通路可用':pressure.zones.length+' 区气密正常 · 101 kPa')
+  text('dcLive',pressure.s.id?pressure.s.id+' 隔离 · '+pressure.state().p.toFixed(1)+' kPa':pressure.s.lifts.size?'升降机停运 · 按 O 核对通路':pressure.zones.length+' 区气密正常 · 101 kPa')
   text('lockNow',[1,-1].map(d=>(d===1?'P01':'S01')+' '+Math.round(lock.chambers[d].pressure)+' kPa').join(' · '))
   text('workNow',boat.desk.s.workshops.map(serviceReport).join('\n'))
   text('portNow',[0,1,2].map(i=>'0'+(i+1)+' '+portOps.status(i)).join(' · ')+'\n01 廊压 '+portOps.central.s.pressure.toFixed(1)+' kPa · '+portOps.central.drop().toFixed(1)+' m')

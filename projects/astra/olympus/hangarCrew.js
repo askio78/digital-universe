@@ -95,7 +95,7 @@ export function crewAccess(p,boat,dc){
     !boat.desk.s.parked?'飞行中 · 等待复压，沿青线返回主梯':b.d!==d?'信使号在'+label(b.d)+' · 乘梯回主轴过舷':b.y!==p.y?'信使号在'+deckName(b.y)+' · 主梯 324.5 m，备用梯 303.4 m':
     Math.abs(p.x-b.x)<1.38?'沿橙线向舷外登艇 · 到双门前按 E':b.id+' 朝'+forward+' '+Math.abs(b.x-p.x).toFixed(1)+' m · 主梯 324.5 m'
   if(a?.medical06)return {status:status+' · 06 医疗占用',info:'请在人员桥外等候'}
-  if(failed(a)&&dc.failed(prefix(d)+(a.i?'':'B')))return {status:status+' · 双梯中断',info:'就地防护并呼援，等候复通'}
+  if(dc?.failed(prefix(d))&&dc.failed(prefix(d)+'B'))return {status:status+' · 双梯中断',info:'就地防护并呼援，等候复通'}
   if(failed(a)&&a.i)return {status:status+' · 备用梯停运',info:'请经主梯通行'}
   if(failed(a))return {status:status+' · 故障',info:sealed(a,p.y)?'已隔离 · 留在梯内按 R 安全下放至主轴':'请离开梯厢，经 303.4 m 备用梯通行'}
   if(p.y&&u>=8.4&&(dc?.failed(prefix(d))||dc?.zone()?.primary?.plane===prefix(d)+p.y))

@@ -1,7 +1,7 @@
 import {kit08,reserve08,sustain08} from './refugeSupply.js'
 import {inShelter} from './hadesTransit.js'
 import {cabinKPa as P,oxygen as O,compartments,qAt,crossAt,refuge,inThroat,inBuffer,
- activeGate,exitFor,gateTolerance as R,liftNames,capacity} from './pressureSpec.js'
+ activeGate,exitFor,gateTolerance as R,liftNames,liftAdvice,capacity} from './pressureSpec.js'
 
 // Local isothermal gas model. Volumes are measured at 101 kPa, with an
 // explicit feed bottles, exhaust meter and independent lock volumes.
@@ -76,13 +76,15 @@ export function pressure(fit,gaia=false){
  function fail(id){
   if(!Object.hasOwn(liftNames,id)||failed(id)||id==='HAD'&&api.refuge?.boarding())return false
   s.lifts.set(id,{timer:0,testing:false});s.revision++
-  note(liftNames[id]+'故障 · 改走备用通道')
+  note(liftNames[id]+'故障 · '+liftAdvice(s.lifts,id))
   return true
  }
  function fixLift(id){
   const t=s.lifts.get(id)
   if(!t||t.testing||!s.powered)return false
-  t.testing=true;t.timer=5;note(liftNames[id]+' · 检修与空载自检')
+  const l=api.lift06
+  if(l?.s.site?.key===id&&l.s.armed&&l.s.phase!=='level')return false
+  t.testing=true;t.timer=5;note(liftNames[id]+(l?.s.site?.key===id?' · 平层闭锁自检':' · 检修与空载自检'))
   return true
  }
  function repairBlock(p){

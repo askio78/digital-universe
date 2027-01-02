@@ -2,7 +2,7 @@
 // A zone highlight marks a reporting region, not a measured hole in a hull plate.
 import {plateAlerts} from './armourWatch.js'
 import {phaseNames} from './pressure.js'
-import {liftNames} from './pressureSpec.js'
+import {liftNames,liftAdvice} from './pressureSpec.js'
 import {windowStatus} from './flagWindows.js'
 import {bays,world} from './flagSpec.js'
 import {frontNames} from './forePressure.js'
@@ -59,7 +59,7 @@ export function readHull(d){
    z.side?[centres.at(-1)-centres[0]+17,9,6]:z.id==='AX'?[18,6,6]:z.id==='G01'?[145,5,6]:[18,8,12],z.ring)
  }
  if(!dc?.zones?.length)missing('DC',null,'损管离线')
- for(const [id,l] of dc?.s.lifts||[])add('lift-'+id,liftAt[id],'warning',liftNames[id]+' · '+(l.testing?'检修自检':'故障'),l.testing?'剩余 '+fmt(l.timer)+' s':'请走备用通路',[6,24,6])
+ for(const [id,l] of dc?.s.lifts||[])add('lift-'+id,liftAt[id],'warning',liftNames[id]+' · '+(l.testing?'检修自检':'故障'),l.testing?'剩余 '+fmt(l.timer)+' s':liftAdvice(dc.s.lifts,id),[6,24,6])
  if(dc?.s.shelter?.active)add('HX-S',zoneAt('HAD'),'critical','下层待援','剩余供氧 '+fmt(dc.s.shelter.air,0)+' s')
  for(const [i,b] of bays.entries()){
   const c=windows?.cells[i],at=world([b.x,b.y,0])
